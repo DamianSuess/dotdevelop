@@ -8,7 +8,8 @@
     <OutputType>Library</OutputType>
     <RootNamespace>MonoDevelop.PerformanceTesting</RootNamespace>
     <AssemblyName>MonoDevelop.PerformanceTesting</AssemblyName>
-    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>

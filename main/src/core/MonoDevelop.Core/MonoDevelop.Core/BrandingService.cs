@@ -105,6 +105,7 @@ namespace MonoDevelop.Core
 					if (File.Exists (brandingFile)) {
 						brandingDocument = XDocument.Load (brandingFile);
 					}
+
 					if (localizedBrandingDir != null) {
 						var localizedBrandingFile = brandingDir.Combine ("Branding.xml");
 						if (File.Exists (localizedBrandingFile)) {
@@ -112,6 +113,7 @@ namespace MonoDevelop.Core
 						}
 					}
 				}
+
 				ApplicationName = GetString ("ApplicationName");
 				ApplicationLongName = GetString ("ApplicationLongName") ?? ApplicationName;
 				SuiteName = GetString ("SuiteName");
@@ -155,6 +157,7 @@ namespace MonoDevelop.Core
 		{
 			if (keyPath == null)
 				throw new ArgumentNullException ();
+
 			if (keyPath.Length == 0)
 				throw new ArgumentException ();
 			
@@ -169,6 +172,7 @@ namespace MonoDevelop.Core
 				if (el != null)
 					return el;
 			}
+
 			return null;
 		}
 		

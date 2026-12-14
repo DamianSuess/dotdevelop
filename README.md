@@ -14,9 +14,9 @@ Directory organization
 
 There are two main directories:
 
- * `main`: The core MonoDevelop assemblies and add-ins (all in a single
+* `main`: The core MonoDevelop assemblies and add-ins (all in a single
     tarball/package).
- * `extras`: Additional add-ins (each add-in has its own
+* `extras`: Additional add-ins (each add-in has its own
     tarball/package).
 
 Compiling
@@ -24,7 +24,11 @@ Compiling
 
 If you are building from Git, make sure that you initialize the submodules
 that are part of this repository by executing:
-`git submodule update --init --recursive`
+
+```sh
+git submodule sync --recursive
+git submodule update --init --recursive
+```
 
 If you are running a parallel mono installation, make sure to run all the following steps
 while having sourced your mono installation script. (source path/to/my-environment-script)
@@ -86,23 +90,22 @@ You can run MonoDevelop: `open MonoDevelop.app` or build dmg package: `./make-dm
 Dependencies
 ------------
 
-- [Windows](https://github.com/mono/md-website/blob/gh-pages/developers/building-monodevelop.md#prerequisites-and-source)
-- [Unix](http://www.monodevelop.com/developers/building-monodevelop/#linux)
+* [Windows](https://github.com/mono/md-website/blob/gh-pages/developers/building-monodevelop.md#prerequisites-and-source)
+* [Unix](http://www.monodevelop.com/developers/building-monodevelop/#linux)
 
 Special Environment Variables
 -----------------------------
 
 **BUILD_REVISION**
 
-	If this environment variable exists we assume we are compiling inside wrench.
-	We use this to enable raygun only for 'release' builds and not for normal
-	developer builds compiled on a dev machine with 'make && make run'.
-
+  If this environment variable exists we assume we are compiling inside wrench.
+  We use this to enable raygun only for 'release' builds and not for normal
+  developer builds compiled on a dev machine with 'make && make run'.
 
 Known Problems
 -----------------------------
 
-```
+```txt
 "The type `GLib.IIcon' is defined in an assembly that is not referenced"
 ```
 
@@ -111,8 +114,6 @@ Make sure to 'make uninstall' or otherwise remove the gtk-sharp3 version and ins
 
 xbuild may still cache a reference to assemblies that you may have accidentally installed into your mono installation,
 like the gtk-sharp3 as described before. You can delete the cache in $HOME/.config/xbuild/pkgconfig-cache-2.xml
-
-
 
 References
 ----------
@@ -126,11 +127,7 @@ References
 Discussion, Bugs, Patches
 -------------------------
 
-monodevelop-list@lists.ximian.com *(questions and discussion)*
-
-monodevelop-patches-list@lists.ximian.com *(track commits to MonoDevelop)*
-
-monodevelop-bugs@lists.ximian.com *(track MonoDevelop bugzilla component)*
-
-http://bugzilla.xamarin.com *(submit bugs and patches here)*
-
+* monodevelop-list@lists.ximian.com *(questions and discussion)*
+* monodevelop-patches-list@lists.ximian.com *(track commits to MonoDevelop)*
+* monodevelop-bugs@lists.ximian.com *(track MonoDevelop bugzilla component)*
+* http://bugzilla.xamarin.com *(submit bugs and patches here)*

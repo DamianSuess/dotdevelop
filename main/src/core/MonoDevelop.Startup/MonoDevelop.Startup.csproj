@@ -7,7 +7,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>MonoDevelop</AssemblyName>
     <ApplicationIcon>..\..\..\theme-icons\Windows\monodevelop.ico</ApplicationIcon>
-    <TargetFrameworkVersion>$(MDFrameworkVersion)</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <Commandlineparameters>-no-redirect</Commandlineparameters>
     <OutputPath>..\..\..\build\bin</OutputPath>
     <EnvironmentVariables>
@@ -15,6 +15,7 @@
         <Variable name="MONODEVELOP_LOCALE_PATH" value="../locale" />
       </EnvironmentVariables>
     </EnvironmentVariables>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' " />
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' " />

@@ -5,6 +5,8 @@
 /TestResult_LoggingService.log
 /main/tests/TestResult*.xml
 
+.vs/
+
 #build stuff
 obj/
 /main/build/bin

@@ -5,6 +5,7 @@
   <PropertyGroup>
     <ReferencesVSEditorCopyToOutput>true</ReferencesVSEditorCopyToOutput>
     <ReferencesRoslynCopyToOutput>true</ReferencesRoslynCopyToOutput>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <Import Project="$(ReferencesRoslyn)" />
   <Import Project="$(ReferencesVSEditor)" />
@@ -19,7 +20,7 @@
     <ConfigureScriptExe>$(MSBuildProjectDirectory)\..\..\..\..\scripts\configure.exe</ConfigureScriptExe>
     <FullBuildInfo>fullbuildinfo</FullBuildInfo>
     <MonoLauncher Condition=" '$(VisualStudioVersion)' == '' ">mono </MonoLauncher>
-    <TargetFrameworkVersion>$(MDFrameworkVersion)</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <OutputPath>..\..\..\build\bin\</OutputPath>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
@@ -176,13 +177,13 @@
     <Reference Include="Microsoft.Build.MSBuildLocator">
       <HintPath>..\..\..\packages\Microsoft.Build.MSBuildLocator.1.0.1-preview-g6cd9a57801\lib\net46\Microsoft.Build.MSBuildLocator.dll</HintPath>
     </Reference>
-	<Reference Include="System.Buffers">
+    <Reference Include="System.Buffers">
       <HintPath>..\..\..\packages\System.Buffers.4.4.0\lib\netstandard2.0\System.Buffers.dll</HintPath>
     </Reference>
     <Reference Include="System.Numerics.Vectors">
       <HintPath>..\..\..\packages\System.Numerics.Vectors.4.4.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
     </Reference>
-	<Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics" />
     <Reference Include="System.Runtime.CompilerServices.Unsafe">
       <HintPath>..\..\..\packages\System.Runtime.CompilerServices.Unsafe.4.5.0\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
@@ -706,8 +707,12 @@
     <Compile Include="MonoDevelop.Projects.MSBuild\FileUtilities.cs" />
     <Compile Include="MonoDevelop.Projects\ProgressEvent.cs" />
     <Compile Include="MonoDevelop.Core.Setup\UpdateChannel.cs" />
-    <Compile Include="MonoDevelop.FSW\OSX\FileSystemWatcher.cs" />
-    <Compile Include="MonoDevelop.FSW\OSX\FileSystemWatcher.OSX.cs" />
+    <Compile Include="MonoDevelop.FSW\OSX\FileSystemWatcher.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="MonoDevelop.FSW\OSX\FileSystemWatcher.OSX.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="MonoDevelop.FSW\OSX\Interop.CoreFoundation.cs" />
     <Compile Include="MonoDevelop.FSW\OSX\Interop.Error.cs" />
     <Compile Include="MonoDevelop.FSW\OSX\Interop.EventStream.cs" />
@@ -724,8 +729,12 @@
     <Compile Include="MonoDevelop.FSW\OSX\SafeCreateHandle.OSX.cs" />
     <Compile Include="MonoDevelop.FSW\OSX\SafeEventStreamHandle.OSX.cs" />
     <Compile Include="MonoDevelop.FSW\OSX\SR.cs" />
-    <Compile Include="MonoDevelop.FSW\FileSystemWatcher.cs" />
-    <Compile Include="MonoDevelop.FSW\Mono\FileSystemWatcher.cs" />
+    <Compile Include="MonoDevelop.FSW\FileSystemWatcher.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="MonoDevelop.FSW\Mono\FileSystemWatcher.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="MonoDevelop.Core\StringBuilderCache.cs" />
     <Compile Include="MonoDevelop.Core\ObjectPool.cs" />
     <Compile Include="MonoDevelop.Core\SharedPools.cs" />
@@ -781,10 +790,7 @@
     <InternalsVisibleTo Include="MonoDevelop.Core.Tests" />
     <InternalsVisibleTo Include="MonoDevelop.Ide.Tests" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="MonoDevelop.Utilities\" />
-    <Folder Include="MonoDevelop.Core.FeatureConfiguration\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Target Name="BeforeBuild" Inputs="BuildVariables.cs.in; $(MSBuildProjectDirectory)\..\..\..\..\version.config" Outputs="BuildVariables.cs" Condition="Exists('$(MSBuildProjectDirectory)\..\..\..\..\version.config')">
     <MakeDir Directories="$(FullBuildInfo)" />
