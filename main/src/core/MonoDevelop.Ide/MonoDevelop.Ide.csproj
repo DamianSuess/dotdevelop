@@ -81,17 +81,7 @@
     <Reference Include="PresentationFramework" />
     <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
-  <ItemGroup Condition=" '$(Configuration)' == 'DebugMac' Or '$(Configuration)' == 'ReleaseMac' ">
-    <ProjectReference Include="..\..\..\external\xwt\Xwt.XamMac\Xwt.XamMac.csproj">
-      <Project>{B7C1673E-5124-4BE5-8D21-EC8B12F85B6B}</Project>
-      <Name>Xwt.XamMac</Name>
-    </ProjectReference>
-    <Reference Include="Xamarin.Mac">
-      <HintPath>..\..\..\external\Xamarin.Mac.dll</HintPath>
-    </Reference>
-    <IncludeCopyLocal Include="Xamarin.Mac.dll" />
-    <IncludeCopyLocal Include="Xwt.XamMac.dll" />
-  </ItemGroup>
+  <Import Project="MonoDevelop.Ide.Mac.props" Condition=" '$(Configuration)' == 'DebugMac' Or '$(Configuration)' == 'ReleaseMac' " />
   <ItemGroup>
     <ProjectReference Include="..\MonoDevelop.Core\MonoDevelop.Core.csproj">
       <Project>{7525BB88-6142-4A26-93B9-A30C6983390A}</Project>
@@ -127,20 +117,6 @@
     <ProjectReference Include="..\..\..\external\nrefactory\ICSharpCode.NRefactory.Cecil\ICSharpCode.NRefactory.Cecil.csproj">
       <Project>{2B8F4F83-C2B3-4E84-A27B-8DEE1BE0E006}</Project>
       <Name>ICSharpCode.NRefactory.Cecil</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup Condition="$(HaveGtkSharp)">
-    <ProjectReference Include="..\MonoDevelop.GtkExtensions\MonoDevelop.GtkExtensions.csproj">
-      <Project>{288994D1-C7E1-4740-99AB-A52B572EBA8A}</Project>
-      <Name>MonoDevelop.GtkExtensions</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\external\xwt\Xwt.GtkSharp\Xwt.GtkSharp.csproj">
-      <Project>{8F0B736F-8353-4A6C-B471-192D826BDD81}</Project>
-      <Name>Xwt.GtkSharp</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\external\mono-addins\Mono.Addins.GuiGtk3\Mono.Addins.GuiGtk3.csproj">
-      <Project>{410A7DC9-E7DA-43E6-B592-93E2A344B660}</Project>
-      <Name>Mono.Addins.GuiGtk3</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup Condition="!$(HaveGtkSharp)">

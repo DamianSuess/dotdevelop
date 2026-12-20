@@ -1,0 +1,13 @@
+<Project>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\external\xwt\Xwt.XamMac\Xwt.XamMac.csproj">
+      <Project>{B7C1673E-5124-4BE5-8D21-EC8B12F85B6B}</Project>
+      <Name>Xwt.XamMac</Name>
+    </ProjectReference>
+    <Reference Include="Xamarin.Mac">
+      <HintPath>..\..\..\external\Xamarin.Mac.dll</HintPath>
+    </Reference>
+    <IncludeCopyLocal Include="Xamarin.Mac.dll" />
+    <IncludeCopyLocal Include="Xwt.XamMac.dll" />
+  </ItemGroup>
+</Project>

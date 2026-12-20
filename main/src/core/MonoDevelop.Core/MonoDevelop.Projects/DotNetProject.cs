@@ -1644,7 +1644,7 @@ namespace MonoDevelop.Projects
 				List<FilePath> col = new List<FilePath> ();
 				foreach (ProjectReference pref in References) {
 					if (pref.ReferenceType == ReferenceType.Assembly) {
-						foreach (var f in pref.GetReferencedFileNames (DefaultConfiguration.Selector))
+						foreach (var f in pref.GetReferencedFileNames (DefaultConfiguration?.Selector))
 							col.Add (f);
 					}
 				}

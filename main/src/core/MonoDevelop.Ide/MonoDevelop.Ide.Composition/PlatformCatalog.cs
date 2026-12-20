@@ -41,7 +41,7 @@ namespace Microsoft.VisualStudio.Platform
         internal ITextDocumentFactoryService TextDocumentFactoryService { get; private set; }
 
 	// oe REVERTED...
-	[Import]
+	[Import("MonoDevelop.TextEditorFactory")]
 	internal ITextEditorFactoryService TextEditorFactoryService { get; private set; }
 
 	// oe REVERTED...

@@ -125,12 +125,12 @@ type FSharpMemberCompletionData(name, icon, symbol:FSharpSymbolUse, overloads:FS
             true
         | _ -> false
 
-    type SimpleCategory(text) =
+type SimpleCategory(text) =
         inherit CompletionCategory(text, null)
         override x.CompareTo other =
             if other = null then -1 else x.DisplayText.CompareTo other.DisplayText
 
-    type Category(text, s:FSharpSymbol) =
+type Category(text, s:FSharpSymbol) =
         inherit CompletionCategory(text, null)
 
         let ancestry (e: FSharpEntity) =

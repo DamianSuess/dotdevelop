@@ -33,6 +33,7 @@
     <Reference Include="System" />
     <Reference Include="System.Runtime.Remoting" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
     <Reference Include="Microsoft.Build">
       <HintPath>$(MSBuild_OSS_BinDir)Microsoft.Build.dll</HintPath>
       <Private>False</Private>
@@ -65,6 +66,7 @@
     <Compile Include="AssemblyInfo.cs" />
     <Compile Include="MonoDevelop.Projects.MSBuild\MSBuildLoggerAdapter.cs" />
     <Compile Include="MonoDevelop.Projects.MSBuild\Main.cs" />
+    <Compile Include="..\MonoDevelop.Core\MonoDevelop.Projects.MSBuild\MSBuildAssemblyResolver.cs" Link="MonoDevelop.Projects.MSBuild\MSBuildAssemblyResolver.cs" />
     <Compile Include="MonoDevelop.Projects.MSBuild\BuildEngine.Shared.cs" />
     <Compile Include="MonoDevelop.Projects.MSBuild\LoggerAdapter.cs" />
     <Compile Include="MonoDevelop.Projects.MSBuild\RemoteBuildEngineMessages.cs" />

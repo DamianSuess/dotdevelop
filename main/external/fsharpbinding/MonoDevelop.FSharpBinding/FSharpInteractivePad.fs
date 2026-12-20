@@ -565,7 +565,7 @@ type FSharpFsiEditorCompletion() =
     [<CommandHandler ("MonoDevelop.Ide.Commands.ViewCommands.ZoomReset")>]
     member x.ZoomReset() = x.Editor.GetContent<IZoomable>().ZoomReset()
 
-  type InteractiveCommand(command) =
+type InteractiveCommand(command) =
     inherit CommandHandler()
 
     override x.Run() =
@@ -573,29 +573,29 @@ type FSharpFsiEditorCompletion() =
         |> Option.iter (fun fsi -> command fsi
                                    FSharpInteractivePad.BringToFront(false))
 
-  type FSharpFileInteractiveCommand(command) =
+type FSharpFileInteractiveCommand(command) =
     inherit InteractiveCommand(command)
 
     override x.Update(info:CommandInfo) =
         info.Enabled <- true
         info.Visible <- FileService.isInsideFSharpFile()
 
-  type ShowFSharpInteractive() =
+type ShowFSharpInteractive() =
       inherit InteractiveCommand(ignore)
       override x.Update(info:CommandInfo) =
           info.Enabled <- true
           info.Visible <- true
 
-  type SendSelection() =
+type SendSelection() =
       inherit FSharpFileInteractiveCommand(fun fsi -> fsi.SendSelection())
 
-  type SendLine() =
+type SendLine() =
       inherit FSharpFileInteractiveCommand(fun fsi -> fsi.SendLine())
 
-  type SendFile() =
+type SendFile() =
       inherit FSharpFileInteractiveCommand(fun fsi -> fsi.SendFile())
 
-  type SendReferences() =
+type SendReferences() =
       inherit CommandHandler()
       override x.Run() =
           async {
@@ -605,8 +605,8 @@ type FSharpFsiEditorCompletion() =
                                          FSharpInteractivePad.BringToFront(false))
           } |> Async.StartImmediate
 
-  type RestartFsi() =
+type RestartFsi() =
       inherit InteractiveCommand(fun fsi -> fsi.RestartFsi())
 
-  type ClearFsi() =
+type ClearFsi() =
       inherit InteractiveCommand(fun fsi -> fsi.ClearFsi())

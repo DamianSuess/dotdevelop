@@ -40,8 +40,10 @@ namespace NuGet.CommandLine
 			using (var resultsPath = new TempFile (".output.dg")) {
 				var properties = CreateMSBuildProperties (solution, configuration, resultsPath);
 
-				FilePath msbuildBinDirectory = MSBuildProcessService.GetMSBuildBinDirectory ();
-				string restoreTargetPath = msbuildBinDirectory.Combine ("NuGet.targets");
+				// Newer Visual Studio installations keep NuGet outside the MSBuild bin directory.
+				var restoreTargetPath = MSBuildProcessService.GetMSBuildBinDirectory ().Combine ("NuGet.targets");
+				if (!File.Exists (restoreTargetPath) && Platform.IsWindows)
+					restoreTargetPath = restoreTargetPath.ParentDirectory.Combine ("..", "..", "..", "Common7", "IDE", "CommonExtensions", "Microsoft", "NuGet", "NuGet.targets").FullPath;
 
 				XDocument inputTargetXML = GetRestoreInputFile (restoreTargetPath, properties, projects);
 				inputTargetXML.Save (inputTargetPath);

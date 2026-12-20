@@ -77,6 +77,7 @@
 			-->
 			<Analyzer Remove="@(Analyzer->WithMetadataValue('Filename', 'Microsoft.VisualStudio.Threading.Analyzers.CodeFixes'))" />
 			<Analyzer Remove="@(Analyzer->WithMetadataValue('Filename', 'Microsoft.VisualStudio.Threading.Analyzers'))" />
+			<Analyzer Remove="@(Analyzer->WithMetadataValue('Filename', 'Microsoft.VisualStudio.Threading.Analyzers.CSharp'))" />
 			<Analyzer Remove="@(Analyzer->WithMetadataValue('Filename', 'Microsoft.VisualStudio.Threading.Analyzers.resources'))" />
 			<!-- thes analyzers are pulled in by Roslyn but aren't particularly relevant and have some internal errors -->
 			<Analyzer Remove="@(Analyzer->WithMetadataValue('Filename', 'Microsoft.CodeAnalysis.CSharp.Analyzers'))" />
@@ -85,7 +86,7 @@
 	</Target>
 
 	<ItemGroup Condition="$(MSBuildProjectName) != 'MonoDevelop.Core'">
-		<Reference Include="$(NuGetPackageRoot)microsoft.visualstudio.composition/$(NuGetVersionVSComposition)/lib/net45/Microsoft.VisualStudio.Composition.dll">
+		<Reference Include="$(NuGetPackageRoot)microsoft.visualstudio.composition/$(NuGetVersionVSComposition)/lib/net472/Microsoft.VisualStudio.Composition.dll">
 			<Private>false</Private>
 			<NuGetPackageId>Microsoft.VisualStudio.Composition</NuGetPackageId>
 		</Reference>

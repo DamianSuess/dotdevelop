@@ -6,7 +6,7 @@ using Mono.Addins.Description;
 [assembly:Addin ("Gettext",
 	Namespace = "MonoDevelop",
 	Version = MonoDevelop.BuildInfo.Version,
-	EnabledByDefault = false,
+	EnabledByDefault = true,
 	Category = "IDE extensions")]
 
 [assembly:AddinName ("Gettext Translations Support")]
