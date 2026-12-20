@@ -140,3 +140,65 @@ entry.md-search-input placeholder { color: @md_placeholder; }
 #wizard_dialog #useGitCheckBox, #wizard_dialog #createGitIgnoreFileCheckBox {
   margin: 1px 0 1px 3px;
 }
+
+.md-dock treeview.view {
+  -GtkTreeView-vertical-separator: 4;
+  -GtkTreeView-expander-size: 10;
+}
+treeview.view.md-browser:not(:selected) { background-color: @md_browser; }
+.md-dock treeview header button {
+  background-color: @md_header;
+  font-weight: normal;
+  min-height: 28px;
+  border-width: 0 1px 1px 0;
+  padding: 0 4px;
+}
+.md-dock scrollbar, .md-dock scrollbar trough {
+  background-color: @theme_base_color;
+  border: none;
+}
+.md-dock scrolledwindow junction { background: @theme_base_color; }
+.md-dock.md-browser scrolledwindow junction,
+.md-dock.md-browser scrollbar,
+.md-dock.md-browser scrollbar trough {
+  background-image: none;
+  background-color: @md_browser;
+}
+.md-dock scrollbar slider {
+  background-color: @md_thumb;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  min-width: 14px;
+  min-height: 14px;
+}
+.md-dock-toolbar button { min-width: 16px; min-height: 16px; }
+.md-dock-toolbar button:checked { background-color: @md_dock_active; border-color: @md_dock_border; }
+.md-dock scrollbar {
+  -GtkScrollbar-has-backward-stepper: true;
+  -GtkScrollbar-has-forward-stepper: true;
+  -GtkRange-stepper-size: 14;
+}
+.md-dock scrollbar button {
+  min-height: 14px;
+  min-width: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  -gtk-icon-transform: scale(0.7);
+}
+.md-dock scrollbar button:disabled { color: @md_stepper_disabled; }
+.md-dock scrollbar slider:hover { background-color: @md_thumb_hover; }
+.md-dock scrolledwindow undershoot, .md-dock scrolledwindow overshoot {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+.md-error-list > separator { min-width: 5px; background: @theme_bg_color; }
+.md-error-list treeview.view check {
+  min-width: 11px;
+  min-height: 11px;
+  border: 1px solid @theme_text_color;
+  border-radius: 0;
+  padding: 0;
+}

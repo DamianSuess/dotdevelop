@@ -229,14 +229,13 @@ namespace MonoDevelop.Components.Docking
 
 		protected override bool OnDrawn (Context ctx)
 		{
-			var alloc = Allocation;
+			var alloc = new Gdk.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
 			ctx.Save ();
-			ctx.Rectangle (alloc.X, alloc.Y, alloc.X + alloc.Width, alloc.Y + alloc.Height);
+			ctx.Rectangle (0, 0, alloc.Width, alloc.Height);
 			ctx.SetSourceColor (Styles.DockBarBackground.ToCairoColor ());
 			ctx.Fill ();
 
-			if (Child != null)
-				Child.Draw (ctx);
+			base.OnDrawn (ctx);
 
 			ctx.Restore ();
 
@@ -256,7 +255,7 @@ namespace MonoDevelop.Components.Docking
 					ctx.RelLineTo (0, Allocation.Height);
 					break;
 				case PositionType.Top:
-					ctx.MoveTo (alloc.X, alloc.Y + alloc.Height + 0.5);
+					ctx.MoveTo (alloc.X, alloc.Y + alloc.Height - 0.5);
 					ctx.RelLineTo (Allocation.Width, 0);
 					break;
 				case PositionType.Bottom:

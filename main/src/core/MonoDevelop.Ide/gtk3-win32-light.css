@@ -21,3 +21,11 @@
 @define-color md_combo_border #b8b8b8;
 @define-color md_search_border #999;
 @define-color md_placeholder #7f7f7f;
+@define-color md_browser #ebedf0;
+@define-color md_header #f2f2f2;
+@define-color md_thumb #cdcdcd;
+@define-color md_editor_thumb #ccc;
+@define-color md_dock_active @md_active;
+@define-color md_dock_border @md_focus;
+@define-color md_thumb_hover #a6a6a6;
+@define-color md_stepper_disabled #a6a6a7;

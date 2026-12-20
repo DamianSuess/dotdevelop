@@ -49,3 +49,11 @@ scrollbar slider { background-color: @md_border; }
 scrollbar slider:hover { background-color: @md_dim; }
 scrolledwindow.frame { border-color: @md_border; }
 menu menuitem { padding-right: 8px; }
+@define-color md_browser #484b55;
+@define-color md_header #323232;
+@define-color md_thumb #d7d7d7;
+@define-color md_editor_thumb #d7d7d7;
+@define-color md_dock_active #303030;
+@define-color md_dock_border #222;
+@define-color md_thumb_hover #aaa;
+@define-color md_stepper_disabled #808182;

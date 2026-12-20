@@ -88,25 +88,6 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			}
 		}
 
-		Cairo.Color win81Slider;
-		Cairo.Color win81SliderPrelight;
-		int win81ScrollbarWidth;
-
-		protected override void OnStyleSet (Style previous_style)
-		{
-			base.OnStyleSet (previous_style);
-			// if (Core.Platform.IsWindows) {
-			// 	using (var scrollstyle = Rc.GetStyleByPaths (Settings, null, null, VScrollbar.GType)) {
-			// 		var scrl = new VScrollbar (null);
-			// 		scrl.Style = scrollstyle;
-			// 		win81Slider = scrollstyle.Background (StateType.Normal).ToCairoColor ();
-			// 		win81SliderPrelight = scrollstyle.Background (StateType.Prelight).ToCairoColor ();
-			// 		win81ScrollbarWidth = (int)scrl.StyleGetProperty ("slider-width");
-			// 		scrl.Destroy ();
-			// 	}
-			// }
-		}
-
 		readonly int barPadding = MonoDevelop.Core.Platform.IsWindows ? 1 : 3;
 
 		readonly QuickTaskStrip parentStrip;
@@ -688,7 +669,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		protected override void OnGetPreferredWidth (out int minimum_width, out int natural_width)
 		{
 			base.OnGetPreferredWidth (out minimum_width, out natural_width);
-			minimum_width = natural_width = MonoDevelop.Core.Platform.IsWindows ? win81ScrollbarWidth : 15;
+			minimum_width = natural_width = MonoDevelop.Core.Platform.IsWindows ? 14 : 15;
 		}
 
 		double LineToY (int logicalLine)
@@ -880,7 +861,10 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 
 			Cairo.Color c;
 			if (MonoDevelop.Core.Platform.IsWindows) {
-				c = prelight ? win81SliderPrelight : win81Slider;
+				if (StyleContext.LookupColor (prelight ? "md_thumb_hover" : "md_editor_thumb", out var color))
+					c = new Cairo.Color (color.Red, color.Green, color.Blue, color.Alpha);
+				else
+					c = MonoDevelop.Ide.Gui.Styles.BaseIconColor.ToCairoColor ();
 				//compute new color such that it will produce same color when blended with bg
 				c = AddAlpha (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background), c, 0.5d);
 			} else {

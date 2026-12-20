@@ -199,6 +199,24 @@ namespace MonoDevelop.Components.DockNotebook
 			NextButton.Accessible.Description = Core.GettextCatalog.GetString ("Switch to next document");
 
 			DropDownButton = new MenuButton ();
+			if (Core.Platform.IsWindows) {
+				// Match the small filled arrow used by the Windows GTK2 document list.
+				DropDownButton.ArrowType = null;
+				var arrow = new DrawingArea { WidthRequest = 15, HeightRequest = 15 };
+				arrow.Accessible.Role = Atk.Role.Filler;
+				arrow.Drawn += (sender, args) => {
+					var ctx = args.Cr;
+					double x = arrow.AllocatedWidth / 2;
+					double y = arrow.AllocatedHeight / 2;
+					ctx.MoveTo (x - 3, y - 2);
+					ctx.RelLineTo (7, 0);
+					ctx.RelLineTo (-3.5, 5.5);
+					ctx.ClosePath ();
+					ctx.SetSourceColor (Styles.BaseIconColor.ToCairoColor ());
+					ctx.Fill ();
+				};
+				((HBox)DropDownButton.Child).PackEnd (arrow, false, false, 0);
+			}
 			DropDownButton.TooltipText = Core.GettextCatalog.GetString ("Document List");
 			DropDownButton.Relief = ReliefStyle.None;
 			DropDownButton.CanDefault = false;
@@ -1099,7 +1117,7 @@ namespace MonoDevelop.Components.DockNotebook
 				if (active) {
 					int tmp = x;
 					drawActive = c => DrawTab (c, tab, Allocation, new Gdk.Rectangle (tmp, y, width, Allocation.Height), true, true, draggingTab, CreateTabLayout (tab, true), focused);
-					tab.Allocation = new Gdk.Rectangle (tmp, Allocation.Y, width, Allocation.Height);
+					tab.Allocation = new Gdk.Rectangle (tmp, y, width, Allocation.Height);
 				} else {
 					int tmp = x;
 					bool highlighted = tab == highlightedTab;
@@ -1109,7 +1127,7 @@ namespace MonoDevelop.Components.DockNotebook
 					}
 
 					drawCommands.Add (c => DrawTab (c, tab, Allocation, new Gdk.Rectangle (tmp, y, width, Allocation.Height), highlighted, false, false, CreateTabLayout (tab), focused));
-					tab.Allocation = new Gdk.Rectangle (tmp, Allocation.Y, width, Allocation.Height);
+					tab.Allocation = new Gdk.Rectangle (tmp, y, width, Allocation.Height);
 				}
 
 				if (focused) {
@@ -1136,13 +1154,14 @@ namespace MonoDevelop.Components.DockNotebook
 //				ctx.Fill ();
 //			}
 
-			ctx.Rectangle (tabStartX - LeanWidth / 2, allocation.Y, tabArea + LeanWidth, allocation.Height);
+			ctx.Save ();
+			ctx.Rectangle (tabStartX - LeanWidth / 2, y, tabArea + LeanWidth, allocation.Height);
 			ctx.Clip ();
 
 			foreach (var cmd in drawCommands)
 				cmd (ctx);
 
-			ctx.ResetClip ();
+			ctx.Restore ();
 
 			// Redraw the dragging tab here to be sure its on top. We drew it before to get the sizing correct, this should be fixed.
 			drawActive?.Invoke (ctx);
@@ -1268,10 +1287,12 @@ namespace MonoDevelop.Components.DockNotebook
 		Pango.Layout CreateSizedLayout (bool active)
 		{
 			var la = new Pango.Layout (PangoContext);
-			la.FontDescription = IdeServices.FontService.SansFont.Copy ();
-			if (!Core.Platform.IsWindows)
-				la.FontDescription.Weight = Pango.Weight.Bold;
-			la.FontDescription.AbsoluteSize = Pango.Units.FromPixels (VerticalTextSize);
+			var font = IdeServices.FontService.SansFont.Copy ();
+			if (!Core.Platform.IsWindows) {
+				font.Weight = Pango.Weight.Bold;
+				font.AbsoluteSize = Pango.Units.FromPixels (VerticalTextSize);
+			}
+			la.FontDescription = font;
 
 			return la;
 		}

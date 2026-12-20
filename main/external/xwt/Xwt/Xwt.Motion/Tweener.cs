@@ -76,7 +76,7 @@ namespace Xwt.Motion
 					timeouts.RemoveAll (t => t.Item1 == timeout.Item1);
 			}
 
-			if (!timeouts.Any ()) {
+			if (enabled && !timeouts.Any ()) {
 				enabled = false;
 				Disable ();
 			}
@@ -123,7 +123,7 @@ namespace Xwt.Motion
 		{
 			timeouts.RemoveAll (t => t.Item1 == handle);
 
-			if (!timeouts.Any ()) {
+			if (enabled && !timeouts.Any ()) {
 				enabled = false;
 				Disable ();
 			}
@@ -154,13 +154,8 @@ namespace Xwt.Motion
 			Easing = Easing.Linear;
 		}
 		
-		~Tweener ()
-		{
-			if (timer != 0)
-				Ticker.Default.Remove (timer);
-			timer = 0;
-		}
-		
+		// The ticker holds a strong reference to the callback until completion or
+		// Pause. A finalizer must never remove a GUI timer during runtime shutdown.
 		public void Start ()
 		{
 			Pause ();

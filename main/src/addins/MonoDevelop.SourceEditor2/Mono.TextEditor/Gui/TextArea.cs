@@ -994,18 +994,8 @@ namespace Mono.TextEditor
 			if (this.textEditorData.ColorStyle != null && GdkWindow != null) {
 				settingWidgetBg = true; //prevent infinite recusion
 
-				Widget parent = this;
-				while (parent != null && !(parent is ScrolledWindow)) {
-					parent = parent.Parent;
-				}
-
-				if (parent != null) {
-					
-					parent.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));
-				}
-
-				// set additionally the real parent background for gtk themes that use the content background
-				// to draw the scrollbar slider trough.
+				// Keep the scrolled window's edge indicators transparent. Applying the
+				// editor background to it also paints over the first and last lines.
 				this.Parent.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));
 
 				this.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));

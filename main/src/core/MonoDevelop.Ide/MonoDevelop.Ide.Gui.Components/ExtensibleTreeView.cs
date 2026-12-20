@@ -228,6 +228,8 @@ namespace MonoDevelop.Ide.Gui.Components
 
 			text_render = new CustomCellRendererText (this);
 			text_render.Ypad = 0;
+			if (MonoDevelop.Core.Platform.IsWindows)
+				text_render.Xpad = 4;
 			IdeApp.Preferences.CustomPadFont.Changed += CustomFontPropertyChanged;
 			text_render.EditingStarted += HandleEditingStarted;
 			text_render.Edited += HandleOnEdit;

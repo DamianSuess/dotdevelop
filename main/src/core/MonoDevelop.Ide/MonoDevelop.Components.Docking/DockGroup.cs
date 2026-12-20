@@ -843,24 +843,7 @@ namespace MonoDevelop.Components.Docking
 			}
 		}
 		
-		public void Draw (Gdk.Rectangle exposedArea, DockGroup currentHandleGrp, int currentHandleIndex)
-		{
-			if (type != DockGroupType.Tabbed) {
-				DrawSeparators (exposedArea, currentHandleGrp, currentHandleIndex, DrawSeparatorOperation.Draw, false, null);
-				foreach (DockObject it in VisibleObjects) {
-					DockGroup grp = it as DockGroup;
-					if (grp != null)
-						grp.Draw (exposedArea, currentHandleGrp, currentHandleIndex);
-				}
-			}
-		}
-		
-		public void DrawSeparators (Gdk.Rectangle exposedArea, DockGroup currentHandleGrp, int currentHandleIndex, DrawSeparatorOperation oper, List<Gdk.Rectangle> areasList)
-		{
-			DrawSeparators (exposedArea, currentHandleGrp, currentHandleIndex, oper, true, areasList);
-		}
-		
-		void DrawSeparators (Gdk.Rectangle exposedArea, DockGroup currentHandleGrp, int currentHandleIndex, DrawSeparatorOperation oper, bool drawChildrenSep, List<Gdk.Rectangle> areasList)
+		public void ForEachSeparator (Action<DockGroup, int, Gdk.Rectangle> visit)
 		{
 			if (type == DockGroupType.Tabbed || VisibleObjects.Count == 0)
 				return;
@@ -873,48 +856,24 @@ namespace MonoDevelop.Components.Docking
 			int hw = horiz ? Frame.HandleSize : Allocation.Width;
 			int hh = horiz ? Allocation.Height : Frame.HandleSize;
 
-//			Gdk.GC hgc = null;
-
-			if (areasList == null && oper == DrawSeparatorOperation.Draw) {
-//				hgc = new Gdk.GC (Frame.Container.GdkWindow);
-//				hgc.RgbFgColor = Styles.DockFrameBackground.ToGdkColor ();
-			}
-
 			for (int n=0; n<VisibleObjects.Count; n++) {
 				DockObject ob = VisibleObjects [n];
-				DockGroup grp = ob as DockGroup;
-				if (grp != null && drawChildrenSep)
-					grp.DrawSeparators (exposedArea, currentHandleGrp, currentHandleIndex, oper, areasList);
+				if (ob is DockGroup grp)
+					grp.ForEachSeparator (visit);
 				if (ob != last) {
 					if (horiz)
 						x += ob.Allocation.Width + Frame.HandlePadding;
 					else
 						y += ob.Allocation.Height + Frame.HandlePadding;
 
-					switch (oper) {
-					case DrawSeparatorOperation.CollectAreas:
-						if (Frame.ShadedSeparators)
-							areasList.Add (new Gdk.Rectangle (x, y, hw, hh));
-						break;
-					case DrawSeparatorOperation.Invalidate:
-						Frame.Container.QueueDrawArea (x, y, hw, hh);
-						break;
-					case DrawSeparatorOperation.Draw:
-//						Frame.Container.GdkWindow.DrawRectangle (hgc, true, x, y, hw, hh);
-						break;
-					case DrawSeparatorOperation.Allocate:
-						Frame.Container.AllocateSplitter (this, n, new Gdk.Rectangle (x, y, hw, hh));
-						break;
-					}
-					
+					visit (this, n, new Gdk.Rectangle (x, y, hw, hh));
+
 					if (horiz)
 						x += Frame.HandleSize + Frame.HandlePadding;
 					else
 						y += Frame.HandleSize + Frame.HandlePadding;
 				}
 			}
-//			if (hgc != null)
-//				hgc.Dispose ();
 		}
 		
 		public void ResizeItem (int index, int newSize)

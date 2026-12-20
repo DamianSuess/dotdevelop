@@ -426,11 +426,15 @@ namespace MonoDevelop.Components
 		{
 			// The filter and clear buttons share the entry's frame.
 			double inset = Platform.IsWindows ? 2 : 0;
-			double top = box.Allocation.Y - Allocation.Y - box.BorderWidth + inset;
+			bool dockSearch = Platform.IsWindows && StyleContext.HasClass ("md-dock-search");
+			double verticalInset = dockSearch ? 1 : inset;
+			double top = box.Allocation.Y - Allocation.Y - box.BorderWidth + verticalInset;
 			double width = AllocatedWidth - 2 * inset;
-			double height = box.AllocatedHeight + 2 * box.BorderWidth - 2 * inset;
+			double height = box.AllocatedHeight + 2 * box.BorderWidth - 2 * verticalInset;
 			context.Save ();
-			if (roundedShape)
+			if (dockSearch)
+				context.Rectangle (inset + 0.5, top + 0.5, width - 1, height - 1);
+			else if (roundedShape)
 				RoundBorder (context, inset + 0.5, top + 0.5, width - 1, height - 1);
 			else
 				context.RoundedRectangle (inset + 0.5, top + 0.5, width - 1, height - 1, 3);

@@ -46,7 +46,7 @@ namespace Mono.TextEditor
 {
 	[System.ComponentModel.Category("Mono.TextEditor")]
 	[System.ComponentModel.ToolboxItem(true)]
-	partial class MonoTextEditor : Container
+	partial class MonoTextEditor : Container, Gtk.IScrollableImplementor
 	{
 		readonly TextArea textArea;
 
@@ -146,22 +146,43 @@ namespace Mono.TextEditor
 
 		Adjustment hAdjustement;
 		Adjustment vAdjustement;
-//		protected override void OnSetScrollAdjustments (Adjustment hAdjustement, Adjustment vAdjustement)
-//		{
-//			UnregisterAdjustments ();
-//			this.vAdjustement = vAdjustement;
-//			this.hAdjustement = hAdjustement;
-//			base.OnSetScrollAdjustments (hAdjustement, vAdjustement);
-//			textArea.SetTextEditorScrollAdjustments (hAdjustement, vAdjustement);
-//			if (hAdjustement != null) {
-//				hAdjustement.ValueChanged += HandleAdjustmentValueChange;
-//			}
-//
-//			if (vAdjustement != null) {
-//				vAdjustement.ValueChanged += HandleAdjustmentValueChange;
-//			}
-//			OnScrollAdjustmentsSet ();
-//		}
+
+		// Let GtkScrolledWindow drive the editor directly instead of adding a viewport.
+		public Adjustment Hadjustment {
+			get => hAdjustement;
+			set => SetScrollAdjustments (value, vAdjustement);
+		}
+
+		public Adjustment Vadjustment {
+			get => vAdjustement;
+			set => SetScrollAdjustments (hAdjustement, value);
+		}
+
+		public ScrollablePolicy HscrollPolicy { get; set; }
+		public ScrollablePolicy VscrollPolicy { get; set; }
+
+		bool Gtk.IScrollableImplementor.GetBorder (out Gtk.Border border)
+		{
+			border = new Gtk.Border ();
+			return false;
+		}
+
+		void SetScrollAdjustments (Adjustment horizontal, Adjustment vertical)
+		{
+			if (horizontal == hAdjustement && vertical == vAdjustement)
+				return;
+
+			UnregisterAdjustments ();
+			hAdjustement = horizontal;
+			vAdjustement = vertical;
+			textArea?.SetTextEditorScrollAdjustments (horizontal, vertical);
+			if (horizontal == null || vertical == null)
+				return;
+
+			horizontal.ValueChanged += HandleAdjustmentValueChange;
+			vertical.ValueChanged += HandleAdjustmentValueChange;
+			OnScrollAdjustmentsSet ();
+		}
 
 		void HandleAdjustmentValueChange (object sender, EventArgs e)
 		{

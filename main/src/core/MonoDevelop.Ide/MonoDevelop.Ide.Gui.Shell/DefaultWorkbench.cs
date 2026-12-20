@@ -439,6 +439,7 @@ namespace MonoDevelop.Ide.Gui
 				cmd.Description = GettextCatalog.GetString ("Show {0}", cmd.Text);
 				IdeApp.CommandService.RegisterCommand (cmd);
 			}
+
 			padContentCollection.Add (content);
 		}
 
@@ -474,10 +475,12 @@ namespace MonoDevelop.Ide.Gui
 				Counters.PadsLoaded.Dec (1);
 				padCodons.Remove (win);
 			}
+
 			if (item != null) {
 				dock.RemoveItem (item);
 				itemToWindow.Remove (item);
 			}
+
 			padWindows.Remove (codon);
 		}
 

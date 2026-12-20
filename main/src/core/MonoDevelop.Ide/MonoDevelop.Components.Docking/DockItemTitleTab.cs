@@ -196,10 +196,10 @@ namespace MonoDevelop.Components.Docking
 			}
 
 			if (IsRealized && labelWidget?.Visible == true) {
-				//var font = IdeServices.FontService.SansFont.CopyModified (null, Pango.Weight.Bold);
-				//font.AbsoluteSize = Pango.Units.FromPixels (11);
-				//labelWidget.ModifyFont (font);
-				//labelWidget.ModifyText (StateType.Normal, (active ? visualStyle.PadTitleLabelColor.Value : visualStyle.InactivePadTitleLabelColor.Value).ToGdkColor ());
+				var font = IdeServices.FontService.SansFont.CopyModified (null, Pango.Weight.Bold);
+				font.AbsoluteSize = Pango.Units.FromPixels (11);
+				labelWidget.OverrideFont (font);
+				labelWidget.ModifyFg (StateType.Normal, (active ? visualStyle.PadTitleLabelColor.Value : visualStyle.InactivePadTitleLabelColor.Value).ToGdkColor ());
 			}
 
 			var r = WidthRequest;
@@ -695,25 +695,32 @@ namespace MonoDevelop.Components.Docking
 		
 		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
 		{
-			min_height = 0;
-			if (Child != null) {
-				Requisition req = Child.SizeRequest ();
-				if (active)
-					min_height += (int)(TabActivePadding.Top + TabActivePadding.Bottom);
-				else
-					min_height += (int)(TabPadding.Top + TabPadding.Bottom);
-			}
-			natural_height = min_height;
+			min_height = natural_height = 0;
+			if (Child == null)
+				return;
+
+			Child.GetPreferredHeight (out min_height, out natural_height);
+			// A configured title height already includes the tab artwork's padding.
+			if (visualStyle?.PadTitleHeight != null)
+				return;
+
+			var padding = active ? TabActivePadding : TabPadding;
+			int extra = (int)(padding.Top + padding.Bottom);
+			min_height += extra;
+			natural_height += extra;
 		}
 
 		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
 		{
-			min_width = 0;
-			if (Child != null) {
-				Requisition req = Child.SizeRequest ();
-				min_width += (int)(TabPadding.Left + TabPadding.Right);
-			}
-			natural_width = min_width;
+			min_width = natural_width = 0;
+			if (Child == null)
+				return;
+
+			Child.GetPreferredWidth (out min_width, out natural_width);
+			var padding = TabPadding;
+			int extra = (int)(padding.Left + padding.Right);
+			min_width += extra;
+			natural_width += extra;
 		}
 					
 		protected override void OnSizeAllocated (Gdk.Rectangle rect)
@@ -747,9 +754,8 @@ namespace MonoDevelop.Components.Docking
 			else
 				DrawNormal (cr);
 
-			if (HasFocus) {
-				var alloc = labelWidget.Allocation;
-				StyleContext.RenderFocus (cr, alloc.X, alloc.Y, alloc.Width, alloc.Height);
+			if (HasFocus && labelWidget != null && labelWidget.TranslateCoordinates (this, 0, 0, out int x, out int y)) {
+				StyleContext.RenderFocus (cr, x, y, labelWidget.AllocatedWidth, labelWidget.AllocatedHeight);
 			}
 
 			return base.OnDrawn (cr);
@@ -769,14 +775,14 @@ namespace MonoDevelop.Components.Docking
 
 			ctx.Save ();
 			if (first && last) {
-				ctx.Rectangle (Allocation.X, Allocation.Y, Allocation.Width, Allocation.Height);
+				ctx.Rectangle (0, 0, Allocation.Width, Allocation.Height);
 				ctx.SetSourceColor (VisualStyle.PadBackgroundColor.Value.ToCairoColor ());
 				ctx.Fill ();
 			} else {
 				var image = Active ? dockTabActiveBackImage : dockTabBackImage;
 				image = image.WithSize (Allocation.Width, Allocation.Height);
 
-				ctx.DrawImage (this, image, Allocation.X, Allocation.Y);
+				ctx.DrawImage (this, image, 0, 0);
 			}
 
 			ctx.Restore ();
@@ -785,8 +791,8 @@ namespace MonoDevelop.Components.Docking
 		void DrawNormal (Context ctx)
 		{
 			ctx.Save ();
-			var x = Allocation.X;
-			var y = Allocation.Y;
+			const int x = 0;
+			const int y = 0;
 
 			ctx.Rectangle (x, y + 1, Allocation.Width, Allocation.Height - 1);
 			ctx.SetSourceColor (Styles.DockBarBackground.ToCairoColor ());

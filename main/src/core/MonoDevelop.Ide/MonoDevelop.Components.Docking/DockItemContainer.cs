@@ -48,6 +48,7 @@ namespace MonoDevelop.Components.Docking
 		public DockItemContainer (DockFrame frame, DockItem item)
 		{
 			this.item = item;
+			StyleContext.AddClass ("md-dock");
 			item.LabelChanged += UpdateAccessibilityLabel;
 
 			mainBox = new VBox ();
@@ -136,6 +137,11 @@ namespace MonoDevelop.Components.Docking
 		void UpdateVisualStyle ()
 		{
 			if (VisualStyle != null) {
+				if (VisualStyle.TreeBackgroundColor == MonoDevelop.Ide.Gui.Styles.BrowserPadBackground)
+					StyleContext.AddClass ("md-browser");
+				else
+					StyleContext.RemoveClass ("md-browser");
+
 				if (widget != null)
 					SetTreeStyle (widget);
 
@@ -153,7 +159,14 @@ namespace MonoDevelop.Components.Docking
 
 		void SetTreeStyle (Gtk.Widget w)
 		{
+			if (w is Gtk.ScrolledWindow scroll && MonoDevelop.Core.Platform.IsWindows)
+				scroll.OverlayScrolling = false;
+
 			if (w is Gtk.TreeView) {
+				if (StyleContext.HasClass ("md-browser"))
+					w.StyleContext.AddClass ("md-browser");
+				else
+					w.StyleContext.RemoveClass ("md-browser");
 				if (w.IsRealized)
 					OnTreeRealized (w, null);
 				else
@@ -186,7 +199,8 @@ namespace MonoDevelop.Components.Docking
 				var col = VisualStyle.PadBackgroundColor.Value.ToCairoColor ();
 				cr.Save ();
 				cr.SetSourceColor (col);
-				cr.Rectangle (Allocation.ToCairoRect ());
+				cr.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
+				cr.Fill ();
 				cr.Restore ();
 			}
 
@@ -307,7 +321,7 @@ namespace MonoDevelop.Components.Docking
 		protected override bool OnDrawn (Context cr)
 		{
 
-			Gdk.Rectangle rect = Allocation;
+			var rect = new Gdk.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
 			
 			//Gdk.Rectangle.Right and Bottom are inconsistent
 			int right = rect.X + rect.Width, bottom = rect.Y + rect.Height;

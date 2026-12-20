@@ -534,24 +534,24 @@ namespace MonoDevelop.Components.PropertyGrid
 			layout.Dispose ();
 		}
 
-//		protected override bool OnExposeEvent (EventExpose evnt)
-//		{
-//			using (Cairo.Context ctx = CairoHelper.Create (evnt.Window)) {
-//				int dx = (int)((double)Allocation.Width * dividerPosition);
-//				ctx.LineWidth = 1;
-//				ctx.Rectangle (0, 0, Allocation.Width, Allocation.Height);
-//				ctx.SetSourceColor (Styles.PropertyPadLabelBackgroundColor.ToCairoColor ());
-//				ctx.Fill ();
-//				ctx.MoveTo (dx + 0.5, 0);
-//				ctx.RelLineTo (0, Allocation.Height);
-//				ctx.SetSourceColor (Styles.PropertyPadDividerColor.ToCairoColor ());
-//				ctx.Stroke ();
-//
-//				int y = 0;
-//				Draw (ctx, rows, dx, PropertyLeftPadding, ref y);
-//			}
-//			return base.OnExposeEvent (evnt);
-//		}
+		protected override bool OnDrawn (Cairo.Context ctx)
+		{
+			int dx = (int)(AllocatedWidth * dividerPosition);
+			ctx.Save ();
+			ctx.LineWidth = 1;
+			ctx.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
+			ctx.SetSourceColor (Styles.PropertyPadLabelBackgroundColor.ToCairoColor ());
+			ctx.Fill ();
+			ctx.MoveTo (dx + 0.5, 0);
+			ctx.RelLineTo (0, AllocatedHeight);
+			ctx.SetSourceColor (Styles.PropertyPadDividerColor.ToCairoColor ());
+			ctx.Stroke ();
+
+			int y = 0;
+			Draw (ctx, rows, dx, PropertyLeftPadding, ref y);
+			ctx.Restore ();
+			return base.OnDrawn (ctx);
+		}
 
 		void Draw (Cairo.Context ctx, List<TableRow> rowList, int dividerX, int x, ref int y)
 		{
@@ -608,14 +608,14 @@ namespace MonoDevelop.Components.PropertyGrid
 					ctx.Rectangle (0, y, dividerX, h + PropertyTopBottomPadding*2);
 					ctx.Clip ();
 					ctx.MoveTo (x, y + PropertyTopBottomPadding);
-					//ctx.SetSourceColor (Style.Text (state).ToCairoColor ());
+					ctx.SetSourceColor ((r.Enabled ? Styles.BaseForegroundColor : Styles.DimTextColor).ToCairoColor ());
 					Pango.CairoHelper.ShowLayout (ctx, layout);
 					ctx.Restore ();
 
 					if (r != currentEditorRow) {
 						var bounds = GetInactiveEditorBounds (r);
 
-//						cell.Render (GdkWindow, ctx, bounds, state);
+						cell.Render (ctx, bounds, state);
 
 						if (r.IsExpandable) {
 							var img = r.Expanded ? discloseUp : discloseDown;

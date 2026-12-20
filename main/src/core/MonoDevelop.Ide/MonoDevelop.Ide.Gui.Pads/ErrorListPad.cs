@@ -266,6 +266,7 @@ namespace MonoDevelop.Ide.Gui.Pads
 		void CreateControl ()
 		{
 			control = new HPaned ();
+			control.StyleContext.AddClass ("md-error-list");
 
 			store = new Gtk.TreeStore (typeof (Xwt.Drawing.Image), // image - type
 									   typeof (bool),       // read?
@@ -668,6 +669,8 @@ namespace MonoDevelop.Ide.Gui.Pads
 			col.SetCellDataFunc (view.TextRenderer, new Gtk.TreeCellDataFunc (LineDataFunc));
 
 			var descriptionCellRenderer = new DescriptionCellRendererText ();
+			if (MonoDevelop.Core.Platform.IsWindows)
+				descriptionCellRenderer.Xpad = 3;
 			view.RegisterRenderForFontChanges (descriptionCellRenderer);
 			var descriptionCol = view.AppendColumn (GettextCatalog.GetString ("Description"), descriptionCellRenderer);
 			descriptionCol.SetCellDataFunc (descriptionCellRenderer, new Gtk.TreeCellDataFunc (DescriptionDataFunc));

@@ -52,6 +52,8 @@ namespace MonoDevelop.Components.Docking
 		List<SplitterWidgetWrapper> splitters = new List<SplitterWidgetWrapper> ();
 
 		bool needsRelayout = true;
+		bool allocationPending;
+		bool allocationScheduled;
 
 		volatile PlaceholderWindow placeholderWindow;
 		volatile PadTitleWindow padTitleWindow;
@@ -162,6 +164,12 @@ namespace MonoDevelop.Components.Docking
 			if (this.GdkWindow != null)
 				this.GdkWindow.MoveResize (rect);
 			
+			AllocateChildren (rect);
+		}
+
+		void AllocateChildren (Gdk.Rectangle rect)
+		{
+			allocationPending = false;
 			// This container has its own window, so allocation of children
 			// is relative to 0,0
 			rect.X = rect.Y = 0;
@@ -170,7 +178,7 @@ namespace MonoDevelop.Components.Docking
 			layout.SizeAllocate (rect);
 
 			usedSplitters = 0;
-			layout.DrawSeparators (Gdk.Rectangle.Zero, null, 0, DrawSeparatorOperation.Allocate, null);
+			layout.ForEachSeparator (AllocateSplitter);
 		}
 
 		int usedSplitters;
@@ -211,9 +219,12 @@ namespace MonoDevelop.Components.Docking
 		protected override bool OnDrawn (Context cr)
 		{
 			bool res = base.OnDrawn (cr);
-			var area = Allocation;
 			if (layout != null) {
-				layout.Draw (area, null, 0);
+				cr.Save ();
+				cr.SetSourceColor (Styles.DockFrameBackground.ToCairoColor ());
+				layout.ForEachSeparator ((group, index, rect) => cr.Rectangle (rect.X, rect.Y, rect.Width, rect.Height));
+				cr.Fill ();
+				cr.Restore ();
 			}
 			return res;
 		}
@@ -247,7 +258,23 @@ namespace MonoDevelop.Components.Docking
 				layout.AddRemoveWidgets ();
 
 			needsRelayout = true;
+			allocationPending = true;
 			QueueResize ();
+
+			// GTK3 may keep the same allocation when docking changes only the children.
+			// Give normal size allocation the first chance to lay them out.
+			if (!IsMapped || allocationScheduled)
+				return;
+
+			allocationScheduled = true;
+			GLib.Idle.Add (() => {
+				allocationScheduled = false;
+				if (allocationPending && layout != null && IsMapped) {
+					AllocateChildren (Allocation);
+					QueueDraw ();
+				}
+				return false;
+			});
 		}
 
 		public void ReloadStyles ()
@@ -605,13 +632,5 @@ namespace MonoDevelop.Components.Docking
 				return base.OnMotionNotifyEvent (e);
 			}
 		}
-	}
-
-	enum DrawSeparatorOperation
-	{
-		Draw,
-		Invalidate,
-		Allocate,
-		CollectAreas
 	}
 }
