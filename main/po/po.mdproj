@@ -133,5 +133,8 @@
     <GettextTranslation Include="zh_TW.po" />
     <GettextTranslation Include="ko.po" />
   </ItemGroup>
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
+    <PackageReference Include="Gettext.Tools" Version="1.0.0" GeneratePathProperty="true" PrivateAssets="all" />
+  </ItemGroup>
   <Import Project="Gettext.targets" />
 </Project>
