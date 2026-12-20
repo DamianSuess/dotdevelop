@@ -172,7 +172,7 @@ namespace MonoDevelop.Projects.MSBuild
 			typeofIntrinsicFunctions = microsoftBuild.GetType ("Microsoft.Build.Evaluation.IntrinsicFunctions");
 
 			cachedIntrinsicFunctions = typeofIntrinsicFunctions
-					.GetMethods (BindingFlags.NonPublic | BindingFlags.IgnoreCase | BindingFlags.Static)
+				.GetMethods (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.IgnoreCase | BindingFlags.Static)
 					.ToLookup (x => x.Name)
 					.ToDictionary (x => x.Key, x => x.ToArray (), StringComparer.OrdinalIgnoreCase);
 

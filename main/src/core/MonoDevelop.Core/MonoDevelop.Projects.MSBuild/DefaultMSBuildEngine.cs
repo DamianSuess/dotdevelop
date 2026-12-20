@@ -1121,6 +1121,7 @@ namespace MonoDevelop.Projects.MSBuild
 				if (propertyStart == -1)
 					return;
 				
+				var importedFiles = new HashSet<string> (files ?? Array.Empty<string> (), FilePath.PathComparer);
 				var importSearchPaths = context.GetProjectImportSearchPaths ();
 				for (int i = 0; i < importSearchPaths.Count; ++i) {
 					var prop = importSearchPaths [i];
@@ -1131,8 +1132,10 @@ namespace MonoDevelop.Projects.MSBuild
 
 					files = GetImportFiles (project, context, import, prop.Property, prop.Path, out resolvedSdksPath, out keepSearching);
 					if (files != null) {
-						foreach (var f in files)
-							ImportFile (project, context, import, f, resolvedSdksPath);
+						foreach (var f in files) {
+							if (importedFiles.Add (f))
+								ImportFile (project, context, import, f, resolvedSdksPath);
+						}
 					}
 					if (!keepSearching)
 						break;
@@ -1154,6 +1157,10 @@ namespace MonoDevelop.Projects.MSBuild
 			resolvedSdksPath = null;
 			var projectPath = context.EvaluateString (import.Project);
 			project.Imports [import] = projectPath;
+			if (string.IsNullOrEmpty (projectPath)) {
+				keepSearching = true;
+				return null;
+			}
 
 			string basePath;
 			if (!string.IsNullOrEmpty (import.Sdk) && SdkReference.TryParse (import.Sdk, out var sdkRef)) {
@@ -1174,26 +1181,35 @@ namespace MonoDevelop.Projects.MSBuild
 				return null;
 			}
 
-			string path = MSBuildProjectService.FromMSBuildPath (basePath, projectPath);
+			var matches = new List<string> ();
+			keepSearching = false;
+			// Split before unescaping so that an escaped semicolon remains part of its filename.
+			foreach (var entry in projectPath.Split (';')) {
+				var importPath = entry.Trim ();
+				if (importPath.Length == 0)
+					continue;
 
-			var fileName = Path.GetFileName (path);
+				var path = MSBuildProjectService.FromMSBuildPath (basePath, importPath);
+				var fileName = Path.GetFileName (path);
 
-			if (fileName.IndexOfAny (wildcards) == -1) {
-				// Not a wildcard. Keep searching if the file doesn't exist.
-				var result = File.Exists (path) ? new [] { path } : null;
-				keepSearching = result == null;
-				return result;
+				if (fileName.IndexOfAny (wildcards) == -1) {
+					if (File.Exists (path))
+						matches.Add (path);
+					else
+						keepSearching = true;
+				} else {
+					// Search every fallback directory for wildcard imports.
+					keepSearching = true;
+					var directory = Path.GetDirectoryName (path);
+					if (Directory.Exists (directory)) {
+						var files = Directory.GetFiles (directory, fileName);
+						Array.Sort (files);
+						matches.AddRange (files);
+					}
+				}
 			}
-			else {
-				// Wildcard import. Always keep searching since we want to import all files that match from all search paths.
-				keepSearching = true;
-				path = Path.GetDirectoryName (path);
-				if (!Directory.Exists (path))
-					return null;
-				var files = Directory.GetFiles (path, fileName);
-				Array.Sort (files);
-				return files;
-			}
+
+			return matches.Count == 0 ? null : matches.Distinct (FilePath.PathComparer).ToArray ();
 		}
 
 		void ImportFile (ProjectInfo project, MSBuildEvaluationContext context, MSBuildImport import, string file, string resolvedSdksPath)
