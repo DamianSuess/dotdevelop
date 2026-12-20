@@ -1,10 +1,3 @@
-[submodule "main/external/debugger-libs"]
-	path = main/external/debugger-libs
-	url = https://github.com/dotdevelop/debugger-libs.git
-	branch = master
-[submodule "main/external/guiunit"]
-	path = main/external/guiunit
-	url = https://github.com/dotdevelop/guiunit.git
 [submodule "main/external/macdoc"]
 	path = main/external/macdoc
 	url = https://github.com/dotdevelop/macdoc
@@ -18,24 +11,13 @@
 [submodule "main/external/mono-tools"]
 	path = main/external/mono-tools
 	url = https://github.com/dotdevelop/mono-tools.git
-[submodule "main/external/nrefactory"]
-	path = main/external/nrefactory
-	url = https://github.com/dotdevelop/NRefactory.git
 [submodule "main/external/sharpsvn-binary"]
 	path = main/external/sharpsvn-binary
 	url = https://github.com/dotdevelop/sharpsvn-binary.git
-[submodule "main/external/xwt"]
-	path = main/external/xwt
-	url = https://github.com/dotdevelop/xwt
-	branch = dotdevelop
 [submodule "main/external/Xamarin.PropertyEditing"]
 	path = main/external/Xamarin.PropertyEditing
 	url = https://github.com/dotdevelop/Xamarin.PropertyEditing
 	branch = master
-[submodule "main/external/vs-editor-api"]
-	path = main/external/vs-editor-api
-	url = https://github.com/dotdevelop/vs-editor-api.git
-    branch = dotdevelop_oe_8.1.5
 [submodule "main/external/Monodevelop.Netcoredbg"]
 	path = main/external/Monodevelop.Netcoredbg
 	url = https://github.com/dotdevelop/monodevelop.netcoredbg.git

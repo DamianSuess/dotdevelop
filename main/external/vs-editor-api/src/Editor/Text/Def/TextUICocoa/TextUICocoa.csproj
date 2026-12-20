@@ -1,0 +1,18 @@
+<Project Sdk="Xamarin.Mac.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Microsoft.VisualStudio.Text.UI.Cocoa</AssemblyName>
+    <TargetFramework>$(TargetFramework)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TextData\TextData.csproj" />
+    <ProjectReference Include="..\TextUiCommon\TextUICommon.csproj" />
+    <ProjectReference Include="..\TextUI\TextUI.csproj" />
+    <ProjectReference Include="..\TextUIWpf\TextUIWpf.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Composition" />
+  </ItemGroup>
+</Project>
