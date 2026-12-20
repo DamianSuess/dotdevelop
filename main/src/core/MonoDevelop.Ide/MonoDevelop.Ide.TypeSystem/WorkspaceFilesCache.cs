@@ -76,6 +76,8 @@ namespace MonoDevelop.Ide.TypeSystem
 			var serializer = new JsonSerializer ();
 			foreach (var project in sol.GetAllProjects ()) {
 				var config = solConfig.GetMappedConfiguration (project);
+				if (string.IsNullOrEmpty (config))
+					continue;
 
 				var projectFilePath = project.FileName;
 				string cacheFilePath = null;

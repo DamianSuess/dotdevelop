@@ -1,4 +1,7 @@
-<Project Sdk="Xamarin.Mac.Sdk">
+<Project>
+  <!-- Visual Studio evaluates this Mac-only project during solution restore on Windows. -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" Condition="'$(OS)' == 'Windows_NT'" />
+  <Import Project="Sdk.props" Sdk="Xamarin.Mac.Sdk" Condition="'$(OS)' != 'Windows_NT'" />
   <PropertyGroup>
     <AssemblyName>Microsoft.VisualStudio.Text.UI.Cocoa</AssemblyName>
     <TargetFramework>$(TargetFramework)</TargetFramework>
@@ -15,4 +18,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.Composition" />
   </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" Condition="'$(OS)' == 'Windows_NT'" />
+  <Import Project="Sdk.targets" Sdk="Xamarin.Mac.Sdk" Condition="'$(OS)' != 'Windows_NT'" />
 </Project>

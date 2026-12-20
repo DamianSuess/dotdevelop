@@ -108,7 +108,7 @@
     <!-- remove this as it conflicts with the one in mscorlib. mono bug? -->
     <PackageReference Include="System.Runtime.InteropServices.RuntimeInformation" Version="4.3.0" ExcludeAssets="all" />
     <!-- update this to a version that doesn't crash -->
-    <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="16.3.52" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="17.4.27" ExcludeAssets="all" />
     <PackageReference Include="Microsoft.Extensions.ObjectPool" Version="8.0.0" PrivateAssets="runtime" />
   </ItemGroup>
   <ItemGroup>
@@ -183,6 +183,7 @@
     <IncludeCopyLocal Include="SQLitePCLRaw.batteries_e_sqlite3.dll" />
     <IncludeCopyLocal Include="SQLitePCLRaw.batteries_v2.dll" />
     <IncludeCopyLocal Include="SQLitePCLRaw.core.dll" />
+    <IncludeCopyLocal Include="SQLitePCLRaw.provider.dynamic_cdecl.dll" />
     <IncludeCopyLocal Include="SQLitePCLRaw.provider.e_sqlite3.dll" />
     <IncludeCopyLocal Include="StreamJsonRpc.dll" />
     <IncludeCopyLocal Include="MessagePack.dll" />
@@ -682,6 +683,7 @@
     <Compile Include="MonoDevelop.Projects.Extensions\ImportSearchPathExtensionNode.cs" />
     <Compile Include="MonoDevelop.Projects.Extensions\AppliesToCondition.cs" />
     <Compile Include="MonoDevelop.Projects.MSBuild\DefaultSdkResolver.cs" />
+    <Compile Include="MonoDevelop.Projects.MSBuild\MSBuildAssemblyResolver.cs" />
     <Compile Include="MonoDevelop.Projects.MSBuild\SdkResolution.cs" />
     <Compile Include="..\MonoDevelop.Projects.Formats.MSBuild\MonoDevelop.MSBuildResolver\Resolver.cs">
       <Link>MonoDevelop.Projects.MSBuild\Resolver.cs</Link>

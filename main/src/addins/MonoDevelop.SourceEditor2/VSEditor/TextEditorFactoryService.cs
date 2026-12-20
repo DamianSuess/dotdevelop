@@ -42,7 +42,7 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
     /// <summary>
     /// Provides a VisualStudio Service that aids in creation of Editor Views
     /// </summary>
-    [Export(typeof(ITextEditorFactoryService))]
+    [Export("MonoDevelop.TextEditorFactory", typeof(ITextEditorFactoryService))]
     internal sealed class TextEditorFactoryService : ITextEditorFactoryService, IPartImportsSatisfiedNotification
     {
         [Import]
@@ -87,14 +87,8 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
         [ImportMany(typeof(ITextViewConnectionListener))]
         internal List<Lazy<ITextViewConnectionListener, IContentTypeAndTextViewRoleMetadata>> TextViewConnectionListeners { get; set; }
 
-        [Import]
-        internal ISmartIndentationService SmartIndentationService { get; set; }
-
         [Import(AllowDefault=true)]
         internal IOutliningManagerService OutliningManagerService { get; set; }
-
-	[Import]
-	internal ITextUndoHistoryRegistry UndoHistoryRegistry { get; set; }
 
         public event EventHandler<TextViewCreatedEventArgs> TextViewCreated;
 

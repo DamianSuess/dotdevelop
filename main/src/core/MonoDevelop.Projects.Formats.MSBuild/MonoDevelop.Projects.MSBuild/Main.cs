@@ -113,6 +113,7 @@ namespace MonoDevelop.Projects.MSBuild
 			public BinaryMessage Initialize (InitializeRequest msg)
 			{
 				msbuildBinDir = msg.BinDir;
+				MonoDevelop.Projects.MSBuild.MSBuildAssemblyResolver.Install (msbuildBinDir);
 				AppDomain.CurrentDomain.AssemblyResolve += MSBuildAssemblyResolver;
 				return CreateBuildEngineAndRespondToInitialize(msg);
 			}

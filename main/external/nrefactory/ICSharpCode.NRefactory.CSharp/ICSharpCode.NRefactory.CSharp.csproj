@@ -401,6 +401,10 @@
       <Name>ICSharpCode.NRefactory</Name>
     </ProjectReference>
   </ItemGroup>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT' And !$(Configuration.StartsWith('net_4_5_'))">
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+  </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <ItemGroup />
   <ProjectExtensions>

@@ -54,6 +54,12 @@ namespace MonoDevelop.Projects.MSBuild
 		internal string GetSdkPath (SdkReference sdk, ILoggingService logger, MSBuildContext buildEventContext,
 			string projectFile, string solutionPath)
 		{
+			return ResolveSdk (sdk, logger, buildEventContext, projectFile, solutionPath)?.Path;
+		}
+
+		internal SdkResult ResolveSdk (SdkReference sdk, ILoggingService logger, MSBuildContext buildEventContext,
+			string projectFile, string solutionPath)
+		{
 			if (_resolvers == null) Initialize (logger);
 
 			var results = new List<SdkResultImpl> ();
@@ -67,7 +73,7 @@ namespace MonoDevelop.Projects.MSBuild
 						var result = (SdkResultImpl)sdkResolver.Resolve (sdk, context, resultFactory);
 						if (result != null && result.Success) {
 							LogWarnings (logger, buildEventContext, projectFile, result);
-							return result.Path;
+							return result;
 						}
 
 						if (result != null)
@@ -309,6 +315,19 @@ namespace MonoDevelop.Projects.MSBuild
 				Warnings = warnings;
 			}
 
+			public SdkResultImpl (SdkReference sdk, IEnumerable<string> paths, string version,
+				IDictionary<string, string> properties, IDictionary<string, SdkResultItem> items, IEnumerable<string> warnings)
+				: this (sdk, (string)null, version, warnings)
+			{
+				var locations = paths?.Where (path => !string.IsNullOrEmpty (path)).ToList ();
+				if (locations != null && locations.Count > 0) {
+					Path = locations [0];
+					AdditionalPaths = locations.Skip (1).ToList ();
+				}
+				PropertiesToAdd = properties;
+				ItemsToAdd = items;
+			}
+
 			public SdkReference Sdk { get; }
 
 			public IEnumerable<string> Errors { get; }
@@ -328,6 +347,18 @@ namespace MonoDevelop.Projects.MSBuild
 			public override SdkResult IndicateSuccess (string path, string version, IEnumerable<string> warnings = null)
 			{
 				return new SdkResultImpl (_sdkReference, path, version, warnings);
+			}
+
+			public override SdkResult IndicateSuccess (string path, string version, IDictionary<string, string> propertiesToAdd,
+				IDictionary<string, SdkResultItem> itemsToAdd, IEnumerable<string> warnings = null)
+			{
+				return IndicateSuccess (new [] { path }, version, propertiesToAdd, itemsToAdd, warnings);
+			}
+
+			public override SdkResult IndicateSuccess (IEnumerable<string> paths, string version, IDictionary<string, string> propertiesToAdd,
+				IDictionary<string, SdkResultItem> itemsToAdd, IEnumerable<string> warnings = null)
+			{
+				return new SdkResultImpl (_sdkReference, paths, version, propertiesToAdd, itemsToAdd, warnings);
 			}
 
 			public override SdkResult IndicateFailure (IEnumerable<string> errors, IEnumerable<string> warnings = null)

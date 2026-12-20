@@ -8,7 +8,7 @@ using Mono.Addins.Description;
 	Version = MonoDevelop.BuildInfo.Version,
     Category = "Deployment",
     EnabledByDefault =
-	#if GNOME
+	#if GNOME || WINDOWS
 		true
 	#else
 		false

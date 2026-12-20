@@ -69,12 +69,6 @@
       <Private>False</Private>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup Condition="$(HaveGtkSharp)">
-    <ProjectReference Include="..\..\..\external\xwt\Xwt.GtkSharp\Xwt.GtkSharp.csproj">
-      <Project>{C3887A93-B2BD-4097-8E2F-3A063EFF32FD}</Project>
-      <Name>Xwt.GtkSharp</Name>
-    </ProjectReference>
-  </ItemGroup>
   <ItemGroup Condition="!$(HaveGtkSharp)">
     <ProjectReference Include="..\..\..\external\xwt\Xwt.Gtk2\Xwt.Gtk2.csproj">
       <Project>{C3887A93-B2BD-4097-8E2F-3A063EFF32FD}</Project>
@@ -207,7 +201,8 @@
     <Compile Include="VSEditor\IMdTextView.cs"/>
     <Compile Include="VSEditor\ITagBasedSyntaxHighlightingFactory.cs"/>
     <Compile Include="VSEditor\MDUtils.cs"/>
-    <Compile Include="VSEditor\SmartIndentationService.cs"/>
+    <!-- The Windows editor package already exports ISmartIndentationService. -->
+    <Compile Include="VSEditor\SmartIndentationService.cs" Condition="'$(OS)' != 'Windows_NT'" />
     <Compile Include="VSEditor\TagBasedSyntaxHighlighting.cs"/>
     <Compile Include="VSEditor\TextEditorFactoryService.cs"/>
     <Compile Include="VSEditor\TextSelection.cs"/>

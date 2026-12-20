@@ -1112,6 +1112,7 @@ namespace MonoDevelop.Projects.MSBuild
 			{ typeof(System.Single), null },
 			{ typeof(System.String), null },
 			{ typeof(System.StringComparer), null },
+			{ typeof(System.Version), null },
 			{ typeof(System.TimeSpan), null },
 			{ typeof(System.Text.RegularExpressions.Regex), null },
 			{ typeof(Microsoft.Build.Utilities.ToolLocationHelper), null },
