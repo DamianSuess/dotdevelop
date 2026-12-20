@@ -115,13 +115,20 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			});
 
 			infoBox.PackStart (new Xwt.Label () {
+				Text = "© 2024–" + DateTime.Now.Year + " Xeno Innovations, Inc.",
+				MarginLeft = 12
+			});
+
+			infoBox.PackStart (new Xwt.Label () {
 				Text = (DateTime.Now.Year == 2016 ? "© 2016" : "© 2016–" + DateTime.Now.Year) + " Microsoft Corp.",
 				MarginLeft = 12
 			});
+
 			infoBox.PackStart (new Xwt.Label () {
 				Text = "© 2004–" + DateTime.Now.Year + " Xamarin Inc.",
 				MarginLeft = 12
 			});
+
 			infoBox.PackStart (new Xwt.Label () {
 				Text = "© 2004–" + DateTime.Now.Year + " MonoDevelop contributors",
 				MarginLeft = 12
