@@ -506,6 +506,14 @@ namespace MonoDevelop.Projects.MSBuild
 				CopyMonoDevelopResolver (mdResolverDir);
 
 				if (Platform.IsWindows) {
+					// Outside Visual Studio, MSBuild probes its own directory for NuGet.Frameworks.
+					var frameworks = exesDir.Combine ("NuGet.Frameworks.dll");
+					if (!File.Exists (frameworks)) {
+						var vsRoot = new FilePath (binDir).ParentDirectory.ParentDirectory.ParentDirectory;
+						var source = vsRoot.Combine ("Common7", "IDE", "CommonExtensions", "Microsoft", "NuGet", "NuGet.Frameworks.dll");
+						if (File.Exists (source))
+							File.Copy (source, frameworks);
+					}
 					PatchNuGetSdkResolver (binDir, localResolversDir);
 				}
 
@@ -558,6 +566,14 @@ namespace MonoDevelop.Projects.MSBuild
 			var configuration = doc.Root;
 
 			if (Platform.IsWindows) {
+				// References outside the copied bin directory still belong to the installed toolset.
+				XNamespace assemblyBinding = "urn:schemas-microsoft-com:asm.v1";
+				foreach (var codeBase in configuration.Descendants (assemblyBinding + "codeBase")) {
+					var href = codeBase.Attribute ("href");
+					if (href != null && (href.Value.StartsWith (@"..\", StringComparison.Ordinal) || href.Value.StartsWith ("../", StringComparison.Ordinal)))
+						href.Value = new Uri (Path.GetFullPath (Path.Combine (binDir, href.Value))).AbsoluteUri;
+				}
+
 				// we want the config file to have the UseLegacyPathHandling=false switch
 				// https://blogs.msdn.microsoft.com/jeremykuhne/2016/06/21/more-on-new-net-path-handling/
 				var runtimeElement = configuration.Element ("runtime");
