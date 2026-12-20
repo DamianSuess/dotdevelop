@@ -217,6 +217,9 @@ namespace MonoDevelop.Configuration
 				;
 			if (line != null) {
 				string hash = line.Substring (0, line.IndexOf (' ')).TrimStart ('^');
+				// Git blame reports an all-zero commit for a local version change.
+				if (hash.Trim ('0').Length == 0)
+					return 0;
                 string dist = SystemUtil.RunProcess(SystemUtil.GitExe, "rev-list --count " + hash + "..HEAD", path);
 				return int.Parse (dist.Trim ());
 			}

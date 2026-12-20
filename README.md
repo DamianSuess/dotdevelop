@@ -1,25 +1,24 @@
-**PLEASE NOTE!**
+# MonoDevelop
 
-This is an effort to get MonoDevelop open sourced again.
+_Welcome to the (unofficial) MonoDevelop v9.0!_
 
-**DotDevelop** will hopefully be a full-featured integrated development environment (IDE) for .NET using GTK.
+## Forenote
 
-**Current Status**
+> **PLEASE NOTE!**
+>
+> This is an effort to get MonoDevelop open sourced again. It no longer uses Git Submodules to minimize lost/deleted repositories and is fully self-contained.
+>
+> Forked from the latest **DotDevelop** (2023) and the last MonoDevelop commit on 29 Jan 2020 (https://github.com/mono/monodevelop/commit/96b42aa0741af179a8e501f426b6ff5451c27264). This verion was refactored to compile / run again on Windows and Linux.
+>
 
-This fork is based on the last commit on 29 Jan 2020 (https://github.com/mono/monodevelop/commit/96b42aa0741af179a8e501f426b6ff5451c27264).
-
-It was refactored to compile / run again on Linux. Other platforms will follow.
-
-**Contributors**
+## Contributing
 
 [Building from Source](Building.md)
 
+## Discussion, Bugs, Patches
 
-Discussion, Bugs, Patches
--------------------------
-
-https://github.com/dotdevelop/dotdevelop/issues/new *(submit bugs and patches here)*
-https://github.com/dotdevelop/community/issues/9 *(temporary link to the roadmap thread, should be replaced in the future with a proper roadmap)
+* https://github.com/dotdevelop/dotdevelop/issues/new *(submit bugs and patches here)*
+* https://github.com/dotdevelop/community/issues/9 *(temporary link to the roadmap thread, should be replaced in the future with a proper roadmap)
 
 > Other Linux distributions/versions require different ways to acquire dependencies. Open [a new issue
 ](https://github.com/dotdevelop/dotdevelop/issues) and point out which Linux distribution/version you use, so others might help.
