@@ -1,0 +1,800 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Alpha" xml:space="preserve">
+    <value>Alpha</value>
+    <comment>Alpha textbox help text</comment>
+  </data>
+  <data name="AlphaInitial" xml:space="preserve">
+    <value>A</value>
+    <comment>Alpha initial used as alpha textbox label</comment>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>黑色</value>
+    <comment>Black textbox help text</comment>
+  </data>
+  <data name="BlackInitial" xml:space="preserve">
+    <value>K</value>
+    <comment>Black initial used as black textbox label</comment>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>蓝色</value>
+    <comment>Blue textbox help text</comment>
+  </data>
+  <data name="BlueInitial" xml:space="preserve">
+    <value>B</value>
+    <comment>Blue initial used as blue textbox label</comment>
+  </data>
+  <data name="Brightness" xml:space="preserve">
+    <value>亮度</value>
+    <comment>Brightness textbox help text</comment>
+  </data>
+  <data name="BrightnessInitial" xml:space="preserve">
+    <value>B</value>
+    <comment>Brightness initial used as brightness textbox label</comment>
+  </data>
+  <data name="CMYK" xml:space="preserve">
+    <value>CMYK</value>
+    <comment>Cyan magenta yellow black menu entry</comment>
+  </data>
+  <data name="ColorSpace" xml:space="preserve">
+    <value>颜色空间</value>
+    <comment>Color space dropdown help text</comment>
+  </data>
+  <data name="CurrentColor" xml:space="preserve">
+    <value>当前颜色</value>
+    <comment>Current color help text</comment>
+  </data>
+  <data name="Cyan" xml:space="preserve">
+    <value>蓝绿色</value>
+    <comment>Cyan textbox help text</comment>
+  </data>
+  <data name="CyanInitial" xml:space="preserve">
+    <value>C</value>
+    <comment>Cyan initial used as cyan textbox label</comment>
+  </data>
+  <data name="CyanMagentaYellowBlack" xml:space="preserve">
+    <value>青色-洋红色-黄色-黑色</value>
+    <comment>CMYK help text</comment>
+  </data>
+  <data name="ConvertToLocalValue" xml:space="preserve">
+    <value>转换为本地值</value>
+  </data>
+  <data name="CustomExpressionEllipsis" xml:space="preserve">
+    <value>自定义表达式…</value>
+  </data>
+  <data name="EventHandlersSelectedElement" xml:space="preserve">
+    <value>选定元素的事件处理程序</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>绿色</value>
+    <comment>Green textbox help text</comment>
+  </data>
+  <data name="GreenInitial" xml:space="preserve">
+    <value>G</value>
+    <comment>Green initial used as green textbox label</comment>
+  </data>
+  <data name="HexValue" xml:space="preserve">
+    <value>十六进制值</value>
+    <comment>Hex value textbox help text</comment>
+  </data>
+  <data name="HLS" xml:space="preserve">
+    <value>HLS</value>
+    <comment>Hue lightness saturation menu entry</comment>
+  </data>
+  <data name="HSB" xml:space="preserve">
+    <value>HSB</value>
+    <comment>Hue saturation brightness menu entry</comment>
+  </data>
+  <data name="Hue" xml:space="preserve">
+    <value>色调</value>
+    <comment>Hue textbox help text</comment>
+  </data>
+  <data name="HueInitial" xml:space="preserve">
+    <value>H</value>
+    <comment>Hue initial used as hue textbox label</comment>
+  </data>
+  <data name="HueLightnessSaturation" xml:space="preserve">
+    <value>色调-亮度-饱和度</value>
+    <comment>HLS help text</comment>
+  </data>
+  <data name="HueSaturationBrightness" xml:space="preserve">
+    <value>色调-饱和度-亮度</value>
+    <comment>HSB help text</comment>
+  </data>
+  <data name="InitialColor" xml:space="preserve">
+    <value>初始颜色</value>
+    <comment>Initial color button help text</comment>
+  </data>
+  <data name="LastColor" xml:space="preserve">
+    <value>上一种颜色</value>
+    <comment>Last color help text</comment>
+  </data>
+  <data name="Lightness" xml:space="preserve">
+    <value>光度</value>
+    <comment>Lightness textbox help text</comment>
+  </data>
+  <data name="LightnessInitial" xml:space="preserve">
+    <value>L</value>
+    <comment>Lightness initial used as lightness textbox label</comment>
+  </data>
+  <data name="Magenta" xml:space="preserve">
+    <value>洋红色</value>
+    <comment>Magenta textbox help text</comment>
+  </data>
+  <data name="MagentaInitial" xml:space="preserve">
+    <value>周一</value>
+    <comment>Magenta initial used as magenta textbox label</comment>
+  </data>
+  <data name="MultipleObjectsSelected" xml:space="preserve">
+    <value>已选择 {0} 个对象</value>
+  </data>
+  <data name="MultipleTypesSelected" xml:space="preserve">
+    <value>已选择 {0} 个类型</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="NoName" xml:space="preserve">
+    <value>&lt;无名称&gt;</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="PropertiesSelectedElement" xml:space="preserve">
+    <value>选定元素的属性</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>红色</value>
+    <comment>Red textbox help text</comment>
+  </data>
+  <data name="RedGreenBlue" xml:space="preserve">
+    <value>红-绿-蓝</value>
+    <comment>RGB help text</comment>
+  </data>
+  <data name="RedInitial" xml:space="preserve">
+    <value>R</value>
+    <comment>Red initial used as red textbox label</comment>
+  </data>
+  <data name="RGB" xml:space="preserve">
+    <value>RGB</value>
+    <comment>Red green blue menu entry</comment>
+  </data>
+  <data name="Saturation" xml:space="preserve">
+    <value>饱和度</value>
+    <comment>Saturation textbox help text</comment>
+  </data>
+  <data name="SaturationInitial" xml:space="preserve">
+    <value>S</value>
+    <comment>Saturation initial used as saturation textbox label</comment>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="ViewPropertiesOrEvents" xml:space="preserve">
+    <value>查看属性或事件</value>
+    <comment>Properties/Events narrator help text</comment>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>黄色</value>
+    <comment>Yellow textbox help text</comment>
+  </data>
+  <data name="YellowInitial" xml:space="preserve">
+    <value>Y</value>
+    <comment>Yellow initial used as yellow textbox label</comment>
+  </data>
+  <data name="NoBrush" xml:space="preserve">
+    <value>无画笔</value>
+    <comment>No brush tab help text</comment>
+  </data>
+  <data name="SolidBrush" xml:space="preserve">
+    <value>纯色画笔</value>
+    <comment>Solid color brush help text</comment>
+  </data>
+  <data name="ResourceBrush" xml:space="preserve">
+    <value>资源中的画笔</value>
+    <comment>Brush from resource help text</comment>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>暗度</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="ShowAllAssemblies" xml:space="preserve">
+    <value>显示所有程序集</value>
+  </data>
+  <data name="SearchProperties" xml:space="preserve">
+    <value>搜索属性</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="SearchObjectsTitle" xml:space="preserve">
+    <value>搜索对象</value>
+  </data>
+  <data name="SelectObjectTitle" xml:space="preserve">
+    <value>选择对象</value>
+  </data>
+  <data name="CustomExpression" xml:space="preserve">
+    <value>自定义表达式</value>
+  </data>
+  <data name="ColorEditorTabLabel" xml:space="preserve">
+    <value>编辑器</value>
+  </data>
+  <data name="SearchResourcesTitle" xml:space="preserve">
+    <value>搜索资源</value>
+  </data>
+  <data name="SelectResourceTitle" xml:space="preserve">
+    <value>选择资源</value>
+  </data>
+  <data name="ShowSystemResources" xml:space="preserve">
+    <value>显示系统资源</value>
+  </data>
+  <data name="ResourceEllipsis" xml:space="preserve">
+    <value>资源…</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>继承</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>{0} 值无效</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>本地</value>
+  </data>
+  <data name="Unset" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="MaterialColorRed" xml:space="preserve">
+    <value>红色</value>
+  </data>
+  <data name="MaterialColorPink" xml:space="preserve">
+    <value>粉色</value>
+  </data>
+  <data name="MaterialColorPurple" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="MaterialColorDeepPurple" xml:space="preserve">
+    <value>深紫色</value>
+  </data>
+  <data name="MaterialColorIndigo" xml:space="preserve">
+    <value>靛蓝色</value>
+  </data>
+  <data name="MaterialColorBlue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="MaterialColorLightBlue" xml:space="preserve">
+    <value>浅蓝色</value>
+  </data>
+  <data name="MaterialColorCyan" xml:space="preserve">
+    <value>蓝绿色</value>
+  </data>
+  <data name="MaterialColorTeal" xml:space="preserve">
+    <value>青色</value>
+  </data>
+  <data name="MaterialColorGreen" xml:space="preserve">
+    <value>绿色</value>
+  </data>
+  <data name="MaterialColorLightGreen" xml:space="preserve">
+    <value>浅绿色</value>
+  </data>
+  <data name="MaterialColorLime" xml:space="preserve">
+    <value>浅绿色</value>
+  </data>
+  <data name="MaterialColorYellow" xml:space="preserve">
+    <value>黄色</value>
+  </data>
+  <data name="MaterialColorAmber" xml:space="preserve">
+    <value>琥珀色</value>
+  </data>
+  <data name="MaterialColorOrange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="MaterialColorDeepOrange" xml:space="preserve">
+    <value>深橙色</value>
+  </data>
+  <data name="MaterialColorBrown" xml:space="preserve">
+    <value>棕色</value>
+  </data>
+  <data name="MaterialColorGrey" xml:space="preserve">
+    <value>灰色</value>
+  </data>
+  <data name="MaterialColorBlueGrey" xml:space="preserve">
+    <value>蓝灰色</value>
+  </data>
+  <data name="MaterialDesignColorBrush" xml:space="preserve">
+    <value>材料设计颜色</value>
+    <comment>Material design help text</comment>
+  </data>
+  <data name="MaterialColorBlackAndWhite" xml:space="preserve">
+    <value>黑白</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>白色</value>
+  </data>
+  <data name="NoPreviewAvailable" xml:space="preserve">
+    <value>无可用预览</value>
+    <comment>Resource selector window preview section text</comment>
+  </data>
+  <data name="Resource" xml:space="preserve">
+    <value>资源</value>
+  </data>
+  <data name="ResourceWithName" xml:space="preserve">
+    <value>资源({0})</value>
+    <comment>Resource with the raw embedded resource name</comment>
+  </data>
+  <data name="Binding" xml:space="preserve">
+    <value>绑定</value>
+  </data>
+  <data name="GoToSource" xml:space="preserve">
+    <value>转到源</value>
+  </data>
+  <data name="CollectionValue" xml:space="preserve">
+    <value>(集合)</value>
+    <comment>Indicates that a collection is the value of the property</comment>
+  </data>
+  <data name="Ellipsis" xml:space="preserve">
+    <value>…</value>
+  </data>
+  <data name="OtherTypeAction" xml:space="preserve">
+    <value>&lt;Other type…&gt;</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>项</value>
+  </data>
+  <data name="CollectionEditorTitle" xml:space="preserve">
+    <value>集合编辑器: {0}</value>
+    <comment>Collection Editor: {PropertyName}</comment>
+  </data>
+  <data name="MoveItemDown" xml:space="preserve">
+    <value>向下移动项</value>
+  </data>
+  <data name="MoveItemUp" xml:space="preserve">
+    <value>向上移动项</value>
+  </data>
+  <data name="RemoveItem" xml:space="preserve">
+    <value>删除项</value>
+  </data>
+  <data name="GenericErrorMessage" xml:space="preserve">
+    <value>出现错误</value>
+  </data>
+  <data name="DefineIn" xml:space="preserve">
+    <value>定义位置</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>全部应用</value>
+  </data>
+  <data name="ThisDocument" xml:space="preserve">
+    <value>此文档</value>
+  </data>
+  <data name="ConvertToNewResourceEllipsis" xml:space="preserve">
+    <value>转换为新资源…</value>
+  </data>
+  <data name="CreateResourceTitle" xml:space="preserve">
+    <value>创建 {0} 资源</value>
+    <comment>Create {Type} Resource</comment>
+  </data>
+  <data name="ResourceNameLabel" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="ResourceDictionary" xml:space="preserve">
+    <value>资源字典</value>
+  </data>
+  <data name="CreateDataBindingMenuItem" xml:space="preserve">
+    <value>创建新绑定…</value>
+  </data>
+  <data name="AddValueConverterEllipsis" xml:space="preserve">
+    <value>添加值转换器…</value>
+  </data>
+  <data name="AddValueConverterTitle" xml:space="preserve">
+    <value>添加值转换器</value>
+  </data>
+  <data name="NoValueConverter" xml:space="preserve">
+    <value>无值转换器</value>
+  </data>
+  <data name="ValueConverterName" xml:space="preserve">
+    <value>值转换器名称</value>
+  </data>
+  <data name="CreateDataBindingTitle" xml:space="preserve">
+    <value>为 {0} 创建数据绑定</value>
+    <comment>Create Data Binding for Object.Property</comment>
+  </data>
+  <data name="BindingType" xml:space="preserve">
+    <value>绑定类型</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="ResourcePlural" xml:space="preserve">
+    <value>资源</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="InvalidRatio" xml:space="preserve">
+    <value>比率无效</value>
+  </data>
+  <data name="AllResources" xml:space="preserve">
+    <value>所有资源</value>
+  </data>
+  <data name="Shared" xml:space="preserve">
+    <value>共享</value>
+  </data>
+  <data name="AddVariationHelpText" xml:space="preserve">
+    <value>基于以下条件引入变体:</value>
+  </data>
+  <data name="AddVariationTitle" xml:space="preserve">
+    <value>添加变体</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>任何</value>
+  </data>
+  <data name="ErrorCreatingVariant" xml:space="preserve">
+    <value>创建变体时出错: {0}。如果此错误继续存在，请进行报告。</value>
+  </data>
+  <data name="UncommonPropertiesTooltip" xml:space="preserve">
+    <value>显示高级属性</value>
+  </data>
+  <data name="NewInstanceForProperty" xml:space="preserve">
+    <value>新建 {0}</value>
+    <comment>New {PropertyName}</comment>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="SelectTypeForProperty" xml:space="preserve">
+    <value>选择 {0} 类型</value>
+    <comment>Select {property} type</comment>
+  </data>
+  <data name="PropertyFilterLabel" xml:space="preserve">
+    <value>Property Filter</value>
+    <comment>Property Filter placeholder text</comment>
+  </data>
+  <data name="PropertyColumnTitle" xml:space="preserve">
+    <value>属性</value>
+    <comment>Title text for property column</comment>
+  </data>
+  <data name="ValueColumnTitle" xml:space="preserve">
+    <value>值</value>
+    <comment>Title text for value column</comment>
+  </data>
+  <data name="AccessibilityNumeric" xml:space="preserve">
+    <value>{0} 数值编辑器</value>
+    <comment>Editor for Numeric Value</comment>
+  </data>
+  <data name="AccessibilityBoolean" xml:space="preserve">
+    <value>{0} 布尔值编辑器</value>
+    <comment>Editor for Boolean Value</comment>
+  </data>
+  <data name="AccessibilityCombobox" xml:space="preserve">
+    <value>{0} 组合框编辑器</value>
+    <comment>Editor for Combobox Value</comment>
+  </data>
+  <data name="AccessibilityCollection" xml:space="preserve">
+    <value>{0} 属性，编辑集合</value>
+    <comment></comment>
+  </data>
+  <data name="AccessibilityCollectionHelp" xml:space="preserve">
+    <value>打开一个窗口以编辑集合</value>
+  </data>
+  <data name="AccessibilityCollectionTypeSelector" xml:space="preserve">
+    <value>类型列表</value>
+  </data>
+  <data name="AccessibilityCollectionAddButton" xml:space="preserve">
+    <value>添加类型实例</value>
+  </data>
+  <data name="AccessibilityCollectionRemoveButton" xml:space="preserve">
+    <value>删除实例</value>
+  </data>
+  <data name="AccessibilityString" xml:space="preserve">
+    <value>{0} 字符串编辑器</value>
+    <comment>Editor for String Value</comment>
+  </data>
+  <data name="AccessibilityChar" xml:space="preserve">
+    <value>{0} 字符编辑器</value>
+    <comment>Editor for Char Value</comment>
+  </data>
+  <data name="AccessibilityTimeSpan" xml:space="preserve">
+    <value>{0} TimeSpan 编辑器</value>
+    <comment>Editor for TimeSpan Value</comment>
+  </data>
+  <data name="AccessibilityDateTime" xml:space="preserve">
+    <value>{0} 日期时间编辑器</value>
+    <comment>Editor for DateTime Value</comment>
+  </data>
+  <data name="AccessibilityXEditor" xml:space="preserve">
+    <value>{0} X 编辑器</value>
+    <comment>Editor for X Value</comment>
+  </data>
+  <data name="AccessibilityYEditor" xml:space="preserve">
+    <value>{0} Y 编辑器</value>
+    <comment>Editor for Y Value</comment>
+  </data>
+  <data name="AccessibilityWidthEditor" xml:space="preserve">
+    <value>{0} 宽度编辑器</value>
+    <comment>Editor for Width Value</comment>
+  </data>
+  <data name="AccessibilityHeightEditor" xml:space="preserve">
+    <value>{0} 高度编辑器</value>
+    <comment>Editor for Height Value</comment>
+  </data>
+  <data name="ArrangeByLabel" xml:space="preserve">
+    <value>排列依据:</value>
+  </data>
+  <data name="AccessibilityPropertiesButton" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="AccessibilityPropertiesButtonDescription" xml:space="preserve">
+    <value>编辑此编辑器的属性</value>
+  </data>
+  <data name="AccessibilityActionButton" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="AccessibilityActionButtonDescription" xml:space="preserve">
+    <value>显示警告。</value>&gt;
+  </data>
+  <data name="CollectionTargetsHeader" xml:space="preserve">
+    <value>集合项</value>
+  </data>
+  <data name="CollectionEditButton" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="ColumnResourceName" xml:space="preserve">
+    <value>名称</value>&gt;
+  </data>
+  <data name="ColumnResourcePreview" xml:space="preserve">
+    <value>预览</value>&gt;
+  </data>
+  <data name="ResourceTableImageColumnTitle" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="ResourceTableTypeColumnTitle" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="ResourceTableNameColumnTitle" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="ResourceTableValueColumnTitle" xml:space="preserve">
+    <value>值</value>&gt;
+  </data>
+  <data name="CommonBrushTitleUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="CommonBrushTitleGradient" xml:space="preserve">
+    <value>渐变</value>&gt;
+  </data>
+  <data name="AccessibilityObjectName" xml:space="preserve">
+    <value>{0} 对象名称编辑器</value>
+    <comment>Editor for Object Name Value</comment>
+  </data>
+  <data name="ObjectNamePlaceholder" xml:space="preserve">
+    <value>无名称</value>&gt;
+  </data>
+  <data name="AccessibilityLeftEditor" xml:space="preserve">
+    <value>{0} 左编辑器</value>
+    <comment>Editor for Left Value</comment>
+  </data>
+  <data name="AccessibilityTopEditor" xml:space="preserve">
+    <value>{0} 顶部编辑器</value>
+    <comment>Editor for Top Value</comment>
+  </data>
+  <data name="AccessibilityRightEditor" xml:space="preserve">
+    <value>{0} 右编辑器</value>
+    <comment>Editor for Right Value</comment>
+  </data>
+  <data name="AccessibilityBottomEditor" xml:space="preserve">
+    <value>{0} 底部编辑器</value>
+    <comment>Editor for Bottom Value</comment>
+  </data>
+  <data name="AccessibilityInputModeEditor" xml:space="preserve">
+    <value>{0} InputMode 编辑器</value>
+    <comment>Editor for InputMode Value</comment>
+  </data>
+  <data name="AccessibilityPathEditor" xml:space="preserve">
+    <value>{0} {1} 路径编辑器</value>
+    <comment>Editor for File/Directory Path Editor</comment>
+  </data>
+  <data name="ChooseFileOrDirectory" xml:space="preserve">
+    <value>选择 {0}</value>
+    <comment>Choose a File or Directory</comment>
+  </data>
+  <data name="BrowseFileOrDirectory" xml:space="preserve">
+    <value>浏览 {0}</value>
+    <comment>Browse for a File or Directory</comment>
+  </data>
+  <data name="RevealFileOrDirectory" xml:space="preserve">
+    <value>显示 {0}</value>
+    <comment>Reveal a File or Directory</comment>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>文件</value>
+    <comment>File</comment>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>目录</value>
+    <comment>Directory</comment>
+  </data>
+  <data name="AddVariant" xml:space="preserve">
+    <value>添加变体</value>
+  </data>
+  <data name="RemoveVariant" xml:space="preserve">
+    <value>删除变体</value>
+   </data>
+  <data name="CreateBindingTitle" xml:space="preserve">
+    <value>创建绑定</value>
+    <comment>Create Binding for Object.Property</comment>
+  </data>
+  <data name="OtherSettings" xml:space="preserve">
+    <value>其他设置</value>
+    <comment>Toggle the Other Settings Panel for Binding to Object.Property</comment>
+  </data>
+  <data name="Converter" xml:space="preserve">
+    <value>转换器</value>
+    <comment>Converter for Binding to Object.Property</comment>
+  </data>
+  <data name="SelectTypeTitle" xml:space="preserve">
+    <value>选择类型</value>
+  </data>
+  <data name="DoneTitle" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="TypeNotSupported" xml:space="preserve">
+    <value>类型不受支持</value>
+  </data>
+  <data name="ResourceNotSupported" xml:space="preserve">
+    <value>资源不受支持</value>
+  </data>
+  <data name="AddCollectionItem" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="ResourcesAllSources" xml:space="preserve">
+    <value>所有资源(_A)</value>
+  </data>
+  <data name="ResourcesLocalSource" xml:space="preserve">
+    <value>本地(_L)</value>
+  </data>
+  <data name="ResourcesSharedSource" xml:space="preserve">
+    <value>已共享(_S)</value>
+  </data>
+  <data name="ArrangeByCategory" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="ArrangeByName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="ArrangeByValueSource" xml:space="preserve">
+    <value>源值</value>
+  </data>
+</root>

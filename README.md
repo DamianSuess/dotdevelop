@@ -39,9 +39,7 @@ There are two main directories:
 Compiling
 ---------
 
-If you are building from Git, make sure that you initialize the submodules
-that are part of this repository by executing:
-`git submodule update --init --recursive`
+Git checkouts include the [vendored dependencies](main/external/VENDORED.md).
 
 If you are running a parallel mono installation, make sure to run all the following steps
 while having sourced your mono installation script. (source path/to/my-environment-script)

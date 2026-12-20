@@ -93,8 +93,7 @@ mono main/build/bin/MonoDevelop.exe
 once you have a sucessfull build on Linux you can also start Dotdevelop for building Dotdevelop
 ```bash
 git clone -b main https://github.com/dotdevelop/dotdevelop.git
-git submodule update --init
-cd main
+cd dotdevelop/main
 nuget restore
 ```
 

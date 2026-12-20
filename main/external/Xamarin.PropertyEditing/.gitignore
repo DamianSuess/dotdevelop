@@ -1,0 +1,13 @@
+/bot-provisioning/_provisionator/
+/bot-provisioning/provisionator.msbuild.props
+/Xamarin.PropertyEditing.Tests/packages
+bin
+obj
+*.DotSettings
+/build/.nuget/
+/Xamarin.PropertyEditing.userprefs
+/TestResult.xml
+/out
+.vs
+packages
+.DS_Store
