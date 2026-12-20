@@ -1,0 +1,800 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Alpha" xml:space="preserve">
+    <value>Alfa</value>
+    <comment>Alpha textbox help text</comment>
+  </data>
+  <data name="AlphaInitial" xml:space="preserve">
+    <value>A</value>
+    <comment>Alpha initial used as alpha textbox label</comment>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Černá</value>
+    <comment>Black textbox help text</comment>
+  </data>
+  <data name="BlackInitial" xml:space="preserve">
+    <value>k</value>
+    <comment>Black initial used as black textbox label</comment>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Modrá</value>
+    <comment>Blue textbox help text</comment>
+  </data>
+  <data name="BlueInitial" xml:space="preserve">
+    <value>B</value>
+    <comment>Blue initial used as blue textbox label</comment>
+  </data>
+  <data name="Brightness" xml:space="preserve">
+    <value>Jas</value>
+    <comment>Brightness textbox help text</comment>
+  </data>
+  <data name="BrightnessInitial" xml:space="preserve">
+    <value>B</value>
+    <comment>Brightness initial used as brightness textbox label</comment>
+  </data>
+  <data name="CMYK" xml:space="preserve">
+    <value>CMYK</value>
+    <comment>Cyan magenta yellow black menu entry</comment>
+  </data>
+  <data name="ColorSpace" xml:space="preserve">
+    <value>Barevný prostor</value>
+    <comment>Color space dropdown help text</comment>
+  </data>
+  <data name="CurrentColor" xml:space="preserve">
+    <value>Aktuální barva</value>
+    <comment>Current color help text</comment>
+  </data>
+  <data name="Cyan" xml:space="preserve">
+    <value>Azurová</value>
+    <comment>Cyan textbox help text</comment>
+  </data>
+  <data name="CyanInitial" xml:space="preserve">
+    <value>K</value>
+    <comment>Cyan initial used as cyan textbox label</comment>
+  </data>
+  <data name="CyanMagentaYellowBlack" xml:space="preserve">
+    <value>Azurová / Purpurová / Žlutá / Černá</value>
+    <comment>CMYK help text</comment>
+  </data>
+  <data name="ConvertToLocalValue" xml:space="preserve">
+    <value>Převést na lokální hodnotu</value>
+  </data>
+  <data name="CustomExpressionEllipsis" xml:space="preserve">
+    <value>Vlastní výraz…</value>
+  </data>
+  <data name="EventHandlersSelectedElement" xml:space="preserve">
+    <value>Obslužné rutiny událostí pro vybraný element</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Události</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Zelená</value>
+    <comment>Green textbox help text</comment>
+  </data>
+  <data name="GreenInitial" xml:space="preserve">
+    <value>G</value>
+    <comment>Green initial used as green textbox label</comment>
+  </data>
+  <data name="HexValue" xml:space="preserve">
+    <value>Šestnáctková hodnota</value>
+    <comment>Hex value textbox help text</comment>
+  </data>
+  <data name="HLS" xml:space="preserve">
+    <value>HLS</value>
+    <comment>Hue lightness saturation menu entry</comment>
+  </data>
+  <data name="HSB" xml:space="preserve">
+    <value>HSB</value>
+    <comment>Hue saturation brightness menu entry</comment>
+  </data>
+  <data name="Hue" xml:space="preserve">
+    <value>Odstín</value>
+    <comment>Hue textbox help text</comment>
+  </data>
+  <data name="HueInitial" xml:space="preserve">
+    <value>H</value>
+    <comment>Hue initial used as hue textbox label</comment>
+  </data>
+  <data name="HueLightnessSaturation" xml:space="preserve">
+    <value>Odstín / Světlost / Sytost</value>
+    <comment>HLS help text</comment>
+  </data>
+  <data name="HueSaturationBrightness" xml:space="preserve">
+    <value>Odstín / Sytost / Jas</value>
+    <comment>HSB help text</comment>
+  </data>
+  <data name="InitialColor" xml:space="preserve">
+    <value>Počáteční barva</value>
+    <comment>Initial color button help text</comment>
+  </data>
+  <data name="LastColor" xml:space="preserve">
+    <value>Poslední barva</value>
+    <comment>Last color help text</comment>
+  </data>
+  <data name="Lightness" xml:space="preserve">
+    <value>Světlost</value>
+    <comment>Lightness textbox help text</comment>
+  </data>
+  <data name="LightnessInitial" xml:space="preserve">
+    <value>L</value>
+    <comment>Lightness initial used as lightness textbox label</comment>
+  </data>
+  <data name="Magenta" xml:space="preserve">
+    <value>Purpurová</value>
+    <comment>Magenta textbox help text</comment>
+  </data>
+  <data name="MagentaInitial" xml:space="preserve">
+    <value>M</value>
+    <comment>Magenta initial used as magenta textbox label</comment>
+  </data>
+  <data name="MultipleObjectsSelected" xml:space="preserve">
+    <value>Vybrané objekty: {0}</value>
+  </data>
+  <data name="MultipleTypesSelected" xml:space="preserve">
+    <value>Vybrané typy: {0}</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="NoName" xml:space="preserve">
+    <value>&lt;Bez názvu&gt;</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>Vlastnosti</value>
+  </data>
+  <data name="PropertiesSelectedElement" xml:space="preserve">
+    <value>Vlastnosti pro vybraný element</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Červená</value>
+    <comment>Red textbox help text</comment>
+  </data>
+  <data name="RedGreenBlue" xml:space="preserve">
+    <value>Červená / Zelená / Modrá</value>
+    <comment>RGB help text</comment>
+  </data>
+  <data name="RedInitial" xml:space="preserve">
+    <value>R</value>
+    <comment>Red initial used as red textbox label</comment>
+  </data>
+  <data name="RGB" xml:space="preserve">
+    <value>RGB</value>
+    <comment>Red green blue menu entry</comment>
+  </data>
+  <data name="Saturation" xml:space="preserve">
+    <value>Sytost</value>
+    <comment>Saturation textbox help text</comment>
+  </data>
+  <data name="SaturationInitial" xml:space="preserve">
+    <value>Z</value>
+    <comment>Saturation initial used as saturation textbox label</comment>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Resetovat</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="ViewPropertiesOrEvents" xml:space="preserve">
+    <value>Zobrazit vlastnosti nebo události</value>
+    <comment>Properties/Events narrator help text</comment>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Žlutá</value>
+    <comment>Yellow textbox help text</comment>
+  </data>
+  <data name="YellowInitial" xml:space="preserve">
+    <value>Y</value>
+    <comment>Yellow initial used as yellow textbox label</comment>
+  </data>
+  <data name="NoBrush" xml:space="preserve">
+    <value>Žádný štětec</value>
+    <comment>No brush tab help text</comment>
+  </data>
+  <data name="SolidBrush" xml:space="preserve">
+    <value>Štětec jednotné barvy</value>
+    <comment>Solid color brush help text</comment>
+  </data>
+  <data name="ResourceBrush" xml:space="preserve">
+    <value>Štětec z prostředku</value>
+    <comment>Brush from resource help text</comment>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Krytí</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ShowAllAssemblies" xml:space="preserve">
+    <value>Zobrazit všechna sestavení</value>
+  </data>
+  <data name="SearchProperties" xml:space="preserve">
+    <value>Prohledat vlastnosti</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Nové</value>
+  </data>
+  <data name="SearchObjectsTitle" xml:space="preserve">
+    <value>Hledat objekty</value>
+  </data>
+  <data name="SelectObjectTitle" xml:space="preserve">
+    <value>Vybrat objekt</value>
+  </data>
+  <data name="CustomExpression" xml:space="preserve">
+    <value>Vlastní výraz</value>
+  </data>
+  <data name="ColorEditorTabLabel" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="SearchResourcesTitle" xml:space="preserve">
+    <value>Hledat ve zdrojích informací a materiálech</value>
+  </data>
+  <data name="SelectResourceTitle" xml:space="preserve">
+    <value>Vybrat prostředek</value>
+  </data>
+  <data name="ShowSystemResources" xml:space="preserve">
+    <value>Zobrazit systémové prostředky</value>
+  </data>
+  <data name="ResourceEllipsis" xml:space="preserve">
+    <value>Prostředek…</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Výchozí</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>Zděděno</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>{0} není platná hodnota</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Místní</value>
+  </data>
+  <data name="Unset" xml:space="preserve">
+    <value>Zrušit nastavení</value>
+  </data>
+  <data name="MaterialColorRed" xml:space="preserve">
+    <value>Červená</value>
+  </data>
+  <data name="MaterialColorPink" xml:space="preserve">
+    <value>Růžová</value>
+  </data>
+  <data name="MaterialColorPurple" xml:space="preserve">
+    <value>Fialová</value>
+  </data>
+  <data name="MaterialColorDeepPurple" xml:space="preserve">
+    <value>Tmavě fialová</value>
+  </data>
+  <data name="MaterialColorIndigo" xml:space="preserve">
+    <value>Indigově modrá</value>
+  </data>
+  <data name="MaterialColorBlue" xml:space="preserve">
+    <value>Modrá</value>
+  </data>
+  <data name="MaterialColorLightBlue" xml:space="preserve">
+    <value>Světle modrá</value>
+  </data>
+  <data name="MaterialColorCyan" xml:space="preserve">
+    <value>Azurová</value>
+  </data>
+  <data name="MaterialColorTeal" xml:space="preserve">
+    <value>Šedozelená</value>
+  </data>
+  <data name="MaterialColorGreen" xml:space="preserve">
+    <value>Zelená</value>
+  </data>
+  <data name="MaterialColorLightGreen" xml:space="preserve">
+    <value>Světle zelená</value>
+  </data>
+  <data name="MaterialColorLime" xml:space="preserve">
+    <value>Žlutozelená</value>
+  </data>
+  <data name="MaterialColorYellow" xml:space="preserve">
+    <value>Žlutá</value>
+  </data>
+  <data name="MaterialColorAmber" xml:space="preserve">
+    <value>Žlutohnědá</value>
+  </data>
+  <data name="MaterialColorOrange" xml:space="preserve">
+    <value>Oranžová</value>
+  </data>
+  <data name="MaterialColorDeepOrange" xml:space="preserve">
+    <value>Tmavě oranžová</value>
+  </data>
+  <data name="MaterialColorBrown" xml:space="preserve">
+    <value>Hnědá</value>
+  </data>
+  <data name="MaterialColorGrey" xml:space="preserve">
+    <value>Šedá</value>
+  </data>
+  <data name="MaterialColorBlueGrey" xml:space="preserve">
+    <value>Modrošedá</value>
+  </data>
+  <data name="MaterialDesignColorBrush" xml:space="preserve">
+    <value>Barvy návrhu materiálu</value>
+    <comment>Material design help text</comment>
+  </data>
+  <data name="MaterialColorBlackAndWhite" xml:space="preserve">
+    <value>Černá a bílá</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>Bílá</value>
+  </data>
+  <data name="NoPreviewAvailable" xml:space="preserve">
+    <value>Žádný náhled není k dispozici.</value>
+    <comment>Resource selector window preview section text</comment>
+  </data>
+  <data name="Resource" xml:space="preserve">
+    <value>Prostředek</value>
+  </data>
+  <data name="ResourceWithName" xml:space="preserve">
+    <value>Prostředek ({0})</value>
+    <comment>Resource with the raw embedded resource name</comment>
+  </data>
+  <data name="Binding" xml:space="preserve">
+    <value>Vazba</value>
+  </data>
+  <data name="GoToSource" xml:space="preserve">
+    <value>Přejít ke zdroji</value>
+  </data>
+  <data name="CollectionValue" xml:space="preserve">
+    <value>(Kolekce)</value>
+    <comment>Indicates that a collection is the value of the property</comment>
+  </data>
+  <data name="Ellipsis" xml:space="preserve">
+    <value>…</value>
+  </data>
+  <data name="OtherTypeAction" xml:space="preserve">
+    <value>&lt;Jiný typ...&gt;</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Položky</value>
+  </data>
+  <data name="CollectionEditorTitle" xml:space="preserve">
+    <value>Editor kolekce: {0}</value>
+    <comment>Collection Editor: {PropertyName}</comment>
+  </data>
+  <data name="MoveItemDown" xml:space="preserve">
+    <value>Přesunout položku dolů</value>
+  </data>
+  <data name="MoveItemUp" xml:space="preserve">
+    <value>Přesunout položku nahoru</value>
+  </data>
+  <data name="RemoveItem" xml:space="preserve">
+    <value>Odebrat položku</value>
+  </data>
+  <data name="GenericErrorMessage" xml:space="preserve">
+    <value>Něco neproběhlo, jak mělo</value>
+  </data>
+  <data name="DefineIn" xml:space="preserve">
+    <value>Definovat v</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>Aplikace</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>Použít u všech</value>
+  </data>
+  <data name="ThisDocument" xml:space="preserve">
+    <value>Tento dokument</value>
+  </data>
+  <data name="ConvertToNewResourceEllipsis" xml:space="preserve">
+    <value>Převést na nový prostředek…</value>
+  </data>
+  <data name="CreateResourceTitle" xml:space="preserve">
+    <value>Vytvořit prostředek: {0}</value>
+    <comment>Create {Type} Resource</comment>
+  </data>
+  <data name="ResourceNameLabel" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="ResourceDictionary" xml:space="preserve">
+    <value>Slovník prostředků</value>
+  </data>
+  <data name="CreateDataBindingMenuItem" xml:space="preserve">
+    <value>Vytvořit novou vazbu…</value>
+  </data>
+  <data name="AddValueConverterEllipsis" xml:space="preserve">
+    <value>Přidat převaděč hodnot…</value>
+  </data>
+  <data name="AddValueConverterTitle" xml:space="preserve">
+    <value>Přidat převaděč hodnot</value>
+  </data>
+  <data name="NoValueConverter" xml:space="preserve">
+    <value>Žádný převaděč hodnot</value>
+  </data>
+  <data name="ValueConverterName" xml:space="preserve">
+    <value>Název převaděče hodnot</value>
+  </data>
+  <data name="CreateDataBindingTitle" xml:space="preserve">
+    <value>Vytvořit datovou vazbu pro {0}</value>
+    <comment>Create Data Binding for Object.Property</comment>
+  </data>
+  <data name="BindingType" xml:space="preserve">
+    <value>Typ vazby</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="ResourcePlural" xml:space="preserve">
+    <value>Prostředky</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Vlastní</value>
+  </data>
+  <data name="InvalidRatio" xml:space="preserve">
+    <value>Neplatný poměr</value>
+  </data>
+  <data name="AllResources" xml:space="preserve">
+    <value>Všechny prostředky</value>
+  </data>
+  <data name="Shared" xml:space="preserve">
+    <value>Sdílené</value>
+  </data>
+  <data name="AddVariationHelpText" xml:space="preserve">
+    <value>Zavést variaci podle:</value>
+  </data>
+  <data name="AddVariationTitle" xml:space="preserve">
+    <value>Přidat variaci</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>Libovolný</value>
+  </data>
+  <data name="ErrorCreatingVariant" xml:space="preserve">
+    <value>Při vytváření varianty {0} došlo k chybě. Pokud se tato chyba bude opakovat, oznamte ji, prosím.</value>
+  </data>
+  <data name="UncommonPropertiesTooltip" xml:space="preserve">
+    <value>Zobrazit upřesňující vlastnosti</value>
+  </data>
+  <data name="NewInstanceForProperty" xml:space="preserve">
+    <value>Nová {0}</value>
+    <comment>New {PropertyName}</comment>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Vybrat</value>
+  </data>
+  <data name="SelectTypeForProperty" xml:space="preserve">
+    <value>Vybrat typ {0}</value>
+    <comment>Select {property} type</comment>
+  </data>
+  <data name="PropertyFilterLabel" xml:space="preserve">
+    <value>Property Filter</value>
+    <comment>Property Filter placeholder text</comment>
+  </data>
+  <data name="PropertyColumnTitle" xml:space="preserve">
+    <value>Vlastnost</value>
+    <comment>Title text for property column</comment>
+  </data>
+  <data name="ValueColumnTitle" xml:space="preserve">
+    <value>Hodnota</value>
+    <comment>Title text for value column</comment>
+  </data>
+  <data name="AccessibilityNumeric" xml:space="preserve">
+    <value>{0} – editor numerických hodnot</value>
+    <comment>Editor for Numeric Value</comment>
+  </data>
+  <data name="AccessibilityBoolean" xml:space="preserve">
+    <value>{0} – editor logických hodnot</value>
+    <comment>Editor for Boolean Value</comment>
+  </data>
+  <data name="AccessibilityCombobox" xml:space="preserve">
+    <value>{0} – editor hodnot pole se seznamem</value>
+    <comment>Editor for Combobox Value</comment>
+  </data>
+  <data name="AccessibilityCollection" xml:space="preserve">
+    <value>Vlastnost {0}, upravit kolekci</value>
+    <comment></comment>
+  </data>
+  <data name="AccessibilityCollectionHelp" xml:space="preserve">
+    <value>Otevře okno pro úpravu kolekce.</value>
+  </data>
+  <data name="AccessibilityCollectionTypeSelector" xml:space="preserve">
+    <value>Seznamu typů</value>
+  </data>
+  <data name="AccessibilityCollectionAddButton" xml:space="preserve">
+    <value>Přidat instanci typu</value>
+  </data>
+  <data name="AccessibilityCollectionRemoveButton" xml:space="preserve">
+    <value>Odebrat instanci</value>
+  </data>
+  <data name="AccessibilityString" xml:space="preserve">
+    <value>{0} – editor řetězců</value>
+    <comment>Editor for String Value</comment>
+  </data>
+  <data name="AccessibilityChar" xml:space="preserve">
+    <value>{0} – editor znaků</value>
+    <comment>Editor for Char Value</comment>
+  </data>
+  <data name="AccessibilityTimeSpan" xml:space="preserve">
+    <value>{0} – editor časových rozsahů</value>
+    <comment>Editor for TimeSpan Value</comment>
+  </data>
+  <data name="AccessibilityDateTime" xml:space="preserve">
+    <value>{0} – editor data a času</value>
+    <comment>Editor for DateTime Value</comment>
+  </data>
+  <data name="AccessibilityXEditor" xml:space="preserve">
+    <value>{0} – editor hodnot X</value>
+    <comment>Editor for X Value</comment>
+  </data>
+  <data name="AccessibilityYEditor" xml:space="preserve">
+    <value>{0} – editor hodnot Y</value>
+    <comment>Editor for Y Value</comment>
+  </data>
+  <data name="AccessibilityWidthEditor" xml:space="preserve">
+    <value>{0} – editor hodnot šířky</value>
+    <comment>Editor for Width Value</comment>
+  </data>
+  <data name="AccessibilityHeightEditor" xml:space="preserve">
+    <value>{0} – editor hodnot výšky</value>
+    <comment>Editor for Height Value</comment>
+  </data>
+  <data name="ArrangeByLabel" xml:space="preserve">
+    <value>Uspořádat podle:</value>
+  </data>
+  <data name="AccessibilityPropertiesButton" xml:space="preserve">
+    <value>Vlastnosti</value>
+  </data>
+  <data name="AccessibilityPropertiesButtonDescription" xml:space="preserve">
+    <value>Upravit vlastnosti tohoto editoru</value>
+  </data>
+  <data name="AccessibilityActionButton" xml:space="preserve">
+    <value>Upozornění</value>
+  </data>
+  <data name="AccessibilityActionButtonDescription" xml:space="preserve">
+    <value>Zobrazí upozornění.</value>&gt;
+  </data>
+  <data name="CollectionTargetsHeader" xml:space="preserve">
+    <value>Položky kolekce</value>
+  </data>
+  <data name="CollectionEditButton" xml:space="preserve">
+    <value>Upravit</value>
+  </data>
+  <data name="ColumnResourceName" xml:space="preserve">
+    <value>Název</value>&gt;
+  </data>
+  <data name="ColumnResourcePreview" xml:space="preserve">
+    <value>Náhled</value>&gt;
+  </data>
+  <data name="ResourceTableImageColumnTitle" xml:space="preserve">
+    <value>Ikona</value>
+  </data>
+  <data name="ResourceTableTypeColumnTitle" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="ResourceTableNameColumnTitle" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="ResourceTableValueColumnTitle" xml:space="preserve">
+    <value>Hodnota</value>&gt;
+  </data>
+  <data name="CommonBrushTitleUnknown" xml:space="preserve">
+    <value>Neznámý</value>
+  </data>
+  <data name="CommonBrushTitleGradient" xml:space="preserve">
+    <value>Přechod</value>&gt;
+  </data>
+  <data name="AccessibilityObjectName" xml:space="preserve">
+    <value>{0} – editor názvů objektů</value>
+    <comment>Editor for Object Name Value</comment>
+  </data>
+  <data name="ObjectNamePlaceholder" xml:space="preserve">
+    <value>Bez názvu</value>&gt;
+  </data>
+  <data name="AccessibilityLeftEditor" xml:space="preserve">
+    <value>{0} – editor levých hodnot</value>
+    <comment>Editor for Left Value</comment>
+  </data>
+  <data name="AccessibilityTopEditor" xml:space="preserve">
+    <value>{0} – editor horních hodnot</value>
+    <comment>Editor for Top Value</comment>
+  </data>
+  <data name="AccessibilityRightEditor" xml:space="preserve">
+    <value>{0} – editor pravých hodnot</value>
+    <comment>Editor for Right Value</comment>
+  </data>
+  <data name="AccessibilityBottomEditor" xml:space="preserve">
+    <value>{0} – editor dolních hodnot</value>
+    <comment>Editor for Bottom Value</comment>
+  </data>
+  <data name="AccessibilityInputModeEditor" xml:space="preserve">
+    <value>{0} – editor hodnot vstupních režimů</value>
+    <comment>Editor for InputMode Value</comment>
+  </data>
+  <data name="AccessibilityPathEditor" xml:space="preserve">
+    <value>{0} {1} – editor cest</value>
+    <comment>Editor for File/Directory Path Editor</comment>
+  </data>
+  <data name="ChooseFileOrDirectory" xml:space="preserve">
+    <value>Zvolit: {0}</value>
+    <comment>Choose a File or Directory</comment>
+  </data>
+  <data name="BrowseFileOrDirectory" xml:space="preserve">
+    <value>Vyhledat: {0}</value>
+    <comment>Browse for a File or Directory</comment>
+  </data>
+  <data name="RevealFileOrDirectory" xml:space="preserve">
+    <value>Odkrýt: {0}</value>
+    <comment>Reveal a File or Directory</comment>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Soubor</value>
+    <comment>File</comment>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Adresář</value>
+    <comment>Directory</comment>
+  </data>
+  <data name="AddVariant" xml:space="preserve">
+    <value>Přidat variantu</value>
+  </data>
+  <data name="RemoveVariant" xml:space="preserve">
+    <value>Odebrat variantu</value>
+   </data>
+  <data name="CreateBindingTitle" xml:space="preserve">
+    <value>Vytvořit vazbu</value>
+    <comment>Create Binding for Object.Property</comment>
+  </data>
+  <data name="OtherSettings" xml:space="preserve">
+    <value>Další nastavení</value>
+    <comment>Toggle the Other Settings Panel for Binding to Object.Property</comment>
+  </data>
+  <data name="Converter" xml:space="preserve">
+    <value>Převaděč</value>
+    <comment>Converter for Binding to Object.Property</comment>
+  </data>
+  <data name="SelectTypeTitle" xml:space="preserve">
+    <value>Vybrat typ</value>
+  </data>
+  <data name="DoneTitle" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="TypeNotSupported" xml:space="preserve">
+    <value>Typ není podporovaný.</value>
+  </data>
+  <data name="ResourceNotSupported" xml:space="preserve">
+    <value>Prostředek není podporovaný</value>
+  </data>
+  <data name="AddCollectionItem" xml:space="preserve">
+    <value>Přidat</value>
+  </data>
+  <data name="ResourcesAllSources" xml:space="preserve">
+    <value>_All Resources</value>
+  </data>
+  <data name="ResourcesLocalSource" xml:space="preserve">
+    <value>_Local</value>
+  </data>
+  <data name="ResourcesSharedSource" xml:space="preserve">
+    <value>_Shared</value>
+  </data>
+  <data name="ArrangeByCategory" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="ArrangeByName" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="ArrangeByValueSource" xml:space="preserve">
+    <value>Value Source</value>
+  </data>
+</root>

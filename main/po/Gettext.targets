@@ -35,6 +35,9 @@
 			<_msgfmt>$(MSBuildProgramFiles32)\GnuWin32\bin\msgfmt.exe</_msgfmt>
 			<_msgmerge>Exists('$(MSBuildProgramFiles32)\GnuWin32\bin\msgmerge.exe</_msgmerge>
 		</PropertyGroup>
+		<PropertyGroup Condition="Exists('$(PkgGettext_Tools)\tools\bin\msgfmt.exe')">
+			<_msgfmt>$(PkgGettext_Tools)\tools\bin\msgfmt.exe</_msgfmt>
+		</PropertyGroup>
 	</Target>
 	
 	<Target Name="_GettextCompileTranslations" Inputs="@(_Translation)" Outputs="%(MoFile)">

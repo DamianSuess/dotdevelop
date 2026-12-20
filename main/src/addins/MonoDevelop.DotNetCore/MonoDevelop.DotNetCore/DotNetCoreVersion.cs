@@ -250,13 +250,7 @@ namespace MonoDevelop.DotNetCore
 				return version >= MinimumSupportedSdkVersion50;
 			}
 		
-			if (version.Major == 6) {
-				return version >= MinimumSupportedSdkVersion60;
-			}
-
-
-
-			return false;
+			return version >= MinimumSupportedSdkVersion60;
 		}
 	}
 }

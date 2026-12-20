@@ -1,5 +1,9 @@
 <Project>
 
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT' And '$(TargetFrameworkVersion)' == 'v4.0'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
   <PropertyGroup>
     <RARCoverity Condition="$(COVERITY_GTK) != ''">$(MSBuildThisFileDirectory)\$(COVERITY_GTK)</RARCoverity>
     <RARResolveFromGAC Condition="$(RARResolveFromGAC) == ''">true</RARResolveFromGAC>

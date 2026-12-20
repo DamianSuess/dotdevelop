@@ -1,8 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <OutDir>bin</OutDir>
+    <OutDir>bin\Tasks</OutDir>
   </PropertyGroup>
+  <!-- Reused Visual Studio build nodes keep the task DLL mapped. Windows allows
+       renaming a mapped DLL, so free its output name before clean or replacement. -->
+  <Target Name="PrepareTaskReplacement" BeforeTargets="CopyFilesToOutputDirectory"
+          Condition="'$(OS)' == 'Windows_NT' And Exists('$(TargetPath)')"
+          Inputs="@(IntermediateAssembly)" Outputs="$(TargetPath)">
+    <CallTarget Targets="RetireLoadedTaskAssembly" />
+  </Target>
+  <Target Name="RetireLoadedTaskAssembly" BeforeTargets="CoreClean" Condition="'$(OS)' == 'Windows_NT'">
+    <ItemGroup>
+      <_RetiredTask Include="$(TargetPath).*.old" />
+    </ItemGroup>
+    <Delete Files="@(_RetiredTask)" ContinueOnError="WarnAndContinue" />
+    <Move Condition="Exists('$(TargetPath)')" SourceFiles="$(TargetPath)"
+          DestinationFiles="$(TargetPath).$([System.Guid]::NewGuid()).old" />
+  </Target>
   <ItemGroup>
     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.8.3" />
     <PackageReference Include="System.IO.Compression" Version="4.0.0.0" />

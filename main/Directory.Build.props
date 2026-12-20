@@ -14,6 +14,8 @@
     <NuGetVersionAllocationAnalyzer>3.0.0</NuGetVersionAllocationAnalyzer>
     <NuGetVersionCecil>0.10.4</NuGetVersionCecil>
     <NuGetVersionErrorProneNetStructs>0.1.2</NuGetVersionErrorProneNetStructs>
+    <NuGetVersionImmutableCollections>8.0.0</NuGetVersionImmutableCollections>
+    <NuGetVersionImmutableCollections Condition="'$(OS)' == 'Windows_NT'">10.0.10</NuGetVersionImmutableCollections>
     <NuGetVersionMicrosoftTemplateEngine>5.0.403</NuGetVersionMicrosoftTemplateEngine>
     <NuGetVersionMicrosoftTestPlatform>16.11.0</NuGetVersionMicrosoftTestPlatform>
     <NuGetVersionMonoDevelopAnalyzers>0.1.0.2</NuGetVersionMonoDevelopAnalyzers>
@@ -23,6 +25,6 @@
     <NuGetVersionNUnit3>3.16.3</NuGetVersionNUnit3>
     <NuGetVersionVSCodeDebugProtocol>17.2.60629.1</NuGetVersionVSCodeDebugProtocol>
     <NuGetVersionVSComposition>17.7.26</NuGetVersionVSComposition>
-    <NuGetVersionVSEditor>16.4.280</NuGetVersionVSEditor>
+    <NuGetVersionVSEditor>17.4.285-g123a11cf80</NuGetVersionVSEditor>
   </PropertyGroup>
 </Project>

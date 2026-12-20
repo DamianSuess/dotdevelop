@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(RootDirectory)\MonoDevelop.props" />
+  <Import Project="$(ReferencesGtk)" />
+  <PropertyGroup>
+    <OutputPath>$(RootDirectory)\build\AddIns\MonoDevelop.Debugger.DotNetCore</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(RootDirectory)\src\addins\MonoDevelop.Debugger\MonoDevelop.Debugger.csproj" />
+    <ProjectReference Include="$(RootDirectory)\src\addins\MonoDevelop.DotNetCore\MonoDevelop.DotNetCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="MonoDevelop.Debugger.DotNetCore.Gui\" />
+    <Folder Include="MonoDevelop.Debugger.DotNetCore\" />
+    <Update Include="MonoDevelop.Debugger.DotNetCore.Gui\DotNetCoreDebuggerLocationWidget.UI.cs">
+      <DependentUpon>DotNetCoreDebuggerLocationWidget.cs</DependentUpon>
+    </Update>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+</Project>

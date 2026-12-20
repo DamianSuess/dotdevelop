@@ -539,12 +539,12 @@ namespace Mono.TextEditor
 		public IGuardedOperations GuardedOperations;
 		internal MDSpaceReservationStack _spaceReservationStack;
 
-//oe	#if MAC
+#if !WINDOWS
 
 		// on Mac ITextView has the extra member GetSpaceReservationManager that isn't there on Windows
 		ISpaceReservationManager ITextView.GetSpaceReservationManager (string name) => throw new NotImplementedException();
 
-//oe	#endif
+#endif
 
 		public IMDSpaceReservationManager GetSpaceReservationManager (string name)
 		{

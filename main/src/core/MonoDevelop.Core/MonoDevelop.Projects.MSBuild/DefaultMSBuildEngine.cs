@@ -63,6 +63,7 @@ namespace MonoDevelop.Projects.MSBuild
 			public List<MSBuildItemEvaluated> EvaluatedItems = new List<MSBuildItemEvaluated> ();
 			public List<MSBuildItemEvaluated> EvaluatedItemDefinitions = new List<MSBuildItemEvaluated> ();
 			public Dictionary<string,PropertyInfo> Properties = new Dictionary<string, PropertyInfo> (StringComparer.OrdinalIgnoreCase);
+			public Dictionary<MSBuildImport, IDictionary<string, SdkResultItem>> SdkItems;
 			public Dictionary<MSBuildImport,string> Imports = new Dictionary<MSBuildImport, string> ();
 			public Dictionary<string,string> GlobalProperties = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 			public List<MSBuildTarget> Targets = new List<MSBuildTarget> ();
@@ -241,6 +242,7 @@ namespace MonoDevelop.Projects.MSBuild
 				foreach (var p in oldRefProjects)
 					UnloadProject (p);
 				pi.ImportedProjects.Clear ();
+				pi.SdkItems = null;
 			}
 		}
 
@@ -374,8 +376,6 @@ namespace MonoDevelop.Projects.MSBuild
 					var include = context.EvaluateString (item.Include);
 					var exclude = context.EvaluateString (item.Exclude);
 
-					var it = CreateEvaluatedItem (context, project, project.Project, item, include);
-
 					var excludeRegex = !string.IsNullOrEmpty (exclude) ? new Regex (ExcludeToRegex (exclude)) : null;
 
 					Regex directoryExcludeRegex = null;
@@ -386,11 +386,11 @@ namespace MonoDevelop.Projects.MSBuild
 						}
 					}
 
-					if (it.Include.IndexOf (';') == -1)
-						AddItem (project, context, item, it, it.Include, excludeRegex, directoryExcludeRegex, trueCond);
+					if (include.IndexOf (';') == -1)
+						AddItem (project, context, item, include, excludeRegex, directoryExcludeRegex, trueCond);
 					else {
-						foreach (var inc in it.Include.Split (new [] { ';' }, StringSplitOptions.RemoveEmptyEntries))
-							AddItem (project, context, item, it, inc, excludeRegex, directoryExcludeRegex, trueCond);
+						foreach (var inc in include.Split (new [] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+							AddItem (project, context, item, inc, excludeRegex, directoryExcludeRegex, trueCond);
 					}
 				}
 			}
@@ -544,7 +544,7 @@ namespace MonoDevelop.Projects.MSBuild
 			project.EvaluatedItemsIgnoringCondition.RemoveAll (it => it.Name == item.Name && it.Include == include);
 		}
 
-		void AddItem (ProjectInfo project, MSBuildEvaluationContext context, MSBuildItem item, MSBuildItemEvaluated it, string include, Regex excludeRegex, Regex directoryExcludeRegex, bool trueCond)
+		void AddItem (ProjectInfo project, MSBuildEvaluationContext context, MSBuildItem item, string include, Regex excludeRegex, Regex directoryExcludeRegex, bool trueCond)
 		{
 			// Don't add the result from any item that has an empty include. MSBuild never returns those.
 			if (include == string.Empty)
@@ -570,16 +570,10 @@ namespace MonoDevelop.Projects.MSBuild
 					if (trueCond)
 						project.EvaluatedItems.Add (eit);
 				}
-			} else if (include != it.Include) {
-				if (excludeRegex != null && excludeRegex.IsMatch (include))
-					return;
-				it = CreateEvaluatedItem (context, project, project.Project, item, include);
-				project.EvaluatedItemsIgnoringCondition.Add (it);
-				if (trueCond)
-					project.EvaluatedItems.Add (it);
 			} else {
 				if (excludeRegex != null && excludeRegex.IsMatch (include))
 					return;
+				var it = CreateEvaluatedItem (context, project, project.Project, item, include);
 				project.EvaluatedItemsIgnoringCondition.Add (it);
 				if (trueCond)
 					project.EvaluatedItems.Add (it);
@@ -1067,6 +1061,20 @@ namespace MonoDevelop.Projects.MSBuild
 			if (evalItems) {
 				// Properties have already been evaluated
 				// Don't evaluate properties, only items and other elements
+				if (project.SdkItems != null && project.SdkItems.TryGetValue (import, out var items)) {
+					foreach (var entry in items) {
+						var spec = entry.Value.ItemSpec;
+						var item = new MSBuildItemEvaluated (project.Project, entry.Key, spec, spec) { IsImported = true };
+						var metadata = new Dictionary<string, IMSBuildPropertyEvaluated> (StringComparer.OrdinalIgnoreCase);
+						if (entry.Value.Metadata != null) {
+							foreach (var pair in entry.Value.Metadata)
+								metadata [pair.Key] = new MSBuildPropertyEvaluated (project.Project, pair.Key, pair.Value, pair.Value);
+						}
+						((MSBuildPropertyGroupEvaluated)item.Metadata).SetProperties (metadata);
+						project.EvaluatedItems.Add (item);
+						project.EvaluatedItemsIgnoringCondition.Add (item);
+					}
+				}
 				var importedProjects = GetImportedProjects (project, import);
 				for (int i = 0; i < importedProjects.Count; ++i) {
 					var p = importedProjects [i];
@@ -1121,6 +1129,7 @@ namespace MonoDevelop.Projects.MSBuild
 				if (propertyStart == -1)
 					return;
 				
+				var importedFiles = new HashSet<string> (files ?? Array.Empty<string> (), FilePath.PathComparer);
 				var importSearchPaths = context.GetProjectImportSearchPaths ();
 				for (int i = 0; i < importSearchPaths.Count; ++i) {
 					var prop = importSearchPaths [i];
@@ -1131,8 +1140,10 @@ namespace MonoDevelop.Projects.MSBuild
 
 					files = GetImportFiles (project, context, import, prop.Property, prop.Path, out resolvedSdksPath, out keepSearching);
 					if (files != null) {
-						foreach (var f in files)
-							ImportFile (project, context, import, f, resolvedSdksPath);
+						foreach (var f in files) {
+							if (importedFiles.Add (f))
+								ImportFile (project, context, import, f, resolvedSdksPath);
+						}
 					}
 					if (!keepSearching)
 						break;
@@ -1154,46 +1165,79 @@ namespace MonoDevelop.Projects.MSBuild
 			resolvedSdksPath = null;
 			var projectPath = context.EvaluateString (import.Project);
 			project.Imports [import] = projectPath;
-
-			string basePath;
-			if (!string.IsNullOrEmpty (import.Sdk) && SdkReference.TryParse (import.Sdk, out var sdkRef)) {
-				basePath = SdkResolution.GetResolver (project.GetRootMSBuildProject ().TargetRuntime).GetSdkPath (sdkRef, CustomLoggingService.Instance, null, project.Project.FileName, project.Project.SolutionDirectory);
-				if (basePath == null) {
-					keepSearching = true;
-					return null;
-				} else
-					// We return here the value of $(MSBuildSDKsPath) where this SDK is located
-					resolvedSdksPath = ((FilePath)basePath).ParentDirectory.ParentDirectory;
-			} else
-				basePath = project.Project.BaseDirectory;
-
-			if (!SafeParseAndEvaluate (project, context, import.Condition, true, basePath)) {
-				// Condition evaluates to false. Keep searching because maybe another value for the path property makes
-				// the condition evaluate to true.
+			if (string.IsNullOrEmpty (projectPath)) {
 				keepSearching = true;
 				return null;
 			}
 
-			string path = MSBuildProjectService.FromMSBuildPath (basePath, projectPath);
+			keepSearching = true;
+			if (!SafeParseAndEvaluate (project, context, import.Condition, true, project.Project.BaseDirectory))
+				return null;
 
-			var fileName = Path.GetFileName (path);
-
-			if (fileName.IndexOfAny (wildcards) == -1) {
-				// Not a wildcard. Keep searching if the file doesn't exist.
-				var result = File.Exists (path) ? new [] { path } : null;
-				keepSearching = result == null;
-				return result;
-			}
-			else {
-				// Wildcard import. Always keep searching since we want to import all files that match from all search paths.
-				keepSearching = true;
-				path = Path.GetDirectoryName (path);
-				if (!Directory.Exists (path))
+			var matches = new List<string> ();
+			if (!string.IsNullOrEmpty (import.Sdk) && SdkReference.TryParse (import.Sdk, out var sdkRef)) {
+				var resolver = SdkResolution.GetResolver (project.GetRootMSBuildProject ().TargetRuntime);
+				var result = resolver.ResolveSdk (sdkRef, CustomLoggingService.Instance, null, project.Project.FileName, project.Project.SolutionDirectory);
+				if (result == null)
 					return null;
-				var files = Directory.GetFiles (path, fileName);
-				Array.Sort (files);
-				return files;
+
+				if (result.PropertiesToAdd != null) {
+					foreach (var pair in result.PropertiesToAdd) {
+						StoreProperty (project, pair.Key, pair.Value, pair.Value);
+						context.SetPropertyValue (pair.Key, pair.Value);
+					}
+				}
+				if (result.ItemsToAdd != null) {
+					if (project.SdkItems == null)
+						project.SdkItems = new Dictionary<MSBuildImport, IDictionary<string, SdkResultItem>> ();
+					project.SdkItems [import] = result.ItemsToAdd;
+				}
+
+				// Workload resolvers may succeed with zero, one or multiple import directories.
+				keepSearching = false;
+				if (string.IsNullOrEmpty (result.Path))
+					return null;
+				resolvedSdksPath = ((FilePath)result.Path).ParentDirectory.ParentDirectory;
+				AddImportFiles (matches, result.Path, projectPath, ref keepSearching);
+				if (result.AdditionalPaths != null) {
+					foreach (var path in result.AdditionalPaths)
+						AddImportFiles (matches, path, projectPath, ref keepSearching);
+				}
+			} else {
+				keepSearching = false;
+				AddImportFiles (matches, project.Project.BaseDirectory, projectPath, ref keepSearching);
 			}
+			return matches.Count == 0 ? null : matches.Distinct (FilePath.PathComparer).ToArray ();
+		}
+
+		static void AddImportFiles (List<string> matches, string basePath, string projectPath, ref bool keepSearching)
+		{
+			// Split before unescaping so that an escaped semicolon remains part of its filename.
+			foreach (var entry in projectPath.Split (';')) {
+				var importPath = entry.Trim ();
+				if (importPath.Length == 0)
+					continue;
+
+				var path = MSBuildProjectService.FromMSBuildPath (basePath, importPath);
+				var fileName = Path.GetFileName (path);
+
+				if (fileName.IndexOfAny (wildcards) == -1) {
+					if (File.Exists (path))
+						matches.Add (path);
+					else
+						keepSearching = true;
+				} else {
+					// Search every fallback directory for wildcard imports.
+					keepSearching = true;
+					var directory = Path.GetDirectoryName (path);
+					if (Directory.Exists (directory)) {
+						var files = Directory.GetFiles (directory, fileName);
+						Array.Sort (files);
+						matches.AddRange (files);
+					}
+				}
+			}
+
 		}
 
 		void ImportFile (ProjectInfo project, MSBuildEvaluationContext context, MSBuildImport import, string file, string resolvedSdksPath)

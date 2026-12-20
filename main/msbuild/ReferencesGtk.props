@@ -8,9 +8,9 @@
     <DefineConstants Condition="$(HaveGtkSharp)">$(DefineConstants);GTK3;GTK_SHARP</DefineConstants>
   </PropertyGroup>
 
-  <ItemGroup Condition="$(HaveGtkSharp)">
-    <PackageReference Include="GtkSharp" Version="3.22.25.98" />
-  </ItemGroup>
+  <!-- Legacy Visual Studio restore collects PackageReferences even in disabled
+       item groups. Only import the GTK 3 package when that backend is active. -->
+  <Import Project="ReferencesGtk3.props" Condition="$(HaveGtkSharp)" />
   <ItemGroup Condition="!$(HaveGtkSharp)">
     <Reference Include="atk-sharp, Version=2.12.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f">
       <Private>$(ReferencesGtkCopyToOutput)</Private>

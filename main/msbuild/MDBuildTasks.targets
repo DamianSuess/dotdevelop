@@ -1,7 +1,7 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 	<PropertyGroup>
 		<MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
-		<MDBuildTasksAssembly>$(MSBuildThisFileDirectory)MDBuildTasks\bin\MDBuildTasks.dll</MDBuildTasksAssembly>
+		<MDBuildTasksAssembly>$(MSBuildThisFileDirectory)MDBuildTasks\bin\Tasks\MDBuildTasks.dll</MDBuildTasksAssembly>
 	</PropertyGroup>
 
 	<!-- Ensure the tasks are built before any project that includes these files -->

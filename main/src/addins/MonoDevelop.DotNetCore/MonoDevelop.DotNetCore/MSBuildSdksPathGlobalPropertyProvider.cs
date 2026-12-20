@@ -73,6 +73,12 @@ namespace MonoDevelop.DotNetCore
 			if (sdksPath != null)
 				properties.Add ("MSBuildSDKsPath", sdksPath);
 
+			// Full MSBuild uses the SDK's compiler when the dotnet host is available.
+			if (MonoDevelop.Core.Platform.IsWindows && DotNetCoreRuntime.IsInstalled &&
+				string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("DOTNET_HOST_PATH")) &&
+				System.IO.File.Exists (DotNetCoreRuntime.FileName))
+				properties.Add ("DOTNET_HOST_PATH", DotNetCoreRuntime.FileName);
+
 			return properties;
 		}
 

@@ -1,6 +1,9 @@
 @echo off
 setlocal enableextensions enabledelayedexpansion
 
+REM Ensure we're executing from this directory
+cd /D "%~dp0
+
 if exist "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" (
 	FOR /F "delims=" %%E in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\installer\vswhere.exe" -latest -property installationPath') DO (
 		set "MSBUILD_EXE=%%E\MSBuild\Current\Bin\MSBuild.exe"
@@ -11,6 +14,10 @@ if exist "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" (
 )
 
 FOR %%E in (Enterprise, Professional, Community) DO (
+	set "MSBUILD_EXE=%ProgramFiles%\Microsoft Visual Studio\18\%%E\MSBuild\Current\Bin\MSBuild.exe"
+	if exist "!MSBUILD_EXE!" goto :build
+	set "MSBUILD_EXE=%ProgramFiles%\Microsoft Visual Studio\2022\%%E\MSBuild\Current\Bin\MSBuild.exe"
+	if exist "!MSBUILD_EXE!" goto :build
 	set "MSBUILD_EXE=%ProgramFiles(x86)%\Microsoft Visual Studio\2019\%%E\MSBuild\Current\Bin\MSBuild.exe"
 	if exist "!MSBUILD_EXE!" goto :build
 	set "MSBUILD_EXE=%ProgramFiles(x86)%\Microsoft Visual Studio\2017\%%E\MSBuild\15.0\Bin\MSBuild.exe"
@@ -32,19 +39,23 @@ FOR /F "delims=" %%E IN ('dir /b /ad "%ProgramFiles(x86)%\Microsoft Visual Studi
 	)
 )
 
-echo Could not find MSBuild 15
+echo Could not find MSBuild
 exit /b 1
 
 :build
 
-git submodule sync || goto :error
-git submodule update --init --recursive || goto :error
+echo Using MSBuild: '%MSBUILD_EXE%'
+
+echo Restoring solution...
+
 "external\nuget-binary\NuGet.exe" restore Main.sln
 
 "%MSBUILD_EXE%" external\fsharpbinding\.paket\paket.targets /t:RestorePackages /p:PaketReferences="%~dp0external\fsharpbinding\MonoDevelop.FSharpBinding\paket.references"
 
 if not defined CONFIG (set "CONFIG=DebugWin32")
 set "PLATFORM=Any CPU"
+
+echo Building solution...
 
 "%MSBUILD_EXE%" Main.sln /bl:MonoDevelop.binlog /r /m "/p:Configuration=%CONFIG%" "/p:Platform=%PLATFORM%" %* || goto :error
 goto :eof

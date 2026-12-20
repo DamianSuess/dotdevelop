@@ -170,8 +170,8 @@
       <Name>MonoDevelop.FSharp.Gui</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\src\addins\MonoDevelop.DesignerSupport\MonoDevelop.DesignerSupport.csproj">
-      <Project>{364E4FEE-0F78-4AEC-A170-BB6AC93E8F9A}</Project>
-      <Name>MonoDevelop.DesignerSupport.Mac</Name>
+      <Project>{2C24D515-4A2C-445C-8419-C09231913CFA}</Project>
+      <Name>MonoDevelop.DesignerSupport</Name>
       <Private>False</Private>
     </ProjectReference>
     <ProjectReference Include="..\..\..\src\addins\MonoDevelop.SourceEditor2\MonoDevelop.SourceEditor.csproj">

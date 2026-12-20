@@ -4,7 +4,20 @@ To build DotDevelop from scratch you will need to following pre-requisites.
 
 Please note, Ubuntu 20.04 LTS is the perferred environment for buiding from source as Ubuntu 22.04 LTS doesn’t support .NET Core 3.1 or 2.0 since the distro only supports openSSL 3.
 
-## Build Environment Requirements
+## Bulding Environment Requirements
+
+### Windows
+
+1. Install .NET Framework 4.8
+2. Run, `./main/winbuild.bat`
+
+### Creating the Installer
+
+See, setup's [README.md](setup/WixSetup/README.md) for more info.
+
+* Windows: `dotnet build setup/WixSetup/WixSetup.wixproj -c Release`
+
+## OLD Build Environment Requirements
 
 The following steps are for Ubuntu, other distros may require different URLs.
 
@@ -93,12 +106,11 @@ mono main/build/bin/MonoDevelop.exe
 once you have a sucessfull build on Linux you can also start Dotdevelop for building Dotdevelop
 ```bash
 git clone -b main https://github.com/dotdevelop/dotdevelop.git
-git submodule update --init
-cd main
+cd dotdevelop/main
 nuget restore
 ```
 
-open Main.sln from Dotdevelop 
+open Main.sln from Dotdevelop
 select Mondevelop.Startup and DebugGnome!!
 
 ### Verify .NET Core Debugger is attached
@@ -106,24 +118,24 @@ select Mondevelop.Startup and DebugGnome!!
 1. Launch, MonoDevelop
 2. Edit > Preferences > Projects > .NET Core Debuggers
 3. Click `...` and navigate to, `main/build/AddIns/Samsung.Netcoredbg/netcoredbg`
-4. Click, OK and start debugging  
+4. Click, OK and start debugging
 
 
 ### Running DotDevelop with .NET6.0+ installed
 
-With dotnet-sdk-6.0+ installed, the following error occurs:-  
+With dotnet-sdk-6.0+ installed, the following error occurs:-
 
-"MSB4236 WorkloadAutoImportPropsLocator could not be found".  
+"MSB4236 WorkloadAutoImportPropsLocator could not be found".
 
-This is described by  [this issue](https://github.com/dotnet/sdk/issues/17461) with the following workaround:-   
+This is described by  [this issue](https://github.com/dotnet/sdk/issues/17461) with the following workaround:-
 
-Set the environment variable `MSBuildEnableWorkloadResolver=false` prior to starting monodevelop  
+Set the environment variable `MSBuildEnableWorkloadResolver=false` prior to starting monodevelop
 
-eg, in a terminal, before starting dotdevelop as above...   
-  
+eg, in a terminal, before starting dotdevelop as above...
+
 ```bash
 export MSBuildEnableWorkloadResolver=false
-mono ./main/build/bin/MonoDevelop.exe --no-redirect 
+mono ./main/build/bin/MonoDevelop.exe --no-redirect
 ```
 ### CI mainfest
 Take a look at [the CI manifest](https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows/monodevelop.yml) in case the latest steps differ from above.

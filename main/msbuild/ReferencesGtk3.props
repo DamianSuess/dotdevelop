@@ -1,0 +1,21 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Include="GtkSharp" Version="3.22.25.98" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'MonoDevelop.Ide' Or '$(MSBuildProjectName)' == 'MonoDevelop.SourceEditor'">
+    <ProjectReference Include="$(MonoDevelopRootDir)external\xwt\Xwt.GtkSharp\Xwt.GtkSharp.csproj">
+      <Project>{8F0B736F-8353-4A6C-B471-192D826BDD81}</Project>
+      <Name>Xwt.GtkSharp</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'MonoDevelop.Ide'">
+    <ProjectReference Include="$(MonoDevelopRootDir)src\core\MonoDevelop.GtkExtensions\MonoDevelop.GtkExtensions.csproj">
+      <Project>{0A8EB4EA-60B4-4708-BA45-68C5E730ED00}</Project>
+      <Name>MonoDevelop.GtkExtensions</Name>
+    </ProjectReference>
+    <ProjectReference Include="$(MonoDevelopRootDir)external\mono-addins\Mono.Addins.GuiGtk3\Mono.Addins.GuiGtk3.csproj">
+      <Project>{410A7DC9-E7DA-43E6-B592-93E2A344B660}</Project>
+      <Name>Mono.Addins.GuiGtk3</Name>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
