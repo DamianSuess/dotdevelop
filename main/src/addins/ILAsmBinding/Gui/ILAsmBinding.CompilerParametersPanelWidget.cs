@@ -45,7 +45,7 @@ namespace ILAsmBinding
 			this.label86 = new global::Gtk.Label ();
 			this.label86.Name = "label86";
 			this.label86.Xalign = 0F;
-			this.label86.LabelProp = global::Mono.Unix.Catalog.GetString ("Compile _Target:");
+			this.label86.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Compile _Target:");
 			this.label86.UseUnderline = true;
 			this.hbox1.Add (this.label86);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label86]));
@@ -77,7 +77,7 @@ namespace ILAsmBinding
 			this.checkbuttonIncludeDebugInfo = new global::Gtk.CheckButton ();
 			this.checkbuttonIncludeDebugInfo.CanFocus = true;
 			this.checkbuttonIncludeDebugInfo.Name = "checkbuttonIncludeDebugInfo";
-			this.checkbuttonIncludeDebugInfo.Label = global::Mono.Unix.Catalog.GetString ("Include debug information");
+			this.checkbuttonIncludeDebugInfo.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Include debug information");
 			this.checkbuttonIncludeDebugInfo.DrawIndicator = true;
 			this.checkbuttonIncludeDebugInfo.UseUnderline = true;
 			this.vbox3.Add (this.checkbuttonIncludeDebugInfo);
@@ -89,7 +89,7 @@ namespace ILAsmBinding
 			this.frame1.Add (this.GtkAlignment);
 			this.GtkLabel1 = new global::Gtk.Label ();
 			this.GtkLabel1.Name = "GtkLabel1";
-			this.GtkLabel1.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Code Generation</b>");
+			this.GtkLabel1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Code Generation</b>");
 			this.GtkLabel1.UseMarkup = true;
 			this.frame1.LabelWidget = this.GtkLabel1;
 			this.vbox1.Add (this.frame1);

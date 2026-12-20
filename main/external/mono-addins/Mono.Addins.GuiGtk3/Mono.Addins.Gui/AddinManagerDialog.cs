@@ -32,7 +32,7 @@ using System;
 using Gtk;
 using Mono.Addins.Setup;
 using Mono.Addins;
-using Mono.Unix;
+using Catalog = MonoDevelop.GtkCatalog;
 using System.Threading;
 using System.Text;
 using System.Collections.Generic;

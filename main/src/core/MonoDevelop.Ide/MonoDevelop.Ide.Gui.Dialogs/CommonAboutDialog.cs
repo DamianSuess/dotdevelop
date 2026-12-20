@@ -68,11 +68,14 @@ Console.WriteLine( "oeDEBUG :: CommonAboutDialog ctor" );
 		//oe	Title = string.Format (GettextCatalog.GetString ("About {0}"), BrandingService.ApplicationName);
 
 			Title = string.Format (GettextCatalog.GetString ("About {0}"), BrandingService.ApplicationLongName);
-			TransientFor = IdeApp.Workbench.RootWindow; // oe REVERTED from monodevelop-7.8
-
-			AllowGrow = false;
-			HasSeparator = false;
-			BorderWidth = 0;
+            TransientFor = IdeApp.Workbench.RootWindow; // oe REVERTED from monodevelop-7.8
+#if GTK3
+            this.Resizable = false;
+#else
+            AllowGrow = false;
+            HasSeparator = false;
+#endif
+            BorderWidth = 0;
 
 			var notebook = new Notebook ();
 			notebook.ShowTabs = false;
@@ -80,8 +83,7 @@ Console.WriteLine( "oeDEBUG :: CommonAboutDialog ctor" );
 			notebook.BorderWidth = 0;
 			notebook.AppendPage (new AboutMonoDevelopTabPage (), new Label (Title));
 			notebook.AppendPage (new VersionInformationTabPage (), new Label (GettextCatalog.GetString ("Version Information")));
-			VBox.PackStart (notebook, true, true, 0);
-
+			ContentArea.PackStart (notebook, true, true, 0);
 			var copyButton = new Button () { Label = GettextCatalog.GetString ("Copy Information") };
 			copyButton.Clicked += (sender, e) => CopyBufferToClipboard ();
 			ActionArea.PackEnd (copyButton, false, false, 0);

@@ -4,7 +4,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <ReferencesGtkCopyToOutput Condition="$(ReferencesGtkCopyToOutput) == ''">false</ReferencesGtkCopyToOutput>
-    <HaveGtkSharp>false</HaveGtkSharp>
+    <HaveGtkSharp Condition="'$(HaveGtkSharp)' == ''">true</HaveGtkSharp>
     <DefineConstants Condition="$(HaveGtkSharp)">$(DefineConstants);GTK3;GTK_SHARP</DefineConstants>
   </PropertyGroup>
 

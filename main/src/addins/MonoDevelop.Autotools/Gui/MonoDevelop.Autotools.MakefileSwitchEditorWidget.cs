@@ -39,7 +39,7 @@ namespace MonoDevelop.Autotools
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Switch list</b>");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Switch list</b>");
 			this.label1.UseMarkup = true;
 			this.vbox2.Add (this.label1);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label1]));
@@ -54,7 +54,7 @@ namespace MonoDevelop.Autotools
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Use the following list to define new switches usable with autotools configure script. Each switch is mapped to a define that you can use to do conditional compilation in your source files.");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Use the following list to define new switches usable with autotools configure script. Each switch is mapped to a define that you can use to do conditional compilation in your source files.");
 			this.label2.Wrap = true;
 			this.label2.WidthChars = 78;
 			this.alignment2.Add (this.label2);

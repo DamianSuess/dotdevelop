@@ -29,12 +29,12 @@ namespace MonoDevelop.VersionControl.Git
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.VersionControl.Git.EditBranchDialog
 			this.Name = "MonoDevelop.VersionControl.Git.EditBranchDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Branch Properties");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Branch Properties");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.VersionControl.Git.EditBranchDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
-			w1.Name = "dialog1_VBox";
-			w1.BorderWidth = ((uint)(2));
+			// global::Gtk.VBox w1 = this.VBox;
+			// w1.Name = "dialog1_VBox";
+			// w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
 			this.vbox5 = new global::Gtk.VBox ();
 			this.vbox5.Name = "vbox5";
@@ -59,7 +59,7 @@ namespace MonoDevelop.VersionControl.Git
 			// Container child table4.Gtk.Table+TableChild
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Name:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Name:");
 			this.table4.Add (this.label4);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.table4 [this.label4]));
 			w3.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -68,7 +68,7 @@ namespace MonoDevelop.VersionControl.Git
 			this.labelError = new global::Gtk.Label ();
 			this.labelError.Name = "labelError";
 			this.labelError.Xalign = 0F;
-			this.labelError.LabelProp = global::Mono.Unix.Catalog.GetString ("Error");
+			this.labelError.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Error");
 			this.table4.Add (this.labelError);
 			global::Gtk.Table.TableChild w4 = ((global::Gtk.Table.TableChild)(this.table4 [this.labelError]));
 			w4.TopAttach = ((uint)(1));
@@ -85,7 +85,7 @@ namespace MonoDevelop.VersionControl.Git
 			this.checkTrack = new global::Gtk.CheckButton ();
 			this.checkTrack.CanFocus = true;
 			this.checkTrack.Name = "checkTrack";
-			this.checkTrack.Label = global::Mono.Unix.Catalog.GetString ("Track a branch:");
+			this.checkTrack.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Track a branch:");
 			this.checkTrack.DrawIndicator = true;
 			this.checkTrack.UseUnderline = true;
 			this.vbox5.Add (this.checkTrack);
@@ -106,17 +106,17 @@ namespace MonoDevelop.VersionControl.Git
 			w8.Position = 2;
 			w8.Expand = false;
 			w8.Fill = false;
-			w1.Add (this.vbox5);
-			global::Gtk.Box.BoxChild w9 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox5]));
-			w9.Position = 0;
-			w9.Expand = false;
-			w9.Fill = false;
+			// w1.Add (this.vbox5);
+			// global::Gtk.Box.BoxChild w9 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox5]));
+			// w9.Position = 0;
+			// w9.Expand = false;
+			// w9.Fill = false;
 			// Internal child MonoDevelop.VersionControl.Git.EditBranchDialog.ActionArea
-			global::Gtk.HButtonBox w10 = this.ActionArea;
-			w10.Name = "dialog1_ActionArea";
-			w10.Spacing = 10;
-			w10.BorderWidth = ((uint)(5));
-			w10.LayoutStyle = ((global::Gtk.ButtonBoxStyle)(4));
+			// global::Gtk.HButtonBox w10 = this.ActionArea;
+			// w10.Name = "dialog1_ActionArea";
+			// w10.Spacing = 10;
+			// w10.BorderWidth = ((uint)(5));
+			// w10.LayoutStyle = ((global::Gtk.ButtonBoxStyle)(4));
 			// Container child dialog1_ActionArea.Gtk.ButtonBox+ButtonBoxChild
 			this.buttonCancel = new global::Gtk.Button ();
 			this.buttonCancel.CanDefault = true;
@@ -126,9 +126,9 @@ namespace MonoDevelop.VersionControl.Git
 			this.buttonCancel.UseUnderline = true;
 			this.buttonCancel.Label = "gtk-cancel";
 			this.AddActionWidget (this.buttonCancel, -6);
-			global::Gtk.ButtonBox.ButtonBoxChild w11 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.buttonCancel]));
-			w11.Expand = false;
-			w11.Fill = false;
+			// global::Gtk.ButtonBox.ButtonBoxChild w11 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.buttonCancel]));
+			// w11.Expand = false;
+			// w11.Fill = false;
 			// Container child dialog1_ActionArea.Gtk.ButtonBox+ButtonBoxChild
 			this.buttonOk = new global::Gtk.Button ();
 			this.buttonOk.CanDefault = true;
@@ -138,10 +138,10 @@ namespace MonoDevelop.VersionControl.Git
 			this.buttonOk.UseUnderline = true;
 			this.buttonOk.Label = "gtk-ok";
 			this.AddActionWidget (this.buttonOk, -5);
-			global::Gtk.ButtonBox.ButtonBoxChild w12 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.buttonOk]));
-			w12.Position = 1;
-			w12.Expand = false;
-			w12.Fill = false;
+			// global::Gtk.ButtonBox.ButtonBoxChild w12 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.buttonOk]));
+			// w12.Position = 1;
+			// w12.Expand = false;
+			// w12.Fill = false;
 			if ((this.Child != null)) {
 				this.Child.ShowAll ();
 			}

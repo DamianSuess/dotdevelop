@@ -17,7 +17,7 @@ namespace MonoDevelop.Ide.Execution
 		private global::Gtk.Label label4;
 		private global::Gtk.Entry entryModeName;
 		private global::Gtk.Label label3;
-		private global::Gtk.ComboBox comboStore;
+		private global::Gtk.ComboBoxText comboStore;
 		private global::Gtk.CheckButton checkPrompt;
 		private global::Gtk.Button buttonCancel;
 		private global::Gtk.Button buttonOk;
@@ -27,11 +27,11 @@ namespace MonoDevelop.Ide.Execution
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Ide.Execution.CustomExecutionModeDialog
 			this.Name = "MonoDevelop.Ide.Execution.CustomExecutionModeDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Execution Arguments");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Execution Arguments");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.Modal = true;
 			// Internal child MonoDevelop.Ide.Execution.CustomExecutionModeDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -50,7 +50,7 @@ namespace MonoDevelop.Ide.Execution
 			// Container child hbox5.Gtk.Box+BoxChild
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Execution Mode:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Execution Mode:");
 			this.hbox5.Add (this.label2);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox5 [this.label2]));
 			w2.Position = 0;
@@ -105,7 +105,7 @@ namespace MonoDevelop.Ide.Execution
 			this.checkSave = new global::Gtk.CheckButton ();
 			this.checkSave.CanFocus = true;
 			this.checkSave.Name = "checkSave";
-			this.checkSave.Label = global::Mono.Unix.Catalog.GetString ("Save this configuration as a custom execution mode");
+			this.checkSave.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Save this configuration as a custom execution mode");
 			this.checkSave.DrawIndicator = true;
 			this.checkSave.UseUnderline = true;
 			this.boxSave.Add (this.checkSave);
@@ -120,7 +120,7 @@ namespace MonoDevelop.Ide.Execution
 			// Container child boxName.Gtk.Box+BoxChild
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Custom Mode Name:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Custom Mode Name:");
 			this.boxName.Add (this.label4);
 			global::Gtk.Box.BoxChild w10 = ((global::Gtk.Box.BoxChild)(this.boxName [this.label4]));
 			w10.Position = 0;
@@ -138,17 +138,17 @@ namespace MonoDevelop.Ide.Execution
 			// Container child boxName.Gtk.Box+BoxChild
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Available for:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Available for:");
 			this.boxName.Add (this.label3);
 			global::Gtk.Box.BoxChild w12 = ((global::Gtk.Box.BoxChild)(this.boxName [this.label3]));
 			w12.Position = 2;
 			w12.Expand = false;
 			w12.Fill = false;
 			// Container child boxName.Gtk.Box+BoxChild
-			this.comboStore = global::Gtk.ComboBox.NewText ();
-			this.comboStore.AppendText (global::Mono.Unix.Catalog.GetString ("Only this project"));
-			this.comboStore.AppendText (global::Mono.Unix.Catalog.GetString ("Only this solution"));
-			this.comboStore.AppendText (global::Mono.Unix.Catalog.GetString ("All solutions"));
+			this.comboStore = new global::Gtk.ComboBoxText ();
+			this.comboStore.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Only this project"));
+			this.comboStore.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Only this solution"));
+			this.comboStore.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("All solutions"));
 			this.comboStore.Name = "comboStore";
 			this.comboStore.Active = 0;
 			this.boxName.Add (this.comboStore);
@@ -165,7 +165,7 @@ namespace MonoDevelop.Ide.Execution
 			this.checkPrompt = new global::Gtk.CheckButton ();
 			this.checkPrompt.CanFocus = true;
 			this.checkPrompt.Name = "checkPrompt";
-			this.checkPrompt.Label = global::Mono.Unix.Catalog.GetString ("Always show the parameters window before running this custom mode");
+			this.checkPrompt.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Always show the parameters window before running this custom mode");
 			this.checkPrompt.DrawIndicator = true;
 			this.checkPrompt.UseUnderline = true;
 			this.boxSave.Add (this.checkPrompt);
@@ -183,7 +183,7 @@ namespace MonoDevelop.Ide.Execution
 			global::Gtk.Box.BoxChild w17 = ((global::Gtk.Box.BoxChild)(w1 [this.boxEditor]));
 			w17.Position = 0;
 			// Internal child MonoDevelop.Ide.Execution.CustomExecutionModeDialog.ActionArea
-			global::Gtk.HButtonBox w18 = this.ActionArea;
+			global::Gtk.HButtonBox w18 = (Gtk.HButtonBox)this.ActionArea;
 			w18.Name = "dialog1_ActionArea";
 			w18.Spacing = 10;
 			w18.BorderWidth = ((uint)(5));

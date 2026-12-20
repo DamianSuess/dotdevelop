@@ -1,6 +1,6 @@
 <Project>
   <ItemGroup>
-    <PackageReference Include="GtkSharp" Version="3.22.25.98" />
+    <PackageReference Include="GtkSharp" Version="3.24.24.95" />
   </ItemGroup>
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'MonoDevelop.Ide' Or '$(MSBuildProjectName)' == 'MonoDevelop.SourceEditor'">
     <ProjectReference Include="$(MonoDevelopRootDir)external\xwt\Xwt.GtkSharp\Xwt.GtkSharp.csproj">

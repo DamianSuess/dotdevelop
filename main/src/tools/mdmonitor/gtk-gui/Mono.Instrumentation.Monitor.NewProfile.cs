@@ -15,10 +15,10 @@ namespace Mono.Instrumentation.Monitor
 			global::Stetic.Gui.Initialize (this);
 			// Widget Mono.Instrumentation.Monitor.NewProfile
 			this.Name = "Mono.Instrumentation.Monitor.NewProfile";
-			this.Title = global::Mono.Unix.Catalog.GetString ("New View");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("New View");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child Mono.Instrumentation.Monitor.NewProfile.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -30,7 +30,7 @@ namespace Mono.Instrumentation.Monitor
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("View Name:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("View Name:");
 			this.vbox2.Add (this.label1);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label1]));
 			w2.Position = 0;
@@ -53,7 +53,7 @@ namespace Mono.Instrumentation.Monitor
 			w4.Expand = false;
 			w4.Fill = false;
 			// Internal child Mono.Instrumentation.Monitor.NewProfile.ActionArea
-			global::Gtk.HButtonBox w5 = this.ActionArea;
+			global::Gtk.HButtonBox w5 = (Gtk.HButtonBox)this.ActionArea;
 			w5.Name = "dialog1_ActionArea";
 			w5.Spacing = 10;
 			w5.BorderWidth = ((uint)(5));

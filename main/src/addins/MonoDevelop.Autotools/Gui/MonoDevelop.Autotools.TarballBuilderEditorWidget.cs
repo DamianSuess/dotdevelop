@@ -14,7 +14,7 @@ namespace MonoDevelop.Autotools
 		private global::Gtk.HBox boxConfig;
 		private global::Gtk.Label label4;
 		private global::Gtk.Label label3;
-		private global::Gtk.ComboBox comboConfigs;
+		private global::Gtk.ComboBoxText comboConfigs;
 		private global::Gtk.HBox boxConfig1;
 		private global::Gtk.Label label5;
 		private global::Gtk.Label label6;
@@ -47,7 +47,7 @@ namespace MonoDevelop.Autotools
 			// Container child hbox1.Gtk.Box+BoxChild
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Deploy directory:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Deploy directory:");
 			this.hbox1.Add (this.label2);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label2]));
 			w1.Position = 0;
@@ -66,20 +66,20 @@ namespace MonoDevelop.Autotools
 			w3.Expand = false;
 			w3.Fill = false;
 			// Container child vbox2.Gtk.Box+BoxChild
-			this.radioUseExisting = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Use existing Makefiles"));
+			this.radioUseExisting = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Use existing Makefiles"));
 			this.radioUseExisting.CanFocus = true;
 			this.radioUseExisting.Name = "radioUseExisting";
 			this.radioUseExisting.Active = true;
 			this.radioUseExisting.DrawIndicator = true;
 			this.radioUseExisting.UseUnderline = true;
-			this.radioUseExisting.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			this.radioUseExisting.Group = new Gtk.RadioButton [0];
 			this.vbox2.Add (this.radioUseExisting);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.radioUseExisting]));
 			w4.Position = 1;
 			w4.Expand = false;
 			w4.Fill = false;
 			// Container child vbox2.Gtk.Box+BoxChild
-			this.radioGenerate = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Generate new Makefiles"));
+			this.radioGenerate = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Generate new Makefiles"));
 			this.radioGenerate.CanFocus = true;
 			this.radioGenerate.Name = "radioGenerate";
 			this.radioGenerate.DrawIndicator = true;
@@ -110,14 +110,14 @@ namespace MonoDevelop.Autotools
 			// Container child boxConfig.Gtk.Box+BoxChild
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Default configuration:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Default configuration:");
 			this.boxConfig.Add (this.label3);
 			global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(this.boxConfig [this.label3]));
 			w7.Position = 1;
 			w7.Expand = false;
 			w7.Fill = false;
 			// Container child boxConfig.Gtk.Box+BoxChild
-			this.comboConfigs = global::Gtk.ComboBox.NewText ();
+			this.comboConfigs = new global::Gtk.ComboBoxText ();
 			this.comboConfigs.Name = "comboConfigs";
 			this.boxConfig.Add (this.comboConfigs);
 			global::Gtk.Box.BoxChild w8 = ((global::Gtk.Box.BoxChild)(this.boxConfig [this.comboConfigs]));
@@ -143,7 +143,7 @@ namespace MonoDevelop.Autotools
 			// Container child boxConfig1.Gtk.Box+BoxChild
 			this.label6 = new global::Gtk.Label ();
 			this.label6.Name = "label6";
-			this.label6.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the kind of Makefile to generate:");
+			this.label6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the kind of Makefile to generate:");
 			this.boxConfig1.Add (this.label6);
 			global::Gtk.Box.BoxChild w11 = ((global::Gtk.Box.BoxChild)(this.boxConfig1 [this.label6]));
 			w11.Position = 1;
@@ -168,19 +168,19 @@ namespace MonoDevelop.Autotools
 			w13.Expand = false;
 			w13.Fill = false;
 			// Container child hbox3.Gtk.Box+BoxChild
-			this.rbAutotools = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Autotools based"));
+			this.rbAutotools = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Autotools based"));
 			this.rbAutotools.CanFocus = true;
 			this.rbAutotools.Name = "rbAutotools";
 			this.rbAutotools.Active = true;
 			this.rbAutotools.DrawIndicator = true;
 			this.rbAutotools.UseUnderline = true;
-			this.rbAutotools.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			this.rbAutotools.Group = new Gtk.RadioButton [0];
 			this.rbAutotools.Remove (this.rbAutotools.Child);
 			// Container child rbAutotools.Gtk.Container+ContainerChild
 			this.label9 = new global::Gtk.Label ();
 			this.label9.WidthRequest = 550;
 			this.label9.Name = "label9";
-			this.label9.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Autotools based Makefile</b>\nGenerates a Makefile structure based on Autotools, with the standard targets and configuration scripts.");
+			this.label9.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Autotools based Makefile</b>\nGenerates a Makefile structure based on Autotools, with the standard targets and configuration scripts.");
 			this.label9.UseMarkup = true;
 			this.label9.Wrap = true;
 			this.rbAutotools.Add (this.label9);
@@ -206,7 +206,7 @@ namespace MonoDevelop.Autotools
 			w17.Expand = false;
 			w17.Fill = false;
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.rbSimple = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Simple"));
+			this.rbSimple = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Simple"));
 			this.rbSimple.CanFocus = true;
 			this.rbSimple.Name = "rbSimple";
 			this.rbSimple.DrawIndicator = true;
@@ -217,7 +217,7 @@ namespace MonoDevelop.Autotools
 			this.label7 = new global::Gtk.Label ();
 			this.label7.WidthRequest = 550;
 			this.label7.Name = "label7";
-			this.label7.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Simple Makefile</b>\nGenerates set of Makefiles with the most common targets, and a configuration script that does a basic check of package dependencies.");
+			this.label7.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Simple Makefile</b>\nGenerates set of Makefiles with the most common targets, and a configuration script that does a basic check of package dependencies.");
 			this.label7.UseMarkup = true;
 			this.label7.Wrap = true;
 			this.rbSimple.Add (this.label7);
@@ -244,7 +244,7 @@ namespace MonoDevelop.Autotools
 			this.autofooProperties.CanFocus = true;
 			this.autofooProperties.Name = "autofooProperties";
 			this.autofooProperties.UseUnderline = true;
-			this.autofooProperties.Label = global::Mono.Unix.Catalog.GetString ("Edit configure switches");
+			this.autofooProperties.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Edit configure switches");
 			this.hbox4.Add (this.autofooProperties);
 			global::Gtk.Box.BoxChild w21 = ((global::Gtk.Box.BoxChild)(this.hbox4 [this.autofooProperties]));
 			w21.Position = 0;

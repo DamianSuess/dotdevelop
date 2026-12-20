@@ -42,7 +42,7 @@ namespace Mono.Instrumentation.Monitor
 			this.checkShowCats = new global::Gtk.CheckButton ();
 			this.checkShowCats.CanFocus = true;
 			this.checkShowCats.Name = "checkShowCats";
-			this.checkShowCats.Label = global::Mono.Unix.Catalog.GetString ("Show Categories");
+			this.checkShowCats.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Show Categories");
 			this.checkShowCats.DrawIndicator = true;
 			this.checkShowCats.UseUnderline = true;
 			this.hbox3.Add (this.checkShowCats);

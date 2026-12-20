@@ -113,20 +113,19 @@ Special Environment Variables
 	developer builds compiled on a dev machine with 'make && make run'.
 
 
-Known Problems
------------------------------
+GTK3 on Windows
+----------------
 
-```
-"The type `GLib.IIcon' is defined in an assembly that is not referenced"
-```
+Build `main/Main.sln` with `DebugWin32 | Any CPU` and start `MonoDevelop.Startup`.
+The IDE targets .NET Framework 4.7.2 and runs as a 64-bit process on x64 Windows.
+NuGet restores GtkSharp 3.24.24.95. Its build targets download the native GTK
+3.24.24 runtime to `%LOCALAPPDATA%\Gtk\3.24.24`. For an offline installation,
+place the extracted x64 GTK runtime (including its support directories) under
+`main\build\bin\gtk3`. A GTK# 2 installation alone cannot provide GTK3.
 
-This happens when you accidentally installed gtk-sharp3 instead of the 2.12.x branch version.
-Make sure to 'make uninstall' or otherwise remove the gtk-sharp3 version and install the older one.
-
-xbuild may still cache a reference to assemblies that you may have accidentally installed into your mono installation,
-like the gtk-sharp3 as described before. You can delete the cache in $HOME/.config/xbuild/pkgconfig-cache-2.xml
-
-
+The GTK2-only Stetic designer and its libraries remain in the source tree but
+are excluded from this build. The GTK3 widget and editor changes adapt
+[lytico's MonoDevelop GTK3 port](https://github.com/lytico/monodevelop/tree/9b7dbff98a73f5861ee9f4bdc106db5b72c8d4da).
 
 References
 ----------

@@ -68,7 +68,11 @@ namespace MonoDevelop.CSharp.Formatting
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.BorderWidth = ((uint)(6));
 			// Internal child MonoDevelop.CSharp.Formatting.CSharpFormattingProfileDialog.VBox
+#if GTK3
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
+#else
 			global::Gtk.VBox w1 = this.VBox;
+#endif
 			w1.Name = "dialog1_VBox";
 			w1.Spacing = 6;
 			w1.BorderWidth = ((uint)(2));
@@ -92,7 +96,7 @@ namespace MonoDevelop.CSharp.Formatting
 			// Container child hbox4.Gtk.Box+BoxChild
 			this.label12 = new global::Gtk.Label ();
 			this.label12.Name = "label12";
-			this.label12.LabelProp = global::Mono.Unix.Catalog.GetString ("_Category:");
+			this.label12.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Category:");
 			this.label12.UseUnderline = true;
 			this.hbox4.Add (this.label12);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox4 [this.label12]));
@@ -100,7 +104,11 @@ namespace MonoDevelop.CSharp.Formatting
 			w2.Expand = false;
 			w2.Fill = false;
 			// Container child hbox4.Gtk.Box+BoxChild
+#if GTK3
+			this.comboboxCategories = new global::Gtk.ComboBoxText();
+#else
 			this.comboboxCategories = global::Gtk.ComboBox.NewText ();
+#endif
 			this.comboboxCategories.Name = "comboboxCategories";
 			this.hbox4.Add (this.comboboxCategories);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.hbox4 [this.comboboxCategories]));
@@ -135,7 +143,7 @@ namespace MonoDevelop.CSharp.Formatting
 			// Notebook tab
 			this.label8 = new global::Gtk.Label ();
 			this.label8.Name = "label8";
-			this.label8.LabelProp = global::Mono.Unix.Catalog.GetString ("Indentation");
+			this.label8.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Indentation");
 			this.notebookCategories.SetTabLabel (this.vbox8, this.label8);
 			this.label8.ShowAll ();
 			// Container child notebookCategories.Gtk.Notebook+NotebookChild
@@ -153,7 +161,7 @@ namespace MonoDevelop.CSharp.Formatting
 			// Notebook tab
 			this.label9 = new global::Gtk.Label ();
 			this.label9.Name = "label9";
-			this.label9.LabelProp = global::Mono.Unix.Catalog.GetString ("NewLines");
+			this.label9.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("NewLines");
 			this.notebookCategories.SetTabLabel (this.GtkScrolledWindow1, this.label9);
 			this.label9.ShowAll ();
 			// Container child notebookCategories.Gtk.Notebook+NotebookChild
@@ -171,7 +179,7 @@ namespace MonoDevelop.CSharp.Formatting
 			// Notebook tab
 			this.label14 = new global::Gtk.Label ();
 			this.label14.Name = "label14";
-			this.label14.LabelProp = global::Mono.Unix.Catalog.GetString ("Spacing");
+			this.label14.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Spacing");
 			this.notebookCategories.SetTabLabel (this.GtkScrolledWindow5, this.label14);
 			this.label14.ShowAll ();
 			// Container child notebookCategories.Gtk.Notebook+NotebookChild
@@ -189,7 +197,7 @@ namespace MonoDevelop.CSharp.Formatting
 			// Notebook tab
 			this.label10 = new global::Gtk.Label ();
 			this.label10.Name = "label10";
-			this.label10.LabelProp = global::Mono.Unix.Catalog.GetString ("Wrapping");
+			this.label10.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Wrapping");
 			this.notebookCategories.SetTabLabel (this.GtkScrolledWindow2, this.label10);
 			this.label10.ShowAll ();
 			// Container child notebookCategories.Gtk.Notebook+NotebookChild
@@ -207,7 +215,7 @@ namespace MonoDevelop.CSharp.Formatting
 			// Notebook tab
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Style");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Style");
 			this.notebookCategories.SetTabLabel (this.GtkScrolledWindow3, this.label2);
 			this.label2.ShowAll ();
 			this.vbox2.Add (this.notebookCategories);
@@ -224,7 +232,7 @@ namespace MonoDevelop.CSharp.Formatting
 			this.label13 = new global::Gtk.Label ();
 			this.label13.Name = "label13";
 			this.label13.Xalign = 0F;
-			this.label13.LabelProp = global::Mono.Unix.Catalog.GetString ("Preview:");
+			this.label13.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Preview:");
 			this.vbox6.Add (this.label13);
 			global::Gtk.Box.BoxChild w18 = ((global::Gtk.Box.BoxChild)(this.vbox6 [this.label13]));
 			w18.Position = 0;
@@ -246,7 +254,11 @@ namespace MonoDevelop.CSharp.Formatting
 			global::Gtk.Box.BoxChild w22 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox5]));
 			w22.Position = 0;
 			// Internal child MonoDevelop.CSharp.Formatting.CSharpFormattingProfileDialog.ActionArea
+#if GTK3
+			global::Gtk.HButtonBox w23 = (Gtk.HButtonBox)this.ActionArea;
+#else
 			global::Gtk.HButtonBox w23 = this.ActionArea;
+#endif
 			w23.Name = "dialog1_ActionArea";
 			w23.Spacing = 10;
 			w23.BorderWidth = ((uint)(5));

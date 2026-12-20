@@ -85,14 +85,14 @@ namespace MonoDevelop.Deployment
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Deployment.FileReplaceDialog
 			this.Name = "MonoDevelop.Deployment.FileReplaceDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Replace existing file?");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Replace existing file?");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.Modal = true;
 			this.BorderWidth = ((uint)(6));
 			this.Resizable = false;
-			this.AllowGrow = false;
+//			this.AllowGrow = false;
 			// Internal child MonoDevelop.Deployment.FileReplaceDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.Spacing = 4;
 			w1.BorderWidth = ((uint)(2));
@@ -120,7 +120,7 @@ namespace MonoDevelop.Deployment
 			// Container child hbox1.Gtk.Box+BoxChild
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("<b><big>Deploy file already exists. Do you want to replace it?</big></b>");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b><big>Deploy file already exists. Do you want to replace it?</big></b>");
 			this.label5.UseMarkup = true;
 			this.label5.Wrap = true;
 			this.label5.Justify = ((global::Gtk.Justification)(3));
@@ -141,7 +141,7 @@ namespace MonoDevelop.Deployment
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("There is already a file in the target directory that has the same name as the source file. You can keep the existing target file, or overwrite it with the source file.");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("There is already a file in the target directory that has the same name as the source file. You can keep the existing target file, or overwrite it with the source file.");
 			this.label2.Wrap = true;
 			this.label2.Justify = ((global::Gtk.Justification)(3));
 			w1.Add (this.label2);
@@ -175,7 +175,7 @@ namespace MonoDevelop.Deployment
 			this.radioReplace.Name = "radioReplace";
 			this.radioReplace.DrawIndicator = true;
 			this.radioReplace.UseUnderline = true;
-			this.radioReplace.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			this.radioReplace.Group = new Gtk.RadioButton [0];
 			this.radioReplace.Remove (this.radioReplace.Child);
 			// Container child radioReplace.Gtk.Container+ContainerChild
 			this.vbox5 = new global::Gtk.VBox ();
@@ -199,7 +199,7 @@ namespace MonoDevelop.Deployment
 			this.label25 = new global::Gtk.Label ();
 			this.label25.Name = "label25";
 			this.label25.Xalign = 0F;
-			this.label25.LabelProp = global::Mono.Unix.Catalog.GetString ("Name:");
+			this.label25.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Name:");
 			this.label25.Justify = ((global::Gtk.Justification)(1));
 			this.hbox6.Add (this.label25);
 			global::Gtk.Box.BoxChild w10 = ((global::Gtk.Box.BoxChild)(this.hbox6 [this.label25]));
@@ -229,7 +229,7 @@ namespace MonoDevelop.Deployment
 			this.label26 = new global::Gtk.Label ();
 			this.label26.Name = "label26";
 			this.label26.Xalign = 0F;
-			this.label26.LabelProp = global::Mono.Unix.Catalog.GetString ("Modified:");
+			this.label26.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Modified:");
 			this.label26.Justify = ((global::Gtk.Justification)(1));
 			this.hbox7.Add (this.label26);
 			global::Gtk.Box.BoxChild w13 = ((global::Gtk.Box.BoxChild)(this.hbox7 [this.label26]));
@@ -290,7 +290,7 @@ namespace MonoDevelop.Deployment
 			this.label27 = new global::Gtk.Label ();
 			this.label27.Name = "label27";
 			this.label27.Xalign = 0F;
-			this.label27.LabelProp = global::Mono.Unix.Catalog.GetString ("Name:");
+			this.label27.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Name:");
 			this.label27.Justify = ((global::Gtk.Justification)(1));
 			this.hbox8.Add (this.label27);
 			global::Gtk.Box.BoxChild w20 = ((global::Gtk.Box.BoxChild)(this.hbox8 [this.label27]));
@@ -320,7 +320,7 @@ namespace MonoDevelop.Deployment
 			this.label28 = new global::Gtk.Label ();
 			this.label28.Name = "label28";
 			this.label28.Xalign = 0F;
-			this.label28.LabelProp = global::Mono.Unix.Catalog.GetString ("Modified:");
+			this.label28.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Modified:");
 			this.label28.Justify = ((global::Gtk.Justification)(1));
 			this.hbox9.Add (this.label28);
 			global::Gtk.Box.BoxChild w23 = ((global::Gtk.Box.BoxChild)(this.hbox9 [this.label28]));
@@ -377,7 +377,7 @@ namespace MonoDevelop.Deployment
 			this.label20 = new global::Gtk.Label ();
 			this.label20.Name = "label20";
 			this.label20.Xpad = 2;
-			this.label20.LabelProp = global::Mono.Unix.Catalog.GetString ("The source file will replace the existing target file if it has been modified more recently.");
+			this.label20.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("The source file will replace the existing target file if it has been modified more recently.");
 			this.label20.Wrap = true;
 			this.vbox7.Add (this.label20);
 			global::Gtk.Box.BoxChild w30 = ((global::Gtk.Box.BoxChild)(this.vbox7 [this.label20]));
@@ -395,7 +395,7 @@ namespace MonoDevelop.Deployment
 			this.applyAll = new global::Gtk.CheckButton ();
 			this.applyAll.CanFocus = true;
 			this.applyAll.Name = "applyAll";
-			this.applyAll.Label = global::Mono.Unix.Catalog.GetString ("Apply this decision to _all files in this operation");
+			this.applyAll.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Apply this decision to _all files in this operation");
 			this.applyAll.DrawIndicator = true;
 			this.applyAll.UseUnderline = true;
 			this.vbox4.Add (this.applyAll);
@@ -418,7 +418,7 @@ namespace MonoDevelop.Deployment
 			global::Gtk.Box.BoxChild w37 = ((global::Gtk.Box.BoxChild)(w1 [this.hbox2]));
 			w37.Position = 2;
 			// Internal child MonoDevelop.Deployment.FileReplaceDialog.ActionArea
-			global::Gtk.HButtonBox w38 = this.ActionArea;
+			global::Gtk.HButtonBox w38 = (Gtk.HButtonBox)this.ActionArea;
 			w38.Name = "dialog1_ActionArea";
 			w38.Spacing = 6;
 			w38.BorderWidth = ((uint)(5));
@@ -428,7 +428,7 @@ namespace MonoDevelop.Deployment
 			this.cancelButton.CanFocus = true;
 			this.cancelButton.Name = "cancelButton";
 			this.cancelButton.UseUnderline = true;
-			this.cancelButton.Label = global::Mono.Unix.Catalog.GetString ("_Cancel deployment");
+			this.cancelButton.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("_Cancel deployment");
 			this.AddActionWidget (this.cancelButton, -6);
 			global::Gtk.ButtonBox.ButtonBoxChild w39 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w38 [this.cancelButton]));
 			w39.Expand = false;

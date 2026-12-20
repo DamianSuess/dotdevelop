@@ -194,7 +194,7 @@ namespace MonoDevelop.Ide.Gui.Components
 
 		void UpdateFont ()
 		{
-			text_render.CustomFont = IdeApp.Preferences.CustomPadFont ?? tree.Style.FontDescription;
+			//text_render.CustomFont = IdeApp.Preferences.CustomPadFont ?? tree.Style.FontDescription;
 			tree.ColumnsAutosize ();
 		}
 
@@ -449,7 +449,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			NodeBuilder[] chain = nav.BuilderChain;
 			bool foundHandler = false;
 
-			DragOperation oper = ctx.Action == Gdk.DragAction.Copy ? DragOperation.Copy : DragOperation.Move;
+			//DragOperation oper = ctx.Action == Gdk.DragAction.Copy ? DragOperation.Copy : DragOperation.Move;
 			DropPosition dropPos;
 			if (pos == Gtk.TreeViewDropPosition.After)
 				dropPos = DropPosition.After;
@@ -465,16 +465,16 @@ namespace MonoDevelop.Ide.Gui.Components
 					try {
 						NodeCommandHandler handler = nb.CommandHandler;
 						handler.SetCurrentNode (nav);
-						if (handler.CanDropMultipleNodes (obj, oper, dropPos)) {
-							foundHandler = true;
-							if (drop) {
-								if (!updatesLocked) {
-									LockUpdates ();
-									updatesLocked = true;
-								}
-								handler.OnMultipleNodeDrop (obj, oper, dropPos);
-							}
-						}
+						// if (handler.CanDropMultipleNodes (obj, oper, dropPos)) {
+						// 	foundHandler = true;
+						// 	if (drop) {
+						// 		if (!updatesLocked) {
+						// 			LockUpdates ();
+						// 			updatesLocked = true;
+						// 		}
+						// 		handler.OnMultipleNodeDrop (obj, oper, dropPos);
+						// 	}
+						// }
 					} catch (Exception ex) {
 						LoggingService.LogError (ex.ToString ());
 					}
@@ -1303,7 +1303,7 @@ namespace MonoDevelop.Ide.Gui.Components
 
 		static bool TryHandlePaste (TreeNodeNavigator node, object[] copyObjects, DragOperation currentTransferOperation, bool simulatePaste, bool parentDrop)
 		{
-			if (node == null || copyObjects == null || copyObjects.Length == 0)
+			if (node == null || copyObjects == null || copyObjects.Length == 0)
 				return false;
 			var pos = node.CurrentPosition;
 			foreach (var b in node.NodeBuilderChain) {
@@ -1401,11 +1401,11 @@ namespace MonoDevelop.Ide.Gui.Components
 				selectionLength = editTextLength - selectionStart;
 			// This will apply the selection as soon as possible
 			GLib.Idle.Add (() => {
-				var editable = currentLabelEditable;
-				if (editable == null)
+				//var editable = currentLabelEditable;
+				//if (editable == null)
 					return false;
 
-				editable.SelectRegion (selectionStart, selectionStart + selectionLength);
+				//editable.SelectRegion (selectionStart, selectionStart + selectionLength);
 				return false;
 			});
 			// Ensure we set all our state variables before calling SetCursor
@@ -1415,7 +1415,7 @@ namespace MonoDevelop.Ide.Gui.Components
 			tree.SetCursor (store.GetPath (iter), complete_column, true);
 		}
 
-		Gtk.Editable currentLabelEditable;
+		Gtk.IEditable currentLabelEditable;
 		void HandleEditingStarted (object o, Gtk.EditingStartedArgs e)
 		{
 			currentLabelEditable = e.Editable as Gtk.Entry;
@@ -1470,7 +1470,7 @@ namespace MonoDevelop.Ide.Gui.Components
 		{
 			editingText = false;
 			text_render.Editable = false;
-			currentLabelEditable = null;
+			//currentLabelEditable = null;
 
 			TreeNodeNavigator node = (TreeNodeNavigator) GetSelectedNode ();
 			if (node == null)
@@ -2173,15 +2173,15 @@ namespace MonoDevelop.Ide.Gui.Components
 			IsDestroyed = true;
 			IdeApp.Preferences.CustomPadFont.Changed -= CustomFontPropertyChanged;
 			if (pix_render != null) {
-				pix_render.Destroy ();
+				//pix_render.Destroy ();
 				pix_render = null;
 			}
 			if (complete_column != null) {
-				complete_column.Destroy ();
+				//complete_column.Destroy ();
 				complete_column = null;
 			}
 			if (text_render != null) {
-				text_render.Destroy ();
+				//text_render.Destroy ();
 				text_render = null;
 			}
 
@@ -2525,11 +2525,11 @@ namespace MonoDevelop.Ide.Gui.Components
 				string newmarkup = TextMarkup;
 				if (DisabledStyle) {
 					Gdk.Color fgColor;
-					if (Platform.IsMac && flags.HasFlag (Gtk.CellRendererState.Selected))
-						fgColor = widget.Style.Text (IdeTheme.UserInterfaceTheme == Theme.Light ? Gtk.StateType.Selected : Gtk.StateType.Normal);
-					else
-						fgColor = widget.Style.Text (Gtk.StateType.Insensitive);
-					newmarkup = "<span foreground='" + fgColor.GetHex () + "'>" + TextMarkup + "</span>";
+					//if (Platform.IsMac && flags.HasFlag (Gtk.CellRendererState.Selected))
+						//fgColor = widget.Style.Text (IdeTheme.UserInterfaceTheme == Theme.Light ? Gtk.StateType.Selected : Gtk.StateType.Normal);
+					//else
+						//fgColor = widget.Style.Text (Gtk.StateType.Insensitive);
+					//newmarkup = "<span foreground='" + fgColor.GetHex () + "'>" + TextMarkup + "</span>";
 				}
 
 				if (!string.IsNullOrEmpty (SecondaryTextMarkup)) {
@@ -2542,42 +2542,42 @@ namespace MonoDevelop.Ide.Gui.Components
 				layout.SetMarkup (newmarkup);
 			}
 
-			protected override void Render (Gdk.Drawable window, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, Gtk.CellRendererState flags)
-			{
-				Gtk.StateType st = Gtk.StateType.Normal;
-				if ((flags & Gtk.CellRendererState.Prelit) != 0)
-					st = Gtk.StateType.Prelight;
-				if ((flags & Gtk.CellRendererState.Focused) != 0)
-					st = Gtk.StateType.Normal;
-				if ((flags & Gtk.CellRendererState.Insensitive) != 0)
-					st = Gtk.StateType.Insensitive;
-				if ((flags & Gtk.CellRendererState.Selected) != 0)
-					st = widget.HasFocus ? Gtk.StateType.Selected : Gtk.StateType.Active;
+			// protected override void Render (Gdk.Drawable window, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, Gtk.CellRendererState flags)
+			// {
+			// 	Gtk.StateType st = Gtk.StateType.Normal;
+			// 	if ((flags & Gtk.CellRendererState.Prelit) != 0)
+			// 		st = Gtk.StateType.Prelight;
+			// 	if ((flags & Gtk.CellRendererState.Focused) != 0)
+			// 		st = Gtk.StateType.Normal;
+			// 	if ((flags & Gtk.CellRendererState.Insensitive) != 0)
+			// 		st = Gtk.StateType.Insensitive;
+			// 	if ((flags & Gtk.CellRendererState.Selected) != 0)
+			// 		st = widget.HasFocus ? Gtk.StateType.Selected : Gtk.StateType.Active;
 
-				SetupLayout (widget, flags);
+			// 	SetupLayout (widget, flags);
 
-				int w, h;
-				layout.GetPixelSize (out w, out h);
+			// 	int w, h;
+			// 	layout.GetPixelSize (out w, out h);
 
-				int tx = cell_area.X + (int)Xpad;
-				int ty = cell_area.Y + (cell_area.Height - h) / 2;
+			// 	int tx = cell_area.X + (int)Xpad;
+			// 	int ty = cell_area.Y + (cell_area.Height - h) / 2;
 
-				bool hasStatusIcon = StatusIcon != CellRendererImage.NullImage && StatusIcon != null;
+			// 	bool hasStatusIcon = StatusIcon != CellRendererImage.NullImage && StatusIcon != null;
 
-				if (hasStatusIcon) {
-					var img = GetResized (StatusIcon, zoom);
-					if (st == Gtk.StateType.Selected)
-						img = img.WithStyles ("sel");
-					var x = tx + w + StatusIconSpacing;
-					using (var ctx = Gdk.CairoHelper.Create (window)) {
-						ctx.DrawImage (widget, img, x, cell_area.Y + (cell_area.Height - img.Height) / 2);
-					}
-				}
+			// 	if (hasStatusIcon) {
+			// 		var img = GetResized (StatusIcon, zoom);
+			// 		if (st == Gtk.StateType.Selected)
+			// 			img = img.WithStyles ("sel");
+			// 		var x = tx + w + StatusIconSpacing;
+			// 		using (var ctx = Gdk.CairoHelper.Create (window)) {
+			// 			ctx.DrawImage (widget, img, x, cell_area.Y + (cell_area.Height - img.Height) / 2);
+			// 		}
+			// 	}
 
-				window.DrawLayout (widget.Style.TextGC (st), tx, ty, layout);
+			// 	window.DrawLayout (widget.Style.TextGC (st), tx, ty, layout);
 
-				hasStatusIcon = false;
-			}
+			// 	hasStatusIcon = false;
+			// }
 
 			public Gdk.Rectangle GetStatusIconArea (Gtk.Widget widget, Gdk.Rectangle cell_area)
 			{
@@ -2592,22 +2592,22 @@ namespace MonoDevelop.Ide.Gui.Components
 				return new Gdk.Rectangle (x, cell_area.Y, (int) iconSize.Width, (int) cell_area.Height);
 			}
 
-			public override void GetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
-			{
-				SetupLayout (widget);
+			// public override void GetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
+			// {
+			// 	SetupLayout (widget);
 
-				x_offset = y_offset = 0;
+			// 	x_offset = y_offset = 0;
 
-				layout.GetPixelSize (out width, out height);
-				width += (int)Xpad * 2;
+			// 	layout.GetPixelSize (out width, out height);
+			// 	width += (int)Xpad * 2;
 
-				if (StatusIcon != CellRendererImage.NullImage && StatusIcon != null) {
-					var iconSize = GetZoomedIconSize (StatusIcon, zoom);
-					width += (int)iconSize.Width + StatusIconSpacing;
-				}
-			}
+			// 	if (StatusIcon != CellRendererImage.NullImage && StatusIcon != null) {
+			// 		var iconSize = GetZoomedIconSize (StatusIcon, zoom);
+			// 		width += (int)iconSize.Width + StatusIconSpacing;
+			// 	}
+			// }
 
-			protected override void OnEditingStarted (Gtk.CellEditable editable, string path)
+			protected override void OnEditingStarted (Gtk.ICellEditable editable, string path)
 			{
 				var entry = editable as Gtk.Entry;
 				if (entry != null && scaledFont != null)
@@ -2635,14 +2635,14 @@ namespace MonoDevelop.Ide.Gui.Components
 
 			public Gdk.Point PointerPosition { get; set; }
 
-			protected override void OnDestroyed ()
-			{
-				base.OnDestroyed ();
-				if (scaledFont != null)
-					scaledFont.Dispose ();
-				if (layout != null)
-					layout.Dispose ();
-			}
+			// protected override void OnDestroyed ()
+			// {
+			// 	base.OnDestroyed ();
+			// 	if (scaledFont != null)
+			// 		scaledFont.Dispose ();
+			// 	if (layout != null)
+			// 		layout.Dispose ();
+			// }
 		}
 	}
 
@@ -2820,53 +2820,53 @@ namespace MonoDevelop.Ide.Gui.Components
 			return resized;
 		}
 
-		public override void GetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
-		{
-			base.GetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
-			/*			if (overlayBottomLeft != null || overlayBottomRight != null)
-				height += overlayOverflow;
-			if (overlayTopLeft != null || overlayTopRight != null)
-				height += overlayOverflow;
-			if (overlayBottomRight != null || overlayTopRight != null)
-				width += overlayOverflow;*/
-		}
+		// public override void GetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
+		// {
+		// 	base.GetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
+		// 	/*			if (overlayBottomLeft != null || overlayBottomRight != null)
+		// 		height += overlayOverflow;
+		// 	if (overlayTopLeft != null || overlayTopRight != null)
+		// 		height += overlayOverflow;
+		// 	if (overlayBottomRight != null || overlayTopRight != null)
+		// 		width += overlayOverflow;*/
+		// }
 
 		const int overlayOverflow = 2;
 
-		protected override void Render (Gdk.Drawable window, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, Gtk.CellRendererState flags)
-		{
-			base.Render (window, widget, background_area, cell_area, expose_area, flags);
+		// protected override void Render (Gdk.Drawable window, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, Gtk.CellRendererState flags)
+		// {
+		// 	base.Render (window, widget, background_area, cell_area, expose_area, flags);
 
-			if (overlayBottomLeft != null || overlayBottomRight != null || overlayTopLeft != null || overlayTopRight != null) {
-				int x, y;
-				Xwt.Drawing.Image image;
-				GetImageInfo (cell_area, out image, out x, out y);
+		// 	if (overlayBottomLeft != null || overlayBottomRight != null || overlayTopLeft != null || overlayTopRight != null) {
+		// 		int x, y;
+		// 		Xwt.Drawing.Image image;
+		// 		GetImageInfo (cell_area, out image, out x, out y);
 
-				if (image == null)
-					return;
+		// 		if (image == null)
+		// 			return;
 
-				bool selected = (flags & Gtk.CellRendererState.Selected) != 0;
+		// 		bool selected = (flags & Gtk.CellRendererState.Selected) != 0;
 
-				using (var ctx = Gdk.CairoHelper.Create (window)) {
-					if (overlayBottomLeft != null && overlayBottomLeft != NullImage) {
-						var img = selected ? overlayBottomLeft.WithStyles ("sel") : overlayBottomLeft;
-						ctx.DrawImage (widget, img, x - overlayOverflow, y + image.Height - img.Height + overlayOverflow);
-					}
-					if (overlayBottomRight != null && overlayBottomRight != NullImage) {
-						var img = selected ? overlayBottomRight.WithStyles ("sel") : overlayBottomRight;
-						ctx.DrawImage (widget, img, x + image.Width - img.Width + overlayOverflow, y + image.Height - img.Height + overlayOverflow);
-					}
-					if (overlayTopLeft != null && overlayTopLeft != NullImage) {
-						var img = selected ? overlayTopLeft.WithStyles ("sel") : overlayTopLeft;
-						ctx.DrawImage (widget, img, x - overlayOverflow, y - overlayOverflow);
-					}
-					if (overlayTopRight != null && overlayTopRight != NullImage) {
-						var img = selected ? overlayTopRight.WithStyles ("sel") : overlayTopRight;
-						ctx.DrawImage (widget, img, x + image.Width - img.Width + overlayOverflow, y - overlayOverflow);
-					}
-				}
-			}
-		}
+		// 		using (var ctx = Gdk.CairoHelper.Create (window)) {
+		// 			if (overlayBottomLeft != null && overlayBottomLeft != NullImage) {
+		// 				var img = selected ? overlayBottomLeft.WithStyles ("sel") : overlayBottomLeft;
+		// 				ctx.DrawImage (widget, img, x - overlayOverflow, y + image.Height - img.Height + overlayOverflow);
+		// 			}
+		// 			if (overlayBottomRight != null && overlayBottomRight != NullImage) {
+		// 				var img = selected ? overlayBottomRight.WithStyles ("sel") : overlayBottomRight;
+		// 				ctx.DrawImage (widget, img, x + image.Width - img.Width + overlayOverflow, y + image.Height - img.Height + overlayOverflow);
+		// 			}
+		// 			if (overlayTopLeft != null && overlayTopLeft != NullImage) {
+		// 				var img = selected ? overlayTopLeft.WithStyles ("sel") : overlayTopLeft;
+		// 				ctx.DrawImage (widget, img, x - overlayOverflow, y - overlayOverflow);
+		// 			}
+		// 			if (overlayTopRight != null && overlayTopRight != NullImage) {
+		// 				var img = selected ? overlayTopRight.WithStyles ("sel") : overlayTopRight;
+		// 				ctx.DrawImage (widget, img, x + image.Width - img.Width + overlayOverflow, y - overlayOverflow);
+		// 			}
+		// 		}
+		// 	}
+		// }
 	}
 
 	class NodeHashtable: Dictionary<object,object>

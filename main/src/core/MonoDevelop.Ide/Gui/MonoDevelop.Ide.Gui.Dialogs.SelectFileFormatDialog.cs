@@ -27,7 +27,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 		
 		private global::Gtk.Label labelCurrentFormat;
 		
-		private global::Gtk.ComboBox comboNewFormat;
+		private global::Gtk.ComboBoxText comboNewFormat;
 		
 		private global::Gtk.Label label3;
 		
@@ -42,10 +42,10 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Ide.Gui.Dialogs.SelectFileFormatDialog
 			this.Name = "MonoDevelop.Ide.Gui.Dialogs.SelectFileFormatDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Select File Format");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Select File Format");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.Ide.Gui.Dialogs.SelectFileFormatDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -81,7 +81,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>File Format Incompatibility Detected</b>");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>File Format Incompatibility Detected</b>");
 			this.label1.UseMarkup = true;
 			this.vbox2.Add (this.label1);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label1]));
@@ -92,7 +92,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.labelMessage = new global::Gtk.Label ();
 			this.labelMessage.Name = "labelMessage";
 			this.labelMessage.Xalign = 0F;
-			this.labelMessage.LabelProp = global::Mono.Unix.Catalog.GetString ("The current file format for project {0} is not compatible with some settings of the project.");
+			this.labelMessage.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("The current file format for project {0} is not compatible with some settings of the project.");
 			this.vbox2.Add (this.labelMessage);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.labelMessage]));
 			w5.Position = 1;
@@ -113,7 +113,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.label6 = new global::Gtk.Label ();
 			this.label6.Name = "label6";
 			this.label6.Xalign = 0F;
-			this.label6.LabelProp = global::Mono.Unix.Catalog.GetString ("Please select a new file format for the solution:");
+			this.label6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Please select a new file format for the solution:");
 			this.vbox2.Add (this.label6);
 			global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label6]));
 			w7.Position = 3;
@@ -146,7 +146,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			w9.XOptions = ((global::Gtk.AttachOptions)(4));
 			w9.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.comboNewFormat = global::Gtk.ComboBox.NewText ();
+			this.comboNewFormat = new global::Gtk.ComboBoxText ();
 			this.comboNewFormat.Name = "comboNewFormat";
 			this.table1.Add (this.comboNewFormat);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.table1 [this.comboNewFormat]));
@@ -159,7 +159,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Current Format:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Current Format:");
 			this.table1.Add (this.label3);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.table1 [this.label3]));
 			w11.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -168,7 +168,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("New Format:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("New Format:");
 			this.table1.Add (this.label4);
 			global::Gtk.Table.TableChild w12 = ((global::Gtk.Table.TableChild)(this.table1 [this.label4]));
 			w12.TopAttach = ((uint)(1));
@@ -192,7 +192,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			w16.Expand = false;
 			w16.Fill = false;
 			// Internal child MonoDevelop.Ide.Gui.Dialogs.SelectFileFormatDialog.ActionArea
-			global::Gtk.HButtonBox w17 = this.ActionArea;
+			global::Gtk.HButtonBox w17 = (Gtk.HButtonBox)this.ActionArea;
 			w17.Name = "dialog1_ActionArea";
 			w17.Spacing = 10;
 			w17.BorderWidth = ((uint)(5));

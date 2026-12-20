@@ -36,7 +36,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.checkScript = new global::Gtk.CheckButton ();
 			this.checkScript.CanFocus = true;
 			this.checkScript.Name = "checkScript";
-			this.checkScript.Label = global::Mono.Unix.Catalog.GetString ("Generate launch script");
+			this.checkScript.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Generate launch script");
 			this.checkScript.DrawIndicator = true;
 			this.boxExe.Add (this.checkScript);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.boxExe [this.checkScript]));
@@ -61,7 +61,7 @@ namespace MonoDevelop.Deployment.Linux
 			// Container child hbox1.Gtk.Box+BoxChild
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Script name:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Script name:");
 			this.hbox1.Add (this.label2);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label2]));
 			w3.Position = 1;
@@ -85,7 +85,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.checkDesktop = new global::Gtk.CheckButton ();
 			this.checkDesktop.CanFocus = true;
 			this.checkDesktop.Name = "checkDesktop";
-			this.checkDesktop.Label = global::Mono.Unix.Catalog.GetString ("Generate .desktop file");
+			this.checkDesktop.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Generate .desktop file");
 			this.checkDesktop.DrawIndicator = true;
 			this.boxExe.Add (this.checkDesktop);
 			global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.boxExe [this.checkDesktop]));
@@ -105,7 +105,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.checkPcFile = new global::Gtk.CheckButton ();
 			this.checkPcFile.CanFocus = true;
 			this.checkPcFile.Name = "checkPcFile";
-			this.checkPcFile.Label = global::Mono.Unix.Catalog.GetString ("Generate .pc file for the library");
+			this.checkPcFile.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Generate .pc file for the library");
 			this.checkPcFile.DrawIndicator = true;
 			this.boxLibrary.Add (this.checkPcFile);
 			global::Gtk.Box.BoxChild w8 = ((global::Gtk.Box.BoxChild)(this.boxLibrary [this.checkPcFile]));

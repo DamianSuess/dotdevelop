@@ -42,8 +42,8 @@ namespace MonoDevelop.Ide.Projects
 {
 	public class DefaultPolicyOptionsDialog : OptionsDialog
 	{
-		ComboBox policiesCombo;
-		MonoDevelop.Components.MenuButton newButton;
+		ComboBoxText policiesCombo;
+        MonoDevelop.Components.MenuButton newButton;
 		Button deleteButton;
 		MonoDevelop.Components.MenuButton exportButton;
 		List<PolicySet> sets = new List<PolicySet> ();
@@ -63,14 +63,13 @@ namespace MonoDevelop.Ide.Projects
 			HBox topBar = new HBox ();
 			topBar.Spacing = 3;
 			topBar.PackStart (new Label (GettextCatalog.GetString ("Editing Policy:")), false, false, 0);
-
-			policiesCombo = ComboBox.NewText ();
+			policiesCombo = new ComboBoxText ();
 			topBar.PackStart (policiesCombo, false, false, 0);
 
 			deleteButton = new Button (GettextCatalog.GetString ("Delete Policy"));
 			topBar.PackEnd (deleteButton, false, false, 0);
 
-			exportButton = new MenuButton ();
+			exportButton = new MonoDevelop.Components.MenuButton ();
 			exportButton.Label = GettextCatalog.GetString ("Export");
 			exportButton.ContextMenuRequested = delegate {
 				ContextMenu menu = new ContextMenu ();
@@ -92,27 +91,28 @@ namespace MonoDevelop.Ide.Projects
 
 			newButton = new MonoDevelop.Components.MenuButton ();
 			newButton.Label = GettextCatalog.GetString ("Add Policy");
-			newButton.ContextMenuRequested = delegate {
-				ContextMenu menu = new ContextMenu ();
+            newButton.ContextMenuRequested = delegate {
+                ContextMenu menu = new ContextMenu();
 
-				ContextMenuItem item = new ContextMenuItem (GettextCatalog.GetString ("New policy..."));
-				item.Clicked += HandleNewButtonClicked;
-				menu.Items.Add (item);
+                ContextMenuItem item = new ContextMenuItem(GettextCatalog.GetString("New policy..."));
+                item.Clicked += HandleNewButtonClicked;
+                menu.Items.Add(item);
 
-				item = new ContextMenuItem (GettextCatalog.GetString ("From file..."));
-				item.Clicked += HandleFromFile;
-				menu.Items.Add (item);
+                item = new ContextMenuItem(GettextCatalog.GetString("From file..."));
+                item.Clicked += HandleFromFile;
+                menu.Items.Add(item);
 
-				item = new ContextMenuItem (GettextCatalog.GetString ("From project or solution..."));
-				item.Clicked += HandleFromProject;
-				if (!IdeApp.Workspace.IsOpen) {
-					item.Sensitive = false;
-				}
-				menu.Items.Add (item);
+                item = new ContextMenuItem(GettextCatalog.GetString("From project or solution..."));
+                item.Clicked += HandleFromProject;
+                if (!IdeApp.Workspace.IsOpen)
+                {
+                    item.Sensitive = false;
+                }
+                menu.Items.Add(item);
 
-				return menu;
-			};
-			topBar.PackEnd (newButton, false, false, 0);
+                return menu;
+            };
+            topBar.PackEnd (newButton, false, false, 0);
 
 			Alignment align = new Alignment (0f, 0f, 1f, 1f);
 			align.LeftPadding = 9;
@@ -127,10 +127,9 @@ namespace MonoDevelop.Ide.Projects
 			ebox.Add (align);
 
 			ebox.ShowAll ();
-
-			VBox.PackStart (ebox, false, false, 0);
-			VBox.BorderWidth = 0;
-			Box.BoxChild c = (Box.BoxChild) VBox [ebox];
+			ContentArea.PackStart (ebox, false, false, 0);
+			ContentArea.BorderWidth = 0;
+			Box.BoxChild c = (Box.BoxChild) ContentArea [ebox];
 			c.Position = 0;
 
 			foreach (PolicySet ps in PolicyService.GetUserPolicySets ()) {

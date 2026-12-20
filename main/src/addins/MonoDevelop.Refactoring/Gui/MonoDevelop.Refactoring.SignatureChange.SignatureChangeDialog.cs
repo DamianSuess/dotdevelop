@@ -44,7 +44,7 @@ namespace MonoDevelop.Refactoring.SignatureChange
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.BorderWidth = ((uint)(6));
 			// Internal child MonoDevelop.Refactoring.SignatureChange.SignatureChangeDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.Spacing = 6;
 			w1.BorderWidth = ((uint)(2));
@@ -57,7 +57,7 @@ namespace MonoDevelop.Refactoring.SignatureChange
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Parameter:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Parameter:");
 			this.vbox2.Add (this.label1);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label1]));
 			w2.Position = 0;
@@ -157,7 +157,7 @@ namespace MonoDevelop.Refactoring.SignatureChange
 			this.framePreview.Add (this.GtkAlignment6);
 			this.GtkLabel6 = new global::Gtk.Label ();
 			this.GtkLabel6.Name = "GtkLabel6";
-			this.GtkLabel6.LabelProp = global::Mono.Unix.Catalog.GetString ("Preview:");
+			this.GtkLabel6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Preview:");
 			this.GtkLabel6.UseMarkup = true;
 			this.framePreview.LabelWidget = this.GtkLabel6;
 			this.vbox2.Add (this.framePreview);
@@ -167,7 +167,7 @@ namespace MonoDevelop.Refactoring.SignatureChange
 			global::Gtk.Box.BoxChild w14 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
 			w14.Position = 0;
 			// Internal child MonoDevelop.Refactoring.SignatureChange.SignatureChangeDialog.ActionArea
-			global::Gtk.HButtonBox w15 = this.ActionArea;
+			global::Gtk.HButtonBox w15 = (Gtk.HButtonBox)this.ActionArea;
 			w15.Name = "dialog1_ActionArea";
 			w15.Spacing = 10;
 			w15.BorderWidth = ((uint)(5));

@@ -1,4 +1,6 @@
 <Addins>
+	<!-- An earlier GTK2 build may have left the Stetic designer here. -->
+	<Exclude>../AddIns/MonoDevelop.GtkCore</Exclude>
 	<Directory include-subdirs="true">../AddIns</Directory>
 	<Directory include-subdirs="true">../../../local-config</Directory>
 </Addins>

@@ -18,7 +18,7 @@ namespace MonoDevelop.CSharp.Project
 		
 		private global::Gtk.Table table7;
 		
-		private global::Gtk.ComboBoxEntry codepageEntry;
+		private global::Gtk.ComboBoxText codepageEntry;
 		
 		private global::Gtk.HBox hbox57;
 		
@@ -34,7 +34,7 @@ namespace MonoDevelop.CSharp.Project
 		
 		private global::Gtk.Label label88;
 		
-		private global::Gtk.ComboBoxEntry mainClassEntry;
+		private global::Gtk.ComboBoxText mainClassEntry;
 		
 		private global::Gtk.CheckButton noStdLibCheckButton;
 		
@@ -72,7 +72,7 @@ namespace MonoDevelop.CSharp.Project
 			this.label82 = new global::Gtk.Label ();
 			this.label82.Name = "label82";
 			this.label82.Xalign = 0F;
-			this.label82.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Code Generation</b>");
+			this.label82.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Code Generation</b>");
 			this.label82.UseMarkup = true;
 			this.vbox1.Add (this.label82);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label82]));
@@ -102,7 +102,7 @@ namespace MonoDevelop.CSharp.Project
 			this.table7.RowSpacing = ((uint)(6));
 			this.table7.ColumnSpacing = ((uint)(6));
 			// Container child table7.Gtk.Table+TableChild
-			this.codepageEntry = global::Gtk.ComboBoxEntry.NewText ();
+			this.codepageEntry = new global::Gtk.ComboBoxText ();
 			this.codepageEntry.Name = "codepageEntry";
 			this.table7.Add (this.codepageEntry);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.table7 [this.codepageEntry]));
@@ -144,7 +144,7 @@ namespace MonoDevelop.CSharp.Project
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Compiler Code Page:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Compiler Code Page:");
 			this.table7.Add (this.label1);
 			global::Gtk.Table.TableChild w7 = ((global::Gtk.Table.TableChild)(this.table7 [this.label1]));
 			w7.TopAttach = ((uint)(3));
@@ -155,7 +155,7 @@ namespace MonoDevelop.CSharp.Project
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Win32 Icon:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Win32 Icon:");
 			this.table7.Add (this.label3);
 			global::Gtk.Table.TableChild w8 = ((global::Gtk.Table.TableChild)(this.table7 [this.label3]));
 			w8.TopAttach = ((uint)(2));
@@ -166,7 +166,7 @@ namespace MonoDevelop.CSharp.Project
 			this.label86 = new global::Gtk.Label ();
 			this.label86.Name = "label86";
 			this.label86.Xalign = 0F;
-			this.label86.LabelProp = global::Mono.Unix.Catalog.GetString ("Compile _Target:");
+			this.label86.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Compile _Target:");
 			this.label86.UseUnderline = true;
 			this.table7.Add (this.label86);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.table7 [this.label86]));
@@ -176,7 +176,7 @@ namespace MonoDevelop.CSharp.Project
 			this.label88 = new global::Gtk.Label ();
 			this.label88.Name = "label88";
 			this.label88.Xalign = 0F;
-			this.label88.LabelProp = global::Mono.Unix.Catalog.GetString ("_Main Class:");
+			this.label88.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Main Class:");
 			this.label88.UseUnderline = true;
 			this.table7.Add (this.label88);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.table7 [this.label88]));
@@ -185,7 +185,7 @@ namespace MonoDevelop.CSharp.Project
 			w10.XOptions = ((global::Gtk.AttachOptions)(4));
 			w10.YOptions = ((global::Gtk.AttachOptions)(0));
 			// Container child table7.Gtk.Table+TableChild
-			this.mainClassEntry = new global::Gtk.ComboBoxEntry ();
+			this.mainClassEntry = new global::Gtk.ComboBoxText ();
 			this.mainClassEntry.Name = "mainClassEntry";
 			this.table7.Add (this.mainClassEntry);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.table7 [this.mainClassEntry]));
@@ -201,7 +201,7 @@ namespace MonoDevelop.CSharp.Project
 			this.noStdLibCheckButton = new global::Gtk.CheckButton ();
 			this.noStdLibCheckButton.CanFocus = true;
 			this.noStdLibCheckButton.Name = "noStdLibCheckButton";
-			this.noStdLibCheckButton.Label = global::Mono.Unix.Catalog.GetString ("Do not reference mscorlib.dll");
+			this.noStdLibCheckButton.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Do not reference mscorlib.dll");
 			this.noStdLibCheckButton.DrawIndicator = true;
 			this.noStdLibCheckButton.UseUnderline = true;
 			this.vbox2.Add (this.noStdLibCheckButton);
@@ -220,7 +220,7 @@ namespace MonoDevelop.CSharp.Project
 			this.label83 = new global::Gtk.Label ();
 			this.label83.Name = "label83";
 			this.label83.Xalign = 0F;
-			this.label83.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Language Options</b>");
+			this.label83.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Language Options</b>");
 			this.label83.UseMarkup = true;
 			this.vbox1.Add (this.label83);
 			global::Gtk.Box.BoxChild w16 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label83]));
@@ -266,7 +266,7 @@ namespace MonoDevelop.CSharp.Project
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("C# Language Version:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("C# Language Version:");
 			langVersionHbox.PackStart (this.label2, false, false, 6);
 			this.table2.Add (langVersionHbox);
 			global::Gtk.Table.TableChild w19 = ((global::Gtk.Table.TableChild)(this.table2 [langVersionHbox]));
@@ -274,7 +274,7 @@ namespace MonoDevelop.CSharp.Project
 			w19.YOptions = ((global::Gtk.AttachOptions)(4));
 			w19.XPadding = 6;
 			// Container child table2.Gtk.Table+TableChild
-			this.langVerCombo = global::Gtk.ComboBox.NewText ();
+			this.langVerCombo = new global::Gtk.ComboBoxText ();
 			this.langVerCombo.Name = "langVerCombo";
 			this.table2.Add (this.langVerCombo);
 			global::Gtk.Table.TableChild w20 = ((global::Gtk.Table.TableChild)(this.table2 [this.langVerCombo]));
@@ -290,7 +290,7 @@ namespace MonoDevelop.CSharp.Project
 			this.allowUnsafeCodeCheckButton = new global::Gtk.CheckButton ();
 			this.allowUnsafeCodeCheckButton.CanFocus = true;
 			this.allowUnsafeCodeCheckButton.Name = "allowUnsafeCodeCheckButton";
-			this.allowUnsafeCodeCheckButton.Label = global::Mono.Unix.Catalog.GetString ("Allow '_unsafe' code");
+			this.allowUnsafeCodeCheckButton.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Allow '_unsafe' code");
 			this.allowUnsafeCodeCheckButton.Active = true;
 			this.allowUnsafeCodeCheckButton.DrawIndicator = true;
 			this.allowUnsafeCodeCheckButton.UseUnderline = true;

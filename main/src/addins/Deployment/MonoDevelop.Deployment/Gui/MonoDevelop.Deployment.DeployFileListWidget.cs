@@ -7,7 +7,7 @@ namespace MonoDevelop.Deployment
 		private global::Gtk.VBox vbox2;
 		private global::Gtk.HBox hbox1;
 		private global::Gtk.Label labelFiles;
-		private global::Gtk.ComboBox comboConfigs;
+		private global::Gtk.ComboBoxText comboConfigs;
 		private global::Gtk.ScrolledWindow scrolledwindow1;
 		private global::Gtk.TreeView fileList;
 		private global::Gtk.HBox hbox2;
@@ -30,14 +30,14 @@ namespace MonoDevelop.Deployment
 			this.labelFiles = new global::Gtk.Label ();
 			this.labelFiles.Name = "labelFiles";
 			this.labelFiles.Xalign = 0F;
-			this.labelFiles.LabelProp = global::Mono.Unix.Catalog.GetString ("The following files will be included in the package:");
+			this.labelFiles.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("The following files will be included in the package:");
 			this.hbox1.Add (this.labelFiles);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.labelFiles]));
 			w1.Position = 0;
 			w1.Expand = false;
 			w1.Fill = false;
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.comboConfigs = global::Gtk.ComboBox.NewText ();
+			this.comboConfigs = new global::Gtk.ComboBoxText ();
 			this.comboConfigs.Name = "comboConfigs";
 			this.hbox1.Add (this.comboConfigs);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.comboConfigs]));

@@ -17,12 +17,12 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Ide.Gui.Dialogs.MultiTaskProgressDialog
 			this.Name = "MonoDevelop.Ide.Gui.Dialogs.MultiTaskProgressDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Progress");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Progress");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.Modal = true;
 			this.BorderWidth = ((uint)(6));
 			// Internal child MonoDevelop.Ide.Gui.Dialogs.MultiTaskProgressDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.Spacing = 6;
 			w1.BorderWidth = ((uint)(2));
@@ -56,7 +56,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Details:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Details:");
 			w1.Add (this.label1);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(w1 [this.label1]));
 			w5.Position = 2;
@@ -82,7 +82,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(w1 [this.detailsScroll]));
 			w7.Position = 3;
 			// Internal child MonoDevelop.Ide.Gui.Dialogs.MultiTaskProgressDialog.ActionArea
-			global::Gtk.HButtonBox w8 = this.ActionArea;
+			global::Gtk.HButtonBox w8 = (Gtk.HButtonBox)this.ActionArea;
 			w8.Name = "dialog1_ActionArea";
 			w8.Spacing = 6;
 			w8.BorderWidth = ((uint)(5));

@@ -100,9 +100,8 @@ namespace MonoDevelop.Components
 				AccessibilityEnabled = false;
 			}
 #endif
-			//HACK: we must initilize some Gtk rc before Gtk.Application is initialized on Mac/Windows
-			//      otherwise it will not be loaded correctly and theme switching won't work.
-			if (!Platform.IsLinux)
+			// GTK3 needs a display before reading preferences can initialize Styles.
+			if (Platform.IsMac)
 				UpdateGtkTheme ();
 
 			Gtk.Application.Init (BrandingService.ApplicationName, ref args);
@@ -150,10 +149,6 @@ namespace MonoDevelop.Components
 			} else
 				DefaultTheme = "Light";
 
-			// HACK: on Windows we have to load the theme twice on startup. During the first run we
-			//       set the environment variables from InitializeGtk() and after Gtk initialization
-			//       we set the active theme from here. Otherwise Gtk will preload the default theme with
-			//       the Wimp engine, which can break our own configs.
 			if (Platform.IsWindows)
 				UpdateGtkTheme ();
 		}
@@ -169,6 +164,11 @@ namespace MonoDevelop.Components
 				UserInterfaceTheme = IdeApp.Preferences.UserInterfaceThemeName == "Dark" ? Theme.Dark : Theme.Light;
 				if (current_theme != UserInterfaceTheme.ToString ()) // Only theme names allowed on Win/Mac
 					current_theme = UserInterfaceTheme.ToString ();
+			}
+
+			if (Platform.IsWindows) {
+				Gtk.Settings.Default.ApplicationPreferDarkTheme = UserInterfaceTheme == Theme.Dark;
+				return;
 			}
 
 			var use_bundled_theme = false;
@@ -258,8 +258,8 @@ namespace MonoDevelop.Components
 		{
 			if (Platform.IsLinux) {
 				var defaultStyle = Gtk.Rc.GetStyle (IdeApp.Workbench.RootWindow);
-				var bgColor = defaultStyle.Background (Gtk.StateType.Normal);
-				UserInterfaceTheme = HslColor.Brightness (bgColor) < 0.5 ? Theme.Dark : Theme.Light;
+				//var bgColor = defaultStyle.Background (Gtk.StateType.Normal);
+				//UserInterfaceTheme = HslColor.Brightness (bgColor) < 0.5 ? Theme.Dark : Theme.Light;
 			}
 
 			if (UserInterfaceTheme == Theme.Dark)

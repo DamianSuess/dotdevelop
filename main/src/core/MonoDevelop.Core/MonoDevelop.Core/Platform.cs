@@ -96,26 +96,18 @@ namespace MonoDevelop.Core
 		[return: MarshalAs(UnmanagedType.Bool)]
 		static extern bool SetDllDirectory (string lpPathName);
 
+		public static bool WindowsGtkAvailable { get; private set; }
+
 		static void InitWindowsNativeLibs ()
 		{
-			string location = null;
-			using (var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Xamarin\GtkSharp\InstallFolder")) {
-				if (key != null) {
-					location = key.GetValue (null) as string;
-				}
-			}
-			if (location == null || !File.Exists (Path.Combine (location, "bin", "libgtk-win32-2.0-0.dll"))) {
-				LoggingService.LogError ("Did not find registered GTK# installation");
-				return;
-			}
-			var path = Path.Combine (location, @"bin");
-			try {
-				if (SetDllDirectory (path)) {
-					return;
-				}
-			} catch (EntryPointNotFoundException) {
-			}
-			LoggingService.LogError ("Unable to set GTK# dll directory");
+			// Prefer an application-local runtime, then the one installed by GtkSharp.targets.
+			var path = Path.Combine (Path.GetDirectoryName (typeof (Platform).Assembly.Location), "gtk3");
+			if (!File.Exists (Path.Combine (path, "libgtk-3-0.dll")))
+				path = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData), "Gtk", "3.24.24");
+
+			WindowsGtkAvailable = File.Exists (Path.Combine (path, "libgtk-3-0.dll")) && SetDllDirectory (path);
+			if (!WindowsGtkAvailable)
+				LoggingService.LogError ("Unable to initialize GTK 3 from " + path);
 		}
 
 		[Obsolete ("Use Runtime.LoadAssemblyFrom")]

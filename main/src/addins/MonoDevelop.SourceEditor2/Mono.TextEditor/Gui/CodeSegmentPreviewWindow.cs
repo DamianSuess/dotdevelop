@@ -75,5 +75,6 @@ namespace Mono.TextEditor
 			editor = null;
 			base.OnDestroyed ();
 		}
+
 	}
 }

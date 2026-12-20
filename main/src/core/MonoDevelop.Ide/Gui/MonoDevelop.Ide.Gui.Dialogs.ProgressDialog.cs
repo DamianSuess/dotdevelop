@@ -24,7 +24,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.Modal = true;
 			// Internal child MonoDevelop.Ide.Gui.Dialogs.ProgressDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -99,7 +99,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.expander.Add (this.GtkScrolledWindow);
 			this.expanderLabel = new global::Gtk.Label ();
 			this.expanderLabel.Name = "expanderLabel";
-			this.expanderLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Details");
+			this.expanderLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Details");
 			this.expanderLabel.UseUnderline = true;
 			this.expander.LabelWidget = this.expanderLabel;
 			this.vbox2.Add (this.expander);
@@ -109,7 +109,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			global::Gtk.Box.BoxChild w10 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
 			w10.Position = 0;
 			// Internal child MonoDevelop.Ide.Gui.Dialogs.ProgressDialog.ActionArea
-			global::Gtk.HButtonBox w11 = this.ActionArea;
+			global::Gtk.HButtonBox w11 = (Gtk.HButtonBox)this.ActionArea;
 			w11.Name = "dialog1_ActionArea";
 			w11.Spacing = 10;
 			w11.BorderWidth = ((uint)(5));
@@ -119,7 +119,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			this.button103.CanFocus = true;
 			this.button103.Name = "button103";
 			this.button103.UseUnderline = true;
-			this.button103.Label = global::Mono.Unix.Catalog.GetString ("GtkButton");
+			this.button103.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("GtkButton");
 			this.AddActionWidget (this.button103, 0);
 			global::Gtk.ButtonBox.ButtonBoxChild w12 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w11 [this.button103]));
 			w12.Expand = false;

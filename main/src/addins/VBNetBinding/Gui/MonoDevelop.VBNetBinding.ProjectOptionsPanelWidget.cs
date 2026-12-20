@@ -6,13 +6,13 @@ namespace MonoDevelop.VBNetBinding
 	{
 		private global::Gtk.VBox vbox5;
 		private global::Gtk.Table table1;
-		private global::Gtk.ComboBoxEntry cmbCodePage;
-		private global::Gtk.ComboBox cmbOptionCompare;
-		private global::Gtk.ComboBox cmbOptionExplicit;
-		private global::Gtk.ComboBox cmbOptionInfer;
-		private global::Gtk.ComboBox cmbOptionStrict;
+		private global::Gtk.ComboBoxText cmbCodePage;
+		private global::Gtk.ComboBoxText cmbOptionCompare;
+		private global::Gtk.ComboBoxText cmbOptionExplicit;
+		private global::Gtk.ComboBoxText cmbOptionInfer;
+		private global::Gtk.ComboBoxText cmbOptionStrict;
 		private global::Gtk.ComboBox compileTargetCombo;
-		private global::Gtk.ComboBoxEntry entryMainClass;
+		private global::Gtk.ComboBoxText entryMainClass;
 		private global::MonoDevelop.Components.FileEntry iconEntry;
 		private global::Gtk.Label label1;
 		private global::Gtk.Label label3;
@@ -23,7 +23,7 @@ namespace MonoDevelop.VBNetBinding
 		private global::Gtk.Label label8;
 		private global::Gtk.Label label86;
 		private global::Gtk.Label label88;
-		private global::Gtk.ComboBoxEntry txtMyType;
+		private global::Gtk.ComboBoxText txtMyType;
 		
 		protected virtual void Build ()
 		{
@@ -41,7 +41,7 @@ namespace MonoDevelop.VBNetBinding
 			this.table1.RowSpacing = ((uint)(6));
 			this.table1.ColumnSpacing = ((uint)(6));
 			// Container child table1.Gtk.Table+TableChild
-			this.cmbCodePage = global::Gtk.ComboBoxEntry.NewText ();
+			this.cmbCodePage = new global::Gtk.ComboBoxText ();
 			this.cmbCodePage.Name = "cmbCodePage";
 			this.table1.Add (this.cmbCodePage);
 			global::Gtk.Table.TableChild w1 = ((global::Gtk.Table.TableChild)(this.table1 [this.cmbCodePage]));
@@ -52,7 +52,7 @@ namespace MonoDevelop.VBNetBinding
 			w1.XOptions = ((global::Gtk.AttachOptions)(4));
 			w1.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.cmbOptionCompare = new global::Gtk.ComboBox ();
+			this.cmbOptionCompare = new global::Gtk.ComboBoxText ();
 			this.cmbOptionCompare.Name = "cmbOptionCompare";
 			this.table1.Add (this.cmbOptionCompare);
 			global::Gtk.Table.TableChild w2 = ((global::Gtk.Table.TableChild)(this.table1 [this.cmbOptionCompare]));
@@ -63,7 +63,7 @@ namespace MonoDevelop.VBNetBinding
 			w2.XOptions = ((global::Gtk.AttachOptions)(4));
 			w2.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.cmbOptionExplicit = new global::Gtk.ComboBox ();
+			this.cmbOptionExplicit = new global::Gtk.ComboBoxText ();
 			this.cmbOptionExplicit.Name = "cmbOptionExplicit";
 			this.table1.Add (this.cmbOptionExplicit);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.table1 [this.cmbOptionExplicit]));
@@ -74,7 +74,7 @@ namespace MonoDevelop.VBNetBinding
 			w3.XOptions = ((global::Gtk.AttachOptions)(4));
 			w3.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.cmbOptionInfer = new global::Gtk.ComboBox ();
+			this.cmbOptionInfer = new global::Gtk.ComboBoxText ();
 			this.cmbOptionInfer.Name = "cmbOptionInfer";
 			this.table1.Add (this.cmbOptionInfer);
 			global::Gtk.Table.TableChild w4 = ((global::Gtk.Table.TableChild)(this.table1 [this.cmbOptionInfer]));
@@ -85,7 +85,7 @@ namespace MonoDevelop.VBNetBinding
 			w4.XOptions = ((global::Gtk.AttachOptions)(4));
 			w4.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.cmbOptionStrict = new global::Gtk.ComboBox ();
+			this.cmbOptionStrict = new global::Gtk.ComboBoxText ();
 			this.cmbOptionStrict.Name = "cmbOptionStrict";
 			this.table1.Add (this.cmbOptionStrict);
 			global::Gtk.Table.TableChild w5 = ((global::Gtk.Table.TableChild)(this.table1 [this.cmbOptionStrict]));
@@ -105,7 +105,7 @@ namespace MonoDevelop.VBNetBinding
 			w6.XOptions = ((global::Gtk.AttachOptions)(4));
 			w6.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.entryMainClass = new global::Gtk.ComboBoxEntry ();
+			this.entryMainClass = new global::Gtk.ComboBoxText ();
 			this.entryMainClass.Name = "entryMainClass";
 			this.table1.Add (this.entryMainClass);
 			global::Gtk.Table.TableChild w7 = ((global::Gtk.Table.TableChild)(this.table1 [this.entryMainClass]));
@@ -129,7 +129,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Option Infer:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Option Infer:");
 			this.table1.Add (this.label1);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.table1 [this.label1]));
 			w9.TopAttach = ((uint)(8));
@@ -140,7 +140,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Win32 Icon:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Win32 Icon:");
 			this.table1.Add (this.label3);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.table1 [this.label3]));
 			w10.TopAttach = ((uint)(2));
@@ -151,7 +151,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("My Type:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("My Type:");
 			this.table1.Add (this.label4);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.table1 [this.label4]));
 			w11.TopAttach = ((uint)(4));
@@ -162,7 +162,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
 			this.label5.Xalign = 0F;
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("Option Explicit:");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Option Explicit:");
 			this.table1.Add (this.label5);
 			global::Gtk.Table.TableChild w12 = ((global::Gtk.Table.TableChild)(this.table1 [this.label5]));
 			w12.TopAttach = ((uint)(5));
@@ -173,7 +173,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label6 = new global::Gtk.Label ();
 			this.label6.Name = "label6";
 			this.label6.Xalign = 0F;
-			this.label6.LabelProp = global::Mono.Unix.Catalog.GetString ("Option Strict:");
+			this.label6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Option Strict:");
 			this.table1.Add (this.label6);
 			global::Gtk.Table.TableChild w13 = ((global::Gtk.Table.TableChild)(this.table1 [this.label6]));
 			w13.TopAttach = ((uint)(6));
@@ -184,7 +184,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label7 = new global::Gtk.Label ();
 			this.label7.Name = "label7";
 			this.label7.Xalign = 0F;
-			this.label7.LabelProp = global::Mono.Unix.Catalog.GetString ("Option Compare:");
+			this.label7.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Option Compare:");
 			this.table1.Add (this.label7);
 			global::Gtk.Table.TableChild w14 = ((global::Gtk.Table.TableChild)(this.table1 [this.label7]));
 			w14.TopAttach = ((uint)(7));
@@ -195,7 +195,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label8 = new global::Gtk.Label ();
 			this.label8.Name = "label8";
 			this.label8.Xalign = 0F;
-			this.label8.LabelProp = global::Mono.Unix.Catalog.GetString ("Compiler Code Page:");
+			this.label8.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Compiler Code Page:");
 			this.table1.Add (this.label8);
 			global::Gtk.Table.TableChild w15 = ((global::Gtk.Table.TableChild)(this.table1 [this.label8]));
 			w15.TopAttach = ((uint)(3));
@@ -206,7 +206,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label86 = new global::Gtk.Label ();
 			this.label86.Name = "label86";
 			this.label86.Xalign = 0F;
-			this.label86.LabelProp = global::Mono.Unix.Catalog.GetString ("Compile _Target:");
+			this.label86.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Compile _Target:");
 			this.label86.UseUnderline = true;
 			this.table1.Add (this.label86);
 			global::Gtk.Table.TableChild w16 = ((global::Gtk.Table.TableChild)(this.table1 [this.label86]));
@@ -216,7 +216,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label88 = new global::Gtk.Label ();
 			this.label88.Name = "label88";
 			this.label88.Xalign = 0F;
-			this.label88.LabelProp = global::Mono.Unix.Catalog.GetString ("_Main Class:");
+			this.label88.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Main Class:");
 			this.label88.UseUnderline = true;
 			this.table1.Add (this.label88);
 			global::Gtk.Table.TableChild w17 = ((global::Gtk.Table.TableChild)(this.table1 [this.label88]));
@@ -225,7 +225,7 @@ namespace MonoDevelop.VBNetBinding
 			w17.XOptions = ((global::Gtk.AttachOptions)(4));
 			w17.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.txtMyType = new global::Gtk.ComboBoxEntry ();
+			this.txtMyType = new global::Gtk.ComboBoxText ();
 			this.txtMyType.Name = "txtMyType";
 			this.table1.Add (this.txtMyType);
 			global::Gtk.Table.TableChild w18 = ((global::Gtk.Table.TableChild)(this.table1 [this.txtMyType]));

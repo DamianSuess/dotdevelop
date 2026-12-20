@@ -9,7 +9,7 @@ namespace MonoDevelop.VBNetBinding
 		private global::Gtk.HBox hbox1;
 		private global::Gtk.Label label76;
 		private global::Gtk.Table table1;
-		private global::Gtk.ComboBox cmbDebugType;
+		private global::Gtk.ComboBoxText cmbDebugType;
 		private global::Gtk.ComboBox cmbDefineDEBUG;
 		private global::Gtk.ComboBox cmbDefineTRACE;
 		private global::Gtk.ComboBox cmbOptimize;
@@ -54,7 +54,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label82 = new global::Gtk.Label ();
 			this.label82.Name = "label82";
 			this.label82.Xalign = 0F;
-			this.label82.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Optimization/Debug options</b>");
+			this.label82.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Optimization/Debug options</b>");
 			this.label82.UseMarkup = true;
 			this.vbox1.Add (this.label82);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label82]));
@@ -80,7 +80,7 @@ namespace MonoDevelop.VBNetBinding
 			this.table1.RowSpacing = ((uint)(6));
 			this.table1.ColumnSpacing = ((uint)(6));
 			// Container child table1.Gtk.Table+TableChild
-			this.cmbDebugType = new global::Gtk.ComboBox ();
+			this.cmbDebugType = new global::Gtk.ComboBoxText ();
 			this.cmbDebugType.Name = "cmbDebugType";
 			this.table1.Add (this.cmbDebugType);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.table1 [this.cmbDebugType]));
@@ -125,7 +125,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label86 = new global::Gtk.Label ();
 			this.label86.Name = "label86";
 			this.label86.Xalign = 0F;
-			this.label86.LabelProp = global::Mono.Unix.Catalog.GetString ("Debug Type:");
+			this.label86.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Debug Type:");
 			this.label86.UseUnderline = true;
 			this.table1.Add (this.label86);
 			global::Gtk.Table.TableChild w7 = ((global::Gtk.Table.TableChild)(this.table1 [this.label86]));
@@ -137,7 +137,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label87 = new global::Gtk.Label ();
 			this.label87.Name = "label87";
 			this.label87.Xalign = 0F;
-			this.label87.LabelProp = global::Mono.Unix.Catalog.GetString ("Define DEBUG:");
+			this.label87.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Define DEBUG:");
 			this.label87.UseUnderline = true;
 			this.table1.Add (this.label87);
 			global::Gtk.Table.TableChild w8 = ((global::Gtk.Table.TableChild)(this.table1 [this.label87]));
@@ -149,7 +149,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label88 = new global::Gtk.Label ();
 			this.label88.Name = "label88";
 			this.label88.Xalign = 0F;
-			this.label88.LabelProp = global::Mono.Unix.Catalog.GetString ("Define TRACE:");
+			this.label88.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Define TRACE:");
 			this.label88.UseUnderline = true;
 			this.table1.Add (this.label88);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.table1 [this.label88]));
@@ -161,7 +161,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label94 = new global::Gtk.Label ();
 			this.label94.Name = "label94";
 			this.label94.Xalign = 0F;
-			this.label94.LabelProp = global::Mono.Unix.Catalog.GetString ("Optimize:");
+			this.label94.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Optimize:");
 			this.label94.UseUnderline = true;
 			this.table1.Add (this.label94);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.table1 [this.label94]));
@@ -181,7 +181,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label83 = new global::Gtk.Label ();
 			this.label83.Name = "label83";
 			this.label83.Xalign = 0F;
-			this.label83.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Warnings</b>");
+			this.label83.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Warnings</b>");
 			this.label83.UseMarkup = true;
 			this.vbox1.Add (this.label83);
 			global::Gtk.Box.BoxChild w13 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label83]));
@@ -219,7 +219,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label91 = new global::Gtk.Label ();
 			this.label91.Name = "label91";
 			this.label91.Xalign = 0F;
-			this.label91.LabelProp = global::Mono.Unix.Catalog.GetString ("Treat as error:");
+			this.label91.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Treat as error:");
 			this.label91.UseUnderline = true;
 			this.table3.Add (this.label91);
 			global::Gtk.Table.TableChild w16 = ((global::Gtk.Table.TableChild)(this.table3 [this.label91]));
@@ -231,7 +231,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label92 = new global::Gtk.Label ();
 			this.label92.Name = "label92";
 			this.label92.Xalign = 0F;
-			this.label92.LabelProp = global::Mono.Unix.Catalog.GetString ("Enable Warnings:");
+			this.label92.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Enable Warnings:");
 			this.label92.UseUnderline = true;
 			this.table3.Add (this.label92);
 			global::Gtk.Table.TableChild w17 = ((global::Gtk.Table.TableChild)(this.table3 [this.label92]));
@@ -241,7 +241,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label93 = new global::Gtk.Label ();
 			this.label93.Name = "label93";
 			this.label93.Xalign = 0F;
-			this.label93.LabelProp = global::Mono.Unix.Catalog.GetString ("Don't warn about:");
+			this.label93.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Don't warn about:");
 			this.label93.UseUnderline = true;
 			this.table3.Add (this.label93);
 			global::Gtk.Table.TableChild w18 = ((global::Gtk.Table.TableChild)(this.table3 [this.label93]));
@@ -291,7 +291,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label85 = new global::Gtk.Label ();
 			this.label85.Name = "label85";
 			this.label85.Xalign = 0F;
-			this.label85.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Misc</b>");
+			this.label85.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Misc</b>");
 			this.label85.UseMarkup = true;
 			this.vbox1.Add (this.label85);
 			global::Gtk.Box.BoxChild w23 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label85]));
@@ -340,7 +340,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label89 = new global::Gtk.Label ();
 			this.label89.Name = "label89";
 			this.label89.Xalign = 0F;
-			this.label89.LabelProp = global::Mono.Unix.Catalog.GetString ("Additional compiler arguments:");
+			this.label89.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Additional compiler arguments:");
 			this.label89.UseUnderline = true;
 			this.table2.Add (this.label89);
 			global::Gtk.Table.TableChild w27 = ((global::Gtk.Table.TableChild)(this.table2 [this.label89]));
@@ -352,7 +352,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label90 = new global::Gtk.Label ();
 			this.label90.Name = "label90";
 			this.label90.Xalign = 0F;
-			this.label90.LabelProp = global::Mono.Unix.Catalog.GetString ("Generate XML documentation:");
+			this.label90.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Generate XML documentation:");
 			this.label90.UseUnderline = true;
 			this.table2.Add (this.label90);
 			global::Gtk.Table.TableChild w28 = ((global::Gtk.Table.TableChild)(this.table2 [this.label90]));
@@ -362,7 +362,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label95 = new global::Gtk.Label ();
 			this.label95.Name = "label95";
 			this.label95.Xalign = 0F;
-			this.label95.LabelProp = global::Mono.Unix.Catalog.GetString ("Remove integer checks:");
+			this.label95.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Remove integer checks:");
 			this.label95.UseUnderline = true;
 			this.table2.Add (this.label95);
 			global::Gtk.Table.TableChild w29 = ((global::Gtk.Table.TableChild)(this.table2 [this.label95]));
@@ -374,7 +374,7 @@ namespace MonoDevelop.VBNetBinding
 			this.label96 = new global::Gtk.Label ();
 			this.label96.Name = "label96";
 			this.label96.Xalign = 0F;
-			this.label96.LabelProp = global::Mono.Unix.Catalog.GetString ("Define constants:");
+			this.label96.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Define constants:");
 			this.label96.UseUnderline = true;
 			this.table2.Add (this.label96);
 			global::Gtk.Table.TableChild w30 = ((global::Gtk.Table.TableChild)(this.table2 [this.label96]));

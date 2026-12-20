@@ -143,7 +143,7 @@ namespace MonoDevelop.Components.PropertyGrid
 			AddPropertyTab (new DefaultPropertyTab ());
 			AddPropertyTab (new EventPropertyTab ());
 
-			base.PackEnd (vpaned);
+			base.PackEnd (vpaned, false, true, 0);
 			base.FocusChain = new Gtk.Widget [] { vpaned };
 			
 			Populate (saveEditSession: false);
@@ -391,7 +391,7 @@ namespace MonoDevelop.Components.PropertyGrid
 			descTextView.Editable = false;
 			descTextView.LeftMargin = 5;
 			descTextView.RightMargin = 5;
-			descTextView.ModifyFont (IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale11));
+			//descTextView.ModifyFont (IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale11));
 			
 			textScroll.Add (descTextView);
 			

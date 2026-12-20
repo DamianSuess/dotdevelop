@@ -28,7 +28,7 @@
 
 using System;
 using Mono.Addins.Setup;
-using Mono.Unix;
+using Catalog = MonoDevelop.GtkCatalog;
 
 namespace Mono.Addins.GuiGtk3
 {

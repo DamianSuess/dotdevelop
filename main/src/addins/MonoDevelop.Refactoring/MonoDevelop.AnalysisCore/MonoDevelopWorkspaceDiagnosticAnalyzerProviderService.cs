@@ -82,6 +82,8 @@ namespace MonoDevelop.AnalysisCore
 						switch (assemblyName) {
 						//blacklist
 						case "FSharpBinding":
+						// WPF editor exports depend on Visual Studio-only UI types and are not analyzers.
+						case "Microsoft.CodeAnalysis.EditorFeatures.Wpf":
 							continue;
 						//addin assemblies that reference roslyn
 						default:

@@ -21,12 +21,12 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			// Widget MonoDevelop.VersionControl.Subversion.Gui.ClientCertificatePasswordDialog
 			this.Events = ((global::Gdk.EventMask)(256));
 			this.Name = "MonoDevelop.VersionControl.Subversion.Gui.ClientCertificatePasswordDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Password for client certificate");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Password for client certificate");
 			// Internal child MonoDevelop.VersionControl.Subversion.Gui.ClientCertificatePasswordDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
-			w1.Events = ((global::Gdk.EventMask)(256));
-			w1.Name = "dialog_VBox";
-			w1.BorderWidth = ((uint)(2));
+			// global::Gtk.VBox w1 = this.VBox;
+			// w1.Events = ((global::Gdk.EventMask)(256));
+			// w1.Name = "dialog_VBox";
+			// w1.BorderWidth = ((uint)(2));
 			// Container child dialog_VBox.Gtk.Box+BoxChild
 			this.vbox2 = new global::Gtk.VBox ();
 			this.vbox2.Name = "vbox2";
@@ -36,7 +36,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>A client certificate is needed to connect to the repository</b>");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>A client certificate is needed to connect to the repository</b>");
 			this.label1.UseMarkup = true;
 			this.vbox2.Add (this.label1);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label1]));
@@ -47,7 +47,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.labelRealm = new global::Gtk.Label ();
 			this.labelRealm.Name = "labelRealm";
 			this.labelRealm.Xalign = 0F;
-			this.labelRealm.LabelProp = global::Mono.Unix.Catalog.GetString ("Realm");
+			this.labelRealm.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Realm");
 			this.vbox2.Add (this.labelRealm);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.labelRealm]));
 			w3.Position = 1;
@@ -57,7 +57,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Please provide the passphrase required to access to the certificate:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Please provide the passphrase required to access to the certificate:");
 			this.vbox2.Add (this.label2);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label2]));
 			w4.Position = 2;
@@ -71,7 +71,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			// Container child hbox1.Gtk.Box+BoxChild
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Password:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Password:");
 			this.hbox1.Add (this.label3);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label3]));
 			w5.Position = 0;
@@ -96,7 +96,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.checkSave = new global::Gtk.CheckButton ();
 			this.checkSave.CanFocus = true;
 			this.checkSave.Name = "checkSave";
-			this.checkSave.Label = global::Mono.Unix.Catalog.GetString ("Remember password");
+			this.checkSave.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Remember password");
 			this.checkSave.DrawIndicator = true;
 			this.checkSave.UseUnderline = true;
 			this.vbox2.Add (this.checkSave);
@@ -104,18 +104,18 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			w8.Position = 4;
 			w8.Expand = false;
 			w8.Fill = false;
-			w1.Add (this.vbox2);
-			global::Gtk.Box.BoxChild w9 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
-			w9.Position = 0;
-			w9.Expand = false;
-			w9.Fill = false;
+			// w1.Add (this.vbox2);
+			// global::Gtk.Box.BoxChild w9 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
+			// w9.Position = 0;
+			// w9.Expand = false;
+			// w9.Fill = false;
 			// Internal child MonoDevelop.VersionControl.Subversion.Gui.ClientCertificatePasswordDialog.ActionArea
-			global::Gtk.HButtonBox w10 = this.ActionArea;
-			w10.Events = ((global::Gdk.EventMask)(256));
-			w10.Name = "MonoDevelop.VersionControl.Subversion.ClientCertificatePasswordDialog_ActionArea";
-			w10.Spacing = 10;
-			w10.BorderWidth = ((uint)(5));
-			w10.LayoutStyle = ((global::Gtk.ButtonBoxStyle)(4));
+			// global::Gtk.HButtonBox w10 = this.ActionArea;
+			// w10.Events = ((global::Gdk.EventMask)(256));
+			// w10.Name = "MonoDevelop.VersionControl.Subversion.ClientCertificatePasswordDialog_ActionArea";
+			// w10.Spacing = 10;
+			// w10.BorderWidth = ((uint)(5));
+			// w10.LayoutStyle = ((global::Gtk.ButtonBoxStyle)(4));
 			// Container child MonoDevelop.VersionControl.Subversion.ClientCertificatePasswordDialog_ActionArea.Gtk.ButtonBox+ButtonBoxChild
 			this.button23 = new global::Gtk.Button ();
 			this.button23.CanDefault = true;
@@ -125,9 +125,9 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.button23.UseUnderline = true;
 			this.button23.Label = "gtk-cancel";
 			this.AddActionWidget (this.button23, -6);
-			global::Gtk.ButtonBox.ButtonBoxChild w11 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.button23]));
-			w11.Expand = false;
-			w11.Fill = false;
+			// global::Gtk.ButtonBox.ButtonBoxChild w11 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.button23]));
+			// w11.Expand = false;
+			// w11.Fill = false;
 			// Container child MonoDevelop.VersionControl.Subversion.ClientCertificatePasswordDialog_ActionArea.Gtk.ButtonBox+ButtonBoxChild
 			this.button28 = new global::Gtk.Button ();
 			this.button28.CanDefault = true;
@@ -137,10 +137,10 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.button28.UseUnderline = true;
 			this.button28.Label = "gtk-ok";
 			this.AddActionWidget (this.button28, -5);
-			global::Gtk.ButtonBox.ButtonBoxChild w12 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.button28]));
-			w12.Position = 1;
-			w12.Expand = false;
-			w12.Fill = false;
+			// global::Gtk.ButtonBox.ButtonBoxChild w12 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w10 [this.button28]));
+			// w12.Position = 1;
+			// w12.Expand = false;
+			// w12.Fill = false;
 			if ((this.Child != null)) {
 				this.Child.ShowAll ();
 			}

@@ -8,7 +8,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 		
 		private global::Gtk.Table wcfOptions;
 		
-		private global::Gtk.ComboBox dictionaryCollection;
+		private global::Gtk.ComboBoxText dictionaryCollection;
 		
 		private global::Gtk.Label label1;
 		
@@ -18,11 +18,11 @@ namespace MonoDevelop.WebReferences.Dialogs
 		
 		private global::Gtk.Label label4;
 		
-		private global::Gtk.ComboBox listAccess;
+		private global::Gtk.ComboBoxText listAccess;
 		
-		private global::Gtk.ComboBox listAsync;
+		private global::Gtk.ComboBoxText listAsync;
 		
-		private global::Gtk.ComboBox listCollection;
+		private global::Gtk.ComboBoxText listCollection;
 
 		protected virtual void Build ()
 		{
@@ -40,7 +40,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.wcfOptions.RowSpacing = ((uint)(6));
 			this.wcfOptions.ColumnSpacing = ((uint)(6));
 			// Container child wcfOptions.Gtk.Table+TableChild
-			this.dictionaryCollection = global::Gtk.ComboBox.NewText ();
+			this.dictionaryCollection = new global::Gtk.ComboBoxText ();
 			this.dictionaryCollection.Name = "dictionaryCollection";
 			this.wcfOptions.Add (this.dictionaryCollection);
 			global::Gtk.Table.TableChild w1 = ((global::Gtk.Table.TableChild)(this.wcfOptions [this.dictionaryCollection]));
@@ -54,7 +54,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Dictionary type:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Dictionary type:");
 			this.wcfOptions.Add (this.label1);
 			global::Gtk.Table.TableChild w2 = ((global::Gtk.Table.TableChild)(this.wcfOptions [this.label1]));
 			w2.TopAttach = ((uint)(1));
@@ -65,7 +65,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Collection Mapping:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Collection Mapping:");
 			this.wcfOptions.Add (this.label2);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.wcfOptions [this.label2]));
 			w3.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -74,7 +74,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Access level:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Access level:");
 			this.wcfOptions.Add (this.label3);
 			global::Gtk.Table.TableChild w4 = ((global::Gtk.Table.TableChild)(this.wcfOptions [this.label3]));
 			w4.TopAttach = ((uint)(2));
@@ -85,7 +85,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Generate Asynchronous:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Generate Asynchronous:");
 			this.wcfOptions.Add (this.label4);
 			global::Gtk.Table.TableChild w5 = ((global::Gtk.Table.TableChild)(this.wcfOptions [this.label4]));
 			w5.TopAttach = ((uint)(3));
@@ -93,9 +93,9 @@ namespace MonoDevelop.WebReferences.Dialogs
 			w5.XOptions = ((global::Gtk.AttachOptions)(4));
 			w5.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child wcfOptions.Gtk.Table+TableChild
-			this.listAccess = global::Gtk.ComboBox.NewText ();
-			this.listAccess.AppendText (global::Mono.Unix.Catalog.GetString ("Public"));
-			this.listAccess.AppendText (global::Mono.Unix.Catalog.GetString ("Internal"));
+			this.listAccess = new global::Gtk.ComboBoxText ();
+			this.listAccess.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Public"));
+			this.listAccess.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Internal"));
 			this.listAccess.Name = "listAccess";
 			this.listAccess.Active = 0;
 			this.wcfOptions.Add (this.listAccess);
@@ -107,9 +107,9 @@ namespace MonoDevelop.WebReferences.Dialogs
 			w6.XOptions = ((global::Gtk.AttachOptions)(7));
 			w6.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child wcfOptions.Gtk.Table+TableChild
-			this.listAsync = global::Gtk.ComboBox.NewText ();
-			this.listAsync.AppendText (global::Mono.Unix.Catalog.GetString ("No"));
-			this.listAsync.AppendText (global::Mono.Unix.Catalog.GetString ("Async"));
+			this.listAsync = new global::Gtk.ComboBoxText ();
+			this.listAsync.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("No"));
+			this.listAsync.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Async"));
 			this.listAsync.Name = "listAsync";
 			this.listAsync.Active = 0;
 			this.wcfOptions.Add (this.listAsync);
@@ -121,7 +121,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			w7.XOptions = ((global::Gtk.AttachOptions)(4));
 			w7.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child wcfOptions.Gtk.Table+TableChild
-			this.listCollection = global::Gtk.ComboBox.NewText ();
+			this.listCollection = new global::Gtk.ComboBoxText ();
 			this.listCollection.Name = "listCollection";
 			this.wcfOptions.Add (this.listCollection);
 			global::Gtk.Table.TableChild w8 = ((global::Gtk.Table.TableChild)(this.wcfOptions [this.listCollection]));

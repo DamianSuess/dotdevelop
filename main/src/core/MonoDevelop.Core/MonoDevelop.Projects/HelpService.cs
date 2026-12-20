@@ -65,8 +65,8 @@ namespace MonoDevelop.Projects
 
 				// Only attempt on Windows if we can find monodoc.xml (currently not the case).
 				// This avoids a first-chance FileNotFoundException in LoadTree.
-				if (Platform.IsWindows && !File.Exists ("monodoc.xml")) {
-					LoggingService.LogError ("Monodoc documentation tree could not be loaded because monodoc.xml was not found.");
+				if (Platform.IsWindows && !File.Exists (Path.Combine (AppDomain.CurrentDomain.BaseDirectory, "monodoc.xml"))) {
+					LoggingService.LogInfo ("Optional local Monodoc documentation is not installed.");
 					helpTreeInitialized = true;
 					return;
 				}

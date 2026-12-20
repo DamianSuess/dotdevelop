@@ -29,7 +29,7 @@
 using System;
 using System.IO;
 
-using Mono.Unix;
+using Catalog = MonoDevelop.GtkCatalog;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Threading;

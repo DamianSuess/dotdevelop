@@ -121,7 +121,7 @@ namespace Xwt.GtkBackend
 				InitMac ();
 			}
 
-			var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+			var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
 			glibObjectSetProp = typeof (GLib.Object).GetMethod ("SetProperty", flags);
 			glibObjectGetProp = typeof (GLib.Object).GetMethod ("GetProperty", flags);
 
@@ -741,7 +741,11 @@ namespace Xwt.GtkBackend
 			mod = accels[0].Modifier;
 		}
 
+		#if XWT_GTK3
+		[System.Runtime.InteropServices.DllImport (GtkInterop.LIBGDK, EntryPoint = "gdk_win32_window_get_handle", CallingConvention = CallingConvention.Cdecl)]
+		#else
 		[System.Runtime.InteropServices.DllImport (GtkInterop.LIBGDK, CallingConvention = CallingConvention.Cdecl)]
+		#endif
 		static extern IntPtr gdk_win32_drawable_get_handle (IntPtr drawable);
 
 		enum DwmWindowAttribute

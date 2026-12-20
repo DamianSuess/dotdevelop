@@ -50,14 +50,14 @@ namespace MonoDevelop.Ide
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Ide.SelectEncodingsDialog
 			this.Name = "MonoDevelop.Ide.SelectEncodingsDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Select Text Encodings");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Select Text Encodings");
 			this.TypeHint = ((global::Gdk.WindowTypeHint)(1));
 			this.Modal = true;
 			this.BorderWidth = ((uint)(6));
 			this.DefaultWidth = 700;
 			this.DefaultHeight = 450;
 			// Internal child MonoDevelop.Ide.SelectEncodingsDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog-vbox5";
 			w1.Spacing = 6;
 			w1.BorderWidth = ((uint)(2));
@@ -72,7 +72,7 @@ namespace MonoDevelop.Ide
 			this.label106.Name = "label106";
 			this.label106.Xalign = 0F;
 			this.label106.Yalign = 0F;
-			this.label106.LabelProp = global::Mono.Unix.Catalog.GetString ("Available encodings:");
+			this.label106.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Available encodings:");
 			this.label106.WidthChars = 20;
 			this.table5.Add (this.label106);
 			global::Gtk.Table.TableChild w2 = ((global::Gtk.Table.TableChild)(this.table5 [this.label106]));
@@ -83,7 +83,7 @@ namespace MonoDevelop.Ide
 			this.label107.Name = "label107";
 			this.label107.Xalign = 0F;
 			this.label107.Yalign = 0F;
-			this.label107.LabelProp = global::Mono.Unix.Catalog.GetString ("Encodings shown in menu:");
+			this.label107.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Encodings shown in menu:");
 			this.label107.WidthChars = 20;
 			this.table5.Add (this.label107);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.table5 [this.label107]));
@@ -215,7 +215,7 @@ namespace MonoDevelop.Ide
 			global::Gtk.Box.BoxChild w20 = ((global::Gtk.Box.BoxChild)(w1 [this.table5]));
 			w20.Position = 0;
 			// Internal child MonoDevelop.Ide.SelectEncodingsDialog.ActionArea
-			global::Gtk.HButtonBox w21 = this.ActionArea;
+			global::Gtk.HButtonBox w21 = (Gtk.HButtonBox)this.ActionArea;
 			w21.Name = "dialog-action_area5";
 			w21.Spacing = 6;
 			w21.BorderWidth = ((uint)(5));

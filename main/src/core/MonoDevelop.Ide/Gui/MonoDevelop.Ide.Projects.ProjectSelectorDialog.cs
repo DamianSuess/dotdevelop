@@ -16,7 +16,7 @@ namespace MonoDevelop.Ide.Projects
 			this.Name = "MonoDevelop.Ide.Projects.ProjectSelectorDialog";
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.Ide.Projects.ProjectSelectorDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -28,7 +28,7 @@ namespace MonoDevelop.Ide.Projects
 			this.labelTitle = new global::Gtk.Label ();
 			this.labelTitle.Name = "labelTitle";
 			this.labelTitle.Xalign = 0F;
-			this.labelTitle.LabelProp = global::Mono.Unix.Catalog.GetString ("Select a project or solution:");
+			this.labelTitle.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select a project or solution:");
 			this.vbox4.Add (this.labelTitle);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.labelTitle]));
 			w2.Position = 0;
@@ -47,7 +47,7 @@ namespace MonoDevelop.Ide.Projects
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox4]));
 			w4.Position = 0;
 			// Internal child MonoDevelop.Ide.Projects.ProjectSelectorDialog.ActionArea
-			global::Gtk.HButtonBox w5 = this.ActionArea;
+			global::Gtk.HButtonBox w5 = (Gtk.HButtonBox)this.ActionArea;
 			w5.Name = "dialog1_ActionArea";
 			w5.Spacing = 10;
 			w5.BorderWidth = ((uint)(5));

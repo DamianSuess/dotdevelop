@@ -84,7 +84,7 @@ namespace MonoDevelop.Deployment.Gui
 		
 		private global::Gtk.Table tableNewProject;
 		
-		private global::Gtk.ComboBox comboCreateProject;
+		private global::Gtk.ComboBoxText comboCreateProject;
 		
 		private global::Gtk.Entry entryProjectName;
 		
@@ -100,7 +100,7 @@ namespace MonoDevelop.Deployment.Gui
 		
 		private global::Gtk.Label label12;
 		
-		private global::Gtk.ComboBox comboSelProject;
+		private global::Gtk.ComboBoxText comboSelProject;
 		
 		private global::Gtk.Label label8;
 		
@@ -116,10 +116,10 @@ namespace MonoDevelop.Deployment.Gui
 			// Widget MonoDevelop.Deployment.Gui.DeployDialog
 			this.Events = ((global::Gdk.EventMask)(256));
 			this.Name = "MonoDevelop.Deployment.Gui.DeployDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Create Package");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Create Package");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.Deployment.Gui.DeployDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Events = ((global::Gdk.EventMask)(256));
 			w1.Name = "dialog_VBox";
 			w1.BorderWidth = ((uint)(2));
@@ -161,7 +161,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.labelTitle = new global::Gtk.Label ();
 			this.labelTitle.Name = "labelTitle";
 			this.labelTitle.Xalign = 0F;
-			this.labelTitle.LabelProp = global::Mono.Unix.Catalog.GetString ("<big><b>Package Type</b></big>");
+			this.labelTitle.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<big><b>Package Type</b></big>");
 			this.labelTitle.UseMarkup = true;
 			this.vbox3.Add (this.labelTitle);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.vbox3 [this.labelTitle]));
@@ -180,7 +180,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the type of package to create:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the type of package to create:");
 			this.vbox3.Add (this.label1);
 			global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.vbox3 [this.label1]));
 			w6.Position = 2;
@@ -213,7 +213,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.labelTitle1 = new global::Gtk.Label ();
 			this.labelTitle1.Name = "labelTitle1";
 			this.labelTitle1.Xalign = 0F;
-			this.labelTitle1.LabelProp = global::Mono.Unix.Catalog.GetString ("<big><b>Select Project</b></big>");
+			this.labelTitle1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<big><b>Select Project</b></big>");
 			this.labelTitle1.UseMarkup = true;
 			this.pageSelectProject.Add (this.labelTitle1);
 			global::Gtk.Box.BoxChild w10 = ((global::Gtk.Box.BoxChild)(this.pageSelectProject [this.labelTitle1]));
@@ -232,7 +232,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the project or solution for which you want to create a package:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the project or solution for which you want to create a package:");
 			this.pageSelectProject.Add (this.label4);
 			global::Gtk.Box.BoxChild w12 = ((global::Gtk.Box.BoxChild)(this.pageSelectProject [this.label4]));
 			w12.Position = 2;
@@ -261,7 +261,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
 			this.label5.Xalign = 0F;
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("<big><b>Package Settings</b></big>");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<big><b>Package Settings</b></big>");
 			this.label5.UseMarkup = true;
 			this.vbox4.Add (this.label5);
 			global::Gtk.Box.BoxChild w15 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.label5]));
@@ -298,7 +298,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.checkSave = new global::Gtk.CheckButton ();
 			this.checkSave.CanFocus = true;
 			this.checkSave.Name = "checkSave";
-			this.checkSave.Label = global::Mono.Unix.Catalog.GetString ("Save this package configuration in the solution");
+			this.checkSave.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Save this package configuration in the solution");
 			this.checkSave.DrawIndicator = true;
 			this.checkSave.UseUnderline = true;
 			this.hbox2.Add (this.checkSave);
@@ -327,7 +327,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label7 = new global::Gtk.Label ();
 			this.label7.Name = "label7";
 			this.label7.Xalign = 0F;
-			this.label7.LabelProp = global::Mono.Unix.Catalog.GetString ("<big><b>Save Package Configuration</b></big>");
+			this.label7.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<big><b>Save Package Configuration</b></big>");
 			this.label7.UseMarkup = true;
 			this.pageSave.Add (this.label7);
 			global::Gtk.Box.BoxChild w22 = ((global::Gtk.Box.BoxChild)(this.pageSave [this.label7]));
@@ -350,7 +350,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label14 = new global::Gtk.Label ();
 			this.label14.Name = "label14";
 			this.label14.Xalign = 0F;
-			this.label14.LabelProp = global::Mono.Unix.Catalog.GetString ("Enter the name you want to give to this package configuration:");
+			this.label14.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Enter the name you want to give to this package configuration:");
 			this.vbox7.Add (this.label14);
 			global::Gtk.Box.BoxChild w24 = ((global::Gtk.Box.BoxChild)(this.vbox7 [this.label14]));
 			w24.Position = 0;
@@ -363,7 +363,7 @@ namespace MonoDevelop.Deployment.Gui
 			// Container child hbox4.Gtk.Box+BoxChild
 			this.label13 = new global::Gtk.Label ();
 			this.label13.Name = "label13";
-			this.label13.LabelProp = global::Mono.Unix.Catalog.GetString ("Name:");
+			this.label13.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Name:");
 			this.hbox4.Add (this.label13);
 			global::Gtk.Box.BoxChild w25 = ((global::Gtk.Box.BoxChild)(this.hbox4 [this.label13]));
 			w25.Position = 0;
@@ -400,20 +400,20 @@ namespace MonoDevelop.Deployment.Gui
 			this.label15 = new global::Gtk.Label ();
 			this.label15.Name = "label15";
 			this.label15.Xalign = 0F;
-			this.label15.LabelProp = global::Mono.Unix.Catalog.GetString ("Where do you want to save this configuration?");
+			this.label15.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Where do you want to save this configuration?");
 			this.vboxSaveProject.Add (this.label15);
 			global::Gtk.Box.BoxChild w29 = ((global::Gtk.Box.BoxChild)(this.vboxSaveProject [this.label15]));
 			w29.Position = 1;
 			w29.Expand = false;
 			w29.Fill = false;
 			// Container child vboxSaveProject.Gtk.Box+BoxChild
-			this.radioCreateProject = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Save in a new Packaging Project"));
+			this.radioCreateProject = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Save in a new Packaging Project"));
 			this.radioCreateProject.CanFocus = true;
 			this.radioCreateProject.Name = "radioCreateProject";
 			this.radioCreateProject.Active = true;
 			this.radioCreateProject.DrawIndicator = true;
 			this.radioCreateProject.UseUnderline = true;
-			this.radioCreateProject.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			this.radioCreateProject.Group = new Gtk.RadioButton [0];
 			this.vboxSaveProject.Add (this.radioCreateProject);
 			global::Gtk.Box.BoxChild w30 = ((global::Gtk.Box.BoxChild)(this.vboxSaveProject [this.radioCreateProject]));
 			w30.Position = 2;
@@ -438,7 +438,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.tableNewProject.RowSpacing = ((uint)(6));
 			this.tableNewProject.ColumnSpacing = ((uint)(6));
 			// Container child tableNewProject.Gtk.Table+TableChild
-			this.comboCreateProject = global::Gtk.ComboBox.NewText ();
+			this.comboCreateProject = new global::Gtk.ComboBoxText ();
 			this.comboCreateProject.Name = "comboCreateProject";
 			this.tableNewProject.Add (this.comboCreateProject);
 			global::Gtk.Table.TableChild w32 = ((global::Gtk.Table.TableChild)(this.tableNewProject [this.comboCreateProject]));
@@ -450,7 +450,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.entryProjectName = new global::Gtk.Entry ();
 			this.entryProjectName.CanFocus = true;
 			this.entryProjectName.Name = "entryProjectName";
-			this.entryProjectName.Text = global::Mono.Unix.Catalog.GetString ("Packages");
+			this.entryProjectName.Text = global::MonoDevelop.Core.GettextCatalog.GetString ("Packages");
 			this.entryProjectName.IsEditable = true;
 			this.entryProjectName.InvisibleChar = '●';
 			this.tableNewProject.Add (this.entryProjectName);
@@ -465,7 +465,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label11 = new global::Gtk.Label ();
 			this.label11.Name = "label11";
 			this.label11.Xalign = 0F;
-			this.label11.LabelProp = global::Mono.Unix.Catalog.GetString ("Project name:");
+			this.label11.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Project name:");
 			this.tableNewProject.Add (this.label11);
 			global::Gtk.Table.TableChild w34 = ((global::Gtk.Table.TableChild)(this.tableNewProject [this.label11]));
 			w34.TopAttach = ((uint)(1));
@@ -475,7 +475,7 @@ namespace MonoDevelop.Deployment.Gui
 			// Container child tableNewProject.Gtk.Table+TableChild
 			this.label16 = new global::Gtk.Label ();
 			this.label16.Name = "label16";
-			this.label16.LabelProp = global::Mono.Unix.Catalog.GetString ("Create in solution:");
+			this.label16.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Create in solution:");
 			this.tableNewProject.Add (this.label16);
 			global::Gtk.Table.TableChild w35 = ((global::Gtk.Table.TableChild)(this.tableNewProject [this.label16]));
 			w35.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -491,7 +491,7 @@ namespace MonoDevelop.Deployment.Gui
 			w37.Expand = false;
 			w37.Fill = false;
 			// Container child vboxSaveProject.Gtk.Box+BoxChild
-			this.radioAddProject = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Add to existing Packaging Project"));
+			this.radioAddProject = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Add to existing Packaging Project"));
 			this.radioAddProject.CanFocus = true;
 			this.radioAddProject.Name = "radioAddProject";
 			this.radioAddProject.DrawIndicator = true;
@@ -518,14 +518,14 @@ namespace MonoDevelop.Deployment.Gui
 			// Container child boxAddProject.Gtk.Box+BoxChild
 			this.label12 = new global::Gtk.Label ();
 			this.label12.Name = "label12";
-			this.label12.LabelProp = global::Mono.Unix.Catalog.GetString ("Project:");
+			this.label12.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Project:");
 			this.boxAddProject.Add (this.label12);
 			global::Gtk.Box.BoxChild w40 = ((global::Gtk.Box.BoxChild)(this.boxAddProject [this.label12]));
 			w40.Position = 1;
 			w40.Expand = false;
 			w40.Fill = false;
 			// Container child boxAddProject.Gtk.Box+BoxChild
-			this.comboSelProject = global::Gtk.ComboBox.NewText ();
+			this.comboSelProject = new global::Gtk.ComboBoxText ();
 			this.comboSelProject.Name = "comboSelProject";
 			this.boxAddProject.Add (this.comboSelProject);
 			global::Gtk.Box.BoxChild w41 = ((global::Gtk.Box.BoxChild)(this.boxAddProject [this.comboSelProject]));
@@ -562,7 +562,7 @@ namespace MonoDevelop.Deployment.Gui
 			global::Gtk.Box.BoxChild w47 = ((global::Gtk.Box.BoxChild)(w1 [this.hbox1]));
 			w47.Position = 0;
 			// Internal child MonoDevelop.Deployment.Gui.DeployDialog.ActionArea
-			global::Gtk.HButtonBox w48 = this.ActionArea;
+			global::Gtk.HButtonBox w48 = (Gtk.HButtonBox)this.ActionArea;
 			w48.Name = "MonoDevelop.Deployment.DeployDialog_ActionArea";
 			w48.Spacing = 6;
 			w48.BorderWidth = ((uint)(5));

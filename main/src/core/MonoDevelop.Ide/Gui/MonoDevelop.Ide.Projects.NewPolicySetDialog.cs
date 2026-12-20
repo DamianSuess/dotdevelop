@@ -11,7 +11,7 @@ namespace MonoDevelop.Ide.Projects
 		
 		private global::Gtk.Label label2;
 		
-		private global::Gtk.ComboBox comboSets;
+		private global::Gtk.ComboBoxText comboSets;
 		
 		private global::Gtk.Button buttonCancel;
 		
@@ -22,10 +22,10 @@ namespace MonoDevelop.Ide.Projects
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Ide.Projects.NewPolicySetDialog
 			this.Name = "MonoDevelop.Ide.Projects.NewPolicySetDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("New Policy");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("New Policy");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.Ide.Projects.NewPolicySetDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -37,7 +37,7 @@ namespace MonoDevelop.Ide.Projects
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Policy Name:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Policy Name:");
 			this.vbox2.Add (this.label1);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label1]));
 			w2.Position = 0;
@@ -58,14 +58,14 @@ namespace MonoDevelop.Ide.Projects
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Copy Settings From:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Copy Settings From:");
 			this.vbox2.Add (this.label2);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label2]));
 			w4.Position = 2;
 			w4.Expand = false;
 			w4.Fill = false;
 			// Container child vbox2.Gtk.Box+BoxChild
-			this.comboSets = global::Gtk.ComboBox.NewText ();
+			this.comboSets = new global::Gtk.ComboBoxText ();
 			this.comboSets.Name = "comboSets";
 			this.vbox2.Add (this.comboSets);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.comboSets]));
@@ -78,7 +78,7 @@ namespace MonoDevelop.Ide.Projects
 			w6.Expand = false;
 			w6.Fill = false;
 			// Internal child MonoDevelop.Ide.Projects.NewPolicySetDialog.ActionArea
-			global::Gtk.HButtonBox w7 = this.ActionArea;
+			global::Gtk.HButtonBox w7 = (Gtk.HButtonBox)this.ActionArea;
 			w7.Name = "dialog1_ActionArea";
 			w7.Spacing = 10;
 			w7.BorderWidth = ((uint)(5));

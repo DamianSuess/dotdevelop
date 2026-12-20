@@ -24,7 +24,7 @@ namespace Mono.Instrumentation.Monitor
 			global::Stetic.Gui.Initialize (this);
 			// Widget Mono.Instrumentation.Monitor.TimeLineViewWindow
 			this.Name = "Mono.Instrumentation.Monitor.TimeLineViewWindow";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Time Line");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Time Line");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Container child Mono.Instrumentation.Monitor.TimeLineViewWindow.Gtk.Container+ContainerChild
 			this.vbox2 = new global::Gtk.VBox ();
@@ -40,7 +40,7 @@ namespace Mono.Instrumentation.Monitor
 			this.buttonExpand.CanFocus = true;
 			this.buttonExpand.Name = "buttonExpand";
 			this.buttonExpand.UseUnderline = true;
-			this.buttonExpand.Label = global::Mono.Unix.Catalog.GetString ("Expand All");
+			this.buttonExpand.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Expand All");
 			this.hbox1.Add (this.buttonExpand);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.buttonExpand]));
 			w1.Position = 0;
@@ -51,7 +51,7 @@ namespace Mono.Instrumentation.Monitor
 			this.buttonCollapse.CanFocus = true;
 			this.buttonCollapse.Name = "buttonCollapse";
 			this.buttonCollapse.UseUnderline = true;
-			this.buttonCollapse.Label = global::Mono.Unix.Catalog.GetString ("Collapse All");
+			this.buttonCollapse.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Collapse All");
 			this.hbox1.Add (this.buttonCollapse);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.buttonCollapse]));
 			w2.Position = 1;
@@ -61,7 +61,7 @@ namespace Mono.Instrumentation.Monitor
 			this.checkSingleThread = new global::Gtk.CheckButton ();
 			this.checkSingleThread.CanFocus = true;
 			this.checkSingleThread.Name = "checkSingleThread";
-			this.checkSingleThread.Label = global::Mono.Unix.Catalog.GetString ("Single Thread");
+			this.checkSingleThread.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Single Thread");
 			this.checkSingleThread.DrawIndicator = true;
 			this.checkSingleThread.UseUnderline = true;
 			this.hbox1.Add (this.checkSingleThread);

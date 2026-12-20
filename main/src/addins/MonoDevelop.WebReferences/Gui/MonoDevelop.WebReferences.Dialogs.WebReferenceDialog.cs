@@ -34,7 +34,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 		
 		private global::Gtk.HBox hbox1;
 		
-		private global::Gtk.ComboBox comboModel;
+		private global::Gtk.ComboBoxText comboModel;
 		
 		private global::Gtk.Label label1;
 		
@@ -60,24 +60,24 @@ namespace MonoDevelop.WebReferences.Dialogs
 			// Widget MonoDevelop.WebReferences.Dialogs.WebReferenceDialog
 			this.UIManager = new global::Gtk.UIManager ();
 			global::Gtk.ActionGroup w1 = new global::Gtk.ActionGroup ("Default");
-			this.btnNavBack = new global::Gtk.Action ("btnNavBack", null, global::Mono.Unix.Catalog.GetString ("Go back one page"), "gtk-go-back");
+			this.btnNavBack = new global::Gtk.Action ("btnNavBack", null, global::MonoDevelop.Core.GettextCatalog.GetString ("Go back one page"), "gtk-go-back");
 			w1.Add (this.btnNavBack, null);
-			this.btnNavNext = new global::Gtk.Action ("btnNavNext", null, global::Mono.Unix.Catalog.GetString ("Go forward one page"), "gtk-go-forward");
+			this.btnNavNext = new global::Gtk.Action ("btnNavNext", null, global::MonoDevelop.Core.GettextCatalog.GetString ("Go forward one page"), "gtk-go-forward");
 			w1.Add (this.btnNavNext, null);
-			this.btnRefresh = new global::Gtk.Action ("btnRefresh", null, global::Mono.Unix.Catalog.GetString ("Reload current page"), "gtk-refresh");
+			this.btnRefresh = new global::Gtk.Action ("btnRefresh", null, global::MonoDevelop.Core.GettextCatalog.GetString ("Reload current page"), "gtk-refresh");
 			w1.Add (this.btnRefresh, null);
-			this.btnStop = new global::Gtk.Action ("btnStop", null, global::Mono.Unix.Catalog.GetString ("Stop loading this page"), "gtk-stop");
+			this.btnStop = new global::Gtk.Action ("btnStop", null, global::MonoDevelop.Core.GettextCatalog.GetString ("Stop loading this page"), "gtk-stop");
 			w1.Add (this.btnStop, null);
-			this.btnHome = new global::Gtk.Action ("btnHome", null, global::Mono.Unix.Catalog.GetString ("Go back to the home page"), "gtk-home");
+			this.btnHome = new global::Gtk.Action ("btnHome", null, global::MonoDevelop.Core.GettextCatalog.GetString ("Go back to the home page"), "gtk-home");
 			w1.Add (this.btnHome, null);
 			this.UIManager.InsertActionGroup (w1, 0);
 			this.AddAccelGroup (this.UIManager.AccelGroup);
 			this.Events = ((global::Gdk.EventMask)(256));
 			this.Name = "MonoDevelop.WebReferences.Dialogs.WebReferenceDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Add Web Reference");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Add Web Reference");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.WebReferences.Dialogs.WebReferenceDialog.VBox
-			global::Gtk.VBox w2 = this.VBox;
+			global::Gtk.VBox w2 = (Gtk.VBox)this.ContentArea;
 			w2.Events = ((global::Gdk.EventMask)(256));
 			w2.Name = "dlgWindow";
 			w2.BorderWidth = ((uint)(2));
@@ -120,7 +120,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.lblWebServiceUrl = new global::Gtk.Label ();
 			this.lblWebServiceUrl.Name = "lblWebServiceUrl";
 			this.lblWebServiceUrl.Xalign = 0F;
-			this.lblWebServiceUrl.LabelProp = global::Mono.Unix.Catalog.GetString ("Web Service Url: ");
+			this.lblWebServiceUrl.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Web Service Url: ");
 			this.tblWebReferenceUrl.Add (this.lblWebServiceUrl);
 			global::Gtk.Table.TableChild w5 = ((global::Gtk.Table.TableChild)(this.tblWebReferenceUrl [this.lblWebServiceUrl]));
 			w5.XPadding = ((uint)(4));
@@ -162,9 +162,9 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.hbox1.Name = "hbox1";
 			this.hbox1.Spacing = 6;
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.comboModel = global::Gtk.ComboBox.NewText ();
-			this.comboModel.AppendText (global::Mono.Unix.Catalog.GetString ("Windows Communication Foundation (WCF)"));
-			this.comboModel.AppendText (global::Mono.Unix.Catalog.GetString (".NET 2.0 Web Services"));
+			this.comboModel = new global::Gtk.ComboBoxText ();
+			this.comboModel.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Windows Communication Foundation (WCF)"));
+			this.comboModel.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString (".NET 2.0 Web Services"));
 			this.comboModel.Name = "comboModel";
 			this.comboModel.Active = 0;
 			this.hbox1.Add (this.comboModel);
@@ -181,7 +181,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Framework:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Framework:");
 			this.tblReferenceName.Add (this.label1);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.tblReferenceName [this.label1]));
 			w11.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -190,7 +190,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.lblNamespace = new global::Gtk.Label ();
 			this.lblNamespace.Name = "lblNamespace";
 			this.lblNamespace.Xalign = 0F;
-			this.lblNamespace.LabelProp = global::Mono.Unix.Catalog.GetString ("Namespace: ");
+			this.lblNamespace.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Namespace: ");
 			this.tblReferenceName.Add (this.lblNamespace);
 			global::Gtk.Table.TableChild w12 = ((global::Gtk.Table.TableChild)(this.tblReferenceName [this.lblNamespace]));
 			w12.TopAttach = ((uint)(2));
@@ -201,7 +201,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.lblReference = new global::Gtk.Label ();
 			this.lblReference.Name = "lblReference";
 			this.lblReference.Xalign = 0F;
-			this.lblReference.LabelProp = global::Mono.Unix.Catalog.GetString ("Reference: ");
+			this.lblReference.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Reference: ");
 			this.tblReferenceName.Add (this.lblReference);
 			global::Gtk.Table.TableChild w13 = ((global::Gtk.Table.TableChild)(this.tblReferenceName [this.lblReference]));
 			w13.TopAttach = ((uint)(1));
@@ -244,7 +244,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			global::Gtk.Box.BoxChild w17 = ((global::Gtk.Box.BoxChild)(w2 [this.vbxContainer]));
 			w17.Position = 0;
 			// Internal child MonoDevelop.WebReferences.Dialogs.WebReferenceDialog.ActionArea
-			global::Gtk.HButtonBox w18 = this.ActionArea;
+			global::Gtk.HButtonBox w18 = (Gtk.HButtonBox)this.ActionArea;
 			w18.Events = ((global::Gdk.EventMask)(256));
 			w18.Name = "pnlActionArea";
 			w18.Spacing = 6;
@@ -268,7 +268,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.btnBack.CanFocus = true;
 			this.btnBack.Name = "btnBack";
 			this.btnBack.UseUnderline = true;
-			this.btnBack.Label = global::Mono.Unix.Catalog.GetString ("_Back");
+			this.btnBack.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("_Back");
 			w18.Add (this.btnBack);
 			global::Gtk.ButtonBox.ButtonBoxChild w20 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w18 [this.btnBack]));
 			w20.Position = 1;
@@ -294,7 +294,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.btnConfig.CanFocus = true;
 			this.btnConfig.Name = "btnConfig";
 			this.btnConfig.UseUnderline = true;
-			this.btnConfig.Label = global::Mono.Unix.Catalog.GetString ("_Config");
+			this.btnConfig.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("_Config");
 			w18.Add (this.btnConfig);
 			global::Gtk.ButtonBox.ButtonBoxChild w22 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w18 [this.btnConfig]));
 			w22.Position = 3;

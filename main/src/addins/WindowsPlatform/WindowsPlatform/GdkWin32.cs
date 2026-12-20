@@ -41,16 +41,10 @@ namespace MonoDevelop.Platform
 	public static class GdkWin32
 	{
 		static readonly uint GotGdkEventsMessage = RegisterWindowMessage ("GDK_WIN32_GOT_EVENTS");
-		internal const string LIBGDK = "libgdk-win32-2.0-0.dll";
+		internal const string LIBGDK = "libgdk-3-0.dll";
 
 		[DllImport (LIBGDK, CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr gdk_win32_drawable_get_handle (IntPtr drawable);
-
-		[DllImport (LIBGDK, CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr gdk_win32_hdc_get (IntPtr drawable, IntPtr gc, int usage);
-
-		[DllImport (LIBGDK, CallingConvention = CallingConvention.Cdecl)]
-		static extern void gdk_win32_hdc_release (IntPtr drawable, IntPtr gc, int usage);
+		static extern IntPtr gdk_win32_window_get_handle (IntPtr drawable);
 
 		[DllImport (LIBGDK, CallingConvention = CallingConvention.Cdecl)]
 		static extern IntPtr gdk_win32_set_modal_dialog_libgtk_only (IntPtr window);
@@ -64,19 +58,9 @@ namespace MonoDevelop.Platform
 			return HgdiobjGet (gtkWindow.GdkWindow);
 		}
 
-		public static IntPtr HgdiobjGet (Gdk.Drawable drawable)
+		public static IntPtr HgdiobjGet (Gdk.Window drawable)
 		{
-			return gdk_win32_drawable_get_handle (drawable.Handle);
-		}
-		
-		public static IntPtr HdcGet (Gdk.Drawable drawable, Gdk.GC gc, Gdk.GCValuesMask usage)
-		{
-			return gdk_win32_hdc_get (drawable.Handle, gc.Handle, (int) usage);
-		}
-		
-		public static void HdcRelease (Gdk.Drawable drawable, Gdk.GC gc, Gdk.GCValuesMask usage)
-		{
-			gdk_win32_hdc_release (drawable.Handle, gc.Handle, (int) usage);
+			return gdk_win32_window_get_handle (drawable.Handle);
 		}
 
 		public static bool RunModalWin32Dialog (CommonFileDialog dialog, Gtk.Window parent)

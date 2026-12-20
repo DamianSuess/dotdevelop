@@ -41,7 +41,7 @@ namespace MonoDevelop.Deployment.Linux
 			store.DefaultSortFunc = new Gtk.TreeIterCompareFunc (CompareNodes);
 			store.SetSortColumnId (/* GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID */ -1, Gtk.SortType.Ascending);
 			
-			store.AppendValues ("__other", Mono.Unix.Catalog.GetString ("Additional categories"), false);
+			store.AppendValues ("__other", MonoDevelop.Core.GettextCatalog.GetString ("Additional categories"), false);
 			
 			insertedCats = new Hashtable ();
 			insertedCats ["__other"] = null;
@@ -57,7 +57,7 @@ namespace MonoDevelop.Deployment.Linux
 			get { return selection; }
 		}
 		
-		private int CompareNodes (TreeModel model, TreeIter iter1, TreeIter iter2)
+		private int CompareNodes (ITreeModel model, TreeIter iter1, TreeIter iter2)
 		{
 			if ((string) store.GetValue (iter1, 0) == "__other")
 				return 1;
@@ -135,14 +135,14 @@ namespace MonoDevelop.Deployment.Linux
 		{
 			string lab;
 			if (cat.GetAttribute ("main") == "yes")
-				lab = "<b>" + GLib.Markup.EscapeText (Mono.Unix.Catalog.GetString (cat.GetAttribute ("_label"))) + "</b>";
+				lab = "<b>" + GLib.Markup.EscapeText (MonoDevelop.Core.GettextCatalog.GetString (cat.GetAttribute ("_label"))) + "</b>";
 			else
-				lab = GLib.Markup.EscapeText (Mono.Unix.Catalog.GetString (cat.GetAttribute ("_label")));
+				lab = GLib.Markup.EscapeText (MonoDevelop.Core.GettextCatalog.GetString (cat.GetAttribute ("_label")));
 			
 			if (iter.Equals (TreeIter.Zero))
-				store.AppendValues (Mono.Unix.Catalog.GetString (cat.GetAttribute ("name")), lab, false);
+				store.AppendValues (MonoDevelop.Core.GettextCatalog.GetString (cat.GetAttribute ("name")), lab, false);
 			else
-				store.AppendValues (iter, Mono.Unix.Catalog.GetString (cat.GetAttribute ("name")), lab, false);
+				store.AppendValues (iter, MonoDevelop.Core.GettextCatalog.GetString (cat.GetAttribute ("name")), lab, false);
 		}
 
 		protected virtual void OnToggled(object sender, Gtk.ToggledArgs args)

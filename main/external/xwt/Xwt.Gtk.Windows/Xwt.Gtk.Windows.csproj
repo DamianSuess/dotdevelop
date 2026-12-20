@@ -33,13 +33,10 @@
     <LangVersion>6</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="gdk-sharp, Version=2.12.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f, processorArchitecture=MSIL" />
-    <Reference Include="glib-sharp, Version=2.12.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f, processorArchitecture=MSIL" />
-    <Reference Include="gtk-sharp, Version=2.12.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f, processorArchitecture=MSIL" />
+    <PackageReference Include="GtkSharp" Version="3.24.24.95" />
     <Reference Include="System" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="atk-sharp, Version=2.12.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
     <Reference Include="PresentationFramework" />
     <Reference Include="WindowsBase" />
     <Reference Include="WindowsFormsIntegration" />
@@ -58,9 +55,9 @@
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <ItemGroup>
-    <ProjectReference Include="..\Xwt.Gtk2\Xwt.Gtk2.csproj">
-      <Project>{FED3E127-B64A-4E57-8D2A-C8817C5D593A}</Project>
-      <Name>Xwt.Gtk2</Name>
+    <ProjectReference Include="..\Xwt.GtkSharp\Xwt.GtkSharp.csproj">
+      <Project>{8F0B736F-8353-4A6C-B471-192D826BDD81}</Project>
+      <Name>Xwt.GtkSharp</Name>
       <Private>False</Private>
     </ProjectReference>
     <ProjectReference Include="..\Xwt\Xwt.csproj">

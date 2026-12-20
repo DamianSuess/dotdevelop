@@ -6,7 +6,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 		private global::Gtk.VBox vbox81;
 		private global::Gtk.HBox hbox68;
 		private global::Gtk.Label label114;
-		private global::Gtk.ComboBox runtimeVersionCombo;
+		private global::Gtk.ComboBoxText runtimeVersionCombo;
 
 		protected virtual void Build ()
 		{
@@ -26,7 +26,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 			this.label114 = new global::Gtk.Label ();
 			this.label114.Name = "label114";
 			this.label114.Xalign = 0F;
-			this.label114.LabelProp = global::Mono.Unix.Catalog.GetString ("Target _framework:");
+			this.label114.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Target _framework:");
 			this.label114.UseUnderline = true;
 			this.hbox68.Add (this.label114);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.hbox68 [this.label114]));
@@ -34,7 +34,7 @@ namespace MonoDevelop.Ide.Projects.OptionPanels
 			w1.Expand = false;
 			w1.Fill = false;
 			// Container child hbox68.Gtk.Box+BoxChild
-			this.runtimeVersionCombo = global::Gtk.ComboBox.NewText ();
+			this.runtimeVersionCombo = new global::Gtk.ComboBoxText ();
 			this.runtimeVersionCombo.Name = "runtimeVersionCombo";
 			this.hbox68.Add (this.runtimeVersionCombo);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox68 [this.runtimeVersionCombo]));

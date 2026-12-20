@@ -30,7 +30,7 @@ using System.IO;
 using System.Collections.Generic;
 using Mono.Addins.Setup;
 using System.Text;
-using Mono.Unix;
+using Catalog = MonoDevelop.GtkCatalog;
 using System.Linq;
 using UI = Gtk.Builder.ObjectAttribute;
 using Gtk;
