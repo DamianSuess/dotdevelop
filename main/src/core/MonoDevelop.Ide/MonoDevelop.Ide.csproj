@@ -74,8 +74,9 @@
     <IncludeCopyLocal Include="Xwt.Gtk.dll" />
     <IncludeCopyLocal Include="YamlDotNet.dll" />
   </ItemGroup>
-  <ItemGroup Condition=" '$(Configuration)' == 'DebugWin32' Or '$(Configuration)' == 'ReleaseWin32' ">
+  <ItemGroup Condition=" '$(OS)' == 'Windows_NT' ">
     <Reference Include="System.Windows" />
+    <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="WindowsFormsIntegration" />

@@ -19,8 +19,10 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+extern alias VSEditorWpf;
+
 using System.ComponentModel.Composition;
-using Microsoft.VisualStudio.Text.Editor;
+using ITextEditorFactoryService = VSEditorWpf::Microsoft.VisualStudio.Text.Editor.ITextEditorFactoryService;
 
 namespace MonoDevelop.TextEditor
 {

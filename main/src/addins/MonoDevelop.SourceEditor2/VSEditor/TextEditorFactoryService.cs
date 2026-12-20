@@ -10,6 +10,10 @@
 // oe REVERTED from monodevelop-7.8
 // oe REVERTED from monodevelop-7.8
 
+#if WINDOWS
+extern alias MonoDevelopIde;
+#endif
+
 namespace Microsoft.VisualStudio.Text.Editor.Implementation
 {
     using System;
@@ -28,6 +32,9 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
     using Microsoft.VisualStudio.Text.Editor;
     using Microsoft.VisualStudio.Text;
     using MonoDevelop.Ide.Editor;
+#if WINDOWS
+    using ITextEditorFactoryService = MonoDevelopIde::Microsoft.VisualStudio.Text.Editor.ITextEditorFactoryService;
+#endif
     using Microsoft.VisualStudio.Text.Editor.Implementation;
     using Mono.TextEditor;
     using Microsoft.VisualStudio.Platform;
@@ -39,7 +46,7 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
     internal sealed class TextEditorFactoryService : ITextEditorFactoryService, IPartImportsSatisfiedNotification
     {
         [Import]
-        internal GuardedOperations GuardedOperations { get; set; }
+        internal IGuardedOperations GuardedOperations { get; set; }
 
         [Import]
         internal IContentTypeRegistryService ContentTypeRegistryService { get; set; }

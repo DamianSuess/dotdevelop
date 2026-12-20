@@ -23,6 +23,6 @@
     <NuGetVersionNUnit3>3.16.3</NuGetVersionNUnit3>
     <NuGetVersionVSCodeDebugProtocol>17.2.60629.1</NuGetVersionVSCodeDebugProtocol>
     <NuGetVersionVSComposition>17.7.26</NuGetVersionVSComposition>
-    <NuGetVersionVSEditor>16.4.280</NuGetVersionVSEditor>
+    <NuGetVersionVSEditor>17.4.285-g123a11cf80</NuGetVersionVSEditor>
   </PropertyGroup>
 </Project>
