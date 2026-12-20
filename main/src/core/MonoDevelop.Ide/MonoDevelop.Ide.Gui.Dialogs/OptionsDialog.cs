@@ -110,7 +110,10 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			var sw = new ScrolledWindow ();
 			sw.Accessible.SetShouldIgnore (true);
 			sw.Add (tree);
-			sw.HscrollbarPolicy = PolicyType.Never;
+			// Expanding categories must not change the space available to the page.
+			sw.WidthRequest = 220;
+			sw.OverlayScrolling = false;
+			sw.HscrollbarPolicy = PolicyType.Automatic;
 			sw.VscrollbarPolicy = PolicyType.Automatic;
 			sw.ShadowType = ShadowType.None;
 
@@ -119,13 +122,9 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 
 			fboxTree.SetMargins (0, 1, 0, 1);
 			fboxTree.SetPadding (0, 0, 0, 0);
-			fboxTree.BackgroundColor = new Gdk.Color (255, 255, 255);
+			fboxTree.BackgroundColor = Styles.BaseBackgroundColor.ToGdkColor ();
 			fboxTree.Add (sw);
 			mainHBox.PackStart (fboxTree, false, false, 0);
-
-			//Realized += delegate {
-			//	fboxTree.BackgroundColor = tree.Style.Base (Gtk.StateType.Normal);
-			//};
 
 			var vbox = new VBox ();
 			vbox.Accessible.SetShouldIgnore (true);
@@ -136,6 +135,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			labelTitle = new Label ();
 			labelTitle.Accessible.Name = "Dialogs.Options.PageTitle";
 			labelTitle.Xalign = 0;
+			labelTitle.Ellipsize = Pango.EllipsizeMode.End;
 			textHeader = new Alignment (0, 0, 1, 1);
 			textHeader.Accessible.SetShouldIgnore (true);
 			textHeader.Add (labelTitle);
@@ -152,20 +152,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			fboxHeader.Accessible.SetShouldIgnore (true);
 			fboxHeader.SetMargins (0, 1, 0, 0);
 			fboxHeader.Add (headerBox);
-//			fbox.GradientBackround = true;
-//			fbox.BackgroundColor = new Gdk.Color (255, 255, 255);
-			//Realized += delegate {
-				//var c = Style.Background (Gtk.StateType.Normal).ToXwtColor ();
-				//c.Light += 0.09;
-				//fboxHeader.BackgroundColor = c.ToGdkColor ();
-			//};
-			//StyleSet += delegate {
-				//if (IsRealized) {
-					//var c = Style.Background (Gtk.StateType.Normal).ToXwtColor ();
-					//c.Light += 0.09;
-					//fboxHeader.BackgroundColor = c.ToGdkColor ();
-				//}
-			//};
+			fboxHeader.BackgroundColor = Styles.BaseBackgroundColor.ToGdkColor ();
 			vbox.PackStart (fboxHeader, false, false, 0);
 
 			pageFrame = new HBox ();
@@ -174,7 +161,10 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			fbox.Accessible.SetShouldIgnore (true);
 			fbox.SetMargins (0, 1, 0, 0);
 			fbox.ShowTopShadow = true;
-			fbox.Add (pageFrame);
+			var pages = new ScrolledWindow { ShadowType = ShadowType.None };
+			pages.AddWithViewport (pageFrame);
+			((Viewport)pages.Child).ShadowType = ShadowType.None;
+			fbox.Add (pages);
 			vbox.PackStart (fbox, true, true, 0);
 
 			this.ContentArea.PackStart (mainHBox, true, true, 0);

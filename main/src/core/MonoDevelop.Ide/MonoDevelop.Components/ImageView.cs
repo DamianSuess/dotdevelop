@@ -119,7 +119,7 @@ namespace MonoDevelop.Components
 					return true;
 				// special case: Buttons with image and label align children with HBox and Alignment
 				//               Button -> Alignment -> HBox -> [ImageView|Label]
-				parent = parent.Parent.Parent as Gtk.Button;
+				parent = parent.Parent?.Parent as Gtk.Button;
 				if (parent != null && !parent.Sensitive)
 					return true;
 			}
@@ -131,8 +131,8 @@ namespace MonoDevelop.Components
 			if (image != null) {
 				var alloc = Allocation;
 				alloc.Inflate (-Xpad, -Ypad);
-				var x = Math.Round (alloc.X + (alloc.Width - image.Width) * Xalign);
-				var y = Math.Round (alloc.Y + (alloc.Height - image.Height) * Yalign);
+				var x = Math.Round (Xpad + (alloc.Width - image.Width) * Xalign);
+				var y = Math.Round (Ypad + (alloc.Height - image.Height) * Yalign);
 				cr.Save ();
 				cr.DrawImage (this, IsParentDisabled () ? image.WithAlpha (0.4) : image, x, y);
 				cr.Restore ();

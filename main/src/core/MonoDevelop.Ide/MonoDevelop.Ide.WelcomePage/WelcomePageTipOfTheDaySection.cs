@@ -64,9 +64,22 @@ namespace MonoDevelop.Ide.WelcomePage
 
 			label.Xalign = 0;
 			label.Wrap = true;
+			label.LineWrapMode = Pango.WrapMode.WordChar;
+			label.Yalign = 0;
+			label.MaxWidthChars = 1;
 			label.WidthRequest = 200;
-			//label.ModifyFont (IdeServices.FontService.SansFont.CopyModified (Gui.Styles.FontScale11));
 			label.SetPadding (0, 10);
+
+			// Measure once at the card width so changing tips cannot move the button.
+			using (var layout = label.CreatePangoLayout (string.Empty)) {
+				layout.Width = (int)(label.WidthRequest * Pango.Scale.PangoScale);
+				layout.Wrap = label.LineWrapMode;
+				foreach (string tip in tips) {
+					layout.SetText (tip);
+					layout.GetPixelSize (out _, out int height);
+					label.HeightRequest = Math.Max (label.HeightRequest, height + 2 * label.Ypad);
+				}
+			}
 
 			label.Text = currentTip != -1 ? tips[currentTip] : "";
 			box.PackStart (label, true, true, 0);

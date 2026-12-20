@@ -30,7 +30,6 @@
 using System;
 using Gtk;
 using MonoDevelop.Core;
-using MonoDevelop.Ide.Fonts;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Components.AtkCocoaHelper;
 using MonoDevelop.Ide;
@@ -60,7 +59,6 @@ namespace MonoDevelop.Components
 		EventHandler activated_event;
 		bool roundedShape;
 		bool hasFrame = true;
-		bool customRoundedShapeDrawing = false;
 
 		public event EventHandler Changed {
 			add { entry_changed += value; }
@@ -156,12 +154,13 @@ namespace MonoDevelop.Components
 		{
 			alignment = new Alignment (0.5f, 0.5f, 1f, 0f);
 			alignment.Accessible.SetShouldIgnore (true);
-			alignment.SetPadding (1, 1, 3, 3);
+			alignment.SetPadding (0, 0, 3, 3);
 			VisibleWindow = false;
 
 			box = new HBox ();
 			box.Accessible.SetShouldIgnore (true);
-			entry = new FramelessEntry (this);
+			entry = new Gtk.Entry { HasFrame = false, WidthChars = 1 };
+			entry.StyleContext.AddClass ("md-search-input");
 			entry.UseNativeContextMenus ();
 			entry.Accessible.SetSubRole ("AXSearchField");
 			entry.Accessible.SetLabel (GettextCatalog.GetString ("Search"));
@@ -180,7 +179,7 @@ namespace MonoDevelop.Components
 
 			entryAlignment = new Gtk.Alignment (0.5f, 0.5f, 1f, 1f);
 			entryAlignment.Accessible.SetShouldIgnore (true);
-			alignment.SetPadding (0, 0, 3, 3);
+			box.BorderWidth = 3;
 			entryAlignment.Add (entry);
 			box.PackStart (filter_button, false, false, 0);
 			box.PackStart (entryAlignment, true, true, 0);
@@ -336,14 +335,6 @@ namespace MonoDevelop.Components
 			if (statusLabelEventBox != null)
 				statusLabelEventBox.ModifyBg (entry.State, color);
 
-			box.BorderWidth = 0;
-			var h = entry.SizeRequest ().Height + entry.Style.Ythickness * 2;
-			var req = entry.SizeRequest ().Height;
-			req = Math.Max (req, filter_button.SizeRequest ().Height);
-			req = Math.Max (req, clear_button.SizeRequest ().Height);
-			var diff = h - req;
-			if (diff > 1)
-				box.BorderWidth = (uint)(diff / 2);
 		}
 
 		private void OnInnerEntryStyleSet (object o, StyleSetArgs args)
@@ -431,50 +422,34 @@ namespace MonoDevelop.Components
 			return base.OnKeyPressEvent (evnt);
 		}
 
-//		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-//		{
-//			var alloc = new Gdk.Rectangle (alignment.Allocation.X, box.Allocation.Y, alignment.Allocation.Width, box.Allocation.Height);
-//
-//			if (hasFrame && (!roundedShape || (roundedShape && !customRoundedShapeDrawing))) {
-//				if (Platform.IsLinux)
-//					Style.PaintFlatBox (Style, GdkWindow, entry.State, ShadowType.None,
-//					                    evnt.Area, this, "entry_bg", alloc.X + 2, alloc.Y + 2, alloc.Width - 4, alloc.Height - 4);
-//				Style.PaintShadow (entry.Style, GdkWindow, entry.State, entry.ShadowType,
-//				                   evnt.Area, entry, "entry", alloc.X, alloc.Y, alloc.Width, alloc.Height);
-/*				using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-					ctx.LineWidth = 1;
-					ctx.Rectangle (alloc.X + 0.5, alloc.Y + 0.5, alloc.Width - 1, alloc.Height - 1);
-					ctx.Color = new Cairo.Color (1,0,0);
-					ctx.Stroke ();
-				}*/
-//			}
-//			else if (!roundedShape) {
-//				using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-//					CairoExtensions.RoundedRectangle (ctx, alloc.X + 0.5, alloc.Y + 0.5, alloc.Width - 1, alloc.Height - 1, 4);
-//					ctx.SetSourceColor (entry.Style.Base (Gtk.StateType.Normal).ToCairoColor ());
-//					ctx.Fill ();
-//				}
-//			}
-//			else {
-//				using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-//					RoundBorder (ctx, alloc.X + 0.5, alloc.Y + 0.5, alloc.Width - 1, alloc.Height - 1);
-//					ctx.SetSourceColor (entry.Style.Base (Gtk.StateType.Normal).ToCairoColor ());
-//					ctx.Fill ();
-//				}
-//			}
-//
-//			PropagateExpose (Child, evnt);
-//
-//			if (hasFrame && roundedShape && customRoundedShapeDrawing) {
-//				using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-//					RoundBorder (ctx, alloc.X + 0.5, alloc.Y + 0.5, alloc.Width - 1, alloc.Height - 1);
-//					ctx.SetSourceColor (Styles.WidgetBorderColor.ToCairoColor ());
-//					ctx.LineWidth = 1;
-//					ctx.Stroke ();
-//				}
-//			}
-//			return true;
-//		}
+		protected override bool OnDrawn (Cairo.Context context)
+		{
+			// The filter and clear buttons share the entry's frame.
+			double inset = Platform.IsWindows ? 2 : 0;
+			double top = box.Allocation.Y - Allocation.Y - box.BorderWidth + inset;
+			double width = AllocatedWidth - 2 * inset;
+			double height = box.AllocatedHeight + 2 * box.BorderWidth - 2 * inset;
+			context.Save ();
+			if (roundedShape)
+				RoundBorder (context, inset + 0.5, top + 0.5, width - 1, height - 1);
+			else
+				context.RoundedRectangle (inset + 0.5, top + 0.5, width - 1, height - 1, 3);
+			context.SetSourceColor (Styles.BaseBackgroundColor.ToCairoColor ());
+			context.FillPreserve ();
+			if (hasFrame) {
+				var border = entry.HasFocus ? "md_focus" : "md_search_border";
+				if (StyleContext.LookupColor (border, out var color))
+					Gdk.CairoHelper.SetSourceRgba (context, color);
+				else
+					context.SetSourceColor (Styles.FrameBoxBorderColor.ToCairoColor ());
+				context.LineWidth = 1;
+				context.Stroke ();
+			} else {
+				context.NewPath ();
+			}
+			context.Restore ();
+			return base.OnDrawn (context);
+		}
 
 		static void RoundBorder (Cairo.Context ctx, double x, double y, double w, double h)
 		{
@@ -609,7 +584,7 @@ namespace MonoDevelop.Components
 			get { return entry.Sensitive ? empty_message : String.Empty; }
 			set {
 				empty_message = value;
-				entry.QueueDraw ();
+				entry.PlaceholderText = value;
 			}
 		}
 
@@ -690,115 +665,5 @@ namespace MonoDevelop.Components
 		}
 
 		public Atk.Object EntryAccessible => entry.Accessible;
-
-		private class FramelessEntry : Entry
-		{
-			private SearchEntry parent;
-			private Pango.Layout layout;
-//			private Gdk.GC text_gc;
-
-			public FramelessEntry (SearchEntry parent) : base()
-			{
-				this.parent = parent;
-				HasFrame = false;
-
-				parent.StyleSet += OnParentStyleSet;
-				WidthChars = 1;
-
-				GtkWorkarounds.SetTransparentBgHint (this, true);
-			}
-
-			private void OnParentStyleSet (object o, EventArgs args)
-			{
-				RefreshGC ();
-				QueueDraw ();
-			}
-
-			private void RefreshGC ()
-			{
-//				text_gc?.Dispose ();
-//				text_gc = null;
-			}
-
-			protected override void OnDestroyed ()
-			{
-				RefreshGC ();
-				if (layout != null) {
-					layout.Dispose ();
-					layout = null;
-				}
-				parent.StyleSet -= OnParentStyleSet;
-				base.OnDestroyed ();
-			}
-
-			public static Gdk.Color ColorBlend (Gdk.Color a, Gdk.Color b)
-			{
-				// at some point, might be nice to allow any blend?
-				double blend = 0.5;
-
-				if (blend < 0.0 || blend > 1.0) {
-					throw new ApplicationException ("blend < 0.0 || blend > 1.0");
-				}
-
-				double blendRatio = 1.0 - blend;
-
-				int aR = a.Red >> 8;
-				int aG = a.Green >> 8;
-				int aB = a.Blue >> 8;
-
-				int bR = b.Red >> 8;
-				int bG = b.Green >> 8;
-				int bB = b.Blue >> 8;
-
-				double mR = aR + bR;
-				double mG = aG + bG;
-				double mB = aB + bB;
-
-				double blR = mR * blendRatio;
-				double blG = mG * blendRatio;
-				double blB = mB * blendRatio;
-
-				Gdk.Color color = new Gdk.Color ((byte)blR, (byte)blG, (byte)blB);
-//				Gdk.Colormap.System.AllocColor (ref color, true, true);
-				return color;
-			}
-//			protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-//			{
-//				// The Entry's GdkWindow is the top level window onto which
-//				// the frame is drawn; the actual text entry is drawn into a
-//				// separate window, so we can ensure that for themes that don't
-//				// respect HasFrame, we never ever allow the base frame drawing
-//				// to happen
-//				if (evnt.Window == GdkWindow) {
-//					return true;
-//				}
-//
-//				bool ret = base.OnExposeEvent (evnt);
-//
-//				if (text_gc == null) {
-//					text_gc = new Gdk.GC (evnt.Window);
-//					text_gc.Copy (Style.TextGC (StateType.Normal));
-//					Gdk.Color color_a = parent.Style.Base (StateType.Normal);
-//					Gdk.Color color_b = parent.Style.Text (StateType.Normal);
-//					text_gc.RgbFgColor = ColorBlend (color_a, color_b);
-//				}
-//
-//				if (Text.Length > 0 || HasFocus || parent.EmptyMessage == null) {
-//					return ret;
-//				}
-//
-//				if (layout == null) {
-//					layout = new Pango.Layout (PangoContext);
-//					layout.FontDescription = FontService.SansFont.CopyModified (Styles.FontScale11);
-//				}
-//
-//				int width, height;
-//				layout.SetMarkup (parent.EmptyMessage);
-//				layout.GetPixelSize (out width, out height);
-//				evnt.Window.DrawLayout (text_gc, 2, (SizeRequest ().Height - height) / 2, layout);
-//
-//				return ret;
-//			}
-		}
 	}
 }

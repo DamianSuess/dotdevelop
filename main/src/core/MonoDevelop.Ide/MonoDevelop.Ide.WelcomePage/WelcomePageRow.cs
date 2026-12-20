@@ -49,6 +49,7 @@ namespace MonoDevelop.Ide.WelcomePage
 			base.OnGetPreferredHeight (out min_height, out natural_height);
 			if (MinHeight != -1)
 				min_height = Math.Max (min_height, MinHeight);
+			natural_height = Math.Max (min_height, natural_height);
 		}
 	}
 }

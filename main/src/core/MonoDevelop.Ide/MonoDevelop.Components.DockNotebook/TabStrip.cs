@@ -367,7 +367,7 @@ namespace MonoDevelop.Components.DockNotebook
 		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
 		{
 			base.OnGetPreferredHeight (out min_height, out natural_height);
-			min_height = TotalHeight;
+			min_height = natural_height = TotalHeight;
 		}
 
 		internal void InitSize ()

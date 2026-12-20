@@ -537,6 +537,11 @@ namespace MonoDevelop.Components.MainToolbar
 							}
 
 							OnPreferredSizeChanged ();
+							// GTK3 keeps the initial "Searching" allocation when results arrive asynchronously.
+							if (Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.Gtk3 && ParentWindow is SearchPopupWindow popup && popup.Visible) {
+								popup.ResizeToContent ();
+								popup.RepositionWindow ();
+							}
 						}).Ignore ();
 					}
 				}, token, TaskContinuationOptions.NotOnCanceled, TaskScheduler.Default)

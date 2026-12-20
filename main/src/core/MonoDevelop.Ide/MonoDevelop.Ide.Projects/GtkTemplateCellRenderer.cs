@@ -1,21 +1,21 @@
 ﻿//
 // TemplateCellRendererText.cs
-//
+
 // Author:
 //       Matt Ward <matt.ward@xamarin.com>
-//
+
 // Copyright (c) 2014 Xamarin Inc. (http://xamarin.com)
-//
+
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-//
+
 // The above copyright notice and this permission notice shall be included in
 // all copies or substantial portions of the Software.
-//
+
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -23,7 +23,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
-//
+
 
 using System;
 using System.Linq;
@@ -94,68 +94,60 @@ namespace MonoDevelop.Ide.Projects
 			return Platform.IsMac && (Platform.OSVersion >= MacSystemInformation.Yosemite);
 		}
 
-//		public override void GetSize (Widget widget, ref Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
-//		{
-//			base.GetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
-//			if (TemplateIcon != null) {
-//				height = (int)TemplateIcon.Height + ((int)Ypad * 2);
-//			} else {
-//				height += RenderRecentTemplate ? recentTemplateHeadingTotalYPadding : groupTemplateHeadingTotalYPadding;
-//			}
-//		}
+		protected override void OnGetPreferredHeight (Widget widget, out int minimum, out int natural)
+		{
+			base.OnGetPreferredHeight (widget, out minimum, out natural);
+			if (TemplateIcon != null) {
+				minimum = natural = (int)TemplateIcon.Height + ((int)Ypad * 2);
+			} else {
+				int padding = RenderRecentTemplate ? recentTemplateHeadingTotalYPadding : groupTemplateHeadingTotalYPadding;
+				minimum += padding;
+				natural += padding;
+			}
+		}
 
-//		protected override void Render (Drawable window, Widget widget, Rectangle background_area, Rectangle cell_area, Rectangle expose_area, CellRendererState flags)
-//		{
-//			if (Template == null) {
-//				DrawTemplateCategoryText (window, widget, cell_area, flags);
-//				return;
-//			}
-//
-//			using (var ctx = CairoHelper.Create (window)) {
-//				using (var layout = new Pango.Layout (widget.PangoContext)) {
-//
-//					Rectangle iconRect = DrawIcon (ctx, widget, cell_area, flags);
-//
-//					DrawTemplateNameText (window, widget, cell_area, iconRect, flags);
-//					if (RenderRecentTemplate)
-//						DrawCategoryText (ctx, widget, cell_area, iconRect, flags);
-//				}
-//			}
-//		}
+		protected override void OnGetPreferredHeightForWidth (Widget widget, int width, out int minimum, out int natural)
+		{
+			OnGetPreferredHeight (widget, out minimum, out natural);
+		}
 
-		// 	using (var ctx = CairoHelper.Create (window)) {
-		// 		using (var layout = new Pango.Layout (widget.PangoContext)) {
+		protected override void OnRender (Cairo.Context ctx, Widget widget, Rectangle background_area, Rectangle cell_area, CellRendererState flags)
+		{
+			if (Template == null) {
+				DrawTemplateCategoryText (ctx, widget, cell_area, flags);
+				return;
+			}
 
-		// 			Rectangle iconRect = DrawIcon (ctx, widget, cell_area, flags);
+			Rectangle iconRect = DrawIcon (ctx, widget, cell_area, flags);
 
-		// 			DrawTemplateNameText (window, widget, cell_area, iconRect, flags);
-		// 			if (RenderRecentTemplate)
-		// 				DrawCategoryText (ctx, widget, cell_area, iconRect, flags);
-		// 		}
-		// 	}
-		// }
+			DrawTemplateNameText (ctx, widget, cell_area, iconRect, flags);
+			if (RenderRecentTemplate)
+				DrawCategoryText (ctx, widget, cell_area, iconRect, flags);
+		}
 
+		void DrawTemplateCategoryText (Cairo.Context ctx, Widget widget, Rectangle cell_area, CellRendererState flags)
+		{
+			StateType state = GetState (widget, flags);
 
-//		void DrawTemplateCategoryText (Drawable window, Widget widget, Rectangle cell_area, CellRendererState flags)
-//		{
-//			StateType state = GetState (widget, flags);
-//
-//			using (var layout = new Pango.Layout (widget.PangoContext)) {
-//
-//				layout.Ellipsize = Pango.EllipsizeMode.End;
-//				int textPixelWidth = widget.Allocation.Width - ((int)Xpad * 2);
-//				layout.Width = (int)(textPixelWidth * Pango.Scale.PangoScale);
-//
-//				layout.SetMarkup (TemplateCategory);
-//
-//				int w, h;
-//				layout.GetPixelSize (out w, out h);
-//
-//				int textX = cell_area.X + (int)Xpad + categoryTextPaddingX;
-//				int textY = cell_area.Y + (cell_area.Height - h) / 2 + groupTemplateHeadingYOffset;
-//				window.DrawLayout (widget.Style.TextGC (state), textX, textY, layout);
-//			}
-//		}
+			using (var layout = new Pango.Layout (widget.PangoContext)) {
+
+				layout.Ellipsize = Pango.EllipsizeMode.End;
+				int textPixelWidth = widget.Allocation.Width - ((int)Xpad * 2);
+				layout.Width = (int)(textPixelWidth * Pango.Scale.PangoScale);
+
+				layout.SetMarkup (TemplateCategory);
+
+				int w, h;
+				layout.GetPixelSize (out w, out h);
+
+				int textX = cell_area.X + (int)Xpad + categoryTextPaddingX;
+				int textY = cell_area.Y + (cell_area.Height - h) / 2 + groupTemplateHeadingYOffset;
+				ctx.MoveTo (textX, textY);
+				bool selected = state == StateType.Selected || state == StateType.Active;
+				ctx.SetSourceColor ((selected ? Gui.Styles.BaseSelectionTextColor : Gui.Styles.BaseForegroundColor).ToCairoColor ());
+				Pango.CairoHelper.ShowLayout (ctx, layout);
+			}
+		}
 		Rectangle DrawIcon (Cairo.Context ctx, Widget widget, Rectangle cell_area, CellRendererState flags)
 		{
 			var iconRect = new Rectangle (cell_area.X + (int)Xpad, cell_area.Y + (int)Ypad, (int)TemplateIcon.Width, (int)TemplateIcon.Height);
@@ -168,25 +160,28 @@ namespace MonoDevelop.Ide.Projects
 			return iconRect;
 		}
 
-//		void DrawTemplateNameText (Drawable window, Widget widget, Rectangle cell_area, Rectangle iconRect, CellRendererState flags)
-//		{
-//			StateType state = GetState (widget, flags);
-//
-//			using (var layout = new Pango.Layout (widget.PangoContext)) {
-//
-//				layout.Ellipsize = Pango.EllipsizeMode.End;
-//				int textPixelWidth = cell_area.Width - ((int)Xpad * 2) - iconRect.Width - iconTextPadding;
-//				layout.Width = (int)(textPixelWidth * Pango.Scale.PangoScale);
-//
-//				layout.SetMarkup (GLib.Markup.EscapeText (Template.Name));
-//
-//				int w, h;
-//				layout.GetPixelSize (out w, out h);
-//				int textY = cell_area.Y + (RenderRecentTemplate ? (2) : (cell_area.Height - h) / 2);
-//
-//				window.DrawLayout (widget.Style.TextGC (state), iconRect.Right + iconTextPadding, textY, layout);
-//			}
-//		}
+		void DrawTemplateNameText (Cairo.Context ctx, Widget widget, Rectangle cell_area, Rectangle iconRect, CellRendererState flags)
+		{
+			StateType state = GetState (widget, flags);
+
+			using (var layout = new Pango.Layout (widget.PangoContext)) {
+
+				layout.Ellipsize = Pango.EllipsizeMode.End;
+				int textPixelWidth = cell_area.Width - ((int)Xpad * 2) - iconRect.Width - iconTextPadding;
+				layout.Width = (int)(textPixelWidth * Pango.Scale.PangoScale);
+
+				layout.SetMarkup (GLib.Markup.EscapeText (Template.Name));
+
+				int w, h;
+				layout.GetPixelSize (out w, out h);
+				int textY = cell_area.Y + (RenderRecentTemplate ? (2) : (cell_area.Height - h) / 2);
+
+				ctx.MoveTo (iconRect.Right + iconTextPadding, textY);
+				bool selected = state == StateType.Selected || state == StateType.Active;
+				ctx.SetSourceColor ((selected ? Gui.Styles.BaseSelectionTextColor : Gui.Styles.BaseForegroundColor).ToCairoColor ());
+				Pango.CairoHelper.ShowLayout (ctx, layout);
+			}
+		}
 
 		void DrawCategoryText (Cairo.Context ctx, Widget widget, Rectangle cell_area, Rectangle iconRect, CellRendererState flags)
 		{

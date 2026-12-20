@@ -79,32 +79,6 @@ namespace MonoDevelop.Ide.Projects
 		GtkTemplateCategoryCellRenderer categoryTextRenderer;
 		LanguageCellRenderer languageCellRenderer;
 
-		static GtkNewProjectDialogBackend ()
-		{
-			UpdateStyles ();
-			Styles.Changed += (sender, e) => UpdateStyles ();
-		}
-
-		static void UpdateStyles ()
-		{
-			var categoriesBackgroundColorHex = Styles.ColorGetHex (Styles.NewProjectDialog.CategoriesBackgroundColor);
-			var templateListBackgroundColorHex = Styles.ColorGetHex (Styles.NewProjectDialog.TemplateListBackgroundColor);
-
-			string rcstyle = "style \"templateCategoriesTreeView\"\r\n{\r\n" +
-				"    base[NORMAL] = \"" + categoriesBackgroundColorHex + "\"\r\n" +
-				"    GtkTreeView::even-row-color = \"" + categoriesBackgroundColorHex + "\"\r\n" +
-				"}\r\n";
-			rcstyle += "style \"templatesTreeView\"\r\n{\r\n" +
-				"    base[NORMAL] = \"" + templateListBackgroundColorHex + "\"\r\n" +
-				"    GtkTreeView::even-row-color = \"" + templateListBackgroundColorHex + "\"" +
-				"\r\n}";
-
-			rcstyle += "widget \"*templateCategoriesTreeView*\" style \"templateCategoriesTreeView\"\r\n";
-			rcstyle += "widget \"*templatesTreeView*\" style \"templatesTreeView\"\r\n";
-
-			Rc.ParseString (rcstyle);
-		}
-
 		void Build ()
 		{
 			BorderWidth = 0;
@@ -167,7 +141,7 @@ namespace MonoDevelop.Ide.Projects
 			templateCategoriesBgBox.WidthRequest = 220;
 			var templateCategoriesScrolledWindow = new ScrolledWindow ();
 			templateCategoriesScrolledWindow.Name = "templateCategoriesScrolledWindow";
-			templateCategoriesScrolledWindow.HscrollbarPolicy = PolicyType.Never;
+			templateCategoriesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
 
 			// Template categories tree view.
 			templateCategoriesTreeView = new TreeView ();
@@ -194,7 +168,7 @@ namespace MonoDevelop.Ide.Projects
 			templatesHBox.PackStart (templatesBgBox, false, false, 0);
 			var templatesScrolledWindow = new ScrolledWindow ();
 			templatesScrolledWindow.Name = "templatesScrolledWindow";
-			templatesScrolledWindow.HscrollbarPolicy = PolicyType.Never;
+			templatesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
 
 			// Templates tree view.
 			templatesTreeView = new TreeView ();
@@ -241,6 +215,8 @@ namespace MonoDevelop.Ide.Projects
 			templateNameLabel.Accessible.Description = GettextCatalog.GetString ("The name of the selected template");
 			templateNameLabel.WidthRequest = 240;
 			templateNameLabel.Wrap = true;
+			templateNameLabel.MaxWidthChars = 1;
+			templateNameLabel.LineWrapMode = Pango.WrapMode.WordChar;
 			templateNameLabel.Xalign = 0;
 			templateNameLabel.Markup = MarkupTemplateName ("TemplateName");
 			templateVBox.PackStart (templateNameLabel, false, false, 0);
@@ -250,6 +226,8 @@ namespace MonoDevelop.Ide.Projects
 			templateDescriptionLabel.Accessible.SetLabel (GettextCatalog.GetString ("The description of the selected template"));
 			templateDescriptionLabel.WidthRequest = 240;
 			templateDescriptionLabel.Wrap = true;
+			templateDescriptionLabel.MaxWidthChars = 1;
+			templateDescriptionLabel.LineWrapMode = Pango.WrapMode.WordChar;
 			templateDescriptionLabel.Xalign = 0;
 			templateVBox.PackStart (templateDescriptionLabel, false, false, 0);
 
@@ -294,7 +272,7 @@ namespace MonoDevelop.Ide.Projects
 			previousNextButtonBox.Name = "previousNextButtonBox";
 			previousNextButtonBox.BorderWidth = 16;
 			previousNextButtonBox.Spacing = 9;
-			bottomHBox.PackStart (previousNextButtonBox, false, true, 0);
+			bottomHBox.PackStart (previousNextButtonBox, true, true, 0);
 			previousNextButtonBox.Layout = ButtonBoxStyle.End;
 
 			previousButton = new Button ();
@@ -376,6 +354,7 @@ namespace MonoDevelop.Ide.Projects
 
 			if (min_height < DefaultHeight)
 				min_height = DefaultHeight;
+			natural_height = min_height;
 		}
 
 		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
@@ -384,6 +363,7 @@ namespace MonoDevelop.Ide.Projects
 
 			if (min_width < DefaultWidth)
 				min_width = DefaultWidth;
+			natural_width = min_width;
 		}
 	}
 }

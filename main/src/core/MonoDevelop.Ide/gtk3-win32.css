@@ -1,0 +1,110 @@
+/* Compact Windows controls, using the GTK2 gtkrc.win32 palette. */
+window.background, dialog.background, menubar, .background {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+.view, textview text, entry, spinbutton, combobox button.combo {
+  background-image: none;
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+}
+selection, .view:selected, .view:selected:backdrop, treeview.view:selected,
+treeview.view:selected:focus, menuitem:hover {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+button, entry, spinbutton, combobox button.combo, frame > border, notebook > header {
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+button {
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+  background-image: none;
+  background-color: @md_button;
+  border: 1px solid @md_border;
+  color: @theme_fg_color;
+}
+button:hover { background-color: @md_hover; border-color: @md_focus; }
+button:active, button:checked { background-color: @md_active; }
+button:focus, button.default, entry:focus { border-color: @md_focus; }
+button.flat:not(:hover):not(:checked):not(:active), button.link {
+  background-color: transparent;
+  border-color: transparent;
+}
+button.link, label link { color: @md_link; }
+button:disabled, entry:disabled, label:disabled { color: @md_dim; }
+entry { min-height: 0; padding: 5px; border: 1px solid @md_border; }
+combobox button.combo { min-width: 0; min-height: 0; padding: 1px 14px; background-color: @md_button; }
+combobox arrow { min-height: 8px; min-width: 8px; }
+checkbutton, radiobutton { min-height: 0; padding: 2px 0 3px; }
+checkbutton check, radiobutton radio { min-width: 13px; min-height: 13px; margin: 0 4px 0 0; }
+spinbutton { min-height: 0; }
+spinbutton entry { min-height: 0; padding: 4px 1px; border: none; }
+spinbutton button { -gtk-icon-transform: scale(0.65); margin: 0 -4px; min-width: 0; min-height: 0; padding: 0; }
+treeview.view { -GtkTreeView-expander-size: 8; }
+treeview header button, toolbar button, button.image-button { min-width: 0; min-height: 0; padding: 3px; }
+menuitem { padding: 3px; }
+notebook > header tab { min-height: 0; padding: 4px 6px; }
+notebook > stack { background-color: @theme_base_color; }
+tooltip { background-color: @md_tip_bg; }
+tooltip label { color: @md_tip_fg; }
+#wizard_dialog { -GtkDialog-content-area-border: 0; }
+#topBannerLabel { font-size: 233%; font-weight: bold; color: @md_banner; }
+#templateCategoriesTreeView { background-color: @md_categories; }
+#templatesTreeView { background-color: @md_templates; }
+#templateCategoriesTreeView:selected, #templatesTreeView:selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+dialog treeview.view { -GtkTreeView-vertical-separator: 4; }
+dialog actionarea, dialog .dialog-action-area { padding: 7px; }
+#wizard_dialog entry { padding: 3px 5px; }
+#wizard_dialog .dialog-action-area { padding: 0; }
+checkbutton check {
+  border-radius: 0;
+  background-image: none;
+  background-color: @theme_base_color;
+  border: 1px solid @md_border;
+  color: @theme_fg_color;
+  box-shadow: none;
+}
+checkbutton:disabled check { color: @md_dim; background-color: @theme_bg_color; }
+
+/* Windows main menu and toolbar */
+menubar {
+  background-color: @theme_base_color;
+  border: none;
+  box-shadow: none;
+  padding: 0 6px;
+}
+menubar > menuitem { padding: 7px 5px 6px; }
+.md-main-toolbar {
+  background-image: linear-gradient(to bottom, @md_toolbar_top, @md_toolbar_bottom);
+}
+.md-main-toolbar combobox button.combo {
+  margin: 4px 0;
+  padding: 0 6px 0 2px;
+  min-height: 21px;
+  background-color: @theme_base_color;
+  border-color: @md_search_border;
+  border-radius: 3px;
+}
+.md-main-toolbar combobox button.combo:disabled {
+  background-color: @theme_bg_color;
+  border-color: @md_combo_border;
+  color: @md_dim;
+}
+.md-main-toolbar combobox button.combo:hover { border-color: @md_focus; }
+.md-main-toolbar combobox arrow { min-width: 9px; min-height: 9px; }
+entry.md-search-input, entry.md-search-input:focus {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px;
+  min-height: 15px;
+}
+entry.md-search-input placeholder { color: @md_placeholder; }
+.md-main-toolbar entry.md-search-input { font-size: 11px; }

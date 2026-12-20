@@ -71,8 +71,8 @@ namespace Xwt.GtkBackend
 			else {
 				minimum_width = natural_width = (Backend.Frontend.MinWidth > 0 ? (int)Backend.Frontend.MinWidth : 0);
 				foreach (var cr in children.Where (c => c.Key.Visible)) {
-					minimum_width = (int) Math.Max (minimum_width, cr.Value.X + cr.Value.Height);
-					natural_width = (int) Math.Max (natural_width, cr.Value.X + cr.Value.Height);
+					minimum_width = (int) Math.Max (minimum_width, cr.Value.X + cr.Value.Width);
+					natural_width = (int) Math.Max (natural_width, cr.Value.X + cr.Value.Width);
 				}
 			}
 		}

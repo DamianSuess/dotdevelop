@@ -876,7 +876,10 @@ namespace MonoDevelop.Components.Commands
 			w.KeyPressEvent -= OnKeyPressed;
 			w.KeyReleaseEvent -= OnKeyReleased;
 			w.ButtonPressEvent -= HandleButtonPressEvent;
-			topLevelWindows.Remove (w);
+			// Remove the registered wrapper, even when the native window is being disposed.
+			var registered = topLevelWindows.FirstOrDefault (window => ReferenceEquals (window.nativeWidget, w));
+			if (registered != null)
+				topLevelWindows.Remove (registered);
 #if MAC
 			if (topLevelWindows.Count == 0) {
 				if (keyMonitor != null) {

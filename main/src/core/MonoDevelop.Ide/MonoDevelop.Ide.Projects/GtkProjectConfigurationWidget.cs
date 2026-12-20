@@ -41,7 +41,6 @@ namespace MonoDevelop.Ide.Projects
 	{
 		FinalProjectConfigurationPage projectConfiguration;
 		uint defaultTableRows;
-		Gdk.Color separatorColor = Styles.NewProjectDialog.ProjectConfigurationSeparatorColor.ToGdkColor ();
 		Gdk.Color leftHandBackgroundColor = Styles.NewProjectDialog.ProjectConfigurationLeftHandBackgroundColor.ToGdkColor ();
 		DrawingArea extraControlsSeparator;
 		List<ExtraControlTableRow> extraControlRows = new List<ExtraControlTableRow> ();
@@ -50,8 +49,8 @@ namespace MonoDevelop.Ide.Projects
 		{
 			this.Build ();
 
-			solutionNameSeparator.ModifyBg (StateType.Normal, separatorColor);
-			locationSeparator.ModifyBg (StateType.Normal, separatorColor);
+			solutionNameSeparator.Drawn += DrawSeparator;
+			locationSeparator.Drawn += DrawSeparator;
 
 			eventBox.ModifyBg (StateType.Normal, Styles.NewProjectDialog.ProjectConfigurationRightHandBackgroundColor.ToGdkColor ());
 
@@ -325,13 +324,19 @@ namespace MonoDevelop.Ide.Projects
 			}
 		}
 
+		static void DrawSeparator (object sender, DrawnArgs args)
+		{
+			args.Cr.SetSourceColor (Styles.NewProjectDialog.ProjectConfigurationSeparatorColor.ToCairoColor ());
+			args.Cr.Paint ();
+		}
+
 		void AddExtraControlsSeparator ()
 		{
 			projectConfigurationTable.NRows++;
 
 			extraControlsSeparator = new DrawingArea ();
 			extraControlsSeparator.HeightRequest = 1;
-			extraControlsSeparator.ModifyBg (StateType.Normal, separatorColor);
+			extraControlsSeparator.Drawn += DrawSeparator;
 			projectConfigurationTable.Attach (
 				extraControlsSeparator,
 				0,

@@ -157,7 +157,7 @@ namespace MonoDevelop.Ide.WelcomePage
 
 			void UpdateTeme (object sender, EventArgs e)
 			{
-				if (!Gdk.Color.Parse (Owner.BackgroundColor, ref backgroundColor) || !Gdk.Color.Parse (Styles.WelcomeScreen.BackgroundColor, ref backgroundColor))
+				if (!Gdk.Color.Parse (Owner.BackgroundColor, ref backgroundColor) && !Gdk.Color.Parse (Styles.WelcomeScreen.BackgroundColor, ref backgroundColor))
 					backgroundColor = Style.White;
 				ModifyBg (StateType.Normal, backgroundColor);
 			}
@@ -181,41 +181,30 @@ namespace MonoDevelop.Ide.WelcomePage
 				if (Owner.BackgroundImage == null)
 					return;
 
-				context.RenderTiled (this, Owner.BackgroundImage, Allocation, Allocation, 1);
+				context.RenderTiled (this, Owner.BackgroundImage, area, area, 1);
 			}
 
-//			protected override bool OnExposeEvent (EventExpose evnt)
-//			{
-//				using (var context = CairoHelper.Create (evnt.Window)) {
-//					context.SetSourceRGB (backgroundColor.Red, backgroundColor.Green, backgroundColor.Blue);
-//					context.Operator = Cairo.Operator.Source;
-//					context.Paint ();
-//					context.Operator = Cairo.Operator.Over;
-//					DrawBackground (context, evnt.Area);
-//
-//					if (Owner.LogoImage != null) {
-//						var lRect = new Rectangle (Allocation.X, Allocation.Y, (int)Owner.LogoImage.Width, (int)Owner.LogoImage.Height);
-//						if (evnt.Region.RectIn (lRect) != OverlapType.Out)
-//							context.DrawImage (this, Owner.LogoImage, Allocation.X, Allocation.Y);
-//
-//						var bgRect = new Rectangle (Allocation.X + (int)Owner.LogoImage.Width, Allocation.Y, Allocation.Width - (int)Owner.LogoImage.Width, (int)Owner.TopBorderImage.Height);
-//						if (evnt.Region.RectIn (bgRect) != OverlapType.Out)
-//							for (int x = bgRect.X; x < bgRect.Right; x += (int)Owner.TopBorderImage.Width)
-//								context.DrawImage (this, Owner.TopBorderImage.WithSize (Owner.TopBorderImage.Width, bgRect.Height), x, Allocation.Y);
-//					}
-//				}
-//
-//				foreach (Widget widget in Children)
-//					PropagateExpose (widget, evnt);
-//
-//				if (OverdrawOpacity > 0) {
-//					using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
-//						DrawOverdraw (context, OverdrawOpacity);
-//					}
-//				}
-//
-//				return true;
-//			}
+			protected override bool OnDrawn (Cairo.Context context)
+			{
+				context.Save ();
+				context.SetSourceColor (backgroundColor.ToCairoColor ());
+				context.Paint ();
+				DrawBackground (context, new Rectangle (0, 0, AllocatedWidth, AllocatedHeight));
+				if (Owner.LogoImage != null) {
+					context.DrawImage (this, Owner.LogoImage, 0, 0);
+					var tile = Owner.TopBorderImage;
+					if (tile != null && tile.Width > 0) {
+						for (double x = Owner.LogoImage.Width; x < AllocatedWidth; x += tile.Width)
+							context.DrawImage (this, tile, x, 0);
+					}
+				}
+				context.Restore ();
+				foreach (Widget widget in Children)
+					PropagateDraw (widget, context);
+				if (OverdrawOpacity > 0)
+					DrawOverdraw (context, OverdrawOpacity);
+				return true;
+			}
 
 			protected override void OnDestroyed ()
 			{

@@ -54,6 +54,7 @@ namespace MonoDevelop.Ide.WelcomePage
 			base.OnGetPreferredWidth (out min_width, out natural_width);
 			if (MinWidth != -1)
 				min_width = Math.Max (min_width, MinWidth);
+			natural_width = Math.Max (min_width, natural_width);
 		}
 	}
 }

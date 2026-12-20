@@ -312,7 +312,7 @@ namespace MonoDevelop.Components.Docking
 			//Gdk.Rectangle.Right and Bottom are inconsistent
 			int right = rect.X + rect.Width, bottom = rect.Y + rect.Height;
 
-			var bcolor = backgroundColorSet ? BackgroundColor : StyleContext.GetColor (Gtk.StateFlags.Normal).ToGdkColor ();
+			var bcolor = backgroundColorSet ? BackgroundColor : MonoDevelop.Ide.Gui.Styles.BackgroundColor.ToGdkColor ();
 			
 			if (GradientBackround) {
 				cr.NewPath ();

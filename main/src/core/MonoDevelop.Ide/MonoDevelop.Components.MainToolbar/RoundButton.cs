@@ -112,18 +112,6 @@ namespace MonoDevelop.Components.MainToolbar
 			return Math.Sqrt (xr * xr + yr * yr) <= height / 2;
 		}
 
-		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
-		{
-			min_height = (int) btnNormal.Size.Height + 2;
-			base.OnGetPreferredHeight (out min_height, out natural_height);
-		}
-
-		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
-		{
-			min_width = (int) btnNormal.Size.Width;
-			base.OnGetPreferredWidth (out min_width, out natural_width);
-		}
-
 		Xwt.Drawing.Image GetIcon()
 		{
 			switch (icon) {
@@ -148,15 +136,13 @@ namespace MonoDevelop.Components.MainToolbar
 			}
 		}
 
-//		protected override bool OnExposeEvent (EventExpose evnt)
-//		{
-//			using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
-//				DrawBackground (context, Allocation, 15, State);
-//				var icon = GetIcon();
-//				context.DrawImage (this, icon, Allocation.X + Math.Max (0, (Allocation.Width - icon.Width) / 2), Allocation.Y + Math.Max (0, (Allocation.Height - icon.Height) / 2));
-//			}
-//			return base.OnExposeEvent (evnt);
-//		}
+		protected override bool OnDrawn (Cairo.Context context)
+		{
+			DrawBackground (context, new Gdk.Rectangle (0, 0, AllocatedWidth, AllocatedHeight), 15, State);
+			var image = GetIcon ();
+			context.DrawImage (this, image, Math.Max (0, (AllocatedWidth - image.Width) / 2), Math.Max (0, (AllocatedHeight - image.Height) / 2));
+			return true;
+		}
 
 		void DrawBackground (Cairo.Context context, Gdk.Rectangle region, int radius, StateType state)
 		{

@@ -105,6 +105,8 @@ namespace MonoDevelop.Components
 				UpdateGtkTheme ();
 
 			Gtk.Application.Init (BrandingService.ApplicationName, ref args);
+			if (Platform.IsWindows)
+				Gtk.Settings.Default.FontName = "Segoe UI 9";
 
 			// Reset our environment after initialization on Mac
 			if (Platform.IsMac) {
@@ -153,6 +155,29 @@ namespace MonoDevelop.Components
 				UpdateGtkTheme ();
 		}
 
+		static Gtk.CssProvider windowsTheme;
+
+		static string ReadCss (string name)
+		{
+			using (var stream = typeof (IdeTheme).Assembly.GetManifestResourceStream (name))
+			using (var reader = new StreamReader (stream))
+				return reader.ReadToEnd ();
+		}
+
+		static void ApplyWindowsTheme (bool dark)
+		{
+			Gtk.Settings.Default.ApplicationPreferDarkTheme = dark;
+			var provider = new Gtk.CssProvider ();
+			provider.LoadFromData (ReadCss (dark ? "gtk3-win32-dark.css" : "gtk3-win32-light.css") + ReadCss ("gtk3-win32.css"));
+			if (windowsTheme != null) {
+				Gtk.StyleContext.RemoveProviderForScreen (Gdk.Screen.Default, windowsTheme);
+				windowsTheme.Dispose ();
+			}
+			windowsTheme = provider;
+			// Below widget-specific application styles, above the GTK system theme.
+			Gtk.StyleContext.AddProviderForScreen (Gdk.Screen.Default, provider, 599);
+		}
+
 		internal static void UpdateGtkTheme ()
 		{
 			if (DefaultTheme == null)
@@ -167,7 +192,7 @@ namespace MonoDevelop.Components
 			}
 
 			if (Platform.IsWindows) {
-				Gtk.Settings.Default.ApplicationPreferDarkTheme = UserInterfaceTheme == Theme.Dark;
+				ApplyWindowsTheme (UserInterfaceTheme == Theme.Dark);
 				return;
 			}
 

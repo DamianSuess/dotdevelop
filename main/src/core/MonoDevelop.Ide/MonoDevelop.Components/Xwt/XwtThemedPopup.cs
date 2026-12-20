@@ -60,7 +60,8 @@ namespace MonoDevelop.Components
 			if (MacSystemInformation.OsVersion <= MacSystemInformation.HighSierra)
 				Decorated = true;
 #else
-			Decorated = true;
+			// Win32 layered popups cannot include a native title bar.
+			Decorated = !MonoDevelop.Core.Platform.IsWindows;
 #endif
 			Theme.TargetPosition = CurrentPosition;
 		}
@@ -134,6 +135,14 @@ namespace MonoDevelop.Components
 				return args.Handled;
 			}
 			return false;
+		}
+
+		internal void ResizeToContent ()
+		{
+			container.UpdateContentBounds ();
+			var preferred = container.Surface.GetPreferredSize (true) + new Size (Padding.HorizontalSpacing, Padding.VerticalSpacing);
+			if (Size != preferred)
+				Size = preferred;
 		}
 
 		internal bool IgnoreRepositionWindow { get; set; }
@@ -350,6 +359,11 @@ namespace MonoDevelop.Components
 			protected override void OnBoundsChanged ()
 			{
 				base.OnBoundsChanged ();
+				UpdateContentBounds ();
+			}
+
+			internal void UpdateContentBounds ()
+			{
 				if (content == null)
 					return;
 				var childBounds = new Rectangle ();
