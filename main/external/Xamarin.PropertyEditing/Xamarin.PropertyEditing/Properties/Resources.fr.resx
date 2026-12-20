@@ -1,0 +1,800 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Alpha" xml:space="preserve">
+    <value>Alpha</value>
+    <comment>Alpha textbox help text</comment>
+  </data>
+  <data name="AlphaInitial" xml:space="preserve">
+    <value>A</value>
+    <comment>Alpha initial used as alpha textbox label</comment>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Noir</value>
+    <comment>Black textbox help text</comment>
+  </data>
+  <data name="BlackInitial" xml:space="preserve">
+    <value>K</value>
+    <comment>Black initial used as black textbox label</comment>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Bleu</value>
+    <comment>Blue textbox help text</comment>
+  </data>
+  <data name="BlueInitial" xml:space="preserve">
+    <value>octets</value>
+    <comment>Blue initial used as blue textbox label</comment>
+  </data>
+  <data name="Brightness" xml:space="preserve">
+    <value>Luminosité</value>
+    <comment>Brightness textbox help text</comment>
+  </data>
+  <data name="BrightnessInitial" xml:space="preserve">
+    <value>octets</value>
+    <comment>Brightness initial used as brightness textbox label</comment>
+  </data>
+  <data name="CMYK" xml:space="preserve">
+    <value>CMJN</value>
+    <comment>Cyan magenta yellow black menu entry</comment>
+  </data>
+  <data name="ColorSpace" xml:space="preserve">
+    <value>Espace de couleurs</value>
+    <comment>Color space dropdown help text</comment>
+  </data>
+  <data name="CurrentColor" xml:space="preserve">
+    <value>Couleur actuelle</value>
+    <comment>Current color help text</comment>
+  </data>
+  <data name="Cyan" xml:space="preserve">
+    <value>Cyan</value>
+    <comment>Cyan textbox help text</comment>
+  </data>
+  <data name="CyanInitial" xml:space="preserve">
+    <value>C</value>
+    <comment>Cyan initial used as cyan textbox label</comment>
+  </data>
+  <data name="CyanMagentaYellowBlack" xml:space="preserve">
+    <value>Cyan / Magenta / Jaune / noir</value>
+    <comment>CMYK help text</comment>
+  </data>
+  <data name="ConvertToLocalValue" xml:space="preserve">
+    <value>Convertir en valeur locale</value>
+  </data>
+  <data name="CustomExpressionEllipsis" xml:space="preserve">
+    <value>Expression personnalisée…</value>
+  </data>
+  <data name="EventHandlersSelectedElement" xml:space="preserve">
+    <value>Gestionnaires d'événements pour l'élément sélectionné</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Événements</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Vert</value>
+    <comment>Green textbox help text</comment>
+  </data>
+  <data name="GreenInitial" xml:space="preserve">
+    <value>G</value>
+    <comment>Green initial used as green textbox label</comment>
+  </data>
+  <data name="HexValue" xml:space="preserve">
+    <value>Valeur hexadécimale</value>
+    <comment>Hex value textbox help text</comment>
+  </data>
+  <data name="HLS" xml:space="preserve">
+    <value>TLS</value>
+    <comment>Hue lightness saturation menu entry</comment>
+  </data>
+  <data name="HSB" xml:space="preserve">
+    <value>TSL</value>
+    <comment>Hue saturation brightness menu entry</comment>
+  </data>
+  <data name="Hue" xml:space="preserve">
+    <value>Teinte</value>
+    <comment>Hue textbox help text</comment>
+  </data>
+  <data name="HueInitial" xml:space="preserve">
+    <value>H</value>
+    <comment>Hue initial used as hue textbox label</comment>
+  </data>
+  <data name="HueLightnessSaturation" xml:space="preserve">
+    <value>Teinte / Luminosité / Saturation</value>
+    <comment>HLS help text</comment>
+  </data>
+  <data name="HueSaturationBrightness" xml:space="preserve">
+    <value>Teinte / Saturation / Luminosité</value>
+    <comment>HSB help text</comment>
+  </data>
+  <data name="InitialColor" xml:space="preserve">
+    <value>Couleur initiale</value>
+    <comment>Initial color button help text</comment>
+  </data>
+  <data name="LastColor" xml:space="preserve">
+    <value>Dernière couleur</value>
+    <comment>Last color help text</comment>
+  </data>
+  <data name="Lightness" xml:space="preserve">
+    <value>Clarté</value>
+    <comment>Lightness textbox help text</comment>
+  </data>
+  <data name="LightnessInitial" xml:space="preserve">
+    <value>L</value>
+    <comment>Lightness initial used as lightness textbox label</comment>
+  </data>
+  <data name="Magenta" xml:space="preserve">
+    <value>Magenta</value>
+    <comment>Magenta textbox help text</comment>
+  </data>
+  <data name="MagentaInitial" xml:space="preserve">
+    <value>M</value>
+    <comment>Magenta initial used as magenta textbox label</comment>
+  </data>
+  <data name="MultipleObjectsSelected" xml:space="preserve">
+    <value>{0} objet(s) sélectionné(s)</value>
+  </data>
+  <data name="MultipleTypesSelected" xml:space="preserve">
+    <value>{0} type(s) sélectionné(s)</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="NoName" xml:space="preserve">
+    <value>&lt;Aucun nom&gt;</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>Propriétés</value>
+  </data>
+  <data name="PropertiesSelectedElement" xml:space="preserve">
+    <value>Propriétés de l'élément sélectionné</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Rouge</value>
+    <comment>Red textbox help text</comment>
+  </data>
+  <data name="RedGreenBlue" xml:space="preserve">
+    <value>Rouge / Vert / Bleu</value>
+    <comment>RGB help text</comment>
+  </data>
+  <data name="RedInitial" xml:space="preserve">
+    <value>R</value>
+    <comment>Red initial used as red textbox label</comment>
+  </data>
+  <data name="RGB" xml:space="preserve">
+    <value>RVB</value>
+    <comment>Red green blue menu entry</comment>
+  </data>
+  <data name="Saturation" xml:space="preserve">
+    <value>Saturation</value>
+    <comment>Saturation textbox help text</comment>
+  </data>
+  <data name="SaturationInitial" xml:space="preserve">
+    <value>S</value>
+    <comment>Saturation initial used as saturation textbox label</comment>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="ViewPropertiesOrEvents" xml:space="preserve">
+    <value>Voir les propriétés ou les événements</value>
+    <comment>Properties/Events narrator help text</comment>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Jaune</value>
+    <comment>Yellow textbox help text</comment>
+  </data>
+  <data name="YellowInitial" xml:space="preserve">
+    <value>Y</value>
+    <comment>Yellow initial used as yellow textbox label</comment>
+  </data>
+  <data name="NoBrush" xml:space="preserve">
+    <value>Aucun pinceau</value>
+    <comment>No brush tab help text</comment>
+  </data>
+  <data name="SolidBrush" xml:space="preserve">
+    <value>Pinceau de couleur unie</value>
+    <comment>Solid color brush help text</comment>
+  </data>
+  <data name="ResourceBrush" xml:space="preserve">
+    <value>Pinceau de la ressource</value>
+    <comment>Brush from resource help text</comment>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Opacité</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ShowAllAssemblies" xml:space="preserve">
+    <value>Afficher tous les assemblys</value>
+  </data>
+  <data name="SearchProperties" xml:space="preserve">
+    <value>Rechercher dans les propriétés</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="SearchObjectsTitle" xml:space="preserve">
+    <value>Objets de recherche</value>
+  </data>
+  <data name="SelectObjectTitle" xml:space="preserve">
+    <value>Sélectionner un objet</value>
+  </data>
+  <data name="CustomExpression" xml:space="preserve">
+    <value>Expression personnalisée</value>
+  </data>
+  <data name="ColorEditorTabLabel" xml:space="preserve">
+    <value>Éditeur</value>
+  </data>
+  <data name="SearchResourcesTitle" xml:space="preserve">
+    <value>Ressources de recherche</value>
+  </data>
+  <data name="SelectResourceTitle" xml:space="preserve">
+    <value>Sélectionner une ressource</value>
+  </data>
+  <data name="ShowSystemResources" xml:space="preserve">
+    <value>Afficher les ressources système</value>
+  </data>
+  <data name="ResourceEllipsis" xml:space="preserve">
+    <value>Ressource…</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>Héritée</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>{0} est une valeur non valide</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="Unset" xml:space="preserve">
+    <value>Annuler la définition</value>
+  </data>
+  <data name="MaterialColorRed" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="MaterialColorPink" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="MaterialColorPurple" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="MaterialColorDeepPurple" xml:space="preserve">
+    <value>Violet foncé</value>
+  </data>
+  <data name="MaterialColorIndigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="MaterialColorBlue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="MaterialColorLightBlue" xml:space="preserve">
+    <value>Bleu clair</value>
+  </data>
+  <data name="MaterialColorCyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="MaterialColorTeal" xml:space="preserve">
+    <value>Bleu-vert</value>
+  </data>
+  <data name="MaterialColorGreen" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="MaterialColorLightGreen" xml:space="preserve">
+    <value>Vert clair</value>
+  </data>
+  <data name="MaterialColorLime" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="MaterialColorYellow" xml:space="preserve">
+    <value>Jaune</value>
+  </data>
+  <data name="MaterialColorAmber" xml:space="preserve">
+    <value>Ambre</value>
+  </data>
+  <data name="MaterialColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="MaterialColorDeepOrange" xml:space="preserve">
+    <value>Orange foncé</value>
+  </data>
+  <data name="MaterialColorBrown" xml:space="preserve">
+    <value>Marron</value>
+  </data>
+  <data name="MaterialColorGrey" xml:space="preserve">
+    <value>Gris</value>
+  </data>
+  <data name="MaterialColorBlueGrey" xml:space="preserve">
+    <value>Bleu gris</value>
+  </data>
+  <data name="MaterialDesignColorBrush" xml:space="preserve">
+    <value>Couleurs Material Design</value>
+    <comment>Material design help text</comment>
+  </data>
+  <data name="MaterialColorBlackAndWhite" xml:space="preserve">
+    <value>Noir et blanc</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>Blanc</value>
+  </data>
+  <data name="NoPreviewAvailable" xml:space="preserve">
+    <value>Aucun aperçu disponible</value>
+    <comment>Resource selector window preview section text</comment>
+  </data>
+  <data name="Resource" xml:space="preserve">
+    <value>Ressource</value>
+  </data>
+  <data name="ResourceWithName" xml:space="preserve">
+    <value>Ressource ({0})</value>
+    <comment>Resource with the raw embedded resource name</comment>
+  </data>
+  <data name="Binding" xml:space="preserve">
+    <value>Liaison</value>
+  </data>
+  <data name="GoToSource" xml:space="preserve">
+    <value>Atteindre la source</value>
+  </data>
+  <data name="CollectionValue" xml:space="preserve">
+    <value>(Collection)</value>
+    <comment>Indicates that a collection is the value of the property</comment>
+  </data>
+  <data name="Ellipsis" xml:space="preserve">
+    <value>…</value>
+  </data>
+  <data name="OtherTypeAction" xml:space="preserve">
+    <value>&lt;Autre type…&gt;</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Éléments</value>
+  </data>
+  <data name="CollectionEditorTitle" xml:space="preserve">
+    <value>Éditeur de collections : {0}</value>
+    <comment>Collection Editor: {PropertyName}</comment>
+  </data>
+  <data name="MoveItemDown" xml:space="preserve">
+    <value>Déplacer l'élément vers le bas</value>
+  </data>
+  <data name="MoveItemUp" xml:space="preserve">
+    <value>Déplacer l'élément vers le haut</value>
+  </data>
+  <data name="RemoveItem" xml:space="preserve">
+    <value>Supprimer l'élément</value>
+  </data>
+  <data name="GenericErrorMessage" xml:space="preserve">
+    <value>Une erreur s'est produite</value>
+  </data>
+  <data name="DefineIn" xml:space="preserve">
+    <value>Définir dans</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>Appliquer à tout</value>
+  </data>
+  <data name="ThisDocument" xml:space="preserve">
+    <value>Ce document</value>
+  </data>
+  <data name="ConvertToNewResourceEllipsis" xml:space="preserve">
+    <value>Convertir en nouvelle ressource…</value>
+  </data>
+  <data name="CreateResourceTitle" xml:space="preserve">
+    <value>Créer la ressource {0}</value>
+    <comment>Create {Type} Resource</comment>
+  </data>
+  <data name="ResourceNameLabel" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="ResourceDictionary" xml:space="preserve">
+    <value>Dictionnaire de ressources</value>
+  </data>
+  <data name="CreateDataBindingMenuItem" xml:space="preserve">
+    <value>Créer une liaison…</value>
+  </data>
+  <data name="AddValueConverterEllipsis" xml:space="preserve">
+    <value>Ajouter un convertisseur de valeurs…</value>
+  </data>
+  <data name="AddValueConverterTitle" xml:space="preserve">
+    <value>Ajouter un convertisseur de valeurs</value>
+  </data>
+  <data name="NoValueConverter" xml:space="preserve">
+    <value>Aucun convertisseur de valeurs</value>
+  </data>
+  <data name="ValueConverterName" xml:space="preserve">
+    <value>Nom du convertisseur de valeurs</value>
+  </data>
+  <data name="CreateDataBindingTitle" xml:space="preserve">
+    <value>Créer une liaison de données pour {0}</value>
+    <comment>Create Data Binding for Object.Property</comment>
+  </data>
+  <data name="BindingType" xml:space="preserve">
+    <value>Type de liaison</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Chemin d'accès</value>
+  </data>
+  <data name="ResourcePlural" xml:space="preserve">
+    <value>Ressources</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Personnalisé</value>
+  </data>
+  <data name="InvalidRatio" xml:space="preserve">
+    <value>Ratio non valide</value>
+  </data>
+  <data name="AllResources" xml:space="preserve">
+    <value>Toutes les ressources</value>
+  </data>
+  <data name="Shared" xml:space="preserve">
+    <value>Partagé</value>
+  </data>
+  <data name="AddVariationHelpText" xml:space="preserve">
+    <value>Introduire une variation basée sur :</value>
+  </data>
+  <data name="AddVariationTitle" xml:space="preserve">
+    <value>Ajouter une variation</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>Tout</value>
+  </data>
+  <data name="ErrorCreatingVariant" xml:space="preserve">
+    <value>Erreur de création de variante : {0}. Si cette erreur persiste, signalez-la.</value>
+  </data>
+  <data name="UncommonPropertiesTooltip" xml:space="preserve">
+    <value>Afficher les propriétés avancées</value>
+  </data>
+  <data name="NewInstanceForProperty" xml:space="preserve">
+    <value>Nouveau {0}</value>
+    <comment>New {PropertyName}</comment>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Sélectionner</value>
+  </data>
+  <data name="SelectTypeForProperty" xml:space="preserve">
+    <value>Sélectionner le type {0}</value>
+    <comment>Select {property} type</comment>
+  </data>
+  <data name="PropertyFilterLabel" xml:space="preserve">
+    <value>Property Filter</value>
+    <comment>Property Filter placeholder text</comment>
+  </data>
+  <data name="PropertyColumnTitle" xml:space="preserve">
+    <value>Propriété</value>
+    <comment>Title text for property column</comment>
+  </data>
+  <data name="ValueColumnTitle" xml:space="preserve">
+    <value>Valeur</value>
+    <comment>Title text for value column</comment>
+  </data>
+  <data name="AccessibilityNumeric" xml:space="preserve">
+    <value>Éditeur de valeur numérique {0}</value>
+    <comment>Editor for Numeric Value</comment>
+  </data>
+  <data name="AccessibilityBoolean" xml:space="preserve">
+    <value>Éditeur de valeur booléenne {0}</value>
+    <comment>Editor for Boolean Value</comment>
+  </data>
+  <data name="AccessibilityCombobox" xml:space="preserve">
+    <value>Éditeur de zone de liste modifiable {0}</value>
+    <comment>Editor for Combobox Value</comment>
+  </data>
+  <data name="AccessibilityCollection" xml:space="preserve">
+    <value>propriété {0}, modifier la collection</value>
+    <comment></comment>
+  </data>
+  <data name="AccessibilityCollectionHelp" xml:space="preserve">
+    <value>Ouvre une fenêtre pour modifier la collection</value>
+  </data>
+  <data name="AccessibilityCollectionTypeSelector" xml:space="preserve">
+    <value>liste de types</value>
+  </data>
+  <data name="AccessibilityCollectionAddButton" xml:space="preserve">
+    <value>Ajouter une instance de type</value>
+  </data>
+  <data name="AccessibilityCollectionRemoveButton" xml:space="preserve">
+    <value>Supprimer l'instance</value>
+  </data>
+  <data name="AccessibilityString" xml:space="preserve">
+    <value>Éditeur de chaîne {0}</value>
+    <comment>Editor for String Value</comment>
+  </data>
+  <data name="AccessibilityChar" xml:space="preserve">
+    <value>Éditeur de caractère {0}</value>
+    <comment>Editor for Char Value</comment>
+  </data>
+  <data name="AccessibilityTimeSpan" xml:space="preserve">
+    <value>Éditeur d'intervalle de temps {0}</value>
+    <comment>Editor for TimeSpan Value</comment>
+  </data>
+  <data name="AccessibilityDateTime" xml:space="preserve">
+    <value>Éditeur de date/heure {0}</value>
+    <comment>Editor for DateTime Value</comment>
+  </data>
+  <data name="AccessibilityXEditor" xml:space="preserve">
+    <value>Éditeur de valeur X {0}</value>
+    <comment>Editor for X Value</comment>
+  </data>
+  <data name="AccessibilityYEditor" xml:space="preserve">
+    <value>Éditeur de valeur Y {0}</value>
+    <comment>Editor for Y Value</comment>
+  </data>
+  <data name="AccessibilityWidthEditor" xml:space="preserve">
+    <value>Éditeur de largeur {0}</value>
+    <comment>Editor for Width Value</comment>
+  </data>
+  <data name="AccessibilityHeightEditor" xml:space="preserve">
+    <value>Éditeur de hauteur {0}</value>
+    <comment>Editor for Height Value</comment>
+  </data>
+  <data name="ArrangeByLabel" xml:space="preserve">
+    <value>Réorganiser par :</value>
+  </data>
+  <data name="AccessibilityPropertiesButton" xml:space="preserve">
+    <value>Propriétés</value>
+  </data>
+  <data name="AccessibilityPropertiesButtonDescription" xml:space="preserve">
+    <value>Modifier les propriétés de cet éditeur</value>
+  </data>
+  <data name="AccessibilityActionButton" xml:space="preserve">
+    <value>Avertissements</value>
+  </data>
+  <data name="AccessibilityActionButtonDescription" xml:space="preserve">
+    <value>Affichez les avertissements.</value>&gt;
+  </data>
+  <data name="CollectionTargetsHeader" xml:space="preserve">
+    <value>Éléments de collection</value>
+  </data>
+  <data name="CollectionEditButton" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="ColumnResourceName" xml:space="preserve">
+    <value>Nom</value>&gt;
+  </data>
+  <data name="ColumnResourcePreview" xml:space="preserve">
+    <value>Aperçu</value>&gt;
+  </data>
+  <data name="ResourceTableImageColumnTitle" xml:space="preserve">
+    <value>Icône</value>
+  </data>
+  <data name="ResourceTableTypeColumnTitle" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="ResourceTableNameColumnTitle" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="ResourceTableValueColumnTitle" xml:space="preserve">
+    <value>Valeur</value>&gt;
+  </data>
+  <data name="CommonBrushTitleUnknown" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+  <data name="CommonBrushTitleGradient" xml:space="preserve">
+    <value>Dégradé</value>&gt;
+  </data>
+  <data name="AccessibilityObjectName" xml:space="preserve">
+    <value>Éditeur de nom d'objet {0}</value>
+    <comment>Editor for Object Name Value</comment>
+  </data>
+  <data name="ObjectNamePlaceholder" xml:space="preserve">
+    <value>Aucun nom</value>&gt;
+  </data>
+  <data name="AccessibilityLeftEditor" xml:space="preserve">
+    <value>Éditeur de valeur de gauche {0}</value>
+    <comment>Editor for Left Value</comment>
+  </data>
+  <data name="AccessibilityTopEditor" xml:space="preserve">
+    <value>Éditeur de valeur maximale {0}</value>
+    <comment>Editor for Top Value</comment>
+  </data>
+  <data name="AccessibilityRightEditor" xml:space="preserve">
+    <value>Éditeur de valeur de droite {0}</value>
+    <comment>Editor for Right Value</comment>
+  </data>
+  <data name="AccessibilityBottomEditor" xml:space="preserve">
+    <value>Éditeur de valeur minimale {0}</value>
+    <comment>Editor for Bottom Value</comment>
+  </data>
+  <data name="AccessibilityInputModeEditor" xml:space="preserve">
+    <value>Éditeur de mode d'entrée {0}</value>
+    <comment>Editor for InputMode Value</comment>
+  </data>
+  <data name="AccessibilityPathEditor" xml:space="preserve">
+    <value>Éditeur de chemin {0} {1}</value>
+    <comment>Editor for File/Directory Path Editor</comment>
+  </data>
+  <data name="ChooseFileOrDirectory" xml:space="preserve">
+    <value>Choisir un {0}</value>
+    <comment>Choose a File or Directory</comment>
+  </data>
+  <data name="BrowseFileOrDirectory" xml:space="preserve">
+    <value>Rechercher un {0}</value>
+    <comment>Browse for a File or Directory</comment>
+  </data>
+  <data name="RevealFileOrDirectory" xml:space="preserve">
+    <value>Révéler {0}</value>
+    <comment>Reveal a File or Directory</comment>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fichier</value>
+    <comment>File</comment>
+  </data>
+  <data name="Directory" xml:space="preserve">
+    <value>Annuaire</value>
+    <comment>Directory</comment>
+  </data>
+  <data name="AddVariant" xml:space="preserve">
+    <value>Ajouter une variante</value>
+  </data>
+  <data name="RemoveVariant" xml:space="preserve">
+    <value>Supprimer la variante</value>
+   </data>
+  <data name="CreateBindingTitle" xml:space="preserve">
+    <value>Créer une liaison</value>
+    <comment>Create Binding for Object.Property</comment>
+  </data>
+  <data name="OtherSettings" xml:space="preserve">
+    <value>Autres paramètres</value>
+    <comment>Toggle the Other Settings Panel for Binding to Object.Property</comment>
+  </data>
+  <data name="Converter" xml:space="preserve">
+    <value>Convertisseur</value>
+    <comment>Converter for Binding to Object.Property</comment>
+  </data>
+  <data name="SelectTypeTitle" xml:space="preserve">
+    <value>Sélectionner le type</value>
+  </data>
+  <data name="DoneTitle" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="TypeNotSupported" xml:space="preserve">
+    <value>Type non pris en charge</value>
+  </data>
+  <data name="ResourceNotSupported" xml:space="preserve">
+    <value>Ressource non prise en charge</value>
+  </data>
+  <data name="AddCollectionItem" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="ResourcesAllSources" xml:space="preserve">
+    <value>_Toutes les ressources</value>
+  </data>
+  <data name="ResourcesLocalSource" xml:space="preserve">
+    <value>_Locale</value>
+  </data>
+  <data name="ResourcesSharedSource" xml:space="preserve">
+    <value>_Partagée</value>
+  </data>
+  <data name="ArrangeByCategory" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="ArrangeByName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="ArrangeByValueSource" xml:space="preserve">
+    <value>Source de valeur</value>
+  </data>
+</root>

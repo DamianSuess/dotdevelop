@@ -45,10 +45,6 @@ exit /b 1
 :build
 
 echo Using MSBuild: '%MSBUILD_EXE%'
-echo Syncing Git Submodules...
-
-git submodule sync || goto :error
-git submodule update --init --recursive || goto :error
 
 echo Restoring solution...
 
