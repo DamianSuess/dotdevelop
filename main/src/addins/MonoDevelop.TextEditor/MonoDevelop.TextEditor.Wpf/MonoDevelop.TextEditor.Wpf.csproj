@@ -26,7 +26,6 @@
     <Reference Include="System.Xaml" />
   </ItemGroup>
   <ItemGroup>
-    <IncludeCopyLocal Include="DiagnosticMargin.dll" />
     <IncludeCopyLocal Include="Microsoft.VisualStudio.InteractiveWindow.dll" />
   </ItemGroup>
   <ItemGroup>

@@ -26,6 +26,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using Microsoft.Build.Locator;
@@ -172,12 +173,13 @@ namespace MonoDevelop.Core.Assemblies
 		
 		public override string GetMSBuildBinPath (string toolsVersion)
 		{
-			var instances = MSBuildLocator.QueryVisualStudioInstances (new VisualStudioInstanceQueryOptions ())
-				.Where (vs => vs.DiscoveryType == DiscoveryType.VisualStudioSetup)
-				.ToArray ();
-			var instance = instances.MaxValueOrDefault (vs => vs.Version);
+			var instance = FindVisualStudioMSBuild ();
 			if (instance != null)
 				return instance.MSBuildPath;
+
+			var visualStudioPath = FindMSBuildWithVsWhere ();
+			if (visualStudioPath != null)
+				return visualStudioPath;
 
 			using (RegistryKey msb = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\MSBuild\ToolsVersions\" + toolsVersion, false)) {
 				if (msb != null) {
@@ -185,6 +187,35 @@ namespace MonoDevelop.Core.Assemblies
 						return path;
 				}
 				return null;
+			}
+		}
+
+		static VisualStudioInstance FindVisualStudioMSBuild ()
+		{
+			return MSBuildLocator.QueryVisualStudioInstances (new VisualStudioInstanceQueryOptions ())
+				.Where (vs => vs.DiscoveryType == DiscoveryType.VisualStudioSetup)
+				.MaxValueOrDefault (vs => vs.Version);
+		}
+
+		static string FindMSBuildWithVsWhere ()
+		{
+			var vsWhere = Path.Combine (GetProgramFilesX86 (), "Microsoft Visual Studio", "Installer", "vswhere.exe");
+			if (!File.Exists (vsWhere))
+				return null;
+
+			using (var process = Process.Start (new ProcessStartInfo (vsWhere,
+				"-latest -prerelease -products * -requires Microsoft.Component.MSBuild -property installationPath") {
+					UseShellExecute = false,
+					CreateNoWindow = true,
+					RedirectStandardOutput = true
+				})) {
+				var installationPath = process.StandardOutput.ReadToEnd ().Trim ();
+				process.WaitForExit ();
+				if (process.ExitCode != 0 || string.IsNullOrEmpty (installationPath))
+					return null;
+
+				var path = Path.Combine (installationPath, "MSBuild", "Current", "Bin");
+				return File.Exists (Path.Combine (path, "MSBuild.exe")) ? path : null;
 			}
 		}
 

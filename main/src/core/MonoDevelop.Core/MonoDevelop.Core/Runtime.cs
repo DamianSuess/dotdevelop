@@ -504,6 +504,10 @@ namespace MonoDevelop.Core
 		{
 			// Explicitly load the msbuild libraries since they are not installed in the GAC
 			var path = systemAssemblyService.CurrentRuntime.GetMSBuildBinPath ("15.0");
+			if (string.IsNullOrEmpty (path)) {
+				LoggingService.LogWarning ("MSBuild was not found for the current runtime.");
+				return;
+			}
 			LoadAssemblyFrom (System.IO.Path.Combine (path, "Microsoft.Build.dll"));
 			LoadAssemblyFrom (System.IO.Path.Combine (path, "Microsoft.Build.Framework.dll"));
 			LoadAssemblyFrom (System.IO.Path.Combine (path, "Microsoft.Build.Tasks.Core.dll"));

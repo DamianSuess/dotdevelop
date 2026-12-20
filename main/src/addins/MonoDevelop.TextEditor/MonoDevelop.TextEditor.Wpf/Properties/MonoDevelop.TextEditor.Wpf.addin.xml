@@ -9,8 +9,9 @@
 		<Assembly file="../../../bin/Microsoft.CodeAnalysis.EditorFeatures.Wpf.dll"/>
 		<Assembly file="../../../bin/Microsoft.VisualStudio.Platform.VSEditor.dll"/>
 		<Assembly file="../../../bin/Microsoft.VisualStudio.Text.UI.Wpf.dll"/>
+		<Assembly file="../../../bin/Microsoft.VisualStudio.RpcContracts.dll"/>
+		<Assembly file="../../../bin/Microsoft.ServiceHub.Framework.dll"/>
 		<Assembly file="MonoDevelop.TextEditor.Wpf.dll"/>
-		<Assembly file="DiagnosticMargin.dll"/>
 	</Extension>
 	<Extension path = "/MonoDevelop/TextEditor/CommandMapping">
 		<Map id="MonoDevelop.Ide.Commands.EditCommands.DeleteKey" argsType="Microsoft.VisualStudio.Text.Editor.Commanding.Commands.DeleteKeyCommandArgs" />
