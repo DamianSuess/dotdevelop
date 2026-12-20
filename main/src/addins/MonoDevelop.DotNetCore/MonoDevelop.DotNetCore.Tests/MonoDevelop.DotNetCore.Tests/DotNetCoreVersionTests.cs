@@ -300,6 +300,10 @@ namespace MonoDevelop.DotNetCore.Tests
 		[TestCase ("3.0.100-preview-010184", false)]
 		[TestCase ("3.0.100-preview3-010431", true)]
 		[TestCase ("4.0.0-preview-0", false)]
+		[TestCase ("6.0.5", false)]
+		[TestCase ("6.0.6", true)]
+		[TestCase ("7.0.100", true)]
+		[TestCase ("11.0.101", true)]
 		public void CheckSupportedSdkVersion (string version, bool isSupported)
 		{
 			if (!DotNetCoreVersion.TryParse (version, out var dotnetCoreVersion))
