@@ -210,7 +210,7 @@ namespace MonoDevelop.Components.Commands
 					label.Show ();
 					
 					((Gtk.Box) child).PackStart (label, false, true, 0);
-					((Gtk.Box) child).PackStart (accel_label, false, true, 0);
+					((Gtk.Box) child).PackStart (accel_label, true, true, 0);
 					child.Show ();
 					
 					this.Remove (Child);
@@ -241,7 +241,8 @@ namespace MonoDevelop.Components.Commands
 				this.Visible = cmdInfo.Visible && (disabledVisible || cmdInfo.Enabled);
 				
 				if (!cmdInfo.Icon.IsNull && cmdInfo.Icon != lastIcon) {
-					Image = new ImageView (cmdInfo.Icon, Gtk.IconSize.Menu);
+					Image = new Gtk.Image (MonoDevelop.Ide.ImageService.GetIcon (cmdInfo.Icon, Gtk.IconSize.Menu).ToPixbuf ());
+					AlwaysShowImage = true;
 					lastIcon = cmdInfo.Icon;
 				}
 				

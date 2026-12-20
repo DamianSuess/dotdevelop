@@ -21,3 +21,31 @@
 @define-color md_combo_border #555;
 @define-color md_search_border #777;
 @define-color md_placeholder #aaa;
+
+/* GTK creates popup menus in separate windows outside the toolbar and dialog. */
+menu, .menu, menu menuitem, combobox popover, popover.background,
+window.popup, window.popup .view, window.popup treeview.view {
+  background-image: none;
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  text-shadow: none;
+}
+menu menuitem label, menu menuitem arrow, menu menuitem accelerator,
+menubar > menuitem > label, combobox cellview { color: inherit; }
+menu menuitem:hover, menu menuitem:checked:hover, menubar > menuitem:hover,
+window.popup .view:selected, window.popup treeview.view:selected,
+combobox popover modelbutton:hover {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+menu menuitem:disabled, menu menuitem:disabled label { color: @md_dim; }
+menu separator { background-color: @md_border; }
+scrollbar, scrollbar trough, scrollbar button {
+  background-image: none;
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+scrollbar slider { background-color: @md_border; }
+scrollbar slider:hover { background-color: @md_dim; }
+scrolledwindow.frame { border-color: @md_border; }
+menu menuitem { padding-right: 8px; }

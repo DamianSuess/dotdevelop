@@ -90,6 +90,7 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 
 		public OptionsDialog (MonoDevelop.Components.Window parentWindow, object dataObject, string extensionPath, bool removeEmptySections)
 		{
+			StyleContext.AddClass ("md-options");
 			buttonCancel = new Gtk.Button (Gtk.Stock.Cancel);
 			buttonCancel.Accessible.Name = "Dialogs.Options.Cancel";
 			buttonCancel.Accessible.Description = GettextCatalog.GetString ("Close the options dialog and discard any changes");
@@ -111,7 +112,8 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			sw.Accessible.SetShouldIgnore (true);
 			sw.Add (tree);
 			// Expanding categories must not change the space available to the page.
-			sw.WidthRequest = 220;
+			sw.WidthRequest = 217;
+			tree.LevelIndentation = 4;
 			sw.OverlayScrolling = false;
 			sw.HscrollbarPolicy = PolicyType.Automatic;
 			sw.VscrollbarPolicy = PolicyType.Automatic;

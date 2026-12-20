@@ -117,8 +117,11 @@ namespace MonoDevelop.Ide.WelcomePage
 			var rect = new Cairo.Rectangle (size + 0.5, size + 0.5, AllocatedWidth - 2 * size - 1, AllocatedHeight - 2 * size - 1);
 			var shadow = CairoExtensions.ParseColor (Styles.WelcomeScreen.Pad.ShadowColor);
 			ctx.Save ();
+			ctx.LineWidth = 1;
+			const int inset = 2;
 			for (int n = 0; n < size; n++) {
-				var sr = new Cairo.Rectangle (rect.X - n, rect.Y + Styles.WelcomeScreen.Pad.ShadowVerticalOffset - n, rect.Width + 2 * n, rect.Height + 2 * n);
+				var offset = inset - n - 1;
+				var sr = new Cairo.Rectangle (rect.X + offset, rect.Y + Styles.WelcomeScreen.Pad.ShadowVerticalOffset + offset, rect.Width - 2 * offset, rect.Height - 2 * offset);
 				ctx.RoundedRectangle (sr.X, sr.Y, sr.Width, sr.Height, 4);
 				shadow.A = Styles.WelcomeScreen.Pad.ShadowOpacity * (size - n) / size;
 				ctx.SetSourceColor (shadow);

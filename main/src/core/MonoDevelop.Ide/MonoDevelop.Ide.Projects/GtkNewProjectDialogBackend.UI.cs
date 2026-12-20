@@ -198,7 +198,16 @@ namespace MonoDevelop.Ide.Projects
 			templateVBox.Visible = false;
 			templateVBox.BorderWidth = 20;
 			templateVBox.Spacing = 10;
-			templateEventBox.Add (templateVBox);
+			// A wrapped description can request a different height when this page is
+			// reattached. Keep the preview scrollable within the wizard's allocation.
+			var preview = new ScrolledWindow {
+				ShadowType = ShadowType.None,
+				HscrollbarPolicy = PolicyType.Never,
+				VscrollbarPolicy = PolicyType.Automatic
+			};
+			preview.AddWithViewport (templateVBox);
+			((Viewport)preview.Child).ShadowType = ShadowType.None;
+			templateEventBox.Add (preview);
 
 			// Template large image.
 			templateImage = new ImageView ();
@@ -250,6 +259,7 @@ namespace MonoDevelop.Ide.Projects
 			var bottomHBox = new HBox ();
 			bottomHBox.Accessible.SetShouldIgnore (true);
 			bottomHBox.Name = "bottomHBox";
+			bottomHBox.HeightRequest = 65;
 			ContentArea.PackStart (bottomHBox, false, false, 0);
 
 			// Cancel button - bottom left.

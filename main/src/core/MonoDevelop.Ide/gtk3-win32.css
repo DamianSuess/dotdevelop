@@ -52,7 +52,7 @@ notebook > stack { background-color: @theme_base_color; }
 tooltip { background-color: @md_tip_bg; }
 tooltip label { color: @md_tip_fg; }
 #wizard_dialog { -GtkDialog-content-area-border: 0; }
-#topBannerLabel { font-size: 233%; font-weight: bold; color: @md_banner; }
+#topBannerLabel { font-size: 29px; font-weight: bold; color: @md_banner; }
 #templateCategoriesTreeView { background-color: @md_categories; }
 #templatesTreeView { background-color: @md_templates; }
 #templateCategoriesTreeView:selected, #templatesTreeView:selected {
@@ -108,3 +108,35 @@ entry.md-search-input, entry.md-search-input:focus {
 }
 entry.md-search-input placeholder { color: @md_placeholder; }
 .md-main-toolbar entry.md-search-input { font-size: 11px; }
+
+.md-options .dialog-action-area { padding: 9px; }
+.md-options #accelEntry { padding: 3px 5px; }
+.md-options #keyTreeView header button {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+  min-height: 21px;
+  border-width: 0 1px 1px 0;
+}
+.md-options #schemeCombo, .md-options #comboLanguage, .md-options #comboTheme {
+  margin: 4px 0;
+}
+.md-options #schemeCombo button.combo, .md-options #comboLanguage button.combo, .md-options #comboTheme button.combo {
+  padding: 1px 6px 1px 3px;
+}
+.md-options #comboLanguage, .md-options #comboTheme { min-width: 137px; }
+.md-options #schemeCombo { min-width: 132px; }
+.md-options #keyTreeView header button label { font-weight: normal; }
+.md-options #searchEntry { margin-top: 2px; margin-bottom: 4px; }
+#wizard_dialog #bottomHBox button, .md-options button.text-button {
+  min-height: 15px;
+  padding: 3px;
+}
+#wizard_dialog #bottomHBox button:disabled { background-color: @theme_bg_color; }
+#wizard_dialog #projectNameTextBox, #wizard_dialog #solutionNameTextBox {
+  margin: 1px 2px 1px 3px;
+}
+#wizard_dialog #locationTextBox { margin: 3px 2px 3px 3px; }
+#wizard_dialog #createProjectWithinSolutionDirectoryCheckBox,
+#wizard_dialog #useGitCheckBox, #wizard_dialog #createGitIgnoreFileCheckBox {
+  margin: 1px 0 1px 3px;
+}
