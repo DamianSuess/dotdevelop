@@ -74,14 +74,14 @@ sudo apt install -y cmake clang
 Build DotDevelop
 
 ```bash
-git clone -b main https://github.com/dotdevelop/dotdevelop.git
-cd dotdevelop/
+git clone -b main https://github.com/SuessLabs/monodevelop-ng.git
+cd monodevelop-ng/
 
 ./configure --profile=gnome
 make
 ```
 
-Build NetCoreDbg, starting from the root of the `dotdevelop` folder.
+Build NetCoreDbg, starting from the root of the `monodevelop-ng` folder.
 
 ```bash
 # Build NetCoreDbg (starting from DotDevelop directory)
@@ -102,16 +102,18 @@ Launch DotDevelop, using one of the 2 options
 mono main/build/bin/MonoDevelop.exe
 ```
 
-## Building using Dotdevelop
-once you have a sucessfull build on Linux you can also start Dotdevelop for building Dotdevelop
+## Building
+
+Once you have a sucessfull build on Linux you can also start MonoDevelop-NG for building MonoDevelop-NG
+
 ```bash
-git clone -b main https://github.com/dotdevelop/dotdevelop.git
-cd dotdevelop/main
+git clone -b main https://github.com/SuessLabs/monodevelop-ng.git
+cd monodevelop-ng/main
 nuget restore
 ```
 
-open Main.sln from Dotdevelop
-select Mondevelop.Startup and DebugGnome!!
+1. Open `MonoDevelop.sln`
+2. Select `Mondevelop.Startup` and DebugGnome!!
 
 ### Verify .NET Core Debugger is attached
 
@@ -121,7 +123,7 @@ select Mondevelop.Startup and DebugGnome!!
 4. Click, OK and start debugging
 
 
-### Running DotDevelop with .NET6.0+ installed
+### Running MonoDevelop with .NET6.0+ installed
 
 With dotnet-sdk-6.0+ installed, the following error occurs:-
 
@@ -145,3 +147,4 @@ Take a look at [the CI manifest](https://github.com/dotdevelop/dotdevelop/blob/m
 * [NetCoreDbg - Readme.md](https://github.com/dotdevelop/netcoredbg/tree/dotdevelop#readme)
   * [Samsung NetCoreDbg](https://github.com/Samsung/netcoredbg)
 * [Issue #19 - Samsung.NetCoreDbg External Package](https://github.com/dotdevelop/dotdevelop/issues/47)
+

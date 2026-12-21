@@ -13,7 +13,7 @@ all: | strip-mnemonics update-locale post-strip-mnemonics
 update-locale: $(GMO_FILES)
 
 update-po:
-	$(MDTOOL_RUN) gettext-update --sort -f:$(top_srcdir)/Main.sln
+	$(MDTOOL_RUN) gettext-update --sort -f:$(top_srcdir)/MonoDevelop.sln
 
 $(GMO_FILES): $(LC_BUILD)/%/LC_MESSAGES/$(PACKAGE).mo: %.po
 	$(MKDIR_P) $(dir $@)

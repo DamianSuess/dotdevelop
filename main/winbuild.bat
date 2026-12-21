@@ -48,7 +48,7 @@ echo Using MSBuild: '%MSBUILD_EXE%'
 
 echo Restoring solution...
 
-"external\nuget-binary\NuGet.exe" restore Main.sln
+"external\nuget-binary\NuGet.exe" restore MonoDevelop.sln
 
 "%MSBUILD_EXE%" external\fsharpbinding\.paket\paket.targets /t:RestorePackages /p:PaketReferences="%~dp0external\fsharpbinding\MonoDevelop.FSharpBinding\paket.references"
 
@@ -57,7 +57,7 @@ set "PLATFORM=Any CPU"
 
 echo Building solution...
 
-"%MSBUILD_EXE%" Main.sln /bl:MonoDevelop.binlog /r /m "/p:Configuration=%CONFIG%" "/p:Platform=%PLATFORM%" %* || goto :error
+"%MSBUILD_EXE%" MonoDevelop.sln /bl:MonoDevelop.binlog /r /m "/p:Configuration=%CONFIG%" "/p:Platform=%PLATFORM%" %* || goto :error
 goto :eof
 
 :error
