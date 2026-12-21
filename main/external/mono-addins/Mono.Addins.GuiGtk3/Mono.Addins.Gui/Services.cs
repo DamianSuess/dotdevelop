@@ -60,7 +60,7 @@ namespace Mono.Addins.GuiGtk3
 		public static void ShowError (Exception ex, string message, Window parent, bool modal)
 		{
 			Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ErrorDialog.ui", null);
-			ErrorDialog dlg = new ErrorDialog (builder, builder.GetObject ("ErrorDialog").Handle);
+			ErrorDialog dlg = new ErrorDialog (builder, builder.GetRawOwnedObject ("ErrorDialog"));
 			
 			if (message == null) {
 				if (ex != null)

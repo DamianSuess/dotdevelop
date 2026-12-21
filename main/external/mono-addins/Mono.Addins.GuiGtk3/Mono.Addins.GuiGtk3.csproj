@@ -20,7 +20,8 @@
     <PackageReference Include="GtkSharp" Version="3.24.24.95" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="icons\**\*.png" LinkBase="icons" />
+    <EmbeddedResource Include="icons\**\*.png" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="interfaces\*.ui.xml" LogicalName="$(RootNamespace).interfaces.%(Filename)" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Mono.Addins.Setup\Mono.Addins.Setup.csproj" />

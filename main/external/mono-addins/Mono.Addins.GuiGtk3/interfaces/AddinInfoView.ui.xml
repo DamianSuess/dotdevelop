@@ -5,7 +5,6 @@
   <object class="GtkBox" id="AddinInfoView">
     <property name="can_focus">False</property>
             <property name="expand">False</property>
-            <property name="fill">True</property>
     <child>
       <object class="GtkEventBox" id="ebox">
         <property name="can_focus">False</property>
@@ -24,7 +23,7 @@
                     <child>
                       <object class="GtkImage" id="imageHeader">
                         <property name="can_focus">False</property>
-                        <property name="pixbuf">stock:gtk-dialog-warning Menu</property>
+                        <property name="icon_name">dialog-warning</property>
             			<property name="height_request">32</property>
                       </object>
                       <packing>

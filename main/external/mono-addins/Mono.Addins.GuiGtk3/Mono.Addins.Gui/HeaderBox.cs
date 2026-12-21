@@ -97,38 +97,20 @@ namespace Mono.Addins.GuiGtk3
 			child = widget;
 		}
 
-//		protected override void OnSizeRequested (ref Requisition requisition)
-//		{
-//			if (child != null) {
-//				requisition = child.SizeRequest ();
-//				requisition.Width += leftMargin + rightMargin + leftPadding + rightPadding;
-//				requisition.Height += topMargin + bottomMargin + topPadding + bottomPadding;
-//			} else {
-//				requisition.Width = 0;
-//				requisition.Height = 0;
-//			}
-//		}
-
-		public new void GetPreferredWidth (out int width) 
+		protected override void OnGetPreferredWidth (out int minimum, out int natural)
 		{
-			if (child != null) {
-				Requisition req = child.SizeRequest ();
-				req.Width += leftMargin + rightMargin + leftPadding + rightPadding;
-				width = req.Width;
-			} else {
-				width = 0;
-			}
+			base.OnGetPreferredWidth (out minimum, out natural);
+			int padding = leftMargin + rightMargin + leftPadding + rightPadding;
+			minimum += padding;
+			natural += padding;
 		}
 
-		public new void GetPreferredHeight (out int height) 
+		protected override void OnGetPreferredHeight (out int minimum, out int natural)
 		{
-			if (child != null) {
-				Requisition req = child.SizeRequest ();
-				req.Height += topMargin + bottomMargin + topPadding + bottomPadding;
-				height = req.Height;
-			} else {
-				height = 0;
-			}
+			base.OnGetPreferredHeight (out minimum, out natural);
+			int padding = topMargin + bottomMargin + topPadding + bottomPadding;
+			minimum += padding;
+			natural += padding;
 		}
 
 		protected override void OnSizeAllocated (Gdk.Rectangle allocation)

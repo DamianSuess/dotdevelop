@@ -55,10 +55,7 @@ namespace Mono.Addins.GuiGtk3
 		[UI] Label labelHeader;
 		[UI] Image imageHeader;
 		[UI] Label labelVersion;
-		[UI] EventBox ebox;
-		[UI] EventBox ebox2;
 		[UI] Box vboxDesc;
-		[UI] ScrolledWindow scrolledwindow;
 
 		List<AddinRepositoryEntry> selectedEntry = new List<AddinRepositoryEntry> ();
 		List<Addin> selectedAddin = new List<Addin> ();
@@ -348,8 +345,6 @@ namespace Mono.Addins.GuiGtk3
 					labelVersion.WidthRequest = titleWidth;
 				}
 				
-				if (IsRealized)
-					SetComponentsBg ();
 			}
 		}
 		
@@ -389,27 +384,6 @@ namespace Mono.Addins.GuiGtk3
 		{
 			if (UninstallClicked != null)
 				UninstallClicked (this, e);
-		}
-		
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
-			HslColor gcol = ebox.Style.Background (Gtk.StateType.Normal);
-			gcol.L -= 0.03;
-			ebox.ModifyBg (Gtk.StateType.Normal, gcol);
-			ebox2.ModifyBg (Gtk.StateType.Normal, gcol);
-			scrolledwindow.ModifyBg (Gtk.StateType.Normal, gcol);
-			SetComponentsBg ();
-		}
-		
-		void SetComponentsBg ()
-		{
-			HslColor gcol = ebox.Style.Background (Gtk.StateType.Normal);
-			//gcol.L -= 0.03;
-			if (titleIcon != null)
-				titleIcon.ModifyBg (Gtk.StateType.Normal, gcol);
-			foreach (var i in previewImages)
-				i.ModifyBg (Gtk.StateType.Normal, gcol);
 		}
 		
 		protected virtual void OnUrlButtonClicked (object sender, System.EventArgs e)

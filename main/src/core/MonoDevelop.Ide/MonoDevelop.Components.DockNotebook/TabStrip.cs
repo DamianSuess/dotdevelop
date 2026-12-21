@@ -84,7 +84,8 @@ namespace MonoDevelop.Components.DockNotebook
 		static readonly Xwt.WidgetSpacing TabActivePadding;
 		static readonly int LeftBarPadding = 44;
 		static readonly int RightBarPadding = 22;
-		static readonly int VerticalTextSize = 11;
+		const int VerticalTextSize = 11;
+		const double WindowsCaptionSize = VerticalTextSize + 0.75;
 		const int TabSpacing = 0;
 		const int LeanWidth = 12;
 		const double CloseButtonMarginRight = 1;
@@ -1240,6 +1241,13 @@ namespace MonoDevelop.Components.DockNotebook
 			var baseline = la.GetLine (0).Layout.GetPixelBaseline ();
 			double ty = tabBounds.Height - bottomPadding - baseline;
 
+			if (Core.Platform.IsWindows) {
+				// Keep GTK2's 11px glyph height without changing horizontal advances.
+				ctx.Save ();
+				ctx.Translate (0, ty + baseline);
+				ctx.Scale (1, VerticalTextSize / WindowsCaptionSize);
+				ctx.Translate (0, -ty - baseline);
+			}
 			ctx.MoveTo (tx, ty);
 			if (MonoDevelop.Core.Platform.IsLinux) {
 				// This is a work around for a linux specific problem.
@@ -1262,7 +1270,9 @@ namespace MonoDevelop.Components.DockNotebook
 					Pango.CairoHelper.ShowLayout (ctx, la.GetLine (0).Layout);
 				}
 			}
-            la.Dispose ();
+			if (Core.Platform.IsWindows)
+				ctx.Restore ();
+			la.Dispose ();
 		}
 
 		const double DefaultGradientWidth = 10;
@@ -1287,12 +1297,16 @@ namespace MonoDevelop.Components.DockNotebook
 		Pango.Layout CreateSizedLayout (bool active)
 		{
 			var la = new Pango.Layout (PangoContext);
-			var font = IdeServices.FontService.SansFont.Copy ();
-			if (!Core.Platform.IsWindows) {
-				font.Weight = Pango.Weight.Bold;
-				font.AbsoluteSize = Pango.Units.FromPixels (VerticalTextSize);
+			using (var font = IdeServices.FontService.SansFont.Copy ()) {
+				if (Core.Platform.IsWindows) {
+					// Match the advance widths of the GTK2 Windows caption font.
+					font.AbsoluteSize = WindowsCaptionSize * Pango.Scale.PangoScale;
+				} else {
+					font.Weight = Pango.Weight.Bold;
+					font.AbsoluteSize = Pango.Units.FromPixels (VerticalTextSize);
+				}
+				la.FontDescription = font;
 			}
-			la.FontDescription = font;
 
 			return la;
 		}
