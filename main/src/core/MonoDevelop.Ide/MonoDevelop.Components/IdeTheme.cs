@@ -100,12 +100,13 @@ namespace MonoDevelop.Components
 				AccessibilityEnabled = false;
 			}
 #endif
-			//HACK: we must initilize some Gtk rc before Gtk.Application is initialized on Mac/Windows
-			//      otherwise it will not be loaded correctly and theme switching won't work.
-			if (!Platform.IsLinux)
+			// GTK3 needs a display before reading preferences can initialize Styles.
+			if (Platform.IsMac)
 				UpdateGtkTheme ();
 
 			Gtk.Application.Init (BrandingService.ApplicationName, ref args);
+			if (Platform.IsWindows)
+				Gtk.Settings.Default.FontName = "Segoe UI 9";
 
 			// Reset our environment after initialization on Mac
 			if (Platform.IsMac) {
@@ -150,12 +151,31 @@ namespace MonoDevelop.Components
 			} else
 				DefaultTheme = "Light";
 
-			// HACK: on Windows we have to load the theme twice on startup. During the first run we
-			//       set the environment variables from InitializeGtk() and after Gtk initialization
-			//       we set the active theme from here. Otherwise Gtk will preload the default theme with
-			//       the Wimp engine, which can break our own configs.
 			if (Platform.IsWindows)
 				UpdateGtkTheme ();
+		}
+
+		static Gtk.CssProvider windowsTheme;
+
+		static string ReadCss (string name)
+		{
+			using (var stream = typeof (IdeTheme).Assembly.GetManifestResourceStream (name))
+			using (var reader = new StreamReader (stream))
+				return reader.ReadToEnd ();
+		}
+
+		static void ApplyWindowsTheme (bool dark)
+		{
+			Gtk.Settings.Default.ApplicationPreferDarkTheme = dark;
+			var provider = new Gtk.CssProvider ();
+			provider.LoadFromData (ReadCss (dark ? "gtk3-win32-dark.css" : "gtk3-win32-light.css") + ReadCss ("gtk3-win32.css"));
+			if (windowsTheme != null) {
+				Gtk.StyleContext.RemoveProviderForScreen (Gdk.Screen.Default, windowsTheme);
+				windowsTheme.Dispose ();
+			}
+			windowsTheme = provider;
+			// Below widget-specific application styles, above the GTK system theme.
+			Gtk.StyleContext.AddProviderForScreen (Gdk.Screen.Default, provider, 599);
 		}
 
 		internal static void UpdateGtkTheme ()
@@ -169,6 +189,11 @@ namespace MonoDevelop.Components
 				UserInterfaceTheme = IdeApp.Preferences.UserInterfaceThemeName == "Dark" ? Theme.Dark : Theme.Light;
 				if (current_theme != UserInterfaceTheme.ToString ()) // Only theme names allowed on Win/Mac
 					current_theme = UserInterfaceTheme.ToString ();
+			}
+
+			if (Platform.IsWindows) {
+				ApplyWindowsTheme (UserInterfaceTheme == Theme.Dark);
+				return;
 			}
 
 			var use_bundled_theme = false;
@@ -258,8 +283,8 @@ namespace MonoDevelop.Components
 		{
 			if (Platform.IsLinux) {
 				var defaultStyle = Gtk.Rc.GetStyle (IdeApp.Workbench.RootWindow);
-				var bgColor = defaultStyle.Background (Gtk.StateType.Normal);
-				UserInterfaceTheme = HslColor.Brightness (bgColor) < 0.5 ? Theme.Dark : Theme.Light;
+				//var bgColor = defaultStyle.Background (Gtk.StateType.Normal);
+				//UserInterfaceTheme = HslColor.Brightness (bgColor) < 0.5 ? Theme.Dark : Theme.Light;
 			}
 
 			if (UserInterfaceTheme == Theme.Dark)

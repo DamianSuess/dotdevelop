@@ -7,12 +7,12 @@ namespace MonoDevelop.Deployment.Gui
 		private global::Gtk.VBox vbox2;
 		private global::Gtk.Label label4;
 		private global::Gtk.Table table1;
-		private global::Gtk.ComboBox comboConfiguration;
-		private global::Gtk.ComboBox comboPlatform;
+		private global::Gtk.ComboBoxText comboConfiguration;
+		private global::Gtk.ComboBoxText comboPlatform;
 		private global::MonoDevelop.Components.FolderEntry folderEntry;
 		private global::Gtk.HBox hbox1;
 		private global::Gtk.Entry entryZip;
-		private global::Gtk.ComboBox comboZip;
+		private global::Gtk.ComboBoxText comboZip;
 		private global::Gtk.Label label1;
 		private global::Gtk.Label label2;
 		private global::Gtk.Label label3;
@@ -33,7 +33,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the archive file name and location:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the archive file name and location:");
 			this.vbox2.Add (this.label4);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label4]));
 			w1.Position = 0;
@@ -45,7 +45,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.table1.RowSpacing = ((uint)(6));
 			this.table1.ColumnSpacing = ((uint)(6));
 			// Container child table1.Gtk.Table+TableChild
-			this.comboConfiguration = global::Gtk.ComboBox.NewText ();
+			this.comboConfiguration = new global::Gtk.ComboBoxText ();
 			this.comboConfiguration.Name = "comboConfiguration";
 			this.table1.Add (this.comboConfiguration);
 			global::Gtk.Table.TableChild w2 = ((global::Gtk.Table.TableChild)(this.table1 [this.comboConfiguration]));
@@ -54,7 +54,7 @@ namespace MonoDevelop.Deployment.Gui
 			w2.XOptions = ((global::Gtk.AttachOptions)(4));
 			w2.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table1.Gtk.Table+TableChild
-			this.comboPlatform = global::Gtk.ComboBox.NewText ();
+			this.comboPlatform = new global::Gtk.ComboBoxText ();
 			this.comboPlatform.Name = "comboPlatform";
 			this.table1.Add (this.comboPlatform);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.table1 [this.comboPlatform]));
@@ -88,7 +88,7 @@ namespace MonoDevelop.Deployment.Gui
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.entryZip]));
 			w5.Position = 0;
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.comboZip = global::Gtk.ComboBox.NewText ();
+			this.comboZip = new global::Gtk.ComboBoxText ();
 			this.comboZip.Name = "comboZip";
 			this.hbox1.Add (this.comboZip);
 			global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.comboZip]));
@@ -106,7 +106,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Configuration:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Configuration:");
 			this.table1.Add (this.label1);
 			global::Gtk.Table.TableChild w8 = ((global::Gtk.Table.TableChild)(this.table1 [this.label1]));
 			w8.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -115,7 +115,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Target folder:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Target folder:");
 			this.table1.Add (this.label2);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.table1 [this.label2]));
 			w9.TopAttach = ((uint)(2));
@@ -126,7 +126,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("File:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("File:");
 			this.table1.Add (this.label3);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.table1 [this.label3]));
 			w10.TopAttach = ((uint)(3));
@@ -137,7 +137,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
 			this.label5.Xalign = 0F;
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("Target platform:");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Target platform:");
 			this.table1.Add (this.label5);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.table1 [this.label5]));
 			w11.TopAttach = ((uint)(1));

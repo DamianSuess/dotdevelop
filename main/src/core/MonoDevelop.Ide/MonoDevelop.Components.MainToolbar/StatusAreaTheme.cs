@@ -333,8 +333,10 @@ namespace MonoDevelop.Components.MainToolbar
 				pl.SetMarkup (text);
 			else
 				pl.SetText (text);
-			pl.FontDescription = Styles.StatusFont;
-			pl.FontDescription.AbsoluteSize = Pango.Units.FromPixels (Styles.StatusFontPixelHeight);
+			using (var font = Styles.StatusFont.Copy ()) {
+				font.AbsoluteSize = Pango.Units.FromPixels (Styles.StatusFontPixelHeight);
+				pl.FontDescription = font;
+			}
 			pl.Ellipsize = Pango.EllipsizeMode.End;
 			pl.Width = Pango.Units.FromPixels(width);
 

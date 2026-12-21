@@ -3,17 +3,17 @@
 <interface>
   <!-- interface-requires gtk+ 3.0 -->
   <object class="GtkBox" id="AddinInfoView">
+    <property name="name">addin-details</property>
     <property name="can_focus">False</property>
             <property name="expand">False</property>
-            <property name="fill">True</property>
     <child>
       <object class="GtkEventBox" id="ebox">
         <property name="can_focus">False</property>
         <child>
           <object class="GtkBox" id="vbox6">
+            <property name="width_request">288</property>
             <property name="can_focus">False</property>
             <property name="orientation">vertical</property>
-            <property name="width_request">320</property>
             <child>
               <object class="GtkEventBox" id="boxHeader">
                 <property name="can_focus">False</property>
@@ -24,7 +24,7 @@
                     <child>
                       <object class="GtkImage" id="imageHeader">
                         <property name="can_focus">False</property>
-                        <property name="pixbuf">stock:gtk-dialog-warning Menu</property>
+                        <property name="icon_name">dialog-warning</property>
             			<property name="height_request">32</property>
                       </object>
                       <packing>
@@ -132,8 +132,7 @@
                 <child>
                   <object class="GtkScrolledWindow" id="scrolledwindow">
                     <property name="can_focus">True</property>
-                    <property name="hscrollbar_policy">always</property>
-                    <property name="height_request">250</property>
+                    <property name="hscrollbar_policy">never</property>
                     <child>
                       <object class="GtkViewport" id="GtkViewport">
                         <property name="can_focus">False</property>
@@ -201,14 +200,14 @@
                     </child>
                   </object>
                   <packing>
-                    <property name="expand">False</property>
+                    <property name="expand">True</property>
                     <property name="fill">True</property>
                     <property name="position">1</property>
                   </packing>
                 </child>
               </object>
               <packing>
-                <property name="expand">False</property>
+                <property name="expand">True</property>
                 <property name="fill">True</property>
                 <property name="position">1</property>
               </packing>
@@ -228,7 +227,7 @@
                         <property name="use_underline">True</property>
                       </object>
                       <packing>
-                        <property name="expand">True</property>
+                        <property name="expand">False</property>
                         <property name="fill">False</property>
                         <property name="position">0</property>
                       </packing>
@@ -241,7 +240,7 @@
                         <property name="use_underline">True</property>
                       </object>
                       <packing>
-                        <property name="expand">True</property>
+                        <property name="expand">False</property>
                         <property name="fill">False</property>
                         <property name="position">1</property>
                       </packing>
@@ -254,7 +253,7 @@
                         <property name="use_underline">True</property>
                       </object>
                       <packing>
-                        <property name="expand">True</property>
+                        <property name="expand">False</property>
                         <property name="fill">False</property>
                         <property name="position">2</property>
                       </packing>
@@ -267,7 +266,7 @@
                         <property name="use_underline">True</property>
                       </object>
                       <packing>
-                        <property name="expand">True</property>
+                        <property name="expand">False</property>
                         <property name="fill">False</property>
                         <property name="position">3</property>
                       </packing>

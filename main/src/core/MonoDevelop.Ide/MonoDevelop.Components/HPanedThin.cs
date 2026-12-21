@@ -81,20 +81,20 @@ namespace MonoDevelop.Components
 				callback (handle);
 		}
 
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-		{
-			base.OnExposeEvent (evnt);
-
-			if (Child1 != null && Child1.Visible && Child2 != null && Child2.Visible) {
-				var gc = new Gdk.GC (evnt.Window);
-				gc.RgbFgColor = Styles.ThinSplitterColor.ToGdkColor ();
-				var x = Child1.Allocation.X + Child1.Allocation.Width;
-				evnt.Window.DrawLine (gc, x, Allocation.Y, x, Allocation.Y + Allocation.Height);
-				gc.Dispose ();
-			}
-
-			return true;
-		}
+//		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+//		{
+//			base.OnExposeEvent (evnt);
+//
+//			if (Child1 != null && Child1.Visible && Child2 != null && Child2.Visible) {
+//				var gc = new Gdk.GC (evnt.Window);
+//				gc.RgbFgColor = Styles.ThinSplitterColor.ToGdkColor ();
+//				var x = Child1.Allocation.X + Child1.Allocation.Width;
+//				evnt.Window.DrawLine (gc, x, Allocation.Y, x, Allocation.Y + Allocation.Height);
+//				gc.Dispose ();
+//			}
+//
+//			return true;
+//		}
 	}
 
 	abstract class CustomPanedHandle : Gtk.EventBox
@@ -110,24 +110,24 @@ namespace MonoDevelop.Components
 		protected CustomPanedHandle (Gtk.Paned parent)
 		{
 			ParentPaned = parent;
-			ParentPaned.SizeRequested += HandleSizeRequested;
+			//ParentPaned.SizeRequested += HandleSizeRequested;
 			ParentPaned.SizeAllocated += HandleSizeAllocated;
 			Parent = parent;
 		}
 
-		protected virtual void OnParentSizeRequested (Gtk.SizeRequestedArgs args)
-		{
-			SizeRequest ();
-		}
+		// protected virtual void OnParentSizeRequested (Gtk.SizeRequestedArgs args)
+		// {
+		// 	SizeRequest ();
+		// }
 
 		protected virtual void OnParentSizeAllocated (Gtk.SizeAllocatedArgs args)
 		{
 		}
 
-		void HandleSizeRequested (object o, Gtk.SizeRequestedArgs args)
-		{
-			OnParentSizeRequested (args);
-		}
+		// void HandleSizeRequested (object o, Gtk.SizeRequestedArgs args)
+		// {
+		// 	OnParentSizeRequested (args);
+		// }
 
 		void HandleSizeAllocated (object o, Gtk.SizeAllocatedArgs args)
 		{
@@ -137,7 +137,7 @@ namespace MonoDevelop.Components
 		protected override void OnDestroyed ()
 		{
             if (ParentPaned != null) {
-				ParentPaned.SizeRequested -= HandleSizeRequested;
+				//ParentPaned.SizeRequested -= HandleSizeRequested;
 				ParentPaned.SizeAllocated -= HandleSizeAllocated;
 				ParentPaned = null;
 			}
@@ -292,10 +292,10 @@ namespace MonoDevelop.Components
 			HandleWidget = null;
 		}
 
-		void HandleSizeRequested (object o, Gtk.SizeRequestedArgs args)
-		{
-			SizeRequest ();
-		}
+		// void HandleSizeRequested (object o, Gtk.SizeRequestedArgs args)
+		// {
+		// 	SizeRequest ();
+		// }
 
 		protected override void OnParentSizeAllocated (Gtk.SizeAllocatedArgs args)
 		{

@@ -83,10 +83,9 @@ namespace MonoDevelop.Debugger
 
 		public DebugValueWindow (Gtk.Window transientFor, PinnedWatchLocation location, StackFrame frame, ObjectValue value, PinnedWatch watch) : base (Gtk.WindowType.Toplevel)
 		{
-			TypeHint = WindowTypeHint.PopupMenu;
-			AllowShrink = false;
-			AllowGrow = false;
-			Decorated = false;
+			this.TypeHint = WindowTypeHint.PopupMenu;
+			this.Resizable = false;
+			this.Decorated = false;
 
 			TransientFor = transientFor;
 			// Avoid getting the focus when the window is shown. We'll get it when the mouse enters the window

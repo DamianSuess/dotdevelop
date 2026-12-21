@@ -340,28 +340,26 @@ namespace MonoDevelop.Ide.Gui
 
 		internal static void LoadStyle ()
 		{
-			Gtk.Style defaultStyle;
-			Gtk.Widget styledWidget;
-			if (IdeApp.Workbench == null || IdeApp.Workbench.RootWindow == null) {
-				styledWidget = new Gtk.Label (String.Empty);
-				defaultStyle = styledWidget.Style;
-			} else {
-				styledWidget = IdeApp.Workbench.RootWindow;
-				defaultStyle = Gtk.Rc.GetStyle (styledWidget);
+			// Use the same named colors as the native widgets, including before the workbench exists.
+			using (var sample = new Gtk.Label ()) {
+				var context = sample.StyleContext;
+				Color Lookup (string name, Color fallback)
+				{
+					if (!context.LookupColor (name, out var color))
+						return fallback;
+					return new Color (color.Red, color.Green, color.Blue, color.Alpha);
+				}
+
+				BackgroundColor = Lookup ("theme_bg_color", Color.FromName ("#f5f5f5"));
+				BaseBackgroundColor = Lookup ("theme_base_color", Colors.White);
+				BaseForegroundColor = Lookup ("theme_text_color", Colors.Black);
+				BaseSelectionBackgroundColor = Lookup ("theme_selected_bg_color", Color.FromName ("#cce8ff"));
+				BaseSelectionTextColor = Lookup ("theme_selected_fg_color", BaseForegroundColor);
+				LinkForegroundColor = Lookup ("md_link", Colors.Blue);
 			}
 
-			BackgroundColor = defaultStyle.Background (Gtk.StateType.Normal).ToXwtColor ();	// must be the bg color from Gtkrc
-			BaseBackgroundColor = defaultStyle.Base (Gtk.StateType.Normal).ToXwtColor ();	// must be the base color from Gtkrc
-			BaseForegroundColor = defaultStyle.Foreground (Gtk.StateType.Normal).ToXwtColor ();	// must be the text color from Gtkrc
-			BaseSelectionBackgroundColor = defaultStyle.Base (Gtk.StateType.Selected).ToXwtColor ();
-			BaseSelectionTextColor = defaultStyle.Text (Gtk.StateType.Selected).ToXwtColor ();
-
-			LinkForegroundColor = ((Gdk.Color)styledWidget.StyleGetProperty ("link-color")).ToXwtColor ();
-			if (LinkForegroundColor == Colors.Black) // the style returs black when not initialized
-				LinkForegroundColor = Colors.Blue;   // set the link color to generic blue until initialization is finished
-
-			DefaultFont = defaultStyle.FontDescription.Copy ();
-			DefaultFontName = DefaultFont.ToString ();
+			DefaultFontName = Gtk.Settings.Default.FontName ?? "Sans 9";
+			DefaultFont = Pango.FontDescription.FromString (DefaultFontName);
 
 			if (IdeApp.Preferences == null || IdeApp.Preferences.UserInterfaceTheme == Theme.Light)
 				LoadLightStyle ();

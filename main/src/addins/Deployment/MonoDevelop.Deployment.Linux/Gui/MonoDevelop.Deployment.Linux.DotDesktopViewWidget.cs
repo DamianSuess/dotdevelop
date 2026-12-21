@@ -9,11 +9,11 @@ namespace MonoDevelop.Deployment.Linux
 		private global::Gtk.VBox vbox4;
 		private global::Gtk.HBox hbox2;
 		private global::Gtk.Label label9;
-		private global::Gtk.ComboBox comboType;
+		private global::Gtk.ComboBoxText comboType;
 		private global::Gtk.HSeparator hseparator4;
 		private global::Gtk.HBox hbox3;
 		private global::Gtk.Label label1;
-		private global::Gtk.ComboBox comboLocales;
+		private global::Gtk.ComboBoxText comboLocales;
 		private global::Gtk.Button buttonNewLocale;
 		private global::Gtk.Table table6;
 		private global::Gtk.Entry entryComment;
@@ -108,17 +108,17 @@ namespace MonoDevelop.Deployment.Linux
 			this.label9 = new global::Gtk.Label ();
 			this.label9.Name = "label9";
 			this.label9.Xalign = 0F;
-			this.label9.LabelProp = global::Mono.Unix.Catalog.GetString ("Desktop Entry Type:");
+			this.label9.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Desktop Entry Type:");
 			this.hbox2.Add (this.label9);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox2 [this.label9]));
 			w2.Position = 0;
 			w2.Expand = false;
 			w2.Fill = false;
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.comboType = global::Gtk.ComboBox.NewText ();
-			this.comboType.AppendText (global::Mono.Unix.Catalog.GetString ("Application"));
-			this.comboType.AppendText (global::Mono.Unix.Catalog.GetString ("Link"));
-			this.comboType.AppendText (global::Mono.Unix.Catalog.GetString ("Directory"));
+			this.comboType = new global::Gtk.ComboBoxText ();
+			this.comboType.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Application"));
+			this.comboType.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Link"));
+			this.comboType.AppendText (global::MonoDevelop.Core.GettextCatalog.GetString ("Directory"));
 			this.comboType.Name = "comboType";
 			this.comboType.Active = 0;
 			this.hbox2.Add (this.comboType);
@@ -147,14 +147,14 @@ namespace MonoDevelop.Deployment.Linux
 			// Container child hbox3.Gtk.Box+BoxChild
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Show strings for locale:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Show strings for locale:");
 			this.hbox3.Add (this.label1);
 			global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.hbox3 [this.label1]));
 			w6.Position = 0;
 			w6.Expand = false;
 			w6.Fill = false;
 			// Container child hbox3.Gtk.Box+BoxChild
-			this.comboLocales = global::Gtk.ComboBox.NewText ();
+			this.comboLocales = new global::Gtk.ComboBoxText ();
 			this.comboLocales.Name = "comboLocales";
 			this.hbox3.Add (this.comboLocales);
 			global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(this.hbox3 [this.comboLocales]));
@@ -165,7 +165,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.buttonNewLocale = new global::Gtk.Button ();
 			this.buttonNewLocale.CanFocus = true;
 			this.buttonNewLocale.Name = "buttonNewLocale";
-			this.buttonNewLocale.Label = global::Mono.Unix.Catalog.GetString ("New locale...");
+			this.buttonNewLocale.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("New locale...");
 			this.hbox3.Add (this.buttonNewLocale);
 			global::Gtk.Box.BoxChild w8 = ((global::Gtk.Box.BoxChild)(this.hbox3 [this.buttonNewLocale]));
 			w8.Position = 2;
@@ -237,7 +237,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label10 = new global::Gtk.Label ();
 			this.label10.Name = "label10";
 			this.label10.Xalign = 0F;
-			this.label10.LabelProp = global::Mono.Unix.Catalog.GetString ("Icon:");
+			this.label10.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Icon:");
 			this.table6.Add (this.label10);
 			global::Gtk.Table.TableChild w14 = ((global::Gtk.Table.TableChild)(this.table6 [this.label10]));
 			w14.TopAttach = ((uint)(3));
@@ -248,7 +248,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label11 = new global::Gtk.Label ();
 			this.label11.Name = "label11";
 			this.label11.Xalign = 0F;
-			this.label11.LabelProp = global::Mono.Unix.Catalog.GetString ("Generic name:");
+			this.label11.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Generic name:");
 			this.table6.Add (this.label11);
 			global::Gtk.Table.TableChild w15 = ((global::Gtk.Table.TableChild)(this.table6 [this.label11]));
 			w15.TopAttach = ((uint)(1));
@@ -259,7 +259,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label13 = new global::Gtk.Label ();
 			this.label13.Name = "label13";
 			this.label13.Xalign = 0F;
-			this.label13.LabelProp = global::Mono.Unix.Catalog.GetString ("Comment:");
+			this.label13.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Comment:");
 			this.table6.Add (this.label13);
 			global::Gtk.Table.TableChild w16 = ((global::Gtk.Table.TableChild)(this.table6 [this.label13]));
 			w16.TopAttach = ((uint)(2));
@@ -270,7 +270,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label20 = new global::Gtk.Label ();
 			this.label20.Name = "label20";
 			this.label20.Xalign = 0F;
-			this.label20.LabelProp = global::Mono.Unix.Catalog.GetString ("Name:");
+			this.label20.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Name:");
 			this.table6.Add (this.label20);
 			global::Gtk.Table.TableChild w17 = ((global::Gtk.Table.TableChild)(this.table6 [this.label20]));
 			w17.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -297,7 +297,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.checkTerminal = new global::Gtk.CheckButton ();
 			this.checkTerminal.CanFocus = true;
 			this.checkTerminal.Name = "checkTerminal";
-			this.checkTerminal.Label = global::Mono.Unix.Catalog.GetString ("Run in terminal");
+			this.checkTerminal.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Run in terminal");
 			this.checkTerminal.DrawIndicator = true;
 			this.tableCommand.Add (this.checkTerminal);
 			global::Gtk.Table.TableChild w20 = ((global::Gtk.Table.TableChild)(this.tableCommand [this.checkTerminal]));
@@ -347,7 +347,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label14 = new global::Gtk.Label ();
 			this.label14.Name = "label14";
 			this.label14.Xalign = 0F;
-			this.label14.LabelProp = global::Mono.Unix.Catalog.GetString ("Command:");
+			this.label14.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Command:");
 			this.tableCommand.Add (this.label14);
 			global::Gtk.Table.TableChild w24 = ((global::Gtk.Table.TableChild)(this.tableCommand [this.label14]));
 			w24.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -356,7 +356,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label15 = new global::Gtk.Label ();
 			this.label15.Name = "label15";
 			this.label15.Xalign = 0F;
-			this.label15.LabelProp = global::Mono.Unix.Catalog.GetString ("Test exe:");
+			this.label15.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Test exe:");
 			this.tableCommand.Add (this.label15);
 			global::Gtk.Table.TableChild w25 = ((global::Gtk.Table.TableChild)(this.tableCommand [this.label15]));
 			w25.TopAttach = ((uint)(1));
@@ -367,7 +367,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label16 = new global::Gtk.Label ();
 			this.label16.Name = "label16";
 			this.label16.Xalign = 0F;
-			this.label16.LabelProp = global::Mono.Unix.Catalog.GetString ("Working path:");
+			this.label16.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Working path:");
 			this.tableCommand.Add (this.label16);
 			global::Gtk.Table.TableChild w26 = ((global::Gtk.Table.TableChild)(this.tableCommand [this.label16]));
 			w26.TopAttach = ((uint)(2));
@@ -387,7 +387,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label18 = new global::Gtk.Label ();
 			this.label18.Name = "label18";
 			this.label18.Xalign = 0F;
-			this.label18.LabelProp = global::Mono.Unix.Catalog.GetString ("Url:");
+			this.label18.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Url:");
 			this.boxUrl.Add (this.label18);
 			global::Gtk.Box.BoxChild w28 = ((global::Gtk.Box.BoxChild)(this.boxUrl [this.label18]));
 			w28.Position = 0;
@@ -413,7 +413,7 @@ namespace MonoDevelop.Deployment.Linux
 			// Notebook tab
 			this.label7 = new global::Gtk.Label ();
 			this.label7.Name = "label7";
-			this.label7.LabelProp = global::Mono.Unix.Catalog.GetString ("Header");
+			this.label7.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Header");
 			this.notebook.SetTabLabel (this.scrolledwindow1, this.label7);
 			this.label7.ShowAll ();
 			// Container child notebook.Gtk.Notebook+NotebookChild
@@ -425,7 +425,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.checkShowInMenu = new global::Gtk.CheckButton ();
 			this.checkShowInMenu.CanFocus = true;
 			this.checkShowInMenu.Name = "checkShowInMenu";
-			this.checkShowInMenu.Label = global::Mono.Unix.Catalog.GetString ("Show in desktop menu");
+			this.checkShowInMenu.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Show in desktop menu");
 			this.checkShowInMenu.DrawIndicator = true;
 			this.boxMenu.Add (this.checkShowInMenu);
 			global::Gtk.Box.BoxChild w34 = ((global::Gtk.Box.BoxChild)(this.boxMenu [this.checkShowInMenu]));
@@ -448,7 +448,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label17 = new global::Gtk.Label ();
 			this.label17.Name = "label17";
 			this.label17.Xalign = 0F;
-			this.label17.LabelProp = global::Mono.Unix.Catalog.GetString ("Menu categories:");
+			this.label17.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Menu categories:");
 			this.boxCategories.Add (this.label17);
 			global::Gtk.Box.BoxChild w36 = ((global::Gtk.Box.BoxChild)(this.boxCategories [this.label17]));
 			w36.Position = 0;
@@ -526,26 +526,26 @@ namespace MonoDevelop.Deployment.Linux
 			this.label3.CanFocus = true;
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the environments that should display this desktop entry:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the environments that should display this desktop entry:");
 			this.boxMenu.Add (this.label3);
 			global::Gtk.Box.BoxChild w45 = ((global::Gtk.Box.BoxChild)(this.boxMenu [this.label3]));
 			w45.Position = 3;
 			w45.Expand = false;
 			w45.Fill = false;
 			// Container child boxMenu.Gtk.Box+BoxChild
-			this.radioAlwaysShow = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Always show"));
+			this.radioAlwaysShow = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Always show"));
 			this.radioAlwaysShow.CanFocus = true;
 			this.radioAlwaysShow.Name = "radioAlwaysShow";
 			this.radioAlwaysShow.Active = true;
 			this.radioAlwaysShow.DrawIndicator = true;
-			this.radioAlwaysShow.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			this.radioAlwaysShow.Group = new Gtk.RadioButton [0];
 			this.boxMenu.Add (this.radioAlwaysShow);
 			global::Gtk.Box.BoxChild w46 = ((global::Gtk.Box.BoxChild)(this.boxMenu [this.radioAlwaysShow]));
 			w46.Position = 4;
 			w46.Expand = false;
 			w46.Fill = false;
 			// Container child boxMenu.Gtk.Box+BoxChild
-			this.radioOnlyShowIn = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Only show in the following environments:"));
+			this.radioOnlyShowIn = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Only show in the following environments:"));
 			this.radioOnlyShowIn.CanFocus = true;
 			this.radioOnlyShowIn.Name = "radioOnlyShowIn";
 			this.radioOnlyShowIn.DrawIndicator = true;
@@ -556,7 +556,7 @@ namespace MonoDevelop.Deployment.Linux
 			w47.Expand = false;
 			w47.Fill = false;
 			// Container child boxMenu.Gtk.Box+BoxChild
-			this.radioNotShowIn = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Not show in the following environments:"));
+			this.radioNotShowIn = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Not show in the following environments:"));
 			this.radioNotShowIn.CanFocus = true;
 			this.radioNotShowIn.Name = "radioNotShowIn";
 			this.radioNotShowIn.DrawIndicator = true;
@@ -591,7 +591,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label2 = new global::Gtk.Label ();
 			this.label2.CanFocus = true;
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Menu entry");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Menu entry");
 			this.notebook.SetTabLabel (this.boxMenu, this.label2);
 			this.label2.ShowAll ();
 			// Container child notebook.Gtk.Notebook+NotebookChild
@@ -608,7 +608,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("MIME types supported by this application:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("MIME types supported by this application:");
 			this.hbox1.Add (this.label4);
 			global::Gtk.Box.BoxChild w53 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label4]));
 			w53.Position = 0;
@@ -673,7 +673,7 @@ namespace MonoDevelop.Deployment.Linux
 			this.label8 = new global::Gtk.Label ();
 			this.label8.CanFocus = true;
 			this.label8.Name = "label8";
-			this.label8.LabelProp = global::Mono.Unix.Catalog.GetString ("Mime types");
+			this.label8.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Mime types");
 			this.notebook.SetTabLabel (this.tableMimeTypes, this.label8);
 			this.label8.ShowAll ();
 			// Container child notebook.Gtk.Notebook+NotebookChild
@@ -733,7 +733,7 @@ namespace MonoDevelop.Deployment.Linux
 			// Notebook tab
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("Other entries");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Other entries");
 			this.notebook.SetTabLabel (this.hbox4, this.label5);
 			this.label5.ShowAll ();
 			this.Add (this.notebook);

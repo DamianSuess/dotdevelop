@@ -57,10 +57,6 @@ namespace Mono.Addins.GuiGtk3
 			hbox.Add (box);
 			Add (hbox);
 			
-			ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
-			iconClean.ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
-			iconFind.ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
-			
 			iconClean.BorderWidth = 1;
 			iconClean.CanFocus = false;
 			iconFind.BorderWidth = 1;

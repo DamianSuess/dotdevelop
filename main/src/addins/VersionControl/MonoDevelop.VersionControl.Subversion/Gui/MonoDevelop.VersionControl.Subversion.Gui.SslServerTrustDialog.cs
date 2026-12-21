@@ -64,13 +64,13 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			// Widget MonoDevelop.VersionControl.Subversion.Gui.SslServerTrustDialog
 			this.Events = ((global::Gdk.EventMask)(256));
 			this.Name = "MonoDevelop.VersionControl.Subversion.Gui.SslServerTrustDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Repository Certified by an Unknown Authority");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Repository Certified by an Unknown Authority");
 			this.Modal = true;
 			// Internal child MonoDevelop.VersionControl.Subversion.Gui.SslServerTrustDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
-			w1.Events = ((global::Gdk.EventMask)(256));
-			w1.Name = "dialog_VBox";
-			w1.BorderWidth = ((uint)(2));
+			// global::Gtk.VBox w1 = this.VBox;
+			// w1.Events = ((global::Gdk.EventMask)(256));
+			// w1.Name = "dialog_VBox";
+			// w1.BorderWidth = ((uint)(2));
 			// Container child dialog_VBox.Gtk.Box+BoxChild
 			this.hbox1 = new global::Gtk.HBox ();
 			this.hbox1.Name = "hbox1";
@@ -103,7 +103,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Unable to verify the identity of host as a trusted site.");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Unable to verify the identity of host as a trusted site.");
 			this.vbox3.Add (this.label2);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.vbox3 [this.label2]));
 			w4.Position = 0;
@@ -113,7 +113,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.labelReason = new global::Gtk.Label ();
 			this.labelReason.Name = "labelReason";
 			this.labelReason.Xalign = 0F;
-			this.labelReason.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Reason</b>");
+			this.labelReason.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Reason</b>");
 			this.labelReason.UseMarkup = true;
 			this.vbox3.Add (this.labelReason);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.vbox3 [this.labelReason]));
@@ -137,7 +137,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Host name</b>:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Host name</b>:");
 			this.label3.UseMarkup = true;
 			this.table1.Add (this.label3);
 			global::Gtk.Table.TableChild w7 = ((global::Gtk.Table.TableChild)(this.table1 [this.label3]));
@@ -149,7 +149,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Issued by:</b>");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Issued by:</b>");
 			this.label4.UseMarkup = true;
 			this.table1.Add (this.label4);
 			global::Gtk.Table.TableChild w8 = ((global::Gtk.Table.TableChild)(this.table1 [this.label4]));
@@ -161,7 +161,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
 			this.label5.Xalign = 0F;
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Issued on:</b>");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Issued on:</b>");
 			this.label5.UseMarkup = true;
 			this.table1.Add (this.label5);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.table1 [this.label5]));
@@ -173,7 +173,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label6 = new global::Gtk.Label ();
 			this.label6.Name = "label6";
 			this.label6.Xalign = 0F;
-			this.label6.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Expires on:</b>");
+			this.label6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Expires on:</b>");
 			this.label6.UseMarkup = true;
 			this.table1.Add (this.label6);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.table1 [this.label6]));
@@ -185,7 +185,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label7 = new global::Gtk.Label ();
 			this.label7.Name = "label7";
 			this.label7.Xalign = 0F;
-			this.label7.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Fingerprint:</b>");
+			this.label7.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Fingerprint:</b>");
 			this.label7.UseMarkup = true;
 			this.table1.Add (this.label7);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.table1 [this.label7]));
@@ -197,7 +197,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label8 = new global::Gtk.Label ();
 			this.label8.Name = "label8";
 			this.label8.Xalign = 0F;
-			this.label8.LabelProp = global::Mono.Unix.Catalog.GetString ("<b>Auth. Realm:</b>");
+			this.label8.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<b>Auth. Realm:</b>");
 			this.label8.UseMarkup = true;
 			this.table1.Add (this.label8);
 			global::Gtk.Table.TableChild w12 = ((global::Gtk.Table.TableChild)(this.table1 [this.label8]));
@@ -290,27 +290,27 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.label15 = new global::Gtk.Label ();
 			this.label15.Name = "label15";
 			this.label15.Xalign = 0F;
-			this.label15.LabelProp = global::Mono.Unix.Catalog.GetString ("Do you want to accept the certificate and connect to the repository?");
+			this.label15.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Do you want to accept the certificate and connect to the repository?");
 			this.vbox3.Add (this.label15);
 			global::Gtk.Box.BoxChild w21 = ((global::Gtk.Box.BoxChild)(this.vbox3 [this.label15]));
 			w21.Position = 5;
 			w21.Expand = false;
 			w21.Fill = false;
 			// Container child vbox3.Gtk.Box+BoxChild
-			this.radioAccept = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Accept this certificate permanently"));
+			this.radioAccept = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Accept this certificate permanently"));
 			this.radioAccept.CanFocus = true;
 			this.radioAccept.Name = "radioAccept";
 			this.radioAccept.Active = true;
 			this.radioAccept.DrawIndicator = true;
 			this.radioAccept.UseUnderline = true;
-			this.radioAccept.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			//this.radioAccept.Group = new global::GLib.SList (global::System.IntPtr.Zero);
 			this.vbox3.Add (this.radioAccept);
 			global::Gtk.Box.BoxChild w22 = ((global::Gtk.Box.BoxChild)(this.vbox3 [this.radioAccept]));
 			w22.Position = 6;
 			w22.Expand = false;
 			w22.Fill = false;
 			// Container child vbox3.Gtk.Box+BoxChild
-			this.radioAcceptSession = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Accept this certificate temporarily for this session"));
+			this.radioAcceptSession = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Accept this certificate temporarily for this session"));
 			this.radioAcceptSession.CanFocus = true;
 			this.radioAcceptSession.Name = "radioAcceptSession";
 			this.radioAcceptSession.DrawIndicator = true;
@@ -322,7 +322,7 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			w23.Expand = false;
 			w23.Fill = false;
 			// Container child vbox3.Gtk.Box+BoxChild
-			this.radioNotAccept = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Do not accept this certificate and do not connect to this repository"));
+			this.radioNotAccept = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Do not accept this certificate and do not connect to this repository"));
 			this.radioNotAccept.CanFocus = true;
 			this.radioNotAccept.Name = "radioNotAccept";
 			this.radioNotAccept.DrawIndicator = true;
@@ -336,16 +336,16 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.hbox1.Add (this.vbox3);
 			global::Gtk.Box.BoxChild w25 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.vbox3]));
 			w25.Position = 1;
-			w1.Add (this.hbox1);
-			global::Gtk.Box.BoxChild w26 = ((global::Gtk.Box.BoxChild)(w1 [this.hbox1]));
-			w26.Position = 0;
+			// w1.Add (this.hbox1);
+			// global::Gtk.Box.BoxChild w26 = ((global::Gtk.Box.BoxChild)(w1 [this.hbox1]));
+			// w26.Position = 0;
 			// Internal child MonoDevelop.VersionControl.Subversion.Gui.SslServerTrustDialog.ActionArea
-			global::Gtk.HButtonBox w27 = this.ActionArea;
-			w27.Events = ((global::Gdk.EventMask)(256));
-			w27.Name = "MonoDevelop.VersionControl.Subversion.SslServerTrustDialog_ActionArea";
-			w27.Spacing = 10;
-			w27.BorderWidth = ((uint)(5));
-			w27.LayoutStyle = ((global::Gtk.ButtonBoxStyle)(4));
+			// global::Gtk.HButtonBox w27 = this.ActionArea;
+			// w27.Events = ((global::Gdk.EventMask)(256));
+			// w27.Name = "MonoDevelop.VersionControl.Subversion.SslServerTrustDialog_ActionArea";
+			// w27.Spacing = 10;
+			// w27.BorderWidth = ((uint)(5));
+			// w27.LayoutStyle = ((global::Gtk.ButtonBoxStyle)(4));
 			// Container child MonoDevelop.VersionControl.Subversion.SslServerTrustDialog_ActionArea.Gtk.ButtonBox+ButtonBoxChild
 			this.button98 = new global::Gtk.Button ();
 			this.button98.CanDefault = true;
@@ -355,9 +355,9 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.button98.UseUnderline = true;
 			this.button98.Label = "gtk-cancel";
 			this.AddActionWidget (this.button98, -6);
-			global::Gtk.ButtonBox.ButtonBoxChild w28 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w27 [this.button98]));
-			w28.Expand = false;
-			w28.Fill = false;
+			// global::Gtk.ButtonBox.ButtonBoxChild w28 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w27 [this.button98]));
+			// w28.Expand = false;
+			// w28.Fill = false;
 			// Container child MonoDevelop.VersionControl.Subversion.SslServerTrustDialog_ActionArea.Gtk.ButtonBox+ButtonBoxChild
 			this.button104 = new global::Gtk.Button ();
 			this.button104.CanDefault = true;
@@ -367,10 +367,10 @@ namespace MonoDevelop.VersionControl.Subversion.Gui
 			this.button104.UseUnderline = true;
 			this.button104.Label = "gtk-ok";
 			this.AddActionWidget (this.button104, -5);
-			global::Gtk.ButtonBox.ButtonBoxChild w29 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w27 [this.button104]));
-			w29.Position = 1;
-			w29.Expand = false;
-			w29.Fill = false;
+			// global::Gtk.ButtonBox.ButtonBoxChild w29 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w27 [this.button104]));
+			// w29.Position = 1;
+			// w29.Expand = false;
+			// w29.Fill = false;
 			if ((this.Child != null)) {
 				this.Child.ShowAll ();
 			}

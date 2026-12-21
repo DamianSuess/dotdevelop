@@ -35,7 +35,7 @@ namespace Xwt.Gtk.Windows
 {
 	public static class GtkWin32Interop
 	{
-		const string LIBGDK = "libgdk-win32-2.0-0.dll";
+		const string LIBGDK = "libgdk-3-0.dll";
 		const string LIBGOBJECT = "libgobject-2.0-0.dll";
 		const string USER32 = "user32.dll";
 
@@ -101,11 +101,11 @@ namespace Xwt.Gtk.Windows
 		}
 
 		[DllImport (LIBGDK, CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr gdk_win32_window_get_impl_hwnd (IntPtr window);
+		static extern IntPtr gdk_win32_window_get_handle (IntPtr window);
 
 		public static IntPtr HWndGet (Gdk.Window window)
 		{
-			return gdk_win32_window_get_impl_hwnd (window.Handle);
+			return gdk_win32_window_get_handle (window.Handle);
 		}
 
 		[DllImport (USER32, EntryPoint="SetWindowLongPtr")]
@@ -205,7 +205,7 @@ namespace Xwt.Gtk.Windows
 				};
 				wpfControl.GotKeyboardFocus += OnGotFocus;
 				wpfControl.KeyDown += OnKeyDown;
-				WidgetFlags |= global::Gtk.WidgetFlags.NoWindow;
+				HasWindow = false;
 			}
 
 			void OnKeyDown (object sender, System.Windows.Input.KeyEventArgs e)

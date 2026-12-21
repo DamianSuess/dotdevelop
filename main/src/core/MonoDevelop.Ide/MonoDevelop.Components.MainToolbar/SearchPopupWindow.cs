@@ -185,7 +185,7 @@ namespace MonoDevelop.Components.MainToolbar
 			headerColor = Styles.GlobalSearch.HeaderTextColor;
 			selectionBackgroundColor = Styles.GlobalSearch.SelectionBackgroundColor;
 
-			Toolkit.Load (ToolkitType.Gtk).Invoke (() => declarationviewwindow = new TooltipInformationWindow ());
+			Toolkit.Load (ToolkitType.Gtk3).Invoke (() => declarationviewwindow = new TooltipInformationWindow ());
 
 			categories.Add (new RoslynSearchCategory ());
 			categories.Add (new FileSearchCategory ());
@@ -537,6 +537,11 @@ namespace MonoDevelop.Components.MainToolbar
 							}
 
 							OnPreferredSizeChanged ();
+							// GTK3 keeps the initial "Searching" allocation when results arrive asynchronously.
+							if (Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.Gtk3 && ParentWindow is SearchPopupWindow popup && popup.Visible) {
+								popup.ResizeToContent ();
+								popup.RepositionWindow ();
+							}
 						}).Ignore ();
 					}
 				}, token, TaskContinuationOptions.NotOnCanceled, TaskScheduler.Default)

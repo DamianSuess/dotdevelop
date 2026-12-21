@@ -694,7 +694,7 @@ namespace MonoDevelop.Components
 
 
 		[System.Runtime.InteropServices.DllImport (PangoUtil.LIBGDK, CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr gdk_win32_drawable_get_handle (IntPtr drawable);
+		static extern IntPtr gdk_win32_window_get_handle (IntPtr drawable);
 
 		enum DwmWindowAttribute
 		{
@@ -746,7 +746,7 @@ namespace MonoDevelop.Components
 			if (Platform.IsWindows && System.Environment.OSVersion.Version.Major >= 6) {
 				bool enabled;
 				if (DwmIsCompositionEnabled (out enabled) == 0 && enabled) {
-					var hwnd = gdk_win32_drawable_get_handle (clientWindow.Toplevel.Handle);
+					var hwnd = gdk_win32_window_get_handle (clientWindow.Toplevel.Handle);
 					Win32Rect rect;
 					// this module gets the WINVER=6 version of GetWindowRect, which returns the correct value
 					if (GetWindowRect (hwnd, out rect)) {
@@ -1504,12 +1504,12 @@ namespace MonoDevelop.Components
 		}
 
 #if MAC
-		[DllImport ("libgtk-win32-2.0-0.dll", CallingConvention = CallingConvention.Cdecl)]
+		[DllImport ("libgtk-3-0.dll", CallingConvention = CallingConvention.Cdecl)]
 		static extern IntPtr gtk_get_current_event ();
 
 		public static IntPtr GetCurrentEventHandle () => gtk_get_current_event ();
 
-		[DllImport ("libgdk-win32-2.0-0.dll", CallingConvention = CallingConvention.Cdecl)]
+		[DllImport ("libgdk-3-0.dll", CallingConvention = CallingConvention.Cdecl)]
 		static extern void gdk_event_free (IntPtr raw);
 
 		public static void FreeEvent (IntPtr raw)

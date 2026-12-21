@@ -32,41 +32,32 @@ namespace MonoDevelop.Components
 {
 	public static class PangoUtil
 	{
-		internal const string LIBGTK          = "libgtk-win32-2.0-0.dll";
+		internal const string LIBGTK          = "libgtk-3-0.dll";
 		internal const string LIBATK          = "libatk-1.0-0.dll";
 		internal const string LIBGLIB         = "libglib-2.0-0.dll";
-		internal const string LIBGDK          = "libgdk-win32-2.0-0.dll";
+		internal const string LIBGDK          = "libgdk-3-0.dll";
 		internal const string LIBGOBJECT      = "libgobject-2.0-0.dll";
 		internal const string LIBPANGO        = "libpango-1.0-0.dll";
 		internal const string LIBPANGOCAIRO   = "libpangocairo-1.0-0.dll";
 		internal const string LIBQUARTZ       = "libgtk-quartz-2.0.dylib";
-		internal const string LIBGTKGLUE      = "gtksharpglue-2";
+		internal const string LIBGTKGLUE      = "libgtksharpglue-3.so";
 		
 		/// <summary>
 		/// This doesn't leak Pango layouts, unlike some other ways to create them in GTK# &lt;= 2.12.11
 		/// </summary>
 		public static Pango.Layout CreateLayout (Widget widget)
 		{
-			var ptr = gtk_widget_create_pango_layout (widget.Handle, IntPtr.Zero);
-			return GLib.Object.GetObject (ptr, true) as Pango.Layout;
+			return widget.CreatePangoLayout (default);
 		}
 
 		public static Pango.Layout CreateLayout (Widget widget, string text)
 		{
-			IntPtr textPtr = text == null? IntPtr.Zero : GLib.Marshaller.StringToPtrGStrdup (text);
-			
-			var ptr = gtk_widget_create_pango_layout (widget.Handle, textPtr);
-			
-			if (textPtr != IntPtr.Zero)
-				GLib.Marshaller.Free (textPtr);
-			
-			return GLib.Object.GetObject (ptr, true) as Pango.Layout;
+			return widget.CreatePangoLayout (text);
 		}
 		
 		public static Pango.Layout CreateLayout (PrintContext context)
 		{
-			var ptr = gtk_print_context_create_pango_layout (context.Handle);
-			return ptr == IntPtr.Zero? null : new Pango.Layout (ptr);
+			return context.CreatePangoLayout ();
 		}
 		
 		[DllImport (LIBGTK, CallingConvention=CallingConvention.Cdecl)]

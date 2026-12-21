@@ -14,9 +14,9 @@ namespace MonoDevelop.Autotools
 		private global::Gtk.CheckButton cbRunTarget;
 		private global::MonoDevelop.Components.FileEntry fileEntryMakefilePath;
 		private global::Gtk.HBox hbox1;
-		private global::Gtk.ComboBox comboAssemblyName;
+		private global::Gtk.ComboBoxText comboAssemblyName;
 		private global::Gtk.HBox hbox2;
-		private global::Gtk.ComboBox comboOutputDir;
+		private global::Gtk.ComboBoxText comboOutputDir;
 		private global::Gtk.HBox hbox3;
 		private global::Gtk.Entry BuildTargetName;
 		private global::Gtk.HBox hbox4;
@@ -39,10 +39,10 @@ namespace MonoDevelop.Autotools
 		private global::Gtk.CheckButton cbKeepFilesSync;
 		private global::Gtk.CheckButton cbKeepOthersSync;
 		private global::Gtk.CheckButton cbKeepResourcesSync;
-		private global::Gtk.ComboBox comboDeployFilesVar;
-		private global::Gtk.ComboBox comboFilesVar;
-		private global::Gtk.ComboBox comboOthersVar;
-		private global::Gtk.ComboBox comboResourcesVar;
+		private global::Gtk.ComboBoxText comboDeployFilesVar;
+		private global::Gtk.ComboBoxText comboFilesVar;
+		private global::Gtk.ComboBoxText comboOthersVar;
+		private global::Gtk.ComboBoxText comboResourcesVar;
 		private global::Gtk.Entry entryDeployFilesPattern;
 		private global::Gtk.Entry entryFilesPattern;
 		private global::Gtk.Entry entryResourcesPattern;
@@ -57,9 +57,9 @@ namespace MonoDevelop.Autotools
 		private global::Gtk.HSeparator hseparator5;
 		private global::Gtk.Table table4;
 		private global::Gtk.CheckButton cbAutotoolsProject;
-		private global::Gtk.ComboBox comboAsmRefVar;
-		private global::Gtk.ComboBox comboPackageRefVar;
-		private global::Gtk.ComboBox comboProjectRefVar;
+		private global::Gtk.ComboBoxText comboAsmRefVar;
+		private global::Gtk.ComboBoxText comboPackageRefVar;
+		private global::Gtk.ComboBoxText comboProjectRefVar;
 		private global::Gtk.Entry entryAsmRefPattern;
 		private global::Gtk.Entry entryPackageRefPattern;
 		private global::Gtk.Entry entryProjectRefPattern;
@@ -79,7 +79,7 @@ namespace MonoDevelop.Autotools
 		private global::Gtk.Entry entryErrorRegex;
 		private global::Gtk.Entry entryWarningRegex;
 		private global::Gtk.HBox hbox6;
-		private global::Gtk.ComboBox comboMessageType;
+		private global::Gtk.ComboBoxText comboMessageType;
 		private global::Gtk.Label lblErrorRegex;
 		private global::Gtk.Label lblMessageType;
 		private global::Gtk.Label lblWarningRegex;
@@ -106,7 +106,7 @@ namespace MonoDevelop.Autotools
 			this.cbEnableMakefileIntegration = new global::Gtk.CheckButton ();
 			this.cbEnableMakefileIntegration.CanFocus = true;
 			this.cbEnableMakefileIntegration.Name = "cbEnableMakefileIntegration";
-			this.cbEnableMakefileIntegration.Label = global::Mono.Unix.Catalog.GetString ("Enable makefile Integration in this project");
+			this.cbEnableMakefileIntegration.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Enable makefile Integration in this project");
 			this.cbEnableMakefileIntegration.DrawIndicator = true;
 			this.vbox1.Add (this.cbEnableMakefileIntegration);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.cbEnableMakefileIntegration]));
@@ -130,7 +130,7 @@ namespace MonoDevelop.Autotools
 			this.cbBuildTarget = new global::Gtk.CheckButton ();
 			this.cbBuildTarget.CanFocus = true;
 			this.cbBuildTarget.Name = "cbBuildTarget";
-			this.cbBuildTarget.Label = global::Mono.Unix.Catalog.GetString ("Build target name:");
+			this.cbBuildTarget.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Build target name:");
 			this.cbBuildTarget.DrawIndicator = true;
 			this.cbBuildTarget.UseUnderline = true;
 			this.table1.Add (this.cbBuildTarget);
@@ -143,7 +143,7 @@ namespace MonoDevelop.Autotools
 			this.cbCleanTarget = new global::Gtk.CheckButton ();
 			this.cbCleanTarget.CanFocus = true;
 			this.cbCleanTarget.Name = "cbCleanTarget";
-			this.cbCleanTarget.Label = global::Mono.Unix.Catalog.GetString ("Clean target name:");
+			this.cbCleanTarget.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Clean target name:");
 			this.cbCleanTarget.DrawIndicator = true;
 			this.cbCleanTarget.UseUnderline = true;
 			this.table1.Add (this.cbCleanTarget);
@@ -156,7 +156,7 @@ namespace MonoDevelop.Autotools
 			this.cbRunTarget = new global::Gtk.CheckButton ();
 			this.cbRunTarget.CanFocus = true;
 			this.cbRunTarget.Name = "cbRunTarget";
-			this.cbRunTarget.Label = global::Mono.Unix.Catalog.GetString ("Execute target name:");
+			this.cbRunTarget.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Execute target name:");
 			this.cbRunTarget.DrawIndicator = true;
 			this.cbRunTarget.UseUnderline = true;
 			this.table1.Add (this.cbRunTarget);
@@ -179,7 +179,7 @@ namespace MonoDevelop.Autotools
 			this.hbox1 = new global::Gtk.HBox ();
 			this.hbox1.Name = "hbox1";
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.comboAssemblyName = global::Gtk.ComboBox.NewText ();
+			this.comboAssemblyName = new global::Gtk.ComboBoxText ();
 			this.comboAssemblyName.WidthRequest = 300;
 			this.comboAssemblyName.Name = "comboAssemblyName";
 			this.hbox1.Add (this.comboAssemblyName);
@@ -199,7 +199,7 @@ namespace MonoDevelop.Autotools
 			this.hbox2 = new global::Gtk.HBox ();
 			this.hbox2.Name = "hbox2";
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.comboOutputDir = global::Gtk.ComboBox.NewText ();
+			this.comboOutputDir = new global::Gtk.ComboBoxText ();
 			this.comboOutputDir.WidthRequest = 300;
 			this.comboOutputDir.Name = "comboOutputDir";
 			this.hbox2.Add (this.comboOutputDir);
@@ -299,7 +299,7 @@ namespace MonoDevelop.Autotools
 			this.label8.WidthRequest = 500;
 			this.label8.Name = "label8";
 			this.label8.Xalign = 0F;
-			this.label8.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the makefile targets that should be executed for the build and clean operations:");
+			this.label8.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the makefile targets that should be executed for the build and clean operations:");
 			this.label8.Wrap = true;
 			this.table1.Add (this.label8);
 			global::Gtk.Table.TableChild w18 = ((global::Gtk.Table.TableChild)(this.table1 [this.label8]));
@@ -312,7 +312,7 @@ namespace MonoDevelop.Autotools
 			this.label9 = new global::Gtk.Label ();
 			this.label9.Name = "label9";
 			this.label9.Xalign = 1F;
-			this.label9.LabelProp = global::Mono.Unix.Catalog.GetString ("Build processes:");
+			this.label9.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Build processes:");
 			this.table1.Add (this.label9);
 			global::Gtk.Table.TableChild w19 = ((global::Gtk.Table.TableChild)(this.table1 [this.label9]));
 			w19.TopAttach = ((uint)(8));
@@ -323,7 +323,7 @@ namespace MonoDevelop.Autotools
 			this.lblAssemblyNameVar = new global::Gtk.Label ();
 			this.lblAssemblyNameVar.Name = "lblAssemblyNameVar";
 			this.lblAssemblyNameVar.Xalign = 0F;
-			this.lblAssemblyNameVar.LabelProp = global::Mono.Unix.Catalog.GetString ("Assembly Name variable:");
+			this.lblAssemblyNameVar.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Assembly Name variable:");
 			this.table1.Add (this.lblAssemblyNameVar);
 			global::Gtk.Table.TableChild w20 = ((global::Gtk.Table.TableChild)(this.table1 [this.lblAssemblyNameVar]));
 			w20.TopAttach = ((uint)(6));
@@ -334,7 +334,7 @@ namespace MonoDevelop.Autotools
 			this.lblMakefileName = new global::Gtk.Label ();
 			this.lblMakefileName.Name = "lblMakefileName";
 			this.lblMakefileName.Xalign = 0F;
-			this.lblMakefileName.LabelProp = global::Mono.Unix.Catalog.GetString ("Makefile path:");
+			this.lblMakefileName.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Makefile path:");
 			this.table1.Add (this.lblMakefileName);
 			global::Gtk.Table.TableChild w21 = ((global::Gtk.Table.TableChild)(this.table1 [this.lblMakefileName]));
 			w21.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -343,7 +343,7 @@ namespace MonoDevelop.Autotools
 			this.lblOutputDirVar = new global::Gtk.Label ();
 			this.lblOutputDirVar.Name = "lblOutputDirVar";
 			this.lblOutputDirVar.Xalign = 0F;
-			this.lblOutputDirVar.LabelProp = global::Mono.Unix.Catalog.GetString ("Output directory variable:");
+			this.lblOutputDirVar.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Output directory variable:");
 			this.table1.Add (this.lblOutputDirVar);
 			global::Gtk.Table.TableChild w22 = ((global::Gtk.Table.TableChild)(this.table1 [this.lblOutputDirVar]));
 			w22.TopAttach = ((uint)(7));
@@ -375,7 +375,7 @@ namespace MonoDevelop.Autotools
 			// Notebook tab
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Makefile");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Makefile");
 			this.notebook1.SetTabLabel (this.vbox1, this.label1);
 			this.label1.ShowAll ();
 			// Container child notebook1.Gtk.Notebook+NotebookChild
@@ -387,7 +387,7 @@ namespace MonoDevelop.Autotools
 			this.cbFileSync = new global::Gtk.CheckButton ();
 			this.cbFileSync.CanFocus = true;
 			this.cbFileSync.Name = "cbFileSync";
-			this.cbFileSync.Label = global::Mono.Unix.Catalog.GetString ("Enable project file synchronization");
+			this.cbFileSync.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Enable project file synchronization");
 			this.cbFileSync.DrawIndicator = true;
 			this.cbFileSync.UseUnderline = true;
 			this.vbox2.Add (this.cbFileSync);
@@ -412,7 +412,7 @@ namespace MonoDevelop.Autotools
 			this.cbKeepDeployFilesSync = new global::Gtk.CheckButton ();
 			this.cbKeepDeployFilesSync.CanFocus = true;
 			this.cbKeepDeployFilesSync.Name = "cbKeepDeployFilesSync";
-			this.cbKeepDeployFilesSync.Label = global::Mono.Unix.Catalog.GetString ("Deployment files");
+			this.cbKeepDeployFilesSync.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Deployment files");
 			this.cbKeepDeployFilesSync.DrawIndicator = true;
 			this.table3.Add (this.cbKeepDeployFilesSync);
 			global::Gtk.Table.TableChild w28 = ((global::Gtk.Table.TableChild)(this.table3 [this.cbKeepDeployFilesSync]));
@@ -424,7 +424,7 @@ namespace MonoDevelop.Autotools
 			this.cbKeepFilesSync = new global::Gtk.CheckButton ();
 			this.cbKeepFilesSync.CanFocus = true;
 			this.cbKeepFilesSync.Name = "cbKeepFilesSync";
-			this.cbKeepFilesSync.Label = global::Mono.Unix.Catalog.GetString ("Source code files");
+			this.cbKeepFilesSync.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Source code files");
 			this.cbKeepFilesSync.DrawIndicator = true;
 			this.table3.Add (this.cbKeepFilesSync);
 			global::Gtk.Table.TableChild w29 = ((global::Gtk.Table.TableChild)(this.table3 [this.cbKeepFilesSync]));
@@ -436,7 +436,7 @@ namespace MonoDevelop.Autotools
 			this.cbKeepOthersSync = new global::Gtk.CheckButton ();
 			this.cbKeepOthersSync.CanFocus = true;
 			this.cbKeepOthersSync.Name = "cbKeepOthersSync";
-			this.cbKeepOthersSync.Label = global::Mono.Unix.Catalog.GetString ("Other Files");
+			this.cbKeepOthersSync.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Other Files");
 			this.cbKeepOthersSync.DrawIndicator = true;
 			this.table3.Add (this.cbKeepOthersSync);
 			global::Gtk.Table.TableChild w30 = ((global::Gtk.Table.TableChild)(this.table3 [this.cbKeepOthersSync]));
@@ -448,7 +448,7 @@ namespace MonoDevelop.Autotools
 			this.cbKeepResourcesSync = new global::Gtk.CheckButton ();
 			this.cbKeepResourcesSync.CanFocus = true;
 			this.cbKeepResourcesSync.Name = "cbKeepResourcesSync";
-			this.cbKeepResourcesSync.Label = global::Mono.Unix.Catalog.GetString ("Resources");
+			this.cbKeepResourcesSync.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Resources");
 			this.cbKeepResourcesSync.DrawIndicator = true;
 			this.table3.Add (this.cbKeepResourcesSync);
 			global::Gtk.Table.TableChild w31 = ((global::Gtk.Table.TableChild)(this.table3 [this.cbKeepResourcesSync]));
@@ -457,7 +457,7 @@ namespace MonoDevelop.Autotools
 			w31.XOptions = ((global::Gtk.AttachOptions)(4));
 			w31.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table3.Gtk.Table+TableChild
-			this.comboDeployFilesVar = global::Gtk.ComboBox.NewText ();
+			this.comboDeployFilesVar = new global::Gtk.ComboBoxText ();
 			this.comboDeployFilesVar.WidthRequest = 200;
 			this.comboDeployFilesVar.Name = "comboDeployFilesVar";
 			this.table3.Add (this.comboDeployFilesVar);
@@ -468,7 +468,7 @@ namespace MonoDevelop.Autotools
 			w32.RightAttach = ((uint)(2));
 			w32.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table3.Gtk.Table+TableChild
-			this.comboFilesVar = global::Gtk.ComboBox.NewText ();
+			this.comboFilesVar = new global::Gtk.ComboBoxText ();
 			this.comboFilesVar.WidthRequest = 200;
 			this.comboFilesVar.Name = "comboFilesVar";
 			this.table3.Add (this.comboFilesVar);
@@ -479,7 +479,7 @@ namespace MonoDevelop.Autotools
 			w33.RightAttach = ((uint)(2));
 			w33.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table3.Gtk.Table+TableChild
-			this.comboOthersVar = global::Gtk.ComboBox.NewText ();
+			this.comboOthersVar = new global::Gtk.ComboBoxText ();
 			this.comboOthersVar.WidthRequest = 200;
 			this.comboOthersVar.Name = "comboOthersVar";
 			this.table3.Add (this.comboOthersVar);
@@ -490,7 +490,7 @@ namespace MonoDevelop.Autotools
 			w34.RightAttach = ((uint)(2));
 			w34.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table3.Gtk.Table+TableChild
-			this.comboResourcesVar = global::Gtk.ComboBox.NewText ();
+			this.comboResourcesVar = new global::Gtk.ComboBoxText ();
 			this.comboResourcesVar.WidthRequest = 200;
 			this.comboResourcesVar.Name = "comboResourcesVar";
 			this.table3.Add (this.comboResourcesVar);
@@ -565,7 +565,7 @@ namespace MonoDevelop.Autotools
 			this.label5.WidthRequest = 500;
 			this.label5.Name = "label5";
 			this.label5.Xalign = 0F;
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the kind of files you want to synchronize with the makefile. For each file kind please specify the makefile variable that holds the list and optionally a prefix to be prepended to each file name.");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the kind of files you want to synchronize with the makefile. For each file kind please specify the makefile variable that holds the list and optionally a prefix to be prepended to each file name.");
 			this.label5.Wrap = true;
 			this.table3.Add (this.label5);
 			global::Gtk.Table.TableChild w41 = ((global::Gtk.Table.TableChild)(this.table3 [this.label5]));
@@ -577,7 +577,7 @@ namespace MonoDevelop.Autotools
 			this.lblCol2 = new global::Gtk.Label ();
 			this.lblCol2.Name = "lblCol2";
 			this.lblCol2.Xalign = 0F;
-			this.lblCol2.LabelProp = global::Mono.Unix.Catalog.GetString ("Makefile variable name:");
+			this.lblCol2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Makefile variable name:");
 			this.table3.Add (this.lblCol2);
 			global::Gtk.Table.TableChild w42 = ((global::Gtk.Table.TableChild)(this.table3 [this.lblCol2]));
 			w42.TopAttach = ((uint)(1));
@@ -590,7 +590,7 @@ namespace MonoDevelop.Autotools
 			this.lblCol3 = new global::Gtk.Label ();
 			this.lblCol3.Name = "lblCol3";
 			this.lblCol3.Xalign = 0F;
-			this.lblCol3.LabelProp = global::Mono.Unix.Catalog.GetString ("Prefix:");
+			this.lblCol3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Prefix:");
 			this.table3.Add (this.lblCol3);
 			global::Gtk.Table.TableChild w43 = ((global::Gtk.Table.TableChild)(this.table3 [this.lblCol3]));
 			w43.TopAttach = ((uint)(1));
@@ -610,7 +610,7 @@ namespace MonoDevelop.Autotools
 			// Notebook tab
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Files");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Files");
 			this.notebook1.SetTabLabel (this.vbox2, this.label2);
 			this.label2.ShowAll ();
 			// Container child notebook1.Gtk.Notebook+NotebookChild
@@ -622,7 +622,7 @@ namespace MonoDevelop.Autotools
 			this.cbKeepRefSync = new global::Gtk.CheckButton ();
 			this.cbKeepRefSync.CanFocus = true;
 			this.cbKeepRefSync.Name = "cbKeepRefSync";
-			this.cbKeepRefSync.Label = global::Mono.Unix.Catalog.GetString ("Enable references synchronization");
+			this.cbKeepRefSync.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Enable references synchronization");
 			this.cbKeepRefSync.DrawIndicator = true;
 			this.vbox4.Add (this.cbKeepRefSync);
 			global::Gtk.Box.BoxChild w46 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.cbKeepRefSync]));
@@ -646,7 +646,7 @@ namespace MonoDevelop.Autotools
 			this.cbAutotoolsProject = new global::Gtk.CheckButton ();
 			this.cbAutotoolsProject.CanFocus = true;
 			this.cbAutotoolsProject.Name = "cbAutotoolsProject";
-			this.cbAutotoolsProject.Label = global::Mono.Unix.Catalog.GetString ("Look for packages in configure.in");
+			this.cbAutotoolsProject.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Look for packages in configure.in");
 			this.cbAutotoolsProject.DrawIndicator = true;
 			this.table4.Add (this.cbAutotoolsProject);
 			global::Gtk.Table.TableChild w48 = ((global::Gtk.Table.TableChild)(this.table4 [this.cbAutotoolsProject]));
@@ -655,7 +655,7 @@ namespace MonoDevelop.Autotools
 			w48.RightAttach = ((uint)(3));
 			w48.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table4.Gtk.Table+TableChild
-			this.comboAsmRefVar = global::Gtk.ComboBox.NewText ();
+			this.comboAsmRefVar = new global::Gtk.ComboBoxText ();
 			this.comboAsmRefVar.WidthRequest = 200;
 			this.comboAsmRefVar.Name = "comboAsmRefVar";
 			this.table4.Add (this.comboAsmRefVar);
@@ -666,7 +666,7 @@ namespace MonoDevelop.Autotools
 			w49.RightAttach = ((uint)(2));
 			w49.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table4.Gtk.Table+TableChild
-			this.comboPackageRefVar = global::Gtk.ComboBox.NewText ();
+			this.comboPackageRefVar = new global::Gtk.ComboBoxText ();
 			this.comboPackageRefVar.WidthRequest = 200;
 			this.comboPackageRefVar.Name = "comboPackageRefVar";
 			this.table4.Add (this.comboPackageRefVar);
@@ -677,7 +677,7 @@ namespace MonoDevelop.Autotools
 			w50.RightAttach = ((uint)(2));
 			w50.YOptions = ((global::Gtk.AttachOptions)(4));
 			// Container child table4.Gtk.Table+TableChild
-			this.comboProjectRefVar = global::Gtk.ComboBox.NewText ();
+			this.comboProjectRefVar = new global::Gtk.ComboBoxText ();
 			this.comboProjectRefVar.WidthRequest = 200;
 			this.comboProjectRefVar.Name = "comboProjectRefVar";
 			this.table4.Add (this.comboProjectRefVar);
@@ -755,7 +755,7 @@ namespace MonoDevelop.Autotools
 			this.label6.WidthRequest = 500;
 			this.label6.Name = "label6";
 			this.label6.Xalign = 0F;
-			this.label6.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the kind of references you want to synchronize with the makefile. For each reference type please specify the makefile variable that holds the list, and optionally a prefix to be prepended to each reference name. You can specify the same variable name for several types of references.");
+			this.label6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the kind of references you want to synchronize with the makefile. For each reference type please specify the makefile variable that holds the list, and optionally a prefix to be prepended to each reference name. You can specify the same variable name for several types of references.");
 			this.label6.Wrap = true;
 			this.table4.Add (this.label6);
 			global::Gtk.Table.TableChild w57 = ((global::Gtk.Table.TableChild)(this.table4 [this.label6]));
@@ -767,7 +767,7 @@ namespace MonoDevelop.Autotools
 			this.lblAsmRef = new global::Gtk.Label ();
 			this.lblAsmRef.Name = "lblAsmRef";
 			this.lblAsmRef.Xalign = 0F;
-			this.lblAsmRef.LabelProp = global::Mono.Unix.Catalog.GetString ("Assembly References");
+			this.lblAsmRef.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Assembly References");
 			this.table4.Add (this.lblAsmRef);
 			global::Gtk.Table.TableChild w58 = ((global::Gtk.Table.TableChild)(this.table4 [this.lblAsmRef]));
 			w58.TopAttach = ((uint)(3));
@@ -778,7 +778,7 @@ namespace MonoDevelop.Autotools
 			this.lblCol5 = new global::Gtk.Label ();
 			this.lblCol5.Name = "lblCol5";
 			this.lblCol5.Xalign = 0F;
-			this.lblCol5.LabelProp = global::Mono.Unix.Catalog.GetString ("Makefile variable name:");
+			this.lblCol5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Makefile variable name:");
 			this.table4.Add (this.lblCol5);
 			global::Gtk.Table.TableChild w59 = ((global::Gtk.Table.TableChild)(this.table4 [this.lblCol5]));
 			w59.TopAttach = ((uint)(1));
@@ -791,7 +791,7 @@ namespace MonoDevelop.Autotools
 			this.lblCol6 = new global::Gtk.Label ();
 			this.lblCol6.Name = "lblCol6";
 			this.lblCol6.Xalign = 0F;
-			this.lblCol6.LabelProp = global::Mono.Unix.Catalog.GetString ("Prefix:");
+			this.lblCol6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Prefix:");
 			this.table4.Add (this.lblCol6);
 			global::Gtk.Table.TableChild w60 = ((global::Gtk.Table.TableChild)(this.table4 [this.lblCol6]));
 			w60.TopAttach = ((uint)(1));
@@ -804,7 +804,7 @@ namespace MonoDevelop.Autotools
 			this.lblConfigureInPath = new global::Gtk.Label ();
 			this.lblConfigureInPath.Name = "lblConfigureInPath";
 			this.lblConfigureInPath.Xalign = 0F;
-			this.lblConfigureInPath.LabelProp = global::Mono.Unix.Catalog.GetString ("Path for configure.in");
+			this.lblConfigureInPath.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Path for configure.in");
 			this.table4.Add (this.lblConfigureInPath);
 			global::Gtk.Table.TableChild w61 = ((global::Gtk.Table.TableChild)(this.table4 [this.lblConfigureInPath]));
 			w61.TopAttach = ((uint)(7));
@@ -815,7 +815,7 @@ namespace MonoDevelop.Autotools
 			this.lblPackageRef = new global::Gtk.Label ();
 			this.lblPackageRef.Name = "lblPackageRef";
 			this.lblPackageRef.Xalign = 0F;
-			this.lblPackageRef.LabelProp = global::Mono.Unix.Catalog.GetString ("Package References");
+			this.lblPackageRef.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Package References");
 			this.table4.Add (this.lblPackageRef);
 			global::Gtk.Table.TableChild w62 = ((global::Gtk.Table.TableChild)(this.table4 [this.lblPackageRef]));
 			w62.TopAttach = ((uint)(2));
@@ -826,7 +826,7 @@ namespace MonoDevelop.Autotools
 			this.lblProjectRef = new global::Gtk.Label ();
 			this.lblProjectRef.Name = "lblProjectRef";
 			this.lblProjectRef.Xalign = 0F;
-			this.lblProjectRef.LabelProp = global::Mono.Unix.Catalog.GetString ("Project References");
+			this.lblProjectRef.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Project References");
 			this.table4.Add (this.lblProjectRef);
 			global::Gtk.Table.TableChild w63 = ((global::Gtk.Table.TableChild)(this.table4 [this.lblProjectRef]));
 			w63.TopAttach = ((uint)(4));
@@ -844,7 +844,7 @@ namespace MonoDevelop.Autotools
 			// Notebook tab
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("References");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("References");
 			this.notebook1.SetTabLabel (this.vbox4, this.label3);
 			this.label3.ShowAll ();
 			// Container child notebook1.Gtk.Notebook+NotebookChild
@@ -856,7 +856,7 @@ namespace MonoDevelop.Autotools
 			this.label7.WidthRequest = 500;
 			this.label7.Name = "label7";
 			this.label7.Xalign = 0F;
-			this.label7.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the Compiler message format for parsing the compiler errors and warnings. You can either select one of the built-in options, or specify custom regular expressions for errors and warnings. The regex must be the .net style regex. The following named groups are relevant : file, line, column, number (error number) and message.");
+			this.label7.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the Compiler message format for parsing the compiler errors and warnings. You can either select one of the built-in options, or specify custom regular expressions for errors and warnings. The regex must be the .net style regex. The following named groups are relevant : file, line, column, number (error number) and message.");
 			this.label7.Wrap = true;
 			this.label7.Justify = ((global::Gtk.Justification)(3));
 			this.vbox3.Add (this.label7);
@@ -904,7 +904,7 @@ namespace MonoDevelop.Autotools
 			this.hbox6 = new global::Gtk.HBox ();
 			this.hbox6.Name = "hbox6";
 			// Container child hbox6.Gtk.Box+BoxChild
-			this.comboMessageType = global::Gtk.ComboBox.NewText ();
+			this.comboMessageType = new global::Gtk.ComboBoxText ();
 			this.comboMessageType.WidthRequest = 150;
 			this.comboMessageType.Name = "comboMessageType";
 			this.hbox6.Add (this.comboMessageType);
@@ -922,7 +922,7 @@ namespace MonoDevelop.Autotools
 			this.lblErrorRegex = new global::Gtk.Label ();
 			this.lblErrorRegex.Name = "lblErrorRegex";
 			this.lblErrorRegex.Xalign = 0F;
-			this.lblErrorRegex.LabelProp = global::Mono.Unix.Catalog.GetString ("Error regex :");
+			this.lblErrorRegex.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Error regex :");
 			this.table2.Add (this.lblErrorRegex);
 			global::Gtk.Table.TableChild w71 = ((global::Gtk.Table.TableChild)(this.table2 [this.lblErrorRegex]));
 			w71.TopAttach = ((uint)(1));
@@ -933,7 +933,7 @@ namespace MonoDevelop.Autotools
 			this.lblMessageType = new global::Gtk.Label ();
 			this.lblMessageType.Name = "lblMessageType";
 			this.lblMessageType.Xalign = 0F;
-			this.lblMessageType.LabelProp = global::Mono.Unix.Catalog.GetString ("Compiler :");
+			this.lblMessageType.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Compiler :");
 			this.table2.Add (this.lblMessageType);
 			global::Gtk.Table.TableChild w72 = ((global::Gtk.Table.TableChild)(this.table2 [this.lblMessageType]));
 			w72.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -942,7 +942,7 @@ namespace MonoDevelop.Autotools
 			this.lblWarningRegex = new global::Gtk.Label ();
 			this.lblWarningRegex.Name = "lblWarningRegex";
 			this.lblWarningRegex.Xalign = 0F;
-			this.lblWarningRegex.LabelProp = global::Mono.Unix.Catalog.GetString ("Warnings regex :");
+			this.lblWarningRegex.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Warnings regex :");
 			this.table2.Add (this.lblWarningRegex);
 			global::Gtk.Table.TableChild w73 = ((global::Gtk.Table.TableChild)(this.table2 [this.lblWarningRegex]));
 			w73.TopAttach = ((uint)(2));
@@ -958,7 +958,7 @@ namespace MonoDevelop.Autotools
 			// Notebook tab
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Messages Regex");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Messages Regex");
 			this.notebook1.SetTabLabel (this.vbox3, this.label4);
 			this.label4.ShowAll ();
 			this.Add (this.notebook1);

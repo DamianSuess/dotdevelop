@@ -96,13 +96,13 @@ namespace MonoDevelop.Components.MainToolbar
 			}
 		}
 
-		static bool RuntimeIsSeparator (TreeModel model, TreeIter iter)
+		static bool RuntimeIsSeparator (ITreeModel model, TreeIter iter)
 		{
 			var runtime = (IRuntimeModel)model.GetValue (iter, 0);
 			return runtime == null || runtime.IsSeparator;
 		}
 
-		void RuntimeRenderCell (CellLayout layout, CellRenderer cell, TreeModel model, TreeIter iter)
+		void RuntimeRenderCell (ICellLayout layout, CellRenderer cell, ITreeModel model, TreeIter iter)
 		{
 			var runtime = (IRuntimeModel)model.GetValue (iter, 0);
 			var renderer = (CellRendererText) cell;
@@ -134,7 +134,8 @@ namespace MonoDevelop.Components.MainToolbar
 		TreeIter lastSelection = TreeIter.Zero;
 		public MainToolbar ()
 		{
-			WidgetFlags |= Gtk.WidgetFlags.AppPaintable;
+			AppPaintable = true;
+			StyleContext.AddClass ("md-main-toolbar");
 
 			AddWidget (button);
 			AddSpace (8);
@@ -155,6 +156,7 @@ namespace MonoDevelop.Components.MainToolbar
 
 			configurationCombo = new Gtk.ComboBox ();
 			configurationCombo.Model = configurationStore;
+			ctx = new Gtk.CellRendererText ();
 			configurationCombo.PackStart (ctx, true);
 			configurationCombo.AddAttribute (ctx, "text", 0);
 			configurationCombo.TooltipText = GettextCatalog.GetString ("A named set of projects and their configurations to be built when building the solution.");
@@ -188,29 +190,11 @@ namespace MonoDevelop.Components.MainToolbar
 			AddWidget (buttonBarBox);
 			AddSpace (24);
 
-			statusArea = new StatusArea ();
+			statusArea = new StatusArea { MaxWidth = 601 };
 			statusArea.ShowMessage (BrandingService.ApplicationName);
 
-			var statusAreaAlign = new Alignment (0, 0, 1, 1);
-			statusAreaAlign.Add (statusArea);
-			contentBox.PackStart (statusAreaAlign, true, true, 0);
+			contentBox.PackStart (statusArea, true, true, 0);
 			AddSpace (24);
-
-			statusAreaAlign.SizeAllocated += (object o, SizeAllocatedArgs args) => {
-				Gtk.Widget toplevel = this.Toplevel;
-				if (toplevel == null)
-					return;
-
-				int windowWidth = toplevel.Allocation.Width;
-				int center = windowWidth / 2;
-				int left = Math.Max (center - 300, args.Allocation.Left);
-				int right = Math.Min (left + 600, args.Allocation.Right);
-				uint left_padding = (uint) (left - args.Allocation.Left);
-				uint right_padding = (uint) (args.Allocation.Right - right);
-
-				if (left_padding != statusAreaAlign.LeftPadding || right_padding != statusAreaAlign.RightPadding)
-					statusAreaAlign.SetPadding (0, 0, (uint) left_padding, (uint) right_padding);
-			};
 
 			matchEntry = new SearchEntry ();
 
@@ -246,7 +230,7 @@ namespace MonoDevelop.Components.MainToolbar
 			align.Add (contentBox);
 
 			Add (align);
-			SetDefaultSizes (-1, 21);
+			SetDefaultSizes (Platform.IsWindows ? 31 : -1, 21);
 
 			configurationCombo.Changed += (o, e) => {
 				if (ConfigurationChanged != null)
@@ -274,7 +258,7 @@ namespace MonoDevelop.Components.MainToolbar
 			button.Clicked += HandleStartButtonClicked;
 
 			this.ShowAll ();
-			this.statusArea.statusIconBox.HideAll ();
+			this.statusArea.statusIconBox.Hide();
 		}
 
 		protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
@@ -378,37 +362,22 @@ namespace MonoDevelop.Components.MainToolbar
 			contentBox.PackStart (widget, false, false, 0);
 		}
 
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+		protected override bool OnDrawn (Cairo.Context context)
 		{
-			using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
-				context.Rectangle (
-					evnt.Area.X,
-					evnt.Area.Y,
-					evnt.Area.Width,
-					evnt.Area.Height
-				);
-				context.Clip ();
-				context.LineWidth = 1;
-				if (Background != null && Background.Width > 0) {
-					for (int x=0; x < Allocation.Width; x += Background.Width) {
-						Background.Show (context, x, -TitleBarHeight);
-					}
-				} else {
-					context.Rectangle (0, 0, Allocation.Width, Allocation.Height);
-					using (var lg = new LinearGradient (0, 0, 0, Allocation.Height)) {
-						lg.AddColorStop (0, Style.Light (StateType.Normal).ToCairoColor ());
-						lg.AddColorStop (1, Style.Mid (StateType.Normal).ToCairoColor ());
-						context.SetSource (lg);
-					}
-					context.Fill ();
-
+			context.Save ();
+			if (Background != null && Background.Width > 0) {
+				for (int x = 0; x < AllocatedWidth; x += Background.Width) {
+					context.SetSourceSurface (Background, x, -TitleBarHeight);
+					context.Paint ();
 				}
-				context.MoveTo (0, Allocation.Height - 0.5);
-				context.RelLineTo (Allocation.Width, 0);
-				context.SetSourceColor (Styles.ToolbarBottomBorderColor.ToCairoColor ());
-				context.Stroke ();
+			} else {
+				StyleContext.RenderBackground (context, 0, 0, AllocatedWidth, AllocatedHeight);
 			}
-			return base.OnExposeEvent (evnt);
+			context.Rectangle (0, AllocatedHeight - 1, AllocatedWidth, 1);
+			context.SetSourceColor (Styles.ToolbarBottomBorderColor.ToCairoColor ());
+			context.Fill ();
+			context.Restore ();
+			return base.OnDrawn (context);
 		}
 
 		void HandleStartButtonClicked (object sender, EventArgs e)

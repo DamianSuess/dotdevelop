@@ -19,7 +19,7 @@ namespace MonoDevelop.CodeGeneration
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CodeGeneration.GenerateCodeWindow
 			this.Name = "MonoDevelop.CodeGeneration.GenerateCodeWindow";
-			this.Title = global::Mono.Unix.Catalog.GetString ("GenerateCodeWindow");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("GenerateCodeWindow");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.Decorated = false;
 			this.SkipPagerHint = true;
@@ -32,7 +32,7 @@ namespace MonoDevelop.CodeGeneration
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("_Generate");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Generate");
 			this.label2.UseUnderline = true;
 			this.vbox1.Add (this.label2);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label2]));

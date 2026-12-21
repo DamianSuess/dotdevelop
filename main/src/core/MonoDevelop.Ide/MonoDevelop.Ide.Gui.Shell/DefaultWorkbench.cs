@@ -315,7 +315,7 @@ namespace MonoDevelop.Ide.Gui
 			topMenu = IdeApp.CommandService.CreateMenuBar (MainMenuPath);
 			var appMenu = IdeApp.CommandService.CreateMenu (AppMenuPath);
 			if (appMenu != null && appMenu.Children.Length > 0) {
-				var item = new MenuItem (BrandingService.ApplicationName);
+				var item = new Gtk.MenuItem (BrandingService.ApplicationName);
 				item.Submenu = appMenu;
 				topMenu.Insert (item, 0);
 			}
@@ -439,6 +439,7 @@ namespace MonoDevelop.Ide.Gui
 				cmd.Description = GettextCatalog.GetString ("Show {0}", cmd.Text);
 				IdeApp.CommandService.RegisterCommand (cmd);
 			}
+
 			padContentCollection.Add (content);
 		}
 
@@ -474,10 +475,12 @@ namespace MonoDevelop.Ide.Gui
 				Counters.PadsLoaded.Dec (1);
 				padCodons.Remove (win);
 			}
+
 			if (item != null) {
 				dock.RemoveItem (item);
 				itemToWindow.Remove (item);
 			}
+
 			padWindows.Remove (codon);
 		}
 

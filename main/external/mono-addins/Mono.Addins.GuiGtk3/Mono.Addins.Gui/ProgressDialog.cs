@@ -102,7 +102,7 @@ namespace Mono.Addins.GuiGtk3
 			if (exception != null)
 				Log (exception.ToString ());
 			Gtk.Application.Invoke (delegate {
-				Services.ShowError (exception, message, null, true);
+				Services.ShowError (exception, message, TransientFor, true);
 			});
 			hadError = true;
 		}

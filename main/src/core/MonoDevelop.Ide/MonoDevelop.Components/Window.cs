@@ -73,8 +73,8 @@ namespace MonoDevelop.Components
 
 		public override bool HasFocus {
 			get {
-				if (nativeWidget is Gtk.Window)
-					return ((Gtk.Window)nativeWidget).HasToplevelFocus;
+				if (nativeWidget is Gtk.Window gtkWindow)
+					return gtkWindow.Handle != IntPtr.Zero && gtkWindow.HasToplevelFocus;
 #if MAC
 				if (nativeWidget is AppKit.NSWindow)
 					return nativeWidget == AppKit.NSApplication.SharedApplication.KeyWindow;
@@ -202,7 +202,7 @@ namespace MonoDevelop.Components
 				return d.GetNativeWidget<Xwt.WindowFrame> ();
 
 			if (d.nativeWidget is Gtk.Window)
-				return Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk).WrapWindow ((Gtk.Window)d);
+				return Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).WrapWindow ((Gtk.Window)d);
 #if MAC
 			if (d.nativeWidget is AppKit.NSWindow)
 				return Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac).WrapWindow ((AppKit.NSWindow)d);

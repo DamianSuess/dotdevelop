@@ -30,7 +30,7 @@ using System.IO;
 using System.Collections.Generic;
 using Mono.Addins.Setup;
 using System.Text;
-using Mono.Unix;
+using Catalog = MonoDevelop.GtkCatalog;
 using System.Linq;
 using UI = Gtk.Builder.ObjectAttribute;
 using Gtk;
@@ -55,10 +55,7 @@ namespace Mono.Addins.GuiGtk3
 		[UI] Label labelHeader;
 		[UI] Image imageHeader;
 		[UI] Label labelVersion;
-		[UI] EventBox ebox;
-		[UI] EventBox ebox2;
 		[UI] Box vboxDesc;
-		[UI] ScrolledWindow scrolledwindow;
 
 		List<AddinRepositoryEntry> selectedEntry = new List<AddinRepositoryEntry> ();
 		List<Addin> selectedAddin = new List<Addin> ();
@@ -80,22 +77,22 @@ namespace Mono.Addins.GuiGtk3
 			builder.Autoconnect (this);
 			Add ((Box) builder.GetObject ("AddinInfoView"));
 			AllowInstall = true;
-			titleWidth = labelName.SizeRequest ().Width;
+			titleWidth = labelName.WidthRequest;
 			
 			HeaderBox hb = new HeaderBox (1,1,1,1);
 			hb.Show ();
 			hb.Replace (this);
 			
 			hb = new HeaderBox (1,0,0,0);
-			hb.SetPadding (6,6,6,6);
+			hb.SetPadding (10, 10, 6, 6);
 			hb.Show ();
-			hb.GradientBackround = true;
+			hb.GradientBackground = true;
 			hb.Replace (eboxButs);
 			
 			hb = new HeaderBox (0,1,0,0);
 			hb.SetPadding (6,6,6,6);
 			hb.Show ();
-			hb.GradientBackround = true;
+			hb.GradientBackground = true;
 			hb.Replace (boxHeader);
 			topHeaderBox = hb;
 
@@ -348,8 +345,6 @@ namespace Mono.Addins.GuiGtk3
 					labelVersion.WidthRequest = titleWidth;
 				}
 				
-				if (IsRealized)
-					SetComponentsBg ();
 			}
 		}
 		
@@ -389,27 +384,6 @@ namespace Mono.Addins.GuiGtk3
 		{
 			if (UninstallClicked != null)
 				UninstallClicked (this, e);
-		}
-		
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
-			HslColor gcol = ebox.Style.Background (Gtk.StateType.Normal);
-			gcol.L -= 0.03;
-			ebox.ModifyBg (Gtk.StateType.Normal, gcol);
-			ebox2.ModifyBg (Gtk.StateType.Normal, gcol);
-			scrolledwindow.ModifyBg (Gtk.StateType.Normal, gcol);
-			SetComponentsBg ();
-		}
-		
-		void SetComponentsBg ()
-		{
-			HslColor gcol = ebox.Style.Background (Gtk.StateType.Normal);
-			//gcol.L -= 0.03;
-			if (titleIcon != null)
-				titleIcon.ModifyBg (Gtk.StateType.Normal, gcol);
-			foreach (var i in previewImages)
-				i.ModifyBg (Gtk.StateType.Normal, gcol);
 		}
 		
 		protected virtual void OnUrlButtonClicked (object sender, System.EventArgs e)

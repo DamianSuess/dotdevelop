@@ -54,45 +54,20 @@ namespace Xwt.GtkBackend
 				min_width = (int)size.Width;
 				min_height = (int)size.Height;
 			} else {
-				int nat_width, nat_height;
-
+				// The frontend has already called OnGetPreferredSize. Calling the
+				// event sink here re-enters that override when it requests its base size.
 				if (Widget.RequestMode == Gtk.SizeRequestMode.WidthForHeight) {
-					if (widthConstraint.IsConstrained) {
-						Widget.GetPreferredHeightForWidth ((int)widthConstraint.AvailableSize, out min_height, out nat_height);
-					} else if (heightConstraint.IsConstrained) {
-						Widget.GetPreferredWidthForHeight ((int)heightConstraint.AvailableSize, out min_width, out nat_width);
-					} else if ((heightConstraint.IsConstrained) && (widthConstraint.IsConstrained)) {
-					} else {
-						Widget.GetPreferredHeight (out min_height, out nat_height);
-						Widget.GetPreferredWidthForHeight (min_height, out min_width, out nat_width);
-					}
+					Widget.GetPreferredHeight (out min_height, out _);
+					int height = heightConstraint.IsConstrained ? (int)heightConstraint.AvailableSize : min_height;
+					Widget.GetPreferredWidthForHeight (Math.Max (height, min_height), out min_width, out _);
 				} else if (Widget.RequestMode == Gtk.SizeRequestMode.HeightForWidth) {
-					if (heightConstraint.IsConstrained) {
-						Widget.GetPreferredWidthForHeight ((int)heightConstraint.AvailableSize, out min_width, out nat_width);
-					} else if (widthConstraint.IsConstrained) {
-						Widget.GetPreferredHeightForWidth ((int)widthConstraint.AvailableSize, out min_height, out nat_height);
-					} else if ((heightConstraint.IsConstrained) && (widthConstraint.IsConstrained)) {
-					} else {
-						Widget.GetPreferredWidth (out min_width, out nat_width);
-						Widget.GetPreferredHeightForWidth (min_width, out min_height, out nat_height);
-					}
+					Widget.GetPreferredWidth (out min_width, out _);
+					int width = widthConstraint.IsConstrained ? (int)widthConstraint.AvailableSize : min_width;
+					Widget.GetPreferredHeightForWidth (Math.Max (width, min_width), out min_height, out _);
 				} else {
-					Widget.GetPreferredWidth (out min_width, out nat_width);
-					Widget.GetPreferredHeightForWidth (min_width, out min_height, out nat_height);
+					Widget.GetPreferredWidth (out min_width, out _);
+					Widget.GetPreferredHeight (out min_height, out _);
 				}
-			}
-
-			if ((enabledEvents & WidgetEvent.PreferredSizeCheck) != 0) {
-				SizeConstraint wc = SizeConstraint.Unconstrained, hc = SizeConstraint.Unconstrained;
-				var cp = Widget.Parent as IConstraintProvider;
-				if (cp != null)
-					cp.GetConstraints (Widget, out wc, out hc);
-
-				ApplicationContext.InvokeUserCode (delegate {
-					var w = eventSink.GetPreferredSize (wc, hc);
-					min_width = (int) w.Width;
-					min_height = (int) w.Height;
-				});
 			}
 
 			if (Widget.WidthRequest > min_width)

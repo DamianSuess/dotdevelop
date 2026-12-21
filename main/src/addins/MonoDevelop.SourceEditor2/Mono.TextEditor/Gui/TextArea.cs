@@ -50,6 +50,8 @@ using MonoDevelop.Core;
 using MonoDevelop.Core.Text;
 using MonoDevelop.Ide.Editor;
 using MonoDevelop.Ide.Editor.Highlighting;
+using Cairo;
+using CairoHelper = Gtk.CairoHelper;
 
 namespace Mono.TextEditor
 {
@@ -126,15 +128,15 @@ namespace Mono.TextEditor
 			get { return imContext; }
 		}
 
-		public MenuItem CreateInputMethodMenuItem (string label)
+		public Gtk.MenuItem CreateInputMethodMenuItem (string label)
 		{
 			if (GtkWorkarounds.GtkMinorVersion >= 16) {
-				bool showMenu = (bool) GtkWorkarounds.GetProperty (Settings, "gtk-show-input-method-menu").Val;
-				if (!showMenu)
+				//bool showMenu = (bool) GtkWorkarounds.GetProperty (Settings, "gtk-show-input-method-menu").Val;
+				//if (!showMenu)
 					return null;
 			}
-			MenuItem imContextMenuItem = new MenuItem (label);
-			Menu imContextMenu = new Menu ();
+			Gtk.MenuItem imContextMenuItem = new Gtk.MenuItem (label);
+			Gtk.Menu imContextMenu = new Gtk.Menu ();
 			imContextMenuItem.Submenu = imContextMenu;
 			IMContext.AppendMenuitems (imContextMenu);
 			return imContextMenuItem;
@@ -329,7 +331,7 @@ namespace Mono.TextEditor
 					nextTipX = tipX;
 					nextTipY = tipY;
 					nextTipOffset = tipOffset;
-					nextTipScheduledTime = DateTime.FromBinary (0);
+					nextTipScheduledTime = System.DateTime.FromBinary (0);
 					tipItem = null;
 					TooltipTimer ();
 				}
@@ -451,9 +453,9 @@ namespace Mono.TextEditor
 				args.RetVal = true;
 			};
 			
-			using (Pixmap inv = new Pixmap (null, 1, 1, 1)) {
-				invisibleCursor = new Cursor (inv, inv, Gdk.Color.Zero, Gdk.Color.Zero, 0, 0);
-			}
+
+			invisibleCursor = new Cursor (CursorType.BlankCursor);
+
 			
 			InitAnimations ();
 			this.Document.HeightChanged += HandleDocumentHeightChanged;
@@ -908,27 +910,30 @@ namespace Mono.TextEditor
 
 		protected override void OnRealized ()
 		{
-			WidgetFlags |= WidgetFlags.Realized;
+			this.IsRealized = true;
 			WindowAttr attributes = new WindowAttr () {
 				WindowType = Gdk.WindowType.Child,
 				X = Allocation.X,
 				Y = Allocation.Y,
 				Width = Allocation.Width,
 				Height = Allocation.Height,
-				Wclass = WindowClass.InputOutput,
+//				Wclass = WindowClass.InputOutput,
 				Visual = this.Visual,
-				Colormap = this.Colormap,
+//				Colormap = this.Colormap,
 				EventMask = (int)(this.Events | Gdk.EventMask.ExposureMask),
 				Mask = this.Events | Gdk.EventMask.ExposureMask,
 			};
 			
-			WindowAttributesType mask = WindowAttributesType.X | WindowAttributesType.Y | WindowAttributesType.Colormap | WindowAttributesType.Visual;
-			GdkWindow = new Gdk.Window (ParentWindow, attributes, mask);
+			WindowAttributesType mask = WindowAttributesType.X | WindowAttributesType.Y /*| WindowAttributesType.Colormap */| WindowAttributesType.Visual;
+			var childWindow = new Gdk.Window (ParentWindow, attributes, mask);
+			// gtk_widget_set_window takes ownership of a reference until unrealize.
+			_ = childWindow.OwnedHandle;
+			Window = childWindow;
 			GdkWindow.UserData = Raw;
-			GdkWindow.Background = Style.Background (StateType.Normal);
-			Style = Style.Attach (GdkWindow);
+//			GdkWindow.Background = Style.Background (StateType.Normal);
+//			Style = Style.Attach (GdkWindow);
 
-			imContext.ClientWindow = this.GdkWindow;
+			imContext.ClientWindow = childWindow;
 			Caret.PositionChanged += CaretPositionChanged;
 
 			SetWidgetBgFromStyle ();
@@ -989,18 +994,8 @@ namespace Mono.TextEditor
 			if (this.textEditorData.ColorStyle != null && GdkWindow != null) {
 				settingWidgetBg = true; //prevent infinite recusion
 
-				Widget parent = this;
-				while (parent != null && !(parent is ScrolledWindow)) {
-					parent = parent.Parent;
-				}
-
-				if (parent != null) {
-					
-					parent.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));
-				}
-
-				// set additionally the real parent background for gtk themes that use the content background
-				// to draw the scrollbar slider trough.
+				// Keep the scrolled window's edge indicators transparent. Applying the
+				// editor background to it also paints over the first and last lines.
 				this.Parent.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));
 
 				this.ModifyBg (StateType.Normal, SyntaxHighlightingService.GetColor (textEditorData.ColorStyle, EditorThemeColors.Background));
@@ -1090,7 +1085,6 @@ namespace Mono.TextEditor
 
 		void HeightTree_LineUpdateFrom (object sender, TextEditor.HeightTree.HeightChangedEventArgs e)
 		{
-			//Console.WriteLine ("redraw from :" + e.Line);
 			RedrawFromLine (e.Line);
 
 		}
@@ -1141,8 +1135,8 @@ namespace Mono.TextEditor
 		
 		public new void QueueDrawArea (int x, int y, int w, int h)
 		{
-			if (GdkWindow != null) {
-				GdkWindow.InvalidateRect (new Rectangle (x, y, w, h), false);
+			if (Window != null) {
+				Window.InvalidateRect (new Gdk.Rectangle (x, y, w, h), false);
 #if DEBUG_EXPOSE
 				Console.WriteLine ("invalidated {0},{1} {2}x{3}", x, y, w, h);
 #endif
@@ -1161,7 +1155,6 @@ namespace Mono.TextEditor
 		{
 			if (isDisposed)
 				return;
-//				Console.WriteLine ("Redraw position: logicalLine={0}, logicalColumn={1}", logicalLine, logicalColumn);
 			RedrawLine (logicalLine, false);
 		}
 		
@@ -1180,7 +1173,6 @@ namespace Mono.TextEditor
 			
 		internal void RedrawLines (int start, int end, bool removeLineCache = true)
 		{
-//			Console.WriteLine ("redraw lines: start={0}, end={1}", start, end);
 			if (isDisposed)
 				return;
 			if (start < 0)
@@ -1199,7 +1191,6 @@ namespace Mono.TextEditor
 		
 		public void RedrawFromLine (int logicalLine)
 		{
-//			Console.WriteLine ("Redraw from line: logicalLine={0}", logicalLine);
 			if (isDisposed)
 				return;
 			int y = System.Math.Max (0, (int)(-this.textEditorData.VAdjustment.Value + LineToY (logicalLine)));
@@ -1361,11 +1352,11 @@ namespace Mono.TextEditor
 			GtkWorkarounds.MapKeys (evnt, out key, out mod, out accels);
 
 			if (key == Gdk.Key.space) {
-				cm.HandleItemCommand (Margin.ItemCommand.ActivateCurrentItem);
+				cm.HandleItemCommand (Mono.TextEditor.Margin.ItemCommand.ActivateCurrentItem);
 			} else if (key == Gdk.Key.Up) {
-				cm.HandleItemCommand (Margin.ItemCommand.FocusPreviousItem);
+				cm.HandleItemCommand (Mono.TextEditor.Margin.ItemCommand.FocusPreviousItem);
 			} else if (key == Gdk.Key.Down) {
-				cm.HandleItemCommand (Margin.ItemCommand.FocusNextItem);
+				cm.HandleItemCommand (Mono.TextEditor.Margin.ItemCommand.FocusNextItem);
 			} else if (key == Gdk.Key.Tab || key == Gdk.Key.Right) {
 				return FocusNextMargin (Gtk.DirectionType.TabForward);
 			} else if (key == Gdk.Key.ISO_Left_Tab || key == Gdk.Key.Left) {
@@ -1559,18 +1550,18 @@ namespace Mono.TextEditor
 		{
 			var undo = OpenUndoGroup ();
 			int dragOffset = Document.LocationToOffset (dragCaretPos);
-			if (context.Action == DragAction.Move) {
-				if (CanEdit (Caret.Line) && !selection.IsEmpty) {
-					var selectionRange = selection.GetSelectionRange (textEditorData);
-					if (selectionRange.Offset < dragOffset)
-						dragOffset -= selectionRange.Length;
-					Caret.PreserveSelection = true;
-					textEditorData.DeleteSelection (selection);
-					Caret.PreserveSelection = false;
-
-					selection = MonoDevelop.Ide.Editor.Selection.Empty;
-				}
-			}
+//			if (context.Action == DragAction.Move) {
+//				if (CanEdit (Caret.Line) && !selection.IsEmpty) {
+//					var selectionRange = selection.GetSelectionRange (textEditorData);
+//					if (selectionRange.Offset < dragOffset)
+//						dragOffset -= selectionRange.Length;
+//					Caret.PreserveSelection = true;
+//					textEditorData.DeleteSelection (selection);
+//					Caret.PreserveSelection = false;
+//
+//					selection = MonoDevelop.Ide.Editor.Selection.Empty;
+//				}
+//			}
 			if (selection_data.Length > 0 && selection_data.Format == 8) {
 				Caret.Offset = dragOffset;
 				if (CanEdit (dragCaretPos.Line)) {
@@ -2328,34 +2319,32 @@ namespace Mono.TextEditor
 		DateTime started = DateTime.Now;
 #endif
 		Stopwatch timingsWatch = new Stopwatch ();
-		protected override bool OnExposeEvent (Gdk.EventExpose e)
+		protected override bool OnDrawn (Context cr)
 		{
 			if (this.isDisposed)
 				return false;
 
 			try {
-				ExposeEventInternal (e);
+				ExposeEventInternal (cr);
 			} catch (Exception ex) {
 				GLib.ExceptionManager.RaiseUnhandledException (ex, false);
 			}
 
 			keyPressTimings.EndTimer (true);
-			return base.OnExposeEvent (e);
+			return base.OnDrawn (cr);
 		}
-
-		void ExposeEventInternal (Gdk.EventExpose e)
+		void ExposeEventInternal (Context cr)
 		{
 			UpdateAdjustments ();
 
-			var area = e.Region.Clipbox;
+			_ = Gdk.CairoHelper.GetClipRectangle (cr, out var area);
 			var cairoArea = new Cairo.Rectangle (area.X, area.Y, area.Width, area.Height);
-			using (Cairo.Context cr = Gdk.CairoHelper.Create (e.Window))
-			using (Cairo.Context textViewCr = Gdk.CairoHelper.Create (e.Window)) {
+
+			using (var textViewCr = Gdk.CairoHelper.Create (Window)) {
 				UpdateMarginXOffsets ();
 				
 				cr.LineWidth = Options.Zoom;
 				textViewCr.LineWidth = Options.Zoom;
-
 				timingsWatch.Restart ();
 				RenderMargins (cr, textViewCr, cairoArea);
 				keyPressTimings.AddMarginDrawingTime (timingsWatch.Elapsed);
@@ -2381,7 +2370,7 @@ namespace Mono.TextEditor
 
 			if (Caret.IsVisible) {
 				timingsWatch.Restart ();
-				textViewMargin.DrawCaret (e.Window, Allocation);
+				textViewMargin.DrawCaret (Window, Allocation);
 				keyPressTimings.AddCaretDrawingTime (timingsWatch.Elapsed);
 			}
 		}
@@ -3186,7 +3175,7 @@ namespace Mono.TextEditor
 		int nextTipOffset = 0;
 		int nextTipX=0; int nextTipY=0;
 		Gdk.ModifierType nextTipModifierState = ModifierType.None;
-		DateTime nextTipScheduledTime; // Time at which we want the tooltip to show
+		System.DateTime nextTipScheduledTime; // Time at which we want the tooltip to show
 		
 		void ShowTooltip (Gdk.ModifierType modifierState, DocumentLocation location)
 		{
@@ -3247,7 +3236,7 @@ namespace Mono.TextEditor
 			nextTipY = yloc;
 			nextTipOffset = offset;
 			nextTipModifierState = modifierState;
-			nextTipScheduledTime = DateTime.Now + TimeSpan.FromMilliseconds (TooltipTimeout);
+			nextTipScheduledTime = System.DateTime.Now + TimeSpan.FromMilliseconds (TooltipTimeout);
 			// If a tooltip is already scheduled, there is no need to create a new timer.
 			if (tipShowTimeoutId == 0)
 				tipShowTimeoutId = GLib.Timeout.Add (timeOut, () => { TooltipTimer (); return false; });
@@ -3261,7 +3250,7 @@ namespace Mono.TextEditor
 			if (nextTipOffset == -1)
 				return;
 			
-			int remainingMs = (int) (nextTipScheduledTime - DateTime.Now).TotalMilliseconds;
+			int remainingMs = (int) (nextTipScheduledTime - System.DateTime.Now).TotalMilliseconds;
 			if (remainingMs > 50) {
 				// Still some significant time left. Re-schedule the timer
 				tipShowTimeoutId = GLib.Timeout.Add ((uint) remainingMs, () => { TooltipTimer (); return false; });
@@ -3537,7 +3526,7 @@ namespace Mono.TextEditor
 		{
 			if (animation == null)
 				return;
-			Rectangle bounds = animation.Drawer.AnimationBounds;
+			var bounds = animation.Drawer.AnimationBounds;
 			actors.Remove (animation);
 			if (animation is IDisposable)
 				((IDisposable)animation).Dispose ();
@@ -3547,7 +3536,7 @@ namespace Mono.TextEditor
 		void OnAnimationIteration (object sender, EventArgs args)
 		{
 			foreach (Animation actor in actors) {
-				Rectangle bounds = actor.Drawer.AnimationBounds;
+				var bounds = actor.Drawer.AnimationBounds;
 				QueueDrawArea (bounds.X, bounds.Y, bounds.Width, bounds.Height);
 			}
 		}
@@ -3758,7 +3747,7 @@ namespace Mono.TextEditor
 		
 		protected override void OnMapped ()
 		{
-			WidgetFlags |= WidgetFlags.Mapped;
+			this.IsMapped = true;
 			// Note: SourceEditorWidget.ShowAutoSaveWarning() might have set TextEditor.Visible to false,
 			// in which case we want to not map it (would cause a gtk+ critical error).
 			containerChildren.ForEach (child => { if (child.Child.Visible) child.Child.Map (); });
@@ -3767,7 +3756,7 @@ namespace Mono.TextEditor
 		
 		protected override void OnUnmapped ()
 		{
-			WidgetFlags &= ~WidgetFlags.Mapped;
+			this.IsMapped = false;
 			
 			// We hide the window first so that the user doesn't see widgets disappearing one by one.
 			GdkWindow.Hide ();
@@ -3775,7 +3764,7 @@ namespace Mono.TextEditor
 			containerChildren.ForEach (child => child.Child.Unmap ());
 		}
 
-		void ResizeChild (Rectangle allocation, MonoTextEditor.EditorContainerChild child)
+		void ResizeChild (Gdk.Rectangle allocation, MonoTextEditor.EditorContainerChild child)
 		{
 			Requisition req = child.Child.SizeRequest ();
 			var childRectangle = new Gdk.Rectangle (child.X, child.Y, req.Width, req.Height);
@@ -3789,7 +3778,7 @@ namespace Mono.TextEditor
 			child.Child.SizeAllocate (childRectangle);
 		}
 		
-		void SetChildrenPositions (Rectangle allocation)
+		void SetChildrenPositions (Gdk.Rectangle allocation)
 		{
 			foreach (var child in containerChildren.ToArray ()) {
 				ResizeChild (allocation, child);

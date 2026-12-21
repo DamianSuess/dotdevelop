@@ -97,6 +97,7 @@ namespace Xwt.GtkBackend
 
 		protected sealed override bool OnDrawn (Context cr)
 		{
+			cr.Save ();
 			if (BackgroundColor.HasValue)
 			{
 				// We clear the surface with a transparent color if possible
@@ -108,7 +109,7 @@ namespace Xwt.GtkBackend
 				cr.Paint();
 			}
 			var handled = OnDraw (cr);
-			cr.Restore();
+			cr.Restore ();
 
 			return handled || base.OnDrawn (cr);
 		}

@@ -30,6 +30,7 @@ using Gtk;
 using System;
 using MonoDevelop.Ide.Gui;
 using System.Linq;
+using Cairo;
 using MonoDevelop.Core;
 using MonoDevelop.Ide;
 using MonoDevelop.Components;
@@ -197,8 +198,8 @@ namespace MonoDevelop.Components.Docking
 			if (IsRealized && labelWidget?.Visible == true) {
 				var font = IdeServices.FontService.SansFont.CopyModified (null, Pango.Weight.Bold);
 				font.AbsoluteSize = Pango.Units.FromPixels (11);
-				labelWidget.ModifyFont (font);
-				labelWidget.ModifyText (StateType.Normal, (active ? visualStyle.PadTitleLabelColor.Value : visualStyle.InactivePadTitleLabelColor.Value).ToGdkColor ());
+				labelWidget.OverrideFont (font);
+				labelWidget.ModifyFg (StateType.Normal, (active ? visualStyle.PadTitleLabelColor.Value : visualStyle.InactivePadTitleLabelColor.Value).ToGdkColor ());
 			}
 
 			var r = WidthRequest;
@@ -692,16 +693,34 @@ namespace MonoDevelop.Components.Docking
 			UpdateVisualStyle ();
 		}
 		
-		protected override void OnSizeRequested (ref Gtk.Requisition req)
+		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
 		{
-			if (Child != null) {
-				req = Child.SizeRequest ();
-				req.Width += (int)(TabPadding.Left + TabPadding.Right);
-				if (active)
-					req.Height += (int)(TabActivePadding.Top + TabActivePadding.Bottom);
-				else
-					req.Height += (int)(TabPadding.Top + TabPadding.Bottom);
-			}
+			min_height = natural_height = 0;
+			if (Child == null)
+				return;
+
+			Child.GetPreferredHeight (out min_height, out natural_height);
+			// A configured title height already includes the tab artwork's padding.
+			if (visualStyle?.PadTitleHeight != null)
+				return;
+
+			var padding = active ? TabActivePadding : TabPadding;
+			int extra = (int)(padding.Top + padding.Bottom);
+			min_height += extra;
+			natural_height += extra;
+		}
+
+		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
+		{
+			min_width = natural_width = 0;
+			if (Child == null)
+				return;
+
+			Child.GetPreferredWidth (out min_width, out natural_width);
+			var padding = TabPadding;
+			int extra = (int)(padding.Left + padding.Right);
+			min_width += extra;
+			natural_width += extra;
 		}
 					
 		protected override void OnSizeAllocated (Gdk.Rectangle rect)
@@ -728,78 +747,79 @@ namespace MonoDevelop.Components.Docking
 			}
 		}
 
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+		protected override bool OnDrawn (Context cr)
 		{
 			if (VisualStyle.TabStyle == DockTabStyle.Normal)
-				DrawAsBrowser (evnt);
+				DrawAsBrowser (cr);
 			else
-				DrawNormal (evnt);
+				DrawNormal (cr);
 
-			if (HasFocus) {
-				var alloc = labelWidget.Allocation;
-				Gtk.Style.PaintFocus (Style, GdkWindow, State, alloc, this, "label",
-				                      alloc.X, alloc.Y, alloc.Width, alloc.Height);
+			if (HasFocus && labelWidget != null && labelWidget.TranslateCoordinates (this, 0, 0, out int x, out int y)) {
+				StyleContext.RenderFocus (cr, x, y, labelWidget.AllocatedWidth, labelWidget.AllocatedHeight);
 			}
-			return base.OnExposeEvent (evnt);
+
+			return base.OnDrawn (cr);
 		}
 
-		void DrawAsBrowser (Gdk.EventExpose evnt)
+		void DrawAsBrowser (Context ctx)
 		{
 			bool first = true;
 			bool last = true;
 
 			if (Parent is TabStrip.TabStripBox) {
-				var tsb = (TabStrip.TabStripBox) Parent;
+				var tsb = (TabStrip.TabStripBox)Parent;
 				var cts = tsb.Children;
 				first = cts[0] == this;
 				last = cts[cts.Length - 1] == this;
 			}
 
-			using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-				if (first && last) {
-					ctx.Rectangle (Allocation.X, Allocation.Y, Allocation.Width, Allocation.Height);
-					ctx.SetSourceColor (VisualStyle.PadBackgroundColor.Value.ToCairoColor ());
-					ctx.Fill ();
-				} else {
-					var image = Active ? dockTabActiveBackImage : dockTabBackImage;
-					image = image.WithSize (Allocation.Width, Allocation.Height);
+			ctx.Save ();
+			if (first && last) {
+				ctx.Rectangle (0, 0, Allocation.Width, Allocation.Height);
+				ctx.SetSourceColor (VisualStyle.PadBackgroundColor.Value.ToCairoColor ());
+				ctx.Fill ();
+			} else {
+				var image = Active ? dockTabActiveBackImage : dockTabBackImage;
+				image = image.WithSize (Allocation.Width, Allocation.Height);
 
-					ctx.DrawImage (this, image, Allocation.X, Allocation.Y);
-				}
+				ctx.DrawImage (this, image, 0, 0);
 			}
+
+			ctx.Restore ();
 		}
 
-		void DrawNormal (Gdk.EventExpose evnt)
+		void DrawNormal (Context ctx)
 		{
-			using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-				var x = Allocation.X;
-				var y = Allocation.Y;
+			ctx.Save ();
+			const int x = 0;
+			const int y = 0;
 
-				ctx.Rectangle (x, y + 1, Allocation.Width, Allocation.Height - 1);
-				ctx.SetSourceColor (Styles.DockBarBackground.ToCairoColor ());
+			ctx.Rectangle (x, y + 1, Allocation.Width, Allocation.Height - 1);
+			ctx.SetSourceColor (Styles.DockBarBackground.ToCairoColor ());
+			ctx.Fill ();
+
+			/*
+			if (active) {
+				double offset = Allocation.Height * 0.25;
+				var rect = new Cairo.Rectangle (x - Allocation.Height + offset, y, Allocation.Height, Allocation.Height);
+				var cg = new Cairo.RadialGradient (rect.X + rect.Width / 2, rect.Y + rect.Height / 2, 0, rect.X, rect.Y + rect.Height / 2, rect.Height / 2);
+				cg.AddColorStop (0, Styles.DockTabBarShadowGradientStart);
+				cg.AddColorStop (1, Styles.DockTabBarShadowGradientEnd);
+				ctx.Pattern = cg;
+				ctx.Rectangle (rect);
 				ctx.Fill ();
 
-				/*
-				if (active) {
-					double offset = Allocation.Height * 0.25;
-					var rect = new Cairo.Rectangle (x - Allocation.Height + offset, y, Allocation.Height, Allocation.Height);
-					var cg = new Cairo.RadialGradient (rect.X + rect.Width / 2, rect.Y + rect.Height / 2, 0, rect.X, rect.Y + rect.Height / 2, rect.Height / 2);
-					cg.AddColorStop (0, Styles.DockTabBarShadowGradientStart);
-					cg.AddColorStop (1, Styles.DockTabBarShadowGradientEnd);
-					ctx.Pattern = cg;
-					ctx.Rectangle (rect);
-					ctx.Fill ();
-
-					rect = new Cairo.Rectangle (x + Allocation.Width - offset, y, Allocation.Height, Allocation.Height);
-					cg = new Cairo.RadialGradient (rect.X + rect.Width / 2, rect.Y + rect.Height / 2, 0, rect.X, rect.Y + rect.Height / 2, rect.Height / 2);
-					cg.AddColorStop (0, Styles.DockTabBarShadowGradientStart);
-					cg.AddColorStop (1, Styles.DockTabBarShadowGradientEnd);
-					ctx.Pattern = cg;
-					ctx.Rectangle (rect);
-					ctx.Fill ();
-				}
-				*/
+				rect = new Cairo.Rectangle (x + Allocation.Width - offset, y, Allocation.Height, Allocation.Height);
+				cg = new Cairo.RadialGradient (rect.X + rect.Width / 2, rect.Y + rect.Height / 2, 0, rect.X, rect.Y + rect.Height / 2, rect.Height / 2);
+				cg.AddColorStop (0, Styles.DockTabBarShadowGradientStart);
+				cg.AddColorStop (1, Styles.DockTabBarShadowGradientEnd);
+				ctx.Pattern = cg;
+				ctx.Rectangle (rect);
+				ctx.Fill ();
 			}
+			*/
+			ctx.Restore ();
+
 		}
 	}
 }

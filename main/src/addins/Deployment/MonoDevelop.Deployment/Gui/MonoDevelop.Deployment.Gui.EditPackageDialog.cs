@@ -29,7 +29,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.Name = "MonoDevelop.Deployment.Gui.EditPackageDialog";
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.Deployment.Gui.EditPackageDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -54,7 +54,7 @@ namespace MonoDevelop.Deployment.Gui
 			// Container child hbox4.Gtk.Box+BoxChild
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Name:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Name:");
 			this.hbox4.Add (this.label4);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox4 [this.label4]));
 			w2.Position = 0;
@@ -89,7 +89,7 @@ namespace MonoDevelop.Deployment.Gui
 			// Notebook tab
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Package Settings");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Package Settings");
 			this.notebook.SetTabLabel (this.targetBox, this.label2);
 			this.label2.ShowAll ();
 			// Container child notebook.Gtk.Notebook+NotebookChild
@@ -101,7 +101,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label6 = new global::Gtk.Label ();
 			this.label6.Name = "label6";
 			this.label6.Xalign = 0F;
-			this.label6.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the projects and solutions you want to include in the package:");
+			this.label6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Select the projects and solutions you want to include in the package:");
 			this.vbox4.Add (this.label6);
 			global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.label6]));
 			w7.Position = 0;
@@ -120,7 +120,7 @@ namespace MonoDevelop.Deployment.Gui
 			// Notebook tab
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Projects/Solutions");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Projects/Solutions");
 			this.notebook.SetTabLabel (this.vbox4, this.label1);
 			this.label1.ShowAll ();
 			// Container child notebook.Gtk.Notebook+NotebookChild
@@ -141,7 +141,7 @@ namespace MonoDevelop.Deployment.Gui
 			// Notebook tab
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("Files");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Files");
 			this.notebook.SetTabLabel (this.pageFiles, this.label5);
 			this.label5.ShowAll ();
 			this.vbox2.Add (this.notebook);
@@ -151,7 +151,7 @@ namespace MonoDevelop.Deployment.Gui
 			global::Gtk.Box.BoxChild w13 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
 			w13.Position = 0;
 			// Internal child MonoDevelop.Deployment.Gui.EditPackageDialog.ActionArea
-			global::Gtk.HButtonBox w14 = this.ActionArea;
+			global::Gtk.HButtonBox w14 = (Gtk.HButtonBox)this.ActionArea;
 			w14.Name = "dialog1_ActionArea";
 			w14.Spacing = 6;
 			w14.BorderWidth = ((uint)(5));

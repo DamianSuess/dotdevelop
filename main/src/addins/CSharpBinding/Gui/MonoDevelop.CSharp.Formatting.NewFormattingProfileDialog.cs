@@ -23,11 +23,15 @@ namespace MonoDevelop.CSharp.Formatting
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CSharp.Formatting.NewFormattingProfileDialog
 			this.Name = "MonoDevelop.CSharp.Formatting.NewFormattingProfileDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("New Profile");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("New Profile");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.BorderWidth = ((uint)(6));
 			// Internal child MonoDevelop.CSharp.Formatting.NewFormattingProfileDialog.VBox
+#if GTK3
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
+#else
 			global::Gtk.VBox w1 = this.VBox;
+#endif
 			w1.Name = "dialog1_VBox";
 			w1.Spacing = 6;
 			w1.BorderWidth = ((uint)(2));
@@ -39,7 +43,7 @@ namespace MonoDevelop.CSharp.Formatting
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("_Profile name:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Profile name:");
 			this.label3.UseUnderline = true;
 			this.vbox4.Add (this.label3);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.label3]));
@@ -61,7 +65,7 @@ namespace MonoDevelop.CSharp.Formatting
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("_Initialize from profile:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Initialize from profile:");
 			this.label4.UseUnderline = true;
 			this.vbox4.Add (this.label4);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.label4]));
@@ -69,7 +73,11 @@ namespace MonoDevelop.CSharp.Formatting
 			w4.Expand = false;
 			w4.Fill = false;
 			// Container child vbox4.Gtk.Box+BoxChild
+#if GTK3
+			this.comboboxInitFrom = new global::Gtk.ComboBoxText();
+#else
 			this.comboboxInitFrom = global::Gtk.ComboBox.NewText ();
+#endif
 			this.comboboxInitFrom.Name = "comboboxInitFrom";
 			this.vbox4.Add (this.comboboxInitFrom);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.comboboxInitFrom]));
@@ -82,7 +90,11 @@ namespace MonoDevelop.CSharp.Formatting
 			w6.Expand = false;
 			w6.Fill = false;
 			// Internal child MonoDevelop.CSharp.Formatting.NewFormattingProfileDialog.ActionArea
+#if GTK3
+			global::Gtk.HButtonBox w7 = (Gtk.HButtonBox)this.ActionArea;
+#else
 			global::Gtk.HButtonBox w7 = this.ActionArea;
+#endif
 			w7.Name = "dialog1_ActionArea";
 			w7.Spacing = 10;
 			w7.BorderWidth = ((uint)(5));

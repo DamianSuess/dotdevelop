@@ -17,7 +17,7 @@ namespace MonoDevelop.Ide.FindInFiles
 		
 		private global::Gtk.Table tableFindAndReplace;
 		
-		private global::Gtk.ComboBoxEntry comboboxentryFind;
+		private global::Gtk.ComboBoxText comboboxentryFind;
 		
 		private global::Gtk.HBox hbox2;
 		
@@ -53,7 +53,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.SkipPagerHint = true;
 			this.SkipTaskbarHint = true;
 			// Internal child MonoDevelop.Ide.FindInFiles.FindInFilesDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.Spacing = 6;
 			w1.BorderWidth = ((uint)(2));
@@ -67,15 +67,15 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.hbox3.Name = "hbox3";
 			this.hbox3.Spacing = 6;
 			// Container child hbox3.Gtk.Box+BoxChild
-			this.toggleFindInFiles = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Find in Files"));
-			this.toggleFindInFiles.TooltipMarkup = global::Mono.Unix.Catalog.GetString ("Switch to Find in Files");
+			this.toggleFindInFiles = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Find in Files"));
+			this.toggleFindInFiles.TooltipMarkup = global::MonoDevelop.Core.GettextCatalog.GetString ("Switch to Find in Files");
 			this.toggleFindInFiles.CanFocus = true;
 			this.toggleFindInFiles.Name = "toggleFindInFiles";
 			this.toggleFindInFiles.Active = true;
 			this.toggleFindInFiles.DrawIndicator = false;
 			this.toggleFindInFiles.UseUnderline = true;
 			this.toggleFindInFiles.Relief = ((global::Gtk.ReliefStyle)(2));
-			this.toggleFindInFiles.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			this.toggleFindInFiles.Group = new global::Gtk.RadioButton [0];
 			this.hbox3.Add (this.toggleFindInFiles);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox3 [this.toggleFindInFiles]));
 			w2.Position = 0;
@@ -89,8 +89,8 @@ namespace MonoDevelop.Ide.FindInFiles
 			w3.Expand = false;
 			w3.Fill = false;
 			// Container child hbox3.Gtk.Box+BoxChild
-			this.toggleReplaceInFiles = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Replace in Files"));
-			this.toggleReplaceInFiles.TooltipMarkup = global::Mono.Unix.Catalog.GetString ("Switch to Replace in Files");
+			this.toggleReplaceInFiles = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Replace in Files"));
+			this.toggleReplaceInFiles.TooltipMarkup = global::MonoDevelop.Core.GettextCatalog.GetString ("Switch to Replace in Files");
 			this.toggleReplaceInFiles.CanFocus = true;
 			this.toggleReplaceInFiles.Name = "toggleReplaceInFiles";
 			this.toggleReplaceInFiles.DrawIndicator = false;
@@ -116,7 +116,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.tableFindAndReplace.RowSpacing = ((uint)(6));
 			this.tableFindAndReplace.ColumnSpacing = ((uint)(6));
 			// Container child tableFindAndReplace.Gtk.Table+TableChild
-			this.comboboxentryFind = global::Gtk.ComboBoxEntry.NewText ();
+			this.comboboxentryFind = new global::Gtk.ComboBoxText ();
 			this.comboboxentryFind.Name = "comboboxentryFind";
 			this.tableFindAndReplace.Add (this.comboboxentryFind);
 			global::Gtk.Table.TableChild w6 = ((global::Gtk.Table.TableChild)(this.tableFindAndReplace [this.comboboxentryFind]));
@@ -128,7 +128,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.hbox2.Name = "hbox2";
 			this.hbox2.Spacing = 6;
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.comboboxScope = global::Gtk.ComboBox.NewText ();
+			this.comboboxScope = new global::Gtk.ComboBoxText ();
 			this.comboboxScope.Name = "comboboxScope";
 			this.hbox2.Add (this.comboboxScope);
 			global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(this.hbox2 [this.comboboxScope]));
@@ -147,7 +147,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.labelFind = new global::Gtk.Label ();
 			this.labelFind.Name = "labelFind";
 			this.labelFind.Xalign = 0F;
-			this.labelFind.LabelProp = global::Mono.Unix.Catalog.GetString ("_Find:");
+			this.labelFind.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Find:");
 			this.labelFind.UseUnderline = true;
 			this.tableFindAndReplace.Add (this.labelFind);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.tableFindAndReplace [this.labelFind]));
@@ -157,7 +157,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.labelScope = new global::Gtk.Label ();
 			this.labelScope.Name = "labelScope";
 			this.labelScope.Xalign = 0F;
-			this.labelScope.LabelProp = global::Mono.Unix.Catalog.GetString ("_Look in:");
+			this.labelScope.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Look in:");
 			this.labelScope.UseUnderline = true;
 			this.tableFindAndReplace.Add (this.labelScope);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.tableFindAndReplace [this.labelScope]));
@@ -182,7 +182,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.checkbuttonCaseSensitive = new global::Gtk.CheckButton ();
 			this.checkbuttonCaseSensitive.CanFocus = true;
 			this.checkbuttonCaseSensitive.Name = "checkbuttonCaseSensitive";
-			this.checkbuttonCaseSensitive.Label = global::Mono.Unix.Catalog.GetString ("C_ase sensitive");
+			this.checkbuttonCaseSensitive.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("C_ase sensitive");
 			this.checkbuttonCaseSensitive.DrawIndicator = true;
 			this.checkbuttonCaseSensitive.UseUnderline = true;
 			this.table1.Add (this.checkbuttonCaseSensitive);
@@ -192,7 +192,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.checkbuttonRegexSearch = new global::Gtk.CheckButton ();
 			this.checkbuttonRegexSearch.CanFocus = true;
 			this.checkbuttonRegexSearch.Name = "checkbuttonRegexSearch";
-			this.checkbuttonRegexSearch.Label = global::Mono.Unix.Catalog.GetString ("Rege_x search");
+			this.checkbuttonRegexSearch.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Rege_x search");
 			this.checkbuttonRegexSearch.DrawIndicator = true;
 			this.checkbuttonRegexSearch.UseUnderline = true;
 			this.table1.Add (this.checkbuttonRegexSearch);
@@ -204,7 +204,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			this.checkbuttonWholeWordsOnly = new global::Gtk.CheckButton ();
 			this.checkbuttonWholeWordsOnly.CanFocus = true;
 			this.checkbuttonWholeWordsOnly.Name = "checkbuttonWholeWordsOnly";
-			this.checkbuttonWholeWordsOnly.Label = global::Mono.Unix.Catalog.GetString ("_Whole words only");
+			this.checkbuttonWholeWordsOnly.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("_Whole words only");
 			this.checkbuttonWholeWordsOnly.DrawIndicator = true;
 			this.checkbuttonWholeWordsOnly.UseUnderline = true;
 			this.table1.Add (this.checkbuttonWholeWordsOnly);
@@ -223,7 +223,7 @@ namespace MonoDevelop.Ide.FindInFiles
 			w17.Expand = false;
 			w17.Fill = false;
 			// Internal child MonoDevelop.Ide.FindInFiles.FindInFilesDialog.ActionArea
-			global::Gtk.HButtonBox w18 = this.ActionArea;
+			global::Gtk.HButtonBox w18 = (Gtk.HButtonBox)this.ActionArea;
 			w18.Name = "dialog1_ActionArea";
 			w18.Spacing = 6;
 			w18.BorderWidth = ((uint)(5));

@@ -162,7 +162,7 @@ namespace MonoDevelop.Ide.Projects
 			return refTreeStore.AppendValues (txt, secondaryTxt, GetTypeText (refInfo), refInfo.Reference, refInfo, ImageService.GetIcon ("md-package", IconSize.Dnd));
 		}
 
-		[DllImport ("libgtk-win32-2.0-0.dll", CallingConvention = CallingConvention.Cdecl)]
+		[DllImport ("libgtk-3-0.dll", CallingConvention = CallingConvention.Cdecl)]
 		private static extern void gtk_notebook_set_action_widget (IntPtr notebook, IntPtr widget, int packType);
 
 		public SelectReferenceDialog ()
@@ -343,7 +343,7 @@ namespace MonoDevelop.Ide.Projects
 		protected void RemoveReference (object sender, EventArgs e)
 		{
 			TreeIter iter;
-			TreeModel mdl;
+			ITreeModel mdl;
 			if (ReferencesTreeView.Selection.GetSelected (out mdl, out iter)) {
 				ProjectReference pref = (ProjectReference)refTreeStore.GetValue (iter, ProjectReferenceColumn);
 				foreach (var p in panels)
@@ -495,7 +495,7 @@ namespace MonoDevelop.Ide.Projects
 
 		public CombinedBox ()
 		{
-			filterEntry = new SearchEntry ();
+			filterEntry = new MonoDevelop.Components.SearchEntry ();
 			filterEntry.WidthRequest = 180;
 			filterEntry.Ready = true;
 			filterEntry.ForceFilterButtonVisible = true;
@@ -541,12 +541,13 @@ namespace MonoDevelop.Ide.Projects
 			RepositionFilter ();
 		}
 
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
 		{
-			requisition = Child?.SizeRequest () ?? Requisition.Zero;
-			var entryRequest = filterEntry.SizeRequest ();
-			requisition.Width += entryRequest.Width;
-			requisition.Height = Math.Max (requisition.Height, entryRequest.Height);
+			min_width = 0;
+			if (Child != null)
+				min_width = Child.SizeRequest ().Width;
+			min_width += filterEntry.SizeRequest ().Width;
+			natural_width = min_width;
 		}
 
 		void RepositionFilter ()
@@ -587,41 +588,41 @@ namespace MonoDevelop.Ide.Projects
 			}
 		}
 
-		protected override void Render (Gdk.Drawable window, Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
-		{
-			StateType st = StateType.Normal;
-			if ((flags & CellRendererState.Prelit) != 0)
-				st = StateType.Prelight;
-			if ((flags & CellRendererState.Focused) != 0)
-				st = StateType.Normal;
-			if ((flags & CellRendererState.Insensitive) != 0)
-				st = StateType.Insensitive;
-			if ((flags & CellRendererState.Selected) != 0)
-				st = widget.HasFocus ? StateType.Selected : Gtk.StateType.Active;
+		// protected override void Render (Gdk.Drawable window, Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
+		// {
+		// 	StateType st = StateType.Normal;
+		// 	if ((flags & CellRendererState.Prelit) != 0)
+		// 		st = StateType.Prelight;
+		// 	if ((flags & CellRendererState.Focused) != 0)
+		// 		st = StateType.Normal;
+		// 	if ((flags & CellRendererState.Insensitive) != 0)
+		// 		st = StateType.Insensitive;
+		// 	if ((flags & CellRendererState.Selected) != 0)
+		// 		st = widget.HasFocus ? StateType.Selected : Gtk.StateType.Active;
 
-			SetupLayout (widget, flags);
+		// 	SetupLayout (widget, flags);
 
-			int w, h;
-			layout.GetPixelSize (out w, out h);
+		// 	int w, h;
+		// 	layout.GetPixelSize (out w, out h);
 
-			const int textXOffset = 2; // Shift text up slightly in the row.
-			int tx = cell_area.X + (int)Xpad;
-			int ty = cell_area.Y + (cell_area.Height - h) / 2 - textXOffset;
+		// 	const int textXOffset = 2; // Shift text up slightly in the row.
+		// 	int tx = cell_area.X + (int)Xpad;
+		// 	int ty = cell_area.Y + (cell_area.Height - h) / 2 - textXOffset;
 
-			int textPixelWidth = cell_area.Width - ((int)Xpad * 2) ;
-			layout.Width = (int)(textPixelWidth * Pango.Scale.PangoScale);
+		// 	int textPixelWidth = cell_area.Width - ((int)Xpad * 2) ;
+		// 	layout.Width = (int)(textPixelWidth * Pango.Scale.PangoScale);
 
-			window.DrawLayout (widget.Style.TextGC (st), tx, ty, layout);
-		}
+		// 	window.DrawLayout (widget.Style.TextGC (st), tx, ty, layout);
+		// }
 
-		public override void GetSize (Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
-		{
-			base.GetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
-			SetupLayout (widget);
+		// public override void GetSize (Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
+		// {
+		// 	base.GetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
+		// 	SetupLayout (widget);
 
-			int layoutWidth = 0;
-			layout.GetPixelSize (out layoutWidth, out height);
-		}
+		// 	int layoutWidth = 0;
+		// 	layout.GetPixelSize (out layoutWidth, out height);
+		// }
 
 		void SetupLayout (Widget widget, CellRendererState flags = 0)
 		{
@@ -643,12 +644,12 @@ namespace MonoDevelop.Ide.Projects
 			layout.SetMarkup (newmarkup);
 		}
 
-		protected override void OnDestroyed ()
-		{
-			base.OnDestroyed ();
-			if (layout != null)
-				layout.Dispose ();
-		}
+		// protected override void OnDestroyed ()
+		// {
+		// 	base.OnDestroyed ();
+		// 	if (layout != null)
+		// 		layout.Dispose ();
+		// }
 	}
 }
 

@@ -33,11 +33,11 @@ namespace MonoDevelop.Refactoring.Rename
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Refactoring.Rename.RenameItemDialog
 			this.Name = "MonoDevelop.Refactoring.Rename.RenameItemDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Rename {0}");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Rename {0}");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.BorderWidth = ((uint)(6));
 			// Internal child MonoDevelop.Refactoring.Rename.RenameItemDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -52,7 +52,7 @@ namespace MonoDevelop.Refactoring.Rename
 			// Container child hbox.Gtk.Box+BoxChild
 			this.labelNewName = new global::Gtk.Label ();
 			this.labelNewName.Name = "labelNewName";
-			this.labelNewName.LabelProp = global::Mono.Unix.Catalog.GetString ("New na_me:");
+			this.labelNewName.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("New na_me:");
 			this.labelNewName.UseUnderline = true;
 			this.hbox.Add (this.labelNewName);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox [this.labelNewName]));
@@ -77,7 +77,7 @@ namespace MonoDevelop.Refactoring.Rename
 			this.renameFileFlag = new global::Gtk.CheckButton ();
 			this.renameFileFlag.CanFocus = true;
 			this.renameFileFlag.Name = "renameFileFlag";
-			this.renameFileFlag.Label = global::Mono.Unix.Catalog.GetString ("Rename file that contains public class");
+			this.renameFileFlag.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Rename file that contains public class");
 			this.renameFileFlag.Active = true;
 			this.renameFileFlag.DrawIndicator = true;
 			this.renameFileFlag.UseUnderline = true;
@@ -90,7 +90,7 @@ namespace MonoDevelop.Refactoring.Rename
 			this.includeOverloadsCheckbox = new global::Gtk.CheckButton ();
 			this.includeOverloadsCheckbox.CanFocus = true;
 			this.includeOverloadsCheckbox.Name = "includeOverloadsCheckbox";
-			this.includeOverloadsCheckbox.Label = global::Mono.Unix.Catalog.GetString ("Include overloads");
+			this.includeOverloadsCheckbox.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Include overloads");
 			this.includeOverloadsCheckbox.Active = true;
 			this.includeOverloadsCheckbox.DrawIndicator = true;
 			this.includeOverloadsCheckbox.UseUnderline = true;
@@ -132,7 +132,7 @@ namespace MonoDevelop.Refactoring.Rename
 			w10.Expand = false;
 			w10.Fill = false;
 			// Internal child MonoDevelop.Refactoring.Rename.RenameItemDialog.ActionArea
-			global::Gtk.HButtonBox w11 = this.ActionArea;
+			global::Gtk.HButtonBox w11 = (Gtk.HButtonBox)this.ActionArea;
 			w11.Name = "dialog1_ActionArea";
 			w11.Spacing = 10;
 			w11.BorderWidth = ((uint)(5));
@@ -154,7 +154,7 @@ namespace MonoDevelop.Refactoring.Rename
 			this.buttonPreview.CanFocus = true;
 			this.buttonPreview.Name = "buttonPreview";
 			this.buttonPreview.UseUnderline = true;
-			this.buttonPreview.Label = global::Mono.Unix.Catalog.GetString ("_Preview");
+			this.buttonPreview.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("_Preview");
 			this.AddActionWidget (this.buttonPreview, 0);
 			global::Gtk.ButtonBox.ButtonBoxChild w13 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w11 [this.buttonPreview]));
 			w13.Position = 1;

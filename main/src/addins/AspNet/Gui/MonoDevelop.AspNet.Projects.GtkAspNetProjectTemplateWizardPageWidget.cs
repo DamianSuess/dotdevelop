@@ -132,7 +132,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.includeLabel.Xpad = 5;
 			this.includeLabel.Xalign = 1F;
 			this.includeLabel.Yalign = 0F;
-			this.includeLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Include:");
+			this.includeLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Include:");
 			this.includeLabel.Justify = ((global::Gtk.Justification)(1));
 			this.includeLabelVBox.Add (this.includeLabel);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.includeLabelVBox [this.includeLabel]));
@@ -150,7 +150,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.includeTestProjectCheck = new global::Gtk.CheckButton ();
 			this.includeTestProjectCheck.CanFocus = true;
 			this.includeTestProjectCheck.Name = "includeTestProjectCheck";
-			this.includeTestProjectCheck.Label = global::Mono.Unix.Catalog.GetString ("Include Unit Test Project");
+			this.includeTestProjectCheck.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Include Unit Test Project");
 			this.includeTestProjectCheck.Active = true;
 			this.includeTestProjectCheck.DrawIndicator = true;
 			this.includeTestProjectCheck.UseUnderline = true;
@@ -176,7 +176,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.includeUnitTestProjectDescriptionLabel.WidthRequest = 255;
 			this.includeUnitTestProjectDescriptionLabel.Name = "includeUnitTestProjectDescriptionLabel";
 			this.includeUnitTestProjectDescriptionLabel.Xalign = 0F;
-			this.includeUnitTestProjectDescriptionLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("<span size=\'smaller\' color=\'grey\'>Add a Unit Test Project for testing the Web Pro" +
+			this.includeUnitTestProjectDescriptionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<span size=\'smaller\' color=\'grey\'>Add a Unit Test Project for testing the Web Pro" +
 			"ject using NUnit</span>");
 			this.includeUnitTestProjectDescriptionLabel.UseMarkup = true;
 			this.includeUnitTestProjectDescriptionLabel.Wrap = true;
@@ -205,7 +205,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.includeMvcCheck = new global::Gtk.CheckButton ();
 			this.includeMvcCheck.CanFocus = true;
 			this.includeMvcCheck.Name = "includeMvcCheck";
-			this.includeMvcCheck.Label = global::Mono.Unix.Catalog.GetString ("MVC");
+			this.includeMvcCheck.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("MVC");
 			this.includeMvcCheck.Active = true;
 			this.includeMvcCheck.DrawIndicator = true;
 			this.includeMvcCheck.UseUnderline = true;
@@ -231,7 +231,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.mvcDescriptionLabel.WidthRequest = 255;
 			this.mvcDescriptionLabel.Name = "mvcDescriptionLabel";
 			this.mvcDescriptionLabel.Xalign = 0F;
-			this.mvcDescriptionLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("<span size=\'smaller\' color=\'grey\'>Modern programming model. Unit testable, choice" +
+			this.mvcDescriptionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<span size=\'smaller\' color=\'grey\'>Modern programming model. Unit testable, choice" +
 			" of templating languages</span>");
 			this.mvcDescriptionLabel.UseMarkup = true;
 			this.mvcDescriptionLabel.Wrap = true;
@@ -281,7 +281,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.testingLabel.Xpad = 5;
 			this.testingLabel.Xalign = 1F;
 			this.testingLabel.Yalign = 0F;
-			this.testingLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Testing:");
+			this.testingLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Testing:");
 			this.testingLabel.Justify = ((global::Gtk.Justification)(1));
 			this.testingLabelVBox.Add (this.testingLabel);
 			global::Gtk.Box.BoxChild w18 = ((global::Gtk.Box.BoxChild)(this.testingLabelVBox [this.testingLabel]));
@@ -314,7 +314,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.includeWebApiCheck = new global::Gtk.CheckButton ();
 			this.includeWebApiCheck.CanFocus = true;
 			this.includeWebApiCheck.Name = "includeWebApiCheck";
-			this.includeWebApiCheck.Label = global::Mono.Unix.Catalog.GetString ("Web API");
+			this.includeWebApiCheck.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Web API");
 			this.includeWebApiCheck.Active = true;
 			this.includeWebApiCheck.DrawIndicator = true;
 			this.includeWebApiCheck.UseUnderline = true;
@@ -340,7 +340,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.webApiDescriptionLabel.WidthRequest = 255;
 			this.webApiDescriptionLabel.Name = "webApiDescriptionLabel";
 			this.webApiDescriptionLabel.Xalign = 0F;
-			this.webApiDescriptionLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("<span size=\'smaller\' color=\'grey\'>Framework for creating HTTP web services</span>" +
+			this.webApiDescriptionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<span size=\'smaller\' color=\'grey\'>Framework for creating HTTP web services</span>" +
 			"");
 			this.webApiDescriptionLabel.UseMarkup = true;
 			this.webApiDescriptionLabel.Wrap = true;
@@ -369,7 +369,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.includeWebFormsCheck = new global::Gtk.CheckButton ();
 			this.includeWebFormsCheck.CanFocus = true;
 			this.includeWebFormsCheck.Name = "includeWebFormsCheck";
-			this.includeWebFormsCheck.Label = global::Mono.Unix.Catalog.GetString ("Web Forms");
+			this.includeWebFormsCheck.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Web Forms");
 			this.includeWebFormsCheck.Active = true;
 			this.includeWebFormsCheck.DrawIndicator = true;
 			this.includeWebFormsCheck.UseUnderline = true;
@@ -395,7 +395,7 @@ namespace MonoDevelop.AspNet.Projects
 			this.webFormsDescriptionLabel.WidthRequest = 255;
 			this.webFormsDescriptionLabel.Name = "webFormsDescriptionLabel";
 			this.webFormsDescriptionLabel.Xalign = 0F;
-			this.webFormsDescriptionLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("<span size=\'smaller\' color=\'grey\'>Stateful programming model similar to desktop a" +
+			this.webFormsDescriptionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("<span size=\'smaller\' color=\'grey\'>Stateful programming model similar to desktop a" +
 			"pplications</span>");
 			this.webFormsDescriptionLabel.UseMarkup = true;
 			this.webFormsDescriptionLabel.Wrap = true;

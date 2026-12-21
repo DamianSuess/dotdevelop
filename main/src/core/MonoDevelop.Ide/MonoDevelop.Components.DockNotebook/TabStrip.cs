@@ -84,7 +84,8 @@ namespace MonoDevelop.Components.DockNotebook
 		static readonly Xwt.WidgetSpacing TabActivePadding;
 		static readonly int LeftBarPadding = 44;
 		static readonly int RightBarPadding = 22;
-		static readonly int VerticalTextSize = 11;
+		const int VerticalTextSize = 11;
+		const double WindowsCaptionSize = VerticalTextSize + 0.75;
 		const int TabSpacing = 0;
 		const int LeanWidth = 12;
 		const double CloseButtonMarginRight = 1;
@@ -167,7 +168,7 @@ namespace MonoDevelop.Components.DockNotebook
 			Add (innerBox);
 
 			this.notebook = notebook;
-			WidgetFlags |= Gtk.WidgetFlags.AppPaintable;
+			this.AppPaintable = true;
 			Events |= EventMask.PointerMotionMask | EventMask.LeaveNotifyMask | EventMask.ButtonPressMask;
 
 			var arr = new Xwt.ImageView (tabbarPrevImage);
@@ -199,6 +200,24 @@ namespace MonoDevelop.Components.DockNotebook
 			NextButton.Accessible.Description = Core.GettextCatalog.GetString ("Switch to next document");
 
 			DropDownButton = new MenuButton ();
+			if (Core.Platform.IsWindows) {
+				// Match the small filled arrow used by the Windows GTK2 document list.
+				DropDownButton.ArrowType = null;
+				var arrow = new DrawingArea { WidthRequest = 15, HeightRequest = 15 };
+				arrow.Accessible.Role = Atk.Role.Filler;
+				arrow.Drawn += (sender, args) => {
+					var ctx = args.Cr;
+					double x = arrow.AllocatedWidth / 2;
+					double y = arrow.AllocatedHeight / 2;
+					ctx.MoveTo (x - 3, y - 2);
+					ctx.RelLineTo (7, 0);
+					ctx.RelLineTo (-3.5, 5.5);
+					ctx.ClosePath ();
+					ctx.SetSourceColor (Styles.BaseIconColor.ToCairoColor ());
+					ctx.Fill ();
+				};
+				((HBox)DropDownButton.Child).PackEnd (arrow, false, false, 0);
+			}
 			DropDownButton.TooltipText = Core.GettextCatalog.GetString ("Document List");
 			DropDownButton.Relief = ReliefStyle.None;
 			DropDownButton.CanDefault = false;
@@ -358,11 +377,16 @@ namespace MonoDevelop.Components.DockNotebook
 			Update ();
 		}
 
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
 		{
-			base.OnSizeRequested (ref requisition);
-			requisition.Height = TotalHeight;
-			requisition.Width = 0;
+			base.OnGetPreferredWidth (out min_width, out natural_width);
+			min_width = 0;
+		}
+
+		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
+		{
+			base.OnGetPreferredHeight (out min_height, out natural_height);
+			min_height = natural_height = TotalHeight;
 		}
 
 		internal void InitSize ()
@@ -1094,7 +1118,7 @@ namespace MonoDevelop.Components.DockNotebook
 				if (active) {
 					int tmp = x;
 					drawActive = c => DrawTab (c, tab, Allocation, new Gdk.Rectangle (tmp, y, width, Allocation.Height), true, true, draggingTab, CreateTabLayout (tab, true), focused);
-					tab.Allocation = new Gdk.Rectangle (tmp, Allocation.Y, width, Allocation.Height);
+					tab.Allocation = new Gdk.Rectangle (tmp, y, width, Allocation.Height);
 				} else {
 					int tmp = x;
 					bool highlighted = tab == highlightedTab;
@@ -1104,7 +1128,7 @@ namespace MonoDevelop.Components.DockNotebook
 					}
 
 					drawCommands.Add (c => DrawTab (c, tab, Allocation, new Gdk.Rectangle (tmp, y, width, Allocation.Height), highlighted, false, false, CreateTabLayout (tab), focused));
-					tab.Allocation = new Gdk.Rectangle (tmp, Allocation.Y, width, Allocation.Height);
+					tab.Allocation = new Gdk.Rectangle (tmp, y, width, Allocation.Height);
 				}
 
 				if (focused) {
@@ -1131,28 +1155,28 @@ namespace MonoDevelop.Components.DockNotebook
 //				ctx.Fill ();
 //			}
 
-			ctx.Rectangle (tabStartX - LeanWidth / 2, allocation.Y, tabArea + LeanWidth, allocation.Height);
+			ctx.Save ();
+			ctx.Rectangle (tabStartX - LeanWidth / 2, y, tabArea + LeanWidth, allocation.Height);
 			ctx.Clip ();
 
 			foreach (var cmd in drawCommands)
 				cmd (ctx);
 
-			ctx.ResetClip ();
+			ctx.Restore ();
 
 			// Redraw the dragging tab here to be sure its on top. We drew it before to get the sizing correct, this should be fixed.
 			drawActive?.Invoke (ctx);
 
 			if (HasFocus) {
-				Gtk.Style.PaintFocus (Style, GdkWindow, State, focusRect, this, "tab", focusRect.X, focusRect.Y, focusRect.Width, focusRect.Height);
+				StyleContext.RenderFocus (ctx, focusRect.X, focusRect.Y, focusRect.Width, focusRect.Height);
 			}
 		}
 
-		protected override bool OnExposeEvent (EventExpose evnt)
+		protected override bool OnDrawn (Context cr)
 		{
-			using (var context = CairoHelper.Create (evnt.Window)) {
-				Draw (context);
-			}
-			return base.OnExposeEvent (evnt);
+			Draw (cr);
+
+			return base.OnDrawn (cr);
 		}
 
 		void DrawTab (Context ctx, DockNotebookTab tab, Gdk.Rectangle allocation, Gdk.Rectangle tabBounds, bool highlight, bool active, bool dragging, Pango.Layout la, bool focused)
@@ -1217,6 +1241,13 @@ namespace MonoDevelop.Components.DockNotebook
 			var baseline = la.GetLine (0).Layout.GetPixelBaseline ();
 			double ty = tabBounds.Height - bottomPadding - baseline;
 
+			if (Core.Platform.IsWindows) {
+				// Keep GTK2's 11px glyph height without changing horizontal advances.
+				ctx.Save ();
+				ctx.Translate (0, ty + baseline);
+				ctx.Scale (1, VerticalTextSize / WindowsCaptionSize);
+				ctx.Translate (0, -ty - baseline);
+			}
 			ctx.MoveTo (tx, ty);
 			if (MonoDevelop.Core.Platform.IsLinux) {
 				// This is a work around for a linux specific problem.
@@ -1239,7 +1270,9 @@ namespace MonoDevelop.Components.DockNotebook
 					Pango.CairoHelper.ShowLayout (ctx, la.GetLine (0).Layout);
 				}
 			}
-            la.Dispose ();
+			if (Core.Platform.IsWindows)
+				ctx.Restore ();
+			la.Dispose ();
 		}
 
 		const double DefaultGradientWidth = 10;
@@ -1264,10 +1297,16 @@ namespace MonoDevelop.Components.DockNotebook
 		Pango.Layout CreateSizedLayout (bool active)
 		{
 			var la = new Pango.Layout (PangoContext);
-			la.FontDescription = IdeServices.FontService.SansFont.Copy ();
-			if (!Core.Platform.IsWindows)
-				la.FontDescription.Weight = Pango.Weight.Bold;
-			la.FontDescription.AbsoluteSize = Pango.Units.FromPixels (VerticalTextSize);
+			using (var font = IdeServices.FontService.SansFont.Copy ()) {
+				if (Core.Platform.IsWindows) {
+					// Match the advance widths of the GTK2 Windows caption font.
+					font.AbsoluteSize = WindowsCaptionSize * Pango.Scale.PangoScale;
+				} else {
+					font.Weight = Pango.Weight.Bold;
+					font.AbsoluteSize = Pango.Units.FromPixels (VerticalTextSize);
+				}
+				la.FontDescription = font;
+			}
 
 			return la;
 		}

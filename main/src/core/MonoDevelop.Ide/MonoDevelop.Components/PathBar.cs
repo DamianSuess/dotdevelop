@@ -300,11 +300,15 @@ namespace MonoDevelop.Components
 			}
 		}
 		
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
+		{
+			min_height = natural_height = height + topPadding + bottomPadding;
+		}
+
+		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
 		{
 			EnsureWidths ();
-			requisition.Width = Math.Max (WidthRequest, 0);
-			requisition.Height = height + topPadding + bottomPadding;
+			min_width = natural_width = Math.Max (WidthRequest, 0);
 		}
 
 		int[] GetCurrentWidths (out bool widthReduced)
@@ -336,160 +340,77 @@ namespace MonoDevelop.Components
 			entry.Accessible.FrameInParent = rect;
 		}
 
-		protected override bool OnExposeEvent (EventExpose evnt)
+		protected override bool OnDrawn (Cairo.Context ctx)
 		{
-			Gdk.Rectangle focusRect = new Gdk.Rectangle (0, 0, 0, 0);
+			ctx.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
+			ctx.SetSourceColor (Styles.BreadcrumbBackgroundColor.ToCairoColor ());
+			ctx.Fill ();
 
-			using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-				int index = 0;
-				ctx.Rectangle (0, 0, Allocation.Width, Allocation.Height);
-				ctx.SetSourceColor (Styles.BreadcrumbBackgroundColor.ToCairoColor ());
-				ctx.Fill ();
+			EnsureWidths ();
+			var currentWidths = GetCurrentWidths (out bool widthReduced);
+			int x = leftPadding;
+			for (int i = 0; i < leftPath.Length; i++) {
+				DrawEntry (ctx, leftPath [i], i, x, currentWidths [i], widthReduced);
+				x += currentWidths [i];
+				if (i == leftPath.Length - 1)
+					break;
 
-				if (widths == null)
-					return true;
-
-				// Calculate the total required with, and the reduction to be applied in case it doesn't fit the available space
-
-				bool widthReduced;
-				var currentWidths = GetCurrentWidths (out widthReduced);
-
-				// Render the paths
-
-				int textTopPadding = topPadding + (height - textHeight) / 2;
-				int xpos = leftPadding, ypos = topPadding;
-
-				for (int i = 0; i < leftPath.Length; i++, index++) {
-					bool last = i == leftPath.Length - 1;
-
-					// Reduce the item size when required
-					int itemWidth = currentWidths [i];
-					int x = xpos;
-					xpos += itemWidth;
-
-					SetAccessibilityFrame (leftPath [i], x, itemWidth);
-
-					if (hoverIndex >= 0 && hoverIndex < Path.Length && leftPath [i] == Path [hoverIndex] && (menuVisible || pressed || hovering))
-						DrawButtonBorder (ctx, x - padding, itemWidth + padding + padding);
-
-					if (index == focusedPathIndex) {
-						focusRect = new Gdk.Rectangle (x - padding, 0, itemWidth + (padding * 2) ,0);
-					}
-					int textOffset = 0;
-					if (leftPath [i].DarkIcon != null) {
-						int iy = (height - (int)leftPath [i].DarkIcon.Height) / 2 + topPadding;
-						ctx.DrawImage (this, leftPath [i].DarkIcon, x, iy);
-						textOffset += (int) leftPath [i].DarkIcon.Width + iconSpacing;
-					}
-					
-					layout.Attributes = (i == activeIndex) ? boldAtts : null;
-					layout.FontDescription = IdeServices.FontService.SansFont.CopyModified (Styles.FontScale11);
-					layout.SetMarkup (GetFirstLineFromMarkup (leftPath [i].Markup));
-
-					ctx.Save ();
-
-					// If size is being reduced, ellipsize it
-					bool showText = true;
-					if (widthReduced) {
-						int w = itemWidth - textOffset;
-						if (w > 0) {
-							ctx.Rectangle (x + textOffset, textTopPadding, w, height);
-							ctx.Clip ();
-						} else
-							showText = false;
-					} else
-						layout.Width = -1;
-
-					if (showText) {
-						// Text
-						ctx.SetSourceColor (Styles.BreadcrumbTextColor.ToCairoColor ());
-						ctx.MoveTo (x + textOffset, textTopPadding);
-						Pango.CairoHelper.ShowLayout (ctx, layout);
-					}
-					ctx.Restore ();
-
-					if (!last) {
-						xpos += arrowLeftPadding;
-						if (leftPath [i].IsPathEnd) {
-							Style.PaintVline (Style, GdkWindow, State, evnt.Area, this, "", ypos, ypos + height, xpos - arrowSize / 2);
-						} else {
-							int arrowH = Math.Min (height, arrowSize);
-							int arrowY = ypos + (height - arrowH) / 2;
-							DrawPathSeparator (ctx, xpos, arrowY, arrowH);
-						}
-						xpos += arrowSize + arrowRightPadding;
-					}
+				x += arrowLeftPadding;
+				if (leftPath [i].IsPathEnd) {
+					int lineX = x - arrowSize / 2;
+					StyleContext.RenderLine (ctx, lineX, topPadding, lineX, topPadding + height);
+				} else {
+					int size = Math.Min (height, arrowSize);
+					DrawPathSeparator (ctx, x, topPadding + (height - size) / 2, size);
 				}
-				
-				int xposRight = Allocation.Width - rightPadding;
-				for (int i = 0; i < rightPath.Length; i++, index++) {
-					//				bool last = i == rightPath.Length - 1;
+				x += arrowSize + arrowRightPadding;
+			}
 
-					// Reduce the item size when required
-					int itemWidth = currentWidths [i + leftPath.Length];
-					xposRight -= itemWidth;
-					xposRight -= arrowSize;
-						
-					int x = xposRight;
+			x = AllocatedWidth - rightPadding;
+			for (int i = 0; i < rightPath.Length; i++) {
+				int index = leftPath.Length + i;
+				x -= currentWidths [index] + arrowSize;
+				DrawEntry (ctx, rightPath [i], index, x, currentWidths [index], widthReduced);
+			}
 
-					SetAccessibilityFrame (rightPath [i], x, itemWidth);
-
-					if (hoverIndex >= 0 && hoverIndex < Path.Length && rightPath [i] == Path [hoverIndex] && (menuVisible || pressed || hovering))
-						DrawButtonBorder (ctx, x - padding, itemWidth + padding + padding);
-
-					if (index == focusedPathIndex) {
-						focusRect = new Gdk.Rectangle (x - padding, 0, itemWidth + (padding * 2), 0);
-					}
-
-					int textOffset = 0;
-					if (rightPath [i].DarkIcon != null) {
-						ctx.DrawImage (this, rightPath [i].DarkIcon, x, ypos);
-						textOffset += (int) rightPath [i].DarkIcon.Width + padding;
-					}
-					
-					layout.Attributes = (i == activeIndex) ? boldAtts : null;
-					layout.FontDescription = IdeServices.FontService.SansFont.CopyModified (Styles.FontScale11);
-					layout.SetMarkup (GetFirstLineFromMarkup (rightPath [i].Markup));
-
-					ctx.Save ();
-
-					// If size is being reduced, ellipsize it
-					bool showText = true;
-					if (widthReduced) {
-						int w = itemWidth - textOffset;
-						if (w > 0) {
-							ctx.Rectangle (x + textOffset, textTopPadding, w, height);
-							ctx.Clip ();
-						} else
-							showText = false;
-					} else
-						layout.Width = -1;
-
-					if (showText) {
-						// Text
-						ctx.SetSourceColor (Styles.BreadcrumbTextColor.ToCairoColor ());
-						ctx.MoveTo (x + textOffset, textTopPadding);
-						Pango.CairoHelper.ShowLayout (ctx, layout);
-					}
-
-					ctx.Restore ();
-				}
-
-				if (DrawBottomBorder) {
-					ctx.MoveTo (0, Allocation.Height - 0.5);
-					ctx.RelLineTo (Allocation.Width, 0);
-					ctx.SetSourceColor (Styles.BreadcrumbBottomBorderColor.ToCairoColor ());
-					ctx.LineWidth = 1;
-					ctx.Stroke ();
-				}
-				if (HasFocus) {
-					int focusY = topPadding - buttonPadding;
-					int focusHeight = Allocation.Height - topPadding - bottomPadding + buttonPadding * 2;
-
-					Gtk.Style.PaintFocus (Style, GdkWindow, State, Allocation, this, "label", focusRect.X, focusY, focusRect.Width, focusHeight);
-				}
+			if (DrawBottomBorder) {
+				ctx.MoveTo (0, AllocatedHeight - 0.5);
+				ctx.RelLineTo (AllocatedWidth, 0);
+				ctx.SetSourceColor (Styles.BreadcrumbBottomBorderColor.ToCairoColor ());
+				ctx.LineWidth = 1;
+				ctx.Stroke ();
 			}
 			return true;
+		}
+
+		void DrawEntry (Cairo.Context ctx, PathEntry entry, int index, int x, int width, bool clip)
+		{
+			SetAccessibilityFrame (entry, x, width);
+			if (hoverIndex >= 0 && hoverIndex < Path.Length && entry == Path [hoverIndex] && (menuVisible || pressed || hovering))
+				DrawButtonBorder (ctx, x - padding, width + 2 * padding);
+
+			if (HasFocus && index == focusedPathIndex)
+				StyleContext.RenderFocus (ctx, x - padding, topPadding - buttonPadding, width + 2 * padding,
+					AllocatedHeight - topPadding - bottomPadding + 2 * buttonPadding);
+
+			ctx.Save ();
+			if (clip) {
+				ctx.Rectangle (x, topPadding, width, height);
+				ctx.Clip ();
+			}
+
+			var icon = entry.DarkIcon;
+			if (icon != null) {
+				ctx.DrawImage (this, icon, x, topPadding + (height - (int)icon.Height) / 2);
+				x += (int)icon.Width + iconSpacing;
+			}
+
+			layout.Attributes = index == activeIndex ? boldAtts : null;
+			layout.SetMarkup (GetFirstLineFromMarkup (entry.Markup));
+			ctx.SetSourceColor (Styles.BreadcrumbTextColor.ToCairoColor ());
+			ctx.MoveTo (x, topPadding + (height - textHeight) / 2);
+			Pango.CairoHelper.ShowLayout (ctx, layout);
+			ctx.Restore ();
 		}
 
 		void DrawPathSeparator (Cairo.Context ctx, double x, double y, double size)
@@ -709,10 +630,10 @@ namespace MonoDevelop.Components
 			y += rect.Height;
 			x += GetHoverXPosition (out w);
 			//if the menu would be off the bottom of the screen, "drop" it upwards
-			if (y + mn.Requisition.Height > this.Screen.Height) {
-				y -= mn.Requisition.Height;
-				y -= rect.Height;
-			}
+			//if (y + mn.Requisition.Height > this.Screen.Height) {
+			//	y -= mn.Requisition.Height;
+			//	y -= rect.Height;
+			//}
 			
 			//let GTK reposition the button if it still doesn't fit on the screen
 			push_in = true;
@@ -782,6 +703,7 @@ namespace MonoDevelop.Components
 			if (layout != null)
 				layout.Dispose ();
 			layout = new Pango.Layout (PangoContext);
+			layout.FontDescription = IdeServices.FontService.SansFont.CopyModified (Styles.FontScale11);
 		}
 		
 		void CreateWidthArray (int[] result, int index, PathEntry[] path)
@@ -791,7 +713,7 @@ namespace MonoDevelop.Components
 			int maxIconHeight = 16;
 
 			for (int i = 0; i < path.Length; i++) {
-				layout.Attributes = (i == activeIndex)? boldAtts : null;
+				layout.Attributes = (index + i == activeIndex) ? boldAtts : null;
 				layout.SetMarkup (GetFirstLineFromMarkup (path[i].Markup));
 				layout.Width = -1;
 				int w, h;
@@ -835,7 +757,6 @@ namespace MonoDevelop.Components
 				return;
 			layout.Dispose ();
 			layout = null;
-			boldAtts.Dispose ();
 			
 			widths = null;
 		}

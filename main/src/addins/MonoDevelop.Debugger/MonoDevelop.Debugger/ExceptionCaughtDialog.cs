@@ -158,7 +158,7 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 			var frame = new Frame ();
 			frame.Add (hBox);
 			frame.BorderWidth = (uint)(Platform.IsWindows ? 5 : 10); // on Windows we need to have smaller border due to ExceptionTypeLabel vertical misalignment
-			frame.Shadow = ShadowType.None;
+//			frame.Shadow = ShadowType.None;
 			frame.ShadowType = ShadowType.None;
 
 			eventBox.Add (frame);
@@ -243,8 +243,8 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 			} else 
 #endif
 			{
-				exceptionValueTreeView.ModifyBase (StateType.Normal, Styles.ExceptionCaughtDialog.ValueTreeBackgroundColor.ToGdkColor ());
-				exceptionValueTreeView.ModifyBase (StateType.Active, Styles.ObjectValueTreeActiveBackgroundColor.ToGdkColor ());
+				//exceptionValueTreeView.ModifyBase (StateType.Normal, Styles.ExceptionCaughtDialog.ValueTreeBackgroundColor.ToGdkColor ());
+				//exceptionValueTreeView.ModifyBase (StateType.Active, Styles.ObjectValueTreeActiveBackgroundColor.ToGdkColor ());
 				exceptionValueTreeView.ModifyFont (Pango.FontDescription.FromString (Platform.IsWindows ? "9" : "11"));
 				exceptionValueTreeView.RulesHint = false;
 				exceptionValueTreeView.CanFocus = true;
@@ -283,22 +283,21 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 			return vbox;
 		}
 
-		static void StackFrameLayout (CellLayout layout, CellRenderer cr, TreeModel model, TreeIter iter)
-		{
-			var frame = (ExceptionStackFrame)model.GetValue (iter, (int)ModelColumn.StackFrame);
-			var renderer = (StackFrameCellRenderer)cr;
+		// static void StackFrameLayout (CellLayout layout, CellRenderer cr, ITreeModel model, TreeIter iter)
+		// {
+		// 	var frame = (ExceptionStackFrame)model.GetValue (iter, (int)ModelColumn.StackFrame);
+		// 	var renderer = (StackFrameCellRenderer)cr;
 
-			renderer.Markup = (string)model.GetValue (iter, (int)ModelColumn.Markup);
-			renderer.Frame = frame;
+		// 	renderer.Markup = (string)model.GetValue (iter, (int)ModelColumn.Markup);
+		// 	renderer.Frame = frame;
 
-			if (frame == null) {
-				renderer.IsUserCode = false;
-				return;
-			}
+		// 	if (frame == null) {
+		// 		renderer.IsUserCode = false;
+		// 		return;
+		// 	}
 
-			renderer.IsUserCode = (bool)model.GetValue (iter, (int)ModelColumn.IsUserCode);
-		}
-
+		// 	renderer.IsUserCode = (bool)model.GetValue (iter, (int)ModelColumn.IsUserCode);
+		// }
 		Widget CreateStackTraceTreeView ()
 		{
 			var store = new ListStore (typeof (ExceptionStackFrame), typeof (string), typeof (bool));
@@ -312,8 +311,7 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 
 			var renderer = new StackFrameCellRenderer (stackTraceTreeView.PangoContext);
 
-			stackTraceTreeView.AppendColumn ("", renderer, (CellLayoutDataFunc)StackFrameLayout);
-
+//			StackTraceTreeView.AppendColumn ("", renderer, (CellLayoutDataFunc)StackFrameLayout);
 			stackTraceTreeView.RowActivated += StackFrameActivated;
 
 			var scrolled = new ScrolledWindow {
@@ -520,8 +518,8 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 		Widget CreateInnerExceptionsTree ()
 		{
 			innerExceptionsTreeView = new InnerExceptionsTree ();
-			innerExceptionsTreeView.ModifyBase (StateType.Normal, Styles.ExceptionCaughtDialog.TreeBackgroundColor.ToGdkColor ()); // background
-			innerExceptionsTreeView.ModifyBase (StateType.Selected, Styles.ExceptionCaughtDialog.TreeSelectedBackgroundColor.ToGdkColor ()); // selected
+			//innerExceptionsTreeView.ModifyBase (StateType.Normal, Styles.ExceptionCaughtDialog.TreeBackgroundColor.ToGdkColor ()); // background
+			//innerExceptionsTreeView.ModifyBase (StateType.Selected, Styles.ExceptionCaughtDialog.TreeSelectedBackgroundColor.ToGdkColor ()); // selected
 			innerExceptionsTreeView.HeadersVisible = false;
 			innerExceptionsStore = new TreeStore (typeof (ExceptionInfo));
 
@@ -581,11 +579,11 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 				}
 			});
 			exception.Changed += delegate {
-				Application.Invoke ((o, args) => {
-					innerExceptionsStore.EmitRowChanged (innerExceptionsStore.GetPath (iter), iter);
-					updateInnerExceptions ();
-					innerExceptionsTreeView.ExpandRow (innerExceptionsStore.GetPath (iter), true);
-				});
+				// Application.Invoke ((o, args) => {
+				// 	innerExceptionsStore.EmitRowChanged (innerExceptionsStore.GetPath (iter), iter);
+				// 	updateInnerExceptions ();
+				// 	innerExceptionsTreeView.ExpandRow (innerExceptionsStore.GetPath (iter), true);
+				// });
 			};
 			updateInnerExceptions ();
 		}
@@ -703,11 +701,11 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 
 		void ExceptionChanged (object sender, EventArgs e)
 		{
-			Application.Invoke ((o, args) => {
-				if (hadInnerException != HasInnerException ())
-					Build ();
-				UpdateDisplay ();
-			});
+			// Application.Invoke ((o, args) => {
+			// 	if (hadInnerException != HasInnerException ())
+			// 		Build ();
+			// 	UpdateDisplay ();
+			// });
 		}
 
 		void OnlyShowMyCodeToggled (object sender, EventArgs e)
@@ -751,42 +749,53 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 
 			Pango.FontDescription font = Pango.FontDescription.FromString (Platform.IsWindows ? "9" : "11");
 
-			public override void GetSize (Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
-			{
-				using (var layout = new Pango.Layout (widget.PangoContext)) {
-					layout.FontDescription = font;
-					Pango.Rectangle ink, logical;
-					layout.SetMarkup ("<b>" + Text + "</b>");
-					layout.GetPixelExtents (out ink, out logical);
-					width = logical.Width + 10;
-					height = logical.Height + 2;
+//			public override void GetSize (Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
+//			{
+//				using (var layout = new Pango.Layout (widget.PangoContext)) {
+//					layout.FontDescription = font;
+//					Pango.Rectangle ink, logical;
+//					layout.SetMarkup ("<b>" + Text + "</b>");
+//					layout.GetPixelExtents (out ink, out logical);
+//					width = logical.Width + 10;
+//					height = logical.Height + 2;
+//
+//					x_offset = 0;
+//					y_offset = 0;
+//				}
+//			}
 
-					x_offset = 0;
-					y_offset = 0;
-				}
-			}
-
-			protected override void Render (Gdk.Drawable window, Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
-			{
-				using (var cr = Gdk.CairoHelper.Create (window)) {
-					cr.Rectangle (background_area.X, background_area.Y, background_area.Width, background_area.Height);
-
-					using (var layout = new Pango.Layout (widget.PangoContext)) {
-						layout.FontDescription = font;
-
-						var selected = (flags & CellRendererState.Selected) != 0;
-						var backgroundColor = selected ? Styles.ExceptionCaughtDialog.TreeSelectedBackgroundColor : Styles.ExceptionCaughtDialog.TreeBackgroundColor;
-						var textColor = selected ? Styles.ExceptionCaughtDialog.TreeSelectedTextColor : Styles.ExceptionCaughtDialog.TreeTextColor;
-						cr.SetSourceColor (backgroundColor.ToCairoColor ());
-						cr.Fill ();
-						cr.SetSourceColor (textColor.ToCairoColor());
-
-						layout.SetMarkup (Text);
-						cr.Translate (cell_area.X + 10, cell_area.Y + 1);
-						cr.ShowLayout (layout);
-					}
-				}
-			}
+//			protected override void Render (Gdk.Drawable window, Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
+//			{
+//				using (var cr = Gdk.CairoHelper.Create (window)) {
+//					cr.Rectangle (background_area.X, background_area.Y, background_area.Width, background_area.Height);
+//
+//					using (var layout = new Pango.Layout (widget.PangoContext)) {
+//						layout.FontDescription = font;
+//
+//						if ((flags & CellRendererState.Selected) != 0) {
+//							cr.SetSourceRGB (Styles.ExceptionCaughtDialog.TreeSelectedBackgroundColor.Red,
+//											 Styles.ExceptionCaughtDialog.TreeSelectedBackgroundColor.Green,
+//											 Styles.ExceptionCaughtDialog.TreeSelectedBackgroundColor.Blue); // selected
+//							cr.Fill ();
+//							cr.SetSourceRGB (Styles.ExceptionCaughtDialog.TreeSelectedTextColor.Red,
+//											 Styles.ExceptionCaughtDialog.TreeSelectedTextColor.Green,
+//											 Styles.ExceptionCaughtDialog.TreeSelectedTextColor.Blue);
+//						} else {
+//							cr.SetSourceRGB (Styles.ExceptionCaughtDialog.TreeBackgroundColor.Red,
+//											 Styles.ExceptionCaughtDialog.TreeBackgroundColor.Green,
+//											 Styles.ExceptionCaughtDialog.TreeBackgroundColor.Blue); // background
+//							cr.Fill ();
+//							cr.SetSourceRGB (Styles.ExceptionCaughtDialog.TreeTextColor.Red,
+//											 Styles.ExceptionCaughtDialog.TreeTextColor.Green,
+//											 Styles.ExceptionCaughtDialog.TreeTextColor.Blue);
+//						}
+//
+//						layout.SetMarkup (Text);
+//						cr.Translate (cell_area.X + 10, cell_area.Y + 1);
+//						cr.ShowLayout (layout);
+//					}
+//				}
+//			}
 		}
 
 		protected override bool OnKeyPressEvent (Gdk.EventKey evnt)
@@ -862,56 +871,43 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 			return $"<span foreground='{foregroundColor}'>{markup}</span>";
 		}
 
-		public override void GetSize (Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
-		{
-			using (var layout = new Pango.Layout (Context)) {
-				Pango.Rectangle ink, logical;
-				layout.FontDescription = font;
+//		public override void GetSize (Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
+//		{
+//			using (var layout = new Pango.Layout (Context)) {
+//				Pango.Rectangle ink, logical;
+//				layout.FontDescription = font;
+//				layout.SetMarkup (GetMethodMarkup (false));
+//				layout.GetPixelExtents (out ink, out logical);
+//
+//				height = logical.Height;
+//				width = 0;
+//				x_offset = 0;
+//				y_offset = 0;
+//			}
+//		}
 
-				var selected = false;
-				var foregroundColor = Styles.GetStackFrameForegroundHexColor (selected, IsUserCode);
-
-				layout.SetMarkup (GetMethodMarkup (selected, foregroundColor));
-				layout.GetPixelExtents (out ink, out logical);
-
-				height = logical.Height;
-				width = 0;
-				x_offset = 0;
-				y_offset = 0;
-			}
-		}
-
-		protected override void Render (Gdk.Drawable window, Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
-		{
-			using (var cr = Gdk.CairoHelper.Create (window)) {
-
-				cr.Rectangle (background_area.ToCairoRect ());
-
-				Pango.Rectangle ink, logical;
-				using (var layout = new Pango.Layout (Context)) {
-					layout.FontDescription = font;
-
-					var selected = (flags & CellRendererState.Selected) != 0;
-					var backgroundColor = selected ? Styles.ExceptionCaughtDialog.TreeSelectedBackgroundColor : Styles.ExceptionCaughtDialog.TreeBackgroundColor;
-					cr.SetSourceColor (backgroundColor.ToCairoColor ());
-					cr.Fill ();
-					var foregroundColor = Styles.GetStackFrameForegroundHexColor (selected, IsUserCode);
-					layout.SetMarkup (GetFileMarkup (selected, foregroundColor));
-					layout.GetPixelExtents (out ink, out logical);
-					var width = widget.Allocation.Width;
-					cr.Translate (width - logical.Width - 10, cell_area.Y);
-					cr.ShowLayout (layout);
-
-					cr.IdentityMatrix ();
-
-					layout.SetMarkup (GetMethodMarkup (selected, foregroundColor));
-					layout.Width = (int)((width - logical.Width - 35) * Pango.Scale.PangoScale);
-					layout.Ellipsize = Pango.EllipsizeMode.Middle;
-					cr.Translate (cell_area.X + 10, cell_area.Y);
-					cr.ShowLayout (layout);
-				}
-			}
-		}
+//		protected override void Render (Gdk.Drawable window, Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
+//		{
+//			using (var cr = Gdk.CairoHelper.Create (window)) {
+//				Pango.Rectangle ink, logical;
+//				using (var layout = new Pango.Layout (Context)) {
+//					layout.FontDescription = font;
+//					layout.SetMarkup (GetFileMarkup ((flags & CellRendererState.Selected) != 0));
+//					layout.GetPixelExtents (out ink, out logical);
+//					var width = widget.Allocation.Width;
+//					cr.Translate (width - logical.Width - 10, cell_area.Y);
+//					cr.ShowLayout (layout);
+//
+//					cr.IdentityMatrix ();
+//
+//					layout.SetMarkup (GetMethodMarkup ((flags & CellRendererState.Selected) != 0));
+//					layout.Width = (int)((width - logical.Width - 35) * Pango.Scale.PangoScale);
+//					layout.Ellipsize = Pango.EllipsizeMode.Middle;
+//					cr.Translate (cell_area.X + 10, cell_area.Y);
+//					cr.ShowLayout (layout);
+//				}
+//			}
+//		}
 	}
 
 	class ExceptionCaughtMessage : IDisposable
@@ -1067,7 +1063,7 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 				CanFocus = false,
 				Name = "exceptionTypeLabel"
 			};
-			vb.PackStart (typeLabel);
+			vb.PackStart (typeLabel, false, true, 0);
 			messageLabel = new Label {
 				Xalign = 0,
 				NoShowAll = true,
@@ -1075,7 +1071,7 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 				CanFocus = false,
 				Name = "exceptionMessageLabel"
 			};
-			vb.PackStart (messageLabel);
+			vb.PackStart (messageLabel, false, true, 0);
 
 			var detailsBtn = new Xwt.LinkLabel (GettextCatalog.GetString ("Show Details"));
 			var hh = new HBox ();
@@ -1098,11 +1094,11 @@ widget ""*.exception_help_link_label"" style ""exception-help-link-label""
 			vb.PackStart (closeButton, false, false, 0);
 			box.PackStart (vb, false, false, 0);
 
-			exception.Changed += delegate {
-				Application.Invoke ((o, args) => {
-					LoadData ();
-				});
-			};
+			// exception.Changed += delegate {
+			// 	Application.Invoke ((o, args) => {
+			// 		LoadData ();
+			// 	});
+			// };
 			LoadData ();
 
 			var eb = new PopoverWidget ();

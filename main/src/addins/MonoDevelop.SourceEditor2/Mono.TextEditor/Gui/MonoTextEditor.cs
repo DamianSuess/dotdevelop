@@ -46,7 +46,7 @@ namespace Mono.TextEditor
 {
 	[System.ComponentModel.Category("Mono.TextEditor")]
 	[System.ComponentModel.ToolboxItem(true)]
-	partial class MonoTextEditor : Container
+	partial class MonoTextEditor : Container, Gtk.IScrollableImplementor
 	{
 		readonly TextArea textArea;
 
@@ -85,7 +85,7 @@ namespace Mono.TextEditor
 			this.Direction = TextDirection.Ltr;
 			uiThread = Thread.CurrentThread;
 			GtkWorkarounds.FixContainerLeak (this);
-			WidgetFlags |= WidgetFlags.NoWindow;
+			this.HasWindow = false;
 			LayoutCache = new LayoutCache (this);
 			this.textArea = new TextArea (doc, options, initialMode);
 			this.textArea.Initialize (this, doc, options, initialMode);
@@ -146,20 +146,41 @@ namespace Mono.TextEditor
 
 		Adjustment hAdjustement;
 		Adjustment vAdjustement;
-		protected override void OnSetScrollAdjustments (Adjustment hAdjustement, Adjustment vAdjustement)
-		{
-			UnregisterAdjustments ();
-			this.vAdjustement = vAdjustement;
-			this.hAdjustement = hAdjustement;
-			base.OnSetScrollAdjustments (hAdjustement, vAdjustement);
-			textArea.SetTextEditorScrollAdjustments (hAdjustement, vAdjustement);
-			if (hAdjustement != null) {
-				hAdjustement.ValueChanged += HandleAdjustmentValueChange;
-			}
 
-			if (vAdjustement != null) {
-				vAdjustement.ValueChanged += HandleAdjustmentValueChange;
-			}
+		// Let GtkScrolledWindow drive the editor directly instead of adding a viewport.
+		public Adjustment Hadjustment {
+			get => hAdjustement;
+			set => SetScrollAdjustments (value, vAdjustement);
+		}
+
+		public Adjustment Vadjustment {
+			get => vAdjustement;
+			set => SetScrollAdjustments (hAdjustement, value);
+		}
+
+		public ScrollablePolicy HscrollPolicy { get; set; }
+		public ScrollablePolicy VscrollPolicy { get; set; }
+
+		bool Gtk.IScrollableImplementor.GetBorder (out Gtk.Border border)
+		{
+			border = new Gtk.Border ();
+			return false;
+		}
+
+		void SetScrollAdjustments (Adjustment horizontal, Adjustment vertical)
+		{
+			if (horizontal == hAdjustement && vertical == vAdjustement)
+				return;
+
+			UnregisterAdjustments ();
+			hAdjustement = horizontal;
+			vAdjustement = vertical;
+			textArea?.SetTextEditorScrollAdjustments (horizontal, vertical);
+			if (horizontal == null || vertical == null)
+				return;
+
+			horizontal.ValueChanged += HandleAdjustmentValueChange;
+			vertical.ValueChanged += HandleAdjustmentValueChange;
 			OnScrollAdjustmentsSet ();
 		}
 
@@ -179,9 +200,15 @@ namespace Mono.TextEditor
 			SetChildrenPositions (allocation);
 		}
 
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override void OnGetPreferredWidth (out int minimum_width, out int natural_width)
 		{
-			base.OnSizeRequested (ref requisition);
+			base.OnGetPreferredWidth (out minimum_width, out natural_width);
+			containerChildren.ForEach (c => c.Child.SizeRequest ());
+		}
+
+		protected override void OnGetPreferredHeight (out int minimum_height, out int natural_height)
+		{
+			base.OnGetPreferredHeight (out minimum_height, out natural_height);
 			containerChildren.ForEach (c => c.Child.SizeRequest ());
 		}
 

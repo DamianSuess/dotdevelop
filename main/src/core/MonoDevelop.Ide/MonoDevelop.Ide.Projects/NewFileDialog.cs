@@ -78,8 +78,7 @@ namespace MonoDevelop.Ide.Projects
 			this.basePath = basePath;
 
 			BorderWidth = 6;
-			HasSeparator = false;
-
+//			HasSeparator = false;
 			InitializeComponents ();
 
 			nameEntry.GrabFocus ();
@@ -172,7 +171,7 @@ namespace MonoDevelop.Ide.Projects
 
 		void CategoryChange (object sender, EventArgs e)
 		{
-			TreeModel treeModel;
+			ITreeModel treeModel;
 			TreeIter treeIter;
 
 			if (catView.Selection.GetSelected (out treeModel, out treeIter)) {

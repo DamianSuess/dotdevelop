@@ -35,7 +35,7 @@ using Gtk;
 using Gdk;
 using Mono.Addins;
 using Mono.Addins.Setup;
-using Mono.Unix;
+using Catalog = MonoDevelop.GtkCatalog;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;

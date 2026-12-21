@@ -65,7 +65,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Host name:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Host name:");
 			this.table1.Add (this.label1);
 			global::Gtk.Table.TableChild w4 = ((global::Gtk.Table.TableChild)(this.table1 [this.label1]));
 			w4.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -74,7 +74,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Directory:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Directory:");
 			this.table1.Add (this.label2);
 			global::Gtk.Table.TableChild w5 = ((global::Gtk.Table.TableChild)(this.table1 [this.label2]));
 			w5.TopAttach = ((uint)(1));
@@ -85,7 +85,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Username:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Username:");
 			this.table1.Add (this.label3);
 			global::Gtk.Table.TableChild w6 = ((global::Gtk.Table.TableChild)(this.table1 [this.label3]));
 			w6.TopAttach = ((uint)(2));
@@ -95,7 +95,7 @@ namespace MonoDevelop.Deployment.Gui
 			// Container child table1.Gtk.Table+TableChild
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Note: the SSH key for this host must be installed on your system. If it is password protected, the password must be loaded into a running SSH authentication daemon, such as <i>ssh-agent</i> or <i>seahorse-agent</i>.");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Note: the SSH key for this host must be installed on your system. If it is password protected, the password must be loaded into a running SSH authentication daemon, such as <i>ssh-agent</i> or <i>seahorse-agent</i>.");
 			this.label4.UseMarkup = true;
 			this.label4.Wrap = true;
 			this.label4.Justify = ((global::Gtk.Justification)(3));

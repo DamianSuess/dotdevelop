@@ -131,7 +131,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageAuthorsLabel.Name = "packageAuthorsLabel";
 			this.packageAuthorsLabel.Xpad = 5;
 			this.packageAuthorsLabel.Xalign = 1F;
-			this.packageAuthorsLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Author:");
+			this.packageAuthorsLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Author:");
 			this.packageAuthorsLabel.Justify = ((global::Gtk.Justification)(1));
 			this.configurationTable.Add (this.packageAuthorsLabel);
 			global::Gtk.Table.TableChild w7 = ((global::Gtk.Table.TableChild)(this.configurationTable [this.packageAuthorsLabel]));
@@ -158,7 +158,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageDescriptionLabel.Name = "packageDescriptionLabel";
 			this.packageDescriptionLabel.Xpad = 5;
 			this.packageDescriptionLabel.Xalign = 1F;
-			this.packageDescriptionLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Description:");
+			this.packageDescriptionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Description:");
 			this.packageDescriptionLabel.Justify = ((global::Gtk.Justification)(1));
 			this.configurationTable.Add (this.packageDescriptionLabel);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.configurationTable [this.packageDescriptionLabel]));
@@ -185,7 +185,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageIdLabel.Name = "packageIdLabel";
 			this.packageIdLabel.Xpad = 5;
 			this.packageIdLabel.Xalign = 1F;
-			this.packageIdLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("ID:");
+			this.packageIdLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("ID:");
 			this.packageIdLabel.Justify = ((global::Gtk.Justification)(1));
 			this.configurationTable.Add (this.packageIdLabel);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.configurationTable [this.packageIdLabel]));

@@ -51,7 +51,7 @@ namespace MonoDevelop.Components.MainToolbar
 
 		public RoundButton ()
 		{
-			WidgetFlags |= Gtk.WidgetFlags.AppPaintable;
+			this.AppPaintable = true;
 			Events |= EventMask.ButtonPressMask | EventMask.ButtonReleaseMask | EventMask.LeaveNotifyMask | EventMask.PointerMotionMask;
 			VisibleWindow = false;
 			SetSizeRequest (height, height);
@@ -71,26 +71,27 @@ namespace MonoDevelop.Components.MainToolbar
 			iconBuildDisabled = Xwt.Drawing.Image.FromResource (GetType (), "ico-build-disabled-32.png");
 		}
 
-		StateType hoverState = StateType.Prelight;
+		StateFlags hoverState = StateFlags.Prelight;
 
 		protected override bool OnMotionNotifyEvent (EventMotion evnt)
 		{
 
-			State = IsInside (evnt.X, evnt.Y) ? hoverState : StateType.Normal;;
+			this.SetStateFlags( IsInside (evnt.X, evnt.Y) ? hoverState : StateFlags.Normal, true);;
 			return base.OnMotionNotifyEvent (evnt);
 		}
 
 
 		protected override bool OnLeaveNotifyEvent (EventCrossing evnt)
 		{
-			State = StateType.Normal;
+			this.SetStateFlags (StateFlags.Normal, true);
 			return base.OnLeaveNotifyEvent (evnt);
 		}
 
 		protected override bool OnButtonPressEvent (EventButton evnt)
 		{
 			if (evnt.Button == 1 && IsInside (evnt.X, evnt.Y)) {
-				hoverState = State = StateType.Selected;
+				hoverState = StateFlags.Selected;
+				this.SetStateFlags (hoverState, true);
 			}
 			return true;
 		}
@@ -99,8 +100,8 @@ namespace MonoDevelop.Components.MainToolbar
 		{
 			if (State == StateType.Selected)
 				OnClicked (EventArgs.Empty);
-			State = IsInside (evnt.X, evnt.Y) ? StateType.Prelight : StateType.Normal;;
-			hoverState = StateType.Prelight; 
+			this.SetStateFlags( IsInside (evnt.X, evnt.Y) ? StateFlags.Prelight : StateFlags.Normal, true);;
+			hoverState = StateFlags.Prelight;
 			return true;
 		}
 
@@ -109,13 +110,6 @@ namespace MonoDevelop.Components.MainToolbar
 			var xr = x - Allocation.Width / 2;
 			var yr = y - Allocation.Height / 2;
 			return Math.Sqrt (xr * xr + yr * yr) <= height / 2;
-		}
-
-		protected override void OnSizeRequested (ref Requisition requisition)
-		{
-			requisition.Width = (int) btnNormal.Size.Width;
-			requisition.Height = (int) btnNormal.Size.Height + 2;
-			base.OnSizeRequested (ref requisition);
 		}
 
 		Xwt.Drawing.Image GetIcon()
@@ -142,14 +136,12 @@ namespace MonoDevelop.Components.MainToolbar
 			}
 		}
 
-		protected override bool OnExposeEvent (EventExpose evnt)
+		protected override bool OnDrawn (Cairo.Context context)
 		{
-			using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
-				DrawBackground (context, Allocation, 15, State);
-				var icon = GetIcon();
-				context.DrawImage (this, icon, Allocation.X + Math.Max (0, (Allocation.Width - icon.Width) / 2), Allocation.Y + Math.Max (0, (Allocation.Height - icon.Height) / 2));
-			}
-			return base.OnExposeEvent (evnt);
+			DrawBackground (context, new Gdk.Rectangle (0, 0, AllocatedWidth, AllocatedHeight), 15, State);
+			var image = GetIcon ();
+			context.DrawImage (this, image, Math.Max (0, (AllocatedWidth - image.Width) / 2), Math.Max (0, (AllocatedHeight - image.Height) / 2));
+			return true;
 		}
 
 		void DrawBackground (Cairo.Context context, Gdk.Rectangle region, int radius, StateType state)

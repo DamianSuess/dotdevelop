@@ -21,11 +21,11 @@ namespace MonoDevelop.Refactoring
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.Refactoring.RefactoringPreviewDialog
 			this.Name = "MonoDevelop.Refactoring.RefactoringPreviewDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Refactoring Preview");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Refactoring Preview");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.BorderWidth = ((uint)(6));
 			// Internal child MonoDevelop.Refactoring.RefactoringPreviewDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -37,7 +37,7 @@ namespace MonoDevelop.Refactoring
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("List of changes for this refactoring:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("List of changes for this refactoring:");
 			this.vbox2.Add (this.label1);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label1]));
 			w2.Position = 0;
@@ -59,7 +59,7 @@ namespace MonoDevelop.Refactoring
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
 			w5.Position = 0;
 			// Internal child MonoDevelop.Refactoring.RefactoringPreviewDialog.ActionArea
-			global::Gtk.HButtonBox w6 = this.ActionArea;
+			global::Gtk.HButtonBox w6 = (Gtk.HButtonBox)this.ActionArea;
 			w6.Name = "dialog1_ActionArea";
 			w6.Spacing = 10;
 			w6.BorderWidth = ((uint)(5));

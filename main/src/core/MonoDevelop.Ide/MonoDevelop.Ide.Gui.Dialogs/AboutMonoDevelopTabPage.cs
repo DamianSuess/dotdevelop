@@ -55,16 +55,10 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			iv.SetCommonAccessibilityAttributes ("AboutImage", BrandingService.ApplicationLongName, "");
 			PackStart (iv, false, false, 0);
 
-			Xwt.VBox infoBox = new Xwt.VBox () {
-				CanGetFocus = false
+			var infoBox = new Xwt.VBox {
+				CanGetFocus = false,
+				Spacing = 6
 			};
-			Xwt.FrameBox mbox = new Xwt.FrameBox (infoBox) {
-				CanGetFocus = false
-			};
-
-			infoBox.Spacing = 6;
-			infoBox.Margin = 12;
-			PackStart (mbox.ToGtkWidget (), false, false, 0);
 
 			infoBox.PackStart (new Xwt.Label () {
 				Markup = string.Format ("<b>{0}</b>", GettextCatalog.GetString ("Version")),
@@ -134,7 +128,11 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 				MarginLeft = 12
 			});
 
-			this.ShowAll ();
+			// Let GTK measure the populated box directly, without an Xwt canvas.
+			var content = new VBox { BorderWidth = 12 };
+			content.PackStart (infoBox.ToGtkWidget (), false, false, 0);
+			PackStart (content, false, false, 0);
+			ShowAll ();
 		}
 	}
 }

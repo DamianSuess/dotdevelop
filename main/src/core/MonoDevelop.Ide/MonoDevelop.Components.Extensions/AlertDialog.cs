@@ -93,16 +93,18 @@ namespace MonoDevelop.Components.Extensions
 				});
 			}
 			
-			if (!data.Message.CancellationToken.IsCancellationRequested) {
-				using (alertDialog) {
-					MessageService.ShowCustomDialog (alertDialog, data.TransientFor);
+			try {
+				if (!data.Message.CancellationToken.IsCancellationRequested) {
+					MessageService.RunCustomDialog (alertDialog, data.TransientFor);
 					if (alertDialog.ApplyToAll)
 						data.ApplyToAll = true;
 					data.ResultButton = alertDialog.ResultButton;
 				}
+			} finally {
+				alertDialog.Destroy ();
+				alertDialog = null;
 			}
-			alertDialog = null;
-			
+
 			if (data.ResultButton == null || data.Message.CancellationToken.IsCancellationRequested) {
 				data.SetResultToCancelled ();
 			}

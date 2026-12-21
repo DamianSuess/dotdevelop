@@ -29,7 +29,7 @@ namespace MonoDevelop.VBNetBinding
 			this.cmdAdd.CanFocus = true;
 			this.cmdAdd.Name = "cmdAdd";
 			this.cmdAdd.UseUnderline = true;
-			this.cmdAdd.Label = global::Mono.Unix.Catalog.GetString ("Add");
+			this.cmdAdd.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Add");
 			this.table3.Add (this.cmdAdd);
 			global::Gtk.Table.TableChild w1 = ((global::Gtk.Table.TableChild)(this.table3 [this.cmdAdd]));
 			w1.LeftAttach = ((uint)(1));
@@ -68,7 +68,7 @@ namespace MonoDevelop.VBNetBinding
 			this.cmdRemove.CanFocus = true;
 			this.cmdRemove.Name = "cmdRemove";
 			this.cmdRemove.UseUnderline = true;
-			this.cmdRemove.Label = global::Mono.Unix.Catalog.GetString ("Remove");
+			this.cmdRemove.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Remove");
 			this.vbox1.Add (this.cmdRemove);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.cmdRemove]));
 			w5.Position = 0;

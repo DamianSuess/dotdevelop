@@ -38,9 +38,6 @@ using MonoDevelop.Core;
 using System.Threading.Tasks;
 using MonoDevelop.Ide.Projects;
 using System.Collections.Generic;
-#if GTK3
- using TreeModel = Gtk.ITreeModel;
-#endif
 
 namespace MonoDevelop.Ide.Projects
 {
@@ -109,7 +106,7 @@ namespace MonoDevelop.Ide.Projects
 				MoveToNextPage ().Ignore();
 		}
 
-		void SetTemplateCategoryCellData (TreeViewColumn col, CellRenderer renderer, TreeModel model, TreeIter it)
+		void SetTemplateCategoryCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
 		{
 			var categoryTextRenderer = (GtkTemplateCategoryCellRenderer)renderer;
 			categoryTextRenderer.Category = (TemplateCategory)model.GetValue (it, TemplateCategoryColumn);
@@ -117,7 +114,7 @@ namespace MonoDevelop.Ide.Projects
 			categoryTextRenderer.CategoryName = model.GetValue (it, TemplateCategoryNameColumn) as string;
 		}
 
-		static void SetTemplateTextCellData (TreeViewColumn col, CellRenderer renderer, TreeModel model, TreeIter it)
+		static void SetTemplateTextCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
 		{
 			var template = (SolutionTemplate)model.GetValue (it, TemplateColumn);
 			var templateTextRenderer = (GtkTemplateCellRenderer)renderer;
@@ -126,7 +123,7 @@ namespace MonoDevelop.Ide.Projects
 			templateTextRenderer.TemplateCategory = model.GetValue (it, TemplateOwnCategoryNameColumn) as string;
 		}
 
-		static void SetLanguageCellData (TreeViewColumn col, CellRenderer renderer, TreeModel model, TreeIter it)
+		static void SetLanguageCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
 		{
 			var template = (SolutionTemplate)model.GetValue (it, TemplateColumn);
 			var language = (string)model.GetValue (it, TemplateA11yLanguageNameColumn);
@@ -135,29 +132,33 @@ namespace MonoDevelop.Ide.Projects
 			languageRenderer.SelectedLanguage = language ?? template?.Language ?? string.Empty;
 		}
 
-		void HandlePopup (SolutionTemplate template, uint eventTime)
-		{
-			var engine = Platform.IsMac ? Xwt.Toolkit.NativeEngine : Xwt.Toolkit.CurrentEngine;
-			var xwtParent = Xwt.Toolkit.CurrentEngine.WrapWidget (templatesTreeView);
-			engine.Invoke (() => {
-				if (popupMenu == null) {
-					popupMenu = new Xwt.Menu ();
-				}
-				ClearPopupMenuItems ();
-				AddLanguageMenuItems (popupMenu, template);
-				Gdk.Rectangle rect = languageCellRenderer.GetLanguageRect ();
+        void HandlePopup(SolutionTemplate template, uint eventTime)
+        {
+            var engine = Platform.IsMac ? Xwt.Toolkit.NativeEngine : Xwt.Toolkit.CurrentEngine;
+            var xwtParent = Xwt.Toolkit.CurrentEngine.WrapWidget(templatesTreeView);
+            engine.Invoke(() => {
+                if (popupMenu == null)
+                {
+                    popupMenu = new Xwt.Menu();
+                }
+                ClearPopupMenuItems();
+                AddLanguageMenuItems(popupMenu, template);
+                Gdk.Rectangle rect = languageCellRenderer.GetLanguageRect();
 
-				try {
-					popupMenu.Popup (xwtParent, rect.X, rect.Bottom);
-				} catch {
-					// popup at mouse position if the toolkit is not supported
-					popupMenu.Popup ();
-				}
+                try
+                {
+                    popupMenu.Popup(xwtParent, rect.X, rect.Bottom);
+                }
+                catch
+                {
+                    // popup at mouse position if the toolkit is not supported
+                    popupMenu.Popup();
+                }
 
-			});
-		}
+            });
+        }
 
-		[GLib.ConnectBefore]
+        [GLib.ConnectBefore]
 		void TemplatesTreeViewButtonPressed (object o, ButtonPressEventArgs args)
 		{
 
@@ -223,7 +224,7 @@ namespace MonoDevelop.Ide.Projects
 			}
 		}
 
-		bool TemplateCategoriesTreeViewSelection (TreeSelection selection, TreeModel model, TreePath path, bool path_currently_selected)
+		bool TemplateCategoriesTreeViewSelection (TreeSelection selection, ITreeModel model, TreePath path, bool path_currently_selected)
 		{
 			TreeIter iter;
 			if (model.GetIter (out iter, path)) {
@@ -236,7 +237,7 @@ namespace MonoDevelop.Ide.Projects
 			return true;
 		}
 
-		bool TemplatesTreeViewSelection (TreeSelection selection, TreeModel model, TreePath path, bool path_currently_selected)
+		bool TemplatesTreeViewSelection (TreeSelection selection, ITreeModel model, TreePath path, bool path_currently_selected)
 		{
 			TreeIter iter;
 			if (model.GetIter (out iter, path)) {
@@ -374,28 +375,31 @@ namespace MonoDevelop.Ide.Projects
 		{
 			templateTextRenderer.RenderRecentTemplate = false;
 			languageCellRenderer.RenderRecentTemplate = false;
-			foreach (TemplateCategory subCategory in category.Categories) {
-				var iter = templatesTreeStore.AppendValues (
-					subCategory.Name,
-					null,
-					null,
-					subCategory.Name,
-					null);
+            foreach (TemplateCategory subCategory in category.Categories)
+            {
+                var iter = templatesTreeStore.AppendValues(
+                    subCategory.Name,
+                    null,
+                    null,
+                    subCategory.Name,
+                    null);
 
-				foreach (SolutionTemplate template in subCategory.Templates) {
-					if (template.HasProjects || controller.IsNewSolution) {
-						string language = GetLanguageForTemplate (template);
-						templatesTreeStore.AppendValues (
-							iter,
-							template.Name,
-							GetIcon (template.IconId, IconSize.Dnd),
-							template,
-							subCategory.Name,
-							language);
-					}
-				}
-			}
-			templatesTreeView.ExpandAll ();
+                foreach (SolutionTemplate template in subCategory.Templates)
+                {
+                    if (template.HasProjects || controller.IsNewSolution)
+                    {
+                        string language = GetLanguageForTemplate(template);
+                        templatesTreeStore.AppendValues(
+                            iter,
+                            template.Name,
+                            GetIcon(template.IconId, IconSize.Dnd),
+                            template,
+                            subCategory.Name,
+                            language);
+                    }
+                }
+            }
+            templatesTreeView.ExpandAll ();
 		}
 
 		string GetLanguageForTemplate (SolutionTemplate template)
@@ -507,13 +511,14 @@ namespace MonoDevelop.Ide.Projects
 		void SelectRecentTemplatesCategory ()
 		{
 			TreeIter iter = TreeIter.Zero;
-			// recent templates entry is always the first one and has no category assigned to it
-			if (templateCategoriesTreeStore.GetIterFirst (out iter) && templateCategoriesTreeStore.GetValue (iter, TemplateCategoryColumn) == null) {
-				templateCategoriesTreeView.Selection.SelectIter (iter);
-				TreePath path = templateCategoriesTreeStore.GetPath (iter);
-				templateCategoriesTreeView.ScrollToCell (path, null, true, 1, 0);
-			}
-		}
+            // recent templates entry is always the first one and has no category assigned to it
+            if (templateCategoriesTreeStore.GetIterFirst(out iter) && templateCategoriesTreeStore.GetValue(iter, TemplateCategoryColumn) == null)
+            {
+                templateCategoriesTreeView.Selection.SelectIter(iter);
+                TreePath path = templateCategoriesTreeStore.GetPath(iter);
+                templateCategoriesTreeView.ScrollToCell(path, null, true, 1, 0);
+            }
+        }
 
 		void SelectFirstSubTemplateCategory ()
 		{
@@ -594,11 +599,11 @@ namespace MonoDevelop.Ide.Projects
 				try {
 					CanMoveToNextPage = false;
 					// disable all controls on this dialog to prevent users actions
-					VBox.Sensitive = false;
+					//VBox.Sensitive = false;
 					await controller.Create ();
 				} catch {
 					// if something goes wrong, we need to enable dialog contols
-					VBox.Sensitive = true;
+					//VBox.Sensitive = true;
 					throw;
 				} finally {
 					CanMoveToNextPage = true;
@@ -678,7 +683,7 @@ namespace MonoDevelop.Ide.Projects
 
 		bool IsSolutionTemplateOnActivatedRow (TreeView treeView, RowActivatedArgs args)
 		{
-			TreeModel model = treeView.Model;
+			ITreeModel model = treeView.Model;
 			TreeIter iter;
 			if (model.GetIter (out iter, args.Path)) {
 				var template = model.GetValue (iter, TemplateColumn) as SolutionTemplate;

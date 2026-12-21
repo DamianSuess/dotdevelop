@@ -113,7 +113,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageAuthorsLabel = new global::Gtk.Label();
 			this.packageAuthorsLabel.Name = "packageAuthorsLabel";
 			this.packageAuthorsLabel.Xalign = 0F;
-			this.packageAuthorsLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Authors:");
+			this.packageAuthorsLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Authors:");
 			this.generalTable.Add(this.packageAuthorsLabel);
 			global::Gtk.Table.TableChild w1 = ((global::Gtk.Table.TableChild)(this.generalTable[this.packageAuthorsLabel]));
 			w1.TopAttach = ((uint)(2));
@@ -143,7 +143,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageDescriptionLabel.WidthRequest = 164;
 			this.packageDescriptionLabel.Name = "packageDescriptionLabel";
 			this.packageDescriptionLabel.Xalign = 0F;
-			this.packageDescriptionLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Description:");
+			this.packageDescriptionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Description:");
 			this.packageDescriptionLabelVBox.Add(this.packageDescriptionLabel);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.packageDescriptionLabelVBox[this.packageDescriptionLabel]));
 			w3.Position = 0;
@@ -187,7 +187,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageIdLabel = new global::Gtk.Label();
 			this.packageIdLabel.Name = "packageIdLabel";
 			this.packageIdLabel.Xalign = 0F;
-			this.packageIdLabel.LabelProp = global::Mono.Unix.Catalog.GetString("ID:");
+			this.packageIdLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("ID:");
 			this.generalTable.Add(this.packageIdLabel);
 			global::Gtk.Table.TableChild w8 = ((global::Gtk.Table.TableChild)(this.generalTable[this.packageIdLabel]));
 			w8.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -208,7 +208,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageVersionLabel = new global::Gtk.Label();
 			this.packageVersionLabel.Name = "packageVersionLabel";
 			this.packageVersionLabel.Xalign = 0F;
-			this.packageVersionLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Version:");
+			this.packageVersionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Version:");
 			this.generalTable.Add(this.packageVersionLabel);
 			global::Gtk.Table.TableChild w10 = ((global::Gtk.Table.TableChild)(this.generalTable[this.packageVersionLabel]));
 			w10.TopAttach = ((uint)(1));
@@ -233,7 +233,7 @@ namespace MonoDevelop.Packaging.Gui
 			// Notebook tab
 			this.generalTabPageLabel = new global::Gtk.Label();
 			this.generalTabPageLabel.Name = "generalTabPageLabel";
-			this.generalTabPageLabel.LabelProp = global::Mono.Unix.Catalog.GetString("General");
+			this.generalTabPageLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("General");
 			this.notebook.SetTabLabel(this.generalTable, this.generalTabPageLabel);
 			this.generalTabPageLabel.ShowAll();
 			// Container child notebook.Gtk.Notebook+NotebookChild
@@ -246,7 +246,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageCopyrightLabel = new global::Gtk.Label();
 			this.packageCopyrightLabel.Name = "packageCopyrightLabel";
 			this.packageCopyrightLabel.Xalign = 0F;
-			this.packageCopyrightLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Copyright:");
+			this.packageCopyrightLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Copyright:");
 			this.detailsTable.Add(this.packageCopyrightLabel);
 			global::Gtk.Table.TableChild w13 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageCopyrightLabel]));
 			w13.TopAttach = ((uint)(1));
@@ -285,7 +285,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageDevelopmentDependencyLabel = new global::Gtk.Label();
 			this.packageDevelopmentDependencyLabel.Name = "packageDevelopmentDependencyLabel";
 			this.packageDevelopmentDependencyLabel.Xalign = 0F;
-			this.packageDevelopmentDependencyLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Development Dependency:");
+			this.packageDevelopmentDependencyLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Development Dependency:");
 			this.detailsTable.Add(this.packageDevelopmentDependencyLabel);
 			global::Gtk.Table.TableChild w16 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageDevelopmentDependencyLabel]));
 			w16.TopAttach = ((uint)(8));
@@ -296,7 +296,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageIconUrlLabel = new global::Gtk.Label();
 			this.packageIconUrlLabel.Name = "packageIconUrlLabel";
 			this.packageIconUrlLabel.Xalign = 0F;
-			this.packageIconUrlLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Icon URL:");
+			this.packageIconUrlLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Icon URL:");
 			this.detailsTable.Add(this.packageIconUrlLabel);
 			global::Gtk.Table.TableChild w17 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageIconUrlLabel]));
 			w17.TopAttach = ((uint)(5));
@@ -321,7 +321,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageLanguageHBox.Name = "packageLanguageHBox";
 			this.packageLanguageHBox.Spacing = 6;
 			// Container child packageLanguageHBox.Gtk.Box+BoxChild
-			this.packageLanguageComboBox = global::Gtk.ComboBox.NewText();
+			this.packageLanguageComboBox = new global::Gtk.ComboBoxText();
 			this.packageLanguageComboBox.Name = "packageLanguageComboBox";
 			this.packageLanguageHBox.Add(this.packageLanguageComboBox);
 			global::Gtk.Box.BoxChild w19 = ((global::Gtk.Box.BoxChild)(this.packageLanguageHBox[this.packageLanguageComboBox]));
@@ -339,7 +339,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageLanguageLabel = new global::Gtk.Label();
 			this.packageLanguageLabel.Name = "packageLanguageLabel";
 			this.packageLanguageLabel.Xalign = 0F;
-			this.packageLanguageLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Language:");
+			this.packageLanguageLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Language:");
 			this.detailsTable.Add(this.packageLanguageLabel);
 			global::Gtk.Table.TableChild w21 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageLanguageLabel]));
 			w21.TopAttach = ((uint)(10));
@@ -350,7 +350,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageLicenseUrlLabel = new global::Gtk.Label();
 			this.packageLicenseUrlLabel.Name = "packageLicenseUrlLabel";
 			this.packageLicenseUrlLabel.Xalign = 0F;
-			this.packageLicenseUrlLabel.LabelProp = global::Mono.Unix.Catalog.GetString("License URL:");
+			this.packageLicenseUrlLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("License URL:");
 			this.detailsTable.Add(this.packageLicenseUrlLabel);
 			global::Gtk.Table.TableChild w22 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageLicenseUrlLabel]));
 			w22.TopAttach = ((uint)(6));
@@ -374,7 +374,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageOwnersLabel = new global::Gtk.Label();
 			this.packageOwnersLabel.Name = "packageOwnersLabel";
 			this.packageOwnersLabel.Xalign = 0F;
-			this.packageOwnersLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Owners:");
+			this.packageOwnersLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Owners:");
 			this.detailsTable.Add(this.packageOwnersLabel);
 			global::Gtk.Table.TableChild w24 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageOwnersLabel]));
 			w24.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -394,7 +394,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageProjectUrlLabel = new global::Gtk.Label();
 			this.packageProjectUrlLabel.Name = "packageProjectUrlLabel";
 			this.packageProjectUrlLabel.Xalign = 0F;
-			this.packageProjectUrlLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Project URL:");
+			this.packageProjectUrlLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Project URL:");
 			this.detailsTable.Add(this.packageProjectUrlLabel);
 			global::Gtk.Table.TableChild w26 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageProjectUrlLabel]));
 			w26.TopAttach = ((uint)(4));
@@ -422,7 +422,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageReleaseNotesLabel = new global::Gtk.Label();
 			this.packageReleaseNotesLabel.Name = "packageReleaseNotesLabel";
 			this.packageReleaseNotesLabel.Xalign = 0F;
-			this.packageReleaseNotesLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Release Notes:");
+			this.packageReleaseNotesLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Release Notes:");
 			this.packageReleaseNotesLabelVBox.Add(this.packageReleaseNotesLabel);
 			global::Gtk.Box.BoxChild w28 = ((global::Gtk.Box.BoxChild)(this.packageReleaseNotesLabelVBox[this.packageReleaseNotesLabel]));
 			w28.Position = 0;
@@ -481,7 +481,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageRequireLicenseAcceptanceLabel = new global::Gtk.Label();
 			this.packageRequireLicenseAcceptanceLabel.Name = "packageRequireLicenseAcceptanceLabel";
 			this.packageRequireLicenseAcceptanceLabel.Xalign = 0F;
-			this.packageRequireLicenseAcceptanceLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Require License Acceptance:");
+			this.packageRequireLicenseAcceptanceLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Require License Acceptance:");
 			this.detailsTable.Add(this.packageRequireLicenseAcceptanceLabel);
 			global::Gtk.Table.TableChild w34 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageRequireLicenseAcceptanceLabel]));
 			w34.TopAttach = ((uint)(7));
@@ -492,7 +492,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageSummaryLabel = new global::Gtk.Label();
 			this.packageSummaryLabel.Name = "packageSummaryLabel";
 			this.packageSummaryLabel.Xalign = 0F;
-			this.packageSummaryLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Summary:");
+			this.packageSummaryLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Summary:");
 			this.detailsTable.Add(this.packageSummaryLabel);
 			global::Gtk.Table.TableChild w35 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageSummaryLabel]));
 			w35.TopAttach = ((uint)(3));
@@ -516,7 +516,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageTagsLabel = new global::Gtk.Label();
 			this.packageTagsLabel.Name = "packageTagsLabel";
 			this.packageTagsLabel.Xalign = 0F;
-			this.packageTagsLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Tags:");
+			this.packageTagsLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Tags:");
 			this.detailsTable.Add(this.packageTagsLabel);
 			global::Gtk.Table.TableChild w37 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageTagsLabel]));
 			w37.TopAttach = ((uint)(9));
@@ -540,7 +540,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.packageTitleLabel = new global::Gtk.Label();
 			this.packageTitleLabel.Name = "packageTitleLabel";
 			this.packageTitleLabel.Xalign = 0F;
-			this.packageTitleLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Title:");
+			this.packageTitleLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Title:");
 			this.detailsTable.Add(this.packageTitleLabel);
 			global::Gtk.Table.TableChild w39 = ((global::Gtk.Table.TableChild)(this.detailsTable[this.packageTitleLabel]));
 			w39.TopAttach = ((uint)(2));
@@ -566,7 +566,7 @@ namespace MonoDevelop.Packaging.Gui
 			// Notebook tab
 			this.detailsTabPageLabel = new global::Gtk.Label();
 			this.detailsTabPageLabel.Name = "detailsTabPageLabel";
-			this.detailsTabPageLabel.LabelProp = global::Mono.Unix.Catalog.GetString("Details");
+			this.detailsTabPageLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString("Details");
 			this.notebook.SetTabLabel(this.detailsTable, this.detailsTabPageLabel);
 			this.detailsTabPageLabel.ShowAll();
 			this.Add(this.notebook);

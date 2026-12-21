@@ -572,28 +572,28 @@ namespace MonoDevelop.Components.Docking
 
 			// Hide menuitem
 			if ((Behavior & DockItemBehavior.CantClose) == 0) {
-				citem = new ContextMenuItem (Catalog.GetString ("Hide"));
+				citem = new ContextMenuItem (global::MonoDevelop.Core.GettextCatalog.GetString ("Hide"));
 				citem.Clicked += delegate { Visible = false; };
 				menu.Add (citem);
 			}
 
 			// Auto Hide menuitem
 			if ((Behavior & DockItemBehavior.CantAutoHide) == 0 && Status != DockItemStatus.AutoHide) {
-				citem = new ContextMenuItem (Catalog.GetString ("Minimize"));
+				citem = new ContextMenuItem (global::MonoDevelop.Core.GettextCatalog.GetString ("Minimize"));
 				citem.Clicked += delegate { Status = DockItemStatus.AutoHide; };
 				menu.Add (citem);
 			}
 
 			if (Status != DockItemStatus.Dockable) {
 				// Dockable menuitem
-				citem = new ContextMenuItem (Catalog.GetString ("Dock"));
+				citem = new ContextMenuItem (global::MonoDevelop.Core.GettextCatalog.GetString ("Dock"));
 				citem.Clicked += delegate { Status = DockItemStatus.Dockable; };
 				menu.Add (citem);
 			}
 
 			// Floating menuitem
 			if ((Behavior & DockItemBehavior.NeverFloating) == 0 && Status != DockItemStatus.Floating) {
-				citem = new ContextMenuItem (Catalog.GetString ("Undock"));
+				citem = new ContextMenuItem (global::MonoDevelop.Core.GettextCatalog.GetString ("Undock"));
 				citem.Clicked += delegate { Status = DockItemStatus.Floating; };
 				menu.Add (citem);
 			}

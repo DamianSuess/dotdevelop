@@ -60,7 +60,7 @@ namespace MonoDevelop.FSharp.Gui
 			// Container child hbox2.Gtk.Box+BoxChild
 			this.label4 = new global::Gtk.Label();
 			this.label4.Name = "label4";
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString("<b>F# Interactive</b>");
+			this.label4.LabelProp = global::MonoDevelop.GtkCatalog.GetString("<b>F# Interactive</b>");
 			this.label4.UseMarkup = true;
 			this.hbox2.Add(this.label4);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.hbox2[this.label4]));
@@ -74,10 +74,10 @@ namespace MonoDevelop.FSharp.Gui
 			w2.Fill = false;
 			// Container child vbox1.Gtk.Box+BoxChild
 			this.advanceToNextLineCheckbox = new global::Gtk.CheckButton();
-			this.advanceToNextLineCheckbox.TooltipMarkup = global::Mono.Unix.Catalog.GetString ("When sending a line or an empty selection to F# interactive this property automatically advances to the next line.");
+			this.advanceToNextLineCheckbox.TooltipMarkup = global::MonoDevelop.GtkCatalog.GetString ("When sending a line or an empty selection to F# interactive this property automatically advances to the next line.");
 			this.advanceToNextLineCheckbox.CanFocus = true;
 			this.advanceToNextLineCheckbox.Name = "advanceToNextLineCheckbox";
-			this.advanceToNextLineCheckbox.Label = global::Mono.Unix.Catalog.GetString("Advance to next line");
+			this.advanceToNextLineCheckbox.Label = global::MonoDevelop.GtkCatalog.GetString("Advance to next line");
 			this.advanceToNextLineCheckbox.Active = true;
 			this.advanceToNextLineCheckbox.DrawIndicator = true;
 			this.advanceToNextLineCheckbox.UseUnderline = true;
@@ -110,9 +110,9 @@ namespace MonoDevelop.FSharp.Gui
 			this.hbox1.Spacing = 6;
 			// Container child hbox1.Gtk.Box+BoxChild
 			this.label2 = new global::Gtk.Label();
-			this.label2.TooltipMarkup = global::Mono.Unix.Catalog.GetString ("This is only used when xbuild is not being used.");
+			this.label2.TooltipMarkup = global::MonoDevelop.GtkCatalog.GetString ("This is only used when xbuild is not being used.");
 			this.label2.Name = "label2";
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString("<b>F# Default Compiler</b>");
+			this.label2.LabelProp = global::MonoDevelop.GtkCatalog.GetString("<b>F# Default Compiler</b>");
 			this.label2.UseMarkup = true;
 			this.hbox1.Add (this.label2);
 			global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label2]));
@@ -123,7 +123,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.checkCompilerUseDefault = new global::Gtk.CheckButton();
 			this.checkCompilerUseDefault.CanFocus = true;
 			this.checkCompilerUseDefault.Name = "checkCompilerUseDefault";
-			this.checkCompilerUseDefault.Label = global::Mono.Unix.Catalog.GetString("Use Default");
+			this.checkCompilerUseDefault.Label = global::MonoDevelop.GtkCatalog.GetString("Use Default");
 			this.checkCompilerUseDefault.Active = true;
 			this.checkCompilerUseDefault.DrawIndicator = true;
 			this.checkCompilerUseDefault.UseUnderline = true;
@@ -149,7 +149,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.buttonCompilerBrowse.CanFocus = true;
 			this.buttonCompilerBrowse.Name = "buttonCompilerBrowse";
 			this.buttonCompilerBrowse.UseUnderline = true;
-			this.buttonCompilerBrowse.Label = global::Mono.Unix.Catalog.GetString ("_Browse...");
+			this.buttonCompilerBrowse.Label = global::MonoDevelop.GtkCatalog.GetString ("_Browse...");
 			this.table2.Add (this.buttonCompilerBrowse);
 			global::Gtk.Table.TableChild w9 = ((global::Gtk.Table.TableChild)(this.table2 [this.buttonCompilerBrowse]));
 			w9.LeftAttach = ((uint)(2));
@@ -161,7 +161,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.entryCompilerPath = new global::Gtk.Entry();
 			this.entryCompilerPath.CanFocus = true;
 			this.entryCompilerPath.Name = "entryCompilerPath";
-			this.entryCompilerPath.Text = global::Mono.Unix.Catalog.GetString("1234");
+			this.entryCompilerPath.Text = global::MonoDevelop.GtkCatalog.GetString("1234");
 			this.entryCompilerPath.IsEditable = true;
 			this.entryCompilerPath.InvisibleChar = '●';
 			this.table2.Add (this.entryCompilerPath);
@@ -174,7 +174,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.label3 = new global::Gtk.Label();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Path");
+			this.label3.LabelProp = global::MonoDevelop.GtkCatalog.GetString ("Path");
 			this.table2.Add (this.label3);
 			global::Gtk.Table.TableChild w11 = ((global::Gtk.Table.TableChild)(this.table2 [this.label3]));
 			w11.XPadding = ((uint)(8));
@@ -201,7 +201,7 @@ namespace MonoDevelop.FSharp.Gui
 			// Container child hbox3.Gtk.Box+BoxChild
 			this.label8 = new global::Gtk.Label();
 			this.label8.Name = "label8";
-			this.label8.LabelProp = global::Mono.Unix.Catalog.GetString("<b>F# Editor</b>");
+			this.label8.LabelProp = global::MonoDevelop.GtkCatalog.GetString("<b>F# Editor</b>");
 			this.label8.UseMarkup = true;
 			this.hbox3.Add (this.label8);
 			global::Gtk.Box.BoxChild w15 = ((global::Gtk.Box.BoxChild)(this.hbox3 [this.label8]));
@@ -217,7 +217,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.checkHighlightMutables = new global::Gtk.CheckButton ();
 			this.checkHighlightMutables.CanFocus = true;
 			this.checkHighlightMutables.Name = "checkHighlightMutables";
-			this.checkHighlightMutables.Label = global::Mono.Unix.Catalog.GetString("Highlight mutable variables");
+			this.checkHighlightMutables.Label = global::MonoDevelop.GtkCatalog.GetString("Highlight mutable variables");
 			this.checkHighlightMutables.Active = true;
 			this.checkHighlightMutables.DrawIndicator = true;
 			this.checkHighlightMutables.UseUnderline = true;
@@ -230,7 +230,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.checkTypeSignatures = new global::Gtk.CheckButton ();
 			this.checkTypeSignatures.CanFocus = true;
 			this.checkTypeSignatures.Name = "checkTypeSignatures";
-			this.checkTypeSignatures.Label = global::Mono.Unix.Catalog.GetString ("Show function type signatures");
+			this.checkTypeSignatures.Label = global::MonoDevelop.GtkCatalog.GetString ("Show function type signatures");
 			this.checkTypeSignatures.Active = true;
 			this.checkTypeSignatures.DrawIndicator = true;
 			this.checkTypeSignatures.UseUnderline = true;

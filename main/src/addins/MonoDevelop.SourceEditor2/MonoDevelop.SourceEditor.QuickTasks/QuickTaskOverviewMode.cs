@@ -88,25 +88,6 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			}
 		}
 
-		Cairo.Color win81Slider;
-		Cairo.Color win81SliderPrelight;
-		int win81ScrollbarWidth;
-
-		protected override void OnStyleSet (Style previous_style)
-		{
-			base.OnStyleSet (previous_style);
-			if (Core.Platform.IsWindows) {
-				using (var scrollstyle = Rc.GetStyleByPaths (Settings, null, null, VScrollbar.GType)) {
-					var scrl = new VScrollbar (null);
-					scrl.Style = scrollstyle;
-					win81Slider = scrollstyle.Background (StateType.Normal).ToCairoColor ();
-					win81SliderPrelight = scrollstyle.Background (StateType.Prelight).ToCairoColor ();
-					win81ScrollbarWidth = (int)scrl.StyleGetProperty ("slider-width");
-					scrl.Destroy ();
-				}
-			}
-		}
-
 		readonly int barPadding = MonoDevelop.Core.Platform.IsWindows ? 1 : 3;
 
 		readonly QuickTaskStrip parentStrip;
@@ -440,7 +421,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		void UpdateState (StateType state)
 		{
 			if (State != state) {
-				State = state;
+//				State = state;
 				QueueDraw ();
 			}
 		}
@@ -685,10 +666,10 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 			cr.DrawImage (this, img, Math.Round ((Allocation.Width - img.Width) / 2), -1);
 		}
 
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override void OnGetPreferredWidth (out int minimum_width, out int natural_width)
 		{
-			base.OnSizeRequested (ref requisition);
-			requisition.Width = MonoDevelop.Core.Platform.IsWindows ? win81ScrollbarWidth : 15;
+			base.OnGetPreferredWidth (out minimum_width, out natural_width);
+			minimum_width = natural_width = MonoDevelop.Core.Platform.IsWindows ? 14 : 15;
 		}
 
 		double LineToY (int logicalLine)
@@ -880,7 +861,10 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 
 			Cairo.Color c;
 			if (MonoDevelop.Core.Platform.IsWindows) {
-				c = prelight ? win81SliderPrelight : win81Slider;
+				if (StyleContext.LookupColor (prelight ? "md_thumb_hover" : "md_editor_thumb", out var color))
+					c = new Cairo.Color (color.Red, color.Green, color.Blue, color.Alpha);
+				else
+					c = MonoDevelop.Ide.Gui.Styles.BaseIconColor.ToCairoColor ();
 				//compute new color such that it will produce same color when blended with bg
 				c = AddAlpha (SyntaxHighlightingService.GetColor (TextEditor.EditorTheme, EditorThemeColors.Background), c, 0.5d);
 			} else {
@@ -937,12 +921,12 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 		}
 		IndicatorDrawingState currentDrawingState = IndicatorDrawingState.Create ();
 		SurfaceWrapper backgroundSurface, indicatorSurface, swapIndicatorSurface;
-		protected override bool OnExposeEvent (Gdk.EventExpose e)
+		protected override bool OnDrawn (Cairo.Context cr)
 		{
 			if (TextEditor == null)
 				return true;
 
-			using (Cairo.Context cr = Gdk.CairoHelper.Create (e.Window)) {
+			//using (Cairo.Context cr = Gdk.CairoHelper.Create (e.Window)) {
 
 				cr.Save ();
 				var allocation = Allocation;
@@ -953,9 +937,9 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 					cr.Paint ();
 				} else {
 					CachedDraw (cr,
-					            ref backgroundSurface,
-					            e.Area,
-					            draw: (c, o) => DrawBackground (c, allocation), forceScale: displayScale);
+							ref backgroundSurface,
+							allocation,
+							draw: (c, o) => DrawBackground (c, allocation), forceScale: displayScale);
 				}
 				if (TextEditor == null)
 					return true;
@@ -984,7 +968,7 @@ namespace MonoDevelop.SourceEditor.QuickTasks
 						break;
 					}
 				}
-			}
+			//}
 
 			return false;
 		}

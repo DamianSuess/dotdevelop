@@ -27,7 +27,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Command:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Command:");
 			this.vbox1.Add (this.label1);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label1]));
 			w1.Position = 0;
@@ -48,7 +48,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Arguments:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Arguments:");
 			this.vbox1.Add (this.label2);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label2]));
 			w3.Position = 2;
@@ -69,7 +69,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.checkExternal = new global::Gtk.CheckButton ();
 			this.checkExternal.CanFocus = true;
 			this.checkExternal.Name = "checkExternal";
-			this.checkExternal.Label = global::Mono.Unix.Catalog.GetString ("Run in external console");
+			this.checkExternal.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Run in external console");
 			this.checkExternal.DrawIndicator = true;
 			this.vbox1.Add (this.checkExternal);
 			global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.checkExternal]));
@@ -80,7 +80,7 @@ namespace MonoDevelop.Deployment.Gui
 			this.checkDisposeExternal = new global::Gtk.CheckButton ();
 			this.checkDisposeExternal.CanFocus = true;
 			this.checkDisposeExternal.Name = "checkDisposeExternal";
-			this.checkDisposeExternal.Label = global::Mono.Unix.Catalog.GetString ("Dispose console after running");
+			this.checkDisposeExternal.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Dispose console after running");
 			this.checkDisposeExternal.DrawIndicator = true;
 			this.vbox1.Add (this.checkDisposeExternal);
 			global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.checkDisposeExternal]));

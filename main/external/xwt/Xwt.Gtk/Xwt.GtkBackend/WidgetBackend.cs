@@ -274,10 +274,10 @@ namespace Xwt.GtkBackend
 		{
 			if (Widget != null && disposing && !destroyed) {
 				MarkDestroyed (Frontend);
+				// GTK must emit Unrealized and detach children while their managed wrappers are alive.
+				Widget.Destroy ();
 #if XWT_GTK3
 				Widget.Dispose ();
-#else			
-				Widget.Destroy ();
 #endif
 			}
 			if (IMContext != null)

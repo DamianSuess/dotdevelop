@@ -49,7 +49,7 @@ namespace MonoDevelop.CSharp.Formatting
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Preview:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Preview:");
 			this.vbox1.Add (this.label2);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.vbox1 [this.label2]));
 			w3.Position = 1;

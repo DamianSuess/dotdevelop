@@ -37,7 +37,7 @@ namespace MonoDevelop.Ide.Gui
 	public class ToolbarComboBox: CustomItem
 	{
 		Gtk.Alignment align;
-		Gtk.ComboBox combo;
+		Gtk.ComboBoxText combo;
 		Gtk.CellRendererText ctx;
 		
 		public ToolbarComboBox () 
@@ -48,7 +48,7 @@ namespace MonoDevelop.Ide.Gui
 			align.LeftPadding = 3;
 			align.RightPadding = 3;
 			
-			combo = new Gtk.ComboBox ();
+			combo = new Gtk.ComboBoxText ();
 			combo.Model = new Gtk.ListStore (typeof(string));
 			ctx = new Gtk.CellRendererText ();
 			combo.PackStart (ctx, true);
@@ -58,7 +58,7 @@ namespace MonoDevelop.Ide.Gui
 			ShowAll ();
 		}
 		
-		protected Gtk.ComboBox Combo {
+		protected Gtk.ComboBoxText Combo {
 			get { return combo; }
 		}
 		
@@ -67,9 +67,9 @@ namespace MonoDevelop.Ide.Gui
 			if (Style != null) {
 				if (toolbar.IconSize == Gtk.IconSize.Menu || toolbar.IconSize == Gtk.IconSize.SmallToolbar) {
 					ctx.FontDesc = IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale11);
-				} else {
-					ctx.FontDesc = Style.FontDescription;
-				}
+				} //else {
+				//	ctx.FontDesc = Style.FontDescription;
+				//}
 			}
 		}
 	}

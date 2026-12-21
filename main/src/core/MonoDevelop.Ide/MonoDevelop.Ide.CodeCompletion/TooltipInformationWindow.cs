@@ -275,7 +275,7 @@ namespace MonoDevelop.Ide.CodeCompletion
 			foreColor = Styles.PopoverWindow.DefaultTextColor.ToCairoColor ();
 			headLabel.ModifyFg (StateType.Normal, foreColor.ToGdkColor ());
 			headLabel.FontDescription = IdeServices.FontService.GetFontDescription ("Editor").CopyModified (Styles.FontScale11);
-			Theme.Font = IdeServices.FontService.SansFont.CopyModified (Styles.FontScale11).ToXwtFont ();
+			//Theme.Font = IdeServices.FontService.SansFont.CopyModified (Styles.FontScale11).ToXwtFont ();
 			Theme.ShadowColor = Styles.PopoverWindow.ShadowColor;
 			#pragma warning disable CS0612 // Type or member is obsolete
 			if (this.Visible)
@@ -305,13 +305,13 @@ namespace MonoDevelop.Ide.CodeCompletion
 			vb2.Spacing = 4;
 			vb2.PackStart (hb, true, true, 0);
 
-			vb2.SizeRequested += (o, args) => {
-				var w = Math.Max (headLabel.WidthRequest, headLabel.RealWidth);
-				var req = new Gtk.Requisition ();
-				req.Height = args.Requisition.Height;
-				req.Width = (int)Math.Max (w + PaddingLeft + PaddingTop, args.Requisition.Width);
-				args.Args[0] = req;
-			};
+//			vb2.SizeRequested += (o, args) => {
+//				var w = Math.Max (headLabel.WidthRequest, headLabel.RealWidth);
+//				var req = new Gtk.Requisition ();
+//				req.Height = args.Requisition.Height;
+//				req.Width = (int)Math.Max (w + PaddingLeft + PaddingTop, args.Requisition.Width);
+//				args.Args[0] = req;
+//			};
 
 			Content = BackendHost.ToolkitEngine.WrapWidget (vb2, Xwt.NativeWidgetSizing.DefaultPreferredSize);
 

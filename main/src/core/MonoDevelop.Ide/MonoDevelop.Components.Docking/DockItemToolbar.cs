@@ -46,7 +46,11 @@ namespace MonoDevelop.Components.Docking
 			this.parentItem = parentItem;
 
 			topFrame = new CustomFrame ();
-			topFrame.SetPadding (3,3,3,3);
+			if (position == DockPositionType.Top || position == DockPositionType.Bottom)
+				topFrame.SetPadding (7, 7, 3, 3);
+			else
+				topFrame.SetPadding (3, 3, 3, 3);
+			topFrame.StyleContext.AddClass ("md-dock-toolbar");
 
 /*			switch (position) {
 				case PositionType.Top:
@@ -152,6 +156,9 @@ namespace MonoDevelop.Components.Docking
 			int defaultPadding = 3;
 
 			Widget widget = control;
+			if (widget is SearchEntry search)
+				search.StyleContext.AddClass ("md-dock-search");
+
 			if (widget is Button) {
 				((Button)widget).Relief = ReliefStyle.None;
 				((Button)widget).FocusOnClick = false;
@@ -163,6 +170,8 @@ namespace MonoDevelop.Components.Docking
 			else if (widget is ComboBox) {
 				((ComboBox)widget).HasFrame = false;
 			}
+			else if (widget is SeparatorToolItem && MonoDevelop.Core.Platform.IsWindows)
+				defaultPadding = 8;
 			else if (widget is VSeparator)
 				((VSeparator)widget).HeightRequest = 10;
 			

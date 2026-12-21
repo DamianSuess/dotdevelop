@@ -66,7 +66,7 @@ namespace MonoDevelop.Components.Commands
 		internal void HandleActivation (object sender, EventArgs e)
 		{
 			try {
-				System.Diagnostics.Process.Start (url);
+				MonoDevelop.Ide.IdeServices.DesktopService.ShowUrl (url);
 			} catch (Exception) {
 				string msg = AddinManager.CurrentLocalizer.GetString ("Could not open the url {0}", url);
 				MonoDevelop.Ide.MessageService.ShowError (((Gtk.Widget)sender).Toplevel as Gtk.Window, msg);
@@ -76,7 +76,7 @@ namespace MonoDevelop.Components.Commands
 		internal override Gtk.MenuItem CreateMenuItem (CommandManager manager)
 		{
 			Gtk.ImageMenuItem item = new Gtk.ImageMenuItem (text != null ? text : url);
-			item.Image = new ImageView (icon, Gtk.IconSize.Menu);
+			item.Image = new Gtk.Image (MonoDevelop.Ide.ImageService.GetIcon (icon, Gtk.IconSize.Menu).ToPixbuf ());
 			item.Activated += new EventHandler (HandleActivation);
 			item.Selected += delegate {
 				CommandInfo ci = new CommandInfo (Text);

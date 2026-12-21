@@ -58,6 +58,8 @@ namespace MonoDevelop.Platform
 {
 	public class WindowsPlatform : PlatformService
 	{
+		public override string DefaultSansFont => Gtk.Settings.Default?.FontName ?? "Segoe UI 9";
+
 		public override string DefaultMonospaceFont {
 			get {
 				// Vista has the very beautiful Consolas

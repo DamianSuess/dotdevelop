@@ -28,11 +28,11 @@ namespace MonoDevelop.FSharp.Gui
 
 		private global::Gtk.HBox hbox2;
 
-		private global::Gtk.ComboBox comboDebug;
+		private global::Gtk.ComboBoxText comboDebug;
 
 		private global::Gtk.HBox hbox6;
 
-		private global::Gtk.ComboBox comboPlatforms;
+		private global::Gtk.ComboBoxText comboPlatforms;
 
 		private global::Gtk.Label label1;
 
@@ -85,7 +85,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.label82 = new global::Gtk.Label();
 			this.label82.Name = "label82";
 			this.label82.Xalign = 0F;
-			this.label82.LabelProp = global::Mono.Unix.Catalog.GetString("<b>General Options</b>");
+			this.label82.LabelProp = global::MonoDevelop.GtkCatalog.GetString("<b>General Options</b>");
 			this.label82.UseMarkup = true;
 			this.vbox62.Add(this.label82);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.vbox62[this.label82]));
@@ -117,7 +117,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.checkTailCalls = new global::Gtk.CheckButton();
 			this.checkTailCalls.CanFocus = true;
 			this.checkTailCalls.Name = "checkTailCalls";
-			this.checkTailCalls.Label = global::Mono.Unix.Catalog.GetString("Enable _tail calls");
+			this.checkTailCalls.Label = global::MonoDevelop.GtkCatalog.GetString("Enable _tail calls");
 			this.checkTailCalls.DrawIndicator = true;
 			this.checkTailCalls.UseUnderline = true;
 			this.table1.Add(this.checkTailCalls);
@@ -130,7 +130,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.enableOptimizationCheckButton = new global::Gtk.CheckButton();
 			this.enableOptimizationCheckButton.CanFocus = true;
 			this.enableOptimizationCheckButton.Name = "enableOptimizationCheckButton";
-			this.enableOptimizationCheckButton.Label = global::Mono.Unix.Catalog.GetString("Enable _optimizations");
+			this.enableOptimizationCheckButton.Label = global::MonoDevelop.GtkCatalog.GetString("Enable _optimizations");
 			this.enableOptimizationCheckButton.DrawIndicator = true;
 			this.enableOptimizationCheckButton.UseUnderline = true;
 			this.table1.Add(this.enableOptimizationCheckButton);
@@ -156,7 +156,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.generateOverflowChecksCheckButton = new global::Gtk.CheckButton();
 			this.generateOverflowChecksCheckButton.CanFocus = true;
 			this.generateOverflowChecksCheckButton.Name = "generateOverflowChecksCheckButton";
-			this.generateOverflowChecksCheckButton.Label = global::Mono.Unix.Catalog.GetString("_Generate overflow checks");
+			this.generateOverflowChecksCheckButton.Label = global::MonoDevelop.GtkCatalog.GetString("_Generate overflow checks");
 			this.generateOverflowChecksCheckButton.DrawIndicator = true;
 			this.generateOverflowChecksCheckButton.UseUnderline = true;
 			this.table1.Add(this.generateOverflowChecksCheckButton);
@@ -167,7 +167,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.generateXmlOutputCheckButton = new global::Gtk.CheckButton();
 			this.generateXmlOutputCheckButton.CanFocus = true;
 			this.generateXmlOutputCheckButton.Name = "generateXmlOutputCheckButton";
-			this.generateXmlOutputCheckButton.Label = global::Mono.Unix.Catalog.GetString("Generate _xml documentation");
+			this.generateXmlOutputCheckButton.Label = global::MonoDevelop.GtkCatalog.GetString("Generate _xml documentation");
 			this.generateXmlOutputCheckButton.DrawIndicator = true;
 			this.generateXmlOutputCheckButton.UseUnderline = true;
 			this.table1.Add(this.generateXmlOutputCheckButton);
@@ -181,12 +181,12 @@ namespace MonoDevelop.FSharp.Gui
 			this.hbox2.Name = "hbox2";
 			this.hbox2.Spacing = 6;
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.comboDebug = global::Gtk.ComboBox.NewText();
-			this.comboDebug.AppendText(global::Mono.Unix.Catalog.GetString("Full"));
-			this.comboDebug.AppendText(global::Mono.Unix.Catalog.GetString("Symbols only"));
-			this.comboDebug.AppendText (global::Mono.Unix.Catalog.GetString("Portable"));
-			this.comboDebug.AppendText (global::Mono.Unix.Catalog.GetString("Embedded"));
-			this.comboDebug.AppendText (global::Mono.Unix.Catalog.GetString("None"));
+			this.comboDebug = new global::Gtk.ComboBoxText();
+			this.comboDebug.AppendText(global::MonoDevelop.GtkCatalog.GetString("Full"));
+			this.comboDebug.AppendText(global::MonoDevelop.GtkCatalog.GetString("Symbols only"));
+			this.comboDebug.AppendText (global::MonoDevelop.GtkCatalog.GetString("Portable"));
+			this.comboDebug.AppendText (global::MonoDevelop.GtkCatalog.GetString("Embedded"));
+			this.comboDebug.AppendText (global::MonoDevelop.GtkCatalog.GetString("None"));
 			this.comboDebug.Name = "comboDebug";
 			this.comboDebug.Active = 0;
 			this.hbox2.Add(this.comboDebug);
@@ -207,11 +207,11 @@ namespace MonoDevelop.FSharp.Gui
 			this.hbox6.Name = "hbox6";
 			this.hbox6.Spacing = 6;
 			// Container child hbox6.Gtk.Box+BoxChild
-			this.comboPlatforms = global::Gtk.ComboBox.NewText();
-			this.comboPlatforms.AppendText(global::Mono.Unix.Catalog.GetString("Any CPU"));
-			this.comboPlatforms.AppendText(global::Mono.Unix.Catalog.GetString("x86"));
-			this.comboPlatforms.AppendText(global::Mono.Unix.Catalog.GetString("x64"));
-			this.comboPlatforms.AppendText(global::Mono.Unix.Catalog.GetString("Itanium"));
+			this.comboPlatforms = new global::Gtk.ComboBoxText();
+			this.comboPlatforms.AppendText(global::MonoDevelop.GtkCatalog.GetString("Any CPU"));
+			this.comboPlatforms.AppendText(global::MonoDevelop.GtkCatalog.GetString("x86"));
+			this.comboPlatforms.AppendText(global::MonoDevelop.GtkCatalog.GetString("x64"));
+			this.comboPlatforms.AppendText(global::MonoDevelop.GtkCatalog.GetString("Itanium"));
 			this.comboPlatforms.Name = "comboPlatforms";
 			this.comboPlatforms.Active = 0;
 			this.hbox6.Add(this.comboPlatforms);
@@ -231,7 +231,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.label1 = new global::Gtk.Label();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString("Command line parameters:");
+			this.label1.LabelProp = global::MonoDevelop.GtkCatalog.GetString("Command line parameters:");
 			this.table1.Add(this.label1);
 			global::Gtk.Table.TableChild w12 = ((global::Gtk.Table.TableChild)(this.table1[this.label1]));
 			w12.TopAttach = ((uint)(6));
@@ -242,7 +242,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.label2 = new global::Gtk.Label();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString("Debug information:");
+			this.label2.LabelProp = global::MonoDevelop.GtkCatalog.GetString("Debug information:");
 			this.table1.Add(this.label2);
 			global::Gtk.Table.TableChild w13 = ((global::Gtk.Table.TableChild)(this.table1[this.label2]));
 			w13.TopAttach = ((uint)(4));
@@ -253,7 +253,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.label3 = new global::Gtk.Label();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString("Platform target:");
+			this.label3.LabelProp = global::MonoDevelop.GtkCatalog.GetString("Platform target:");
 			this.table1.Add(this.label3);
 			global::Gtk.Table.TableChild w14 = ((global::Gtk.Table.TableChild)(this.table1[this.label3]));
 			w14.TopAttach = ((uint)(7));
@@ -264,7 +264,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.label87 = new global::Gtk.Label();
 			this.label87.Name = "label87";
 			this.label87.Xalign = 0F;
-			this.label87.LabelProp = global::Mono.Unix.Catalog.GetString("Define S_ymbols:");
+			this.label87.LabelProp = global::MonoDevelop.GtkCatalog.GetString("Define S_ymbols:");
 			this.label87.UseUnderline = true;
 			this.table1.Add(this.label87);
 			global::Gtk.Table.TableChild w15 = ((global::Gtk.Table.TableChild)(this.table1[this.label87]));
@@ -302,7 +302,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.label93 = new global::Gtk.Label();
 			this.label93.Name = "label93";
 			this.label93.Xalign = 0F;
-			this.label93.LabelProp = global::Mono.Unix.Catalog.GetString("<b>Warnings</b>");
+			this.label93.LabelProp = global::MonoDevelop.GtkCatalog.GetString("<b>Warnings</b>");
 			this.label93.UseMarkup = true;
 			this.label93.UseUnderline = true;
 			this.vbox62.Add(this.label93);
@@ -333,7 +333,7 @@ namespace MonoDevelop.FSharp.Gui
 			// Container child hbox60.Gtk.Box+BoxChild
 			this.label85 = new global::Gtk.Label();
 			this.label85.Name = "label85";
-			this.label85.LabelProp = global::Mono.Unix.Catalog.GetString("_Warning Level:");
+			this.label85.LabelProp = global::MonoDevelop.GtkCatalog.GetString("_Warning Level:");
 			this.label85.UseUnderline = true;
 			this.hbox60.Add(this.label85);
 			global::Gtk.Box.BoxChild w22 = ((global::Gtk.Box.BoxChild)(this.hbox60[this.label85]));
@@ -365,7 +365,7 @@ namespace MonoDevelop.FSharp.Gui
 			// Container child hbox3.Gtk.Box+BoxChild
 			this.label86 = new global::Gtk.Label();
 			this.label86.Name = "label86";
-			this.label86.LabelProp = global::Mono.Unix.Catalog.GetString("_Ignore warnings:");
+			this.label86.LabelProp = global::MonoDevelop.GtkCatalog.GetString("_Ignore warnings:");
 			this.label86.UseUnderline = true;
 			this.hbox3.Add(this.label86);
 			global::Gtk.Box.BoxChild w25 = ((global::Gtk.Box.BoxChild)(this.hbox3[this.label86]));
@@ -390,7 +390,7 @@ namespace MonoDevelop.FSharp.Gui
 			this.warningsAsErrorsCheckButton = new global::Gtk.CheckButton();
 			this.warningsAsErrorsCheckButton.CanFocus = true;
 			this.warningsAsErrorsCheckButton.Name = "warningsAsErrorsCheckButton";
-			this.warningsAsErrorsCheckButton.Label = global::Mono.Unix.Catalog.GetString("Treat warnings as _errors");
+			this.warningsAsErrorsCheckButton.Label = global::MonoDevelop.GtkCatalog.GetString("Treat warnings as _errors");
 			this.warningsAsErrorsCheckButton.DrawIndicator = true;
 			this.warningsAsErrorsCheckButton.UseUnderline = true;
 			this.vbox67.Add(this.warningsAsErrorsCheckButton);

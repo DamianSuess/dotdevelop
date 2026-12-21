@@ -19,12 +19,16 @@ namespace MonoDevelop.CSharp.ClassOutline
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.CSharp.ClassOutline.OutlineSortingPreferencesDialog
 			this.Name = "MonoDevelop.CSharp.ClassOutline.OutlineSortingPreferencesDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Document Outline Preferences");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Document Outline Preferences");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.Modal = true;
 			this.DestroyWithParent = true;
 			// Internal child MonoDevelop.CSharp.ClassOutline.OutlineSortingPreferencesDialog.VBox
+#if GTK3
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
+#else
 			global::Gtk.VBox w1 = this.VBox;
+#endif
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -36,7 +40,7 @@ namespace MonoDevelop.CSharp.ClassOutline
 			this.label = new global::Gtk.Label ();
 			this.label.WidthRequest = 400;
 			this.label.Name = "label";
-			this.label.LabelProp = global::Mono.Unix.Catalog.GetString ("Group sorting order when grouping is enabled:");
+			this.label.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Group sorting order when grouping is enabled:");
 			this.label.Wrap = true;
 			this.vbox2.Add (this.label);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox2 [this.label]));
@@ -53,7 +57,11 @@ namespace MonoDevelop.CSharp.ClassOutline
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
 			w4.Position = 0;
 			// Internal child MonoDevelop.CSharp.ClassOutline.OutlineSortingPreferencesDialog.ActionArea
+#if GTK3
+			global::Gtk.HButtonBox w5 = (Gtk.HButtonBox)this.ActionArea;
+#else
 			global::Gtk.HButtonBox w5 = this.ActionArea;
+#endif
 			w5.Name = "dialog1_ActionArea";
 			w5.Spacing = 10;
 			w5.BorderWidth = ((uint)(5));

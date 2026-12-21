@@ -9,11 +9,11 @@ namespace MonoDevelop.Ide.CodeTemplates
 		private global::Gtk.HBox hbox1;
 		private global::Gtk.Entry entryDescription;
 		private global::Gtk.Label label2;
-		private global::Gtk.ComboBoxEntry comboboxentryMime;
+		private global::Gtk.ComboBoxText comboboxentryMime;
 		private global::Gtk.HBox hbox2;
 		private global::Gtk.Entry entryShortcut1;
 		private global::Gtk.Label label5;
-		private global::Gtk.ComboBoxEntry comboboxentryGroups;
+		private global::Gtk.ComboBoxText comboboxentryGroups;
 		private global::Gtk.HBox hbox5;
 		private global::Gtk.CheckButton checkbuttonExpansion;
 		private global::Gtk.CheckButton checkbuttonSurroundWith;
@@ -43,7 +43,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.SkipPagerHint = true;
 			this.SkipTaskbarHint = true;
 			// Internal child MonoDevelop.Ide.CodeTemplates.EditTemplateDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.Spacing = 6;
 			w1.BorderWidth = ((uint)(2));
@@ -79,7 +79,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("_Mime:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Mime:");
 			this.label2.UseUnderline = true;
 			this.hbox1.Add (this.label2);
 			global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label2]));
@@ -87,7 +87,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			w3.Expand = false;
 			w3.Fill = false;
 			// Container child hbox1.Gtk.Box+BoxChild
-			this.comboboxentryMime = global::Gtk.ComboBoxEntry.NewText ();
+			this.comboboxentryMime = new Gtk.ComboBoxText ();
 			this.comboboxentryMime.Name = "comboboxentryMime";
 			this.hbox1.Add (this.comboboxentryMime);
 			global::Gtk.Box.BoxChild w4 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.comboboxentryMime]));
@@ -109,7 +109,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.entryShortcut1 = new global::Gtk.Entry ();
 			this.entryShortcut1.CanFocus = true;
 			this.entryShortcut1.Name = "entryShortcut1";
-			this.entryShortcut1.Text = global::Mono.Unix.Catalog.GetString (" ");
+			this.entryShortcut1.Text = global::MonoDevelop.Core.GettextCatalog.GetString (" ");
 			this.entryShortcut1.IsEditable = true;
 			this.entryShortcut1.InvisibleChar = '●';
 			this.hbox2.Add (this.entryShortcut1);
@@ -119,7 +119,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.label5 = new global::Gtk.Label ();
 			this.label5.Name = "label5";
 			this.label5.Xalign = 0F;
-			this.label5.LabelProp = global::Mono.Unix.Catalog.GetString ("_Group:");
+			this.label5.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Group:");
 			this.label5.UseUnderline = true;
 			this.hbox2.Add (this.label5);
 			global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(this.hbox2 [this.label5]));
@@ -127,7 +127,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			w7.Expand = false;
 			w7.Fill = false;
 			// Container child hbox2.Gtk.Box+BoxChild
-			this.comboboxentryGroups = global::Gtk.ComboBoxEntry.NewText ();
+			this.comboboxentryGroups = new Gtk.ComboBoxText ();
 			this.comboboxentryGroups.Name = "comboboxentryGroups";
 			this.hbox2.Add (this.comboboxentryGroups);
 			global::Gtk.Box.BoxChild w8 = ((global::Gtk.Box.BoxChild)(this.hbox2 [this.comboboxentryGroups]));
@@ -147,7 +147,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.checkbuttonExpansion = new global::Gtk.CheckButton ();
 			this.checkbuttonExpansion.CanFocus = true;
 			this.checkbuttonExpansion.Name = "checkbuttonExpansion";
-			this.checkbuttonExpansion.Label = global::Mono.Unix.Catalog.GetString ("Is _expandable template");
+			this.checkbuttonExpansion.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Is _expandable template");
 			this.checkbuttonExpansion.DrawIndicator = true;
 			this.checkbuttonExpansion.UseUnderline = true;
 			this.hbox5.Add (this.checkbuttonExpansion);
@@ -158,7 +158,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.checkbuttonSurroundWith = new global::Gtk.CheckButton ();
 			this.checkbuttonSurroundWith.CanFocus = true;
 			this.checkbuttonSurroundWith.Name = "checkbuttonSurroundWith";
-			this.checkbuttonSurroundWith.Label = global::Mono.Unix.Catalog.GetString ("Is _surround with template");
+			this.checkbuttonSurroundWith.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Is _surround with template");
 			this.checkbuttonSurroundWith.DrawIndicator = true;
 			this.checkbuttonSurroundWith.UseUnderline = true;
 			this.hbox5.Add (this.checkbuttonSurroundWith);
@@ -175,7 +175,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.label1 = new global::Gtk.Label ();
 			this.label1.Name = "label1";
 			this.label1.Xalign = 0F;
-			this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("_Shortcut:");
+			this.label1.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Shortcut:");
 			this.label1.UseUnderline = true;
 			this.table2.Add (this.label1);
 			global::Gtk.Table.TableChild w13 = ((global::Gtk.Table.TableChild)(this.table2 [this.label1]));
@@ -185,7 +185,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 1F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("_Description:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("_Description:");
 			this.label3.UseUnderline = true;
 			this.table2.Add (this.label3);
 			global::Gtk.Table.TableChild w14 = ((global::Gtk.Table.TableChild)(this.table2 [this.label3]));
@@ -211,7 +211,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.label6 = new global::Gtk.Label ();
 			this.label6.Name = "label6";
 			this.label6.Xalign = 0F;
-			this.label6.LabelProp = global::Mono.Unix.Catalog.GetString ("Template Text:");
+			this.label6.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Template Text:");
 			this.hbox3.Add (this.label6);
 			global::Gtk.Box.BoxChild w16 = ((global::Gtk.Box.BoxChild)(this.hbox3 [this.label6]));
 			w16.Position = 0;
@@ -228,7 +228,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.checkbuttonWhiteSpaces = new global::Gtk.CheckButton ();
 			this.checkbuttonWhiteSpaces.CanFocus = true;
 			this.checkbuttonWhiteSpaces.Name = "checkbuttonWhiteSpaces";
-			this.checkbuttonWhiteSpaces.Label = global::Mono.Unix.Catalog.GetString ("S_how whitespaces");
+			this.checkbuttonWhiteSpaces.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("S_how whitespaces");
 			this.checkbuttonWhiteSpaces.DrawIndicator = true;
 			this.checkbuttonWhiteSpaces.UseUnderline = true;
 			this.hbox3.Add (this.checkbuttonWhiteSpaces);
@@ -259,7 +259,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			this.vbox4.Name = "vbox4";
 			this.vbox4.Spacing = 6;
 			// Container child vbox4.Gtk.Box+BoxChild
-			this.comboboxVariables = global::Gtk.ComboBox.NewText ();
+			this.comboboxVariables = new global::Gtk.ComboBoxText ();
 			this.comboboxVariables.Name = "comboboxVariables";
 			this.vbox4.Add (this.comboboxVariables);
 			global::Gtk.Box.BoxChild w23 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.comboboxVariables]));
@@ -284,7 +284,7 @@ namespace MonoDevelop.Ide.CodeTemplates
 			global::Gtk.Box.BoxChild w27 = ((global::Gtk.Box.BoxChild)(w1 [this.hpaned1]));
 			w27.Position = 0;
 			// Internal child MonoDevelop.Ide.CodeTemplates.EditTemplateDialog.ActionArea
-			global::Gtk.HButtonBox w28 = this.ActionArea;
+			global::Gtk.HButtonBox w28 = (Gtk.HButtonBox)this.ActionArea;
 			w28.Name = "dialog1_ActionArea";
 			w28.Spacing = 6;
 			w28.BorderWidth = ((uint)(5));

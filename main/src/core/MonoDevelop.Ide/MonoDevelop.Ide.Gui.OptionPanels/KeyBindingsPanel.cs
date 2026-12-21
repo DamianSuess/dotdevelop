@@ -78,12 +78,14 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 			this.Build ();
 
 			keyStore = new TreeStore (typeof (Command), typeof (string), typeof (string), typeof (string), typeof (int), typeof(string), typeof(bool), typeof (bool));
+			scrolledwindow.OverlayScrolling = false;
 			keyTreeView.Model = filterModel = new TreeModelFilter (keyStore, null);
 			filterModel.VisibleColumn = visibleCol;
 
 			TreeViewColumn col = new TreeViewColumn ();
 			col.Title = GettextCatalog.GetString ("Command");
-			col.Spacing = 4;
+			col.Spacing = 7;
+			keyTreeView.LevelIndentation = 3;
 			CellRendererImage crp = new CellRendererImage ();
 			col.PackStart (crp, false);
 			col.AddAttribute (crp, "stock-id", iconCol);
@@ -123,7 +125,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 				schemeCombo.AppendText (s.Name);
 
 			if (schemes.Count > 0) {
-				schemeCombo.RowSeparatorFunc = (TreeModel model, TreeIter iter) => {
+				schemeCombo.RowSeparatorFunc = (ITreeModel model, TreeIter iter) => {
 					if (model.GetValue (iter, 0) as string == "---")
 						return true;
 					return false;
@@ -189,6 +191,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 			bool allVisible = processedFilterTerms == null || processedFilterTerms.Length == 0;
 			if (keyStore.GetIterFirst (out iter))
 				Refilter (iter, allVisible);
+			scrolledwindow.OverlayScrolling = false;
 			keyTreeView.Model = filterModel;
 			keyTreeView.SearchColumn = -1; // disable the interactive search
 			keyTreeView.ExpandAll ();
@@ -363,7 +366,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		void OnKeysTreeViewSelectionChange (object sender, EventArgs e)
 		{
 			TreeSelection sel = sender as TreeSelection;
-			TreeModel model;
+			ITreeModel model;
 			TreeIter iter;
 			Command selCommand = null;
 			if (sel.GetSelected (out model, out iter) && model.GetValue (iter, commandCol) != null) {
@@ -653,7 +656,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 		List<Command> FindBindings (string accel)
 		{
 			List<Command> bindings = new List<Command> ();
-			TreeModel model = (TreeModel) keyStore;
+			ITreeModel model = (ITreeModel) keyStore;
 			TreeIter iter;
 			if (!model.GetIterFirst (out iter))
 				return bindings;
@@ -810,7 +813,7 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 
 			void HandleKeyTreeMotion (double mouseX, double mouseY)
 			{
-				if (keyBindingsPanel.duplicates?.Count <= 0)
+				if (keyBindingsPanel.duplicates == null || keyBindingsPanel.duplicates.Count == 0)
 					return;
 
 				var hit = HitTest (mouseX, mouseY);
@@ -908,19 +911,14 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 					var cellBounds = keyBindingsTree.GetCellArea (path, keyBindingsPanel.bindingTVCol);
 					keyBindingsTree.ConvertBinWindowToWidgetCoords (cellBounds.X, cellBounds.Y, out cellBounds.X, out cellBounds.Y);
 					int i = 0;
+					layout.FontDescription = KeySymbolFont;
 					foreach (var key in result.AllKeys) {
-						layout.SetText (KeyBindingManager.BindingToDisplayLabel (key, false));
-						layout.FontDescription = KeySymbolFont;
-						int w, h;
-						layout.GetPixelSize (out w, out h);
-
-						int buttonWidth = w + (2 * KeyHPadding);
-						int buttonHeight = h + (2 * KeyVPadding);
+						MeasureKey (layout, key, out int buttonWidth, out int buttonHeight);
 						var ypad = 2 + ((cellBounds.Height / 2) - (buttonHeight / 2));
 
 						if (cellx > xpad && cellx <= xpad + buttonWidth &&
 						    celly > ypad && celly <= ypad + buttonHeight) {
-							keyBindingsPanel.bindingTVCol.CellGetPosition (this, out cellx, out w);
+							keyBindingsPanel.bindingTVCol.CellGetPosition (this, out cellx, out _);
 							cellBounds.X += cellx;
 
 							result.SelectedKey = i;
@@ -955,87 +953,73 @@ namespace MonoDevelop.Ide.Gui.OptionPanels
 				return false;
 			}
 
-			protected override void Render (Gdk.Drawable window, Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
+			static void MeasureKey (Pango.Layout layout, string key, out int width, out int height)
 			{
+				layout.SetText (KeyBindingManager.BindingToDisplayLabel (key, false));
+				layout.GetPixelSize (out width, out height);
+				width += 2 * KeyHPadding;
+				height += 2 * KeyVPadding;
+			}
+
+			void LayoutKeys (Widget widget, Cairo.Context cr, Gdk.Rectangle area, out int width, out int height)
+			{
+				width = height = 0;
 				if (string.IsNullOrEmpty (Text))
 					return;
 
-				using (var cr = Gdk.CairoHelper.Create (window)) {
-					using (var layout = new Pango.Layout (widget.PangoContext)) {
-						var xpad = (int)Xpad;
-						int w, h;
-						Cairo.Color bgColor, fgColor;
-						foreach (var key in Text.Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries)) {
-
-							HashSet<Command> bindingConflicts;
-							if (keyBindingsPanel.conflicts.TryGetValue (key, out bindingConflicts) && bindingConflicts.Contains (Command)) {
-								bgColor = Styles.KeyBindingsPanel.KeyConflictBackgroundColor.ToCairoColor ();
-								fgColor = Styles.KeyBindingsPanel.KeyConflictForegroundColor.ToCairoColor ();
-							} else if (keyBindingsPanel.duplicates.ContainsKey (key)) {
-								bgColor = Styles.KeyBindingsPanel.KeyDuplicateBackgroundColor.ToCairoColor ();
-								fgColor = Styles.KeyBindingsPanel.KeyDuplicateForegroundColor.ToCairoColor ();
-							} else {
-								bgColor = Styles.KeyBindingsPanel.KeyBackgroundColor.ToCairoColor ();
-								fgColor = Styles.KeyBindingsPanel.KeyForegroundColor.ToCairoColor ();
+				width = (int)Xpad;
+				using (var layout = new Pango.Layout (widget.PangoContext)) {
+					layout.FontDescription = KeySymbolFont;
+					foreach (var key in Text.Split (new [] { ' ' }, StringSplitOptions.RemoveEmptyEntries)) {
+						MeasureKey (layout, key, out int w, out int h);
+						if (cr != null) {
+							var background = Styles.KeyBindingsPanel.KeyBackgroundColor;
+							var foreground = Styles.KeyBindingsPanel.KeyForegroundColor;
+							if (keyBindingsPanel.conflicts != null && keyBindingsPanel.conflicts.TryGetValue (key, out var commands) && commands.Contains (Command)) {
+								background = Styles.KeyBindingsPanel.KeyConflictBackgroundColor;
+								foreground = Styles.KeyBindingsPanel.KeyConflictForegroundColor;
+							} else if (keyBindingsPanel.duplicates?.ContainsKey (key) == true) {
+								background = Styles.KeyBindingsPanel.KeyDuplicateBackgroundColor;
+								foreground = Styles.KeyBindingsPanel.KeyDuplicateForegroundColor;
 							}
 
-							layout.SetText (KeyBindingManager.BindingToDisplayLabel (key, false));
-							layout.FontDescription = KeySymbolFont;
-							layout.GetPixelSize (out w, out h);
-
-							int buttonWidth = w + (2 * KeyHPadding);
-							int buttonHeight = h + (2 * KeyVPadding);
-							int x = cell_area.X + xpad;
-							double y = cell_area.Y + ((cell_area.Height / 2) - (buttonHeight / 2));
-
-							cr.RoundedRectangle (x, y, buttonWidth, buttonHeight, KeyBgRadius);
+							int x = area.X + width;
+							int y = area.Y + area.Height / 2 - h / 2;
+							cr.RoundedRectangle (x, y, w, h, KeyBgRadius);
 							cr.LineWidth = 1;
-							cr.SetSourceColor (bgColor);
+							cr.SetSourceColor (background.ToCairoColor ());
 							cr.FillPreserve ();
-							cr.SetSourceColor (bgColor);
 							cr.Stroke ();
-
-							cr.SetSourceColor (fgColor);
+							cr.SetSourceColor (foreground.ToCairoColor ());
 							cr.MoveTo (x + KeyHPadding, y + KeyVPadding);
-							cr.ShowLayout (layout);
-							xpad += buttonWidth + Spacing;
+							Pango.CairoHelper.ShowLayout (cr, layout);
 						}
+						width += w + Spacing;
+						height = Math.Max (height, h + 1);
 					}
 				}
 			}
 
-			public override void GetSize (Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
+			protected override void OnRender (Cairo.Context cr, Widget widget, Gdk.Rectangle backgroundArea, Gdk.Rectangle cellArea, CellRendererState flags)
 			{
-				base.GetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
-				x_offset = y_offset = 0;
-				if (string.IsNullOrEmpty (Text)) {
-					width = 0;
-					height = 0;
-					return;
-				}
-
-				using (var layout = new Pango.Layout (widget.PangoContext)) {
-					height = 0;
-					width = (int)Xpad;
-					int w, h, buttonWidth;
-					foreach (var key in Text.Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries)) {
-						layout.SetText (KeyBindingManager.BindingToDisplayLabel (key, false));
-						layout.FontDescription = KeySymbolFont;
-						layout.GetPixelSize (out w, out h);
-						if (height == 0)
-							height = h + (KeyVPadding * 2) + 1;
-
-						buttonWidth = w + (2 * KeyHPadding);
-						width += buttonWidth + Spacing;
-					}
-				}
+				LayoutKeys (widget, cr, cellArea, out _, out _);
 			}
 
-			protected override void OnDestroyed()
+			protected override void OnGetPreferredWidth (Widget widget, out int minimum, out int natural)
 			{
-				keyBindingsPanel = null;
-				HideConflictTooltip ();
-				base.OnDestroyed();
+				LayoutKeys (widget, null, Gdk.Rectangle.Zero, out minimum, out _);
+				natural = minimum;
+			}
+
+			protected override void OnGetPreferredHeight (Widget widget, out int minimum, out int natural)
+			{
+				LayoutKeys (widget, null, Gdk.Rectangle.Zero, out _, out minimum);
+				natural = minimum;
+			}
+
+			protected override void OnGetPreferredHeightForWidth (Widget widget, int width, out int minimum, out int natural)
+			{
+				OnGetPreferredHeight (widget, out minimum, out natural);
 			}
 		}
 	}

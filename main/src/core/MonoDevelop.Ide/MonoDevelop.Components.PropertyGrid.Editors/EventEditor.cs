@@ -46,27 +46,27 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 
 		protected override void Initialize ()
 		{
-			IComponent comp = Instance as IComponent;
-			if (comp != null) {
-				evtBind = (IEventBindingService)comp.Site.GetService (typeof (IEventBindingService));
-				base.Initialize ();
-			}
-		}
+            IComponent comp = Instance as IComponent;
+            if (comp != null)
+            {
+                evtBind = (IEventBindingService)comp.Site.GetService(typeof(IEventBindingService));
+                base.Initialize();
+            }
+        }
 		
 		protected override IPropertyEditor CreateEditor (Gdk.Rectangle cell_area, Gtk.StateType state)
 		{
-			if (evtBind == null) {
-				return null;
-			}
-
-			//get existing method names
-			ICollection IColl = evtBind.GetCompatibleMethods (evtBind.GetEvent (Property)) ;
+            if (evtBind == null)
+            {
+                return null;
+            }
+            //get existing method names
+            ICollection IColl = evtBind.GetCompatibleMethods (evtBind.GetEvent (Property)) ;
 			string[] methods = new string [IColl.Count + 1];
 			IColl.CopyTo (methods, 1);
 			
 			//add a suggestion
 			methods [0] = evtBind.CreateUniqueMethodName ((IComponent) Instance, evtBind.GetEvent (Property));
-			
 			EventEditor combo = new EventEditor (evtBind, methods);
 
 			if (Value != null)
@@ -79,7 +79,7 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 		
 	}
 	
-	class EventEditor: ComboBoxEntry, IPropertyEditor
+	class EventEditor: ComboBox, IPropertyEditor
 	{
 		bool isNull;
 		PropertyDescriptor prop;

@@ -145,7 +145,7 @@ namespace MonoDevelop.Components.MainToolbar
 			ctxHandler = new StatusBarContextHandler (this);
 			VisibleWindow = false;
 			NoShowAll = true;
-			WidgetFlags |= Gtk.WidgetFlags.AppPaintable;
+			this.AppPaintable = true;
 
 			statusIconBox.BorderWidth = 0;
 			statusIconBox.Spacing = 3;
@@ -267,7 +267,11 @@ namespace MonoDevelop.Components.MainToolbar
 		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
 		{
 			if (MaxWidth > 0 && allocation.Width > MaxWidth) {
-				allocation = new Gdk.Rectangle (allocation.X + (allocation.Width - MaxWidth) / 2, allocation.Y, MaxWidth, allocation.Height);
+				// Center on the window when there is room, without overlapping the selectors.
+				int center = Toplevel.AllocatedWidth / 2;
+				int offset = Math.Max (0, Math.Min (center - MaxWidth / 2 - allocation.X, allocation.Width - MaxWidth));
+				allocation.X += offset;
+				allocation.Width = MaxWidth;
 			}
 			base.OnSizeAllocated (allocation);
 		}
@@ -327,17 +331,17 @@ namespace MonoDevelop.Components.MainToolbar
 				}
 
 
-				using (var font = IdeServices.FontService.SansFont.CopyModified (MonoDevelop.Ide.Gui.Styles.FontScale11)) {
-					errors.Visible = ec > 0;
-					errors.ModifyFont (font);
-					errors.Text = ec.ToString ();
-					errorImage.Visible = ec > 0;
+				// using (var font = IdeServices.FontService.SansFont.CopyModified (MonoDevelop.Ide.Gui.Styles.FontScale11)) {
+				// 	errors.Visible = ec > 0;
+				// 	errors.ModifyFont (font);
+				// 	errors.Text = ec.ToString ();
+				// 	errorImage.Visible = ec > 0;
 
-					warnings.Visible = wc > 0;
-					warnings.ModifyFont (font);
-					warnings.Text = wc.ToString ();
-					warningImage.Visible = wc > 0;
-				}
+				// 	warnings.Visible = wc > 0;
+				// 	warnings.ModifyFont (font);
+				// 	warnings.Text = wc.ToString ();
+				// 	warningImage.Visible = wc > 0;
+				// }
 
 				ebox.Visible = ec > 0 || wc > 0;
 
@@ -387,27 +391,24 @@ namespace MonoDevelop.Components.MainToolbar
 		protected override void OnRealized ()
 		{
 			base.OnRealized ();
-			ModifyText (StateType.Normal, Styles.StatusBarTextColor.ToGdkColor ());
+			//ModifyText (StateType.Normal, Styles.StatusBarTextColor.ToGdkColor ());
 			ModifyFg (StateType.Normal, Styles.StatusBarTextColor.ToGdkColor ());
 		}
 
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override bool OnDrawn (Cairo.Context context)
 		{
-			requisition.Height = 32;
-			base.OnSizeRequested (ref requisition);
-		}
+			renderArg.Allocation = new Gdk.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
+			var child = messageBox.Allocation;
+			child.X -= Allocation.X;
+			child.Y -= Allocation.Y;
+			renderArg.ChildAllocation = child;
+			renderArg.MousePosition = tracker.MousePosition;
+			renderArg.Pango = PangoContext;
 
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-		{
-			using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
-				renderArg.Allocation            = Allocation;
-				renderArg.ChildAllocation       = messageBox.Allocation;
-				renderArg.MousePosition         = tracker.MousePosition;
-				renderArg.Pango                 = PangoContext;
-
-				theme.Render (context, renderArg, this);
-			}
-			return base.OnExposeEvent (evnt);
+			context.Save ();
+			theme.Render (context, renderArg, this);
+			context.Restore ();
+			return base.OnDrawn (context);
 		}
 
 
@@ -419,7 +420,7 @@ namespace MonoDevelop.Components.MainToolbar
 		{
 			Runtime.AssertMainThread ();
 			StatusIcon icon = new StatusIcon (this, pixbuf);
-			statusIconBox.PackEnd (icon.box);
+			statusIconBox.PackEnd (icon.box, false, true, 0);
 			statusIconBox.ShowAll ();
 			icons.Add (icon);
 			return icon;
@@ -899,30 +900,22 @@ namespace MonoDevelop.Components.MainToolbar
 
 	class StatusAreaSeparator: HBox
 	{
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+		protected override bool OnDrawn (Cairo.Context context)
 		{
-			using (var ctx = Gdk.CairoHelper.Create (this.GdkWindow)) {
-				var alloc = Allocation;
-				//alloc.Inflate (0, -2);
-				ctx.Rectangle (alloc.X, alloc.Y, 1, alloc.Height);
-
-				// FIXME: VV: Remove gradient features
-				using (Cairo.LinearGradient gr = new LinearGradient (alloc.X, alloc.Y, alloc.X, alloc.Y + alloc.Height)) {
-					gr.AddColorStop (0, new Cairo.Color (0, 0, 0, 0));
-					gr.AddColorStop (0.5, new Cairo.Color (0, 0, 0, 0.2));
-					gr.AddColorStop (1, new Cairo.Color (0, 0, 0, 0));
-					ctx.SetSource (gr);
-					ctx.Fill ();
-				}
+			using (var gradient = new LinearGradient (0, 0, 0, AllocatedHeight)) {
+				gradient.AddColorStop (0, new Cairo.Color (0, 0, 0, 0));
+				gradient.AddColorStop (0.5, new Cairo.Color (0, 0, 0, 0.2));
+				gradient.AddColorStop (1, new Cairo.Color (0, 0, 0, 0));
+				context.SetSource (gradient);
+				context.Rectangle (0, 0, 1, AllocatedHeight);
+				context.Fill ();
 			}
 			return true;
 		}
 
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
 		{
-			base.OnSizeRequested (ref requisition);
-			requisition.Width = 1;
+			min_width = natural_width = 1;
 		}
 	}
 }
-

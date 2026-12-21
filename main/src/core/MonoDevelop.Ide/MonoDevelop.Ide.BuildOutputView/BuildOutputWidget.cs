@@ -142,7 +142,7 @@ namespace MonoDevelop.Ide.BuildOutputView
 
 			// FIXME: DocumentToolbar does not support native widgets
 			// Toolbar items must use Gtk, for now
-			Xwt.Toolkit.Load (ToolkitType.Gtk).Invoke (() => {
+			Xwt.Toolkit.Load (ToolkitType.Gtk3).Invoke (() => {
 				showDiagnosticsButton = new CheckBox (GettextCatalog.GetString ("Diagnostic log verbosity"));
 				showDiagnosticsButton.HeightRequest = 17;
 				showDiagnosticsButton.Accessible.Identifier = "BuildOutputWidget.ShowDiagnosticsButton";
@@ -595,7 +595,7 @@ namespace MonoDevelop.Ide.BuildOutputView
 				FocusRow (node);
 
 				resultInformLabel.Text = GettextCatalog.GetString ("{0} of {1}", currentSearch.CurrentAbsoluteMatchIndex, currentSearch.MatchesCount);
-				resultInformLabel.TextColor = searchEntry.Style.Foreground (Gtk.StateType.Insensitive).ToXwtColor();
+				//resultInformLabel.TextColor = searchEntry.Style.Foreground (Gtk.StateType.Insensitive).ToXwtColor();
 			} else if (string.IsNullOrEmpty (searchEntry.Entry.Text)) {
 				resultInformLabel.Text = string.Empty;
 				IdeApp.Workbench.StatusBar.ShowReady ();

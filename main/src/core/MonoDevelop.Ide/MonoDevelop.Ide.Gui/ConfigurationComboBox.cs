@@ -84,7 +84,7 @@ namespace MonoDevelop.Ide.Gui
 					fd = null;
 				}
 				if (toolbar.IconSize == Gtk.IconSize.Menu || toolbar.IconSize == Gtk.IconSize.SmallToolbar) {
-					fd = IdeServices.FontService.SansFont.CopyModified (Styles.FontScale11);
+					//fd = IdeServices.FontService.SansFont.CopyModified (Styles.FontScale11);
 				}
 				combo.ModifyLabelFont (fd);
 			}
@@ -346,11 +346,11 @@ namespace MonoDevelop.Ide.Gui
 			x += rect.X;
 			y += rect.Y + rect.Height;
 			
-			//if the menu would be off the bottom of the screen, "drop" it upwards
-			if (y + mn.Requisition.Height > this.Screen.Height) {
-				y -= mn.Requisition.Height;
-				y -= rect.Height;
-			}
+			////if the menu would be off the bottom of the screen, "drop" it upwards
+			//if (y + mn.Requisition.Height > this.Screen.Height) {
+			//	y -= mn.Requisition.Height;
+			//	y -= rect.Height;
+			//}
 			if (mn.SizeRequest ().Width < rect.Width)
 				mn.WidthRequest = rect.Width;
 			

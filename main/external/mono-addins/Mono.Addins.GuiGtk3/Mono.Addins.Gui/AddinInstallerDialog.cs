@@ -33,7 +33,7 @@ using System.Threading;
 using System.Collections;
 using Mono.Addins.Setup;
 using Mono.Addins.Description;
-using Mono.Unix;
+using Catalog = MonoDevelop.GtkCatalog;
 using Gtk;
 using UI = Gtk.Builder.ObjectAttribute;
 

@@ -55,7 +55,7 @@ namespace Mono.Instrumentation.Monitor
 			this.toggleTimeView.Name = "toggleTimeView";
 			this.toggleTimeView.UseUnderline = true;
 			this.toggleTimeView.Relief = ((global::Gtk.ReliefStyle)(2));
-			this.toggleTimeView.Label = global::Mono.Unix.Catalog.GetString ("Time View");
+			this.toggleTimeView.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Time View");
 			this.hboxChartBar.Add (this.toggleTimeView);
 			global::Gtk.Box.BoxChild w1 = ((global::Gtk.Box.BoxChild)(this.hboxChartBar [this.toggleTimeView]));
 			w1.Position = 0;
@@ -67,7 +67,7 @@ namespace Mono.Instrumentation.Monitor
 			this.toggleListView.Name = "toggleListView";
 			this.toggleListView.UseUnderline = true;
 			this.toggleListView.Relief = ((global::Gtk.ReliefStyle)(2));
-			this.toggleListView.Label = global::Mono.Unix.Catalog.GetString ("List View");
+			this.toggleListView.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("List View");
 			this.hboxChartBar.Add (this.toggleListView);
 			global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hboxChartBar [this.toggleListView]));
 			w2.Position = 1;

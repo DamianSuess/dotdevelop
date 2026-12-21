@@ -72,9 +72,9 @@ namespace MonoDevelop.Debugger
 
 			var headerTitle = new Label ();
 			headerTitle.ModifyFg (StateType.Normal, Styles.PreviewVisualizerHeaderTextColor.ToGdkColor ());
-			var font = IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale12);
-			font.Weight = Pango.Weight.Bold;
-			headerTitle.ModifyFont (font);
+			//var font = IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale12);
+			//font.Weight = Pango.Weight.Bold;
+			//headerTitle.ModifyFont (font);
 			headerTitle.Text = val.TypeName;
 			var vbTitle = new VBox ();
 			vbTitle.PackStart (headerTitle, false, false, 3);
@@ -94,7 +94,7 @@ namespace MonoDevelop.Debugger
 			} else {
 				headerTable.Attach (new Label (), 2, 3, 0, 1, AttachOptions.Fill | AttachOptions.Expand, AttachOptions.Fill | AttachOptions.Expand, 10, 0);
 			}
-			mainBox.PackStart (headerTable);
+			mainBox.PackStart (headerTable, false, true, 0);
 			mainBox.ShowAll ();
 
 			var previewVisualizer = DebuggingService.GetPreviewVisualizer (val);
@@ -121,7 +121,7 @@ namespace MonoDevelop.Debugger
 			alignment.SetPadding (3, 5, 5, 5);
 			alignment.Show ();
 			alignment.Add (widget);
-			mainBox.PackStart (alignment);
+			mainBox.PackStart (alignment, false, true, 0);
 			ContentBox.Add (mainBox);
 		}
 

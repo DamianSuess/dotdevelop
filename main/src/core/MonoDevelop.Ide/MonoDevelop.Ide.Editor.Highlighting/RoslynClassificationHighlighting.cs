@@ -47,7 +47,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 	public class RoslynClassificationHighlighting : ISyntaxHighlighting
 	{
 		readonly DocumentId documentId;
-		readonly MonoDevelopWorkspace workspace;
+		readonly Microsoft.CodeAnalysis.Workspace workspace;
 		readonly ScopeStack defaultScope;
 		readonly ScopeStack userScope;
 
@@ -55,7 +55,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 
 		public DocumentId DocumentId => documentId;
 
-		public RoslynClassificationHighlighting (MonoDevelopWorkspace workspace, DocumentId documentId, string defaultScope)
+		public RoslynClassificationHighlighting (Microsoft.CodeAnalysis.Workspace workspace, DocumentId documentId, string defaultScope)
 		{
 			this.workspace = workspace;
 			this.documentId = documentId;
@@ -125,7 +125,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting
 
 		public async Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
 		{
-			var document = workspace.GetDocument (DocumentId);
+			var document = workspace.CurrentSolution.GetDocument (DocumentId);
 			if (document == null)
 				return await DefaultSyntaxHighlighting.Instance.GetHighlightedLineAsync (line, cancellationToken);
 

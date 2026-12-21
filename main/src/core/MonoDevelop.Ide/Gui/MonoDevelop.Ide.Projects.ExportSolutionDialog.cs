@@ -7,7 +7,7 @@ namespace MonoDevelop.Ide.Projects
 		
 		private global::Gtk.Table table;
 		
-		private global::Gtk.ComboBox comboFormat;
+		private global::Gtk.ComboBoxText comboFormat;
 		
 		private global::MonoDevelop.Components.FolderEntry folderEntry;
 		
@@ -29,12 +29,12 @@ namespace MonoDevelop.Ide.Projects
 			// Widget MonoDevelop.Ide.Projects.ExportSolutionDialog
 			this.Events = ((global::Gdk.EventMask)(256));
 			this.Name = "MonoDevelop.Ide.Projects.ExportSolutionDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Export Solution");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Export Solution");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			this.BorderWidth = ((uint)(6));
 			this.Resizable = false;
 			// Internal child MonoDevelop.Ide.Projects.ExportSolutionDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Events = ((global::Gdk.EventMask)(256));
 			w1.Name = "dialog_VBox";
 			w1.Spacing = 6;
@@ -50,7 +50,7 @@ namespace MonoDevelop.Ide.Projects
 			this.table.RowSpacing = ((uint)(6));
 			this.table.ColumnSpacing = ((uint)(6));
 			// Container child table.Gtk.Table+TableChild
-			this.comboFormat = global::Gtk.ComboBox.NewText ();
+			this.comboFormat = new global::Gtk.ComboBoxText ();
 			this.comboFormat.Name = "comboFormat";
 			this.table.Add (this.comboFormat);
 			global::Gtk.Table.TableChild w2 = ((global::Gtk.Table.TableChild)(this.table [this.comboFormat]));
@@ -75,7 +75,7 @@ namespace MonoDevelop.Ide.Projects
 			this.label2 = new global::Gtk.Label ();
 			this.label2.Name = "label2";
 			this.label2.Xalign = 0F;
-			this.label2.LabelProp = global::Mono.Unix.Catalog.GetString ("Target folder:");
+			this.label2.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Target folder:");
 			this.table.Add (this.label2);
 			global::Gtk.Table.TableChild w4 = ((global::Gtk.Table.TableChild)(this.table [this.label2]));
 			w4.TopAttach = ((uint)(2));
@@ -86,7 +86,7 @@ namespace MonoDevelop.Ide.Projects
 			this.label4 = new global::Gtk.Label ();
 			this.label4.Name = "label4";
 			this.label4.Xalign = 0F;
-			this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Current format:");
+			this.label4.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Current format:");
 			this.table.Add (this.label4);
 			global::Gtk.Table.TableChild w5 = ((global::Gtk.Table.TableChild)(this.table [this.label4]));
 			w5.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -105,7 +105,7 @@ namespace MonoDevelop.Ide.Projects
 			this.newFormatLabel = new global::Gtk.Label ();
 			this.newFormatLabel.Name = "newFormatLabel";
 			this.newFormatLabel.Xalign = 0F;
-			this.newFormatLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("New format:");
+			this.newFormatLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("New format:");
 			this.table.Add (this.newFormatLabel);
 			global::Gtk.Table.TableChild w7 = ((global::Gtk.Table.TableChild)(this.table [this.newFormatLabel]));
 			w7.TopAttach = ((uint)(1));
@@ -123,7 +123,7 @@ namespace MonoDevelop.Ide.Projects
 			w9.Expand = false;
 			w9.Fill = false;
 			// Internal child MonoDevelop.Ide.Projects.ExportSolutionDialog.ActionArea
-			global::Gtk.HButtonBox w10 = this.ActionArea;
+			global::Gtk.HButtonBox w10 = (Gtk.HButtonBox)this.ActionArea;
 			w10.Name = "MonoDevelop.Ide.ExportProjectDialog_ActionArea";
 			w10.Spacing = 6;
 			w10.BorderWidth = ((uint)(5));

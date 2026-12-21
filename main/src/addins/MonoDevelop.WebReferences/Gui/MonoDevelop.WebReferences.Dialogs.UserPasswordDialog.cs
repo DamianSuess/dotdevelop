@@ -19,10 +19,10 @@ namespace MonoDevelop.WebReferences.Dialogs
 			MonoDevelop.Components.Gui.Initialize (this);
 			// Widget MonoDevelop.WebReferences.Dialogs.UserPasswordDialog
 			this.Name = "MonoDevelop.WebReferences.Dialogs.UserPasswordDialog";
-			this.Title = global::Mono.Unix.Catalog.GetString ("Credentials");
+			this.Title = global::MonoDevelop.Core.GettextCatalog.GetString ("Credentials");
 			this.WindowPosition = ((global::Gtk.WindowPosition)(4));
 			// Internal child MonoDevelop.WebReferences.Dialogs.UserPasswordDialog.VBox
-			global::Gtk.VBox w1 = this.VBox;
+			global::Gtk.VBox w1 = (Gtk.VBox)this.ContentArea;
 			w1.Name = "dialog1_VBox";
 			w1.BorderWidth = ((uint)(2));
 			// Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -73,7 +73,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.label3 = new global::Gtk.Label ();
 			this.label3.Name = "label3";
 			this.label3.Xalign = 0F;
-			this.label3.LabelProp = global::Mono.Unix.Catalog.GetString ("Password:");
+			this.label3.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Password:");
 			this.table1.Add (this.label3);
 			global::Gtk.Table.TableChild w5 = ((global::Gtk.Table.TableChild)(this.table1 [this.label3]));
 			w5.TopAttach = ((uint)(1));
@@ -84,7 +84,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			this.labelUser = new global::Gtk.Label ();
 			this.labelUser.Name = "labelUser";
 			this.labelUser.Xalign = 0F;
-			this.labelUser.LabelProp = global::Mono.Unix.Catalog.GetString ("User:");
+			this.labelUser.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("User:");
 			this.table1.Add (this.labelUser);
 			global::Gtk.Table.TableChild w6 = ((global::Gtk.Table.TableChild)(this.table1 [this.labelUser]));
 			w6.XOptions = ((global::Gtk.AttachOptions)(4));
@@ -100,7 +100,7 @@ namespace MonoDevelop.WebReferences.Dialogs
 			w8.Expand = false;
 			w8.Fill = false;
 			// Internal child MonoDevelop.WebReferences.Dialogs.UserPasswordDialog.ActionArea
-			global::Gtk.HButtonBox w9 = this.ActionArea;
+			global::Gtk.HButtonBox w9 = (Gtk.HButtonBox)this.ActionArea;
 			w9.Name = "dialog1_ActionArea";
 			w9.Spacing = 10;
 			w9.BorderWidth = ((uint)(5));

@@ -79,32 +79,6 @@ namespace MonoDevelop.Ide.Projects
 		GtkTemplateCategoryCellRenderer categoryTextRenderer;
 		LanguageCellRenderer languageCellRenderer;
 
-		static GtkNewProjectDialogBackend ()
-		{
-			UpdateStyles ();
-			Styles.Changed += (sender, e) => UpdateStyles ();
-		}
-
-		static void UpdateStyles ()
-		{
-			var categoriesBackgroundColorHex = Styles.ColorGetHex (Styles.NewProjectDialog.CategoriesBackgroundColor);
-			var templateListBackgroundColorHex = Styles.ColorGetHex (Styles.NewProjectDialog.TemplateListBackgroundColor);
-
-			string rcstyle = "style \"templateCategoriesTreeView\"\r\n{\r\n" +
-				"    base[NORMAL] = \"" + categoriesBackgroundColorHex + "\"\r\n" +
-				"    GtkTreeView::even-row-color = \"" + categoriesBackgroundColorHex + "\"\r\n" +
-				"}\r\n";
-			rcstyle += "style \"templatesTreeView\"\r\n{\r\n" +
-				"    base[NORMAL] = \"" + templateListBackgroundColorHex + "\"\r\n" +
-				"    GtkTreeView::even-row-color = \"" + templateListBackgroundColorHex + "\"" +
-				"\r\n}";
-
-			rcstyle += "widget \"*templateCategoriesTreeView*\" style \"templateCategoriesTreeView\"\r\n";
-			rcstyle += "widget \"*templatesTreeView*\" style \"templatesTreeView\"\r\n";
-
-			Rc.ParseString (rcstyle);
-		}
-
 		void Build ()
 		{
 			BorderWidth = 0;
@@ -136,25 +110,23 @@ namespace MonoDevelop.Ide.Projects
 			topBannerLabel = new Label ();
 			topBannerLabel.Name = "topBannerLabel";
 			topBannerLabel.Accessible.Name = "topBannerLabel";
-			Pango.FontDescription font = topBannerLabel.Style.FontDescription.Copy (); // UNDONE: VV: Use FontService?
-			font.Size = (int)(font.Size * 2.0);
-			font.Weight = Pango.Weight.Bold;
-			topBannerLabel.ModifyFont (font);
+			//Pango.FontDescription font = topBannerLabel.Style.FontDescription.Copy (); // UNDONE: VV: Use FontService?
+			//font.Size = (int)(font.Size * 2.0);
+			//font.Weight = Pango.Weight.Bold;
+			//topBannerLabel.ModifyFont (font);
 			topBannerLabel.ModifyFg (StateType.Normal, whiteColor);
 			var topLabelHBox = new HBox ();
 			topLabelHBox.Accessible.SetShouldIgnore (true);
 			topLabelHBox.Name = "topLabelHBox";
 			topLabelHBox.PackStart (topBannerLabel, false, false, 20);
 			topLabelEventBox.Add (topLabelHBox);
-
-			VBox.PackStart (topLabelEventBox, false, false, 0);
-			VBox.PackStart (topBannerBottomEdgeLineEventBox, false, false, 0);
-
+			ContentArea.PackStart (topLabelEventBox, false, false, 0);
+			ContentArea.PackStart (topBannerBottomEdgeLineEventBox, false, false, 0);
 			// Main templates section.
 			centreVBox = new VBox ();
 			centreVBox.Accessible.SetShouldIgnore (true);
 			centreVBox.Name = "centreVBox";
-			VBox.PackStart (centreVBox, true, true, 0);
+			ContentArea.PackStart (centreVBox, true, true, 0);
 			templatesHBox = new HBox ();
 			templatesHBox.Accessible.SetShouldIgnore (true);
 			templatesHBox.Name = "templatesHBox";
@@ -169,7 +141,7 @@ namespace MonoDevelop.Ide.Projects
 			templateCategoriesBgBox.WidthRequest = 220;
 			var templateCategoriesScrolledWindow = new ScrolledWindow ();
 			templateCategoriesScrolledWindow.Name = "templateCategoriesScrolledWindow";
-			templateCategoriesScrolledWindow.HscrollbarPolicy = PolicyType.Never;
+			templateCategoriesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
 
 			// Template categories tree view.
 			templateCategoriesTreeView = new TreeView ();
@@ -182,7 +154,6 @@ namespace MonoDevelop.Ide.Projects
 			templateCategoriesTreeView.Model = templateCategoriesTreeStore;
 			templateCategoriesTreeView.SearchColumn = -1; // disable the interactive search
 			templateCategoriesTreeView.ShowExpanders = false;
-
 			templateCategoriesTreeView.AppendColumn (CreateTemplateCategoriesTreeViewColumn ());
 			templateCategoriesScrolledWindow.Add (templateCategoriesTreeView);
 			templateCategoriesBgBox.Add (templateCategoriesScrolledWindow);
@@ -197,7 +168,7 @@ namespace MonoDevelop.Ide.Projects
 			templatesHBox.PackStart (templatesBgBox, false, false, 0);
 			var templatesScrolledWindow = new ScrolledWindow ();
 			templatesScrolledWindow.Name = "templatesScrolledWindow";
-			templatesScrolledWindow.HscrollbarPolicy = PolicyType.Never;
+			templatesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
 
 			// Templates tree view.
 			templatesTreeView = new TreeView ();
@@ -227,7 +198,16 @@ namespace MonoDevelop.Ide.Projects
 			templateVBox.Visible = false;
 			templateVBox.BorderWidth = 20;
 			templateVBox.Spacing = 10;
-			templateEventBox.Add (templateVBox);
+			// A wrapped description can request a different height when this page is
+			// reattached. Keep the preview scrollable within the wizard's allocation.
+			var preview = new ScrolledWindow {
+				ShadowType = ShadowType.None,
+				HscrollbarPolicy = PolicyType.Never,
+				VscrollbarPolicy = PolicyType.Automatic
+			};
+			preview.AddWithViewport (templateVBox);
+			((Viewport)preview.Child).ShadowType = ShadowType.None;
+			templateEventBox.Add (preview);
 
 			// Template large image.
 			templateImage = new ImageView ();
@@ -244,6 +224,8 @@ namespace MonoDevelop.Ide.Projects
 			templateNameLabel.Accessible.Description = GettextCatalog.GetString ("The name of the selected template");
 			templateNameLabel.WidthRequest = 240;
 			templateNameLabel.Wrap = true;
+			templateNameLabel.MaxWidthChars = 1;
+			templateNameLabel.LineWrapMode = Pango.WrapMode.WordChar;
 			templateNameLabel.Xalign = 0;
 			templateNameLabel.Markup = MarkupTemplateName ("TemplateName");
 			templateVBox.PackStart (templateNameLabel, false, false, 0);
@@ -253,6 +235,8 @@ namespace MonoDevelop.Ide.Projects
 			templateDescriptionLabel.Accessible.SetLabel (GettextCatalog.GetString ("The description of the selected template"));
 			templateDescriptionLabel.WidthRequest = 240;
 			templateDescriptionLabel.Wrap = true;
+			templateDescriptionLabel.MaxWidthChars = 1;
+			templateDescriptionLabel.LineWrapMode = Pango.WrapMode.WordChar;
 			templateDescriptionLabel.Xalign = 0;
 			templateVBox.PackStart (templateDescriptionLabel, false, false, 0);
 
@@ -269,13 +253,14 @@ namespace MonoDevelop.Ide.Projects
 			templateSectionSeparatorEventBox.Name = "templateSectionSeparatorEventBox";
 			templateSectionSeparatorEventBox.HeightRequest = 1;
 			templateSectionSeparatorEventBox.ModifyBg (StateType.Normal, templateSectionSeparatorColor);
-			VBox.PackStart (templateSectionSeparatorEventBox, false, false, 0);
+			ContentArea.PackStart (templateSectionSeparatorEventBox, false, false, 0);
 
 			// Buttons at bottom of dialog.
 			var bottomHBox = new HBox ();
 			bottomHBox.Accessible.SetShouldIgnore (true);
 			bottomHBox.Name = "bottomHBox";
-			VBox.PackStart (bottomHBox, false, false, 0);
+			bottomHBox.HeightRequest = 65;
+			ContentArea.PackStart (bottomHBox, false, false, 0);
 
 			// Cancel button - bottom left.
 			var cancelButtonBox = new HButtonBox ();
@@ -297,7 +282,7 @@ namespace MonoDevelop.Ide.Projects
 			previousNextButtonBox.Name = "previousNextButtonBox";
 			previousNextButtonBox.BorderWidth = 16;
 			previousNextButtonBox.Spacing = 9;
-			bottomHBox.PackStart (previousNextButtonBox);
+			bottomHBox.PackStart (previousNextButtonBox, true, true, 0);
 			previousNextButtonBox.Layout = ButtonBoxStyle.End;
 
 			previousButton = new Button ();
@@ -306,7 +291,7 @@ namespace MonoDevelop.Ide.Projects
 			previousButton.Accessible.Description = GettextCatalog.GetString ("Return to the previous page");
 			previousButton.Label = GettextCatalog.GetString ("Previous");
 			previousButton.Sensitive = false;
-			previousNextButtonBox.PackEnd (previousButton);
+			previousNextButtonBox.PackEnd (previousButton, false, true, 0);
 
 			// Next button - bottom right.
 			nextButton = new Button ();
@@ -314,10 +299,10 @@ namespace MonoDevelop.Ide.Projects
 			nextButton.Accessible.Name = "nextButton";
 			nextButton.Accessible.Description = GettextCatalog.GetString ("Move to the next page");
 			nextButton.Label = GettextCatalog.GetString ("Next");
-			previousNextButtonBox.PackEnd (nextButton);
+			previousNextButtonBox.PackEnd (nextButton, false, true, 0);
 
 			// Remove default button action area.
-			VBox.Remove (ActionArea);
+			ContentArea.Remove (ActionArea);
 
 			if (Child != null) {
 				Child.ShowAll ();
@@ -373,15 +358,22 @@ namespace MonoDevelop.Ide.Projects
 		/// widgets which will sometimes shrink the dialog. The size also changes
 		/// on moving from page to page so override the requisition if it is too small.
 		/// </summary>
-		protected override void OnSizeRequested (ref Requisition requisition)
+		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
 		{
-			base.OnSizeRequested (ref requisition);
+			base.OnGetPreferredHeight (out min_height, out natural_height);
 
-			if (requisition.Height < DefaultHeight)
-				requisition.Height = DefaultHeight;
+			if (min_height < DefaultHeight)
+				min_height = DefaultHeight;
+			natural_height = min_height;
+		}
 
-			if (requisition.Width < DefaultWidth)
-				requisition.Width = DefaultWidth;
+		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
+		{
+			base.OnGetPreferredWidth (out min_width, out natural_width);
+
+			if (min_width < DefaultWidth)
+				min_width = DefaultWidth;
+			natural_width = min_width;
 		}
 	}
 }

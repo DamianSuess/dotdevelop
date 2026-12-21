@@ -1,0 +1,62 @@
+@define-color theme_bg_color #333;
+@define-color theme_fg_color #d7d7d7;
+@define-color theme_base_color #404040;
+@define-color theme_text_color #d7d7d7;
+@define-color theme_selected_bg_color #4c5e6e;
+@define-color theme_selected_fg_color #bfbfbf;
+@define-color md_link #ace2ff;
+@define-color md_dim #ababab;
+@define-color md_button #3e3e40;
+@define-color md_hover #595959;
+@define-color md_active #595959;
+@define-color md_focus #ace2ff;
+@define-color md_border #777777;
+@define-color md_tip_bg #5a5a5a;
+@define-color md_tip_fg #d2d5cd;
+@define-color md_categories #484848;
+@define-color md_templates #525252;
+@define-color md_banner #c2c2c2;
+@define-color md_toolbar_top #444;
+@define-color md_toolbar_bottom #292929;
+@define-color md_combo_border #555;
+@define-color md_search_border #777;
+@define-color md_placeholder #aaa;
+
+/* GTK creates popup menus in separate windows outside the toolbar and dialog. */
+menu, .menu, menu menuitem, combobox popover, popover.background,
+window.popup, window.popup .view, window.popup treeview.view {
+  background-image: none;
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  text-shadow: none;
+}
+menu menuitem label, menu menuitem arrow, menu menuitem accelerator,
+menubar > menuitem > label, combobox cellview { color: inherit; }
+menu menuitem:hover, menu menuitem:checked:hover, menubar > menuitem:hover,
+window.popup .view:selected, window.popup treeview.view:selected,
+combobox popover modelbutton:hover {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+menu menuitem:disabled, menu menuitem:disabled label { color: @md_dim; }
+menu separator { background-color: @md_border; }
+scrollbar, scrollbar trough, scrollbar button {
+  background-image: none;
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+scrollbar slider { background-color: @md_border; }
+scrollbar slider:hover { background-color: @md_dim; }
+scrolledwindow.frame { border-color: @md_border; }
+menu menuitem { padding-right: 8px; }
+@define-color md_browser #484b55;
+@define-color md_header #323232;
+@define-color md_thumb #d7d7d7;
+@define-color md_editor_thumb #d7d7d7;
+@define-color md_dock_active #303030;
+@define-color md_dock_border #222;
+@define-color md_thumb_hover #aaa;
+@define-color md_stepper_disabled #808182;
+@define-color md_addin_details #2b2b2b;
+@define-color md_addin_border #232323;
+@define-color md_addin_tab #404040;

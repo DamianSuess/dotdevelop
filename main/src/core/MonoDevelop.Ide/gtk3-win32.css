@@ -1,0 +1,260 @@
+/* Compact Windows controls, using the GTK2 gtkrc.win32 palette. */
+window.background, dialog.background, menubar, .background {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+.view, textview text, entry, spinbutton, combobox button.combo {
+  background-image: none;
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+}
+selection, .view:selected, .view:selected:backdrop, treeview.view:selected,
+treeview.view:selected:focus, menuitem:hover {
+  color: @theme_selected_fg_color;
+  background-color: @theme_selected_bg_color;
+}
+button, entry, spinbutton, combobox button.combo, frame > border, notebook > header {
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+button {
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+  background-image: none;
+  background-color: @md_button;
+  border: 1px solid @md_border;
+  color: @theme_fg_color;
+}
+button:hover { background-color: @md_hover; border-color: @md_focus; }
+button:active, button:checked { background-color: @md_active; }
+button:focus, button.default, entry:focus { border-color: @md_focus; }
+button.flat:not(:hover):not(:checked):not(:active), button.link {
+  background-color: transparent;
+  border-color: transparent;
+}
+button.link, label link { color: @md_link; }
+button:disabled, entry:disabled, label:disabled { color: @md_dim; }
+entry { min-height: 0; padding: 5px; border: 1px solid @md_border; }
+combobox button.combo { min-width: 0; min-height: 0; padding: 1px 14px; background-color: @md_button; }
+combobox arrow { min-height: 8px; min-width: 8px; }
+checkbutton, radiobutton { min-height: 0; padding: 2px 0 3px; }
+checkbutton check, radiobutton radio { min-width: 13px; min-height: 13px; margin: 0 4px 0 0; }
+spinbutton { min-height: 0; }
+spinbutton entry { min-height: 0; padding: 4px 1px; border: none; }
+spinbutton button { -gtk-icon-transform: scale(0.65); margin: 0 -4px; min-width: 0; min-height: 0; padding: 0; }
+treeview.view { -GtkTreeView-expander-size: 8; }
+treeview header button, toolbar button, button.image-button { min-width: 0; min-height: 0; padding: 3px; }
+menuitem { padding: 3px; }
+notebook > header tab { min-height: 0; padding: 4px 6px; }
+notebook > stack { background-color: @theme_base_color; }
+notebook#about-pages > stack { background-color: @theme_bg_color; }
+tooltip { background-color: @md_tip_bg; }
+tooltip label { color: @md_tip_fg; }
+#wizard_dialog { -GtkDialog-content-area-border: 0; }
+#topBannerLabel { font-size: 29px; font-weight: bold; color: @md_banner; }
+#templateCategoriesTreeView { background-color: @md_categories; }
+#templatesTreeView { background-color: @md_templates; }
+#templateCategoriesTreeView:selected, #templatesTreeView:selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+dialog treeview.view { -GtkTreeView-vertical-separator: 4; }
+dialog actionarea, dialog .dialog-action-area { padding: 7px; }
+#wizard_dialog entry { padding: 3px 5px; }
+#wizard_dialog .dialog-action-area { padding: 0; }
+checkbutton check {
+  border-radius: 0;
+  background-image: none;
+  background-color: @theme_base_color;
+  border: 1px solid @md_border;
+  color: @theme_fg_color;
+  box-shadow: none;
+}
+checkbutton:disabled check { color: @md_dim; background-color: @theme_bg_color; }
+
+/* Windows main menu and toolbar */
+menubar {
+  background-color: @theme_base_color;
+  border: none;
+  box-shadow: none;
+  padding: 0 6px;
+}
+menubar > menuitem { padding: 7px 5px 6px; }
+.md-main-toolbar {
+  background-image: linear-gradient(to bottom, @md_toolbar_top, @md_toolbar_bottom);
+}
+.md-main-toolbar combobox button.combo {
+  margin: 4px 0;
+  padding: 0 6px 0 2px;
+  min-height: 21px;
+  background-color: @theme_base_color;
+  border-color: @md_search_border;
+  border-radius: 3px;
+}
+.md-main-toolbar combobox button.combo:disabled {
+  background-color: @theme_bg_color;
+  border-color: @md_combo_border;
+  color: @md_dim;
+}
+.md-main-toolbar combobox button.combo:hover { border-color: @md_focus; }
+.md-main-toolbar combobox arrow { min-width: 9px; min-height: 9px; }
+entry.md-search-input, entry.md-search-input:focus {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px;
+  min-height: 15px;
+}
+entry.md-search-input placeholder { color: @md_placeholder; }
+.md-main-toolbar entry.md-search-input { font-size: 11px; }
+
+.md-options .dialog-action-area { padding: 9px; }
+.md-options #accelEntry { padding: 3px 5px; }
+.md-options #keyTreeView header button {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+  min-height: 21px;
+  border-width: 0 1px 1px 0;
+}
+.md-options #schemeCombo, .md-options #comboLanguage, .md-options #comboTheme {
+  margin: 4px 0;
+}
+.md-options #schemeCombo button.combo, .md-options #comboLanguage button.combo, .md-options #comboTheme button.combo {
+  padding: 1px 6px 1px 3px;
+}
+.md-options #comboLanguage, .md-options #comboTheme { min-width: 137px; }
+.md-options #schemeCombo { min-width: 132px; }
+.md-options #keyTreeView header button label { font-weight: normal; }
+.md-options #searchEntry { margin-top: 2px; margin-bottom: 4px; }
+#wizard_dialog #bottomHBox button, .md-options button.text-button {
+  min-height: 15px;
+  padding: 3px;
+}
+#wizard_dialog #bottomHBox button:disabled { background-color: @theme_bg_color; }
+#wizard_dialog #projectNameTextBox, #wizard_dialog #solutionNameTextBox {
+  margin: 1px 2px 1px 3px;
+}
+#wizard_dialog #locationTextBox { margin: 3px 2px 3px 3px; }
+#wizard_dialog #createProjectWithinSolutionDirectoryCheckBox,
+#wizard_dialog #useGitCheckBox, #wizard_dialog #createGitIgnoreFileCheckBox {
+  margin: 1px 0 1px 3px;
+}
+
+.md-dock treeview.view {
+  -GtkTreeView-vertical-separator: 4;
+  -GtkTreeView-expander-size: 10;
+}
+treeview.view.md-browser:not(:selected) { background-color: @md_browser; }
+.md-dock treeview header button {
+  background-color: @md_header;
+  font-weight: normal;
+  min-height: 28px;
+  border-width: 0 1px 1px 0;
+  padding: 0 4px;
+}
+.md-dock scrollbar, .md-dock scrollbar trough,
+#addin-manager scrollbar, #addin-manager scrollbar trough,
+#addin-error scrollbar, #addin-error scrollbar trough {
+  background-color: @theme_base_color;
+  border: none;
+}
+.md-dock scrolledwindow junction,
+#addin-manager scrolledwindow junction,
+#addin-error scrolledwindow junction { background: @theme_base_color; }
+.md-dock.md-browser scrolledwindow junction,
+.md-dock.md-browser scrollbar,
+.md-dock.md-browser scrollbar trough {
+  background-image: none;
+  background-color: @md_browser;
+}
+.md-dock scrollbar slider,
+#addin-manager scrollbar slider,
+#addin-error scrollbar slider {
+  background-color: @md_thumb;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  min-width: 14px;
+  min-height: 14px;
+}
+.md-dock-toolbar button { min-width: 16px; min-height: 16px; }
+.md-dock-toolbar button:checked { background-color: @md_dock_active; border-color: @md_dock_border; }
+.md-dock scrollbar,
+#addin-manager scrollbar,
+#addin-error scrollbar {
+  -GtkScrollbar-has-backward-stepper: true;
+  -GtkScrollbar-has-forward-stepper: true;
+  -GtkRange-stepper-size: 14;
+}
+.md-dock scrollbar button,
+#addin-manager scrollbar button,
+#addin-error scrollbar button {
+  min-height: 14px;
+  min-width: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  -gtk-icon-transform: scale(0.7);
+}
+.md-dock scrollbar button:disabled,
+#addin-manager scrollbar button:disabled,
+#addin-error scrollbar button:disabled { color: @md_stepper_disabled; }
+.md-dock scrollbar slider:hover,
+#addin-manager scrollbar slider:hover,
+#addin-error scrollbar slider:hover { background-color: @md_thumb_hover; }
+.md-dock scrolledwindow undershoot, .md-dock scrolledwindow overshoot,
+#addin-manager scrolledwindow undershoot, #addin-manager scrolledwindow overshoot,
+#addin-error scrolledwindow undershoot, #addin-error scrolledwindow overshoot {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+.md-error-list > separator { min-width: 5px; background: @theme_bg_color; }
+.md-error-list treeview.view check {
+  min-width: 11px;
+  min-height: 11px;
+  border: 1px solid @theme_text_color;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Add-in manager */
+#addin-manager notebook { border: none; }
+#addin-manager notebook > header {
+  background: @theme_bg_color;
+  border: none;
+  padding: 0;
+}
+#addin-manager notebook > header tabs { margin: 0; padding: 0; }
+#addin-manager notebook > header tab {
+  background: @md_addin_tab;
+  color: @theme_fg_color;
+  border: 1px solid @md_addin_border;
+  border-bottom: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 4px;
+  min-height: 26px;
+}
+#addin-manager notebook > header tab:checked { background: @theme_base_color; }
+#addin-manager notebook > header tab:hover { background: @md_hover; }
+#addin-manager notebook > stack,
+#addin-manager scrolledwindow.frame,
+#addin-error scrolledwindow.frame { border: 1px solid @md_addin_border; }
+#addin-details, #addin-details viewport, #addin-details scrolledwindow {
+  background-color: @md_addin_details;
+}
+#addin-manager combobox button.combo { padding: 2px 4px; border-color: @md_addin_border; }
+#addin-actions { margin: 0 -2px 2px; }
+#addin-actions button { min-width: 212px; }
+#addin-actions button, #addin-error buttonbox button { padding: 3px 4px; }
+#addin-actions button:not(:hover):not(:focus), #addin-error buttonbox button:not(:hover):not(:focus) { border-color: @md_addin_border; }
+#addin-error textview text { background-color: @theme_base_color; color: @theme_text_color; }
+
+#addin-manager notebook > header entry { border: none; padding: 2px; }
+#addin-manager notebook > header box { background-color: @theme_base_color; }
+#addin-manager notebook > header tab box { background-color: transparent; }
+#addin-manager treeview.view { -GtkTreeView-vertical-separator: 4; -GtkTreeView-expander-size: 10; }
+#addin-error expander > title { padding-bottom: 3px; }

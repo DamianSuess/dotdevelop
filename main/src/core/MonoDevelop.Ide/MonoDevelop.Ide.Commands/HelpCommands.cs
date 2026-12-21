@@ -75,10 +75,13 @@ namespace MonoDevelop.Ide.Commands
 		{
 			try {
 				var profile = MonoDevelop.Core.UserProfile.Current;
-				if (profile != null && System.IO.Directory.Exists (profile.LogDir))
-					System.Diagnostics.Process.Start (profile.LogDir);
+				if (profile == null || !System.IO.Directory.Exists (profile.LogDir)) {
+					MessageService.ShowError (GettextCatalog.GetString ("The log directory does not exist."));
+					return;
+				}
+				System.Diagnostics.Process.Start (profile.LogDir);
 			} catch (Exception ex) {
-				MonoDevelop.Core.LoggingService.LogError ("Could not open the Log Directory", ex);
+				MessageService.ShowError (GettextCatalog.GetString ("Could not open the log directory."), ex);
 			}
 		}
 	}

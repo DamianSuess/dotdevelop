@@ -195,11 +195,11 @@ namespace MonoDevelop.SourceEditor
 		
 		class Border : Gtk.DrawingArea
 		{
-			protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-			{
-				evnt.Window.DrawRectangle (this.Style.DarkGC (State), true, evnt.Area);
-				return true;
-			}
+//			protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+//			{
+//				evnt.Window.DrawRectangle (this.Style.DarkGC (State), true, evnt.Area);
+//				return true;
+//			}
 		}
 		
 		
@@ -255,46 +255,11 @@ namespace MonoDevelop.SourceEditor
 			{
 				if (!QuickTaskStrip.MergeScrollBarAndQuickTasks)
 					return;
-				if (QuickTaskStrip.EnableFancyFeatures) {
-					GtkWorkarounds.SetOverlayScrollbarPolicy (scrolledWindow, PolicyType.Automatic, PolicyType.Never);
-					SetSuppressScrollbar (true);
-				} else {
-					GtkWorkarounds.SetOverlayScrollbarPolicy (scrolledWindow, PolicyType.Automatic, PolicyType.Automatic);
-					SetSuppressScrollbar (false);
-				}
-				QueueResize ();
+				// The overview strip draws the vertical thumb using the editor's adjustment.
+				scrolledWindow.SetPolicy (PolicyType.Automatic,
+					QuickTaskStrip.EnableFancyFeatures ? PolicyType.External : PolicyType.Automatic);
 			}
 
-			bool suppressScrollbar;
-
-			void SetSuppressScrollbar (bool value)
-			{
-				if (suppressScrollbar == value)
-					return;
-				suppressScrollbar = value;
-
-				if (suppressScrollbar) {
-					scrolledWindow.VScrollbar.SizeRequested += SuppressSize;
-					scrolledWindow.VScrollbar.ExposeEvent += SuppressExpose;
-				} else {
-					scrolledWindow.VScrollbar.SizeRequested -= SuppressSize;
-					scrolledWindow.VScrollbar.ExposeEvent -= SuppressExpose;
-				}
-			}
-
-			[GLib.ConnectBefore]
-			static void SuppressExpose (object o, ExposeEventArgs args)
-			{
-				args.RetVal = true;
-			}
-
-			[GLib.ConnectBefore]
-			static void SuppressSize (object o, SizeRequestedArgs args)
-			{
-				args.Requisition = Requisition.Zero;
-				args.RetVal = true;
-			}
-			
 			public void AddQuickTaskProvider (IQuickTaskProvider p)
 			{
 				p.TasksUpdated += HandleTasksUpdated; 
@@ -332,11 +297,10 @@ namespace MonoDevelop.SourceEditor
 					return;
 				if (scrolledWindow.Child != null)
 					RemoveEvents ();
-				SetSuppressScrollbar (false);
 				QuickTaskStrip.EnableFancyFeatures.Changed -= FancyFeaturesChanged;
 				scrolledWindow.ButtonPressEvent -= PrepareEvent;
-				scrolledWindow.Vadjustment.Destroy ();
-				scrolledWindow.Hadjustment.Destroy ();
+//				scrolledWindow.Vadjustment.Destroy ();
+//				scrolledWindow.Hadjustment.Destroy ();
 				scrolledWindow.Destroy ();
 				scrolledWindow = null;
 				strip.Destroy ();
@@ -351,7 +315,7 @@ namespace MonoDevelop.SourceEditor
 		
 			public void SetTextEditor (Mono.TextEditor.MonoTextEditor container)
 			{
-				scrolledWindow.Child = container;
+				scrolledWindow.Add (container);
 				this.strip.TextEditor = container;
 				container.EditorOptionsChanged += OptionsChanged;
 				container.Caret.ModeChanged += parent.UpdateLineColOnEventHandler;
@@ -388,7 +352,6 @@ namespace MonoDevelop.SourceEditor
 					return null;
 				RemoveEvents ();
 				scrolledWindow.Remove (child);
-				child.Unparent ();
 				return child;
 			}
 		}
@@ -1183,7 +1146,7 @@ namespace MonoDevelop.SourceEditor
 				KillWidgets ();
 				searchAndReplaceWidgetFrame = new RoundedFrame ();
 				//searchAndReplaceWidgetFrame.SetFillColor (MonoDevelop.Components.CairoExtensions.GdkColorToCairoColor (widget.TextEditor.ColorStyle.Default.BackgroundColor));
-				searchAndReplaceWidgetFrame.SetFillColor (CairoExtensions.GdkColorToCairoColor (vbox.Style.Background (StateType.Normal)));
+				//searchAndReplaceWidgetFrame.SetFillColor (CairoExtensions.GdkColorToCairoColor (vbox.Style.Background (StateType.Normal)));
 				
 				searchAndReplaceWidgetFrame.Child = searchAndReplaceWidget = new SearchAndReplaceWidget (TextEditor, searchAndReplaceWidgetFrame);
 				searchAndReplaceWidget.Destroyed += (sender, e) => RemoveSearchWidget ();
@@ -1222,7 +1185,7 @@ namespace MonoDevelop.SourceEditor
 				
 				gotoLineNumberWidgetFrame = new MonoDevelop.Components.RoundedFrame ();
 				//searchAndReplaceWidgetFrame.SetFillColor (MonoDevelop.Components.CairoExtensions.GdkColorToCairoColor (widget.TextEditor.ColorStyle.Default.BackgroundColor));
-				gotoLineNumberWidgetFrame.SetFillColor (MonoDevelop.Components.CairoExtensions.GdkColorToCairoColor (vbox.Style.Background (StateType.Normal)));
+				//gotoLineNumberWidgetFrame.SetFillColor (MonoDevelop.Components.CairoExtensions.GdkColorToCairoColor (vbox.Style.Background (StateType.Normal)));
 				
 				gotoLineNumberWidgetFrame.Child = gotoLineNumberWidget = new GotoLineNumberWidget (textEditor, gotoLineNumberWidgetFrame);
 				gotoLineNumberWidget.Destroyed += (sender, e) => RemoveSearchWidget ();

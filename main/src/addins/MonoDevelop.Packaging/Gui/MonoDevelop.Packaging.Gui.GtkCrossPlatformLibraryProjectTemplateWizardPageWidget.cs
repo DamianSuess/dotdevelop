@@ -116,7 +116,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.descriptionLabel.Name = "descriptionLabel";
 			this.descriptionLabel.Xpad = 5;
 			this.descriptionLabel.Xalign = 1F;
-			this.descriptionLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Description:");
+			this.descriptionLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Description:");
 			this.descriptionLabel.Justify = ((global::Gtk.Justification)(1));
 			this.configurationTable.Add (this.descriptionLabel);
 			global::Gtk.Table.TableChild w3 = ((global::Gtk.Table.TableChild)(this.configurationTable [this.descriptionLabel]));
@@ -144,7 +144,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.implementationLabel.Xpad = 5;
 			this.implementationLabel.Xalign = 1F;
 			this.implementationLabel.Yalign = 0.8F;
-			this.implementationLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Implementation:");
+			this.implementationLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Implementation:");
 			this.implementationLabel.Justify = ((global::Gtk.Justification)(1));
 			this.configurationTable.Add (this.implementationLabel);
 			global::Gtk.Table.TableChild w5 = ((global::Gtk.Table.TableChild)(this.configurationTable [this.implementationLabel]));
@@ -169,7 +169,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.nameLabel.Name = "nameLabel";
 			this.nameLabel.Xpad = 5;
 			this.nameLabel.Xalign = 1F;
-			this.nameLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Name:");
+			this.nameLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Name:");
 			this.nameLabel.Justify = ((global::Gtk.Justification)(1));
 			this.configurationTable.Add (this.nameLabel);
 			global::Gtk.Table.TableChild w7 = ((global::Gtk.Table.TableChild)(this.configurationTable [this.nameLabel]));
@@ -253,13 +253,13 @@ namespace MonoDevelop.Packaging.Gui
 			this.usePortableClassLibraryHBox = new global::Gtk.HBox ();
 			this.usePortableClassLibraryHBox.Name = "usePortableClassLibraryHBox";
 			// Container child usePortableClassLibraryHBox.Gtk.Box+BoxChild
-			this.sharedProjectRadioButton = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Platform specific"));
+			this.sharedProjectRadioButton = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Platform specific"));
 			this.sharedProjectRadioButton.CanFocus = true;
 			this.sharedProjectRadioButton.Name = "sharedProjectRadioButton";
 			this.sharedProjectRadioButton.Active = true;
 			this.sharedProjectRadioButton.DrawIndicator = true;
 			this.sharedProjectRadioButton.UseUnderline = true;
-			this.sharedProjectRadioButton.Group = new global::GLib.SList (global::System.IntPtr.Zero);
+			this.sharedProjectRadioButton.Group = new Gtk.RadioButton [0];
 			this.usePortableClassLibraryHBox.Add (this.sharedProjectRadioButton);
 			global::Gtk.Box.BoxChild w14 = ((global::Gtk.Box.BoxChild)(this.usePortableClassLibraryHBox [this.sharedProjectRadioButton]));
 			w14.Position = 0;
@@ -298,7 +298,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.useSharedLibraryHBox = new global::Gtk.HBox ();
 			this.useSharedLibraryHBox.Name = "useSharedLibraryHBox";
 			// Container child useSharedLibraryHBox.Gtk.Box+BoxChild
-			this.portableClassLibraryRadioButton = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Single for all platforms"));
+			this.portableClassLibraryRadioButton = new global::Gtk.RadioButton (global::MonoDevelop.Core.GettextCatalog.GetString ("Single for all platforms"));
 			this.portableClassLibraryRadioButton.CanFocus = true;
 			this.portableClassLibraryRadioButton.Name = "portableClassLibraryRadioButton";
 			this.portableClassLibraryRadioButton.DrawIndicator = true;
@@ -352,7 +352,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.targetPlatformsLabel.Xpad = 5;
 			this.targetPlatformsLabel.Xalign = 1F;
 			this.targetPlatformsLabel.Yalign = 0.8F;
-			this.targetPlatformsLabel.LabelProp = global::Mono.Unix.Catalog.GetString ("Target Platforms:");
+			this.targetPlatformsLabel.LabelProp = global::MonoDevelop.Core.GettextCatalog.GetString ("Target Platforms:");
 			this.targetPlatformsLabel.Justify = ((global::Gtk.Justification)(1));
 			this.configurationTable.Add (this.targetPlatformsLabel);
 			global::Gtk.Table.TableChild w25 = ((global::Gtk.Table.TableChild)(this.configurationTable [this.targetPlatformsLabel]));
@@ -379,7 +379,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.androidCheckButton = new global::Gtk.CheckButton ();
 			this.androidCheckButton.CanFocus = true;
 			this.androidCheckButton.Name = "androidCheckButton";
-			this.androidCheckButton.Label = global::Mono.Unix.Catalog.GetString ("Android");
+			this.androidCheckButton.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("Android");
 			this.androidCheckButton.Active = true;
 			this.androidCheckButton.DrawIndicator = true;
 			this.androidCheckButton.UseUnderline = true;
@@ -393,7 +393,7 @@ namespace MonoDevelop.Packaging.Gui
 			this.iOSCheckButton = new global::Gtk.CheckButton ();
 			this.iOSCheckButton.CanFocus = true;
 			this.iOSCheckButton.Name = "iOSCheckButton";
-			this.iOSCheckButton.Label = global::Mono.Unix.Catalog.GetString ("iOS");
+			this.iOSCheckButton.Label = global::MonoDevelop.Core.GettextCatalog.GetString ("iOS");
 			this.iOSCheckButton.Active = true;
 			this.iOSCheckButton.DrawIndicator = true;
 			this.iOSCheckButton.UseUnderline = true;
