@@ -46,8 +46,9 @@ namespace MonoDevelop.Core
       "4.0",
       "5.0",
       "6.0",
-      "7.0",
-      "8.0"
+      "7.0",  // Last supported by Xamarin
+      "8.0",  // Last supported from Microsoft
+      "9.0",  // Next Generation (Xeno Innovations)
     };
 
     bool createFolders = false;
