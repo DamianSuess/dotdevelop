@@ -1,4 +1,4 @@
-MAIN_SLN=$(top_builddir)/Main.sln
+MAIN_SLN=$(top_builddir)/MonoDevelop.sln
 
 if ENABLE_MACPLATFORM
 if RELEASE_BUILDS

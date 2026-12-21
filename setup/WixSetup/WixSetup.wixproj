@@ -15,7 +15,7 @@
                Exclude="$(BuildRoot)\**\*.pdb" />
     </ItemGroup>
     <Error Condition="!Exists('$(BuildRoot)\%(Required.Identity)')"
-           Text="Missing $(BuildRoot)\%(Required.Identity). Build Main.sln for Windows before packaging." />
+           Text="Missing $(BuildRoot)\%(Required.Identity). Build MonoDevelop.sln for Windows before packaging." />
     <!-- WiX tracks previously bound files. Track new and removed files as well. -->
     <WriteLinesToFile File="$(IntermediateOutputPath)payload.txt" Lines="@(Payload)"
                       Overwrite="true" WriteOnlyWhenDifferent="true" />

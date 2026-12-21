@@ -1,5 +1,5 @@
 <WorkspaceItem name="MonoDevelop" ctype="Workspace">
   <Items>
-    <Item>main/Main.sln</Item>
+    <Item>main/MonoDevelop.sln</Item>
   </Items>
 </WorkspaceItem>

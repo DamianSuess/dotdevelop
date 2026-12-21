@@ -22,7 +22,7 @@ After editing `version.config`, rebuild the application first. For the developme
 configuration, run this from a Visual Studio Developer PowerShell at the repository root.
 
 ```powershell
-MSBuild.exe main/Main.sln /restore /m /p:RestorePackagesConfig=true /p:Configuration=DebugWin32 "/p:Platform=Any CPU"
+MSBuild.exe main/MonoDevelop.sln /restore /m /p:RestorePackagesConfig=true /p:Configuration=DebugWin32 "/p:Platform=Any CPU"
 ```
 
 The target computer needs .NET Framework 4.7.2 or later and GTK# 2.12 for Windows

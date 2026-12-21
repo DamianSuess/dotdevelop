@@ -973,7 +973,7 @@ namespace MonoDevelop.Projects.MSBuild
       //}
 
       // Code below and IF above are commented because after we replaced XBuild with MSBuild .targets files
-      // load time of Main.sln(as example) went from 30sec to 2.5min because MSBuild .targets have many more Before/After targets tries
+      // load time of MonoDevelop.sln (as an example) went from 30sec to 2.5min because MSBuild .targets have many more Before/After targets tries
       // resulting in a lot of Directory.EnumerateFileSystemEntries fetching from hard drive resulting in slow load time.
       // Since MSBuild.exe doesn't handle file name case mismatches on case-sensetive file system, it doesn't make sense to do this in IDE.
 
