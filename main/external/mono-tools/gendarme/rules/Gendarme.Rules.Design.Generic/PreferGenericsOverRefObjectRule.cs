@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.Generic.PreferGenericsOverRefObjectRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,55 +36,55 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design.Generic {
 
-	/// <summary>
-	/// This rule fires if a method has a reference argument (<c>ref</c> or
-	/// <c>out</c> in C#) to <c>System.Object</c>. These methods can generally be
-	/// rewritten in .NET 2.0 using generics which provides type safety, eliminates
-	/// casts, and makes the API easier to consume.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// // common before 2.0 but we can do better now
-	/// public bool TryGetValue (string key, ref object value)
-	/// {
-	///	// ...
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public bool TryGetValue&lt;T&gt; (string key, ref T value)
-	/// {
-	///	// ...
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule applies only to assemblies targeting .NET 2.0 and later.</remarks>
-	[Problem ("This method contains a reference parameter to System.Object which is often an indication that the code is not type safe.")]
-	[Solution ("Change the parameter to use a generic type where the caller will provide the type.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
-	public class PreferGenericsOverRefObjectRule : GenericsBaseRule, IMethodRule {
+  /// <summary>
+  /// This rule fires if a method has a reference argument (<c>ref</c> or
+  /// <c>out</c> in C#) to <c>System.Object</c>. These methods can generally be
+  /// rewritten in .NET 2.0 using generics which provides type safety, eliminates
+  /// casts, and makes the API easier to consume.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// // common before 2.0 but we can do better now
+  /// public bool TryGetValue (string key, ref object value)
+  /// {
+  ///  // ...
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public bool TryGetValue&lt;T&gt; (string key, ref T value)
+  /// {
+  ///  // ...
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule applies only to assemblies targeting .NET 2.0 and later.</remarks>
+  [Problem ("This method contains a reference parameter to System.Object which is often an indication that the code is not type safe.")]
+  [Solution ("Change the parameter to use a generic type where the caller will provide the type.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1007:UseGenericsWhereAppropriate")]
+  public class PreferGenericsOverRefObjectRule : GenericsBaseRule, IMethodRule {
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule does not apply to properties, events, without parameters or for generated code
-			if (method.IsSpecialName || !method.HasParameters || method.IsGeneratedCode ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule does not apply to properties, events, without parameters or for generated code
+      if (method.IsSpecialName || !method.HasParameters || method.IsGeneratedCode ())
+        return RuleResult.DoesNotApply;
 
-			// exclude the "bool Try* (ref)" pattern from the rule
-			if (method.Name.StartsWith ("Try", StringComparison.Ordinal) && method.ReturnType.IsNamed ("System", "Boolean"))
-				return RuleResult.DoesNotApply;
+      // exclude the "bool Try* (ref)" pattern from the rule
+      if (method.Name.StartsWith ("Try", StringComparison.Ordinal) && method.ReturnType.IsNamed ("System", "Boolean"))
+        return RuleResult.DoesNotApply;
 
-			foreach (ParameterDefinition parameter in method.Parameters) {
-				if (!parameter.ParameterType.IsNamed ("System", "Object&"))
-					continue;
+      foreach (ParameterDefinition parameter in method.Parameters) {
+        if (!parameter.ParameterType.IsNamed ("System", "Object&"))
+          continue;
 
-				// suggest using generics
-				Runner.Report (parameter, Severity.Medium, Confidence.High);
-			}
-			return Runner.CurrentRuleResult;
-		}
-	}
+        // suggest using generics
+        Runner.Report (parameter, Severity.Medium, Confidence.High);
+      }
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

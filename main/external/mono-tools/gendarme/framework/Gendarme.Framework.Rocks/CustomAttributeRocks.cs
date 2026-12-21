@@ -2,7 +2,7 @@
 // Gendarme.Framework.Rocks.CustomAttributeRocks
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -31,58 +31,58 @@ using Mono.Cecil;
 
 namespace Gendarme.Framework.Rocks {
 
-	// add CustomAttribute[Collection], ICustomAttributeProvider extensions 
-	// methods here only if:
-	// * you supply minimal documentation for them (xml)
-	// * you supply unit tests for them
-	// * they are required somewhere to simplify, even indirectly, the rules
-	//   (i.e. don't bloat the framework in case of x, y or z in the future)
+  // add CustomAttribute[Collection], ICustomAttributeProvider extensions 
+  // methods here only if:
+  // * you supply minimal documentation for them (xml)
+  // * you supply unit tests for them
+  // * they are required somewhere to simplify, even indirectly, the rules
+  //   (i.e. don't bloat the framework in case of x, y or z in the future)
 
-	/// <summary>
-	/// CustomAttributeRocks contains extensions methods for CustomAttribute
-	/// and the related collection classes.
-	/// </summary>
-	public static class CustomAttributeRocks {
+  /// <summary>
+  /// CustomAttributeRocks contains extensions methods for CustomAttribute
+  /// and the related collection classes.
+  /// </summary>
+  public static class CustomAttributeRocks {
 
-		internal static bool HasAnyGeneratedCodeAttribute (this ICustomAttributeProvider self)
-		{
-			if ((self == null) || !self.HasCustomAttributes)
-				return false;
+    internal static bool HasAnyGeneratedCodeAttribute (this ICustomAttributeProvider self)
+    {
+      if ((self == null) || !self.HasCustomAttributes)
+        return false;
 
-			foreach (CustomAttribute ca in self.CustomAttributes) {
-				TypeReference cat = ca.AttributeType;
-				if (cat.IsNamed ("System.CodeDom.Compiler", "GeneratedCodeAttribute") ||
-					cat.IsNamed ("System.Runtime.CompilerServices", "CompilerGeneratedAttribute")) {
-					return true;
-				}
-			}
-			return false;
-		}
+      foreach (CustomAttribute ca in self.CustomAttributes) {
+        TypeReference cat = ca.AttributeType;
+        if (cat.IsNamed ("System.CodeDom.Compiler", "GeneratedCodeAttribute") ||
+          cat.IsNamed ("System.Runtime.CompilerServices", "CompilerGeneratedAttribute")) {
+          return true;
+        }
+      }
+      return false;
+    }
 
-		/// <summary>
-		/// Check if the type contains an attribute of a specified type.
-		/// </summary>
-		/// <param name="self">The ICustomAttributeProvider (e.g. AssemblyDefinition, TypeReference, MethodReference,
-		/// FieldReference...) on which the extension method can be called.</param>
-		/// <param name="nameSpace">The namespace of the attribute to be matched</param>
-		/// <param name="name">The name of the attribute to be matched</param>
-		/// <returns>True if the provider contains an attribute of the same name,
-		/// False otherwise.</returns>
-		public static bool HasAttribute (this ICustomAttributeProvider self, string nameSpace, string name)
-		{
-			if (nameSpace == null)
-				throw new ArgumentNullException ("nameSpace");
-			if (name == null)
-				throw new ArgumentNullException ("name");
+    /// <summary>
+    /// Check if the type contains an attribute of a specified type.
+    /// </summary>
+    /// <param name="self">The ICustomAttributeProvider (e.g. AssemblyDefinition, TypeReference, MethodReference,
+    /// FieldReference...) on which the extension method can be called.</param>
+    /// <param name="nameSpace">The namespace of the attribute to be matched</param>
+    /// <param name="name">The name of the attribute to be matched</param>
+    /// <returns>True if the provider contains an attribute of the same name,
+    /// False otherwise.</returns>
+    public static bool HasAttribute (this ICustomAttributeProvider self, string nameSpace, string name)
+    {
+      if (nameSpace == null)
+        throw new ArgumentNullException ("nameSpace");
+      if (name == null)
+        throw new ArgumentNullException ("name");
 
-			if ((self == null) || !self.HasCustomAttributes)
-				return false;
+      if ((self == null) || !self.HasCustomAttributes)
+        return false;
 
-			foreach (CustomAttribute ca in self.CustomAttributes) {
-				if (ca.AttributeType.IsNamed (nameSpace, name))
-					return true;
-			}
-			return false;
-		}
-	}
+      foreach (CustomAttribute ca in self.CustomAttributes) {
+        if (ca.AttributeType.IsNamed (nameSpace, name))
+          return true;
+      }
+      return false;
+    }
+  }
 }

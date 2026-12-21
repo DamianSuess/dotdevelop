@@ -41,68 +41,68 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode ("SolutionPad", "Registers a pad which shows information about a project in a tree view.")]
-	internal class SolutionPadCodon : PadCodon
-	{
-		NodeBuilder[] builders;
-		TreePadOption[] options;
-		TreeViewPad pad;
-		string contextMenuPath;
-		/*
-		string placement = null;*/
+  [ExtensionNode ("SolutionPad", "Registers a pad which shows information about a project in a tree view.")]
+  internal class SolutionPadCodon : PadCodon
+  {
+    NodeBuilder[] builders;
+    TreePadOption[] options;
+    TreeViewPad pad;
+    string contextMenuPath;
+    /*
+    string placement = null;*/
 
-//		public string DefaultPlacement {
-//			get { return placement; }
-//		}
-		
-		void BuildChildren ()
-		{
-			List<NodeBuilder> bs = new List<NodeBuilder> ();
-			List<TreePadOption> ops = new List<TreePadOption> ();
-			
-			foreach (ExtensionNode ob in ChildNodes) {
-				NodeBuilderCodon nbc = ob as NodeBuilderCodon;
-				if (nbc != null)
-					bs.Add (nbc.NodeBuilder);
-				else if (ob is PadOptionCodon) {
-					PadOptionCodon poc = (PadOptionCodon) ob;
-					ops.Add (poc.Option);
-				} else if (ob is PadContextMenuExtensionNode)
-					contextMenuPath = ((PadContextMenuExtensionNode) ob).MenuPath;
-			}
-			builders = bs.ToArray ();
-			options = ops.ToArray ();
-		}
-		
-		protected override PadContent CreatePad ()
-		{
-			if (builders == null)
-				BuildChildren ();
-			
-			AddinManager.ExtensionChanged += OnExtensionChanged;
-			
-			if (ClassName != null && ClassName.Length > 0) {
-				object ob = Addin.CreateInstance (ClassName, true);
-				if (!(ob is TreeViewPad))
-					throw new InvalidOperationException ("'" + ClassName + "' is not a subclass of TreeViewPad.");
-				pad = (TreeViewPad) ob;
-			} else
-				pad = new SolutionPad ();
+//    public string DefaultPlacement {
+//      get { return placement; }
+//    }
+    
+    void BuildChildren ()
+    {
+      List<NodeBuilder> bs = new List<NodeBuilder> ();
+      List<TreePadOption> ops = new List<TreePadOption> ();
+      
+      foreach (ExtensionNode ob in ChildNodes) {
+        NodeBuilderCodon nbc = ob as NodeBuilderCodon;
+        if (nbc != null)
+          bs.Add (nbc.NodeBuilder);
+        else if (ob is PadOptionCodon) {
+          PadOptionCodon poc = (PadOptionCodon) ob;
+          ops.Add (poc.Option);
+        } else if (ob is PadContextMenuExtensionNode)
+          contextMenuPath = ((PadContextMenuExtensionNode) ob).MenuPath;
+      }
+      builders = bs.ToArray ();
+      options = ops.ToArray ();
+    }
+    
+    protected override PadContent CreatePad ()
+    {
+      if (builders == null)
+        BuildChildren ();
+      
+      AddinManager.ExtensionChanged += OnExtensionChanged;
+      
+      if (ClassName != null && ClassName.Length > 0) {
+        object ob = Addin.CreateInstance (ClassName, true);
+        if (!(ob is TreeViewPad))
+          throw new InvalidOperationException ("'" + ClassName + "' is not a subclass of TreeViewPad.");
+        pad = (TreeViewPad) ob;
+      } else
+        pad = new SolutionPad ();
 
-			pad.Initializer = delegate {
-				pad.Initialize (builders, options, contextMenuPath);
-			};
-			pad.Id = Id;
-			return pad;
-		}
-		
-		void OnExtensionChanged (object s, ExtensionEventArgs args)
-		{
-			string codonpath = Path;
-			if (args.PathChanged (codonpath)) {
-				BuildChildren ();
-				pad.TreeView.UpdateBuilders (builders, options);
-			}
-		}
-	}
+      pad.Initializer = delegate {
+        pad.Initialize (builders, options, contextMenuPath);
+      };
+      pad.Id = Id;
+      return pad;
+    }
+    
+    void OnExtensionChanged (object s, ExtensionEventArgs args)
+    {
+      string codonpath = Path;
+      if (args.PathChanged (codonpath)) {
+        BuildChildren ();
+        pad.TreeView.UpdateBuilders (builders, options);
+      }
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // Unit tests for PreferInterfaceConstraintOnGenericParameterForPrimitiveInterfaceRule
 //
 // Authors:
-//	Julien Hoarau <madgnome@gmail.com>
+//  Julien Hoarau <madgnome@gmail.com>
 //
 // Copyright (C) 2010 Julien Hoarau
 //
@@ -32,136 +32,136 @@ using NUnit.Framework;
 using Test.Rules.Fixtures;
 
 namespace Tests.Rules.Performance {
-	[TestFixture]
-	public class PreferInterfaceConstraintOnGenericParameterForPrimitiveInterfaceTest :
-		MethodRuleTestFixture<PreferInterfaceConstraintOnGenericParameterForPrimitiveInterfaceRule> {
+  [TestFixture]
+  public class PreferInterfaceConstraintOnGenericParameterForPrimitiveInterfaceTest :
+    MethodRuleTestFixture<PreferInterfaceConstraintOnGenericParameterForPrimitiveInterfaceRule> {
 
-		private class TestCase {
-			private void MethodWithoutParameters ()
-			{
-				
-			}
+    private class TestCase {
+      private void MethodWithoutParameters ()
+      {
+        
+      }
 
-			private void MethodWithInterfaceOfBaseTypeParameter (IComparable comparable)
-			{
+      private void MethodWithInterfaceOfBaseTypeParameter (IComparable comparable)
+      {
 
-			}
+      }
 
-			private void MethodWithGenericInterfaceOfBaseTypeParameter<T> (IComparable<T> comparable)
-			{
+      private void MethodWithGenericInterfaceOfBaseTypeParameter<T> (IComparable<T> comparable)
+      {
 
-			}
+      }
 
-			private void MethodWithGenericInterfaceOfBaseTypeParameter2a (IComparable<int> comparable)
-			{
+      private void MethodWithGenericInterfaceOfBaseTypeParameter2a (IComparable<int> comparable)
+      {
 
-			}
+      }
 
-			private void MethodWithGenericInterfaceOfBaseTypeParameter2b (IComparable<decimal> comparable)
-			{
+      private void MethodWithGenericInterfaceOfBaseTypeParameter2b (IComparable<decimal> comparable)
+      {
 
-			}
+      }
 
-			private void MethodWithGenericInterfaceOfBaseTypeParameter2c (IComparable<object> comparable)
-			{
+      private void MethodWithGenericInterfaceOfBaseTypeParameter2c (IComparable<object> comparable)
+      {
 
-			}
+      }
 
-			private void MethodWithInterfaceParameter (IDisposable disposable)
-			{
-				
-			}
+      private void MethodWithInterfaceParameter (IDisposable disposable)
+      {
+        
+      }
 
-			private void MethodWithMultipleParameters (IDisposable disposable, IConvertible convertible)
-			{
-				
-			}
+      private void MethodWithMultipleParameters (IDisposable disposable, IConvertible convertible)
+      {
+        
+      }
 
-			private void GenericMethodWithMultipleParameters<T> (IDisposable disposable, T convertible) 
-				where T : IConvertible
-			{
-				
-			}
+      private void GenericMethodWithMultipleParameters<T> (IDisposable disposable, T convertible) 
+        where T : IConvertible
+      {
+        
+      }
 
-			private void MethodWithInterfaceConstraintOnGeneric<T> (T comparable) where T : IComparable
-			{
-				
-			}
+      private void MethodWithInterfaceConstraintOnGeneric<T> (T comparable) where T : IComparable
+      {
+        
+      }
 
-			private void MethodWithInterfaceConstraintOnGeneric2<TComparable, TType> (TComparable comparable)
-				where TComparable : IComparable<TType>
-			{
+      private void MethodWithInterfaceConstraintOnGeneric2<TComparable, TType> (TComparable comparable)
+        where TComparable : IComparable<TType>
+      {
 
-			}
+      }
 
-			private void MethodWithInterfaceConstraintOnGeneric3<TComparable> (TComparable comparable)
-				where TComparable : IComparable<int>
-			{
+      private void MethodWithInterfaceConstraintOnGeneric3<TComparable> (TComparable comparable)
+        where TComparable : IComparable<int>
+      {
 
-			}
-		}
+      }
+    }
 
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<TestCase> ("MethodWithoutParameters");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<TestCase> ("MethodWithoutParameters");
+    }
 
-		[Test]
-		public void MethodWithInterfaceOfBaseTypeParameter ()
-		{
-			AssertRuleFailure<TestCase> ("MethodWithInterfaceOfBaseTypeParameter", 1);
-		}
+    [Test]
+    public void MethodWithInterfaceOfBaseTypeParameter ()
+    {
+      AssertRuleFailure<TestCase> ("MethodWithInterfaceOfBaseTypeParameter", 1);
+    }
 
-		[Test]
-		public void MethodWithGenericInterfaceOfBaseTypeParameter ()
-		{
-			AssertRuleFailure<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter", 1);
-		}
+    [Test]
+    public void MethodWithGenericInterfaceOfBaseTypeParameter ()
+    {
+      AssertRuleFailure<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter", 1);
+    }
 
-		[Test]
-		public void MethodWithGenericInterfaceOfBaseTypeParameter2 ()
-		{
-			AssertRuleFailure<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter2a", 1);
-			AssertRuleFailure<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter2b", 1);
-			AssertRuleSuccess<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter2c");
-		}
+    [Test]
+    public void MethodWithGenericInterfaceOfBaseTypeParameter2 ()
+    {
+      AssertRuleFailure<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter2a", 1);
+      AssertRuleFailure<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter2b", 1);
+      AssertRuleSuccess<TestCase> ("MethodWithGenericInterfaceOfBaseTypeParameter2c");
+    }
 
-		[Test]
-		public void MethodWithMultipleParameters ()
-		{
-			AssertRuleFailure<TestCase> ("MethodWithMultipleParameters", 1);
-		}
+    [Test]
+    public void MethodWithMultipleParameters ()
+    {
+      AssertRuleFailure<TestCase> ("MethodWithMultipleParameters", 1);
+    }
 
-		[Test]
-		public void MethodWithInterfaceParameter ()
-		{
-			AssertRuleSuccess<TestCase> ("MethodWithInterfaceParameter");
-		}
+    [Test]
+    public void MethodWithInterfaceParameter ()
+    {
+      AssertRuleSuccess<TestCase> ("MethodWithInterfaceParameter");
+    }
 
-		[Test]
-		public void MethodWithInterfaceConstraintOnGeneric ()
-		{
-			AssertRuleSuccess<TestCase> ("MethodWithInterfaceConstraintOnGeneric");
-		}
+    [Test]
+    public void MethodWithInterfaceConstraintOnGeneric ()
+    {
+      AssertRuleSuccess<TestCase> ("MethodWithInterfaceConstraintOnGeneric");
+    }
 
-		[Test]
-		public void MethodWithInterfaceConstraintOnGeneric2 ()
-		{
-			AssertRuleSuccess<TestCase> ("MethodWithInterfaceConstraintOnGeneric2");
-		}
+    [Test]
+    public void MethodWithInterfaceConstraintOnGeneric2 ()
+    {
+      AssertRuleSuccess<TestCase> ("MethodWithInterfaceConstraintOnGeneric2");
+    }
 
-		[Test]
-		public void MethodWithInterfaceConstraintOnGeneric3 ()
-		{
-			AssertRuleSuccess<TestCase> ("MethodWithInterfaceConstraintOnGeneric3");
-		}
+    [Test]
+    public void MethodWithInterfaceConstraintOnGeneric3 ()
+    {
+      AssertRuleSuccess<TestCase> ("MethodWithInterfaceConstraintOnGeneric3");
+    }
 
-		[Test]
-		public void GenericMethodWithMultipleParameters ()
-		{
-			AssertRuleSuccess<TestCase> ("GenericMethodWithMultipleParameters");
-		}
-	}
+    [Test]
+    public void GenericMethodWithMultipleParameters ()
+    {
+      AssertRuleSuccess<TestCase> ("GenericMethodWithMultipleParameters");
+    }
+  }
 }

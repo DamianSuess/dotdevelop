@@ -30,36 +30,36 @@ using System.Xml;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public class XmlElementDataType: DataType
-	{
-		public XmlElementDataType (): base (typeof(XmlElement))
-		{
-		}
-		
-		protected internal override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
-		{
-			XmlElement elem = (XmlElement) value;
-			XmlConfigurationReader sr = new XmlConfigurationReader ();
-			return sr.Read (elem);
-		}
+  public class XmlElementDataType: DataType
+  {
+    public XmlElementDataType (): base (typeof(XmlElement))
+    {
+    }
+    
+    protected internal override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
+    {
+      XmlElement elem = (XmlElement) value;
+      XmlConfigurationReader sr = new XmlConfigurationReader ();
+      return sr.Read (elem);
+    }
 
-		protected internal override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
-		{
-			XmlConfigurationWriter sw = new XmlConfigurationWriter ();
-			XmlDocument doc = new XmlDocument ();
-			return sw.Write (doc, data);
-		}
+    protected internal override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
+    {
+      XmlConfigurationWriter sw = new XmlConfigurationWriter ();
+      XmlDocument doc = new XmlDocument ();
+      return sw.Write (doc, data);
+    }
 
-		public override bool IsSimpleType {
-			get { return false; }
-		}
+    public override bool IsSimpleType {
+      get { return false; }
+    }
 
-		public override bool CanCreateInstance {
-			get { return true; }
-		}
-		
-		public override bool CanReuseInstance {
-			get { return false; }
-		}
-	}
+    public override bool CanCreateInstance {
+      get { return true; }
+    }
+    
+    public override bool CanReuseInstance {
+      get { return false; }
+    }
+  }
 }

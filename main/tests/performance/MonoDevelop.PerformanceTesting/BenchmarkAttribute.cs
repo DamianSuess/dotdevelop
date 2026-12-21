@@ -29,24 +29,24 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PerformanceTesting
 {
-	public class BenchmarkAttribute: PropertyAttribute
-	{
-		public BenchmarkAttribute ()
-		{
-			Properties ["Time"] = new StringBuilder ();
-		}
+  public class BenchmarkAttribute: PropertyAttribute
+  {
+    public BenchmarkAttribute ()
+    {
+      Properties ["Time"] = new StringBuilder ();
+    }
 
-		public double Tolerance {
-			get {
-				var val = Properties ["Tolerance"];
-				if (val != null)
-					return (double)val;
-				else
-					return 0;
-			}
-			set {
-				Properties ["Tolerance"] = value;
-			}
-		}
-	}
+    public double Tolerance {
+      get {
+        var val = Properties ["Tolerance"];
+        if (val != null)
+          return (double)val;
+        else
+          return 0;
+      }
+      set {
+        Properties ["Tolerance"] = value;
+      }
+    }
+  }
 }

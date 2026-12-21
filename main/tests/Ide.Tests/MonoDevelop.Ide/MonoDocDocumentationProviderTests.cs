@@ -30,23 +30,23 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide
 {
-	[TestFixture]
-	class MonoDocDocumentationProviderTests
-	{
-		/// <summary>
-		/// Information tooltips are not showing method docs, but object docs
-		/// </summary>
-		[Test]
-		public void TestBug530737 ()
-		{
-			if (Platform.IsWindows)
-				return;
-			var doc1 = MonoDocDocumentationProvider.GetDocumentation ("T:System.Console");
-			var doc2 = MonoDocDocumentationProvider.GetDocumentation ("P:System.Console.Out");
-			Assert.NotNull (doc1);
-			Assert.NotNull (doc2);
-			Assert.AreNotEqual (doc1, doc2);
-		}
-	}
+  [TestFixture]
+  class MonoDocDocumentationProviderTests
+  {
+    /// <summary>
+    /// Information tooltips are not showing method docs, but object docs
+    /// </summary>
+    [Test]
+    public void TestBug530737 ()
+    {
+      if (Platform.IsWindows)
+        return;
+      var doc1 = MonoDocDocumentationProvider.GetDocumentation ("T:System.Console");
+      var doc2 = MonoDocDocumentationProvider.GetDocumentation ("P:System.Console.Out");
+      Assert.NotNull (doc1);
+      Assert.NotNull (doc2);
+      Assert.AreNotEqual (doc1, doc2);
+    }
+  }
 }
 

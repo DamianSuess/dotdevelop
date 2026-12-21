@@ -34,71 +34,71 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Finds redundant namespace usages.
-	/// </summary>
-	[IssueDescription("Redundant name qualifier",
-	                  Description = "Removes namespace usages that are obsolete.",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
+  /// <summary>
+  /// Finds redundant namespace usages.
+  /// </summary>
+  [IssueDescription("Redundant name qualifier",
+                    Description = "Removes namespace usages that are obsolete.",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
                       AnalysisDisableKeyword = "RedundantNameQualifier")]
-	public class RedundantNameQualifierIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, this);
-		}
+  public class RedundantNameQualifierIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, this);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantNameQualifierIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx, RedundantNameQualifierIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantNameQualifierIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx, RedundantNameQualifierIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
+      {
+      }
 
-			public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
-			{
-				base.VisitMemberReferenceExpression(memberReferenceExpression);
-				HandleMemberReference(
-					memberReferenceExpression, memberReferenceExpression.Target, memberReferenceExpression.MemberNameToken, memberReferenceExpression.TypeArguments, NameLookupMode.Expression,
-					script => {
-						script.Replace(memberReferenceExpression, RefactoringAstHelper.RemoveTarget(memberReferenceExpression));
-					});
-			}
-			
-			public override void VisitMemberType(MemberType memberType)
-			{
-				base.VisitMemberType(memberType);
-				HandleMemberReference(
-					memberType, memberType.Target, memberType.MemberNameToken, memberType.TypeArguments, memberType.GetNameLookupMode(),
-					script => {
-						script.Replace(memberType, RefactoringAstHelper.RemoveTarget(memberType));
-					});
-			}
-			
-			void HandleMemberReference(AstNode wholeNode, AstNode targetNode, Identifier memberName, IEnumerable<AstType> typeArguments, NameLookupMode mode, Action<Script> action)
-			{
-				var result = ctx.Resolve(targetNode);
-				if (!(result is NamespaceResolveResult)) {
-					return;
-				}
-				var wholeResult = ctx.Resolve(wholeNode);
-				if (!(wholeResult is TypeResolveResult)) {
-					return;
-				}
+      public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
+      {
+        base.VisitMemberReferenceExpression(memberReferenceExpression);
+        HandleMemberReference(
+          memberReferenceExpression, memberReferenceExpression.Target, memberReferenceExpression.MemberNameToken, memberReferenceExpression.TypeArguments, NameLookupMode.Expression,
+          script => {
+            script.Replace(memberReferenceExpression, RefactoringAstHelper.RemoveTarget(memberReferenceExpression));
+          });
+      }
+      
+      public override void VisitMemberType(MemberType memberType)
+      {
+        base.VisitMemberType(memberType);
+        HandleMemberReference(
+          memberType, memberType.Target, memberType.MemberNameToken, memberType.TypeArguments, memberType.GetNameLookupMode(),
+          script => {
+            script.Replace(memberType, RefactoringAstHelper.RemoveTarget(memberType));
+          });
+      }
+      
+      void HandleMemberReference(AstNode wholeNode, AstNode targetNode, Identifier memberName, IEnumerable<AstType> typeArguments, NameLookupMode mode, Action<Script> action)
+      {
+        var result = ctx.Resolve(targetNode);
+        if (!(result is NamespaceResolveResult)) {
+          return;
+        }
+        var wholeResult = ctx.Resolve(wholeNode);
+        if (!(wholeResult is TypeResolveResult)) {
+          return;
+        }
 
-				var state = ctx.GetResolverStateBefore(wholeNode);
-				var resolvedTypeArguments = typeArguments.Select(ctx.ResolveType).ToList();
-				var lookupName = state.LookupSimpleNameOrTypeName(memberName.Name, resolvedTypeArguments, mode);
-				
-				if (lookupName is TypeResolveResult && !lookupName.IsError && wholeResult.Type.Equals(lookupName.Type)) {
-					AddIssue(new CodeIssue(
-						wholeNode.StartLocation, 
-						memberName.StartLocation, 
-						ctx.TranslateString("Qualifier is redundant"), 
-						ctx.TranslateString("Remove redundant qualifier"), 
-						action) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+        var state = ctx.GetResolverStateBefore(wholeNode);
+        var resolvedTypeArguments = typeArguments.Select(ctx.ResolveType).ToList();
+        var lookupName = state.LookupSimpleNameOrTypeName(memberName.Name, resolvedTypeArguments, mode);
+        
+        if (lookupName is TypeResolveResult && !lookupName.IsError && wholeResult.Type.Equals(lookupName.Type)) {
+          AddIssue(new CodeIssue(
+            wholeNode.StartLocation, 
+            memberName.StartLocation, 
+            ctx.TranslateString("Qualifier is redundant"), 
+            ctx.TranslateString("Remove redundant qualifier"), 
+            action) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }

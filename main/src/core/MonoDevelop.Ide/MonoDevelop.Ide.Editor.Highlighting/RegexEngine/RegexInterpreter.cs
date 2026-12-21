@@ -13,12 +13,12 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
 {
 
     using System;
-	using System.Text;
-	using System.Collections;
+  using System.Text;
+  using System.Collections;
     using System.Diagnostics;
     using System.Globalization;
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexInterpreter : RegexRunner {
         internal int runoperator;
         internal int [] runcodes;
@@ -1087,7 +1087,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
                         }
 
                     default:
-					throw new NotImplementedException();
+          throw new NotImplementedException();
                 }
 
                 BreakBackward: 

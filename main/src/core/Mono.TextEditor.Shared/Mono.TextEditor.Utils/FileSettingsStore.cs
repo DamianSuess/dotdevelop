@@ -28,47 +28,47 @@ using System.Collections.Generic;
 
 namespace Mono.TextEditor.Utils
 {
-	static class FileSettingsStore
-	{
-		
-		internal class Settings
-		{
-			public int CaretOffset { get; set; }
+  static class FileSettingsStore
+  {
+    
+    internal class Settings
+    {
+      public int CaretOffset { get; set; }
 
-			public double vAdjustment { get; set; }
+      public double vAdjustment { get; set; }
 
-			public double hAdjustment { get; set; }
+      public double hAdjustment { get; set; }
 
-			public Dictionary<int, bool> FoldingStates = new Dictionary<int, bool> ();
+      public Dictionary<int, bool> FoldingStates = new Dictionary<int, bool> ();
 
-			public override string ToString ()
-			{
-				return string.Format ("[Settings: CaretOffset={0}, vAdjustment={1}, hAdjustment={2}]", CaretOffset, vAdjustment, hAdjustment);
-			}
-		}
+      public override string ToString ()
+      {
+        return string.Format ("[Settings: CaretOffset={0}, vAdjustment={1}, hAdjustment={2}]", CaretOffset, vAdjustment, hAdjustment);
+      }
+    }
 
-		static Dictionary<string, Settings> settingStore = new Dictionary<string, Settings> ();
+    static Dictionary<string, Settings> settingStore = new Dictionary<string, Settings> ();
 
-		public static bool TryGetValue (string contentName, out Settings settings)
-		{
-			if (contentName == null)
-				throw new ArgumentNullException ("contentName");
-			return settingStore.TryGetValue (contentName, out settings);
-		}
+    public static bool TryGetValue (string contentName, out Settings settings)
+    {
+      if (contentName == null)
+        throw new ArgumentNullException ("contentName");
+      return settingStore.TryGetValue (contentName, out settings);
+    }
 
-		public static void Store (string contentName, Settings settings)
-		{
-			if (contentName == null)
-				throw new ArgumentNullException ("contentName");
-			if (settings == null)
-				throw new ArgumentNullException ("settings");
-			settingStore [contentName] = settings;
-		}
+    public static void Store (string contentName, Settings settings)
+    {
+      if (contentName == null)
+        throw new ArgumentNullException ("contentName");
+      if (settings == null)
+        throw new ArgumentNullException ("settings");
+      settingStore [contentName] = settings;
+    }
 
-		public static void Remove (string fileName)
-		{
-			settingStore.Remove (fileName);
-		}
-	}
+    public static void Remove (string fileName)
+    {
+      settingStore.Remove (fileName);
+    }
+  }
 }
 

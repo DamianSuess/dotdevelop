@@ -35,52 +35,52 @@ using MonoDevelop.Core.ProgressMonitoring;
 
 namespace MonoDevelop.Core
 {
-	public delegate void MonitorHandler (ProgressMonitor monitor);
-	
-	public interface IProgressMonitorFactory
-	{
-		ProgressMonitor CreateProgressMonitor ();
-	}
+  public delegate void MonitorHandler (ProgressMonitor monitor);
+  
+  public interface IProgressMonitorFactory
+  {
+    ProgressMonitor CreateProgressMonitor ();
+  }
 
-	public class AsyncOperation
-	{
-		public static AsyncOperation CompleteOperation = new AsyncOperation (Task.CompletedTask, null);
+  public class AsyncOperation
+  {
+    public static AsyncOperation CompleteOperation = new AsyncOperation (Task.CompletedTask, null);
 
-		protected AsyncOperation ()
-		{
-			Task = Task.CompletedTask;
-			CancellationTokenSource = new CancellationTokenSource ();
-		}
+    protected AsyncOperation ()
+    {
+      Task = Task.CompletedTask;
+      CancellationTokenSource = new CancellationTokenSource ();
+    }
 
-		public AsyncOperation (Task task, CancellationTokenSource cancellationTokenSource)
-		{
-			Task = task;
-			this.CancellationTokenSource = cancellationTokenSource ?? new CancellationTokenSource ();
-		}
+    public AsyncOperation (Task task, CancellationTokenSource cancellationTokenSource)
+    {
+      Task = task;
+      this.CancellationTokenSource = cancellationTokenSource ?? new CancellationTokenSource ();
+    }
 
-		public Task Task { get; protected set; }
+    public Task Task { get; protected set; }
 
-		protected CancellationTokenSource CancellationTokenSource { get; set; }
+    protected CancellationTokenSource CancellationTokenSource { get; set; }
 
-		public bool IsCompleted {
-			get { return Task.IsCompleted; }
-		}
+    public bool IsCompleted {
+      get { return Task.IsCompleted; }
+    }
 
-		public void Cancel ()
-		{
-			if (CancellationTokenSource != null)
-				CancellationTokenSource.Cancel ();
-		}
-	}
+    public void Cancel ()
+    {
+      if (CancellationTokenSource != null)
+        CancellationTokenSource.Cancel ();
+    }
+  }
 
-	public class AsyncOperation<T>: AsyncOperation
-	{
-		public AsyncOperation (Task<T> task, CancellationTokenSource cancellationTokenSource): base (task, cancellationTokenSource)
-		{
-		}
+  public class AsyncOperation<T>: AsyncOperation
+  {
+    public AsyncOperation (Task<T> task, CancellationTokenSource cancellationTokenSource): base (task, cancellationTokenSource)
+    {
+    }
 
-		public new Task<T> Task {
-			get { return (Task<T>) base.Task; }
-		}
-	}
+    public new Task<T> Task {
+      get { return (Task<T>) base.Task; }
+    }
+  }
 }

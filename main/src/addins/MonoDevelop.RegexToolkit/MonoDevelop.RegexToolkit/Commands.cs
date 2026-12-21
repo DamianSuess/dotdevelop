@@ -39,73 +39,73 @@ using System.Threading;
 
 namespace MonoDevelop.RegexToolkit
 {
-	enum Commands
-	{
-		ShowRegexToolkit
-	}
-	
-	class RegexToolkitController : DocumentController
-	{
-		RegexToolkitWidget regexToolkit;
+  enum Commands
+  {
+    ShowRegexToolkit
+  }
+  
+  class RegexToolkitController : DocumentController
+  {
+    RegexToolkitWidget regexToolkit;
 
-		public RegexToolkitWidget RegexToolkit {
-			get {
-				if (regexToolkit == null)
-					regexToolkit = new RegexToolkitWidget ();
-				return regexToolkit;
-			}
-		}
+    public RegexToolkitWidget RegexToolkit {
+      get {
+        if (regexToolkit == null)
+          regexToolkit = new RegexToolkitWidget ();
+        return regexToolkit;
+      }
+    }
 
-		public RegexToolkitController ()
-		{
-			DocumentTitle = GettextCatalog.GetString ("Regex Toolkit");
-		}
+    public RegexToolkitController ()
+    {
+      DocumentTitle = GettextCatalog.GetString ("Regex Toolkit");
+    }
 
-		protected override Task<DocumentView> OnInitializeView ()
-		{
-			var container = new DocumentViewContainer ();
-			container.SupportedModes = DocumentViewContainerMode.Tabs;
+    protected override Task<DocumentView> OnInitializeView ()
+    {
+      var container = new DocumentViewContainer ();
+      container.SupportedModes = DocumentViewContainerMode.Tabs;
 
-			var regexView = new DocumentViewContent (() => RegexToolkit);
-			regexView.Title = GettextCatalog.GetString ("Regex Toolkit");
+      var regexView = new DocumentViewContent (() => RegexToolkit);
+      regexView.Title = GettextCatalog.GetString ("Regex Toolkit");
 
-			var elementHelpView = new DocumentViewContent (() => new ElementHelpWidget (regexView, RegexToolkit));
-			elementHelpView.Title = GettextCatalog.GetString ("Elements");
+      var elementHelpView = new DocumentViewContent (() => new ElementHelpWidget (regexView, RegexToolkit));
+      elementHelpView.Title = GettextCatalog.GetString ("Elements");
 
-			container.Views.Add (regexView);
-			container.Views.Add (elementHelpView);
-			return Task.FromResult<DocumentView> (container);
-		}
+      container.Views.Add (regexView);
+      container.Views.Add (elementHelpView);
+      return Task.FromResult<DocumentView> (container);
+    }
 
-		protected override bool ControllerIsViewOnly => true;
-	}
-	
-	class ShowRegexToolkitHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			OpenToolkit ();
-		}
+    protected override bool ControllerIsViewOnly => true;
+  }
+  
+  class ShowRegexToolkitHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      OpenToolkit ();
+    }
 
-		public static async Task<RegexToolkitWidget> RunRegexWindow ()
-		{
-			var document = await OpenToolkit ();
-			var controller = document.GetContent<RegexToolkitController> ();
-			return controller.RegexToolkit;
-		}
+    public static async Task<RegexToolkitWidget> RunRegexWindow ()
+    {
+      var document = await OpenToolkit ();
+      var controller = document.GetContent<RegexToolkitController> ();
+      return controller.RegexToolkit;
+    }
 
-		public static async Task<Document> OpenToolkit ()
-		{
-			foreach (var document in IdeApp.Workbench.Documents) {
-				var controller = document.GetContent<RegexToolkitController> ();
-				if (controller != null) {
-					document.Select ();
-					return document;
-				}
-			}
-			return await IdeApp.Workbench.OpenDocument (new RegexToolkitController (), true);
-		}
-	}
-	
-	
+    public static async Task<Document> OpenToolkit ()
+    {
+      foreach (var document in IdeApp.Workbench.Documents) {
+        var controller = document.GetContent<RegexToolkitController> ();
+        if (controller != null) {
+          document.Select ();
+          return document;
+        }
+      }
+      return await IdeApp.Workbench.OpenDocument (new RegexToolkitController (), true);
+    }
+  }
+  
+  
 }

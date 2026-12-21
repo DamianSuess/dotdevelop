@@ -27,27 +27,27 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Old editor")]
-	public class LineEventArgs : System.EventArgs
-	{
-		public readonly static LineEventArgs AllLines = new LineEventArgs ();
+  [Obsolete ("Old editor")]
+  public class LineEventArgs : System.EventArgs
+  {
+    public readonly static LineEventArgs AllLines = new LineEventArgs ();
 
-		readonly IDocumentLine line;
+    readonly IDocumentLine line;
 
-		public IDocumentLine Line {
-			get {
-				return line;
-			}
-		}
+    public IDocumentLine Line {
+      get {
+        return line;
+      }
+    }
 
-		LineEventArgs () 
-		{
-		}
+    LineEventArgs () 
+    {
+    }
 
-		public LineEventArgs (IDocumentLine line)
-		{
-			this.line = line ?? throw new ArgumentNullException (nameof (line));
-		}
-	}
+    public LineEventArgs (IDocumentLine line)
+    {
+      this.line = line ?? throw new ArgumentNullException (nameof (line));
+    }
+  }
 }
 

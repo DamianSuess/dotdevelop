@@ -28,91 +28,91 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class CalendarBackend: WidgetBackend, ICalendarBackend
-	{
-		public override void Initialize ()
-		{
-			Widget = new Gtk.Calendar ();
-			Widget.DaySelected += CheckBetweenMinMax;
-			Widget.Show ();
-		}
+  public class CalendarBackend: WidgetBackend, ICalendarBackend
+  {
+    public override void Initialize ()
+    {
+      Widget = new Gtk.Calendar ();
+      Widget.DaySelected += CheckBetweenMinMax;
+      Widget.Show ();
+    }
 
-		void CheckBetweenMinMax (object sender, EventArgs e)
-		{
-			if (Date < MinimumDate)
-				Date = MinimumDate;
-			if (Date > MaximumDate)
-				Date = MaximumDate;
-		}
+    void CheckBetweenMinMax (object sender, EventArgs e)
+    {
+      if (Date < MinimumDate)
+        Date = MinimumDate;
+      if (Date > MaximumDate)
+        Date = MaximumDate;
+    }
 
-		protected new Gtk.Calendar Widget {
-			get { return (Gtk.Calendar)base.Widget; }
-			set { base.Widget = value; }
-		}
+    protected new Gtk.Calendar Widget {
+      get { return (Gtk.Calendar)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		protected new ICalendarEventSink EventSink {
-			get { return (ICalendarEventSink)base.EventSink; }
-		}
+    protected new ICalendarEventSink EventSink {
+      get { return (ICalendarEventSink)base.EventSink; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is CalendarEvent) {
-				if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
-					Widget.DaySelected += HandleValueChanged;
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is CalendarEvent) {
+        if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
+          Widget.DaySelected += HandleValueChanged;
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is CalendarEvent) {
-				if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
-					Widget.DaySelected -= HandleValueChanged;
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is CalendarEvent) {
+        if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
+          Widget.DaySelected -= HandleValueChanged;
+      }
+    }
 
-		public DateTime Date {
-			get {
-				return Widget.Date;
-			}
-			set {
-				Widget.Date = value;
-			}
-		}
+    public DateTime Date {
+      get {
+        return Widget.Date;
+      }
+      set {
+        Widget.Date = value;
+      }
+    }
 
-		DateTime minimumDate;
+    DateTime minimumDate;
 
-		public DateTime MinimumDate {
-			get {
-				return minimumDate;
-			}
-			set {
-				if (Widget.Date < value) {
-					Widget.Date = value;
-				}
-				minimumDate = value;
-			}
-		}
+    public DateTime MinimumDate {
+      get {
+        return minimumDate;
+      }
+      set {
+        if (Widget.Date < value) {
+          Widget.Date = value;
+        }
+        minimumDate = value;
+      }
+    }
 
-		DateTime maximumDate;
+    DateTime maximumDate;
 
-		public DateTime MaximumDate {
-			get {
-				return maximumDate;
-			}
-			set {
-				if (Widget.Date > value) {
-					Widget.Date = value;
-				}
-				maximumDate = value;
-			}
-		}
+    public DateTime MaximumDate {
+      get {
+        return maximumDate;
+      }
+      set {
+        if (Widget.Date > value) {
+          Widget.Date = value;
+        }
+        maximumDate = value;
+      }
+    }
 
-		void HandleValueChanged (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnValueChanged);
-		}
-	}
+    void HandleValueChanged (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnValueChanged);
+    }
+  }
 }
 

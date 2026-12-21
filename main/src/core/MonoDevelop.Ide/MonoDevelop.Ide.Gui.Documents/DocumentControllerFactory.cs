@@ -31,39 +31,39 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// Controller factories are in charge of creating controllers
-	/// </summary>
-	public abstract class DocumentControllerFactory
-	{
-		internal protected ServiceProvider ServiceProvider { get; set; }
+  /// <summary>
+  /// Controller factories are in charge of creating controllers
+  /// </summary>
+  public abstract class DocumentControllerFactory
+  {
+    internal protected ServiceProvider ServiceProvider { get; set; }
 
-		/// <summary>
-		/// Unique identifier of the controller factory.
-		/// </summary>
-		public virtual string Id => GetType ().FullName;
+    /// <summary>
+    /// Unique identifier of the controller factory.
+    /// </summary>
+    public virtual string Id => GetType ().FullName;
 
-		/// <summary>
-		/// Checks if this factory can create a controller for the provided file, and returns the kind of
-		/// controller it can create.
-		/// </summary>
-		protected virtual IEnumerable<DocumentControllerDescription> GetSupportedControllers (ModelDescriptor modelDescriptor)
-		{
-			throw new NotImplementedException ();
-		}
+    /// <summary>
+    /// Checks if this factory can create a controller for the provided file, and returns the kind of
+    /// controller it can create.
+    /// </summary>
+    protected virtual IEnumerable<DocumentControllerDescription> GetSupportedControllers (ModelDescriptor modelDescriptor)
+    {
+      throw new NotImplementedException ();
+    }
 
-		/// <summary>
-		/// Checks if this factory can create a controller for the provided file, and returns the kind of
-		/// controller it can create.
-		/// </summary>
-		public virtual Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (ModelDescriptor modelDescriptor)
-		{
-			return Task.FromResult (GetSupportedControllers (modelDescriptor));
-		}
+    /// <summary>
+    /// Checks if this factory can create a controller for the provided file, and returns the kind of
+    /// controller it can create.
+    /// </summary>
+    public virtual Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (ModelDescriptor modelDescriptor)
+    {
+      return Task.FromResult (GetSupportedControllers (modelDescriptor));
+    }
 
-		/// <summary>
-		/// Creates a controller for editing the provided file
-		/// </summary>
-		public abstract Task<DocumentController> CreateController (ModelDescriptor modelDescriptor, DocumentControllerDescription controllerDescription);
-	}
+    /// <summary>
+    /// Creates a controller for editing the provided file
+    /// </summary>
+    public abstract Task<DocumentController> CreateController (ModelDescriptor modelDescriptor, DocumentControllerDescription controllerDescription);
+  }
 }

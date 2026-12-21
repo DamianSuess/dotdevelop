@@ -31,48 +31,48 @@ using System.Net.Configuration;
 
 namespace MonoDevelop.CSharp.Navigation
 {
-	internal static class Counters
-	{
-		public static TimerCounter<NavigationMetadata> NavigateTo = InstrumentationService.CreateTimerCounter<NavigationMetadata> ("Navigate to", "Code Navigation", id: "CodeNavigation.NavigateTo");
+  internal static class Counters
+  {
+    public static TimerCounter<NavigationMetadata> NavigateTo = InstrumentationService.CreateTimerCounter<NavigationMetadata> ("Navigate to", "Code Navigation", id: "CodeNavigation.NavigateTo");
 
-		public static NavigationMetadata CreateNavigateToMetadata (string navigationType)
-		{
-			var metadata = new NavigationMetadata (navigationType);
-			metadata.SetResult (false);
-			return metadata;
-		}
+    public static NavigationMetadata CreateNavigateToMetadata (string navigationType)
+    {
+      var metadata = new NavigationMetadata (navigationType);
+      metadata.SetResult (false);
+      return metadata;
+    }
 
-		public class NavigationMetadata: CounterMetadata
-		{
-			public NavigationMetadata ()
-			{
-			}
+    public class NavigationMetadata: CounterMetadata
+    {
+      public NavigationMetadata ()
+      {
+      }
 
-			public NavigationMetadata (string type)
-			{
-				Type = type;
-				SetFailure ();// Will be updated when navigation finishes.
-			}
+      public NavigationMetadata (string type)
+      {
+        Type = type;
+        SetFailure ();// Will be updated when navigation finishes.
+      }
 
-			public string Type {
-				get => ContainsProperty () ? GetProperty<string> () : null;
-				set => SetProperty (value);
-			}
+      public string Type {
+        get => ContainsProperty () ? GetProperty<string> () : null;
+        set => SetProperty (value);
+      }
 
-			public void SetResult (bool result)
-			{
-				if (result) {
-					SetSuccess ();
-				} else {
-					SetFailure ();
-				}
-			}
+      public void SetResult (bool result)
+      {
+        if (result) {
+          SetSuccess ();
+        } else {
+          SetFailure ();
+        }
+      }
 
-			public void UpdateUserCancellation (CancellationToken cancellationToken)
-			{
-				if (cancellationToken.IsCancellationRequested)
-					SetUserCancel ();
-			}
-		}
-	}
+      public void UpdateUserCancellation (CancellationToken cancellationToken)
+      {
+        if (cancellationToken.IsCancellationRequested)
+          SetUserCancel ();
+      }
+    }
+  }
 }

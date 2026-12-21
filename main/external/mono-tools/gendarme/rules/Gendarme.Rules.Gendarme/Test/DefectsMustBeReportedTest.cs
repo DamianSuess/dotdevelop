@@ -2,7 +2,7 @@
 // Tests.Rules.Gendarme.DefectsMustBeReportedTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -38,58 +38,58 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Gendarme {
 
-	[TestFixture]
-	public class DefectsMustBeReportedTest : TypeRuleTestFixture<DefectsMustBeReportedRule> {
+  [TestFixture]
+  public class DefectsMustBeReportedTest : TypeRuleTestFixture<DefectsMustBeReportedRule> {
 
-		class GoodRule : Rule {
-			public void Test ()
-			{
-				Runner.Report (null, Severity.Critical, Confidence.Total);
-			}
-		}
+    class GoodRule : Rule {
+      public void Test ()
+      {
+        Runner.Report (null, Severity.Critical, Confidence.Total);
+      }
+    }
 
-		class GoodRuleTwoMethods : Rule {
-			public void Test ()
-			{
-			}
+    class GoodRuleTwoMethods : Rule {
+      public void Test ()
+      {
+      }
 
-			private void Report ()
-			{
-				Runner.Report (null, Severity.Audit, Confidence.Low);
-			}
-		}
+      private void Report ()
+      {
+        Runner.Report (null, Severity.Audit, Confidence.Low);
+      }
+    }
 
-		class BadRule : Rule, ITypeRule {
-			public RuleResult CheckType (TypeDefinition type)
-			{
-				return RuleResult.Failure;
-			}
-		}
+    class BadRule : Rule, ITypeRule {
+      public RuleResult CheckType (TypeDefinition type)
+      {
+        return RuleResult.Failure;
+      }
+    }
 
-		abstract class DoesNotApplyAbstract : Rule {
-			public void Test ()
-			{
-			}
-		}
+    abstract class DoesNotApplyAbstract : Rule {
+      public void Test ()
+      {
+      }
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply<DoesNotApplyAbstract> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply<DoesNotApplyAbstract> ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodRule> ();
-			AssertRuleSuccess<GoodRuleTwoMethods> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodRule> ();
+      AssertRuleSuccess<GoodRuleTwoMethods> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadRule> ();
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadRule> ();
+    }
+  }
 }

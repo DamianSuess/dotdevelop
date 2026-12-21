@@ -29,190 +29,190 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	/// <summary>
-	/// Enum that describes the type of an error.
-	/// </summary>
-	[Obsolete("Use Visual Studio Editor APIs")]
-	public enum ErrorType
-	{
-		Unknown,
-		Error,
-		Warning
-	}
+  /// <summary>
+  /// Enum that describes the type of an error.
+  /// </summary>
+  [Obsolete("Use Visual Studio Editor APIs")]
+  public enum ErrorType
+  {
+    Unknown,
+    Error,
+    Warning
+  }
 
-	/// <summary>
-	/// Descibes an error during parsing.
-	/// </summary>
-	[Serializable]
-	[Obsolete("Use Visual Studio Editor APIs")]
-	public class Error
-	{
-		readonly ErrorType errorType;
-		readonly string message;
-		readonly DocumentRegion region;
+  /// <summary>
+  /// Descibes an error during parsing.
+  /// </summary>
+  [Serializable]
+  [Obsolete("Use Visual Studio Editor APIs")]
+  public class Error
+  {
+    readonly ErrorType errorType;
+    readonly string message;
+    readonly DocumentRegion region;
 
-		/// <summary>
-		/// The type of the error.
-		/// </summary>
-		public ErrorType ErrorType { get { return errorType; } }
+    /// <summary>
+    /// The type of the error.
+    /// </summary>
+    public ErrorType ErrorType { get { return errorType; } }
 
-		/// <summary>
-		/// The error description.
-		/// </summary>
-		public string Message { get { return message; } }
+    /// <summary>
+    /// The error description.
+    /// </summary>
+    public string Message { get { return message; } }
 
-		/// <summary>
-		/// The id of the error.
-		/// </summary>
-		public string Id { get; private set; }
+    /// <summary>
+    /// The id of the error.
+    /// </summary>
+    public string Id { get; private set; }
 
-		/// <summary>
-		/// The region of the error.
-		/// </summary>
-		public DocumentRegion Region { get { return region; } }
+    /// <summary>
+    /// The region of the error.
+    /// </summary>
+    public DocumentRegion Region { get { return region; } }
 
-		/// <summary>
-		/// Gets or sets the tag.
-		/// </summary>
-		public object Tag { get; set; }
+    /// <summary>
+    /// Gets or sets the tag.
+    /// </summary>
+    public object Tag { get; set; }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		/// <param name='region'>
-		/// The region of the error.
-		/// </param>
-		public Error (ErrorType errorType, string message, DocumentRegion region)
-		{
-			this.errorType = errorType;
-			this.message = message;
-			this.region = region;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    /// <param name='region'>
+    /// The region of the error.
+    /// </param>
+    public Error (ErrorType errorType, string message, DocumentRegion region)
+    {
+      this.errorType = errorType;
+      this.message = message;
+      this.region = region;
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		/// <param name='location'>
-		/// The location of the error.
-		/// </param>
-		public Error (ErrorType errorType, string message, DocumentLocation location)
-		{
-			this.errorType = errorType;
-			this.message = message;
-			this.region = new DocumentRegion (location, location);
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    /// <param name='location'>
+    /// The location of the error.
+    /// </param>
+    public Error (ErrorType errorType, string message, DocumentLocation location)
+    {
+      this.errorType = errorType;
+      this.message = message;
+      this.region = new DocumentRegion (location, location);
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		public Error (ErrorType errorType, string message, int line, int column) : this (errorType, message, new DocumentLocation (line, column)) 
-		{
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    public Error (ErrorType errorType, string message, int line, int column) : this (errorType, message, new DocumentLocation (line, column)) 
+    {
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		public Error (ErrorType errorType, string message)
-		{
-			this.errorType = errorType;
-			this.message = message;
-			this.region = DocumentRegion.Empty;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    public Error (ErrorType errorType, string message)
+    {
+      this.errorType = errorType;
+      this.message = message;
+      this.region = DocumentRegion.Empty;
+    }
 
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		/// <param name='region'>
-		/// The region of the error.
-		/// </param>
-		public Error (ErrorType errorType, string id, string message, DocumentRegion region)
-		{
-			this.errorType = errorType;
-			this.Id = id;
-			this.message = message;
-			this.region = region;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    /// <param name='region'>
+    /// The region of the error.
+    /// </param>
+    public Error (ErrorType errorType, string id, string message, DocumentRegion region)
+    {
+      this.errorType = errorType;
+      this.Id = id;
+      this.message = message;
+      this.region = region;
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		/// <param name='location'>
-		/// The location of the error.
-		/// </param>
-		public Error (ErrorType errorType, string id, string message, DocumentLocation location)
-		{
-			this.errorType = errorType;
-			this.Id = id;
-			this.message = message;
-			this.region = new DocumentRegion (location, location);
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    /// <param name='location'>
+    /// The location of the error.
+    /// </param>
+    public Error (ErrorType errorType, string id, string message, DocumentLocation location)
+    {
+      this.errorType = errorType;
+      this.Id = id;
+      this.message = message;
+      this.region = new DocumentRegion (location, location);
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		public Error (ErrorType errorType, string id, string message, int line, int column) : this (errorType, id, message, new DocumentLocation (line, column)) 
-		{
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    public Error (ErrorType errorType, string id, string message, int line, int column) : this (errorType, id, message, new DocumentLocation (line, column)) 
+    {
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
-		/// </summary>
-		/// <param name='errorType'>
-		/// The error type.
-		/// </param>
-		/// <param name='message'>
-		/// The description of the error.
-		/// </param>
-		public Error (ErrorType errorType, string id, string message)
-		{
-			this.errorType = errorType;
-			this.Id = id;
-			this.message = message;
-			this.region = DocumentRegion.Empty;
-		}
-	}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ICSharpCode.NRefactory.TypeSystem.Error"/> class.
+    /// </summary>
+    /// <param name='errorType'>
+    /// The error type.
+    /// </param>
+    /// <param name='message'>
+    /// The description of the error.
+    /// </param>
+    public Error (ErrorType errorType, string id, string message)
+    {
+      this.errorType = errorType;
+      this.Id = id;
+      this.message = message;
+      this.region = DocumentRegion.Empty;
+    }
+  }
 }
 

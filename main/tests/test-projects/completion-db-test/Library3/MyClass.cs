@@ -30,10 +30,10 @@ namespace Library3
 {
 
 
-	public class Lib3Class
-	{
-		public Lib3Class ()
-		{
-		}
-	}
+  public class Lib3Class
+  {
+    public Lib3Class ()
+    {
+    }
+  }
 }

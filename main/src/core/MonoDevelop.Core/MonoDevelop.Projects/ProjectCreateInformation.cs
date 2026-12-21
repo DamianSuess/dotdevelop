@@ -31,62 +31,62 @@ using MonoDevelop.Core.StringParsing;
 
 namespace MonoDevelop.Projects
 {
-	public class ProjectCreateInformation
-	{
-		string projectName;
-		string solutionName;
-		FilePath solutionPath;
-		FilePath projectBasePath;
+  public class ProjectCreateInformation
+  {
+    string projectName;
+    string solutionName;
+    FilePath solutionPath;
+    FilePath projectBasePath;
 
-		public string ProjectName {
-			get { return projectName; }
-			set { projectName = value; }
-		}
+    public string ProjectName {
+      get { return projectName; }
+      set { projectName = value; }
+    }
 
-		public string SolutionName {
-			get { return solutionName; }
-			set { solutionName = value; }
-		}
+    public string SolutionName {
+      get { return solutionName; }
+      set { solutionName = value; }
+    }
 
-		public FilePath BinPath {
-			get { return projectBasePath.Combine ("bin"); }
-		}
+    public FilePath BinPath {
+      get { return projectBasePath.Combine ("bin"); }
+    }
 
-		public FilePath SolutionPath {
-			get { return solutionPath; }
-			set { solutionPath = value; }
-		}
+    public FilePath SolutionPath {
+      get { return solutionPath; }
+      set { solutionPath = value; }
+    }
 
-		public FilePath ProjectBasePath {
-			get { return projectBasePath; }
-			set { projectBasePath = value; }
-		}
-		
-		public SolutionFolder ParentFolder { get; set; }
-		
-		public ConfigurationSelector ActiveConfiguration { get; set; }
+    public FilePath ProjectBasePath {
+      get { return projectBasePath; }
+      set { projectBasePath = value; }
+    }
+    
+    public SolutionFolder ParentFolder { get; set; }
+    
+    public ConfigurationSelector ActiveConfiguration { get; set; }
 
-		public ProjectCreateParameters Parameters { get; set; }
+    public ProjectCreateParameters Parameters { get; set; }
 
-		public ProjectCreateInformation ()
-		{
-			Parameters = new ProjectCreateParameters ();
-		}
+    public ProjectCreateInformation ()
+    {
+      Parameters = new ProjectCreateParameters ();
+    }
 
-		public ProjectCreateInformation (ProjectCreateInformation projectCreateInformation)
-		{
-			projectName = projectCreateInformation.ProjectName;
-			solutionName = projectCreateInformation.SolutionName;
-			solutionPath = projectCreateInformation.SolutionPath;
-			projectBasePath = projectCreateInformation.ProjectBasePath;
-			ParentFolder = projectCreateInformation.ParentFolder;
-			ActiveConfiguration = projectCreateInformation.ActiveConfiguration;
-			Parameters = projectCreateInformation.Parameters;
-		}
+    public ProjectCreateInformation (ProjectCreateInformation projectCreateInformation)
+    {
+      projectName = projectCreateInformation.ProjectName;
+      solutionName = projectCreateInformation.SolutionName;
+      solutionPath = projectCreateInformation.SolutionPath;
+      projectBasePath = projectCreateInformation.ProjectBasePath;
+      ParentFolder = projectCreateInformation.ParentFolder;
+      ActiveConfiguration = projectCreateInformation.ActiveConfiguration;
+      Parameters = projectCreateInformation.Parameters;
+    }
 
-		/// <summary>
-		/// A callback that will be invoked to initialize the project
-		/// </summary>
-		public Action<SolutionItem> TemplateInitializationCallback { get; set; }
-	}
+    /// <summary>
+    /// A callback that will be invoked to initialize the project
+    /// </summary>
+    public Action<SolutionItem> TemplateInitializationCallback { get; set; }
+  }
 }

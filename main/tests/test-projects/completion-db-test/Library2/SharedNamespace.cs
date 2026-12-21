@@ -29,22 +29,22 @@ using System;
 
 namespace SharedNamespace1
 {
-	public class E
-	{
-	}
+  public class E
+  {
+  }
 
-	public class F
-	{
-	}
+  public class F
+  {
+  }
 }
 
 namespace SharedNamespace2
 {
-	public class G
-	{
-	}
+  public class G
+  {
+  }
 
-	public class H
-	{
-	}
+  public class H
+  {
+  }
 }

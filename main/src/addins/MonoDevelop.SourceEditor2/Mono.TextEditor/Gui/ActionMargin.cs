@@ -31,108 +31,108 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
 {
-	class ActionMargin : Margin
-	{
-		readonly MonoTextEditor editor;
+  class ActionMargin : Margin
+  {
+    readonly MonoTextEditor editor;
 
-		double marginWidth;
-		public override double Width {
-			get {
-				return marginWidth;
-			}
-		}
+    double marginWidth;
+    public override double Width {
+      get {
+        return marginWidth;
+      }
+    }
 
-		public ActionMargin (MonoTextEditor editor)
-		{
-			if (editor == null)
-				throw new ArgumentNullException (nameof(editor));
-			this.editor = editor;
-			marginWidth = 20;
-			IsVisible = false;
-			this.editor.Caret.PositionChanged += HandlePositionChanged; ;
-		}
+    public ActionMargin (MonoTextEditor editor)
+    {
+      if (editor == null)
+        throw new ArgumentNullException (nameof(editor));
+      this.editor = editor;
+      marginWidth = 20;
+      IsVisible = false;
+      this.editor.Caret.PositionChanged += HandlePositionChanged; ;
+    }
 
-		public override void Dispose ()
-		{
-			editor.Caret.PositionChanged -= HandlePositionChanged; ;
-			base.Dispose ();
-		}
+    public override void Dispose ()
+    {
+      editor.Caret.PositionChanged -= HandlePositionChanged; ;
+      base.Dispose ();
+    }
 
-		void HandlePositionChanged (object sender, DocumentLocationEventArgs e)
-		{
-			if (e.Location.Line == editor.Caret.Line)
-				return;
-			editor.RedrawMarginLine (this, e.Location.Line);
-			editor.RedrawMarginLine (this, editor.Caret.Line);
-		}
+    void HandlePositionChanged (object sender, DocumentLocationEventArgs e)
+    {
+      if (e.Location.Line == editor.Caret.Line)
+        return;
+      editor.RedrawMarginLine (this, e.Location.Line);
+      editor.RedrawMarginLine (this, editor.Caret.Line);
+    }
 
-		void DrawMarginBackground (Cairo.Context cr, int line, double x, double y, double lineHeight)
-		{
-			if (editor.Caret.Line == line) {
-				editor.TextViewMargin.DrawCaretLineMarker (cr, x, y, Width, lineHeight);
-				return;
-			}
-			cr.Rectangle (x, y, Width, lineHeight);
+    void DrawMarginBackground (Cairo.Context cr, int line, double x, double y, double lineHeight)
+    {
+      if (editor.Caret.Line == line) {
+        editor.TextViewMargin.DrawCaretLineMarker (cr, x, y, Width, lineHeight);
+        return;
+      }
+      cr.Rectangle (x, y, Width, lineHeight);
 
-			cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground));
-			cr.Fill ();
-		}
+      cr.SetSourceColor (SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.LineNumbersBackground));
+      cr.Fill ();
+    }
 
-		internal protected override void Draw (Cairo.Context cr, Cairo.Rectangle area, DocumentLine lineSegment, int line, double x, double y, double lineHeight)
-		{
-			var marker = lineSegment != null ? (MarginMarker)editor.Document.GetMarkers (lineSegment).FirstOrDefault (m => m is MarginMarker && ((MarginMarker)m).CanDraw (this)) : null;
-			bool drawBackground = true;
-			if (marker != null && marker.CanDrawBackground (this))
-				drawBackground = !marker.DrawBackground (editor, cr, new MarginDrawMetrics (this, area, lineSegment, line, x, y, lineHeight));
+    internal protected override void Draw (Cairo.Context cr, Cairo.Rectangle area, DocumentLine lineSegment, int line, double x, double y, double lineHeight)
+    {
+      var marker = lineSegment != null ? (MarginMarker)editor.Document.GetMarkers (lineSegment).FirstOrDefault (m => m is MarginMarker && ((MarginMarker)m).CanDraw (this)) : null;
+      bool drawBackground = true;
+      if (marker != null && marker.CanDrawBackground (this))
+        drawBackground = !marker.DrawBackground (editor, cr, new MarginDrawMetrics (this, area, lineSegment, line, x, y, lineHeight));
 
-			if (drawBackground) 
-				DrawMarginBackground (cr, line, x, y, lineHeight);
+      if (drawBackground) 
+        DrawMarginBackground (cr, line, x, y, lineHeight);
 
-			if (marker != null && marker.CanDrawForeground (this))
-				marker.DrawForeground (editor, cr, new MarginDrawMetrics (this, area, lineSegment, line, x, y, lineHeight));
-		}
+      if (marker != null && marker.CanDrawForeground (this))
+        marker.DrawForeground (editor, cr, new MarginDrawMetrics (this, area, lineSegment, line, x, y, lineHeight));
+    }
 
-		internal protected override void MousePressed (MarginMouseEventArgs args)
-		{
-			base.MousePressed (args);
+    internal protected override void MousePressed (MarginMouseEventArgs args)
+    {
+      base.MousePressed (args);
 
-			DocumentLine lineSegment = args.LineSegment;
-			if (lineSegment != null) {
-				foreach (TextLineMarker marker in editor.Document.GetMarkers (lineSegment)) {
-					var marginMarker = marker as MarginMarker;
-					if (marginMarker != null) 
-						marginMarker.InformMousePress (editor, this, args);
-				}
-			}
-		}
+      DocumentLine lineSegment = args.LineSegment;
+      if (lineSegment != null) {
+        foreach (TextLineMarker marker in editor.Document.GetMarkers (lineSegment)) {
+          var marginMarker = marker as MarginMarker;
+          if (marginMarker != null) 
+            marginMarker.InformMousePress (editor, this, args);
+        }
+      }
+    }
 
-		internal protected override void MouseReleased (MarginMouseEventArgs args)
-		{
-			base.MouseReleased (args);
+    internal protected override void MouseReleased (MarginMouseEventArgs args)
+    {
+      base.MouseReleased (args);
 
-			DocumentLine lineSegment = args.LineSegment;
-			if (lineSegment != null) {
-				foreach (TextLineMarker marker in editor.Document.GetMarkers (lineSegment)) {
-					var marginMarker = marker as MarginMarker;
-					if (marginMarker != null) 
-						marginMarker.InformMouseRelease (editor, this, args);
-				}
-			}
-		}
+      DocumentLine lineSegment = args.LineSegment;
+      if (lineSegment != null) {
+        foreach (TextLineMarker marker in editor.Document.GetMarkers (lineSegment)) {
+          var marginMarker = marker as MarginMarker;
+          if (marginMarker != null) 
+            marginMarker.InformMouseRelease (editor, this, args);
+        }
+      }
+    }
 
-		internal protected override void MouseHover (MarginMouseEventArgs args)
-		{
-			base.MouseHover (args);
-			args.Editor.TooltipText = null;
-			DocumentLine lineSegment = args.LineSegment;
-			if (lineSegment != null) {
-				foreach (TextLineMarker marker in editor.Document.GetMarkers (lineSegment)) {
-					var marginMarker = marker as MarginMarker;
-					if (marginMarker != null) 
-						marginMarker.InformMouseHover (editor, this, args);
-				}
-			}
-		}
-	}
+    internal protected override void MouseHover (MarginMouseEventArgs args)
+    {
+      base.MouseHover (args);
+      args.Editor.TooltipText = null;
+      DocumentLine lineSegment = args.LineSegment;
+      if (lineSegment != null) {
+        foreach (TextLineMarker marker in editor.Document.GetMarkers (lineSegment)) {
+          var marginMarker = marker as MarginMarker;
+          if (marginMarker != null) 
+            marginMarker.InformMouseHover (editor, this, args);
+        }
+      }
+    }
+  }
 }
 

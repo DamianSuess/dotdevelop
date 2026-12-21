@@ -40,122 +40,122 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.CodeActions
 {
-	class CodeActionPanel : OptionsPanel
-	{
-		ContextActionPanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new ContextActionPanelWidget ("text/x-csharp");
-		}
-		
-		public override void ApplyChanges ()
-		{
-			widget.ApplyChanges ();
-		}
-	}
+  class CodeActionPanel : OptionsPanel
+  {
+    ContextActionPanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new ContextActionPanelWidget ("text/x-csharp");
+    }
+    
+    public override void ApplyChanges ()
+    {
+      widget.ApplyChanges ();
+    }
+  }
 
-	partial class ContextActionPanelWidget : Bin
-	{
-		readonly string mimeType;
-		
-		readonly TreeStore treeStore = new TreeStore (typeof(string), typeof(bool), typeof(CodeRefactoringDescriptor));
-		readonly Dictionary<CodeRefactoringDescriptor, bool> providerStates = new Dictionary<CodeRefactoringDescriptor, bool> ();
+  partial class ContextActionPanelWidget : Bin
+  {
+    readonly string mimeType;
+    
+    readonly TreeStore treeStore = new TreeStore (typeof(string), typeof(bool), typeof(CodeRefactoringDescriptor));
+    readonly Dictionary<CodeRefactoringDescriptor, bool> providerStates = new Dictionary<CodeRefactoringDescriptor, bool> ();
 
-		void GetAllProviderStates ()
-		{
-			var language = CodeRefactoringService.MimeTypeToLanguage (mimeType);
-			var options = ((MonoDevelopWorkspaceDiagnosticAnalyzerProviderService)Ide.Composition.CompositionManager.Instance.GetExportedValue<IWorkspaceDiagnosticAnalyzerProviderService> ()).GetOptionsAsync ().Result;
-			foreach (var node in options.AllRefactorings.Where (x => x.Language.Contains (language))) {
-				providerStates [node] = node.IsEnabled;
-			}
-		}
+    void GetAllProviderStates ()
+    {
+      var language = CodeRefactoringService.MimeTypeToLanguage (mimeType);
+      var options = ((MonoDevelopWorkspaceDiagnosticAnalyzerProviderService)Ide.Composition.CompositionManager.Instance.GetExportedValue<IWorkspaceDiagnosticAnalyzerProviderService> ()).GetOptionsAsync ().Result;
+      foreach (var node in options.AllRefactorings.Where (x => x.Language.Contains (language))) {
+        providerStates [node] = node.IsEnabled;
+      }
+    }
 
-		CellRendererToggle togRender = new CellRendererToggle ();
-		public ContextActionPanelWidget (string mimeType)
-		{
-			this.mimeType = mimeType;
-			// ReSharper disable once DoNotCallOverridableMethodsInConstructor
-			this.Build ();
+    CellRendererToggle togRender = new CellRendererToggle ();
+    public ContextActionPanelWidget (string mimeType)
+    {
+      this.mimeType = mimeType;
+      // ReSharper disable once DoNotCallOverridableMethodsInConstructor
+      this.Build ();
 
-			// ensure selected row remains visible
-			treeviewContextActions.SizeAllocated += (o, args) => {
-				TreeIter iter;
-				if (treeviewContextActions.Selection.GetSelected (out iter)) {
-					var path = treeviewContextActions.Model.GetPath (iter);
-					treeviewContextActions.ScrollToCell (path, treeviewContextActions.Columns[0], false, 0f, 0f);
-				}
-			};
+      // ensure selected row remains visible
+      treeviewContextActions.SizeAllocated += (o, args) => {
+        TreeIter iter;
+        if (treeviewContextActions.Selection.GetSelected (out iter)) {
+          var path = treeviewContextActions.Model.GetPath (iter);
+          treeviewContextActions.ScrollToCell (path, treeviewContextActions.Columns[0], false, 0f, 0f);
+        }
+      };
 
-			var col = new TreeViewColumn ();
-			
-			searchentryFilter.ForceFilterButtonVisible = true;
-			searchentryFilter.RoundedShape = true;
-			searchentryFilter.HasFrame = true;
-			searchentryFilter.Ready = true;
-			searchentryFilter.Visible = true;
-			searchentryFilter.Entry.Changed += ApplyFilter;
+      var col = new TreeViewColumn ();
+      
+      searchentryFilter.ForceFilterButtonVisible = true;
+      searchentryFilter.RoundedShape = true;
+      searchentryFilter.HasFrame = true;
+      searchentryFilter.Ready = true;
+      searchentryFilter.Visible = true;
+      searchentryFilter.Entry.Changed += ApplyFilter;
 
-			togRender.Toggled += OnActionToggled;
-			col.PackStart (togRender, false);
-			col.AddAttribute (togRender, "active", 1);
-			
-			var textRender = new CellRendererText {
-				Ellipsize = Pango.EllipsizeMode.End
-			};
-			col.PackStart (textRender, true);
-			col.AddAttribute (textRender, "markup", 0);
-			
-			treeviewContextActions.AppendColumn (col);
-			treeviewContextActions.HeadersVisible = false;
-			treeviewContextActions.Model = treeStore;
-			treeviewContextActions.SearchColumn = -1; // disable the interactive search
-			GetAllProviderStates ();
-			FillTreeStore (null);
-			treeviewContextActions.TooltipColumn = 3;
-			treeviewContextActions.HasTooltip = true;
-		}
+      togRender.Toggled += OnActionToggled;
+      col.PackStart (togRender, false);
+      col.AddAttribute (togRender, "active", 1);
+      
+      var textRender = new CellRendererText {
+        Ellipsize = Pango.EllipsizeMode.End
+      };
+      col.PackStart (textRender, true);
+      col.AddAttribute (textRender, "markup", 0);
+      
+      treeviewContextActions.AppendColumn (col);
+      treeviewContextActions.HeadersVisible = false;
+      treeviewContextActions.Model = treeStore;
+      treeviewContextActions.SearchColumn = -1; // disable the interactive search
+      GetAllProviderStates ();
+      FillTreeStore (null);
+      treeviewContextActions.TooltipColumn = 3;
+      treeviewContextActions.HasTooltip = true;
+    }
 
-		void OnActionToggled (object sender, ToggledArgs args)
-		{
-			TreeIter iter;
-			if (!treeStore.GetIterFromString (out iter, args.Path))
-				return;
-			var provider = (CodeRefactoringDescriptor)treeStore.GetValue (iter, 2);
-			providerStates [provider] = !providerStates [provider];
-			treeStore.SetValue (iter, 1, providerStates [provider]);
-		}
+    void OnActionToggled (object sender, ToggledArgs args)
+    {
+      TreeIter iter;
+      if (!treeStore.GetIterFromString (out iter, args.Path))
+        return;
+      var provider = (CodeRefactoringDescriptor)treeStore.GetValue (iter, 2);
+      providerStates [provider] = !providerStates [provider];
+      treeStore.SetValue (iter, 1, providerStates [provider]);
+    }
 
-		void ApplyFilter (object sender, EventArgs e)
-		{
-			FillTreeStore (searchentryFilter.Entry.Text.Trim ());
-		}
-	
-		public void FillTreeStore (string filter)
-		{
-			treeStore.Clear ();
-			var sortedAndFiltered = providerStates.Keys
-				.Where (node => !string.IsNullOrEmpty(node.Name) && (string.IsNullOrEmpty (filter) || node.Name.IndexOf (filter, StringComparison.OrdinalIgnoreCase) > 0))
-				.OrderBy (n => n.Name, StringComparer.Ordinal);
-			foreach (var node in sortedAndFiltered) {
-				var title = node.Name;
-				MonoDevelop.Refactoring.Options.Util.MarkupSearchResult (filter, ref title);
-				treeStore.AppendValues (title, providerStates [node], node);
-			}
-		}
+    void ApplyFilter (object sender, EventArgs e)
+    {
+      FillTreeStore (searchentryFilter.Entry.Text.Trim ());
+    }
+  
+    public void FillTreeStore (string filter)
+    {
+      treeStore.Clear ();
+      var sortedAndFiltered = providerStates.Keys
+        .Where (node => !string.IsNullOrEmpty(node.Name) && (string.IsNullOrEmpty (filter) || node.Name.IndexOf (filter, StringComparison.OrdinalIgnoreCase) > 0))
+        .OrderBy (n => n.Name, StringComparer.Ordinal);
+      foreach (var node in sortedAndFiltered) {
+        var title = node.Name;
+        MonoDevelop.Refactoring.Options.Util.MarkupSearchResult (filter, ref title);
+        treeStore.AppendValues (title, providerStates [node], node);
+      }
+    }
 
-		public void ApplyChanges ()
-		{
-			foreach (var kv in providerStates) {
-				kv.Key.IsEnabled = kv.Value;
-			}
-		}
+    public void ApplyChanges ()
+    {
+      foreach (var kv in providerStates) {
+        kv.Key.IsEnabled = kv.Value;
+      }
+    }
 
-		protected override void OnDestroyed()
-		{
-			togRender.Toggled -= OnActionToggled;
-			base.OnDestroyed();
-		}
-	}
+    protected override void OnDestroyed()
+    {
+      togRender.Toggled -= OnActionToggled;
+      base.OnDestroyed();
+    }
+  }
 }
 

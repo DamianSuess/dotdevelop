@@ -11,11 +11,11 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
     using System.Diagnostics.SymbolStore;
 
     using System;
-	using System.Text;
+  using System.Text;
     using System.Runtime.InteropServices;
     using System.Runtime.InteropServices.ComTypes;
-	
-	// Interface does not need to be marked with the serializable attribute
+  
+  // Interface does not need to be marked with the serializable attribute
     /// <include file='doc\ISymNamespace.uex' path='docs/doc[@for="ISymbolNamespace"]/*' />
     [
         ComImport,

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Xamarin.PropertyEditing.Tests
 {
-	internal class MockValueConverter
-	{
-	}
+  internal class MockValueConverter
+  {
+  }
 }

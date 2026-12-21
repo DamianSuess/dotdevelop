@@ -31,14 +31,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantLambdaParameterTypeTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class RedundantLambdaParameterTypeTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void SimpleCase()
-		{
-			Test<RedundantLambdaParameterTypeIssue>(@"
+    [Test]
+    public void SimpleCase()
+    {
+      Test<RedundantLambdaParameterTypeIssue>(@"
 class Program
 {
 	public delegate int IncreaseByANumber(int j);
@@ -59,12 +59,12 @@ class Program
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void MultipleCases()
-		{
-			Test<RedundantLambdaParameterTypeIssue>(@"
+    [Test]
+    public void MultipleCases()
+    {
+      Test<RedundantLambdaParameterTypeIssue>(@"
 class Program
 {
 	public delegate int MultipleIncreaseByANumber(int i, string j, int l);
@@ -85,12 +85,12 @@ class Program
 	}
 }
 ", 0);
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			Test<RedundantLambdaParameterTypeIssue>(@"
+    [Test]
+    public void TestInspectorCase2()
+    {
+      Test<RedundantLambdaParameterTypeIssue>(@"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -125,12 +125,12 @@ namespace application
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase3()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestInspectorCase3()
+    {
+      var input = @"using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -147,16 +147,16 @@ namespace application
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantLambdaParameterTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantLambdaParameterTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
 
-		[Test]
-		public void TestInvalidContext()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestInvalidContext()
+    {
+      var input = @"using System;
 		using System.Collections.Generic;
 		using System.Linq;
 
@@ -173,15 +173,15 @@ namespace application
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantLambdaParameterTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantLambdaParameterTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      var input = @"using System;
 		using System.Collections.Generic;
 		using System.Linq;
 
@@ -208,9 +208,9 @@ namespace application
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantLambdaParameterTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantLambdaParameterTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }

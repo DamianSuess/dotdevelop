@@ -2,7 +2,7 @@
 // Unit tests for AssemblyRocks
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,37 +35,37 @@ using NUnit.Framework;
 
 namespace Test.Framework.Rocks {
 
-	[TestFixture]
-	public class AssemblyRocksTest {
+  [TestFixture]
+  public class AssemblyRocksTest {
 
-		private AssemblyDefinition assembly;
+    private AssemblyDefinition assembly;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+    }
 
-		[Test]
-		[ExpectedException (typeof (ArgumentNullException))]
-		public void HasAttribute_Namespace_Null ()
-		{
-			assembly.HasAttribute (null, "a");
-		}
+    [Test]
+    [ExpectedException (typeof (ArgumentNullException))]
+    public void HasAttribute_Namespace_Null ()
+    {
+      assembly.HasAttribute (null, "a");
+    }
 
-		[Test]
-		[ExpectedException (typeof (ArgumentNullException))]
-		public void HasAttribute_Name_Null ()
-		{
-			assembly.HasAttribute ("a", null);
-		}
+    [Test]
+    [ExpectedException (typeof (ArgumentNullException))]
+    public void HasAttribute_Name_Null ()
+    {
+      assembly.HasAttribute ("a", null);
+    }
 
-		[Test]
-		public void HasAttribute ()
-		{
-			Assert.IsTrue (assembly.HasAttribute ("System.Runtime.CompilerServices", "RuntimeCompatibilityAttribute"), "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute");
-			Assert.IsFalse (assembly.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"), "TestFixtureAttribute");
-		}
-	}
+    [Test]
+    public void HasAttribute ()
+    {
+      Assert.IsTrue (assembly.HasAttribute ("System.Runtime.CompilerServices", "RuntimeCompatibilityAttribute"), "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute");
+      Assert.IsFalse (assembly.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"), "TestFixtureAttribute");
+    }
+  }
 }

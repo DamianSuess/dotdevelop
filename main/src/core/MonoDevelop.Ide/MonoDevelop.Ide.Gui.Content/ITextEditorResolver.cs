@@ -35,78 +35,78 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public interface ITextEditorResolver
-	{
-		ISymbol GetLanguageItem (int offset);
-		ISymbol GetLanguageItem (int offset, string expression);
-	}
-	
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public interface ITextEditorResolverProvider
-	{
-		ISymbol GetLanguageItem (Document document, int offset, out DocumentRegion expressionRegion);
-		ISymbol GetLanguageItem (Document document, int offset, string identifier);
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public interface ITextEditorResolver
+  {
+    ISymbol GetLanguageItem (int offset);
+    ISymbol GetLanguageItem (int offset, string expression);
+  }
+  
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public interface ITextEditorResolverProvider
+  {
+    ISymbol GetLanguageItem (Document document, int offset, out DocumentRegion expressionRegion);
+    ISymbol GetLanguageItem (Document document, int offset, string identifier);
+  }
 
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public static class TextEditorResolverService
-	{
-		static List<TextEditorResolverProviderCodon> providers = new List<TextEditorResolverProviderCodon> ();
-		
-		static TextEditorResolverService ()
-		{
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/TextEditorResolver", delegate(object sender, ExtensionNodeEventArgs args) {
-				switch (args.Change) {
-				case ExtensionChange.Add:
-					providers.Add ((TextEditorResolverProviderCodon) args.ExtensionNode);
-					break;
-				case ExtensionChange.Remove:
-					providers.Remove ((TextEditorResolverProviderCodon) args.ExtensionNode);
-					break;
-				}
-			});
-		}
-		
-		public static ITextEditorResolverProvider GetProvider (string mimeType)
-		{
-			TextEditorResolverProviderCodon codon = providers.FirstOrDefault (p => p.MimeType == mimeType);
-			if (codon == null)
-				return null;
-			return codon.CreateResolver ();
-		}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public static class TextEditorResolverService
+  {
+    static List<TextEditorResolverProviderCodon> providers = new List<TextEditorResolverProviderCodon> ();
+    
+    static TextEditorResolverService ()
+    {
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/TextEditorResolver", delegate(object sender, ExtensionNodeEventArgs args) {
+        switch (args.Change) {
+        case ExtensionChange.Add:
+          providers.Add ((TextEditorResolverProviderCodon) args.ExtensionNode);
+          break;
+        case ExtensionChange.Remove:
+          providers.Remove ((TextEditorResolverProviderCodon) args.ExtensionNode);
+          break;
+        }
+      });
+    }
+    
+    public static ITextEditorResolverProvider GetProvider (string mimeType)
+    {
+      TextEditorResolverProviderCodon codon = providers.FirstOrDefault (p => p.MimeType == mimeType);
+      if (codon == null)
+        return null;
+      return codon.CreateResolver ();
+    }
 
-		public static ISymbol GetLanguageItem (this Document document, int offset, out DocumentRegion expressionRegion)
-		{
-			if (document == null)
-				throw new System.ArgumentNullException ("document");
+    public static ISymbol GetLanguageItem (this Document document, int offset, out DocumentRegion expressionRegion)
+    {
+      if (document == null)
+        throw new System.ArgumentNullException ("document");
 
-			var textEditorResolver = TextEditorResolverService.GetProvider (document.Editor.MimeType);
-			if (textEditorResolver != null) {
-				return textEditorResolver.GetLanguageItem (document, offset, out expressionRegion);
-			}
-			expressionRegion = DocumentRegion.Empty;
-			return null;
-		}
-	}
-	
-	[ExtensionNode (Description="A codon for text editor providers.")]
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public class TextEditorResolverProviderCodon : ExtensionNode
-	{
-		[NodeAttribute("mimeType", "Mime type for this text editor provider")]
-		string mimeType = null;
-		
-		[NodeAttribute("class", "Class name.")]
-		string className = null;
-		
-		public string MimeType {
-			get { return this.mimeType; }
-		}
-		
-		public ITextEditorResolverProvider CreateResolver ()
-		{
-			return (ITextEditorResolverProvider) Addin.CreateInstance (className, true);
-		}
-	}
+      var textEditorResolver = TextEditorResolverService.GetProvider (document.Editor.MimeType);
+      if (textEditorResolver != null) {
+        return textEditorResolver.GetLanguageItem (document, offset, out expressionRegion);
+      }
+      expressionRegion = DocumentRegion.Empty;
+      return null;
+    }
+  }
+  
+  [ExtensionNode (Description="A codon for text editor providers.")]
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public class TextEditorResolverProviderCodon : ExtensionNode
+  {
+    [NodeAttribute("mimeType", "Mime type for this text editor provider")]
+    string mimeType = null;
+    
+    [NodeAttribute("class", "Class name.")]
+    string className = null;
+    
+    public string MimeType {
+      get { return this.mimeType; }
+    }
+    
+    public ITextEditorResolverProvider CreateResolver ()
+    {
+      return (ITextEditorResolverProvider) Addin.CreateInstance (className, true);
+    }
+  }
 }

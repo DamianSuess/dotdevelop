@@ -29,12 +29,12 @@ using NUnit.Framework;
  
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0183ExpressionIsAlwaysOfProvidedTypeIssueTests : InspectionActionTestBase
-	{
-		public void Test (string variableType, string providedType)
-		{
-			var input = @"
+  [TestFixture]
+  public class CS0183ExpressionIsAlwaysOfProvidedTypeIssueTests : InspectionActionTestBase
+  {
+    public void Test (string variableType, string providedType)
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (" + variableType + @" x)
@@ -43,7 +43,7 @@ class TestClass
 			;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (" + variableType + @" x)
@@ -52,25 +52,25 @@ class TestClass
 			;
 	}
 }";
-			Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 1, output);
-		}
+      Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestSameType ()
-		{
-			Test ("int", "int");
-		}
+    [Test]
+    public void TestSameType ()
+    {
+      Test ("int", "int");
+    }
 
-		[Test]
-		public void TestBaseType ()
-		{
-			Test ("int", "object");
-		}
+    [Test]
+    public void TestBaseType ()
+    {
+      Test ("int", "object");
+    }
 
-		[Test]
-		public void TestTypeParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestTypeParameter ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod<T> (T x) where T : TestClass
@@ -79,7 +79,7 @@ class TestClass
 			;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod<T> (T x) where T : TestClass
@@ -88,13 +88,13 @@ class TestClass
 			;
 	}
 }";
-			Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 1, output);
-		}
-		
-		[Test]
-		public void IntIsNotDouble ()
-		{
-			var input = @"
+      Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 1, output);
+    }
+    
+    [Test]
+    public void IntIsNotDouble ()
+    {
+      var input = @"
 sealed class TestClass
 {
 	void TestMethod (int x)
@@ -102,13 +102,13 @@ sealed class TestClass
 		if (x is double) ;
 	}
 }";
-			Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 0);
-		}
-		
-		[Test]
-		public void MissingTypes ()
-		{
-			var input = @"
+      Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 0);
+    }
+    
+    [Test]
+    public void MissingTypes ()
+    {
+      var input = @"
 sealed class TestClass
 {
 	void TestMethod (object x)
@@ -116,14 +116,14 @@ sealed class TestClass
 		if (x.MissingMethod() is MissingClass) ;
 	}
 }";
-			Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 0);
-		}
+      Test<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (input, 0);
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (@"
 class TestClass
 {
 	void TestMethod (TestClass x)
@@ -133,12 +133,12 @@ class TestClass
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPragmaDisable()
-		{
-			TestWrongContext<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (@"
+    [Test]
+    public void TestPragmaDisable()
+    {
+      TestWrongContext<CS0183ExpressionIsAlwaysOfProvidedTypeIssue> (@"
 class TestClass
 {
 	void TestMethod (TestClass x)
@@ -149,6 +149,6 @@ class TestClass
 			;
 	}
 }");
-		}
-	}
+    }
+  }
 }

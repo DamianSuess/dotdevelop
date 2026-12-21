@@ -27,17 +27,17 @@ using System;
 
 namespace Xwt
 {
-	public class ScrollViewTests: ContainerTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ScrollView ();
-		}
-		
-		protected override void AddChild (Widget parent, Widget child)
-		{
-			((ScrollView)parent).Content = child;
-		}
-	}
+  public class ScrollViewTests: ContainerTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ScrollView ();
+    }
+    
+    protected override void AddChild (Widget parent, Widget child)
+    {
+      ((ScrollView)parent).Content = child;
+    }
+  }
 }
 

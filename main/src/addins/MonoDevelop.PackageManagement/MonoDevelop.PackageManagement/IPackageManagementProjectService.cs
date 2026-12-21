@@ -33,17 +33,17 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IPackageManagementProjectService
-	{
-		event EventHandler SolutionLoaded;
-		event EventHandler SolutionUnloaded;
-		event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
+  internal interface IPackageManagementProjectService
+  {
+    event EventHandler SolutionLoaded;
+    event EventHandler SolutionUnloaded;
+    event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
 
-		IProject CurrentProject { get; }
-		ISolution OpenSolution { get; }
+    IProject CurrentProject { get; }
+    ISolution OpenSolution { get; }
 
-		IEnumerable<IDotNetProject> GetOpenProjects ();
+    IEnumerable<IDotNetProject> GetOpenProjects ();
 
-		string GetDefaultCustomToolForFileName(ProjectFile projectItem);
-	}
+    string GetDefaultCustomToolForFileName(ProjectFile projectItem);
+  }
 }

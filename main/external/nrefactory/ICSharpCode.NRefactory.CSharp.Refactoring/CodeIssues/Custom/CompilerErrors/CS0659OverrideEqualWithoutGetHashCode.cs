@@ -33,93 +33,93 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("CS0659: Class overrides Object.Equals but not Object.GetHashCode.",
-		Description = "If two objects are equal then they must both have the same hash code",
-		Category = IssueCategories.CompilerWarnings,
-		Severity = Severity.Warning,
-		PragmaWarning = 1717,
-		AnalysisDisableKeyword = "CSharpWarnings::CS0659")]
-	public class CS0659ClassOverrideEqualsWithoutGetHashCode : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, this);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<CS0659ClassOverrideEqualsWithoutGetHashCode>
-		{
+  [IssueDescription("CS0659: Class overrides Object.Equals but not Object.GetHashCode.",
+    Description = "If two objects are equal then they must both have the same hash code",
+    Category = IssueCategories.CompilerWarnings,
+    Severity = Severity.Warning,
+    PragmaWarning = 1717,
+    AnalysisDisableKeyword = "CSharpWarnings::CS0659")]
+  public class CS0659ClassOverrideEqualsWithoutGetHashCode : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, this);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<CS0659ClassOverrideEqualsWithoutGetHashCode>
+    {
 
-			public GatherVisitor(BaseRefactoringContext ctx, CS0659ClassOverrideEqualsWithoutGetHashCode issueProvider) : base (ctx, issueProvider)
-			{
-			}
-			
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				base.VisitMethodDeclaration(methodDeclaration);
+      public GatherVisitor(BaseRefactoringContext ctx, CS0659ClassOverrideEqualsWithoutGetHashCode issueProvider) : base (ctx, issueProvider)
+      {
+      }
+      
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        base.VisitMethodDeclaration(methodDeclaration);
 
-				var resolvedResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
-				if (resolvedResult == null)
-					return;
-				var method = resolvedResult.Member as IMethod;
+        var resolvedResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
+        if (resolvedResult == null)
+          return;
+        var method = resolvedResult.Member as IMethod;
 
-				if (method == null || !method.Name.Equals("Equals") || ! method.IsOverride)
-					return;
+        if (method == null || !method.Name.Equals("Equals") || ! method.IsOverride)
+          return;
 
-				if (methodDeclaration.Parameters.Count != 1)
-					return;
-	
-				if (!method.Parameters.Single().Type.FullName.Equals("System.Object"))
-					return;
+        if (methodDeclaration.Parameters.Count != 1)
+          return;
+  
+        if (!method.Parameters.Single().Type.FullName.Equals("System.Object"))
+          return;
 
-				var classDeclration = method.DeclaringTypeDefinition;
-				if (classDeclration == null)
-					return;
+        var classDeclration = method.DeclaringTypeDefinition;
+        if (classDeclration == null)
+          return;
 
-				List<IMethod> getHashCode = new List<IMethod>();
-				var methods = classDeclration.GetMethods();
+        List<IMethod> getHashCode = new List<IMethod>();
+        var methods = classDeclration.GetMethods();
 
-				foreach (var m in methods) {
-					if (m.Name.Equals("GetHashCode")) {
-						getHashCode.Add(m);
-					}
-				}
+        foreach (var m in methods) {
+          if (m.Name.Equals("GetHashCode")) {
+            getHashCode.Add(m);
+          }
+        }
 
-				if (!getHashCode.Any()) {
-					AddIssue(ctx, methodDeclaration);
-					return;
-				} else if (getHashCode.Any(f => (f.IsOverride && f.ReturnType.IsKnownType(KnownTypeCode.Int32)))) {
-					return;
-				}
-				AddIssue(ctx, methodDeclaration);
-			}
+        if (!getHashCode.Any()) {
+          AddIssue(ctx, methodDeclaration);
+          return;
+        } else if (getHashCode.Any(f => (f.IsOverride && f.ReturnType.IsKnownType(KnownTypeCode.Int32)))) {
+          return;
+        }
+        AddIssue(ctx, methodDeclaration);
+      }
 
-			private void AddIssue(BaseRefactoringContext ctx, AstNode node)
-			{
-				var getHashCode = new MethodDeclaration();
-				getHashCode.Name = "GetHashCode";
-				getHashCode.Modifiers = Modifiers.Public;
-				getHashCode.Modifiers |= Modifiers.Override;
-				getHashCode.ReturnType = new PrimitiveType("int");
+      private void AddIssue(BaseRefactoringContext ctx, AstNode node)
+      {
+        var getHashCode = new MethodDeclaration();
+        getHashCode.Name = "GetHashCode";
+        getHashCode.Modifiers = Modifiers.Public;
+        getHashCode.Modifiers |= Modifiers.Override;
+        getHashCode.ReturnType = new PrimitiveType("int");
 
-				var blockStatement = new BlockStatement();
-				var invocationExpression = new InvocationExpression(new MemberReferenceExpression(new BaseReferenceExpression(),"GetHashCode"));
-				var returnStatement = new ReturnStatement(invocationExpression);
-				blockStatement.Add(returnStatement);
-				getHashCode.Body = blockStatement;
+        var blockStatement = new BlockStatement();
+        var invocationExpression = new InvocationExpression(new MemberReferenceExpression(new BaseReferenceExpression(),"GetHashCode"));
+        var returnStatement = new ReturnStatement(invocationExpression);
+        blockStatement.Add(returnStatement);
+        getHashCode.Body = blockStatement;
 
-				AddIssue(new CodeIssue(
-					(node as MethodDeclaration).NameToken, 
-					ctx.TranslateString("If two objects are equal then they must both have the same hash code"),
-					new CodeAction(
-					ctx.TranslateString("Override GetHashCode"),
-					script => {
-					script.InsertAfter(node, getHashCode); 
-				},
-				node
-					)));
-			}
-		}
-	}
+        AddIssue(new CodeIssue(
+          (node as MethodDeclaration).NameToken, 
+          ctx.TranslateString("If two objects are equal then they must both have the same hash code"),
+          new CodeAction(
+          ctx.TranslateString("Override GetHashCode"),
+          script => {
+          script.InsertAfter(node, getHashCode); 
+        },
+        node
+          )));
+      }
+    }
+  }
 }
 
-	
+  

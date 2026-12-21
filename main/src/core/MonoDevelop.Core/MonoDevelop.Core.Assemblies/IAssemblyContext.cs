@@ -29,33 +29,33 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Assemblies
 {
-	public interface IAssemblyContext
-	{
-		[Obsolete ("Avoid use of SystemPackage")]
-		IEnumerable<SystemPackage> GetPackages ();
+  public interface IAssemblyContext
+  {
+    [Obsolete ("Avoid use of SystemPackage")]
+    IEnumerable<SystemPackage> GetPackages ();
 
-		[Obsolete ("Avoid use of SystemPackage")]
-		IEnumerable<SystemPackage> GetPackages (TargetFramework fx);
+    [Obsolete ("Avoid use of SystemPackage")]
+    IEnumerable<SystemPackage> GetPackages (TargetFramework fx);
 
-		SystemPackage GetPackage (string name);
-		SystemPackage GetPackage (string name, string version);
-		SystemPackage GetPackageFromPath (string path);
-		SystemPackage[] GetPackagesFromFullName (string fullname);
-		
-		IEnumerable<SystemAssembly> GetAssemblies ();
-		IEnumerable<SystemAssembly> GetAssemblies (TargetFramework fx);
-		SystemAssembly[] GetAssembliesFromFullName (string fullname);
-		SystemAssembly GetAssemblyFromFullName (string fullname, string package, TargetFramework fx);
-		
-		string FindInstalledAssembly (string fullname, string package, TargetFramework fx);
-		string GetAssemblyLocation (string assemblyName, TargetFramework fx);
-		string GetAssemblyLocation (string assemblyName, string package, TargetFramework fx);
-		string GetAssemblyNameForVersion (string fullName, TargetFramework fx);
-		string GetAssemblyNameForVersion (string fullName, string packageName, TargetFramework fx);
-		SystemAssembly GetAssemblyForVersion (string fullName, string packageName, TargetFramework fx);
-		string GetAssemblyFullName (string assemblyName, TargetFramework fx);
-		bool AssemblyIsInGac (string aname);
-		
-		event EventHandler Changed;
-	}
+    SystemPackage GetPackage (string name);
+    SystemPackage GetPackage (string name, string version);
+    SystemPackage GetPackageFromPath (string path);
+    SystemPackage[] GetPackagesFromFullName (string fullname);
+    
+    IEnumerable<SystemAssembly> GetAssemblies ();
+    IEnumerable<SystemAssembly> GetAssemblies (TargetFramework fx);
+    SystemAssembly[] GetAssembliesFromFullName (string fullname);
+    SystemAssembly GetAssemblyFromFullName (string fullname, string package, TargetFramework fx);
+    
+    string FindInstalledAssembly (string fullname, string package, TargetFramework fx);
+    string GetAssemblyLocation (string assemblyName, TargetFramework fx);
+    string GetAssemblyLocation (string assemblyName, string package, TargetFramework fx);
+    string GetAssemblyNameForVersion (string fullName, TargetFramework fx);
+    string GetAssemblyNameForVersion (string fullName, string packageName, TargetFramework fx);
+    SystemAssembly GetAssemblyForVersion (string fullName, string packageName, TargetFramework fx);
+    string GetAssemblyFullName (string assemblyName, TargetFramework fx);
+    bool AssemblyIsInGac (string aname);
+    
+    event EventHandler Changed;
+  }
 }

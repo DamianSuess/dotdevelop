@@ -32,56 +32,56 @@ using NuGet.PackageManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class ProjectReferenceExtensions
-	{
-		public static bool IsReferenceFromPackage (this ProjectReference projectReference, FilePath packagesFolderPath)
-		{
-			if (!projectReference.IsAssemblyReference ())
-				return false;
+  internal static class ProjectReferenceExtensions
+  {
+    public static bool IsReferenceFromPackage (this ProjectReference projectReference, FilePath packagesFolderPath)
+    {
+      if (!projectReference.IsAssemblyReference ())
+        return false;
 
-			var project = projectReference.OwnerProject as DotNetProject;
-			if (project == null)
-				return false;
+      var project = projectReference.OwnerProject as DotNetProject;
+      if (project == null)
+        return false;
 
-			var assemblyFilePath = new FilePath (projectReference.GetFullAssemblyPath ());
-			if (assemblyFilePath.IsNullOrEmpty)
-				return false;
+      var assemblyFilePath = new FilePath (projectReference.GetFullAssemblyPath ());
+      if (assemblyFilePath.IsNullOrEmpty)
+        return false;
 
-			return assemblyFilePath.IsChildPathOf (packagesFolderPath);
-		}
+      return assemblyFilePath.IsChildPathOf (packagesFolderPath);
+    }
 
-		public static bool IsReferenceFromPackage (this ProjectReference projectReference)
-		{
-			if (!projectReference.IsAssemblyReference ())
-				return false;
+    public static bool IsReferenceFromPackage (this ProjectReference projectReference)
+    {
+      if (!projectReference.IsAssemblyReference ())
+        return false;
 
-			var project = projectReference.OwnerProject as DotNetProject;
-			if (project == null)
-				return false;
+      var project = projectReference.OwnerProject as DotNetProject;
+      if (project == null)
+        return false;
 
-			var assemblyFilePath = new FilePath (projectReference.GetFullAssemblyPath ());
-			if (assemblyFilePath.IsNullOrEmpty)
-				return false;
+      var assemblyFilePath = new FilePath (projectReference.GetFullAssemblyPath ());
+      if (assemblyFilePath.IsNullOrEmpty)
+        return false;
 
-			FilePath packagesFolderPath = project.GetPackagesFolderPath ();
+      FilePath packagesFolderPath = project.GetPackagesFolderPath ();
 
-			return assemblyFilePath.IsChildPathOf (packagesFolderPath);
-		}
+      return assemblyFilePath.IsChildPathOf (packagesFolderPath);
+    }
 
-		static bool IsAssemblyReference (this ProjectReference reference)
-		{
-			return (reference.ReferenceType == ReferenceType.Assembly)
-				|| ((reference.ReferenceType == ReferenceType.Package) && !reference.IsValid);
-		}
+    static bool IsAssemblyReference (this ProjectReference reference)
+    {
+      return (reference.ReferenceType == ReferenceType.Assembly)
+        || ((reference.ReferenceType == ReferenceType.Package) && !reference.IsValid);
+    }
 
-		static string GetFullAssemblyPath (this ProjectReference projectReference)
-		{
-			if (!String.IsNullOrEmpty (projectReference.HintPath)) {
-				return Path.GetFullPath (projectReference.HintPath);
-			}
+    static string GetFullAssemblyPath (this ProjectReference projectReference)
+    {
+      if (!String.IsNullOrEmpty (projectReference.HintPath)) {
+        return Path.GetFullPath (projectReference.HintPath);
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }
 

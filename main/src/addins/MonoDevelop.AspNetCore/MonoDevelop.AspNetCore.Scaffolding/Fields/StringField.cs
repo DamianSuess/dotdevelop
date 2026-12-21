@@ -26,10 +26,10 @@
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class StringField : ScaffolderField
-	{
-		public StringField (string commandLineName, string displayName) : base (commandLineName, displayName)
-		{
-		}
-	}
+  class StringField : ScaffolderField
+  {
+    public StringField (string commandLineName, string displayName) : base (commandLineName, displayName)
+    {
+    }
+  }
 }

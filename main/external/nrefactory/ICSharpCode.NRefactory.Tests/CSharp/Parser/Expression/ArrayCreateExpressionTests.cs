@@ -22,159 +22,159 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class ArrayCreateExpressionTests
-	{
-		[Test]
-		public void ArrayCreateExpressionTest1()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new int[5]",
-				new ArrayCreateExpression {
-					Type = new PrimitiveType("int"),
-					Arguments = { new PrimitiveExpression(5) }
-				});
-		}
-		
-		[Test]
-		public void MultidimensionalNestedArray()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new int[5,2][,,][]",
-				new ArrayCreateExpression {
-					Type = new PrimitiveType("int"),
-					Arguments = { new PrimitiveExpression(5), new PrimitiveExpression(2) },
-					AdditionalArraySpecifiers = {
-						new ArraySpecifier(3),
-						new ArraySpecifier(1)
-					}
-				});
-		}
-		
-		[Test]
-		public void ArrayWithImplicitSize()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new int[] { 1 }",
-				new ArrayCreateExpression {
-					Type = new PrimitiveType("int"),
-					AdditionalArraySpecifiers = {
-						new ArraySpecifier(0)
-					},
-					Initializer = new ArrayInitializerExpression {
-						Elements = { new PrimitiveExpression(1) }
-					}
-				});
-		}
-		
-		[Test]
-		public void ArrayWithImplicitSize2D()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new int[,] { { 1 } }",
-				new ArrayCreateExpression {
-					Type = new PrimitiveType("int"),
-					AdditionalArraySpecifiers = { new ArraySpecifier (2) },
-					Initializer = new ArrayInitializerExpression {
-						Elements = {
-							new ArrayInitializerExpression {
-								Elements = { new PrimitiveExpression(1) }
-							}
-						}
-					}
-				});
-		}
-		
-		[Test]
-		public void ImplicitlyTypedArrayCreateExpression()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new[] { 1, 10, 100, 1000 }",
-				new ArrayCreateExpression {
-					AdditionalArraySpecifiers = {
-						new ArraySpecifier(0)
-					},
-					Initializer = new ArrayInitializerExpression {
-						Elements = {
-							new PrimitiveExpression(1),
-							new PrimitiveExpression(10),
-							new PrimitiveExpression(100),
-							new PrimitiveExpression(1000)
-						}
-					}}
-			);
-		}
-		
-		[Test]
-		public void ImplicitlyTypedArrayCreateExpression2D()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new [,] { { 1, 10 }, { 100, 1000 } }",
-				new ArrayCreateExpression {
-					AdditionalArraySpecifiers = {
-						new ArraySpecifier(2),
-					},
-					Initializer = new ArrayInitializerExpression {
-						Elements = {
-							new ArrayInitializerExpression {
-								Elements = {
-									new PrimitiveExpression(1),
-									new PrimitiveExpression(10)
-								}
-							},
-							new ArrayInitializerExpression {
-								Elements = {
-									new PrimitiveExpression(100),
-									new PrimitiveExpression(1000)
-								}
-							}
-						}
-					}});
-		}
-		
-		[Test]
-		public void AssignmentInArrayInitializer()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new [] { a = 10 }",
-				new ArrayCreateExpression {
-					AdditionalArraySpecifiers = {
-						new ArraySpecifier(0)
-					},
-					Initializer = new ArrayInitializerExpression {
-						Elements = {
-							new AssignmentExpression(new IdentifierExpression("a"), new PrimitiveExpression(10))
-						}
-					}});
-		}
+  [TestFixture]
+  public class ArrayCreateExpressionTests
+  {
+    [Test]
+    public void ArrayCreateExpressionTest1()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new int[5]",
+        new ArrayCreateExpression {
+          Type = new PrimitiveType("int"),
+          Arguments = { new PrimitiveExpression(5) }
+        });
+    }
+    
+    [Test]
+    public void MultidimensionalNestedArray()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new int[5,2][,,][]",
+        new ArrayCreateExpression {
+          Type = new PrimitiveType("int"),
+          Arguments = { new PrimitiveExpression(5), new PrimitiveExpression(2) },
+          AdditionalArraySpecifiers = {
+            new ArraySpecifier(3),
+            new ArraySpecifier(1)
+          }
+        });
+    }
+    
+    [Test]
+    public void ArrayWithImplicitSize()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new int[] { 1 }",
+        new ArrayCreateExpression {
+          Type = new PrimitiveType("int"),
+          AdditionalArraySpecifiers = {
+            new ArraySpecifier(0)
+          },
+          Initializer = new ArrayInitializerExpression {
+            Elements = { new PrimitiveExpression(1) }
+          }
+        });
+    }
+    
+    [Test]
+    public void ArrayWithImplicitSize2D()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new int[,] { { 1 } }",
+        new ArrayCreateExpression {
+          Type = new PrimitiveType("int"),
+          AdditionalArraySpecifiers = { new ArraySpecifier (2) },
+          Initializer = new ArrayInitializerExpression {
+            Elements = {
+              new ArrayInitializerExpression {
+                Elements = { new PrimitiveExpression(1) }
+              }
+            }
+          }
+        });
+    }
+    
+    [Test]
+    public void ImplicitlyTypedArrayCreateExpression()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new[] { 1, 10, 100, 1000 }",
+        new ArrayCreateExpression {
+          AdditionalArraySpecifiers = {
+            new ArraySpecifier(0)
+          },
+          Initializer = new ArrayInitializerExpression {
+            Elements = {
+              new PrimitiveExpression(1),
+              new PrimitiveExpression(10),
+              new PrimitiveExpression(100),
+              new PrimitiveExpression(1000)
+            }
+          }}
+      );
+    }
+    
+    [Test]
+    public void ImplicitlyTypedArrayCreateExpression2D()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new [,] { { 1, 10 }, { 100, 1000 } }",
+        new ArrayCreateExpression {
+          AdditionalArraySpecifiers = {
+            new ArraySpecifier(2),
+          },
+          Initializer = new ArrayInitializerExpression {
+            Elements = {
+              new ArrayInitializerExpression {
+                Elements = {
+                  new PrimitiveExpression(1),
+                  new PrimitiveExpression(10)
+                }
+              },
+              new ArrayInitializerExpression {
+                Elements = {
+                  new PrimitiveExpression(100),
+                  new PrimitiveExpression(1000)
+                }
+              }
+            }
+          }});
+    }
+    
+    [Test]
+    public void AssignmentInArrayInitializer()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new [] { a = 10 }",
+        new ArrayCreateExpression {
+          AdditionalArraySpecifiers = {
+            new ArraySpecifier(0)
+          },
+          Initializer = new ArrayInitializerExpression {
+            Elements = {
+              new AssignmentExpression(new IdentifierExpression("a"), new PrimitiveExpression(10))
+            }
+          }});
+    }
 
-		[Test]
-		public void EmptyArrayCreation()
-		{
-			var ace = ParseUtilCSharp.ParseExpression<ArrayCreateExpression>("new [] { }");
-			Assert.AreEqual(new Role[] {
-			                	Roles.LBrace,
-			                	Roles.RBrace
-			                }, ace.Initializer.Children.Select(c => c.Role).ToArray());
-		}
+    [Test]
+    public void EmptyArrayCreation()
+    {
+      var ace = ParseUtilCSharp.ParseExpression<ArrayCreateExpression>("new [] { }");
+      Assert.AreEqual(new Role[] {
+                        Roles.LBrace,
+                        Roles.RBrace
+                      }, ace.Initializer.Children.Select(c => c.Role).ToArray());
+    }
 
-		[Test]
-		public void ArrayInitializerWithCommaAtEnd()
-		{
-			var ace = ParseUtilCSharp.ParseExpression<ArrayCreateExpression>("new [] { 1, }");
-			Assert.AreEqual(new Role[] {
-			                	Roles.LBrace,
-			                	Roles.Expression,
-			                	Roles.Comma,
-			                	Roles.RBrace
-			                }, ace.Initializer.Children.Select(c => c.Role).ToArray());
-		}
-		
-		[Test]
-		public void IncompleteExpressionInArrayCreateExpression()
-		{
-			// test that the parser doesn't crash
-			ParseUtilCSharp.ParseExpression<ArrayCreateExpression>("new int[sections.]", expectErrors: true);
-		}
-	}
+    [Test]
+    public void ArrayInitializerWithCommaAtEnd()
+    {
+      var ace = ParseUtilCSharp.ParseExpression<ArrayCreateExpression>("new [] { 1, }");
+      Assert.AreEqual(new Role[] {
+                        Roles.LBrace,
+                        Roles.Expression,
+                        Roles.Comma,
+                        Roles.RBrace
+                      }, ace.Initializer.Children.Select(c => c.Role).ToArray());
+    }
+    
+    [Test]
+    public void IncompleteExpressionInArrayCreateExpression()
+    {
+      // test that the parser doesn't crash
+      ParseUtilCSharp.ParseExpression<ArrayCreateExpression>("new int[sections.]", expectErrors: true);
+    }
+  }
 }

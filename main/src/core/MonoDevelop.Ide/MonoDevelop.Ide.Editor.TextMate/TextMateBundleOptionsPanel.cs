@@ -29,37 +29,37 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.Editor.TextMate
 {
-	class TextMateBundleOptionsPanel : IOptionsPanel
-	{
-		TextMateBundleOptionsPanelWidget widget = new TextMateBundleOptionsPanelWidget ();
+  class TextMateBundleOptionsPanel : IOptionsPanel
+  {
+    TextMateBundleOptionsPanelWidget widget = new TextMateBundleOptionsPanelWidget ();
 
-		public TextMateBundleOptionsPanel ()
-		{
-		}
+    public TextMateBundleOptionsPanel ()
+    {
+    }
 
-		void IOptionsPanel.ApplyChanges ()
-		{
-		}
+    void IOptionsPanel.ApplyChanges ()
+    {
+    }
 
-		Control IOptionsPanel.CreatePanelWidget ()
-		{
-			return widget;
-		}
+    Control IOptionsPanel.CreatePanelWidget ()
+    {
+      return widget;
+    }
 
-		void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
-		{
-		}
+    void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
+    {
+    }
 
-		bool IOptionsPanel.IsVisible ()
-		{
-			return true;
-		}
+    bool IOptionsPanel.IsVisible ()
+    {
+      return true;
+    }
 
-		bool IOptionsPanel.ValidateChanges ()
-		{
-			return true;
-		}
+    bool IOptionsPanel.ValidateChanges ()
+    {
+      return true;
+    }
 
 
-	}
+  }
 }

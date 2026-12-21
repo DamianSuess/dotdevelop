@@ -29,30 +29,30 @@ using Mono.Debugging.Evaluation;
 
 namespace Mono.Debugging.Win32
 {
-	public class StringAdaptor: IStringAdaptor
-	{
-		readonly CorEvaluationContext ctx;
-		readonly CorStringValue str;
-		readonly CorValRef obj;
-		
-		public StringAdaptor (EvaluationContext ctx, CorValRef obj, CorStringValue str)
-		{
-			this.ctx = (CorEvaluationContext) ctx;
-			this.str = str;
-			this.obj = obj;
-		}
-		
-		public int Length {
-			get { return str.Length; }
-		}
-		
-		public string Value {
-			get { return str.String; }
-		}
-		
-		public string Substring (int index, int length)
-		{
-			return str.String.Substring (index, length);
-		}
-	}
+  public class StringAdaptor: IStringAdaptor
+  {
+    readonly CorEvaluationContext ctx;
+    readonly CorStringValue str;
+    readonly CorValRef obj;
+    
+    public StringAdaptor (EvaluationContext ctx, CorValRef obj, CorStringValue str)
+    {
+      this.ctx = (CorEvaluationContext) ctx;
+      this.str = str;
+      this.obj = obj;
+    }
+    
+    public int Length {
+      get { return str.Length; }
+    }
+    
+    public string Value {
+      get { return str.String; }
+    }
+    
+    public string Substring (int index, int length)
+    {
+      return str.String.Substring (index, length);
+    }
+  }
 }

@@ -38,76 +38,76 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Gettext.Editor
 {
-	[ExportFileDocumentController (FileExtension = ".po", Name = "Gettext Editor", CanUseAsDefault = true, InsertBefore = "DefaultDisplayBinding")]
-	class CatalogEditorView : FileDocumentController, IUndoHandler
-	{
-		Catalog catalog;
-		POEditorWidget poEditorWidget;
-		FilePath fileName;
-		
-		protected override Task OnInitialize (ModelDescriptor modelDescriptor, Properties status)
-		{
-			TabPageLabel = GettextCatalog.GetString ("Gettext Editor");
-			return base.OnInitialize (modelDescriptor, status);
-		}
+  [ExportFileDocumentController (FileExtension = ".po", Name = "Gettext Editor", CanUseAsDefault = true, InsertBefore = "DefaultDisplayBinding")]
+  class CatalogEditorView : FileDocumentController, IUndoHandler
+  {
+    Catalog catalog;
+    POEditorWidget poEditorWidget;
+    FilePath fileName;
+    
+    protected override Task OnInitialize (ModelDescriptor modelDescriptor, Properties status)
+    {
+      TabPageLabel = GettextCatalog.GetString ("Gettext Editor");
+      return base.OnInitialize (modelDescriptor, status);
+    }
 
-		protected override Control OnGetViewControl (DocumentViewContent view)
-		{
-			TranslationProject project = null;
+    protected override Control OnGetViewControl (DocumentViewContent view)
+    {
+      TranslationProject project = null;
 
-			if (IdeApp.IsInitialized) {
-				foreach (var tp in IdeApp.Workspace.GetAllItems<TranslationProject> ())
-					if (tp.BaseDirectory == FilePath.ParentDirectory)
-						project = tp;
-			}
+      if (IdeApp.IsInitialized) {
+        foreach (var tp in IdeApp.Workspace.GetAllItems<TranslationProject> ())
+          if (tp.BaseDirectory == FilePath.ParentDirectory)
+            project = tp;
+      }
 
-			catalog = new Catalog (project);
-			poEditorWidget = new POEditorWidget (project);
-			catalog.DirtyChanged += delegate (object sender, EventArgs args) {
-				HasUnsavedChanges = catalog.IsDirty;
-			};
+      catalog = new Catalog (project);
+      poEditorWidget = new POEditorWidget (project);
+      catalog.DirtyChanged += delegate (object sender, EventArgs args) {
+        HasUnsavedChanges = catalog.IsDirty;
+      };
 
-			catalog.Load (null, FilePath);
+      catalog.Load (null, FilePath);
 
-			poEditorWidget.Catalog = catalog;
-			poEditorWidget.POFileName = fileName;
-			poEditorWidget.UpdateRules (System.IO.Path.GetFileNameWithoutExtension (fileName));
-			return poEditorWidget;
-		}
+      poEditorWidget.Catalog = catalog;
+      poEditorWidget.POFileName = fileName;
+      poEditorWidget.UpdateRules (System.IO.Path.GetFileNameWithoutExtension (fileName));
+      return poEditorWidget;
+    }
 
-		protected override Task OnSave ()
-		{
-			catalog.Save (FilePath);
-			return Task.CompletedTask;
-		}
-		
-		#region IUndoHandler implementation
-		void IUndoHandler.Undo ()
-		{
-			poEditorWidget.Undo ();
-		}
-		
-		void IUndoHandler.Redo ()
-		{
-			poEditorWidget.Redo ();
-		}
-		
-		IDisposable IUndoHandler.OpenUndoGroup ()
-		{
-			return poEditorWidget.OpenUndoGroup ();
-		}
-		
-		bool IUndoHandler.EnableUndo {
-			get {
-				return poEditorWidget.EnableUndo;
-			}
-		}
-		
-		bool IUndoHandler.EnableRedo {
-			get {
-				return poEditorWidget.EnableRedo;
-			}
-		}
-		#endregion
-	}
+    protected override Task OnSave ()
+    {
+      catalog.Save (FilePath);
+      return Task.CompletedTask;
+    }
+    
+    #region IUndoHandler implementation
+    void IUndoHandler.Undo ()
+    {
+      poEditorWidget.Undo ();
+    }
+    
+    void IUndoHandler.Redo ()
+    {
+      poEditorWidget.Redo ();
+    }
+    
+    IDisposable IUndoHandler.OpenUndoGroup ()
+    {
+      return poEditorWidget.OpenUndoGroup ();
+    }
+    
+    bool IUndoHandler.EnableUndo {
+      get {
+        return poEditorWidget.EnableUndo;
+      }
+    }
+    
+    bool IUndoHandler.EnableRedo {
+      get {
+        return poEditorWidget.EnableRedo;
+      }
+    }
+    #endregion
+  }
 }

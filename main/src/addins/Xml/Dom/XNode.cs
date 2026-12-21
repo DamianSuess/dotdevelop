@@ -28,12 +28,12 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public abstract class XNode : XObject
-	{
-		protected XNode (DocumentLocation start) : base (start) {}
-		protected XNode (DocumentRegion region) : base (region) {}
-		protected XNode () {}
+  public abstract class XNode : XObject
+  {
+    protected XNode (DocumentLocation start) : base (start) {}
+    protected XNode (DocumentRegion region) : base (region) {}
+    protected XNode () {}
 
-		public XNode NextSibling { get; internal protected set; }
-	}
+    public XNode NextSibling { get; internal protected set; }
+  }
 }

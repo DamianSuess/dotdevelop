@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class StringLastIndexOfIsCultureSpecificIssueTest : InspectionActionTestBase
-	{
-		[Test]
-		public void TestLastIndexOf()
-		{
-			Test<StringLastIndexOfIsCultureSpecificIssue>(@"
+  [TestFixture]
+  public class StringLastIndexOfIsCultureSpecificIssueTest : InspectionActionTestBase
+  {
+    [Test]
+    public void TestLastIndexOf()
+    {
+      Test<StringLastIndexOfIsCultureSpecificIssue>(@"
 public class Test
 {
 	public void Foo (string bar)
@@ -53,12 +53,12 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<StringLastIndexOfIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<StringLastIndexOfIsCultureSpecificIssue>(@"
 public class Test
 {
 	public void Foo (string bar)
@@ -68,8 +68,8 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

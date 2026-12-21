@@ -32,29 +32,29 @@ using MonoDevelop.Ide.Gui.Shell;
 
 namespace IdeUnitTests
 {
-	public static class ServiceHelper
-	{
-		public static BasicServiceProvider SetupMockShell ()
-		{
-			var serviceProvider = new BasicServiceProvider ();
+  public static class ServiceHelper
+  {
+    public static BasicServiceProvider SetupMockShell ()
+    {
+      var serviceProvider = new BasicServiceProvider ();
 
-			serviceProvider.RegisterServiceType<IShell, MockShell> ();
-			serviceProvider.RegisterServiceType<ProgressMonitorManager, MockProgressMonitorManager>();
+      serviceProvider.RegisterServiceType<IShell, MockShell> ();
+      serviceProvider.RegisterServiceType<ProgressMonitorManager, MockProgressMonitorManager>();
 
-			return serviceProvider;
-		}
+      return serviceProvider;
+    }
 
-		public static async Task ForceShow (this Document doc)
-		{
-			var shell = (await Runtime.GetService<IShell> ()) as MockShell;
-			if (shell != null)
-				await shell.ShowDocument (doc);
-		}
+    public static async Task ForceShow (this Document doc)
+    {
+      var shell = (await Runtime.GetService<IShell> ()) as MockShell;
+      if (shell != null)
+        await shell.ShowDocument (doc);
+    }
 
-		public static MockShellWindow GetWindow (this Document doc)
-		{
-			var shell = Runtime.PeekService<IShell> () as MockShell;
-			return shell?.GetWindow (doc);
-		}
-	}
+    public static MockShellWindow GetWindow (this Document doc)
+    {
+      var shell = Runtime.PeekService<IShell> () as MockShell;
+      return shell?.GetWindow (doc);
+    }
+  }
 }

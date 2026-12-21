@@ -35,15 +35,15 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	interface IAssemblyBrowserNodeBuilder
-	{
-		Task<List<ReferenceSegment>> DisassembleAsync (TextEditor data, ITreeNavigator navigator);
-		Task<List<ReferenceSegment>> DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags);
-	}
+  interface IAssemblyBrowserNodeBuilder
+  {
+    Task<List<ReferenceSegment>> DisassembleAsync (TextEditor data, ITreeNavigator navigator);
+    Task<List<ReferenceSegment>> DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags);
+  }
 
-	class DecompileFlags
-	{
-		public bool PublicOnly { get; set; }
-		public bool MethodBodies { get; set; }
-	}
+  class DecompileFlags
+  {
+    public bool PublicOnly { get; set; }
+    public bool MethodBodies { get; set; }
+  }
 }

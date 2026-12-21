@@ -29,82 +29,82 @@ using Cairo;
 
 namespace MonoDevelop.VersionControl.Views
 {
-	[TestFixture()]
-	public class EditorCompareWidgetBaseTest
-	{
-		private delegate void ColorAssertion (Color color);
+  [TestFixture()]
+  public class EditorCompareWidgetBaseTest
+  {
+    private delegate void ColorAssertion (Color color);
 
-		[Test()]
-		public void TestRemovalLineColorIsRed ()
-		{
-			CheckCombinationsAreColor (new Hunk (0, 0, 1, 0), AssertIsRed);
-			CheckCombinationsAreColor (new Hunk (0, 0, 2, 0), AssertIsRed);
-		}
+    [Test()]
+    public void TestRemovalLineColorIsRed ()
+    {
+      CheckCombinationsAreColor (new Hunk (0, 0, 1, 0), AssertIsRed);
+      CheckCombinationsAreColor (new Hunk (0, 0, 2, 0), AssertIsRed);
+    }
 
-		[Test()]
-		public void TestAdditionLineColorIsGreen ()
-		{
-			CheckCombinationsAreColor (new Hunk (0, 0, 0, 1), AssertIsGreen);
-			CheckCombinationsAreColor (new Hunk (0, 0, 0, 2), AssertIsGreen);
-		}
+    [Test()]
+    public void TestAdditionLineColorIsGreen ()
+    {
+      CheckCombinationsAreColor (new Hunk (0, 0, 0, 1), AssertIsGreen);
+      CheckCombinationsAreColor (new Hunk (0, 0, 0, 2), AssertIsGreen);
+    }
 
-		[Test()]
-		public void TestAdditionAndRemovalLineColorIsGreen ()
-		{
-			CheckCombinationsAreColor (new Hunk (0, 0, 1, 1), AssertIsBlue);
-			CheckCombinationsAreColor (new Hunk (0, 0, 2, 2), AssertIsBlue);
-			CheckCombinationsAreColor (new Hunk (0, 0, 1, 2), AssertIsBlue);
-			CheckCombinationsAreColor (new Hunk (0, 0, 2, 1), AssertIsBlue);
-		}
+    [Test()]
+    public void TestAdditionAndRemovalLineColorIsGreen ()
+    {
+      CheckCombinationsAreColor (new Hunk (0, 0, 1, 1), AssertIsBlue);
+      CheckCombinationsAreColor (new Hunk (0, 0, 2, 2), AssertIsBlue);
+      CheckCombinationsAreColor (new Hunk (0, 0, 1, 2), AssertIsBlue);
+      CheckCombinationsAreColor (new Hunk (0, 0, 2, 1), AssertIsBlue);
+    }
 
-		[Ignore("No dark border colors with new flat design, borders have the same color")]
-		[Test()]
-		public void TestDarkColorsAreDarker ()
-		{
-			CheckDarkColoursAreDarker (new Hunk (0, 0, 1, 0));
-			CheckDarkColoursAreDarker (new Hunk (0, 0, 0, 1));
-			CheckDarkColoursAreDarker (new Hunk (0, 0, 1, 1));
-		}
+    [Ignore("No dark border colors with new flat design, borders have the same color")]
+    [Test()]
+    public void TestDarkColorsAreDarker ()
+    {
+      CheckDarkColoursAreDarker (new Hunk (0, 0, 1, 0));
+      CheckDarkColoursAreDarker (new Hunk (0, 0, 0, 1));
+      CheckDarkColoursAreDarker (new Hunk (0, 0, 1, 1));
+    }
 
-		private void CheckCombinationsAreColor (Hunk hunk, ColorAssertion assertion)
-		{
-			assertion (GetColor (hunk, true, true));
-			assertion (GetColor (hunk, true, false));
-			assertion (GetColor (hunk, false, true));
-			assertion (GetColor (hunk, false, false));
-		}
+    private void CheckCombinationsAreColor (Hunk hunk, ColorAssertion assertion)
+    {
+      assertion (GetColor (hunk, true, true));
+      assertion (GetColor (hunk, true, false));
+      assertion (GetColor (hunk, false, true));
+      assertion (GetColor (hunk, false, false));
+    }
 
-		private Color GetColor (Hunk hunk, bool removeSide, bool dark)
-		{
-			return EditorCompareWidgetBase.GetColor (hunk, removeSide, dark, 1.0);
-		}
+    private Color GetColor (Hunk hunk, bool removeSide, bool dark)
+    {
+      return EditorCompareWidgetBase.GetColor (hunk, removeSide, dark, 1.0);
+    }
 
-		private void AssertIsRed (Color color)
-		{
-			Assert.Greater (color.R, color.G);
-			Assert.Greater (color.R, color.B);
-		}
+    private void AssertIsRed (Color color)
+    {
+      Assert.Greater (color.R, color.G);
+      Assert.Greater (color.R, color.B);
+    }
 
-		private void AssertIsGreen (Color color)
-		{
-			Assert.Greater (color.G, color.R);
-			Assert.Greater (color.G, color.B);
-		}
+    private void AssertIsGreen (Color color)
+    {
+      Assert.Greater (color.G, color.R);
+      Assert.Greater (color.G, color.B);
+    }
 
-		private void AssertIsBlue (Color color)
-		{
-			Assert.Greater (color.B, color.G);
-			Assert.Greater (color.B, color.R);
-		}
+    private void AssertIsBlue (Color color)
+    {
+      Assert.Greater (color.B, color.G);
+      Assert.Greater (color.B, color.R);
+    }
 
-		private void CheckDarkColoursAreDarker (Hunk hunk)
-		{
-			Color dark = GetColor (hunk, true, true);
-			Color light = GetColor (hunk, true, false);
-			Assert.Less (dark.R, light.R);
-			Assert.Less (dark.B, light.B);
-			Assert.Less (dark.G, light.G);
-		}
-	}
+    private void CheckDarkColoursAreDarker (Hunk hunk)
+    {
+      Color dark = GetColor (hunk, true, true);
+      Color light = GetColor (hunk, true, false);
+      Assert.Less (dark.R, light.R);
+      Assert.Less (dark.B, light.B);
+      Assert.Less (dark.G, light.G);
+    }
+  }
 }
 

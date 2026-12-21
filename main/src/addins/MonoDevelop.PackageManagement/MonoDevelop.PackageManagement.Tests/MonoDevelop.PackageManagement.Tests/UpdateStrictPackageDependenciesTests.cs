@@ -37,52 +37,52 @@ using UnitTests;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class UpdateStrictPackageDependenciesTests : RestoreTestBase
-	{
-		[Test]
-		public async Task UpdatePackage_ReferenceInsideItemGroupWithCondition_ReferenceRemainsInsideItemGroupAfterUpdate ()
-		{
-			string solutionFileName = Util.GetSampleProject ("StrictNuGetDependency", "StrictNuGetDependency.sln");
-			using (solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
-				CreateNuGetConfigFile (solution.BaseDirectory);
-				var project = (DotNetProject)solution.FindProjectByName ("StrictNuGetDependency");
+  [TestFixture]
+  public class UpdateStrictPackageDependenciesTests : RestoreTestBase
+  {
+    [Test]
+    public async Task UpdatePackage_ReferenceInsideItemGroupWithCondition_ReferenceRemainsInsideItemGroupAfterUpdate ()
+    {
+      string solutionFileName = Util.GetSampleProject ("StrictNuGetDependency", "StrictNuGetDependency.sln");
+      using (solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
+        CreateNuGetConfigFile (solution.BaseDirectory);
+        var project = (DotNetProject)solution.FindProjectByName ("StrictNuGetDependency");
 
-				await RestoreNuGetPackages (solution);
+        await RestoreNuGetPackages (solution);
 
-				// Update NuGet packages
-				var packages = new List<PackageIdentity> ();
-				packages.Add (new PackageIdentity ("Test.Xam.Strict.Dependency.A", NuGetVersion.Parse ("1.1.0")));
-				packages.Add (new PackageIdentity ("Test.Xam.Strict.Dependency.B", NuGetVersion.Parse ("1.1.0")));
-				await UpdateNuGetPackages (project, packages);
+        // Update NuGet packages
+        var packages = new List<PackageIdentity> ();
+        packages.Add (new PackageIdentity ("Test.Xam.Strict.Dependency.A", NuGetVersion.Parse ("1.1.0")));
+        packages.Add (new PackageIdentity ("Test.Xam.Strict.Dependency.B", NuGetVersion.Parse ("1.1.0")));
+        await UpdateNuGetPackages (project, packages);
 
-				string expectedXml = Util.ToSystemEndings (File.ReadAllText (project.FileName.ChangeExtension (".csproj-saved")));
-				string actualXml = Util.ToSystemEndings (File.ReadAllText (project.FileName));
-				Assert.AreEqual (expectedXml, actualXml);
-			}
-		}
+        string expectedXml = Util.ToSystemEndings (File.ReadAllText (project.FileName.ChangeExtension (".csproj-saved")));
+        string actualXml = Util.ToSystemEndings (File.ReadAllText (project.FileName));
+        Assert.AreEqual (expectedXml, actualXml);
+      }
+    }
 
-		Task UpdateNuGetPackages (DotNetProject project, IEnumerable<PackageIdentity> packages)
-		{
-			var solutionManager = new MonoDevelopSolutionManager (project.ParentSolution);
-			var context = CreateNuGetProjectContext (solutionManager.Settings);
+    Task UpdateNuGetPackages (DotNetProject project, IEnumerable<PackageIdentity> packages)
+    {
+      var solutionManager = new MonoDevelopSolutionManager (project.ParentSolution);
+      var context = CreateNuGetProjectContext (solutionManager.Settings);
 
-			var sources = solutionManager.CreateSourceRepositoryProvider ().GetRepositories ().ToList ();
+      var sources = solutionManager.CreateSourceRepositoryProvider ().GetRepositories ().ToList ();
 
-			var action = new UpdateMultipleNuGetPackagesAction (
-				sources,
-				solutionManager,
-				context);
+      var action = new UpdateMultipleNuGetPackagesAction (
+        sources,
+        solutionManager,
+        context);
 
-			action.AddProject (new DotNetProjectProxy (project));
+      action.AddProject (new DotNetProjectProxy (project));
 
-			foreach (var package in packages) {
-				action.AddPackageToUpdate (package);
-			}
+      foreach (var package in packages) {
+        action.AddPackageToUpdate (package);
+      }
 
-			return Task.Run (() => {
-				action.Execute ();
-			});
-		}
-	}
+      return Task.Run (() => {
+        action.Execute ();
+      });
+    }
+  }
 }

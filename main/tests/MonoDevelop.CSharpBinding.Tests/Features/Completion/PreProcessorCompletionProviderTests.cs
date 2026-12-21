@@ -32,20 +32,20 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Tests.Features.Completion
 {
-	[TestFixture]
-	class PreProcessorCompletionProviderTests : AbstractCSharpCompletionProviderTests
-	{
-		protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
-		{
-			yield return new PreProcessorCompletionProvider ();
-		}
+  [TestFixture]
+  class PreProcessorCompletionProviderTests : AbstractCSharpCompletionProviderTests
+  {
+    protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
+    {
+      yield return new PreProcessorCompletionProvider ();
+    }
 
-		[Test]
-		public void TestIfDirective ()
-		{
-			VerifyItemExists (@"#if $$", "DEBUG");
-		}
+    [Test]
+    public void TestIfDirective ()
+    {
+      VerifyItemExists (@"#if $$", "DEBUG");
+    }
 
 
-	}
+  }
 }

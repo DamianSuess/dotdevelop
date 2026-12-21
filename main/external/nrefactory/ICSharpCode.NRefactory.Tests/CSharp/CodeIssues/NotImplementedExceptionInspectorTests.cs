@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class NotImplementedExceptionInspectorTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"class Foo
+  [TestFixture]
+  public class NotImplementedExceptionInspectorTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -45,9 +45,9 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new NotImplementedExceptionIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
-	}
+      TestRefactoringContext context;
+      var issues = GetIssues (new NotImplementedExceptionIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
+  }
 }

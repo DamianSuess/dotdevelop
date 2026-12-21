@@ -28,8 +28,8 @@ using System;
 
 namespace MonoDevelop.StressTest
 {
-	public interface ITestScenario
-	{
-		void Run ();
-	}
+  public interface ITestScenario
+  {
+    void Run ();
+  }
 }

@@ -32,30 +32,30 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	[DefaultServiceImplementation (typeof (DefaultWorkbench))]
-	internal interface IShell
-	{
-		IWorkbenchWindow ActiveWorkbenchWindow { get; }
+  [DefaultServiceImplementation (typeof (DefaultWorkbench))]
+  internal interface IShell
+  {
+    IWorkbenchWindow ActiveWorkbenchWindow { get; }
 
-		event EventHandler ActiveWorkbenchWindowChanged;
+    event EventHandler ActiveWorkbenchWindowChanged;
 
-		Task<IWorkbenchWindow> ShowView (DocumentController controller, IShellNotebook notebook, object viewCommandHandler);
-		void CloseView (IWorkbenchWindow window, bool animate);
+    Task<IWorkbenchWindow> ShowView (DocumentController controller, IShellNotebook notebook, object viewCommandHandler);
+    void CloseView (IWorkbenchWindow window, bool animate);
 
-		void Present ();
-	
-		event EventHandler<WindowReorderedEventArgs> WindowReordered;
-		event EventHandler<NotebookEventArgs> NotebookClosed;
-	}
+    void Present ();
+  
+    event EventHandler<WindowReorderedEventArgs> WindowReordered;
+    event EventHandler<NotebookEventArgs> NotebookClosed;
+  }
 
-	internal class WindowReorderedEventArgs: EventArgs
-	{
-		public int OldPosition { get; set; }
-		public int NewPosition { get; set; }
-	}
+  internal class WindowReorderedEventArgs: EventArgs
+  {
+    public int OldPosition { get; set; }
+    public int NewPosition { get; set; }
+  }
 
-	internal class NotebookEventArgs : EventArgs
-	{
-		public IShellNotebook Notebook { get; set; }
-	}
+  internal class NotebookEventArgs : EventArgs
+  {
+    public IShellNotebook Notebook { get; set; }
+  }
 }

@@ -29,36 +29,36 @@ using Xwt;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	abstract class ScaffolderWizardPageBase : WizardDialogPageBase
-	{
-		string subSubTitle;
-		protected ScaffolderWizardPageBase (ScaffolderArgs args)
-		{
-			Args = args;
-			CanGoBack = true;
-			CanGoNext = true;
-		}
+  abstract class ScaffolderWizardPageBase : WizardDialogPageBase
+  {
+    string subSubTitle;
+    protected ScaffolderWizardPageBase (ScaffolderArgs args)
+    {
+      Args = args;
+      CanGoBack = true;
+      CanGoNext = true;
+    }
 
-		public string SubSubTitle {
-			get => subSubTitle;
-			protected set => subSubTitle = value;
-		}
+    public string SubSubTitle {
+      get => subSubTitle;
+      protected set => subSubTitle = value;
+    }
 
-		protected ScaffolderArgs Args { get; }
+    protected ScaffolderArgs Args { get; }
 
-		protected override Control CreateControl ()
-		{
-			var mainBox = new VBox { Spacing = 0 };
-			var label = new Label (subSubTitle);
-			label.Font = label.Font.WithSize (18);
-			mainBox.PackStart (label, margin: 16);
-			var separator = new HSeparator ();
-			mainBox.PackStart (separator);
+    protected override Control CreateControl ()
+    {
+      var mainBox = new VBox { Spacing = 0 };
+      var label = new Label (subSubTitle);
+      label.Font = label.Font.WithSize (18);
+      mainBox.PackStart (label, margin: 16);
+      var separator = new HSeparator ();
+      mainBox.PackStart (separator);
 
-			mainBox.PackStart (GetMainControl (), margin: 16);
-			return new XwtControl (mainBox);
-		}
+      mainBox.PackStart (GetMainControl (), margin: 16);
+      return new XwtControl (mainBox);
+    }
 
-		protected abstract Widget GetMainControl ();
-	}
+    protected abstract Widget GetMainControl ();
+  }
 }

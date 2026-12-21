@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertNullableToShortFormIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			Test<ConvertNullableToShortFormIssue>(@"using System;
+  [TestFixture]
+  public class ConvertNullableToShortFormIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      Test<ConvertNullableToShortFormIssue>(@"using System;
 
 class Foo
 {
@@ -53,12 +53,12 @@ class Foo
 		return 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFullyQualifiedNameCase ()
-		{
-			Test<ConvertNullableToShortFormIssue>(@"class Foo
+    [Test]
+    public void TestFullyQualifiedNameCase ()
+    {
+      Test<ConvertNullableToShortFormIssue>(@"class Foo
 {
 	void Bar ()
 	{
@@ -71,25 +71,25 @@ class Foo
 		int? a;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestAlreadyShort ()
-		{
-			TestWrongContext<ConvertNullableToShortFormIssue>(@"class Foo
+    [Test]
+    public void TestAlreadyShort ()
+    {
+      TestWrongContext<ConvertNullableToShortFormIssue>(@"class Foo
 {
 	int? Bar (int o)
 	{
 		return 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalid ()
-		{
-			TestWrongContext<ConvertNullableToShortFormIssue>(@"using System;
+    [Test]
+    public void TestInvalid ()
+    {
+      TestWrongContext<ConvertNullableToShortFormIssue>(@"using System;
 namespace NN {
 	class Nullable<T> {}
 	class Foo
@@ -100,12 +100,12 @@ namespace NN {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidTypeOf ()
-		{
-			TestWrongContext<ConvertNullableToShortFormIssue>(@"using System;
+    [Test]
+    public void TestInvalidTypeOf ()
+    {
+      TestWrongContext<ConvertNullableToShortFormIssue>(@"using System;
 class Foo
 {
 	bool Bar (object o)
@@ -118,12 +118,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertNullableToShortFormIssue>(@"class Foo
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertNullableToShortFormIssue>(@"class Foo
 {
 	void Bar ()
 	{
@@ -131,7 +131,7 @@ class Foo
 		System.Nullable<int> a;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

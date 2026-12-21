@@ -42,168 +42,168 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	class WelcomePageFrame: EventBox
-	{
-		WelcomePageProjectBar projectBar;
-		Gtk.Widget welcomePage;
+  class WelcomePageFrame: EventBox
+  {
+    WelcomePageProjectBar projectBar;
+    Gtk.Widget welcomePage;
 
-		public WelcomePageFrame (Gtk.Widget w)
-		{
-			Accessible.Name = "WelcomePageFrame";
-			welcomePage = w;
-			VBox box = new VBox ();
-			box.Accessible.SetShouldIgnore (true);
+    public WelcomePageFrame (Gtk.Widget w)
+    {
+      Accessible.Name = "WelcomePageFrame";
+      welcomePage = w;
+      VBox box = new VBox ();
+      box.Accessible.SetShouldIgnore (true);
 
-			box.Show ();
-			projectBar = new WelcomePageProjectBar ();
-			box.PackStart (projectBar, false, false, 0);
+      box.Show ();
+      projectBar = new WelcomePageProjectBar ();
+      box.PackStart (projectBar, false, false, 0);
 
-			box.PackStart (welcomePage, true, true, 0);
-			CanFocus = true;
+      box.PackStart (welcomePage, true, true, 0);
+      CanFocus = true;
 
-			Add (box);
-			Show ();
-			UpdateProjectBar ();
+      Add (box);
+      Show ();
+      UpdateProjectBar ();
 
-			IdeApp.Workbench.GuiLocked += HandleGuiLocked;
-			IdeApp.Workbench.GuiUnlocked += HandleGuiUnlocked;
-		}
+      IdeApp.Workbench.GuiLocked += HandleGuiLocked;
+      IdeApp.Workbench.GuiUnlocked += HandleGuiUnlocked;
+    }
 
-		protected override void OnDestroyed ()
-		{
-			base.OnDestroyed ();
-			IdeApp.Workbench.GuiLocked -= HandleGuiLocked;
-			IdeApp.Workbench.GuiUnlocked -= HandleGuiUnlocked;
-		}
+    protected override void OnDestroyed ()
+    {
+      base.OnDestroyed ();
+      IdeApp.Workbench.GuiLocked -= HandleGuiLocked;
+      IdeApp.Workbench.GuiUnlocked -= HandleGuiUnlocked;
+    }
 
-		void HandleGuiUnlocked (object sender, EventArgs e)
-		{
-			Sensitive = true;
-		}
+    void HandleGuiUnlocked (object sender, EventArgs e)
+    {
+      Sensitive = true;
+    }
 
-		void HandleGuiLocked (object sender, EventArgs e)
-		{
-			Sensitive = false;
-		}
+    void HandleGuiLocked (object sender, EventArgs e)
+    {
+      Sensitive = false;
+    }
 
-		public void UpdateProjectBar ()
-		{
-			if (IdeApp.Workspace.IsOpen || IdeApp.Workbench.Documents.Count > 0) {
-				projectBar.UpdateContent ();
-				projectBar.ShowAll ();
-			}
-			else
-				projectBar.Hide ();
-		}
+    public void UpdateProjectBar ()
+    {
+      if (IdeApp.Workspace.IsOpen || IdeApp.Workbench.Documents.Count > 0) {
+        projectBar.UpdateContent ();
+        projectBar.ShowAll ();
+      }
+      else
+        projectBar.Hide ();
+    }
 
-		protected override void OnFocusGrabbed ()
-		{
-			welcomePage.GrabFocus ();
-		}
+    protected override void OnFocusGrabbed ()
+    {
+      welcomePage.GrabFocus ();
+    }
 
-		protected override bool OnKeyPressEvent (EventKey evnt)
-		{
-			if (evnt.Key == Gdk.Key.Escape && IdeApp.Workspace.IsOpen)
-				WelcomePageService.HideWelcomePage (true);
-			return base.OnKeyPressEvent (evnt);
-		}
+    protected override bool OnKeyPressEvent (EventKey evnt)
+    {
+      if (evnt.Key == Gdk.Key.Escape && IdeApp.Workspace.IsOpen)
+        WelcomePageService.HideWelcomePage (true);
+      return base.OnKeyPressEvent (evnt);
+    }
 
-		void HandleLastWorkspaceItemClosed (object sender, EventArgs e)
-		{
-			UpdateProjectBar ();
-		}
+    void HandleLastWorkspaceItemClosed (object sender, EventArgs e)
+    {
+      UpdateProjectBar ();
+    }
 
-		void HandleDocumentClosed (object sender, MonoDevelop.Ide.Gui.DocumentEventArgs e)
-		{
-			UpdateProjectBar ();
-		}
+    void HandleDocumentClosed (object sender, MonoDevelop.Ide.Gui.DocumentEventArgs e)
+    {
+      UpdateProjectBar ();
+    }
 
-		protected override void OnParentSet (Widget previous_parent)
-		{
-			base.OnParentSet (previous_parent);
-			if (Parent == null) {
-				IdeApp.Workspace.LastWorkspaceItemClosed -= HandleLastWorkspaceItemClosed;
-				IdeApp.Workbench.DocumentClosed -= HandleDocumentClosed;
-			} else {
-				IdeApp.Workspace.LastWorkspaceItemClosed += HandleLastWorkspaceItemClosed;
-				IdeApp.Workbench.DocumentClosed += HandleDocumentClosed;
-			}
-		}
-	}
+    protected override void OnParentSet (Widget previous_parent)
+    {
+      base.OnParentSet (previous_parent);
+      if (Parent == null) {
+        IdeApp.Workspace.LastWorkspaceItemClosed -= HandleLastWorkspaceItemClosed;
+        IdeApp.Workbench.DocumentClosed -= HandleDocumentClosed;
+      } else {
+        IdeApp.Workspace.LastWorkspaceItemClosed += HandleLastWorkspaceItemClosed;
+        IdeApp.Workbench.DocumentClosed += HandleDocumentClosed;
+      }
+    }
+  }
 
-	class WelcomePageProjectBar: HeaderBox
-	{
-		Gtk.Label messageLabel;
-		Gtk.Button backButton;
+  class WelcomePageProjectBar: HeaderBox
+  {
+    Gtk.Label messageLabel;
+    Gtk.Button backButton;
 
-		public WelcomePageProjectBar ()
-		{
-			Accessible.Name = "WelcomePageProjectBar";
-			SetPadding (3, 3, 12, 12);
-			GradientBackground = false;
-			BackgroundColor = MonoDevelop.Ide.Gui.Styles.BaseBackgroundColor.ToGdkColor ();
+    public WelcomePageProjectBar ()
+    {
+      Accessible.Name = "WelcomePageProjectBar";
+      SetPadding (3, 3, 12, 12);
+      GradientBackground = false;
+      BackgroundColor = MonoDevelop.Ide.Gui.Styles.BaseBackgroundColor.ToGdkColor ();
 
-			HBox box = new HBox (false, 6);
-			box.PackStart (messageLabel = new Gtk.Label () { Xalign = 0 }, true, true, 0);
-			backButton = new Gtk.Button ();
-			backButton.Accessible.Name = "WelcomePageProjectBar.BackButton";
-			box.PackEnd (backButton, false, false, 0);
+      HBox box = new HBox (false, 6);
+      box.PackStart (messageLabel = new Gtk.Label () { Xalign = 0 }, true, true, 0);
+      backButton = new Gtk.Button ();
+      backButton.Accessible.Name = "WelcomePageProjectBar.BackButton";
+      box.PackEnd (backButton, false, false, 0);
 
-			backButton.Clicked += delegate {
-				WelcomePageService.HideWelcomePage (true);
-			};
-			Add (box);
-			UpdateContent ();
-		}
+      backButton.Clicked += delegate {
+        WelcomePageService.HideWelcomePage (true);
+      };
+      Add (box);
+      UpdateContent ();
+    }
 
-		public void UpdateContent ()
-		{
-			if (IdeApp.Workspace.Items.Count > 0) {
-				var sols = IdeApp.Workspace.GetAllSolutions ().ToArray ();
-				if (sols.Length == 1) {
-					messageLabel.Text = GettextCatalog.GetString ("Solution '{0}' is currently open", sols [0].Name);
-					backButton.Label = GettextCatalog.GetString ("Go Back to Solution");
-				}
-				else if (sols.Length > 1) {
-					messageLabel.Text = GettextCatalog.GetString ("Solution '{0}' and others are currently open", sols [0].Name);
-					backButton.Label = GettextCatalog.GetString ("Go Back to Solutions");
-				}
-				else {
-					messageLabel.Text = GettextCatalog.GetString ("A workspace is currently open");
-					backButton.Label = GettextCatalog.GetString ("Go Back to Workspace");
-				}
-			} else if (IdeApp.Workbench.Documents.Count> 0) {
-				var files = IdeApp.Workbench.Documents.Where (d => d.IsFile).ToArray ();
-				if (files.Length == 1) {
-					messageLabel.Text = GettextCatalog.GetString ("The file '{0}' is currently open", files[0].FileName.FileName);
-					backButton.Label = GettextCatalog.GetString ("Go Back to File");
-				} else if (files.Length > 1) {
-					messageLabel.Text = GettextCatalog.GetString ("The file '{0}' and other are currently open", files[0].FileName.FileName);
-					backButton.Label = GettextCatalog.GetString ("Go Back to Files");
-				} else {
-					messageLabel.Text = GettextCatalog.GetString ("Some documents are currently open");
-					backButton.Label = GettextCatalog.GetString ("Go Back to Documents");
-				}
-			}
-		}
-		
-		//this is used to style like a tooltip
-		bool changeStyle = false;
-		
-		protected override void OnStyleSet (Gtk.Style previous_style)
-		{
-			if (changeStyle)
-				return;
-			changeStyle = true;
-			var surrogate = new TooltipStyleSurrogate ();
-			surrogate.EnsureStyle ();
-			this.Style = surrogate.Style;
-			surrogate.Destroy ();
+    public void UpdateContent ()
+    {
+      if (IdeApp.Workspace.Items.Count > 0) {
+        var sols = IdeApp.Workspace.GetAllSolutions ().ToArray ();
+        if (sols.Length == 1) {
+          messageLabel.Text = GettextCatalog.GetString ("Solution '{0}' is currently open", sols [0].Name);
+          backButton.Label = GettextCatalog.GetString ("Go Back to Solution");
+        }
+        else if (sols.Length > 1) {
+          messageLabel.Text = GettextCatalog.GetString ("Solution '{0}' and others are currently open", sols [0].Name);
+          backButton.Label = GettextCatalog.GetString ("Go Back to Solutions");
+        }
+        else {
+          messageLabel.Text = GettextCatalog.GetString ("A workspace is currently open");
+          backButton.Label = GettextCatalog.GetString ("Go Back to Workspace");
+        }
+      } else if (IdeApp.Workbench.Documents.Count> 0) {
+        var files = IdeApp.Workbench.Documents.Where (d => d.IsFile).ToArray ();
+        if (files.Length == 1) {
+          messageLabel.Text = GettextCatalog.GetString ("The file '{0}' is currently open", files[0].FileName.FileName);
+          backButton.Label = GettextCatalog.GetString ("Go Back to File");
+        } else if (files.Length > 1) {
+          messageLabel.Text = GettextCatalog.GetString ("The file '{0}' and other are currently open", files[0].FileName.FileName);
+          backButton.Label = GettextCatalog.GetString ("Go Back to Files");
+        } else {
+          messageLabel.Text = GettextCatalog.GetString ("Some documents are currently open");
+          backButton.Label = GettextCatalog.GetString ("Go Back to Documents");
+        }
+      }
+    }
+    
+    //this is used to style like a tooltip
+    bool changeStyle = false;
+    
+    protected override void OnStyleSet (Gtk.Style previous_style)
+    {
+      if (changeStyle)
+        return;
+      changeStyle = true;
+      var surrogate = new TooltipStyleSurrogate ();
+      surrogate.EnsureStyle ();
+      this.Style = surrogate.Style;
+      surrogate.Destroy ();
 
-			base.OnStyleSet (previous_style);
-			changeStyle = false;
-		}
-		
-		class TooltipStyleSurrogate : TooltipWindow {}
-	}
+      base.OnStyleSet (previous_style);
+      changeStyle = false;
+    }
+    
+    class TooltipStyleSurrogate : TooltipWindow {}
+  }
 }

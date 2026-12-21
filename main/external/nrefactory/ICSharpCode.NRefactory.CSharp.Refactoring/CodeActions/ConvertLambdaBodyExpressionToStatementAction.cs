@@ -26,38 +26,38 @@
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Converts expression of lambda body to statement",
-					Description = "Converts expression of lambda body to statement")]
-	public class ConvertLambdaBodyExpressionToStatementAction : SpecializedCodeAction<LambdaExpression>
-	{
+  [ContextAction ("Converts expression of lambda body to statement",
+          Description = "Converts expression of lambda body to statement")]
+  public class ConvertLambdaBodyExpressionToStatementAction : SpecializedCodeAction<LambdaExpression>
+  {
 
-		protected override CodeAction GetAction (RefactoringContext context, LambdaExpression node)
-		{
-			if (!node.ArrowToken.Contains (context.Location))
-				return null;
+    protected override CodeAction GetAction (RefactoringContext context, LambdaExpression node)
+    {
+      if (!node.ArrowToken.Contains (context.Location))
+        return null;
 
-			var bodyExpr = node.Body as Expression;
-			if (bodyExpr == null)
-				return null;
-			return new CodeAction (context.TranslateString ("Convert to lambda statement"),
-				script =>
-				{
-					var body = new BlockStatement ();
-					if (RequireReturnStatement (context, node)) {
-						body.Add (new ReturnStatement (bodyExpr.Clone ()));
-					} else {
-						body.Add (bodyExpr.Clone ());
-					}
-					script.Replace (bodyExpr, body);
-				},
-				node
-			);
-		}
+      var bodyExpr = node.Body as Expression;
+      if (bodyExpr == null)
+        return null;
+      return new CodeAction (context.TranslateString ("Convert to lambda statement"),
+        script =>
+        {
+          var body = new BlockStatement ();
+          if (RequireReturnStatement (context, node)) {
+            body.Add (new ReturnStatement (bodyExpr.Clone ()));
+          } else {
+            body.Add (bodyExpr.Clone ());
+          }
+          script.Replace (bodyExpr, body);
+        },
+        node
+      );
+    }
 
-		static bool RequireReturnStatement (RefactoringContext context, LambdaExpression lambda)
-		{
-			var type = LambdaHelper.GetLambdaReturnType (context, lambda);
-			return type != null && type.ReflectionName != "System.Void";
-		}
-	}
+    static bool RequireReturnStatement (RefactoringContext context, LambdaExpression lambda)
+    {
+      var type = LambdaHelper.GetLambdaReturnType (context, lambda);
+      return type != null && type.ReflectionName != "System.Void";
+    }
+  }
 }

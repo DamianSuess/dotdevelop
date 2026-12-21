@@ -28,21 +28,21 @@ using Xwt.Drawing;
 
 namespace Xwt.Backends
 {
-	public interface IColorSelectorBackend: IWidgetBackend
-	{
-		Color TextColor { get; set; }
-		Color Color { get; set; }
-		bool SupportsAlpha { get; set; }
-	}
-	
-	public interface IColorSelectorEventSink: IWidgetEventSink
-	{
-		void OnColorChanged ();
-	}
-	
-	public enum ColorSelectorEvent
-	{
-		ColorChanged
-	}
+  public interface IColorSelectorBackend: IWidgetBackend
+  {
+    Color TextColor { get; set; }
+    Color Color { get; set; }
+    bool SupportsAlpha { get; set; }
+  }
+  
+  public interface IColorSelectorEventSink: IWidgetEventSink
+  {
+    void OnColorChanged ();
+  }
+  
+  public enum ColorSelectorEvent
+  {
+    ColorChanged
+  }
 }
 

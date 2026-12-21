@@ -30,80 +30,80 @@ using Newtonsoft.Json;
 
 namespace MonoDevelop.UnitTesting
 {
-	/// <summary>
-	/// ResultsStore implementation that uses binary serializer
-	/// </summary>
-	public class BinaryResultsStore : AbstractResultsStore
-	{
-		static BinaryResultsStoreSerializer serializer = new BinaryResultsStoreSerializer();
+  /// <summary>
+  /// ResultsStore implementation that uses binary serializer
+  /// </summary>
+  public class BinaryResultsStore : AbstractResultsStore
+  {
+    static BinaryResultsStoreSerializer serializer = new BinaryResultsStoreSerializer();
 
-		public BinaryResultsStore (string directory, string storeId)
-			: base(serializer, directory, storeId)
-		{
-		}
-	}
+    public BinaryResultsStore (string directory, string storeId)
+      : base(serializer, directory, storeId)
+    {
+    }
+  }
 
-	/// <summary>
-	/// Serializer implementation that uses ICSharpCode.NRefactory.Utils.FastSerializer
-	/// as it's main method to serialize test records. The serializer is backward compatible
-	/// with the old xml-based serialization and will deserialize test record from xml
-	/// if the binary form is not yet present.
-	/// </summary>
-	public class BinaryResultsStoreSerializer : IResultsStoreSerializer
-	{
-		const string binaryExtension = ".test-result";
-		const string xmlExtension = ".xml";
+  /// <summary>
+  /// Serializer implementation that uses ICSharpCode.NRefactory.Utils.FastSerializer
+  /// as it's main method to serialize test records. The serializer is backward compatible
+  /// with the old xml-based serialization and will deserialize test record from xml
+  /// if the binary form is not yet present.
+  /// </summary>
+  public class BinaryResultsStoreSerializer : IResultsStoreSerializer
+  {
+    const string binaryExtension = ".test-result";
+    const string xmlExtension = ".xml";
 
-		JsonSerializer jsonSerializer = JsonSerializer.CreateDefault ();
-		XmlSerializer xmlSerializer;
+    JsonSerializer jsonSerializer = JsonSerializer.CreateDefault ();
+    XmlSerializer xmlSerializer;
 
-		XmlSerializer XmlSerializer {
-			get {
-				if (xmlSerializer == null) {
-					xmlSerializer = new XmlSerializer (typeof (TestRecord));
-				}
+    XmlSerializer XmlSerializer {
+      get {
+        if (xmlSerializer == null) {
+          xmlSerializer = new XmlSerializer (typeof (TestRecord));
+        }
 
-				return xmlSerializer;
-			}
-		}
+        return xmlSerializer;
+      }
+    }
 
-		public void Serialize (string xmlFilePath, TestRecord testRecord)
-		{
-			// no need for xml serialization because next time it will be
-			// deserialized from the binary format
-			string binaryFilePath = GetBinaryFilePath (xmlFilePath);
-			using var stream = File.OpenWrite (binaryFilePath);
-			using var writer = new StreamWriter (stream);
+    public void Serialize (string xmlFilePath, TestRecord testRecord)
+    {
+      // no need for xml serialization because next time it will be
+      // deserialized from the binary format
+      string binaryFilePath = GetBinaryFilePath (xmlFilePath);
+      using var stream = File.OpenWrite (binaryFilePath);
+      using var writer = new StreamWriter (stream);
 
-			jsonSerializer.Serialize (writer, testRecord);
-		}
+      jsonSerializer.Serialize (writer, testRecord);
+    }
 
-		public TestRecord Deserialize (string xmlFilePath)
-		{
-			string binaryFilePath = GetBinaryFilePath (xmlFilePath);
+    public TestRecord Deserialize (string xmlFilePath)
+    {
+      string binaryFilePath = GetBinaryFilePath (xmlFilePath);
 
-			// deserialize from the binary format if the file exists
-			if (File.Exists(binaryFilePath)) {
-				using var stream = File.OpenRead (binaryFilePath);
-				using var reader = new JsonTextReader (new StreamReader (stream));
-				return jsonSerializer.Deserialize<TestRecord> (reader);
-			}
+      // deserialize from the binary format if the file exists
+      if (File.Exists(binaryFilePath)) {
+        using var stream = File.OpenRead (binaryFilePath);
+        using var reader = new JsonTextReader (new StreamReader (stream));
+        return jsonSerializer.Deserialize<TestRecord> (reader);
+      }
 
-			// deserialize from xml if the file exists
-			if (File.Exists(xmlFilePath)) {
-				using (var reader = new StreamReader (xmlFilePath)) {
-					return (TestRecord) XmlSerializer.Deserialize (reader);
-				}
-			}
+      // deserialize from xml if the file exists
+      if (File.Exists(xmlFilePath)) {
+        using (var reader = new StreamReader (xmlFilePath)) {
+          return (TestRecord) XmlSerializer.Deserialize (reader);
+        }
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		string GetBinaryFilePath(string xmlFilePath)
-		{
-			// filename with the binary extension
-			return xmlFilePath.Substring (0, xmlFilePath.Length - xmlExtension.Length) + binaryExtension;
-		}
-	}
+    string GetBinaryFilePath(string xmlFilePath)
+    {
+      // filename with the binary extension
+      return xmlFilePath.Substring (0, xmlFilePath.Length - xmlExtension.Length) + binaryExtension;
+    }
+  }
 }
 

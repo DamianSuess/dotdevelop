@@ -31,42 +31,42 @@ using System.Linq;
 
 namespace MonoDevelop.Components.Mac
 {
-	class MDSubMenuItem : NSMenuItem, IUpdatableMenuItem
-	{
-		CommandEntrySet ces;
-		bool initiallyUpdated;
+  class MDSubMenuItem : NSMenuItem, IUpdatableMenuItem
+  {
+    CommandEntrySet ces;
+    bool initiallyUpdated;
 
-		public MDSubMenuItem (CommandManager manager, CommandEntrySet ces, CommandSource commandSource = CommandSource.MainMenu, object initialCommandTarget = null)
-		{
-			this.ces = ces;
+    public MDSubMenuItem (CommandManager manager, CommandEntrySet ces, CommandSource commandSource = CommandSource.MainMenu, object initialCommandTarget = null)
+    {
+      this.ces = ces;
 
-			this.Submenu = new MDMenu (manager, ces, commandSource, initialCommandTarget);
-			this.Title = this.Submenu.Title;
-		}
+      this.Submenu = new MDMenu (manager, ces, commandSource, initialCommandTarget);
+      this.Title = this.Submenu.Title;
+    }
 
-		public override string Title {
-			get {
-				if (!initiallyUpdated && !ces.AutoHide)
-					Update ();
-				return base.Title;
-			}
-			set => base.Title = value;
-		}
+    public override string Title {
+      get {
+        if (!initiallyUpdated && !ces.AutoHide)
+          Update ();
+        return base.Title;
+      }
+      set => base.Title = value;
+    }
 
-		public void Update (MDMenu parent, ref int index)
-		{
-			Update ();
-		}
+    public void Update (MDMenu parent, ref int index)
+    {
+      Update ();
+    }
 
-		public void Update ()
-		{
-			((MDMenu)Submenu).UpdateCommands ();
-			if (ces.AutoHide)
-				Hidden = Submenu.ItemArray ().All (item => item.Hidden);
-			else
-				Enabled = Submenu.ItemArray ().Any (item => !item.Hidden);
-			initiallyUpdated = true;
-		}
-	}
+    public void Update ()
+    {
+      ((MDMenu)Submenu).UpdateCommands ();
+      if (ces.AutoHide)
+        Hidden = Submenu.ItemArray ().All (item => item.Hidden);
+      else
+        Enabled = Submenu.ItemArray ().Any (item => !item.Hidden);
+      initiallyUpdated = true;
+    }
+  }
 }
 #endif

@@ -37,109 +37,109 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.GtkCore.NodeBuilders
 {
-	public class ActionGroupNodeBuilder: TypeNodeBuilder
-	{
-		public override Type CommandHandlerType {
-			get { return typeof(ActionGroupCommandHandler); }
-		}
-		
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/GtkCore/ContextMenu/ProjectPad.ActionGroup"; }
-		}
-			
-		public override Type NodeDataType {
-			get { return typeof(Stetic.ActionGroupInfo); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
-			return group.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
-			nodeInfo.Label = group.Name;
-			nodeInfo.Icon = Context.GetIcon ("md-gtkcore-actiongroup");
-		}
-		
-		public override void OnNodeAdded (object dataObject)
-		{
-			Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
-			group.Changed += new EventHandler (OnChanged);
-		}
-		
-		public override void OnNodeRemoved (object dataObject)
-		{
-			Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
-			group.Changed -= new EventHandler (OnChanged);
-		}
-		
-		void OnChanged (object s, EventArgs a)
-		{
-			ITreeBuilder tb = Context.GetTreeBuilder (s);
-			if (tb != null)
-				tb.Update ();
-		}	
-	}
-	
-	class ActionGroupCommandHandler: NodeCommandHandler
-	{
-		public override async void ActivateItem ()
-		{
-			GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.GetParentDataItem (typeof(GuiBuilderWindow), false);
-			if (w != null) {
-				if (w.SourceCodeFile == FilePath.Null && !w.BindToClass ())
-					return;
-				
-				Document doc = await IdeApp.Workbench.OpenDocument (w.SourceCodeFile, null, true);
-				if (doc != null) {
-					GuiBuilderView view = doc.GetContent<GuiBuilderView> ();
-					if (view != null)
-						view.ShowActionDesignerView (((Stetic.ActionGroupInfo) CurrentNode.DataItem).Name);
-				}
-			}
-			else {
-				Project project = (Project) CurrentNode.GetParentDataItem (typeof(Project), false);
-				Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) CurrentNode.DataItem;
-				await GuiBuilderService.OpenActionGroup (project, group);
-			}
-		}
-		
-		public override bool CanDeleteItem ()
-		{
-			// Don't allow deleting action groups local to a window
-			GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.GetParentDataItem (typeof(GuiBuilderWindow), false);
-			return (w == null);
-		}
-		
-		public override void DeleteItem ()
-		{
-			// Don't allow deleting action groups local to a window
-			GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.GetParentDataItem (typeof(GuiBuilderWindow), false);
-			if (w != null)
-				return;
+  public class ActionGroupNodeBuilder: TypeNodeBuilder
+  {
+    public override Type CommandHandlerType {
+      get { return typeof(ActionGroupCommandHandler); }
+    }
+    
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/GtkCore/ContextMenu/ProjectPad.ActionGroup"; }
+    }
+      
+    public override Type NodeDataType {
+      get { return typeof(Stetic.ActionGroupInfo); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
+      return group.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
+      nodeInfo.Label = group.Name;
+      nodeInfo.Icon = Context.GetIcon ("md-gtkcore-actiongroup");
+    }
+    
+    public override void OnNodeAdded (object dataObject)
+    {
+      Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
+      group.Changed += new EventHandler (OnChanged);
+    }
+    
+    public override void OnNodeRemoved (object dataObject)
+    {
+      Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) dataObject;
+      group.Changed -= new EventHandler (OnChanged);
+    }
+    
+    void OnChanged (object s, EventArgs a)
+    {
+      ITreeBuilder tb = Context.GetTreeBuilder (s);
+      if (tb != null)
+        tb.Update ();
+    }  
+  }
+  
+  class ActionGroupCommandHandler: NodeCommandHandler
+  {
+    public override async void ActivateItem ()
+    {
+      GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.GetParentDataItem (typeof(GuiBuilderWindow), false);
+      if (w != null) {
+        if (w.SourceCodeFile == FilePath.Null && !w.BindToClass ())
+          return;
+        
+        Document doc = await IdeApp.Workbench.OpenDocument (w.SourceCodeFile, null, true);
+        if (doc != null) {
+          GuiBuilderView view = doc.GetContent<GuiBuilderView> ();
+          if (view != null)
+            view.ShowActionDesignerView (((Stetic.ActionGroupInfo) CurrentNode.DataItem).Name);
+        }
+      }
+      else {
+        Project project = (Project) CurrentNode.GetParentDataItem (typeof(Project), false);
+        Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) CurrentNode.DataItem;
+        await GuiBuilderService.OpenActionGroup (project, group);
+      }
+    }
+    
+    public override bool CanDeleteItem ()
+    {
+      // Don't allow deleting action groups local to a window
+      GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.GetParentDataItem (typeof(GuiBuilderWindow), false);
+      return (w == null);
+    }
+    
+    public override void DeleteItem ()
+    {
+      // Don't allow deleting action groups local to a window
+      GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.GetParentDataItem (typeof(GuiBuilderWindow), false);
+      if (w != null)
+        return;
 
-			Project project = (Project) CurrentNode.GetParentDataItem (typeof(Project), false);
-			Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) CurrentNode.DataItem;
-			GuiBuilderProject gproject = GtkDesignInfo.FromProject (project).GuiBuilderProject;
-			string sfile = gproject.GetSourceCodeFile (group);
+      Project project = (Project) CurrentNode.GetParentDataItem (typeof(Project), false);
+      Stetic.ActionGroupInfo group = (Stetic.ActionGroupInfo) CurrentNode.DataItem;
+      GuiBuilderProject gproject = GtkDesignInfo.FromProject (project).GuiBuilderProject;
+      string sfile = gproject.GetSourceCodeFile (group);
 
-			if (sfile != null) {
-				using (ConfirmWindowDeleteDialog dialog = new ConfirmWindowDeleteDialog (group.Name, sfile, group)) {
-					if (dialog.Run () == (int) Gtk.ResponseType.Yes) {
-						if (dialog.DeleteFile) {
-							ProjectFile file = project.GetProjectFile (sfile);
-							if (file != null)
-								project.Files.Remove (file);
-						}
-						gproject.RemoveActionGroup (group);
-						gproject.SaveProject (false);
-						IdeApp.ProjectOperations.SaveAsync (project);
-					}
-				}
-			}
-		}
-	}
+      if (sfile != null) {
+        using (ConfirmWindowDeleteDialog dialog = new ConfirmWindowDeleteDialog (group.Name, sfile, group)) {
+          if (dialog.Run () == (int) Gtk.ResponseType.Yes) {
+            if (dialog.DeleteFile) {
+              ProjectFile file = project.GetProjectFile (sfile);
+              if (file != null)
+                project.Files.Remove (file);
+            }
+            gproject.RemoveActionGroup (group);
+            gproject.SaveProject (false);
+            IdeApp.ProjectOperations.SaveAsync (project);
+          }
+        }
+      }
+    }
+  }
 }

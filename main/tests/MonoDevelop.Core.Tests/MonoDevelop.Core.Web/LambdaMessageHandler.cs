@@ -11,22 +11,22 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core.Web
 {
-	internal class LambdaMessageHandler : HttpMessageHandler
-	{
-		private readonly Func<HttpRequestMessage, HttpResponseMessage> _delegate;
+  internal class LambdaMessageHandler : HttpMessageHandler
+  {
+    private readonly Func<HttpRequestMessage, HttpResponseMessage> _delegate;
 
-		public LambdaMessageHandler (Func<HttpRequestMessage, HttpResponseMessage> @delegate)
-		{
-			if (@delegate == null) {
-				throw new ArgumentNullException (nameof (@delegate));
-			}
+    public LambdaMessageHandler (Func<HttpRequestMessage, HttpResponseMessage> @delegate)
+    {
+      if (@delegate == null) {
+        throw new ArgumentNullException (nameof (@delegate));
+      }
 
-			_delegate = @delegate;
-		}
+      _delegate = @delegate;
+    }
 
-		protected override Task<HttpResponseMessage> SendAsync (HttpRequestMessage request, CancellationToken cancellationToken)
-		{
-			return Task.FromResult (_delegate (request));
-		}
-	}
+    protected override Task<HttpResponseMessage> SendAsync (HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+      return Task.FromResult (_delegate (request));
+    }
+  }
 }

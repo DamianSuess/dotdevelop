@@ -25,21 +25,21 @@ using MonoDevelop.TextEditor;
 
 namespace MonoDevelop.Xml.Editor
 {
-	public class LegacyEditorSupportProvider : ILegacyEditorSupportProvider
-	{
-		public bool PreferLegacyEditor (FileDescriptor modelDescriptor)
-		{
-			var mimeType = modelDescriptor.MimeType;
-			if (string.IsNullOrEmpty (mimeType))
-				mimeType = MimeTypeCatalog.Instance.FindMimeTypeForFile (modelDescriptor.FilePath)?.Id;
+  public class LegacyEditorSupportProvider : ILegacyEditorSupportProvider
+  {
+    public bool PreferLegacyEditor (FileDescriptor modelDescriptor)
+    {
+      var mimeType = modelDescriptor.MimeType;
+      if (string.IsNullOrEmpty (mimeType))
+        mimeType = MimeTypeCatalog.Instance.FindMimeTypeForFile (modelDescriptor.FilePath)?.Id;
 
-			if (!string.IsNullOrEmpty (mimeType) && MimeTypeCatalog.Instance.GetMimeTypeIsSubtype (
-				mimeType,
-				MimeTypeCatalog.ApplicationXml))
-				return true;
+      if (!string.IsNullOrEmpty (mimeType) && MimeTypeCatalog.Instance.GetMimeTypeIsSubtype (
+        mimeType,
+        MimeTypeCatalog.ApplicationXml))
+        return true;
 
 
-			return XmlFileAssociationManager.GetAssociationForFileName (modelDescriptor.FilePath) != null;
-		}
-	}
+      return XmlFileAssociationManager.GetAssociationForFileName (modelDescriptor.FilePath) != null;
+    }
+  }
 }

@@ -27,14 +27,14 @@ using System;
 
 namespace Xwt
 {
-	public class ListViewRowEventArgs: EventArgs
-	{
-		public ListViewRowEventArgs (int rowIndex)
-		{
-			RowIndex = rowIndex;
-		}
+  public class ListViewRowEventArgs: EventArgs
+  {
+    public ListViewRowEventArgs (int rowIndex)
+    {
+      RowIndex = rowIndex;
+    }
 
-		public int RowIndex { get; private set; }
-	}
+    public int RowIndex { get; private set; }
+  }
 }
 

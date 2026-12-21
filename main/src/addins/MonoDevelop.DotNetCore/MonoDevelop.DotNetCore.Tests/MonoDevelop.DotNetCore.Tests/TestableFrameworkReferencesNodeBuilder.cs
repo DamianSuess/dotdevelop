@@ -32,20 +32,20 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	class TestableFrameworkReferencesNodeBuilder : FrameworkReferencesNodeBuilder
-	{
-		public List<object> ChildNodes = new List<object> ();
+  class TestableFrameworkReferencesNodeBuilder : FrameworkReferencesNodeBuilder
+  {
+    public List<object> ChildNodes = new List<object> ();
 
-		public IEnumerable<FrameworkReferenceNode> ChildNodesAsFrameworkReferenceNode ()
-		{
-			return ChildNodes.OfType<FrameworkReferenceNode> ();
-		}
+    public IEnumerable<FrameworkReferenceNode> ChildNodesAsFrameworkReferenceNode ()
+    {
+      return ChildNodes.OfType<FrameworkReferenceNode> ();
+    }
 
-		protected override void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
-		{
-			foreach (var dataObject in dataObjects) {
-				ChildNodes.Add (dataObject);
-			}
-		}
-	}
+    protected override void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
+    {
+      foreach (var dataObject in dataObjects) {
+        ChildNodes.Add (dataObject);
+      }
+    }
+  }
 }

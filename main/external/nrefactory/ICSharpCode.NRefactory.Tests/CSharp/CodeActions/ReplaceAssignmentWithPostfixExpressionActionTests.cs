@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ReplaceAssignmentWithPostfixExpressionActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestAdd ()
-		{
-			Test<ReplaceAssignmentWithPostfixExpressionAction> (@"
+  [TestFixture]
+  public class ReplaceAssignmentWithPostfixExpressionActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestAdd ()
+    {
+      Test<ReplaceAssignmentWithPostfixExpressionAction> (@"
 class Test
 {
 	void Foo (int i)
@@ -50,12 +50,12 @@ class Test
 		i++;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSub ()
-		{
-			Test<ReplaceAssignmentWithPostfixExpressionAction> (@"
+    [Test]
+    public void TestSub ()
+    {
+      Test<ReplaceAssignmentWithPostfixExpressionAction> (@"
 class Test
 {
 	void Foo (int i)
@@ -70,13 +70,13 @@ class Test
 		i--;
 	}
 }");
-		}
-	
+    }
+  
 
-		[Test]
-		public void TestAddCase2 ()
-		{
-			Test<ReplaceAssignmentWithPostfixExpressionAction> (@"
+    [Test]
+    public void TestAddCase2 ()
+    {
+      Test<ReplaceAssignmentWithPostfixExpressionAction> (@"
 class Test
 {
 	void Foo (int i)
@@ -91,8 +91,8 @@ class Test
 		i++;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

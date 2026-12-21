@@ -28,9 +28,9 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public interface IDotNetFileContainer
-	{
-		string GetDefaultNamespace (string fileName, bool useVisualStudioNamingPolicy = false);
-	}
+  public interface IDotNetFileContainer
+  {
+    string GetDefaultNamespace (string fileName, bool useVisualStudioNamingPolicy = false);
+  }
 }
 

@@ -30,18 +30,18 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Xml.Editor
 {
-	class XmlSchemaNode : ExtensionNode
-	{
+  class XmlSchemaNode : ExtensionNode
+  {
 #pragma warning disable 0649
-		[NodeAttribute ("file", true)]
-		string file;
+    [NodeAttribute ("file", true)]
+    string file;
 #pragma warning restore 0649
-		
-		public FilePath File {
-			get {
-				return Addin.GetFilePath (file);
-			}
-		}
-	}
+    
+    public FilePath File {
+      get {
+        return Addin.GetFilePath (file);
+      }
+    }
+  }
 }
 

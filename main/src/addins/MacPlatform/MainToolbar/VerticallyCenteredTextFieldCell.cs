@@ -30,53 +30,53 @@ using Foundation;
 
 namespace MonoDevelop.MacIntegration.MainToolbar
 {
-	class VerticallyCenteredTextFieldCell : NSTextFieldCell
-	{
-		nfloat offset;
-		public VerticallyCenteredTextFieldCell (nfloat yOffset)
-		{
-			offset = yOffset;
-		}
+  class VerticallyCenteredTextFieldCell : NSTextFieldCell
+  {
+    nfloat offset;
+    public VerticallyCenteredTextFieldCell (nfloat yOffset)
+    {
+      offset = yOffset;
+    }
 
-		// This is invoked from the `Copy (NSZone)` method. ObjC sometimes clones the native NSTextFieldCell so we need to be able
-		// to create a new managed wrapper for it.
-		protected VerticallyCenteredTextFieldCell (IntPtr ptr)
-			: base (ptr)
-		{
-		}
+    // This is invoked from the `Copy (NSZone)` method. ObjC sometimes clones the native NSTextFieldCell so we need to be able
+    // to create a new managed wrapper for it.
+    protected VerticallyCenteredTextFieldCell (IntPtr ptr)
+      : base (ptr)
+    {
+    }
 
-		/// <summary>
-		/// Like what happens for the ios designer, AppKit can sometimes clone the native `NSTextFieldCell` using the Copy (NSZone)
-		/// method. We *need* to ensure we can create a new managed wrapper for the cloned native object so we need the IntPtr
-		/// constructor. NOTE: By keeping this override in managed we ensure the new wrapper C# object is created ~immediately,
-		/// which makes it easier to debug issues.
-		/// </summary>
-		/// <returns>The copy.</returns>
-		/// <param name="zone">Zone.</param>
-		public override NSObject Copy (NSZone zone)
-		{
-			// Don't remove this override because the comment on this explains why we need this!
-			var newCell = (VerticallyCenteredTextFieldCell) base.Copy (zone);
-			newCell.offset = offset;
-			return newCell;
-		}
+    /// <summary>
+    /// Like what happens for the ios designer, AppKit can sometimes clone the native `NSTextFieldCell` using the Copy (NSZone)
+    /// method. We *need* to ensure we can create a new managed wrapper for the cloned native object so we need the IntPtr
+    /// constructor. NOTE: By keeping this override in managed we ensure the new wrapper C# object is created ~immediately,
+    /// which makes it easier to debug issues.
+    /// </summary>
+    /// <returns>The copy.</returns>
+    /// <param name="zone">Zone.</param>
+    public override NSObject Copy (NSZone zone)
+    {
+      // Don't remove this override because the comment on this explains why we need this!
+      var newCell = (VerticallyCenteredTextFieldCell) base.Copy (zone);
+      newCell.offset = offset;
+      return newCell;
+    }
 
-		public override CGRect DrawingRectForBounds (CGRect theRect)
-		{
-			// Get the parent's idea of where we should draw.
-			CGRect newRect = base.DrawingRectForBounds (theRect);
+    public override CGRect DrawingRectForBounds (CGRect theRect)
+    {
+      // Get the parent's idea of where we should draw.
+      CGRect newRect = base.DrawingRectForBounds (theRect);
 
-			// Ideal size for the text.
-			CGSize textSize = CellSizeForBounds (theRect);
+      // Ideal size for the text.
+      CGSize textSize = CellSizeForBounds (theRect);
 
-			// Center in the rect.
-			nfloat heightDelta = newRect.Size.Height - textSize.Height;
-			if (heightDelta > 0) {
-				newRect.Size = new CGSize (newRect.Width, newRect.Height - heightDelta);
-				newRect.Location = new CGPoint (newRect.X, newRect.Y + heightDelta / 2 + offset);
-			}
-			return newRect;
-		}
-	}
+      // Center in the rect.
+      nfloat heightDelta = newRect.Size.Height - textSize.Height;
+      if (heightDelta > 0) {
+        newRect.Size = new CGSize (newRect.Width, newRect.Height - heightDelta);
+        newRect.Location = new CGPoint (newRect.X, newRect.Y + heightDelta / 2 + offset);
+      }
+      return newRect;
+    }
+  }
 }
 

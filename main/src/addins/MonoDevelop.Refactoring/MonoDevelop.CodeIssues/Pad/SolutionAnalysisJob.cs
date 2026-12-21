@@ -30,43 +30,43 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class SolutionAnalysisJob : SimpleAnalysisJob
-	{
-		public SolutionAnalysisJob (Solution solution) : base(GetApplicableFiles(solution))
-		{
-		}
+  public class SolutionAnalysisJob : SimpleAnalysisJob
+  {
+    public SolutionAnalysisJob (Solution solution) : base(GetApplicableFiles(solution))
+    {
+    }
 
-		static IList<ProjectFile> GetApplicableFiles (Solution solution)
-		{
-			var configurationSelector = IdeApp.Workspace.ActiveConfiguration;
-			var config = solution.GetConfiguration (configurationSelector);
-			return solution.GetAllProjects ()
-				.Where (config.BuildEnabledForItem)
-				.SelectMany (p => p.Files)
-				.Where (f => f.BuildAction == BuildAction.Compile)
-				.Distinct (new FilePathComparer())
-				.ToList ();
-		}
+    static IList<ProjectFile> GetApplicableFiles (Solution solution)
+    {
+      var configurationSelector = IdeApp.Workspace.ActiveConfiguration;
+      var config = solution.GetConfiguration (configurationSelector);
+      return solution.GetAllProjects ()
+        .Where (config.BuildEnabledForItem)
+        .SelectMany (p => p.Files)
+        .Where (f => f.BuildAction == BuildAction.Compile)
+        .Distinct (new FilePathComparer())
+        .ToList ();
+    }
 
-		class FilePathComparer : IEqualityComparer<ProjectFile>
-		{
-			#region IEqualityComparer implementation
+    class FilePathComparer : IEqualityComparer<ProjectFile>
+    {
+      #region IEqualityComparer implementation
 
-			public bool Equals (ProjectFile x, ProjectFile y)
-			{
-				return x == y ||
-					(x != null &&
-					 y != null &&
-					 x.Name == y.Name);
-			}
+      public bool Equals (ProjectFile x, ProjectFile y)
+      {
+        return x == y ||
+          (x != null &&
+           y != null &&
+           x.Name == y.Name);
+      }
 
-			public int GetHashCode (ProjectFile obj)
-			{
-				return obj == null ? -1 : obj.Name.GetHashCode ();
-			}
+      public int GetHashCode (ProjectFile obj)
+      {
+        return obj == null ? -1 : obj.Name.GetHashCode ();
+      }
 
-			#endregion
-		}
-	}
+      #endregion
+    }
+  }
 }
 

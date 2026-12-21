@@ -23,36 +23,36 @@ using ICSharpCode.NRefactory.Editor;
 
 namespace ICSharpCode.NRefactory.Xml
 {
-	/// <summary>
-	/// The root object of the XML document
-	/// </summary>
-	public class AXmlDocument : AXmlObject
-	{
-		internal AXmlDocument(AXmlObject parent, int startOffset, InternalDocument internalObject)
-			: base(parent, startOffset, internalObject)
-		{
-		}
-		
-		internal override ObjectIterator CreateIteratorForReader()
-		{
-			return new ObjectIterator(internalObject.NestedObjects, startOffset);
-		}
-		
-		/// <inheritdoc/>
-		public override void AcceptVisitor(AXmlVisitor visitor)
-		{
-			visitor.VisitDocument(this);
-		}
-		
-		/// <inheritdoc/>
-		public override string ToString()
-		{
-			return string.Format(CultureInfo.InvariantCulture, "[{0} Chld:{1}]", base.ToString(), this.Children.Count);
-		}
-		
-		/// <summary>
-		/// Represents an empty document.
-		/// </summary>
-		public readonly static AXmlDocument Empty = new AXmlDocument(null, 0, new InternalDocument());
-	}
+  /// <summary>
+  /// The root object of the XML document
+  /// </summary>
+  public class AXmlDocument : AXmlObject
+  {
+    internal AXmlDocument(AXmlObject parent, int startOffset, InternalDocument internalObject)
+      : base(parent, startOffset, internalObject)
+    {
+    }
+    
+    internal override ObjectIterator CreateIteratorForReader()
+    {
+      return new ObjectIterator(internalObject.NestedObjects, startOffset);
+    }
+    
+    /// <inheritdoc/>
+    public override void AcceptVisitor(AXmlVisitor visitor)
+    {
+      visitor.VisitDocument(this);
+    }
+    
+    /// <inheritdoc/>
+    public override string ToString()
+    {
+      return string.Format(CultureInfo.InvariantCulture, "[{0} Chld:{1}]", base.ToString(), this.Children.Count);
+    }
+    
+    /// <summary>
+    /// Represents an empty document.
+    /// </summary>
+    public readonly static AXmlDocument Empty = new AXmlDocument(null, 0, new InternalDocument());
+  }
 }

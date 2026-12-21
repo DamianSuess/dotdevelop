@@ -34,45 +34,45 @@ using NUnit.Framework;
 
 namespace MacPlatform.Tests
 {
-	[TestFixture]
-	public class MemoryMonitorTests : IdeTestBase
-	{
-		[Test]
-		public async Task TestMemoryMonitorWithSimulatedValues ()
-		{
-			using (var monitor = new MacPlatformService.MacMemoryMonitor ()) {
-				var countsReached = new Dictionary<PlatformMemoryStatus, int> ();
+  [TestFixture]
+  public class MemoryMonitorTests : IdeTestBase
+  {
+    [Test]
+    public async Task TestMemoryMonitorWithSimulatedValues ()
+    {
+      using (var monitor = new MacPlatformService.MacMemoryMonitor ()) {
+        var countsReached = new Dictionary<PlatformMemoryStatus, int> ();
 
-				monitor.StatusChanged += (o, args) => {
-					if (!countsReached.TryGetValue (args.MemoryStatus, out int count))
-						count = 0;
-					countsReached [args.MemoryStatus] = ++count;
-				};
+        monitor.StatusChanged += (o, args) => {
+          if (!countsReached.TryGetValue (args.MemoryStatus, out int count))
+            count = 0;
+          countsReached [args.MemoryStatus] = ++count;
+        };
 
-				await SimulateMemoryPressure ("warn");
-				await SimulateMemoryPressure ("critical");
+        await SimulateMemoryPressure ("warn");
+        await SimulateMemoryPressure ("critical");
 
-				Assert.That (countsReached [PlatformMemoryStatus.Low], Is.GreaterThanOrEqualTo (1));
-				Assert.That (countsReached [PlatformMemoryStatus.Critical], Is.GreaterThanOrEqualTo (1));
-			}
-		}
+        Assert.That (countsReached [PlatformMemoryStatus.Low], Is.GreaterThanOrEqualTo (1));
+        Assert.That (countsReached [PlatformMemoryStatus.Critical], Is.GreaterThanOrEqualTo (1));
+      }
+    }
 
-		// We need root for this to work.
-		static async Task SimulateMemoryPressure (string kind)
-		{
-			using (var cts = new CancellationTokenSource (TimeSpan.FromSeconds (3))) {
-				var done = new TaskCompletionSource<bool> ();
+    // We need root for this to work.
+    static async Task SimulateMemoryPressure (string kind)
+    {
+      using (var cts = new CancellationTokenSource (TimeSpan.FromSeconds (3))) {
+        var done = new TaskCompletionSource<bool> ();
 
-				var psi = new ProcessStartInfo ("/usr/bin/sudo", "-n /usr/bin/memory_pressure -S -l " + kind) {
-				};
-				
-				using (var process = Process.Start (psi)) {
-					process.Exited += (o, args) => done.SetResult (true);
-					process.EnableRaisingEvents = true;
+        var psi = new ProcessStartInfo ("/usr/bin/sudo", "-n /usr/bin/memory_pressure -S -l " + kind) {
+        };
+        
+        using (var process = Process.Start (psi)) {
+          process.Exited += (o, args) => done.SetResult (true);
+          process.EnableRaisingEvents = true;
 
-					await done.Task;
-				}
-			}
-		}
-	}
+          await done.Task;
+        }
+      }
+    }
+  }
 }

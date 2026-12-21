@@ -2,8 +2,8 @@
 // Unit tests for CloneMethodShouldNotReturnNullRule
 //
 // Authors:
-//	Nidhi Rawal <sonu2404@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Nidhi Rawal <sonu2404@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (c) <2007> Nidhi Rawal
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -35,118 +35,118 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.BadPractice {
 
-	[TestFixture]
-	public class CloneMethodShouldNotReturnNullTest : MethodRuleTestFixture<CloneMethodShouldNotReturnNullRule> {
+  [TestFixture]
+  public class CloneMethodShouldNotReturnNullTest : MethodRuleTestFixture<CloneMethodShouldNotReturnNullRule> {
 
-		abstract class CloneAbstract : ICloneable {
-			public abstract object Clone ();
-		}
+    abstract class CloneAbstract : ICloneable {
+      public abstract object Clone ();
+    }
 
-		[Test]
-		public void NoIL ()
-		{
-			AssertRuleDoesNotApply<CloneAbstract> ();
-		}
+    [Test]
+    public void NoIL ()
+    {
+      AssertRuleDoesNotApply<CloneAbstract> ();
+    }
 
-		public class CloneMethodReturningNull: ICloneable {
-			public object Clone ()
-			{
-				return null;
-			}
-		}
+    public class CloneMethodReturningNull: ICloneable {
+      public object Clone ()
+      {
+        return null;
+      }
+    }
 
-		[Test]
-		public void CloneMethodReturningNullTest ()
-		{
-			AssertRuleFailure<CloneMethodReturningNull> ("Clone", 1);
-		}
+    [Test]
+    public void CloneMethodReturningNullTest ()
+    {
+      AssertRuleFailure<CloneMethodReturningNull> ("Clone", 1);
+    }
 
-		public class CloneMethodNotReturningNull: ICloneable
-		{
-			public object Clone ()
-			{
-				return this.MemberwiseClone ();
-			}
-		}
+    public class CloneMethodNotReturningNull: ICloneable
+    {
+      public object Clone ()
+      {
+        return this.MemberwiseClone ();
+      }
+    }
 
-		[Test]
-		public void CloneMethodNotReturningNullTest ()
-		{
-			// no LDNULL
-			AssertRuleDoesNotApply<CloneMethodNotReturningNull> ();
-		}
+    [Test]
+    public void CloneMethodNotReturningNullTest ()
+    {
+      // no LDNULL
+      AssertRuleDoesNotApply<CloneMethodNotReturningNull> ();
+    }
 
-		public class NotUsingICloneableClone
-		{
-			public object Clone ()
-			{
-				return null;
-			}
-		}
+    public class NotUsingICloneableClone
+    {
+      public object Clone ()
+      {
+        return null;
+      }
+    }
 
-		[Test]
-		public void NotUsingICloneableCloneTest ()
-		{
-			AssertRuleDoesNotApply<NotUsingICloneableClone> ("Clone");
-		}
+    [Test]
+    public void NotUsingICloneableCloneTest ()
+    {
+      AssertRuleDoesNotApply<NotUsingICloneableClone> ("Clone");
+    }
 
-		public class CloneWithDifferentArgsReturningNull: ICloneable
-		{
-			public virtual object Clone ()
-			{
-				return this.MemberwiseClone ();
-			}
-			
-			public object Clone (int j)
-			{
-				return null;
-			}
-		}
+    public class CloneWithDifferentArgsReturningNull: ICloneable
+    {
+      public virtual object Clone ()
+      {
+        return this.MemberwiseClone ();
+      }
+      
+      public object Clone (int j)
+      {
+        return null;
+      }
+    }
 
-		[Test]
-		public void cloneWithDifferentArgsReturningNullTest ()
-		{
-			// no LDNULL in Clone() and wrong signature for Clone(int)
-			AssertRuleDoesNotApply<CloneWithDifferentArgsReturningNull> ();
-		}
+    [Test]
+    public void cloneWithDifferentArgsReturningNullTest ()
+    {
+      // no LDNULL in Clone() and wrong signature for Clone(int)
+      AssertRuleDoesNotApply<CloneWithDifferentArgsReturningNull> ();
+    }
 
-		public class CloneReturningNullInSomeConditions: ICloneable
-		{
-			public bool test (int j)
-			{
-				if (j > 10)
-					return true;
-				else
-					return false;
-			}
-			
-			public object Clone()
-			{
-				if (test (11))
-					return MemberwiseClone();
-				else
-					return null;
-			}
-		}
-			
-		[Test]
-		public void CloneReturningNullInSomeConditionsTest ()
-		{
-			AssertRuleFailure<CloneReturningNullInSomeConditions> ("Clone", 1);
-		}
+    public class CloneReturningNullInSomeConditions: ICloneable
+    {
+      public bool test (int j)
+      {
+        if (j > 10)
+          return true;
+        else
+          return false;
+      }
+      
+      public object Clone()
+      {
+        if (test (11))
+          return MemberwiseClone();
+        else
+          return null;
+      }
+    }
+      
+    [Test]
+    public void CloneReturningNullInSomeConditionsTest ()
+    {
+      AssertRuleFailure<CloneReturningNullInSomeConditions> ("Clone", 1);
+    }
 
-		public class CloneWithInlineIf: ICloneable {
-			public object Clone ()
-			{
-				return (this is ICloneable) ? null : MemberwiseClone ();
-			}
-		}
+    public class CloneWithInlineIf: ICloneable {
+      public object Clone ()
+      {
+        return (this is ICloneable) ? null : MemberwiseClone ();
+      }
+    }
 
-		[Test]
-		public void InlineIf ()
-		{
-			AssertRuleFailure<CloneWithInlineIf> ("Clone", 1);
-		}
-	}
+    [Test]
+    public void InlineIf ()
+    {
+      AssertRuleFailure<CloneWithInlineIf> ("Clone", 1);
+    }
+  }
 }
 

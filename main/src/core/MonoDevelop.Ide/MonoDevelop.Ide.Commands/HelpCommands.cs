@@ -36,149 +36,149 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Commands
 {
-	/// <summary>
-	/// Copied from MonoDevelop.Ide.addin.xml
-	/// </summary>
-	public enum HelpCommands
-	{
-		Help,
-		TipOfTheDay,
-		OpenLogDirectory,
-		About
-	}
+  /// <summary>
+  /// Copied from MonoDevelop.Ide.addin.xml
+  /// </summary>
+  public enum HelpCommands
+  {
+    Help,
+    TipOfTheDay,
+    OpenLogDirectory,
+    About
+  }
 
-	// MonoDevelop.Ide.Commands.HelpCommands.Help
-	public class HelpHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeServices.HelpOperations.ShowHelp ("root:");
-		}
+  // MonoDevelop.Ide.Commands.HelpCommands.Help
+  public class HelpHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      IdeServices.HelpOperations.ShowHelp ("root:");
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			if (!IdeServices.HelpOperations.CanShowHelp ("root:"))
-				info.Visible = false;
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      if (!IdeServices.HelpOperations.CanShowHelp ("root:"))
+        info.Visible = false;
+    }
+  }
 
-	// MonoDevelop.Ide.Commands.HelpCommands.OpenLogDirectory
-	public class OpenLogDirectoryHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.DisableOnShellLock = false;
-			info.Enabled = true;
-		}
+  // MonoDevelop.Ide.Commands.HelpCommands.OpenLogDirectory
+  public class OpenLogDirectoryHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      info.DisableOnShellLock = false;
+      info.Enabled = true;
+    }
 
-		protected override void Run ()
-		{
-			try {
-				var profile = MonoDevelop.Core.UserProfile.Current;
-				if (profile == null || !System.IO.Directory.Exists (profile.LogDir)) {
-					MessageService.ShowError (GettextCatalog.GetString ("The log directory does not exist."));
-					return;
-				}
-				System.Diagnostics.Process.Start (profile.LogDir);
-			} catch (Exception ex) {
-				MessageService.ShowError (GettextCatalog.GetString ("Could not open the log directory."), ex);
-			}
-		}
-	}
+    protected override void Run ()
+    {
+      try {
+        var profile = MonoDevelop.Core.UserProfile.Current;
+        if (profile == null || !System.IO.Directory.Exists (profile.LogDir)) {
+          MessageService.ShowError (GettextCatalog.GetString ("The log directory does not exist."));
+          return;
+        }
+        System.Diagnostics.Process.Start (profile.LogDir);
+      } catch (Exception ex) {
+        MessageService.ShowError (GettextCatalog.GetString ("Could not open the log directory."), ex);
+      }
+    }
+  }
 
-	// MonoDevelop.Ide.Commands.HelpCommands.TipOfTheDay
-	public class TipOfTheDayHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			TipOfTheDayWindow dlg = new TipOfTheDayWindow ();
-			dlg.Show ();
-		}
-	}
+  // MonoDevelop.Ide.Commands.HelpCommands.TipOfTheDay
+  public class TipOfTheDayHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      TipOfTheDayWindow dlg = new TipOfTheDayWindow ();
+      dlg.Show ();
+    }
+  }
 
-	// MonoDevelop.Ide.Commands.HelpCommands.About
-	public class AboutHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			CommonAboutDialog.ShowAboutDialog ();
-		}
+  // MonoDevelop.Ide.Commands.HelpCommands.About
+  public class AboutHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      CommonAboutDialog.ShowAboutDialog ();
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			base.Update (info);
-			info.Icon = MonoDevelop.Core.BrandingService.HelpAboutIconId;
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      base.Update (info);
+      info.Icon = MonoDevelop.Core.BrandingService.HelpAboutIconId;
+    }
+  }
 
-	class DumpUITreeHandler : CommandHandler
-	{
-		void DumpGtkWidget (Gtk.Widget widget, int indent = 0)
-		{
-			string spacer = new string (' ', indent);
-			Console.WriteLine ($"{spacer} {widget.Accessible.Name} - {widget.GetType ()}");
-			if (widget.GetType () == typeof (Gtk.Label)) {
-				var label = (Gtk.Label)widget;
-				Console.WriteLine ($"{spacer}   {label.Text}");
-			} else if (widget.GetType () == typeof (Gtk.Button)) {
-				var button = (Gtk.Button)widget;
-				Console.WriteLine ($"{spacer}   {button.Label}");
-			}
+  class DumpUITreeHandler : CommandHandler
+  {
+    void DumpGtkWidget (Gtk.Widget widget, int indent = 0)
+    {
+      string spacer = new string (' ', indent);
+      Console.WriteLine ($"{spacer} {widget.Accessible.Name} - {widget.GetType ()}");
+      if (widget.GetType () == typeof (Gtk.Label)) {
+        var label = (Gtk.Label)widget;
+        Console.WriteLine ($"{spacer}   {label.Text}");
+      } else if (widget.GetType () == typeof (Gtk.Button)) {
+        var button = (Gtk.Button)widget;
+        Console.WriteLine ($"{spacer}   {button.Label}");
+      }
 
-			var container = widget as Gtk.Container;
-			if (container != null) {
-				var children = container.Children;
-				Console.WriteLine ($"{spacer}   Number of children: {children.Length}");
+      var container = widget as Gtk.Container;
+      if (container != null) {
+        var children = container.Children;
+        Console.WriteLine ($"{spacer}   Number of children: {children.Length}");
 
-				foreach (var child in children) {
-					DumpGtkWidget (child, indent + 3);
-				}
-			}
-		}
+        foreach (var child in children) {
+          DumpGtkWidget (child, indent + 3);
+        }
+      }
+    }
 
-		protected override void Run ()
-		{
-			var windows = Gtk.Window.ListToplevels ();
-			Console.WriteLine ($"---------\nNumber of windows: {windows}");
-			foreach (var window in windows) {
-				Console.WriteLine ($"Window: {window.Title} - {window.GetType ()}");
-				DumpGtkWidget (window);
-			}
-		}
-	}
+    protected override void Run ()
+    {
+      var windows = Gtk.Window.ListToplevels ();
+      Console.WriteLine ($"---------\nNumber of windows: {windows}");
+      foreach (var window in windows) {
+        Console.WriteLine ($"Window: {window.Title} - {window.GetType ()}");
+        DumpGtkWidget (window);
+      }
+    }
+  }
 
-	class DumpA11yTreeHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
+  class DumpA11yTreeHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
 #if MAC
-			Components.AtkCocoaHelper.AtkCocoaMacExtensions.DumpAccessibilityTree ();
+      Components.AtkCocoaHelper.AtkCocoaMacExtensions.DumpAccessibilityTree ();
 #endif
-		}
-	}
+    }
+  }
 
-	class DumpA11yTreeDelayedHandler : CommandHandler
-	{
+  class DumpA11yTreeDelayedHandler : CommandHandler
+  {
 #if MAC
-		Timer t;
-		protected override void Run ()
-		{
-			t = new Timer (10000);
-			t.Elapsed += (sender, e) => {
-				Components.AtkCocoaHelper.AtkCocoaMacExtensions.DumpAccessibilityTree ();
-				t.Dispose ();
-				t = null;
-			};
-			t.Start ();
-		}
+    Timer t;
+    protected override void Run ()
+    {
+      t = new Timer (10000);
+      t.Elapsed += (sender, e) => {
+        Components.AtkCocoaHelper.AtkCocoaMacExtensions.DumpAccessibilityTree ();
+        t.Dispose ();
+        t = null;
+      };
+      t.Start ();
+    }
 #endif
-	}
+  }
 
-	class MarkLogHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			LoggingService.LogInfo ("\n\n--- --- --- --- MARK --- --- --- ---\n\n");
-		}
-	}
+  class MarkLogHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      LoggingService.LogInfo ("\n\n--- --- --- --- MARK --- --- --- ---\n\n");
+    }
+  }
 }

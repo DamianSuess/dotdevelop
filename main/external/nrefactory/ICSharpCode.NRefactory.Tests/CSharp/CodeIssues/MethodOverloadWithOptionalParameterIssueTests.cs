@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class MethodOverloadWithOptionalParameterIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSingleMethod ()
-		{
-			TestIssue<MethodOverloadWithOptionalParameterIssue>(@"
+  [TestFixture]
+  public class MethodOverloadWithOptionalParameterIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSingleMethod ()
+    {
+      TestIssue<MethodOverloadWithOptionalParameterIssue>(@"
 using System;
 
 public class FooBar
@@ -50,12 +50,12 @@ public class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestTwoParameters ()
-		{
-			TestIssue<MethodOverloadWithOptionalParameterIssue>(@"
+    [Test]
+    public void TestTwoParameters ()
+    {
+      TestIssue<MethodOverloadWithOptionalParameterIssue>(@"
 using System;
 
 public class FooBar
@@ -75,12 +75,12 @@ public class FooBar
 		Console.WriteLine(message + messageDelimiter);
 	}
 }", 2);
-		}
+    }
 
-		[Test]
-		public void TestIndexer ()
-		{
-			TestIssue<MethodOverloadWithOptionalParameterIssue>(@"
+    [Test]
+    public void TestIndexer ()
+    {
+      TestIssue<MethodOverloadWithOptionalParameterIssue>(@"
 using System;
 
 public class FooBar
@@ -96,13 +96,13 @@ public class FooBar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<MethodOverloadWithOptionalParameterIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<MethodOverloadWithOptionalParameterIssue>(@"
 using System;
 
 public class FooBar
@@ -119,12 +119,12 @@ public class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int a)
@@ -132,13 +132,13 @@ class TestClass
 	void TestMethod (int a, int b = 1)
 	{ }
 }";
-			Test<MethodOverloadWithOptionalParameterIssue> (input, 1);
-		}
+      Test<MethodOverloadWithOptionalParameterIssue> (input, 1);
+    }
 
-		[Test]
-		public void Test2 ()
-		{
-			var input = @"
+    [Test]
+    public void Test2 ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int a, int b)
@@ -146,33 +146,33 @@ class TestClass
 	void TestMethod (int a, int b = 1, int c = 1)
 	{ }
 }";
-			Test<MethodOverloadWithOptionalParameterIssue> (input, 1);
-		}
+      Test<MethodOverloadWithOptionalParameterIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int a, int b = 1, int c = 1)
 	{ }
 }";
-			Test<MethodOverloadWithOptionalParameterIssue> (input, 0);
-		}
+      Test<MethodOverloadWithOptionalParameterIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestNoIssue_Generics ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue_Generics ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (object obj) { }
 	void TestMethod<T> (object obj, int arg = 0) { }
 }";
-			Test<MethodOverloadWithOptionalParameterIssue> (input, 0);
-		}
+      Test<MethodOverloadWithOptionalParameterIssue> (input, 0);
+    }
 
-	}
+  }
 }
 

@@ -30,69 +30,69 @@ using System.Collections.Generic;
 
 namespace Xwt
 {
-	public class ObjectCollection<T>: Collection<T>
-	{
-		ICollectionListener listener;
-		Action<T,bool> changeHandler;
+  public class ObjectCollection<T>: Collection<T>
+  {
+    ICollectionListener listener;
+    Action<T,bool> changeHandler;
 
-		protected ObjectCollection (ICollectionListener listener)
-		{
-			this.listener = listener;
-		}
+    protected ObjectCollection (ICollectionListener listener)
+    {
+      this.listener = listener;
+    }
 
-		protected ObjectCollection (Action<T,bool> changeHandler)
-		{
-			this.changeHandler = changeHandler;
-		}
+    protected ObjectCollection (Action<T,bool> changeHandler)
+    {
+      this.changeHandler = changeHandler;
+    }
 
-		protected override void InsertItem (int index, T item)
-		{
-			base.InsertItem (index, item);
-			if (listener != null)
-				listener.ItemAdded (this, item);
-			if (changeHandler != null)
-				changeHandler (item, true);
-		}
+    protected override void InsertItem (int index, T item)
+    {
+      base.InsertItem (index, item);
+      if (listener != null)
+        listener.ItemAdded (this, item);
+      if (changeHandler != null)
+        changeHandler (item, true);
+    }
 
-		protected override void RemoveItem (int index)
-		{
-			T ob = Items [index];
-			base.RemoveItem (index);
-			if (listener != null)
-				listener.ItemRemoved (this, ob);
-			if (changeHandler != null)
-				changeHandler (ob, false);
-		}
+    protected override void RemoveItem (int index)
+    {
+      T ob = Items [index];
+      base.RemoveItem (index);
+      if (listener != null)
+        listener.ItemRemoved (this, ob);
+      if (changeHandler != null)
+        changeHandler (ob, false);
+    }
 
-		protected override void SetItem (int index, T item)
-		{
-			T ob = Items [index];
-			base.SetItem (index, item);
-			if (listener != null) {
-				listener.ItemRemoved (this, ob);
-				listener.ItemAdded (this, item);
-			}
-			if (changeHandler != null) {
-				changeHandler (ob, false);
-				changeHandler (item, false);
-			}
-		}
+    protected override void SetItem (int index, T item)
+    {
+      T ob = Items [index];
+      base.SetItem (index, item);
+      if (listener != null) {
+        listener.ItemRemoved (this, ob);
+        listener.ItemAdded (this, item);
+      }
+      if (changeHandler != null) {
+        changeHandler (ob, false);
+        changeHandler (item, false);
+      }
+    }
 
-		protected override void ClearItems ()
-		{
-			List<T> copy = new List<T> (Items);
-			if (listener != null) {
-				base.ClearItems ();
-				foreach (var c in copy)
-					listener.ItemRemoved (this, c);
-			} else if (changeHandler != null) {
-				base.ClearItems ();
-				foreach (var c in copy)
-					changeHandler (c, false);
-			}
-			else
-				base.ClearItems ();
-		}
-	}
+    protected override void ClearItems ()
+    {
+      List<T> copy = new List<T> (Items);
+      if (listener != null) {
+        base.ClearItems ();
+        foreach (var c in copy)
+          listener.ItemRemoved (this, c);
+      } else if (changeHandler != null) {
+        base.ClearItems ();
+        foreach (var c in copy)
+          changeHandler (c, false);
+      }
+      else
+        base.ClearItems ();
+    }
+  }
 }
 

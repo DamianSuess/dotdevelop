@@ -32,100 +32,100 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Editor.TextMate
 {
-	[System.ComponentModel.ToolboxItem (true)]
-	partial class TextMateBundleOptionsPanelWidget : Gtk.Bin
-	{
-		ListStore styleStore = new ListStore (typeof (string), typeof (LanguageBundle));
-		
-		public TextMateBundleOptionsPanelWidget ()
-		{
-			this.Build ();
-			textview1.SetMarkup (textview1.Buffer.Text);
+  [System.ComponentModel.ToolboxItem (true)]
+  partial class TextMateBundleOptionsPanelWidget : Gtk.Bin
+  {
+    ListStore styleStore = new ListStore (typeof (string), typeof (LanguageBundle));
+    
+    public TextMateBundleOptionsPanelWidget ()
+    {
+      this.Build ();
+      textview1.SetMarkup (textview1.Buffer.Text);
 
-			this.addButton.Clicked += AddLanguageBundle;
-			this.removeButton.Clicked += RemoveLanguageBundle;
+      this.addButton.Clicked += AddLanguageBundle;
+      this.removeButton.Clicked += RemoveLanguageBundle;
 
-			var col = new TreeViewColumn ();
-			var crtext = new CellRendererText ();
-			col.PackEnd (crtext, true);
-			col.SetAttributes (crtext, "markup", 0);
-			bundleTreeview.AppendColumn (col);
-			bundleTreeview.Model = styleStore;
+      var col = new TreeViewColumn ();
+      var crtext = new CellRendererText ();
+      col.PackEnd (crtext, true);
+      col.SetAttributes (crtext, "markup", 0);
+      bundleTreeview.AppendColumn (col);
+      bundleTreeview.Model = styleStore;
 
-			FillBundles ();
-		}
+      FillBundles ();
+    }
 
-		protected override void OnDestroyed ()
-		{
-			addButton.Clicked -= AddLanguageBundle;
-			removeButton.Clicked -= RemoveLanguageBundle;
+    protected override void OnDestroyed ()
+    {
+      addButton.Clicked -= AddLanguageBundle;
+      removeButton.Clicked -= RemoveLanguageBundle;
 
-			if (styleStore != null) {
-				styleStore.Dispose ();
-				styleStore = null;
-			}
-			base.OnDestroyed ();
-		}
+      if (styleStore != null) {
+        styleStore.Dispose ();
+        styleStore = null;
+      }
+      base.OnDestroyed ();
+    }
 
-		void AddLanguageBundle (object sender, EventArgs e)
-		{
-			var dialog = new SelectFileDialog (GettextCatalog.GetString ("Language Bundles"), MonoDevelop.Components.FileChooserAction.Open) {
-				TransientFor = this.Toplevel as Gtk.Window,
-			};
-			dialog.AddFilter (GettextCatalog.GetString ("Bundles"), "*.tmBundle", "*.sublime-package", "*.tmbundle");
-			if (!dialog.Run ())
-				return;
-			string newFileName = SyntaxHighlightingService.LanguageBundlePath.Combine (dialog.SelectedFile.FileName);
-			bool success = true;
-			try {
-				if (File.Exists (newFileName)) {
-					MessageService.ShowError (string.Format (GettextCatalog.GetString ("Bundle with the same name already exists. Remove {0} first."), System.IO.Path.GetFileNameWithoutExtension (newFileName)));
-					return;
-				}
-				File.Copy (dialog.SelectedFile.FullPath, newFileName);
-			} catch (Exception ex) {
-				success = false;
-				LoggingService.LogError ("Can't copy syntax mode file.", ex);
-			}
-			if (success) {
-				var bundle = SyntaxHighlightingService.LoadStyleOrMode (SyntaxHighlightingService.userThemeBundle, newFileName) as LanguageBundle;
-				if (bundle != null) {
+    void AddLanguageBundle (object sender, EventArgs e)
+    {
+      var dialog = new SelectFileDialog (GettextCatalog.GetString ("Language Bundles"), MonoDevelop.Components.FileChooserAction.Open) {
+        TransientFor = this.Toplevel as Gtk.Window,
+      };
+      dialog.AddFilter (GettextCatalog.GetString ("Bundles"), "*.tmBundle", "*.sublime-package", "*.tmbundle");
+      if (!dialog.Run ())
+        return;
+      string newFileName = SyntaxHighlightingService.LanguageBundlePath.Combine (dialog.SelectedFile.FileName);
+      bool success = true;
+      try {
+        if (File.Exists (newFileName)) {
+          MessageService.ShowError (string.Format (GettextCatalog.GetString ("Bundle with the same name already exists. Remove {0} first."), System.IO.Path.GetFileNameWithoutExtension (newFileName)));
+          return;
+        }
+        File.Copy (dialog.SelectedFile.FullPath, newFileName);
+      } catch (Exception ex) {
+        success = false;
+        LoggingService.LogError ("Can't copy syntax mode file.", ex);
+      }
+      if (success) {
+        var bundle = SyntaxHighlightingService.LoadStyleOrMode (SyntaxHighlightingService.userThemeBundle, newFileName) as LanguageBundle;
+        if (bundle != null) {
 #pragma warning disable CS0618 // Type or member is obsolete
-					foreach (var h in bundle.Highlightings) {
-						var def = h as SyntaxHighlightingDefinition;
-						def?.PrepareMatches ();
-					}
+          foreach (var h in bundle.Highlightings) {
+            var def = h as SyntaxHighlightingDefinition;
+            def?.PrepareMatches ();
+          }
 #pragma warning restore CS0618 // Type or member is obsolete
-					FillBundles ();
-				} else {
-					MessageService.ShowError (GettextCatalog.GetString ("Invalid bundle: {0}", dialog.SelectedFile.FileName));
-					try {
-						File.Delete (newFileName);
-					} catch (Exception) {}
- 				}
-			}
-		}
+          FillBundles ();
+        } else {
+          MessageService.ShowError (GettextCatalog.GetString ("Invalid bundle: {0}", dialog.SelectedFile.FileName));
+          try {
+            File.Delete (newFileName);
+          } catch (Exception) {}
+         }
+      }
+    }
 
-		void RemoveLanguageBundle (object sender, EventArgs e)
-		{
-			TreeIter selectedIter;
-			if (!bundleTreeview.Selection.GetSelected (out selectedIter))
-				return;
-			var bundle = (LanguageBundle)this.styleStore.GetValue (selectedIter, 1);
-			SyntaxHighlightingService.Remove (bundle);
-			if (File.Exists (bundle.FileName))
-				FileService.DeleteFile (bundle.FileName);
-			FillBundles ();
-		}
+    void RemoveLanguageBundle (object sender, EventArgs e)
+    {
+      TreeIter selectedIter;
+      if (!bundleTreeview.Selection.GetSelected (out selectedIter))
+        return;
+      var bundle = (LanguageBundle)this.styleStore.GetValue (selectedIter, 1);
+      SyntaxHighlightingService.Remove (bundle);
+      if (File.Exists (bundle.FileName))
+        FileService.DeleteFile (bundle.FileName);
+      FillBundles ();
+    }
 
-		void FillBundles ()
-		{
-			styleStore.Clear ();
-			foreach (var bundle in SyntaxHighlightingService.AllBundles) {
-				if (bundle.BuiltInBundle)
-					continue;
-				styleStore.AppendValues (bundle.Name, bundle);
-			}
-		}
-	}
+    void FillBundles ()
+    {
+      styleStore.Clear ();
+      foreach (var bundle in SyntaxHighlightingService.AllBundles) {
+        if (bundle.BuiltInBundle)
+          continue;
+        styleStore.AppendValues (bundle.Name, bundle);
+      }
+    }
+  }
 }

@@ -31,27 +31,27 @@ using System.Xml;
 
 namespace UnitTests
 {
-	[TestFixture]
-	public class TestLoadXmlAddinDescription: TestVerifyAddinDescription
-	{
-		[SetUp]
-		public void Load ()
-		{
-			string path = GetFullPath ("TestManifest.xml");
-			desc = AddinDescription.Read (path);
-		}
-		
-		[Test]
-		public void TestSave ()
-		{
-			string path = GetFullPath ("TestManifest.xml");
-			XmlDocument doc1 = new XmlDocument ();
-			doc1.Load (path);
-			
-			XmlDocument doc2 = desc.SaveToXml ();
-			
-			Assert.AreEqual (Util.Infoset (doc1), Util.Infoset (doc2));
-		}
-	}
+  [TestFixture]
+  public class TestLoadXmlAddinDescription: TestVerifyAddinDescription
+  {
+    [SetUp]
+    public void Load ()
+    {
+      string path = GetFullPath ("TestManifest.xml");
+      desc = AddinDescription.Read (path);
+    }
+    
+    [Test]
+    public void TestSave ()
+    {
+      string path = GetFullPath ("TestManifest.xml");
+      XmlDocument doc1 = new XmlDocument ();
+      doc1.Load (path);
+      
+      XmlDocument doc2 = desc.SaveToXml ();
+      
+      Assert.AreEqual (Util.Infoset (doc1), Util.Infoset (doc2));
+    }
+  }
 }
 

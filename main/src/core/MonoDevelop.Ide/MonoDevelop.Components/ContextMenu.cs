@@ -28,102 +28,102 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components
 {
-	public class ContextMenu
-	{
-		readonly ContextMenuItemCollection items;
+  public class ContextMenu
+  {
+    readonly ContextMenuItemCollection items;
 
-		public ContextMenu ()
-		{
-			items = new ContextMenuItemCollection ();
-		}
+    public ContextMenu ()
+    {
+      items = new ContextMenuItemCollection ();
+    }
 
-		public ContextMenuItemCollection Items {
-			get { return items; }
-		}
+    public ContextMenuItemCollection Items {
+      get { return items; }
+    }
 
-		/// <summary>
-		/// Removes all separators of the menu which follow another separator
-		/// </summary>
-		public void CollapseSeparators ()
-		{
-			bool wasSeparator = true;
-			for (int n=0; n<Items.Count; n++) {
-				if (Items[n] is SeparatorContextMenuItem) {
-					if (wasSeparator)
-						Items.RemoveAt (n--);
-					else
-						wasSeparator = true;
-				} else
-					wasSeparator = false;
-			}
-			if (Items.Count > 0 && Items[Items.Count - 1] is SeparatorContextMenuItem)
-				Items.RemoveAt (Items.Count - 1);
-		}
+    /// <summary>
+    /// Removes all separators of the menu which follow another separator
+    /// </summary>
+    public void CollapseSeparators ()
+    {
+      bool wasSeparator = true;
+      for (int n=0; n<Items.Count; n++) {
+        if (Items[n] is SeparatorContextMenuItem) {
+          if (wasSeparator)
+            Items.RemoveAt (n--);
+          else
+            wasSeparator = true;
+        } else
+          wasSeparator = false;
+      }
+      if (Items.Count > 0 && Items[Items.Count - 1] is SeparatorContextMenuItem)
+        Items.RemoveAt (Items.Count - 1);
+    }
 
-		public void Show (Gtk.Widget parent, Gdk.EventButton evt)
-		{
-			Show (parent, evt, null);
-		}
+    public void Show (Gtk.Widget parent, Gdk.EventButton evt)
+    {
+      Show (parent, evt, null);
+    }
 
-		public void Show (Gtk.Widget parent, Gdk.EventButton evt, Action closeHandler)
-		{
-			#if MAC
-			if (Platform.IsMac) {
-				ContextMenuExtensionsMac.ShowContextMenu (parent, evt, this, closeHandler);
-				return;
-			}
-			#endif
+    public void Show (Gtk.Widget parent, Gdk.EventButton evt, Action closeHandler)
+    {
+      #if MAC
+      if (Platform.IsMac) {
+        ContextMenuExtensionsMac.ShowContextMenu (parent, evt, this, closeHandler);
+        return;
+      }
+      #endif
 
-			ContextMenuExtensionsGtk.ShowContextMenu (parent, evt, this, closeHandler);
-		}
+      ContextMenuExtensionsGtk.ShowContextMenu (parent, evt, this, closeHandler);
+    }
 
-		public void Show (Gtk.Widget parent, int x, int y, Action closeHandler, bool selectFirstItem = false)
-		{
-			#if MAC
-			if (Platform.IsMac) {
-				ContextMenuExtensionsMac.ShowContextMenu (parent, x, y, this, closeHandler, selectFirstItem);
-				return;
-			}
-			#endif
+    public void Show (Gtk.Widget parent, int x, int y, Action closeHandler, bool selectFirstItem = false)
+    {
+      #if MAC
+      if (Platform.IsMac) {
+        ContextMenuExtensionsMac.ShowContextMenu (parent, x, y, this, closeHandler, selectFirstItem);
+        return;
+      }
+      #endif
 
-			ContextMenuExtensionsGtk.ShowContextMenu (parent, x, y, this, closeHandler, selectFirstItem);
-		}
+      ContextMenuExtensionsGtk.ShowContextMenu (parent, x, y, this, closeHandler, selectFirstItem);
+    }
 
-		internal void Show (Xwt.Widget parent, int x, int y, Action closeHandler, bool selectFirstItem = false)
-		{
-			if (parent.Surface.NativeWidget is Gtk.Widget widget) {
-				Show (widget, x, y, closeHandler, selectFirstItem);
-				return;
-			}
-			#if MAC
-			if (parent.Surface.NativeWidget is AppKit.NSView view) {
-				ContextMenuExtensionsMac.ShowContextMenu ((AppKit.NSView)view, x, y, this, closeHandler, selectFirstItem);
-				return;
-			}
-			#endif
-			throw new NotSupportedException ();
-		}
+    internal void Show (Xwt.Widget parent, int x, int y, Action closeHandler, bool selectFirstItem = false)
+    {
+      if (parent.Surface.NativeWidget is Gtk.Widget widget) {
+        Show (widget, x, y, closeHandler, selectFirstItem);
+        return;
+      }
+      #if MAC
+      if (parent.Surface.NativeWidget is AppKit.NSView view) {
+        ContextMenuExtensionsMac.ShowContextMenu ((AppKit.NSView)view, x, y, this, closeHandler, selectFirstItem);
+        return;
+      }
+      #endif
+      throw new NotSupportedException ();
+    }
 
-		public void Show (Gtk.Widget parent, int x, int y)
-		{
-			Show (parent, x, y, null);
-		}
+    public void Show (Gtk.Widget parent, int x, int y)
+    {
+      Show (parent, x, y, null);
+    }
 
-		internal void Show (Xwt.Widget parent, int x, int y)
-		{
-			Show (parent, x, y, null);
-		}
+    internal void Show (Xwt.Widget parent, int x, int y)
+    {
+      Show (parent, x, y, null);
+    }
 
-		public void Add (ContextMenuItem menuItem)
-		{
-			items.Add (menuItem);
-		}
+    public void Add (ContextMenuItem menuItem)
+    {
+      items.Add (menuItem);
+    }
 
-		public event EventHandler Closed;
+    public event EventHandler Closed;
 
-		internal void FireClosedEvent ()
-		{
-			Closed?.Invoke (this, EventArgs.Empty);
-		}
-	}
+    internal void FireClosedEvent ()
+    {
+      Closed?.Invoke (this, EventArgs.Empty);
+    }
+  }
 }

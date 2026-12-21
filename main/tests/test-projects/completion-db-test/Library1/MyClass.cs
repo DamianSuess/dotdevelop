@@ -30,61 +30,61 @@ using Library2;
 
 namespace Library1
 {
-	public class CBin: CWidget
-	{
-	}
+  public class CBin: CWidget
+  {
+  }
 
-	public class CList: CWidget
-	{
-	}
+  public class CList: CWidget
+  {
+  }
 
-	public class SomeContainer
-	{
-		public class CInnerWidget: CWidget
-		{
-		}
+  public class SomeContainer
+  {
+    public class CInnerWidget: CWidget
+    {
+    }
 
-		public class SomeInnerContainer
-		{
-			public class CSubInnerWidget: CWidget
-			{
-			}
-		}
-	}
+    public class SomeInnerContainer
+    {
+      public class CSubInnerWidget: CWidget
+      {
+      }
+    }
+  }
 
-	public class CExtraBin: CBin
-	{
-	}
+  public class CExtraBin: CBin
+  {
+  }
 
-	public class CExtraContainerSub: CExtraContainer
-	{
-	}
+  public class CExtraContainerSub: CExtraContainer
+  {
+  }
 
-	public class CExtraContainerInnerSub: Library2.SomeContainer.CExtraInnerWidget
-	{
-		public class CInnerWidget1: CExtraContainer, IObject
-		{
-		}
+  public class CExtraContainerInnerSub: Library2.SomeContainer.CExtraInnerWidget
+  {
+    public class CInnerWidget1: CExtraContainer, IObject
+    {
+    }
 
-		public class CInnerWidget2: Library1.SomeContainer.CInnerWidget, IObject
-		{
-		}
+    public class CInnerWidget2: Library1.SomeContainer.CInnerWidget, IObject
+    {
+    }
 
-		public class CInnerWidget3: Library2.SomeContainer.CInnerWidget
-		{
-		}
-	}
+    public class CInnerWidget3: Library2.SomeContainer.CInnerWidget
+    {
+    }
+  }
 
-	public interface ISimple: IObject
-	{
-	}
-	
-	public class TestAttribute : Attribute
-	{
-		public TestAttribute (string foo, int bar)
-		{
-		}
-		
-		public string Blah { get; set; }
-	}
+  public interface ISimple: IObject
+  {
+  }
+  
+  public class TestAttribute : Attribute
+  {
+    public TestAttribute (string foo, int bar)
+    {
+    }
+    
+    public string Blah { get; set; }
+  }
 }

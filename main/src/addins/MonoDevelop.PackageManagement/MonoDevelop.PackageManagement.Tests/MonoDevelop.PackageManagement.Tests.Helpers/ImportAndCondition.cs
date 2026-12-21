@@ -28,23 +28,23 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class ImportAndCondition
-	{
-		public ImportAndCondition (string name, string condition)
-			: this (name, condition, ImportLocation.Bottom)
-		{
-		}
+  public class ImportAndCondition
+  {
+    public ImportAndCondition (string name, string condition)
+      : this (name, condition, ImportLocation.Bottom)
+    {
+    }
 
-		public ImportAndCondition (string name, string condition, ImportLocation location)
-		{
-			Name = name;
-			Condition = condition;
-			Location = location;
-		}
+    public ImportAndCondition (string name, string condition, ImportLocation location)
+    {
+      Name = name;
+      Condition = condition;
+      Location = location;
+    }
 
-		public string Name { get; set; }
-		public string Condition { get; set; }
-		public ImportLocation Location { get; set; }
-	}
+    public string Name { get; set; }
+    public string Condition { get; set; }
+    public ImportLocation Location { get; set; }
+  }
 }
 

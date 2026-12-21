@@ -32,9 +32,9 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.UnitTesting
 {
-	public interface ITestProvider: IDisposable
-	{
-		UnitTest CreateUnitTest (WorkspaceObject entry);
-	}
+  public interface ITestProvider: IDisposable
+  {
+    UnitTest CreateUnitTest (WorkspaceObject entry);
+  }
 }
 

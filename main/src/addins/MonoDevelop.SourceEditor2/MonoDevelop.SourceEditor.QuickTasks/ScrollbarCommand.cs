@@ -26,15 +26,15 @@
 
 namespace MonoDevelop.SourceEditor.QuickTasks
 {
-	public enum ScrollbarCommand
-	{
-		Top,
-		Bottom,
-		PgUp,
-		PgDown,
+  public enum ScrollbarCommand
+  {
+    Top,
+    Bottom,
+    PgUp,
+    PgDown,
 
-		ShowScrollBar,
-		ShowTasks,
-		ShowMinimap
-	}
+    ShowScrollBar,
+    ShowTasks,
+    ShowMinimap
+  }
 }

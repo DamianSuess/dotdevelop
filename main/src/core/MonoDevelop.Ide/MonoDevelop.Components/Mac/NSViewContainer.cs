@@ -36,84 +36,84 @@ using Gtk;
 namespace MonoDevelop.Components.Mac
 {
 
-	public class NSViewContainer : Container
-	{
-		static Dictionary<NSView,NSViewContainer> containers = new Dictionary<NSView, NSViewContainer> ();
+  public class NSViewContainer : Container
+  {
+    static Dictionary<NSView,NSViewContainer> containers = new Dictionary<NSView, NSViewContainer> ();
 
-		List<Widget> children = new List<Widget> ();
-		NSView nsview;
+    List<Widget> children = new List<Widget> ();
+    NSView nsview;
 
-		public NSViewContainer ()
-		{
-			WidgetFlags |= Gtk.WidgetFlags.NoWindow;
-		}
+    public NSViewContainer ()
+    {
+      WidgetFlags |= Gtk.WidgetFlags.NoWindow;
+    }
 
-		internal static NSViewContainer GetContainer (NSView v)
-		{
-			while (v != null) {
-				NSViewContainer c;
-				if (containers.TryGetValue (v, out c))
-					return c;
-				v = v.Superview;
-			}
-			return null;
-		}
+    internal static NSViewContainer GetContainer (NSView v)
+    {
+      while (v != null) {
+        NSViewContainer c;
+        if (containers.TryGetValue (v, out c))
+          return c;
+        v = v.Superview;
+      }
+      return null;
+    }
 
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
-			nsview = GtkMacInterop.GetNSView (this);
-			containers [nsview] = this;
-			ConnectSubviews (nsview);
-		}
+    protected override void OnRealized ()
+    {
+      base.OnRealized ();
+      nsview = GtkMacInterop.GetNSView (this);
+      containers [nsview] = this;
+      ConnectSubviews (nsview);
+    }
 
-		void ConnectSubviews (NSView v)
-		{
-			if (v is GtkEmbed) {
-				((GtkEmbed)v).Connect (this);
-			} else {
-				foreach (var sv in v.Subviews)
-					ConnectSubviews (v);
-			}
-		}
+    void ConnectSubviews (NSView v)
+    {
+      if (v is GtkEmbed) {
+        ((GtkEmbed)v).Connect (this);
+      } else {
+        foreach (var sv in v.Subviews)
+          ConnectSubviews (v);
+      }
+    }
 
-		protected override void OnDestroyed ()
-		{
-			if (nsview != null)
-				containers.Remove (nsview);
-			base.OnDestroyed ();
-		}
+    protected override void OnDestroyed ()
+    {
+      if (nsview != null)
+        containers.Remove (nsview);
+      base.OnDestroyed ();
+    }
 
-		protected override void OnAdded (Widget widget)
-		{
-			widget.Parent = this;
-			children.Add (widget);
-		}
+    protected override void OnAdded (Widget widget)
+    {
+      widget.Parent = this;
+      children.Add (widget);
+    }
 
-		protected override void OnRemoved (Widget widget)
-		{
-			children.Remove (widget);
-		}
+    protected override void OnRemoved (Widget widget)
+    {
+      children.Remove (widget);
+    }
 
-		protected override void ForAll (bool include_internals, Callback cb)
-		{
-			foreach (Widget w in children.ToArray ())
-				cb (w);
-		}
+    protected override void ForAll (bool include_internals, Callback cb)
+    {
+      foreach (Widget w in children.ToArray ())
+        cb (w);
+    }
 
-		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-		}
+    protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+    }
 
-		public NSView NSView {
-			get {
-				if (nsview == null)
-					Realize ();
-				return nsview; 
-			}
-		}
-	}
+    public NSView NSView {
+      get {
+        if (nsview == null)
+          Realize ();
+        return nsview; 
+      }
+    }
+  }
 
 }
 

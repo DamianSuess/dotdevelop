@@ -30,40 +30,40 @@ using AppKit;
 
 namespace MonoDevelop.Debugger
 {
-	/// <summary>
-	/// The NSTableViewCell used for the "Type" column.
-	/// </summary>
-	class MacDebuggerObjectTypeView : MacDebuggerObjectCellViewBase
-	{
-		public MacDebuggerObjectTypeView (MacObjectValueTreeView treeView) : base (treeView, "type")
-		{
-			TextField = new NSTextField {
-				TranslatesAutoresizingMaskIntoConstraints = false,
-				BackgroundColor = NSColor.Clear,
-				MaximumNumberOfLines = 1,
-				Bordered = false,
-				Editable = false
-			};
+  /// <summary>
+  /// The NSTableViewCell used for the "Type" column.
+  /// </summary>
+  class MacDebuggerObjectTypeView : MacDebuggerObjectCellViewBase
+  {
+    public MacDebuggerObjectTypeView (MacObjectValueTreeView treeView) : base (treeView, "type")
+    {
+      TextField = new NSTextField {
+        TranslatesAutoresizingMaskIntoConstraints = false,
+        BackgroundColor = NSColor.Clear,
+        MaximumNumberOfLines = 1,
+        Bordered = false,
+        Editable = false
+      };
 
-			AddSubview (TextField);
+      AddSubview (TextField);
 
-			TextField.CenterYAnchor.ConstraintEqualToAnchor (CenterYAnchor).Active = true;
-			TextField.LeadingAnchor.ConstraintEqualToAnchor (LeadingAnchor, MarginSize).Active = true;
-			TextField.TrailingAnchor.ConstraintEqualToAnchor (TrailingAnchor, -MarginSize).Active = true;
-		}
+      TextField.CenterYAnchor.ConstraintEqualToAnchor (CenterYAnchor).Active = true;
+      TextField.LeadingAnchor.ConstraintEqualToAnchor (LeadingAnchor, MarginSize).Active = true;
+      TextField.TrailingAnchor.ConstraintEqualToAnchor (TrailingAnchor, -MarginSize).Active = true;
+    }
 
-		public MacDebuggerObjectTypeView (IntPtr handle) : base (handle)
-		{
-		}
+    public MacDebuggerObjectTypeView (IntPtr handle) : base (handle)
+    {
+    }
 
-		protected override void UpdateContents ()
-		{
-			var value = Node?.TypeName ?? string.Empty;
+    protected override void UpdateContents ()
+    {
+      var value = Node?.TypeName ?? string.Empty;
 
-			TextField.StringValue = value;
-			UpdateFont (TextField);
+      TextField.StringValue = value;
+      UpdateFont (TextField);
 
-			OptimalWidth = MarginSize + GetWidthForString (TextField.Font, value) + MarginSize;
-		}
-	}
+      OptimalWidth = MarginSize + GetWidthForString (TextField.Font, value) + MarginSize;
+    }
+  }
 }

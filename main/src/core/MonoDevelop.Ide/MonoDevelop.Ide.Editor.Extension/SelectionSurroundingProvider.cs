@@ -28,31 +28,31 @@ using MonoDevelop.Components.PropertyGrid.PropertyEditors;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	/// <summary>
-	/// A selection surrounding provider handles a special handling how the text editor behaves when the user
-	/// types a key with a selection. The selection can be surrounded instead of beeing replaced.
-	/// </summary>
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public abstract class SelectionSurroundingProvider	
-	{
-		/// <summary>
-		/// Gets the selection surroundings for a given unicode key.
-		/// </summary>
-		/// <returns>
-		/// true, if the key is valid for a surrounding action.
-		/// </returns>
-		/// <param name='unicodeKey'>
-		/// The key to handle.
-		/// </param>
-		/// <param name='start'>
-		/// The start of the surrounding
-		/// </param>
-		/// <param name='end'>
-		/// The end of the surrounding
-		/// </param>
-		public abstract bool GetSelectionSurroundings (uint unicodeKey, out string start, out string end);
+  /// <summary>
+  /// A selection surrounding provider handles a special handling how the text editor behaves when the user
+  /// types a key with a selection. The selection can be surrounded instead of beeing replaced.
+  /// </summary>
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public abstract class SelectionSurroundingProvider  
+  {
+    /// <summary>
+    /// Gets the selection surroundings for a given unicode key.
+    /// </summary>
+    /// <returns>
+    /// true, if the key is valid for a surrounding action.
+    /// </returns>
+    /// <param name='unicodeKey'>
+    /// The key to handle.
+    /// </param>
+    /// <param name='start'>
+    /// The start of the surrounding
+    /// </param>
+    /// <param name='end'>
+    /// The end of the surrounding
+    /// </param>
+    public abstract bool GetSelectionSurroundings (uint unicodeKey, out string start, out string end);
 
-		public abstract void HandleSpecialSelectionKey (uint unicodeKey);
-	}
+    public abstract void HandleSpecialSelectionKey (uint unicodeKey);
+  }
 }
 

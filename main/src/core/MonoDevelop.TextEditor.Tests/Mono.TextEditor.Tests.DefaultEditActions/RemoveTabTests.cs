@@ -31,14 +31,14 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests.Actions
 {
-	[TestFixture()]
-	class RemoveTabTests : TextEditorTestBase
-	{
-		[TestCase(false)]
-		[TestCase(true)]
-		public void TestRemoveTab (bool reverse)
-		{
-			var data = InsertTabTests.Create (
+  [TestFixture()]
+  class RemoveTabTests : TextEditorTestBase
+  {
+    [TestCase(false)]
+    [TestCase(true)]
+    public void TestRemoveTab (bool reverse)
+    {
+      var data = InsertTabTests.Create (
 @"	123456789
 	123[456789
 	123d456789
@@ -46,23 +46,23 @@ namespace Mono.TextEditor.Tests.Actions
 	123456789
 	123456789", reverse);
 
-			MiscActions.RemoveTab (data);
-			
-			InsertTabTests.Check (data, 
+      MiscActions.RemoveTab (data);
+      
+      InsertTabTests.Check (data, 
 @"	123456789
 123[456789
 123d456789
 123]456789
 	123456789
 	123456789", reverse);
-		}
+    }
 
 
-		[TestCase(false)]
-		[TestCase(true)]
-		public void TestRemoveTabCase2 (bool reverse)
-		{
-			var data = InsertTabTests.Create (
+    [TestCase(false)]
+    [TestCase(true)]
+    public void TestRemoveTabCase2 (bool reverse)
+    {
+      var data = InsertTabTests.Create (
 @"	123456789
 [	123456789
 	123d456789
@@ -71,23 +71,23 @@ namespace Mono.TextEditor.Tests.Actions
 	123456789", reverse);
 
 
-			MiscActions.RemoveTab (data);
+      MiscActions.RemoveTab (data);
 
-			InsertTabTests.Check (data, 
+      InsertTabTests.Check (data, 
 @"	123456789
 [123456789
 123d456789
 123]456789
 	123456789
 	123456789", reverse);
-		}
+    }
 
 
-		[TestCase(false)]
-		[TestCase(true)]
-		public void TestRemoveTabCase3 (bool reverse)
-		{
-			var data = InsertTabTests.Create (
+    [TestCase(false)]
+    [TestCase(true)]
+    public void TestRemoveTabCase3 (bool reverse)
+    {
+      var data = InsertTabTests.Create (
 @"	123456789
 	123[456789
 	123d456789
@@ -96,22 +96,22 @@ namespace Mono.TextEditor.Tests.Actions
 	123456789", reverse);
 
 
-			MiscActions.RemoveTab (data);
+      MiscActions.RemoveTab (data);
 
-			InsertTabTests.Check (data, 
+      InsertTabTests.Check (data, 
 @"	123456789
 123[456789
 123d456789
 ]	123456789
 	123456789
 	123456789", reverse);
-		}
-		
-		[TestCase(false)]
-		[TestCase(true)]
-		public void TestRemoveTabCase4 (bool reverse)
-		{
-			var data = InsertTabTests.Create (
+    }
+    
+    [TestCase(false)]
+    [TestCase(true)]
+    public void TestRemoveTabCase4 (bool reverse)
+    {
+      var data = InsertTabTests.Create (
 @"123456789
 123[456789
 123d456789
@@ -120,50 +120,50 @@ namespace Mono.TextEditor.Tests.Actions
 123456789", reverse);
 
 
-			MiscActions.RemoveTab (data);
+      MiscActions.RemoveTab (data);
 
-			InsertTabTests.Check (data, 
+      InsertTabTests.Check (data, 
 @"123456789
 123[456789
 123d456789
 123]456789
 123456789
 123456789", reverse);
-		}
+    }
 
-		[Test]
-		public void TestRemoveTabWithoutSelection ()
-		{
-			var data = Create (@"
+    [Test]
+    public void TestRemoveTabWithoutSelection ()
+    {
+      var data = Create (@"
 	1
 	$2
 	3");
-			MiscActions.RemoveTab (data);
-			Check (data, @"
+      MiscActions.RemoveTab (data);
+      Check (data, @"
 	1
 $2
 	3");
-		}
+    }
 
 
-		[Test]
-		public void TestRemoveWithTabsToSpaces ()
-		{
-			var data = Create (@"    123d456789
+    [Test]
+    public void TestRemoveWithTabsToSpaces ()
+    {
+      var data = Create (@"    123d456789
         123$<-456789
         123d456789
         ->123456789
     123456789
     123456789", new TextEditorOptions () { TabsToSpaces = true } );
 
-			MiscActions.RemoveTab (data);
-			Check (data, @"    123d456789
+      MiscActions.RemoveTab (data);
+      Check (data, @"    123d456789
     123$<-456789
     123d456789
     ->123456789
     123456789
     123456789");
-		}
-	}
+    }
+  }
 }
 

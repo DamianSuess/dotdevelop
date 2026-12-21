@@ -37,99 +37,99 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.CodeIssues
 {
-	class CodeDiagnosticDescriptor
-	{
-		readonly Type diagnosticAnalyzerType;
+  class CodeDiagnosticDescriptor
+  {
+    readonly Type diagnosticAnalyzerType;
 
-		DiagnosticAnalyzer instance;
+    DiagnosticAnalyzer instance;
 
-		/// <summary>
-		/// Gets the identifier string.
-		/// </summary>
-		internal string IdString {
-			get {
-				return diagnosticAnalyzerType.FullName;
-			}
-		}
+    /// <summary>
+    /// Gets the identifier string.
+    /// </summary>
+    internal string IdString {
+      get {
+        return diagnosticAnalyzerType.FullName;
+      }
+    }
 
-		public Type DiagnosticAnalyzerType {
-			get {
-				return diagnosticAnalyzerType;
-			}
-		}
+    public Type DiagnosticAnalyzerType {
+      get {
+        return diagnosticAnalyzerType;
+      }
+    }
 
-		/// <summary>
-		/// Gets the languages for this issue.
-		/// </summary>
-		public string[] Languages { get; private set; }
+    /// <summary>
+    /// Gets the languages for this issue.
+    /// </summary>
+    public string[] Languages { get; private set; }
 
-		public DiagnosticSeverity? DiagnosticSeverity {
-			get {
-				foreach (var diagnostic in GetProvider ().SupportedDiagnostics) {
-					return diagnostic.DefaultSeverity;
-				}
-				return null;
-			}
-		}
+    public DiagnosticSeverity? DiagnosticSeverity {
+      get {
+        foreach (var diagnostic in GetProvider ().SupportedDiagnostics) {
+          return diagnostic.DefaultSeverity;
+        }
+        return null;
+      }
+    }
 
-		/// <summary>
-		/// Gets or sets a value indicating whether this code action is enabled by the user.
-		/// </summary>
-		/// <value><c>true</c> if this code action is enabled; otherwise, <c>false</c>.</value>
-		public bool IsEnabled {
-			get {
-				foreach (var diagnostic in GetProvider ().SupportedDiagnostics) {
-					if (!diagnostic.IsEnabledByDefault)
-						return false;
-				}
-				return true;
-			}
-		}
+    /// <summary>
+    /// Gets or sets a value indicating whether this code action is enabled by the user.
+    /// </summary>
+    /// <value><c>true</c> if this code action is enabled; otherwise, <c>false</c>.</value>
+    public bool IsEnabled {
+      get {
+        foreach (var diagnostic in GetProvider ().SupportedDiagnostics) {
+          if (!diagnostic.IsEnabledByDefault)
+            return false;
+        }
+        return true;
+      }
+    }
 
-		internal CodeDiagnosticDescriptor (string[] languages, Type codeIssueType)
-		{
-			if (languages == null)
-				throw new ArgumentNullException (nameof (languages));
-			if (codeIssueType == null)
-				throw new ArgumentNullException (nameof (codeIssueType));
-			Languages = languages;
-			diagnosticAnalyzerType = codeIssueType;
-		}
+    internal CodeDiagnosticDescriptor (string[] languages, Type codeIssueType)
+    {
+      if (languages == null)
+        throw new ArgumentNullException (nameof (languages));
+      if (codeIssueType == null)
+        throw new ArgumentNullException (nameof (codeIssueType));
+      Languages = languages;
+      diagnosticAnalyzerType = codeIssueType;
+    }
 
-		/// <summary>
-		/// Gets the roslyn code action provider.
-		/// </summary>
-		public DiagnosticAnalyzer GetProvider ()
-		{
-			if (instance == null)
-				instance = (DiagnosticAnalyzer)Activator.CreateInstance(diagnosticAnalyzerType);
+    /// <summary>
+    /// Gets the roslyn code action provider.
+    /// </summary>
+    public DiagnosticAnalyzer GetProvider ()
+    {
+      if (instance == null)
+        instance = (DiagnosticAnalyzer)Activator.CreateInstance(diagnosticAnalyzerType);
 
-			return instance;
-		}
+      return instance;
+    }
 
-		public override string ToString ()
-		{
-			return $"[CodeIssueDescriptor: IdString={IdString}, Language={Languages}]";
-		}
+    public override string ToString ()
+    {
+      return $"[CodeIssueDescriptor: IdString={IdString}, Language={Languages}]";
+    }
 
-		internal static async Task RunAction (DocumentContext context, CodeAction action, CancellationToken cancellationToken)
-		{
-			var operations = await action.GetOperationsAsync (cancellationToken).ConfigureAwait (false);
+    internal static async Task RunAction (DocumentContext context, CodeAction action, CancellationToken cancellationToken)
+    {
+      var operations = await action.GetOperationsAsync (cancellationToken).ConfigureAwait (false);
 
-			foreach (var op in operations) {
-				if (op == null)
-					continue;
-				try {
-					op.Apply (context.RoslynWorkspace, cancellationToken);
-				} catch (Exception e) {
-					LoggingService.LogError ("Error while applying operation : " + op, e);
-				}
-			}
+      foreach (var op in operations) {
+        if (op == null)
+          continue;
+        try {
+          op.Apply (context.RoslynWorkspace, cancellationToken);
+        } catch (Exception e) {
+          LoggingService.LogError ("Error while applying operation : " + op, e);
+        }
+      }
 
-			foreach (var nested in action.NestedCodeActions) {
-				await RunAction (context, nested, cancellationToken).ConfigureAwait (false);
-			}
-		}
-	}
+      foreach (var nested in action.NestedCodeActions) {
+        await RunAction (context, nested, cancellationToken).ConfigureAwait (false);
+      }
+    }
+  }
 }
 

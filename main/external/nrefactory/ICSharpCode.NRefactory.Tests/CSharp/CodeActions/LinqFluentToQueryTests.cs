@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class LinqFluentToQueryTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestBasicCase()
-		{
-			Test<LinqFluentToQueryAction>(@"
+  [TestFixture]
+  public class LinqFluentToQueryTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestBasicCase()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -54,12 +54,12 @@ class TestClass
 		        select t;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddedParenthesis()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestAddedParenthesis()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -79,12 +79,12 @@ class TestClass
 select t) + 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCast()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestCast()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -104,12 +104,12 @@ class TestClass
 		        select _1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLet()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestLet()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -130,12 +130,12 @@ class TestClass
 		        select two;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLet2()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestLet2()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -156,12 +156,12 @@ class TestClass
 		        select two;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLongLetChain()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestLongLetChain()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -189,12 +189,12 @@ class TestClass
 		        select sum * 2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLongLetChain2()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestLongLetChain2()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -222,12 +222,12 @@ class TestClass
 		        select sum * 2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSelectMany()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestSelectMany()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -248,12 +248,12 @@ class TestClass
 		        select elem1 + elem2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSelectManyLet()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestSelectManyLet()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -276,12 +276,12 @@ class TestClass
 		        select elem1 + elem2 + sum;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSelectManyLet2()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestSelectManyLet2()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -308,12 +308,12 @@ class TestClass
 		        select i.elem1 + i.elem2 + sum;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCastSelect()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestCastSelect()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -333,12 +333,12 @@ class TestClass
 		        select t * 2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSelectWhere ()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestSelectWhere ()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -359,12 +359,12 @@ class TestClass
 		        select t * 2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSorting ()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestSorting ()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -385,12 +385,12 @@ class TestClass
 		        select t;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDegenerateWhere ()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestDegenerateWhere ()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -411,12 +411,12 @@ class TestClass
 		        select t;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChain ()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestChain ()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -439,12 +439,12 @@ class TestClass
 		        select u;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestJoin()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestJoin()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -465,12 +465,12 @@ class TestClass
 		        select a * b;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestGroupJoin()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestGroupJoin()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -491,12 +491,12 @@ class TestClass
 		        select a * r [0];
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNonRecursive()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestNonRecursive()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -516,12 +516,12 @@ class TestClass
 		        select t.Select (v => v);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNonRecursiveCombineQueries()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestNonRecursiveCombineQueries()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -542,12 +542,12 @@ class TestClass
 		      select g);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestGroupBy()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestGroupBy()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -567,12 +567,12 @@ class TestClass
 		        group new int[0] by t;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void Test_1AlreadyUsed()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void Test_1AlreadyUsed()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -594,12 +594,12 @@ class TestClass
 		        select _2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDoubleCasts()
-		{
-			Test<LinqFluentToQueryAction>(@"
+    [Test]
+    public void TestDoubleCasts()
+    {
+      Test<LinqFluentToQueryAction>(@"
 using System.Linq;
 
 class TestClass
@@ -621,7 +621,7 @@ class TestClass
 		        select _1;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

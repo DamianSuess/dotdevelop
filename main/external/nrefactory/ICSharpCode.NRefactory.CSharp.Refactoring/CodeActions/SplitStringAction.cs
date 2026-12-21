@@ -29,33 +29,33 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Split string literal", Description = "Splits string literal into two.")]
-	public class SplitStringAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			if (context.IsSomethingSelected) {
-				yield break;
-			}
-			var pexpr = context.GetNode<PrimitiveExpression>();
-			if (pexpr == null || !(pexpr.Value is string)) {
-				yield break;
-			}
-			if (pexpr.LiteralValue.StartsWith("@", StringComparison.Ordinal)) {
-				if (!(pexpr.StartLocation < new TextLocation(context.Location.Line, context.Location.Column - 2) &&
-					new TextLocation(context.Location.Line, context.Location.Column + 2) < pexpr.EndLocation)) {
-					yield break;
-				}
-			} else {
-				if (!(pexpr.StartLocation < new TextLocation(context.Location.Line, context.Location.Column - 1) && new TextLocation(context.Location.Line, context.Location.Column + 1) < pexpr.EndLocation)) {
-					yield break;
-				}
-			}
+  [ContextAction("Split string literal", Description = "Splits string literal into two.")]
+  public class SplitStringAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      if (context.IsSomethingSelected) {
+        yield break;
+      }
+      var pexpr = context.GetNode<PrimitiveExpression>();
+      if (pexpr == null || !(pexpr.Value is string)) {
+        yield break;
+      }
+      if (pexpr.LiteralValue.StartsWith("@", StringComparison.Ordinal)) {
+        if (!(pexpr.StartLocation < new TextLocation(context.Location.Line, context.Location.Column - 2) &&
+          new TextLocation(context.Location.Line, context.Location.Column + 2) < pexpr.EndLocation)) {
+          yield break;
+        }
+      } else {
+        if (!(pexpr.StartLocation < new TextLocation(context.Location.Line, context.Location.Column - 1) && new TextLocation(context.Location.Line, context.Location.Column + 1) < pexpr.EndLocation)) {
+          yield break;
+        }
+      }
 
-			yield return new CodeAction(context.TranslateString("Split string literal"), script => {
-				int offset = context.GetOffset (context.Location);
-				script.InsertText (offset, pexpr.LiteralValue.StartsWith("@", StringComparison.Ordinal) ? "\" + @\"" : "\" + \"");
-			}, pexpr);
-		}
-	}
+      yield return new CodeAction(context.TranslateString("Split string literal"), script => {
+        int offset = context.GetOffset (context.Location);
+        script.InsertText (offset, pexpr.LiteralValue.StartsWith("@", StringComparison.Ordinal) ? "\" + @\"" : "\" + \"");
+      }, pexpr);
+    }
+  }
 }

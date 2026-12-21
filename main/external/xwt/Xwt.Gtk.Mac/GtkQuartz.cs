@@ -29,33 +29,33 @@ using AppKit;
 
 namespace Xwt.Gtk.Mac
 {
-	public static class GtkQuartz
-	{
-		const string LIBQUARTZ = "libgtk-quartz-2.0.dylib";
+  public static class GtkQuartz
+  {
+    const string LIBQUARTZ = "libgtk-quartz-2.0.dylib";
 
-		public static NSWindow GetWindow (global::Gtk.Window window)
-		{
-			if (window.GdkWindow == null)
-				return null;
-			var ptr = gdk_quartz_window_get_nswindow (window.GdkWindow.Handle);
-			if (ptr == IntPtr.Zero)
-				return null;
-			return ObjCRuntime.Runtime.GetNSObject<NSWindow> (ptr);
-		}
+    public static NSWindow GetWindow (global::Gtk.Window window)
+    {
+      if (window.GdkWindow == null)
+        return null;
+      var ptr = gdk_quartz_window_get_nswindow (window.GdkWindow.Handle);
+      if (ptr == IntPtr.Zero)
+        return null;
+      return ObjCRuntime.Runtime.GetNSObject<NSWindow> (ptr);
+    }
 
-		public static NSView GetView (global::Gtk.Widget widget)
-		{
-			var ptr = gdk_quartz_window_get_nsview (widget.GdkWindow.Handle);
-			if (ptr == IntPtr.Zero)
-				return null;
-			return ObjCRuntime.Runtime.GetNSObject<NSView> (ptr);
-		}
+    public static NSView GetView (global::Gtk.Widget widget)
+    {
+      var ptr = gdk_quartz_window_get_nsview (widget.GdkWindow.Handle);
+      if (ptr == IntPtr.Zero)
+        return null;
+      return ObjCRuntime.Runtime.GetNSObject<NSView> (ptr);
+    }
 
-		[DllImport (LIBQUARTZ)]
-		static extern IntPtr gdk_quartz_window_get_nsview (IntPtr window);
+    [DllImport (LIBQUARTZ)]
+    static extern IntPtr gdk_quartz_window_get_nsview (IntPtr window);
 
-		[DllImport (LIBQUARTZ)]
-		static extern IntPtr gdk_quartz_window_get_nswindow (IntPtr window);
-	}
+    [DllImport (LIBQUARTZ)]
+    static extern IntPtr gdk_quartz_window_get_nswindow (IntPtr window);
+  }
 }
 

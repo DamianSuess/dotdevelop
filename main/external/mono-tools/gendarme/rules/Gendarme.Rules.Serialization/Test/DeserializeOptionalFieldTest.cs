@@ -2,7 +2,7 @@
 // Unit tests for DeserializeOptionalFieldRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,82 +34,82 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Serialization {
 
-	[Serializable]
-	public class ClassWithOptionalFieldAndBothDeserializationAttributes {
-		[OptionalField]
-		private int optional = 1;
+  [Serializable]
+  public class ClassWithOptionalFieldAndBothDeserializationAttributes {
+    [OptionalField]
+    private int optional = 1;
 
-		[OnDeserialized]
-		private void Deserialized (StreamingContext context)
-		{
-			optional = 0;
-		}
+    [OnDeserialized]
+    private void Deserialized (StreamingContext context)
+    {
+      optional = 0;
+    }
 
-		[OnDeserializing]
-		private void OnDeserializing (StreamingContext context)
-		{
-			optional = 0;
-		}
-	}
+    [OnDeserializing]
+    private void OnDeserializing (StreamingContext context)
+    {
+      optional = 0;
+    }
+  }
 
-	[Serializable]
-	public class ClassWithOptionalFieldAndOnDeserializingAttributes {
-		[OptionalField]
-		private int optional = 1;
+  [Serializable]
+  public class ClassWithOptionalFieldAndOnDeserializingAttributes {
+    [OptionalField]
+    private int optional = 1;
 
-		[OnDeserializing]
-		private void OnDeserializing (StreamingContext context)
-		{
-			optional = 0;
-		}
-	}
+    [OnDeserializing]
+    private void OnDeserializing (StreamingContext context)
+    {
+      optional = 0;
+    }
+  }
 
-	[Serializable]
-	public class ClassWithOptionalFieldAndOnDeserializedAttributes {
-		[OptionalField]
-		private int optional = 1;
+  [Serializable]
+  public class ClassWithOptionalFieldAndOnDeserializedAttributes {
+    [OptionalField]
+    private int optional = 1;
 
-		[OnDeserialized]
-		private void OnDeserialized (StreamingContext context)
-		{
-			optional = 0;
-		}
-	}
+    [OnDeserialized]
+    private void OnDeserialized (StreamingContext context)
+    {
+      optional = 0;
+    }
+  }
 
-	[Serializable]
-	public class ClassWithOptionalField {
-		[OptionalField]
-		private int optional;
-	}
+  [Serializable]
+  public class ClassWithOptionalField {
+    [OptionalField]
+    private int optional;
+  }
 
-	[Serializable]
-	public class ClassWithoutOptionalField {
-		private int optional;
-	}
+  [Serializable]
+  public class ClassWithoutOptionalField {
+    private int optional;
+  }
 
-	// we should warn that the type is *not* [Serializable]
-	public class NonSerializableClassWithOptionalField {
-		[OptionalField]
-		private int optional;
-	}
+  // we should warn that the type is *not* [Serializable]
+  public class NonSerializableClassWithOptionalField {
+    [OptionalField]
+    private int optional;
+  }
 
-	[TestFixture]
-	public class DeserializeOptionalFieldTest : TypeRuleTestFixture<DeserializeOptionalFieldRule> {
+  [TestFixture]
+  public class DeserializeOptionalFieldTest : TypeRuleTestFixture<DeserializeOptionalFieldRule> {
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<ClassWithOptionalFieldAndBothDeserializationAttributes> ();
-			AssertRuleSuccess<ClassWithoutOptionalField> ();
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<ClassWithOptionalFieldAndBothDeserializationAttributes> ();
+      AssertRuleSuccess<ClassWithoutOptionalField> ();
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure<ClassWithOptionalField> (1);
-			AssertRuleFailure<ClassWithOptionalFieldAndOnDeserializedAttributes> (1);
-			AssertRuleFailure<ClassWithOptionalFieldAndOnDeserializingAttributes> (1);
-			AssertRuleFailure<NonSerializableClassWithOptionalField> (1);
-		}
-	}
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure<ClassWithOptionalField> (1);
+      AssertRuleFailure<ClassWithOptionalFieldAndOnDeserializedAttributes> (1);
+      AssertRuleFailure<ClassWithOptionalFieldAndOnDeserializingAttributes> (1);
+      AssertRuleFailure<NonSerializableClassWithOptionalField> (1);
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // Unit tests for ProvideTryParseAlternativeRule
 //
 // Author:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -33,143 +33,143 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class ProvideTryParseAlternativeTest : TypeRuleTestFixture<ProvideTryParseAlternativeRule> {
+  [TestFixture]
+  public class ProvideTryParseAlternativeTest : TypeRuleTestFixture<ProvideTryParseAlternativeRule> {
 
-		class ClassWithoutMethods {
-		}
-		
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-		}
+    class ClassWithoutMethods {
+    }
+    
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+    }
 
-		interface IParseOnly {
-			IParseOnly Parse (string s);
-		}
+    interface IParseOnly {
+      IParseOnly Parse (string s);
+    }
 
-		interface ITryParseToo {
-			ITryParseToo Parse (string s);
-			bool TryParse (string s, out ITryParseToo value);
-		}
+    interface ITryParseToo {
+      ITryParseToo Parse (string s);
+      bool TryParse (string s, out ITryParseToo value);
+    }
 
-		[Test]
-		public void Interfaces ()
-		{
-			AssertRuleFailure<IParseOnly> (1);
-			AssertRuleSuccess<ITryParseToo> ();
-		}
+    [Test]
+    public void Interfaces ()
+    {
+      AssertRuleFailure<IParseOnly> (1);
+      AssertRuleSuccess<ITryParseToo> ();
+    }
 
-		class ClassParseOnly {
-			ClassParseOnly Parse (string s)
-			{
-				return null;
-			}
-		}
+    class ClassParseOnly {
+      ClassParseOnly Parse (string s)
+      {
+        return null;
+      }
+    }
 
-		class ClassTryParseToo {
-			ClassTryParseToo Parse (string s)
-			{
-				return null;
-			}
+    class ClassTryParseToo {
+      ClassTryParseToo Parse (string s)
+      {
+        return null;
+      }
 
-			bool TryParse (string s, out ClassTryParseToo value)
-			{
-				value = null;
-				return false;
-			}
-		}
+      bool TryParse (string s, out ClassTryParseToo value)
+      {
+        value = null;
+        return false;
+      }
+    }
 
-		[Test]
-		public void Classes ()
-		{
-			AssertRuleFailure<ClassParseOnly> (1);
-			AssertRuleSuccess<ClassTryParseToo> ();
-			AssertRuleSuccess<ClassWithoutMethods> ();
-		}
+    [Test]
+    public void Classes ()
+    {
+      AssertRuleFailure<ClassParseOnly> (1);
+      AssertRuleSuccess<ClassTryParseToo> ();
+      AssertRuleSuccess<ClassWithoutMethods> ();
+    }
 
-		class StructParseOnly {
-			StructParseOnly Parse (string s)
-			{
-				return null;
-			}
-		}
+    class StructParseOnly {
+      StructParseOnly Parse (string s)
+      {
+        return null;
+      }
+    }
 
-		class StructTryParseToo {
-			StructTryParseToo Parse (string s)
-			{
-				return null;
-			}
+    class StructTryParseToo {
+      StructTryParseToo Parse (string s)
+      {
+        return null;
+      }
 
-			bool TryParse (string s, out StructTryParseToo value)
-			{
-				value = null;
-				return false;
-			}
-		}
+      bool TryParse (string s, out StructTryParseToo value)
+      {
+        value = null;
+        return false;
+      }
+    }
 
-		[Test]
-		public void Structures ()
-		{
-			AssertRuleFailure<StructParseOnly> (1);
-			AssertRuleSuccess<StructTryParseToo> ();
-		}
+    [Test]
+    public void Structures ()
+    {
+      AssertRuleFailure<StructParseOnly> (1);
+      AssertRuleSuccess<StructTryParseToo> ();
+    }
 
-		class BadTryParse {
-			// bad candidate - does not return 'bool'
-			static void TryParse (string s, out BadTryParse btp)
-			{
-				btp = new BadTryParse ();
-			}
+    class BadTryParse {
+      // bad candidate - does not return 'bool'
+      static void TryParse (string s, out BadTryParse btp)
+      {
+        btp = new BadTryParse ();
+      }
 
-			// bad candidate - first parameter is not 'string'
-			static bool TryParse (char c, out BadTryParse btp)
-			{
-				btp = new BadTryParse ();
-				return true;
-			}
+      // bad candidate - first parameter is not 'string'
+      static bool TryParse (char c, out BadTryParse btp)
+      {
+        btp = new BadTryParse ();
+        return true;
+      }
 
-			// bad candidate - last parameter is not 'out <type>'
-			static bool TryParse (string s, BadTryParse btp)
-			{
-				btp = new BadTryParse ();
-				return true;
-			}
+      // bad candidate - last parameter is not 'out <type>'
+      static bool TryParse (string s, BadTryParse btp)
+      {
+        btp = new BadTryParse ();
+        return true;
+      }
 
-			static BadTryParse Parse (string s)
-			{
-				return new BadTryParse ();
-			}
-		}
+      static BadTryParse Parse (string s)
+      {
+        return new BadTryParse ();
+      }
+    }
 
-		class BadParse {
-			private bool AParse (string s)
-			{
-				return true;
-			}
+    class BadParse {
+      private bool AParse (string s)
+      {
+        return true;
+      }
 
-			private bool Parse ()
-			{
-				return true;
-			}
+      private bool Parse ()
+      {
+        return true;
+      }
 
-			static bool TryParse (string s, out BadParse value)
-			{
-				value = null;
-				return true;
-			}
-		}
+      static bool TryParse (string s, out BadParse value)
+      {
+        value = null;
+        return true;
+      }
+    }
 
-		[Test]
-		public void WrongSignature ()
-		{
-			// no valid TryParse was found - but the Parse is valid
-			AssertRuleFailure<BadTryParse> (1);
-			// no valid Parse - a TryParse without Parse is not a defect
-			AssertRuleSuccess<BadParse> ();
-		}
-	}
+    [Test]
+    public void WrongSignature ()
+    {
+      // no valid TryParse was found - but the Parse is valid
+      AssertRuleFailure<BadTryParse> (1);
+      // no valid Parse - a TryParse without Parse is not a defect
+      AssertRuleSuccess<BadParse> ();
+    }
+  }
 }
 

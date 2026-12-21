@@ -2,9 +2,9 @@
 // Unit tests for CallBaseMethodsOnISerializableTypesRule
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2008 Néstor Salceda
+//   (C) 2008 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -34,197 +34,197 @@ using Test.Rules.Fixtures;
 using Test.Rules.Definitions;
 
 namespace Test.Rules.Serialization {
-	[TestFixture]
-	public class CallBaseMethodsOnISerializableTypesTest : TypeRuleTestFixture<CallBaseMethodsOnISerializableTypesRule> {
-	
-		[Serializable]
-		class Base : ISerializable {
-			int myValue;
+  [TestFixture]
+  public class CallBaseMethodsOnISerializableTypesTest : TypeRuleTestFixture<CallBaseMethodsOnISerializableTypesRule> {
+  
+    [Serializable]
+    class Base : ISerializable {
+      int myValue;
 
-			public Base ()
-			{
-			}
+      public Base ()
+      {
+      }
 
-			protected Base (SerializationInfo info, StreamingContext context)
-			{
-				myValue = info.GetInt32 ("myValue");
-			}
+      protected Base (SerializationInfo info, StreamingContext context)
+      {
+        myValue = info.GetInt32 ("myValue");
+      }
 
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("myValue", myValue);
-			}
-		}
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("myValue", myValue);
+      }
+    }
 
-		[Serializable]
-		class BadDerived : Base {
-			int otherValue;
-	
-			protected BadDerived (SerializationInfo info, StreamingContext context)
-			{
-				otherValue = info.GetInt32 ("otherValue");
-			}
-	
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("otherValue", otherValue);
-			}
-		}
+    [Serializable]
+    class BadDerived : Base {
+      int otherValue;
+  
+      protected BadDerived (SerializationInfo info, StreamingContext context)
+      {
+        otherValue = info.GetInt32 ("otherValue");
+      }
+  
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("otherValue", otherValue);
+      }
+    }
 
-		[Serializable]
-		class GoodDerived : Base {
-			int otherValue;
-	
-			protected GoodDerived (SerializationInfo info, StreamingContext context) : base (info, context)
-			{
-				otherValue = info.GetInt32 ("otherValue");
-			}
+    [Serializable]
+    class GoodDerived : Base {
+      int otherValue;
+  
+      protected GoodDerived (SerializationInfo info, StreamingContext context) : base (info, context)
+      {
+        otherValue = info.GetInt32 ("otherValue");
+      }
 
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("otherValue", otherValue);
-				base.GetObjectData (info, context);
-			}
-		}
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("otherValue", otherValue);
+        base.GetObjectData (info, context);
+      }
+    }
 
-		[Serializable]
-		class GoodDerivedOnlyInConstructor : Base {
-			int otherValue;
+    [Serializable]
+    class GoodDerivedOnlyInConstructor : Base {
+      int otherValue;
 
-			protected GoodDerivedOnlyInConstructor (SerializationInfo info, StreamingContext context) : base (info, context)
-			{
-				otherValue = info.GetInt32 ("otherValue");
-			}
+      protected GoodDerivedOnlyInConstructor (SerializationInfo info, StreamingContext context) : base (info, context)
+      {
+        otherValue = info.GetInt32 ("otherValue");
+      }
 
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("otherValue", otherValue);
-			}
-		}
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("otherValue", otherValue);
+      }
+    }
 
-		[Serializable]
-		class GoodDerivedOnlyInGetObjectData : Base {
-			int otherValue;
+    [Serializable]
+    class GoodDerivedOnlyInGetObjectData : Base {
+      int otherValue;
 
-			protected GoodDerivedOnlyInGetObjectData (SerializationInfo info, StreamingContext context) 
-			{
-				otherValue = info.GetInt32 ("otherValue");
-			}
+      protected GoodDerivedOnlyInGetObjectData (SerializationInfo info, StreamingContext context) 
+      {
+        otherValue = info.GetInt32 ("otherValue");
+      }
 
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("otherValue", otherValue);
-				base.GetObjectData (info, context);
-			}
-		}
-
-
-		[Serializable]
-		class DefaultSerialization {
-		}
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("otherValue", otherValue);
+        base.GetObjectData (info, context);
+      }
+    }
 
 
-		[Serializable]
-		class Derived : Base {
-			protected Derived (SerializationInfo info, StreamingContext context) : base (info, context) 
-			{
-			}
-		}
+    [Serializable]
+    class DefaultSerialization {
+    }
 
-		//See the ArgumentException - SystemException - Exception
-		[Serializable]
-		class ThirdGeneration : Derived {
-			int otherValue;
 
-			protected ThirdGeneration (SerializationInfo info, StreamingContext context) : base (info, context)
-			{
-				otherValue = info.GetInt32 ("otherValue");
-			}
+    [Serializable]
+    class Derived : Base {
+      protected Derived (SerializationInfo info, StreamingContext context) : base (info, context) 
+      {
+      }
+    }
 
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				base.GetObjectData (info, context);
-				info.AddValue ("otherValue", otherValue);
-			}
-		}
+    //See the ArgumentException - SystemException - Exception
+    [Serializable]
+    class ThirdGeneration : Derived {
+      int otherValue;
 
-		[Test]
-		public void SkipOnCanonicalScenariosTest ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-		}
+      protected ThirdGeneration (SerializationInfo info, StreamingContext context) : base (info, context)
+      {
+        otherValue = info.GetInt32 ("otherValue");
+      }
 
-		[Test]
-		public void SkipOnDefaultSerializationTest ()
-		{
-			AssertRuleDoesNotApply<DefaultSerialization> ();
-		}
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        base.GetObjectData (info, context);
+        info.AddValue ("otherValue", otherValue);
+      }
+    }
 
-		[Test]
-		public void SkipOnBaseTest ()
-		{
-			AssertRuleDoesNotApply<Base> ();
-		}
+    [Test]
+    public void SkipOnCanonicalScenariosTest ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+    }
 
-		[Test]
-		public void SuccessOnGoodDerivedTest ()
-		{
-			AssertRuleSuccess<GoodDerived> ();
-		}
+    [Test]
+    public void SkipOnDefaultSerializationTest ()
+    {
+      AssertRuleDoesNotApply<DefaultSerialization> ();
+    }
 
-		[Test]
-		public void FailOnBadDerivedTest ()
-		{
-			AssertRuleFailure<BadDerived> (2);
-		}
+    [Test]
+    public void SkipOnBaseTest ()
+    {
+      AssertRuleDoesNotApply<Base> ();
+    }
 
-		[Test]
-		public void SuccessOnMultipleLevelDerivedTest ()
-		{
-			AssertRuleSuccess<ThirdGeneration> ();
-		}
+    [Test]
+    public void SuccessOnGoodDerivedTest ()
+    {
+      AssertRuleSuccess<GoodDerived> ();
+    }
 
-		[Test]
-		public void FailOnGoodDerivedOnlyInConstructorTest ()
-		{
-			AssertRuleFailure<GoodDerivedOnlyInConstructor> (1);
-		}
+    [Test]
+    public void FailOnBadDerivedTest ()
+    {
+      AssertRuleFailure<BadDerived> (2);
+    }
 
-		[Test]
-		public void FailOnGoodDerivedOnlyInGetObjectDataTest ()
-		{
-			AssertRuleFailure<GoodDerivedOnlyInGetObjectData> (1);
-		}
+    [Test]
+    public void SuccessOnMultipleLevelDerivedTest ()
+    {
+      AssertRuleSuccess<ThirdGeneration> ();
+    }
 
-		class NoSerializationConstructor : Base {
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+    [Test]
+    public void FailOnGoodDerivedOnlyInConstructorTest ()
+    {
+      AssertRuleFailure<GoodDerivedOnlyInConstructor> (1);
+    }
 
-		[Test]
-		public void NoSerializationConstructorTest ()
-		{
-			AssertRuleFailure<NoSerializationConstructor> (1);
-		}
+    [Test]
+    public void FailOnGoodDerivedOnlyInGetObjectDataTest ()
+    {
+      AssertRuleFailure<GoodDerivedOnlyInGetObjectData> (1);
+    }
 
-		class MiddleMan : Base {
-		}
+    class NoSerializationConstructor : Base {
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		class Top : MiddleMan {
-			protected Top (SerializationInfo info, StreamingContext context)
-			{
-			}
+    [Test]
+    public void NoSerializationConstructorTest ()
+    {
+      AssertRuleFailure<NoSerializationConstructor> (1);
+    }
 
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+    class MiddleMan : Base {
+    }
 
-		[Test]
-		public void InheritanceTest ()
-		{
-			AssertRuleFailure<Top> (2);
-		}
-	}
+    class Top : MiddleMan {
+      protected Top (SerializationInfo info, StreamingContext context)
+      {
+      }
+
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
+
+    [Test]
+    public void InheritanceTest ()
+    {
+      AssertRuleFailure<Top> (2);
+    }
+  }
 }

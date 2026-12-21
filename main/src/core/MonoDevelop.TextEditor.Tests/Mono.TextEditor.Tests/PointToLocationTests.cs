@@ -31,19 +31,19 @@ using System.Linq;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture]
-	class PointToLocationTests : TextEditorTestBase
-	{
-		[Test]
-		public void TestBug674618 ()
-		{
-			var textEditor = new MonoTextEditor ();
-			textEditor.Text = "🎉";
-			var layout = textEditor.TextViewMargin.GetLayout (textEditor.Lines.First ());
-			layout.GetPixelSize (out var w, out var h);
-			var loc = textEditor.TextViewMargin.PointToLocation (w - 1, 0, snapCharacters: true);
-			Assert.AreEqual (3, loc.Column);
+  [TestFixture]
+  class PointToLocationTests : TextEditorTestBase
+  {
+    [Test]
+    public void TestBug674618 ()
+    {
+      var textEditor = new MonoTextEditor ();
+      textEditor.Text = "🎉";
+      var layout = textEditor.TextViewMargin.GetLayout (textEditor.Lines.First ());
+      layout.GetPixelSize (out var w, out var h);
+      var loc = textEditor.TextViewMargin.PointToLocation (w - 1, 0, snapCharacters: true);
+      Assert.AreEqual (3, loc.Column);
 
-		}
-	}
+    }
+  }
 }

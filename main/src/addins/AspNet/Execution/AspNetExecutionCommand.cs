@@ -31,33 +31,33 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.AspNet.Execution
 {
-	public class AspNetExecutionCommand: ExecutionCommand
-	{
-		IDictionary<string, string> environmentVariables;
+  public class AspNetExecutionCommand: ExecutionCommand
+  {
+    IDictionary<string, string> environmentVariables;
 
-		public ClrVersion ClrVersion { get; set; }
-		
-		public XspParameters XspParameters { get; set; }
-		
-		public bool DebugMode { get; set; }
-		
-		public string BaseDirectory { get; set; }
-		
-		public TargetRuntime TargetRuntime { get; set; }
-		
-		public TargetFramework TargetFramework { get; set; }
-		
-		public IList<string> UserAssemblyPaths { get; set; }
+    public ClrVersion ClrVersion { get; set; }
+    
+    public XspParameters XspParameters { get; set; }
+    
+    public bool DebugMode { get; set; }
+    
+    public string BaseDirectory { get; set; }
+    
+    public TargetRuntime TargetRuntime { get; set; }
+    
+    public TargetFramework TargetFramework { get; set; }
+    
+    public IList<string> UserAssemblyPaths { get; set; }
 
-		public IDictionary<string, string> EnvironmentVariables {
-			get {
-				if (environmentVariables == null)
-					environmentVariables = new Dictionary<string, string> ();
-				return environmentVariables;
-			}
-			set {
-				environmentVariables = value;
-			}
-		}
-	}
+    public IDictionary<string, string> EnvironmentVariables {
+      get {
+        if (environmentVariables == null)
+          environmentVariables = new Dictionary<string, string> ();
+        return environmentVariables;
+      }
+      set {
+        environmentVariables = value;
+      }
+    }
+  }
 }

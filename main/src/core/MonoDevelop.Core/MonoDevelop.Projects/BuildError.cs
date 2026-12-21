@@ -29,90 +29,90 @@ using System.CodeDom.Compiler;
 
 namespace MonoDevelop.Projects
 {
-	public class BuildError
-	{
-		public BuildError () : this (String.Empty, 0, 0, String.Empty, String.Empty)
-		{
-		}
+  public class BuildError
+  {
+    public BuildError () : this (String.Empty, 0, 0, String.Empty, String.Empty)
+    {
+    }
 
-		public BuildError (string fileName, int line, int column, string errorNumber, string errorText)
-		{
-			FileName = fileName;
-			Line = line;
-			Column = column;
-			ErrorNumber = errorNumber;
-			ErrorText = errorText;
-		}
+    public BuildError (string fileName, int line, int column, string errorNumber, string errorText)
+    {
+      FileName = fileName;
+      Line = line;
+      Column = column;
+      ErrorNumber = errorNumber;
+      ErrorText = errorText;
+    }
 
-		public BuildError (CompilerError error)
-		{
-			FileName = error.FileName;
-			Line = error.Line;
-			Column = error.Column;
-			ErrorNumber = error.ErrorNumber;
-			ErrorText = error.ErrorText;
-			IsWarning = error.IsWarning;
-		}
+    public BuildError (CompilerError error)
+    {
+      FileName = error.FileName;
+      Line = error.Line;
+      Column = error.Column;
+      ErrorNumber = error.ErrorNumber;
+      ErrorText = error.ErrorText;
+      IsWarning = error.IsWarning;
+    }
 
-		public override string ToString ()
-		{
-			var sb = new System.Text.StringBuilder ();
-			if (!string.IsNullOrEmpty (FileName)) {
-				sb.Append (FileName);
-				if (Line > 1) {
-					sb.Append ('(').Append (Line);
-					if (Column > 1)
-						sb.Append (',').Append (Column);
-					sb.Append (')');
-				}
-				sb.Append (" : ");
-			}
-			if (IsWarning)
-				sb.Append ("warning");
-			else
-				sb.Append ("error");
+    public override string ToString ()
+    {
+      var sb = new System.Text.StringBuilder ();
+      if (!string.IsNullOrEmpty (FileName)) {
+        sb.Append (FileName);
+        if (Line > 1) {
+          sb.Append ('(').Append (Line);
+          if (Column > 1)
+            sb.Append (',').Append (Column);
+          sb.Append (')');
+        }
+        sb.Append (" : ");
+      }
+      if (IsWarning)
+        sb.Append ("warning");
+      else
+        sb.Append ("error");
 
-			if (!string.IsNullOrEmpty (ErrorNumber))
-				sb.Append (' ').Append (ErrorNumber);
+      if (!string.IsNullOrEmpty (ErrorNumber))
+        sb.Append (' ').Append (ErrorNumber);
 
-			sb.Append (": ").Append (ErrorText);
-			return sb.ToString ();
-		}
+      sb.Append (": ").Append (ErrorText);
+      return sb.ToString ();
+    }
 
-		public string FileName { get; set; }
-		public string Subcategory { get; set; }
+    public string FileName { get; set; }
+    public string Subcategory { get; set; }
 
-		public bool IsWarning { get; set; }
+    public bool IsWarning { get; set; }
 
-		public string ErrorNumber { get; set; }
-		public string ErrorText { get; set; }
-		public string HelpKeyword { get; set; }
+    public string ErrorNumber { get; set; }
+    public string ErrorText { get; set; }
+    public string HelpKeyword { get; set; }
 
-		public int Line { get; set; }
-		public int Column { get; set; }
-		public int EndLine { get; set; }
-		public int EndColumn { get; set; }
+    public int Line { get; set; }
+    public int Column { get; set; }
+    public int EndLine { get; set; }
+    public int EndColumn { get; set; }
 
-		public IBuildTarget SourceTarget { get; set; }
+    public IBuildTarget SourceTarget { get; set; }
 
-		public static BuildError FromMSBuildErrorFormat (string lineText)
-		{
-			var result = MSBuildErrorParser.TryParseLine (lineText);
-			if (result == null)
-				return null;
+    public static BuildError FromMSBuildErrorFormat (string lineText)
+    {
+      var result = MSBuildErrorParser.TryParseLine (lineText);
+      if (result == null)
+        return null;
 
-			return new BuildError {
-				FileName    = result.Origin ?? "",
-				Subcategory = result.Subcategory,
-				IsWarning   = !result.IsError,
-				ErrorNumber = result.Code,
-				ErrorText   = result.Message,
-				Line        = result.Line,
-				EndLine     = result.EndLine,
-				Column      = result.Column,
-				EndColumn   = result.EndColumn,
-				HelpKeyword = result.HelpKeyword,
-			};
-		}
-	}
+      return new BuildError {
+        FileName    = result.Origin ?? "",
+        Subcategory = result.Subcategory,
+        IsWarning   = !result.IsError,
+        ErrorNumber = result.Code,
+        ErrorText   = result.Message,
+        Line        = result.Line,
+        EndLine     = result.EndLine,
+        Column      = result.Column,
+        EndColumn   = result.EndColumn,
+        HelpKeyword = result.HelpKeyword,
+      };
+    }
+  }
 }

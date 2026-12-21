@@ -35,164 +35,164 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl.Views
 {
-	public abstract partial class EditorCompareWidgetBase
-	{
-		class DiffScrollbar : DrawingArea
-		{
-			MonoTextEditor editor;
-			EditorCompareWidgetBase widget;
-			bool useLeftDiff;
-			bool paintInsert;
-			Adjustment vAdjustment;
+  public abstract partial class EditorCompareWidgetBase
+  {
+    class DiffScrollbar : DrawingArea
+    {
+      MonoTextEditor editor;
+      EditorCompareWidgetBase widget;
+      bool useLeftDiff;
+      bool paintInsert;
+      Adjustment vAdjustment;
 
-			public DiffScrollbar (EditorCompareWidgetBase widget, MonoTextEditor editor, bool useLeftDiff, bool paintInsert)
-			{
-				this.editor = editor;
-				this.useLeftDiff = useLeftDiff;
-				this.paintInsert = paintInsert;
-				this.widget = widget;
-				vAdjustment = widget.vAdjustment;
-				vAdjustment.ValueChanged += HandleValueChanged;
-				WidthRequest = 50;
+      public DiffScrollbar (EditorCompareWidgetBase widget, MonoTextEditor editor, bool useLeftDiff, bool paintInsert)
+      {
+        this.editor = editor;
+        this.useLeftDiff = useLeftDiff;
+        this.paintInsert = paintInsert;
+        this.widget = widget;
+        vAdjustment = widget.vAdjustment;
+        vAdjustment.ValueChanged += HandleValueChanged;
+        WidthRequest = 50;
 
-				Events |= EventMask.ButtonPressMask | EventMask.ButtonReleaseMask | EventMask.ButtonMotionMask;
+        Events |= EventMask.ButtonPressMask | EventMask.ButtonReleaseMask | EventMask.ButtonMotionMask;
 
-				Show ();
-			}
+        Show ();
+      }
 
-			protected override void OnDestroyed ()
-			{
-				base.OnDestroyed ();
-				if (vAdjustment != null) {
-					vAdjustment.ValueChanged -= HandleValueChanged;
-					vAdjustment = null;
-				}
-			}
+      protected override void OnDestroyed ()
+      {
+        base.OnDestroyed ();
+        if (vAdjustment != null) {
+          vAdjustment.ValueChanged -= HandleValueChanged;
+          vAdjustment = null;
+        }
+      }
 
-			void HandleValueChanged (object sender, EventArgs e)
-			{
-				QueueDraw ();
-			}
+      void HandleValueChanged (object sender, EventArgs e)
+      {
+        QueueDraw ();
+      }
 
-			public void MouseMove (double y)
-			{
-				var adj = widget.vAdjustment;
-				double position = (y / Allocation.Height) * adj.Upper - (double)adj.PageSize / 2;
-				position = Math.Max (0, Math.Min (position, adj.Upper - adj.PageSize));
-				widget.vAdjustment.Value = position;
-			}
+      public void MouseMove (double y)
+      {
+        var adj = widget.vAdjustment;
+        double position = (y / Allocation.Height) * adj.Upper - (double)adj.PageSize / 2;
+        position = Math.Max (0, Math.Min (position, adj.Upper - adj.PageSize));
+        widget.vAdjustment.Value = position;
+      }
 
-			protected override bool OnMotionNotifyEvent (EventMotion evnt)
-			{
-				if (button != 0)
-					MouseMove (evnt.Y);
-				return base.OnMotionNotifyEvent (evnt);
-			}
+      protected override bool OnMotionNotifyEvent (EventMotion evnt)
+      {
+        if (button != 0)
+          MouseMove (evnt.Y);
+        return base.OnMotionNotifyEvent (evnt);
+      }
 
-			uint button;
+      uint button;
 
-			protected override bool OnButtonPressEvent (EventButton evnt)
-			{
-				button |= evnt.Button;
-				MouseMove (evnt.Y);
-				return base.OnButtonPressEvent (evnt);
-			}
+      protected override bool OnButtonPressEvent (EventButton evnt)
+      {
+        button |= evnt.Button;
+        MouseMove (evnt.Y);
+        return base.OnButtonPressEvent (evnt);
+      }
 
-			// protected override bool OnButtonReleaseEvent (EventButton evnt)
-			// {
-			// 	button &= ~evnt.Button;
-			// 	return base.OnButtonReleaseEvent (evnt);
-			// }
+      // protected override bool OnButtonReleaseEvent (EventButton evnt)
+      // {
+      //   button &= ~evnt.Button;
+      //   return base.OnButtonReleaseEvent (evnt);
+      // }
 
-			// protected override bool OnExposeEvent (Gdk.EventExpose e)
-			// {
-			// 	if (widget.LeftDiff == null)
-			// 		return true;
-			// 	var adj = widget.vAdjustment;
+      // protected override bool OnExposeEvent (Gdk.EventExpose e)
+      // {
+      //   if (widget.LeftDiff == null)
+      //     return true;
+      //   var adj = widget.vAdjustment;
 
-			// 	var diff = useLeftDiff ? widget.LeftDiff : widget.RightDiff;
+      //   var diff = useLeftDiff ? widget.LeftDiff : widget.RightDiff;
 
-			// 	using (Cairo.Context cr = Gdk.CairoHelper.Create (e.Window)) {
-			// 		cr.LineWidth = 1;
-			// 		double curY = 0;
+      //   using (Cairo.Context cr = Gdk.CairoHelper.Create (e.Window)) {
+      //     cr.LineWidth = 1;
+      //     double curY = 0;
 
-			// 		foreach (var hunk in diff) {
-			// 			double y, count;
-			// 			if (paintInsert) {
-			// 				y = hunk.InsertStart / (double)editor.LineCount;
-			// 				count = hunk.Inserted / (double)editor.LineCount;
-			// 			} else {
-			// 				y = hunk.RemoveStart / (double)editor.LineCount;
-			// 				count = hunk.Removed / (double)editor.LineCount;
-			// 			}
+      //     foreach (var hunk in diff) {
+      //       double y, count;
+      //       if (paintInsert) {
+      //         y = hunk.InsertStart / (double)editor.LineCount;
+      //         count = hunk.Inserted / (double)editor.LineCount;
+      //       } else {
+      //         y = hunk.RemoveStart / (double)editor.LineCount;
+      //         count = hunk.Removed / (double)editor.LineCount;
+      //       }
 
-			// 			double start = y * Allocation.Height;
-			// 			FillGradient (cr, 0.5 + curY, start - curY);
+      //       double start = y * Allocation.Height;
+      //       FillGradient (cr, 0.5 + curY, start - curY);
 
-			// 			curY = start;
-			// 			double height = Math.Max (cr.LineWidth, count * Allocation.Height);
-			// 			cr.Rectangle (0.5, 0.5 + curY, Allocation.Width, height);
-			// 			cr.SetSourceColor (GetColor (hunk, !paintInsert, false, 1.0));
-			// 			cr.Fill ();
-			// 			curY += height;
-			// 		}
+      //       curY = start;
+      //       double height = Math.Max (cr.LineWidth, count * Allocation.Height);
+      //       cr.Rectangle (0.5, 0.5 + curY, Allocation.Width, height);
+      //       cr.SetSourceColor (GetColor (hunk, !paintInsert, false, 1.0));
+      //       cr.Fill ();
+      //       curY += height;
+      //     }
 
-			// 		FillGradient (cr, 0.5 + curY, Allocation.Height - curY);
+      //     FillGradient (cr, 0.5 + curY, Allocation.Height - curY);
 
-			// 		int barPadding = 3;
-			// 		var allocH = Allocation.Height;
-			// 		var adjUpper = adj.Upper;
-			// 		var barY = allocH * adj.Value / adjUpper + barPadding;
-			// 		var barH = allocH * (adj.PageSize / adjUpper) - barPadding - barPadding;
-			// 		DrawBar (cr, barY, barH);
+      //     int barPadding = 3;
+      //     var allocH = Allocation.Height;
+      //     var adjUpper = adj.Upper;
+      //     var barY = allocH * adj.Value / adjUpper + barPadding;
+      //     var barH = allocH * (adj.PageSize / adjUpper) - barPadding - barPadding;
+      //     DrawBar (cr, barY, barH);
 
-			// 		cr.Rectangle (0.5, 0.5, Allocation.Width - 1, Allocation.Height - 1);
-			// 		cr.SetSourceColor ((HslColor)Style.Dark (StateType.Normal));
-			// 		cr.Stroke ();
-			// 	}
-			// 	return true;
-			// }
+      //     cr.Rectangle (0.5, 0.5, Allocation.Width - 1, Allocation.Height - 1);
+      //     cr.SetSourceColor ((HslColor)Style.Dark (StateType.Normal));
+      //     cr.Stroke ();
+      //   }
+      //   return true;
+      // }
 
-			void FillGradient (Cairo.Context cr, double y, double h)
-			{
-				cr.Rectangle (0.5, y, Allocation.Width, h);
+      void FillGradient (Cairo.Context cr, double y, double h)
+      {
+        cr.Rectangle (0.5, y, Allocation.Width, h);
 
-				// FIXME: VV: Remove gradient features
-				using (var grad = new Cairo.LinearGradient (0, y, Allocation.Width, y)) {
-					//var col = (HslColor)Style.Base (StateType.Normal);
-					//col.L *= 0.95;
-					//grad.AddColorStop (0, col);
-					//grad.AddColorStop (0.7, (HslColor)Style.Base (StateType.Normal));
-					//grad.AddColorStop (1, col);
-					cr.SetSource (grad);
-					cr.Fill ();
-				}
-			}
+        // FIXME: VV: Remove gradient features
+        using (var grad = new Cairo.LinearGradient (0, y, Allocation.Width, y)) {
+          //var col = (HslColor)Style.Base (StateType.Normal);
+          //col.L *= 0.95;
+          //grad.AddColorStop (0, col);
+          //grad.AddColorStop (0.7, (HslColor)Style.Base (StateType.Normal));
+          //grad.AddColorStop (1, col);
+          cr.SetSource (grad);
+          cr.Fill ();
+        }
+      }
 
-			void DrawBar (Cairo.Context cr, double y, double h)
-			{
-				int barPadding = 3;
-				int barWidth = Allocation.Width - barPadding - barPadding;
+      void DrawBar (Cairo.Context cr, double y, double h)
+      {
+        int barPadding = 3;
+        int barWidth = Allocation.Width - barPadding - barPadding;
 
-				MonoDevelop.Components.CairoExtensions.RoundedRectangle (cr,
-					barPadding,
-					y,
-					barWidth,
-					h,
-					barWidth / 2);
+        MonoDevelop.Components.CairoExtensions.RoundedRectangle (cr,
+          barPadding,
+          y,
+          barWidth,
+          h,
+          barWidth / 2);
 
-				var color = Ide.Gui.Styles.BaseBackgroundColor;
-				color.Light = 0.5;
-				cr.SetSourceColor (color.WithAlpha (0.6).ToCairoColor ());
-				cr.Fill ();
-			}
+        var color = Ide.Gui.Styles.BaseBackgroundColor;
+        color.Light = 0.5;
+        cr.SetSourceColor (color.WithAlpha (0.6).ToCairoColor ());
+        cr.Fill ();
+      }
 
-			static void IncPos (Hunk h, ref int pos)
-			{
-				pos += System.Math.Max (h.Inserted, h.Removed);
-			}
-		}
-	}
+      static void IncPos (Hunk h, ref int pos)
+      {
+        pos += System.Math.Max (h.Inserted, h.Removed);
+      }
+    }
+  }
 
 }
 

@@ -31,20 +31,20 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[TestFixture]
-	public class MonoDevelopWorkspaceProjectDataTests : IdeTestBase
-	{
-		[Test]
-		public async Task TestEmptyMetadataCreation ()
-		{
-			var pid = ProjectId.CreateNewId ();
+  [TestFixture]
+  public class MonoDevelopWorkspaceProjectDataTests : IdeTestBase
+  {
+    [Test]
+    public async Task TestEmptyMetadataCreation ()
+    {
+      var pid = ProjectId.CreateNewId ();
 
-			using (var workspace = await IdeApp.TypeSystemService.CreateEmptyWorkspace ()) {
-				var data = new MonoDevelopWorkspace.ProjectData (pid, ImmutableArray<MonoDevelopMetadataReference>.Empty, workspace);
-				data.Connect ();
-				data.Disconnect ();
-				// Do nothing, we just want to see it construct and dispose properly.
-			}
-		}
-	}
+      using (var workspace = await IdeApp.TypeSystemService.CreateEmptyWorkspace ()) {
+        var data = new MonoDevelopWorkspace.ProjectData (pid, ImmutableArray<MonoDevelopMetadataReference>.Empty, workspace);
+        data.Connect ();
+        data.Disconnect ();
+        // Do nothing, we just want to see it construct and dispose properly.
+      }
+    }
+  }
 }

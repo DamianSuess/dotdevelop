@@ -21,12 +21,12 @@ using System.Collections.Specialized;
 
 namespace MonoDevelop.Core.Web
 {
-	// For unit testing
-	interface IHttpWebResponse : IDisposable
-	{
-		HttpStatusCode StatusCode { get; }
-		Uri ResponseUri { get; }
-		string AuthType { get; }
-		NameValueCollection Headers { get; }
-	}
+  // For unit testing
+  interface IHttpWebResponse : IDisposable
+  {
+    HttpStatusCode StatusCode { get; }
+    Uri ResponseUri { get; }
+    string AuthType { get; }
+    NameValueCollection Headers { get; }
+  }
 }

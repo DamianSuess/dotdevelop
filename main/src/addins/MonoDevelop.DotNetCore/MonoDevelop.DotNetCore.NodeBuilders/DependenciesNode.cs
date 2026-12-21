@@ -34,172 +34,172 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class DependenciesNode
-	{
-		public static readonly string NodeName = "Dependencies";
+  class DependenciesNode
+  {
+    public static readonly string NodeName = "Dependencies";
 
-		readonly IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace;
+    readonly IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace;
 
-		public DependenciesNode (DotNetProject project)
-			: this (project, PackageManagementServices.UpdatedPackagesInWorkspace)
-		{
-		}
+    public DependenciesNode (DotNetProject project)
+      : this (project, PackageManagementServices.UpdatedPackagesInWorkspace)
+    {
+    }
 
-		public DependenciesNode (DotNetProject project, IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
-		{
-			Project = project;
-			this.updatedPackagesInWorkspace = updatedPackagesInWorkspace;
-			PackageDependencyCache = new PackageDependencyNodeCache (Project);
-			FrameworkReferencesCache = new FrameworkReferenceNodeCache (Project);
-		}
+    public DependenciesNode (DotNetProject project, IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
+    {
+      Project = project;
+      this.updatedPackagesInWorkspace = updatedPackagesInWorkspace;
+      PackageDependencyCache = new PackageDependencyNodeCache (Project);
+      FrameworkReferencesCache = new FrameworkReferenceNodeCache (Project);
+    }
 
-		internal DotNetProject Project { get; private set; }
-		internal PackageDependencyNodeCache PackageDependencyCache { get; private set; }
-		internal FrameworkReferenceNodeCache FrameworkReferencesCache { get; private set; }
+    internal DotNetProject Project { get; private set; }
+    internal PackageDependencyNodeCache PackageDependencyCache { get; private set; }
+    internal FrameworkReferenceNodeCache FrameworkReferencesCache { get; private set; }
 
-		public bool LoadedDependencies {
-			get { return PackageDependencyCache.LoadedDependencies; }
-		}
+    public bool LoadedDependencies {
+      get { return PackageDependencyCache.LoadedDependencies; }
+    }
 
-		public string GetLabel ()
-		{
-			return GettextCatalog.GetString ("Dependencies");
-		}
+    public string GetLabel ()
+    {
+      return GettextCatalog.GetString ("Dependencies");
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			int count = GetUpdatedPackagesCount ();
-			if (count == 0) {
-				return string.Empty;
-			}
+    public string GetSecondaryLabel ()
+    {
+      int count = GetUpdatedPackagesCount ();
+      if (count == 0) {
+        return string.Empty;
+      }
 
-			return GetUpdatedPackagesCountLabel (count);
-		}
+      return GetUpdatedPackagesCountLabel (count);
+    }
 
-		string GetUpdatedPackagesCountLabel (int count)
-		{
-			return GettextCatalog.GetPluralString ("({0} update)", "({0} updates)", count, count);
-		}
+    string GetUpdatedPackagesCountLabel (int count)
+    {
+      return GettextCatalog.GetPluralString ("({0} update)", "({0} updates)", count, count);
+    }
 
-		int GetUpdatedPackagesCount ()
-		{
-			UpdatedNuGetPackagesInProject updatedPackages = GetUpdatedPackages ();
-			updatedPackages.RemoveUpdatedPackages (GetPackageReferences ());
+    int GetUpdatedPackagesCount ()
+    {
+      UpdatedNuGetPackagesInProject updatedPackages = GetUpdatedPackages ();
+      updatedPackages.RemoveUpdatedPackages (GetPackageReferences ());
 
-			return updatedPackages.GetPackages ().Count ();
-		}
+      return updatedPackages.GetPackages ().Count ();
+    }
 
-		public IEnumerable<object> GetChildNodes ()
-		{
-			if (LoadedDependencies) {
-				return GetLoadedDependencyNodes ();
-			} else {
-				return GetDefaultChildNodes ();
-			}
-		}
+    public IEnumerable<object> GetChildNodes ()
+    {
+      if (LoadedDependencies) {
+        return GetLoadedDependencyNodes ();
+      } else {
+        return GetDefaultChildNodes ();
+      }
+    }
 
-		IEnumerable<object> GetLoadedDependencyNodes ()
-		{
-			var frameworkNodes = GetTargetFrameworkNodes ().ToList ();
-			if (frameworkNodes.Count > 1) {
-				return frameworkNodes;
-			} else if (frameworkNodes.Any ()) {
-				return GetChildNodes (frameworkNodes [0]);
-			} else {
-				return GetDefaultChildNodes ();
-			}
-		}
+    IEnumerable<object> GetLoadedDependencyNodes ()
+    {
+      var frameworkNodes = GetTargetFrameworkNodes ().ToList ();
+      if (frameworkNodes.Count > 1) {
+        return frameworkNodes;
+      } else if (frameworkNodes.Any ()) {
+        return GetChildNodes (frameworkNodes [0]);
+      } else {
+        return GetDefaultChildNodes ();
+      }
+    }
 
-		IEnumerable<object> GetDefaultChildNodes ()
-		{
-			return GetChildNodes (null);
-		}
+    IEnumerable<object> GetDefaultChildNodes ()
+    {
+      return GetChildNodes (null);
+    }
 
-		internal IEnumerable<object> GetChildNodes (TargetFrameworkNode frameworkNode)
-		{
-			bool addedFrameworkReferencesNode = false;
-			if (frameworkNode != null) {
-				if (frameworkNode.CanGetFrameworkReferences ()) {
-					var frameworkReferencesNode = new FrameworkReferencesNode (frameworkNode);
-					if (frameworkReferencesNode.HasChildNodes ()) {
-						addedFrameworkReferencesNode = true;
-						yield return frameworkReferencesNode;
-					}
-				}
+    internal IEnumerable<object> GetChildNodes (TargetFrameworkNode frameworkNode)
+    {
+      bool addedFrameworkReferencesNode = false;
+      if (frameworkNode != null) {
+        if (frameworkNode.CanGetFrameworkReferences ()) {
+          var frameworkReferencesNode = new FrameworkReferencesNode (frameworkNode);
+          if (frameworkReferencesNode.HasChildNodes ()) {
+            addedFrameworkReferencesNode = true;
+            yield return frameworkReferencesNode;
+          }
+        }
 
-				var packagesNode = new PackageDependenciesNode (frameworkNode);
-				if (packagesNode.HasChildNodes ())
-					yield return packagesNode;
+        var packagesNode = new PackageDependenciesNode (frameworkNode);
+        if (packagesNode.HasChildNodes ())
+          yield return packagesNode;
 
-				if (!addedFrameworkReferencesNode) {
-					var sdkNode = new SdkDependenciesNode (frameworkNode);
-					if (sdkNode.HasChildNodes ())
-						yield return sdkNode;
-				}
-			} else {
-				if (FrameworkReferenceNodeCache.CanGetFrameworkReferences (Project)) {
-					var frameworkReferencesNode = new FrameworkReferencesNode (this);
-					if (frameworkReferencesNode.HasChildNodes ()) {
-						addedFrameworkReferencesNode = true;
-						yield return frameworkReferencesNode;
-					}
-				}
+        if (!addedFrameworkReferencesNode) {
+          var sdkNode = new SdkDependenciesNode (frameworkNode);
+          if (sdkNode.HasChildNodes ())
+            yield return sdkNode;
+        }
+      } else {
+        if (FrameworkReferenceNodeCache.CanGetFrameworkReferences (Project)) {
+          var frameworkReferencesNode = new FrameworkReferencesNode (this);
+          if (frameworkReferencesNode.HasChildNodes ()) {
+            addedFrameworkReferencesNode = true;
+            yield return frameworkReferencesNode;
+          }
+        }
 
-				var packagesNode = new PackageDependenciesNode (this);
-				if (packagesNode.HasChildNodes ())
-					yield return packagesNode;
+        var packagesNode = new PackageDependenciesNode (this);
+        if (packagesNode.HasChildNodes ())
+          yield return packagesNode;
 
-				if (!addedFrameworkReferencesNode) {
-					var sdkNode = new SdkDependenciesNode (this);
-					if (sdkNode.HasChildNodes ())
-						yield return sdkNode;
-				}
-			}
+        if (!addedFrameworkReferencesNode) {
+          var sdkNode = new SdkDependenciesNode (this);
+          if (sdkNode.HasChildNodes ())
+            yield return sdkNode;
+        }
+      }
 
-			var assembliesNode = new AssemblyDependenciesNode (Project);
-			if (assembliesNode.HasChildNodes ())
-				yield return assembliesNode;
+      var assembliesNode = new AssemblyDependenciesNode (Project);
+      if (assembliesNode.HasChildNodes ())
+        yield return assembliesNode;
 
-			var projectsNode = new ProjectDependenciesNode (Project);
-			if (projectsNode.HasChildNodes ())
-				yield return projectsNode;
-		}
+      var projectsNode = new ProjectDependenciesNode (Project);
+      if (projectsNode.HasChildNodes ())
+        yield return projectsNode;
+    }
 
-		public IconId Icon {
-			get { return Stock.OpenReferenceFolder; }
-		}
+    public IconId Icon {
+      get { return Stock.OpenReferenceFolder; }
+    }
 
-		public IconId ClosedIcon {
-			get { return Stock.ClosedReferenceFolder; }
-		}
+    public IconId ClosedIcon {
+      get { return Stock.ClosedReferenceFolder; }
+    }
 
-		public IEnumerable<TargetFrameworkNode> GetTargetFrameworkNodes ()
-		{
-			return PackageDependencyCache.GetTargetFrameworkNodes (this);
-		}
+    public IEnumerable<TargetFrameworkNode> GetTargetFrameworkNodes ()
+    {
+      return PackageDependencyCache.GetTargetFrameworkNodes (this);
+    }
 
-		public IEnumerable<PackageDependencyNode> GetProjectPackageReferencesAsDependencyNodes ()
-		{
-			return PackageDependencyCache.GetProjectPackageReferencesAsDependencyNodes (this);
-		}
+    public IEnumerable<PackageDependencyNode> GetProjectPackageReferencesAsDependencyNodes ()
+    {
+      return PackageDependencyCache.GetProjectPackageReferencesAsDependencyNodes (this);
+    }
 
-		public UpdatedNuGetPackagesInProject GetUpdatedPackages ()
-		{
-			return updatedPackagesInWorkspace.GetUpdatedPackages (new DotNetProjectProxy (Project));
-		}
+    public UpdatedNuGetPackagesInProject GetUpdatedPackages ()
+    {
+      return updatedPackagesInWorkspace.GetUpdatedPackages (new DotNetProjectProxy (Project));
+    }
 
-		IEnumerable<PackageReference> GetPackageReferences ()
-		{
-			foreach (ProjectPackageReference packageReference in Project.Items.OfType<ProjectPackageReference> ()) {
-				if (packageReference.Metadata.GetValue ("IsImplicitlyDefined", false)) {
-					// Ignore. Microsoft.AspNetCore.App package reference gets the version from an MSBuild import
-					// so should not show updates. Currently this does not handle the case where the
-					// Microsoft.AspNetCore.App package is listed with a version in the project file so it will
-					// not show updates.
-				} else {
-					yield return packageReference.CreatePackageReference ();
-				}
-			}
-		}
-	}
+    IEnumerable<PackageReference> GetPackageReferences ()
+    {
+      foreach (ProjectPackageReference packageReference in Project.Items.OfType<ProjectPackageReference> ()) {
+        if (packageReference.Metadata.GetValue ("IsImplicitlyDefined", false)) {
+          // Ignore. Microsoft.AspNetCore.App package reference gets the version from an MSBuild import
+          // so should not show updates. Currently this does not handle the case where the
+          // Microsoft.AspNetCore.App package is listed with a version in the project file so it will
+          // not show updates.
+        } else {
+          yield return packageReference.CreatePackageReference ();
+        }
+      }
+    }
+  }
 }

@@ -26,10 +26,10 @@
 
 namespace MonoDevelop.Debugger
 {
-	sealed class AddNewExpressionObjectValueNode : ObjectValueNode
-	{
-		public AddNewExpressionObjectValueNode () : base (string.Empty)
-		{
-		}
-	}
+  sealed class AddNewExpressionObjectValueNode : ObjectValueNode
+  {
+    public AddNewExpressionObjectValueNode () : base (string.Empty)
+    {
+    }
+  }
 }

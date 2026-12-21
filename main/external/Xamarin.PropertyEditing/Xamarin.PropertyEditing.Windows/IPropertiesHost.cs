@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	internal interface IPropertiesHost
-	{
-	}
+  internal interface IPropertiesHost
+  {
+  }
 }

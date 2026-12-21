@@ -29,87 +29,87 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.DotNetCore
 {
-	static class TargetFrameworkExtensions
-	{
-		public static string GetParameterName (this TargetFramework framework)
-		{
-			var parameter = framework.Id.Version;
+  static class TargetFrameworkExtensions
+  {
+    public static string GetParameterName (this TargetFramework framework)
+    {
+      var parameter = framework.Id.Version;
 
-			//special case for 1.x
-			if (framework.IsVersion1x ())
-				parameter = "1x";
+      //special case for 1.x
+      if (framework.IsVersion1x ())
+        parameter = "1x";
 
-			parameter = parameter.Replace (".", string.Empty);
+      parameter = parameter.Replace (".", string.Empty);
 
-			if (framework.IsNetCoreApp ()) {
-				return $"UseNetCore{parameter}";
-			} 
+      if (framework.IsNetCoreApp ()) {
+        return $"UseNetCore{parameter}";
+      } 
 
-			if (framework.IsNetStandard ())
-				return $"UseNetStandard{parameter}";
+      if (framework.IsNetStandard ())
+        return $"UseNetStandard{parameter}";
 
-			return string.Empty;
-		}
+      return string.Empty;
+    }
 
-		public static bool IsNetStandard (this TargetFramework framework) => framework.Id.IsNetStandard ();
+    public static bool IsNetStandard (this TargetFramework framework) => framework.Id.IsNetStandard ();
 
-		public static bool IsNetStandard (this TargetFramework framework, string version)
-		{
-			return framework.Id.IsNetStandard () && framework.Id.Version.IndexOf (version, StringComparison.InvariantCulture) == 0;
-		}
+    public static bool IsNetStandard (this TargetFramework framework, string version)
+    {
+      return framework.Id.IsNetStandard () && framework.Id.Version.IndexOf (version, StringComparison.InvariantCulture) == 0;
+    }
 
-		public static bool IsLowerThanNetStandard16 (this TargetFramework framework)
-		{
-			if (DotNetCoreVersion.TryParse (framework.Id.Version, out DotNetCoreVersion version)) {
-				return version.Major == 1 && version.Minor < 6;
-			}
+    public static bool IsLowerThanNetStandard16 (this TargetFramework framework)
+    {
+      if (DotNetCoreVersion.TryParse (framework.Id.Version, out DotNetCoreVersion version)) {
+        return version.Major == 1 && version.Minor < 6;
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		public static bool IsNetStandard1x (this TargetFramework framework) => framework.IsNetStandard() && framework.IsVersion1x();
+    public static bool IsNetStandard1x (this TargetFramework framework) => framework.IsNetStandard() && framework.IsVersion1x();
 
-		public static bool IsNetCoreApp1x (this TargetFramework framework) => framework.IsNetCoreApp () && framework.IsVersion1x ();
+    public static bool IsNetCoreApp1x (this TargetFramework framework) => framework.IsNetCoreApp () && framework.IsVersion1x ();
 
-		static bool IsVersion1x (this TargetFramework framework) => framework.Id.Version.StartsWith ("1.", StringComparison.Ordinal);
+    static bool IsVersion1x (this TargetFramework framework) => framework.Id.Version.StartsWith ("1.", StringComparison.Ordinal);
 
-		public static bool IsNetCoreApp (this TargetFramework framework) => framework.Id.IsNetCoreApp ();
+    public static bool IsNetCoreApp (this TargetFramework framework) => framework.Id.IsNetCoreApp ();
 
-		public static bool IsNetCoreApp (this TargetFramework framework, string version)
-		{
-			return framework.Id.IsNetCoreApp () && framework.Id.Version.IndexOf (version, StringComparison.InvariantCulture) == 0;
-		}
+    public static bool IsNetCoreApp (this TargetFramework framework, string version)
+    {
+      return framework.Id.IsNetCoreApp () && framework.Id.Version.IndexOf (version, StringComparison.InvariantCulture) == 0;
+    }
 
-		public static bool IsNetCoreAppOrHigher (this TargetFramework framework, DotNetCoreVersion version)
-		{
-			return framework.Id.IsNetCoreAppOrHigher (version);
-		}
+    public static bool IsNetCoreAppOrHigher (this TargetFramework framework, DotNetCoreVersion version)
+    {
+      return framework.Id.IsNetCoreAppOrHigher (version);
+    }
 
-		public static bool IsNetStandardOrHigher (this TargetFramework framework, DotNetCoreVersion version)
-		{
-			return framework.Id.IsNetStandardOrHigher (version);
-		}
+    public static bool IsNetStandardOrHigher (this TargetFramework framework, DotNetCoreVersion version)
+    {
+      return framework.Id.IsNetStandardOrHigher (version);
+    }
 
-		public static bool IsNetFramework (this TargetFramework framework) => framework.Id.IsNetFramework ();
+    public static bool IsNetFramework (this TargetFramework framework) => framework.Id.IsNetFramework ();
 
-		public static bool IsNetStandard20OrNetCore20 (this TargetFramework framework) => framework.IsNetStandard ("2.0") || framework.IsNetCoreApp ("2.0");
+    public static bool IsNetStandard20OrNetCore20 (this TargetFramework framework) => framework.IsNetStandard ("2.0") || framework.IsNetCoreApp ("2.0");
 
-		public static string GetDisplayName (this TargetFramework framework)
-		{
-			DotNetCoreVersion.TryParse (framework.Id.Version, out DotNetCoreVersion version);
-			if (framework.IsNetCoreApp ()) {
-				// Display shortened framework names for .net5.0 and above in NewProject dialog 
-				if (version.Major >= 5) {
-					return string.Format (".net{0}", framework.Id.Version);
-				} else { 
-				    return string.Format (".netcoreapp{0}", framework.Id.Version);
-				}
-			}
+    public static string GetDisplayName (this TargetFramework framework)
+    {
+      DotNetCoreVersion.TryParse (framework.Id.Version, out DotNetCoreVersion version);
+      if (framework.IsNetCoreApp ()) {
+        // Display shortened framework names for .net5.0 and above in NewProject dialog 
+        if (version.Major >= 5) {
+          return string.Format (".net{0}", framework.Id.Version);
+        } else { 
+            return string.Format (".netcoreapp{0}", framework.Id.Version);
+        }
+      }
 
-			if (framework.IsNetStandard ())
-				return string.Format (".NET Standard {0}", framework.Id.Version);
+      if (framework.IsNetStandard ())
+        return string.Format (".NET Standard {0}", framework.Id.Version);
 
-			return framework.Name;
-		}
-	}
+      return framework.Name;
+    }
+  }
 }

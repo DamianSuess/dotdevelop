@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	public class BoolEditorControl
-		: PropertyEditorControl
-	{
-	}
+  public class BoolEditorControl
+    : PropertyEditorControl
+  {
+  }
 }

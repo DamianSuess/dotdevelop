@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertReturnStatementToIfActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestConditionalOperator ()
-		{
-			Test<ConvertReturnStatementToIfAction> (@"
+  [TestFixture]
+  public class ConvertReturnStatementToIfActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestConditionalOperator ()
+    {
+      Test<ConvertReturnStatementToIfAction> (@"
 class TestClass
 {
 	int TestMethod (int i)
@@ -53,12 +53,12 @@ class TestClass
 		return 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullCoalescingOperator ()
-		{
-			Test<ConvertReturnStatementToIfAction> (@"
+    [Test]
+    public void TestNullCoalescingOperator ()
+    {
+      Test<ConvertReturnStatementToIfAction> (@"
 class Test
 {
 	object Foo (object o, object p)
@@ -75,7 +75,7 @@ class Test
 		return p;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

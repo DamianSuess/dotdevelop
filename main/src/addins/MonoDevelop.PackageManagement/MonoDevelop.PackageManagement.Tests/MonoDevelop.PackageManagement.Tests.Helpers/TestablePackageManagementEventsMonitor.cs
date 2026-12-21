@@ -31,29 +31,29 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestablePackageManagementEventsMonitor : PackageManagementEventsMonitor
-	{
-		public TestablePackageManagementEventsMonitor (
-			ProgressMonitor progressMonitor,
-			IPackageManagementEvents packageManagementEvents,
-			TaskCompletionSource<bool> taskCompletionSource)
-			: base (progressMonitor, packageManagementEvents, taskCompletionSource)
-		{
-		}
+  class TestablePackageManagementEventsMonitor : PackageManagementEventsMonitor
+  {
+    public TestablePackageManagementEventsMonitor (
+      ProgressMonitor progressMonitor,
+      IPackageManagementEvents packageManagementEvents,
+      TaskCompletionSource<bool> taskCompletionSource)
+      : base (progressMonitor, packageManagementEvents, taskCompletionSource)
+    {
+    }
 
-		protected override void GuiSyncDispatch (Action action)
-		{
-			action.Invoke ();
-		}
+    protected override void GuiSyncDispatch (Action action)
+    {
+      action.Invoke ();
+    }
 
-		protected override void ShowPackageConsole (ProgressMonitor progressMonitor)
-		{
-			IsPackageConsoleShown = true;
-			ProgressMonitorPassedToShowPackageConsole = progressMonitor;
-		}
+    protected override void ShowPackageConsole (ProgressMonitor progressMonitor)
+    {
+      IsPackageConsoleShown = true;
+      ProgressMonitorPassedToShowPackageConsole = progressMonitor;
+    }
 
-		public bool IsPackageConsoleShown;
-		public ProgressMonitor ProgressMonitorPassedToShowPackageConsole;
-	}
+    public bool IsPackageConsoleShown;
+    public ProgressMonitor ProgressMonitorPassedToShowPackageConsole;
+  }
 }
 

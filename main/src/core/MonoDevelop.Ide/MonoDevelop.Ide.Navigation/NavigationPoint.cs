@@ -31,39 +31,39 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.Ide.Navigation
 {
-	public abstract class NavigationPoint: IDisposable
-	{
-		public abstract string DisplayName { get; }
-		//public abstract string Tooltip { get; }
+  public abstract class NavigationPoint: IDisposable
+  {
+    public abstract string DisplayName { get; }
+    //public abstract string Tooltip { get; }
 
-		public virtual Task<Document> ShowDocument ()
-		{
-			return Task.FromResult<Document> (null);
-		}
-		
-		// used for fuzzy matching to decide whether to replace an existing nav point
-		// e.g if user just moves around a little, we don't want to add too many points
-		public virtual bool ShouldReplace (NavigationPoint oldPoint)
-		{
-			return this.Equals (oldPoint);
-		}
-		
-		// To be called by subclass when the navigation point is not valid anymore
-		public virtual void Dispose ()
-		{
-			if (ParentItem != null)
-				ParentItem.NotifyDestroyed ();
-			if (Destroyed != null)
-				Destroyed (this, EventArgs.Empty);
-		}
-		
-		public event EventHandler Destroyed;
-		
-		public override string ToString ()
-		{
-			return string.Format ("[NavigationPoint {0}]", DisplayName);
-		}
-		
-		internal NavigationHistoryItem ParentItem;
-	}
+    public virtual Task<Document> ShowDocument ()
+    {
+      return Task.FromResult<Document> (null);
+    }
+    
+    // used for fuzzy matching to decide whether to replace an existing nav point
+    // e.g if user just moves around a little, we don't want to add too many points
+    public virtual bool ShouldReplace (NavigationPoint oldPoint)
+    {
+      return this.Equals (oldPoint);
+    }
+    
+    // To be called by subclass when the navigation point is not valid anymore
+    public virtual void Dispose ()
+    {
+      if (ParentItem != null)
+        ParentItem.NotifyDestroyed ();
+      if (Destroyed != null)
+        Destroyed (this, EventArgs.Empty);
+    }
+    
+    public event EventHandler Destroyed;
+    
+    public override string ToString ()
+    {
+      return string.Format ("[NavigationPoint {0}]", DisplayName);
+    }
+    
+    internal NavigationHistoryItem ParentItem;
+  }
 }

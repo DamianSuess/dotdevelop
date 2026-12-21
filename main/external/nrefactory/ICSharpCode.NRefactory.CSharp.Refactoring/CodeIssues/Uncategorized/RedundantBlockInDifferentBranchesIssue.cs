@@ -29,78 +29,78 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("RedundantBlockInDifferentBranches",
-//	                  Description = "Blocks in if/else can be simplified to any of the branches if they have the same block.",
-//	                  Category = IssueCategories.RedundanciesInCode,
-//	                  Severity = Severity.Hint,
-//	                  AnalysisDisableKeyword = "RedundantBlockInDifferentBranches")]
-	public class RedundantBlockInDifferentBranchesIssue : GatherVisitorCodeIssueProvider
-	{
-		
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, this);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<RedundantBlockInDifferentBranchesIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx, RedundantBlockInDifferentBranchesIssue issueProvider) : base (ctx, issueProvider)
-			{
-			}
-			
-			static readonly AstNode pattern = new Choice{
-				new IfElseStatement(
-					new AnyNode("c"), 
-					new AnyNode("s"), 
-					new BlockStatement{new Backreference("s")}),
-				new IfElseStatement(
-					new AnyNode("c"), 
-					new AnyNode("s"), 
-					new Backreference("s")),
-				new IfElseStatement(
-					new AnyNode("c"), 
-					new BlockStatement{new AnyNode("s")}, 
-					new Backreference("s"))
-			};
+//  [IssueDescription("RedundantBlockInDifferentBranches",
+//                    Description = "Blocks in if/else can be simplified to any of the branches if they have the same block.",
+//                    Category = IssueCategories.RedundanciesInCode,
+//                    Severity = Severity.Hint,
+//                    AnalysisDisableKeyword = "RedundantBlockInDifferentBranches")]
+  public class RedundantBlockInDifferentBranchesIssue : GatherVisitorCodeIssueProvider
+  {
+    
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, this);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<RedundantBlockInDifferentBranchesIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx, RedundantBlockInDifferentBranchesIssue issueProvider) : base (ctx, issueProvider)
+      {
+      }
+      
+      static readonly AstNode pattern = new Choice{
+        new IfElseStatement(
+          new AnyNode("c"), 
+          new AnyNode("s"), 
+          new BlockStatement{new Backreference("s")}),
+        new IfElseStatement(
+          new AnyNode("c"), 
+          new AnyNode("s"), 
+          new Backreference("s")),
+        new IfElseStatement(
+          new AnyNode("c"), 
+          new BlockStatement{new AnyNode("s")}, 
+          new Backreference("s"))
+      };
 
-			bool IsSafeExpression(Expression expression, BaseRefactoringContext context)
-			{
-				var components = expression.DescendantsAndSelf;
-				foreach (var c in components) {
-					if (c is AssignmentExpression)
-						return false;
-					else if (c is UnaryOperatorExpression) {
-						var ope = ((UnaryOperatorExpression)c).Operator;
-						if (ope == UnaryOperatorType.Decrement || ope == UnaryOperatorType.Increment 
-							|| ope == UnaryOperatorType.PostDecrement || ope == UnaryOperatorType.PostIncrement)
-							return false;
-					} else if (c is IdentifierExpression) {
-						var result = context.Resolve(c);
-						if (result.IsError)
-							return false;
-						if (!(result is LocalResolveResult))
-							return false;
-						if ((((LocalResolveResult)result).IsParameter))
-							return false;
-					}
-				}
-				return true;
-			}
+      bool IsSafeExpression(Expression expression, BaseRefactoringContext context)
+      {
+        var components = expression.DescendantsAndSelf;
+        foreach (var c in components) {
+          if (c is AssignmentExpression)
+            return false;
+          else if (c is UnaryOperatorExpression) {
+            var ope = ((UnaryOperatorExpression)c).Operator;
+            if (ope == UnaryOperatorType.Decrement || ope == UnaryOperatorType.Increment 
+              || ope == UnaryOperatorType.PostDecrement || ope == UnaryOperatorType.PostIncrement)
+              return false;
+          } else if (c is IdentifierExpression) {
+            var result = context.Resolve(c);
+            if (result.IsError)
+              return false;
+            if (!(result is LocalResolveResult))
+              return false;
+            if ((((LocalResolveResult)result).IsParameter))
+              return false;
+          }
+        }
+        return true;
+      }
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
-				var m = pattern.Match(ifElseStatement);
-				
-				if (!m.Success)
-					return;
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
+        var m = pattern.Match(ifElseStatement);
+        
+        if (!m.Success)
+          return;
 
-				if (!IsSafeExpression(ifElseStatement.Condition, ctx))
-					return;
-			
-				AddIssue(new CodeIssue(ifElseStatement.ElseToken, ctx.TranslateString("Blocks in if/else or switch branches can be simplified to any of the branches if they have the same block."))
-				{ IssueMarker = IssueMarker.WavedLine });
-			}
-		}
-	}
+        if (!IsSafeExpression(ifElseStatement.Condition, ctx))
+          return;
+      
+        AddIssue(new CodeIssue(ifElseStatement.ElseToken, ctx.TranslateString("Blocks in if/else or switch branches can be simplified to any of the branches if they have the same block."))
+        { IssueMarker = IssueMarker.WavedLine });
+      }
+    }
+  }
 }

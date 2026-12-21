@@ -31,23 +31,23 @@ using MonoDevelop.Core;
 
 namespace Mono.TextEditor.Tests
 {
-	[Ignore("Port to new engine")]
-	[TestFixture]
-	class HtmlWriterTests : TextEditorTestBase
-	{
-		[Test]
-		public void TestSimpleCSharpHtml ()
-		{
-			if (Platform.IsWindows)
-				Assert.Inconclusive ();
-			var data = Create ("");
-			//data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
-			//data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "text/x-csharp");
-			data.Text = "class Foo {}";
-			//SyntaxModeService.WaitUpdate (data.Document);
-			string generatedHtml = HtmlWriter.GenerateHtml (data);
-			Assert.AreEqual (
-				@"<!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.0 Transitional//EN"">
+  [Ignore("Port to new engine")]
+  [TestFixture]
+  class HtmlWriterTests : TextEditorTestBase
+  {
+    [Test]
+    public void TestSimpleCSharpHtml ()
+    {
+      if (Platform.IsWindows)
+        Assert.Inconclusive ();
+      var data = Create ("");
+      //data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
+      //data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "text/x-csharp");
+      data.Text = "class Foo {}";
+      //SyntaxModeService.WaitUpdate (data.Document);
+      string generatedHtml = HtmlWriter.GenerateHtml (data);
+      Assert.AreEqual (
+        @"<!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.0 Transitional//EN"">
 <HTML>
 <HEAD>
 <META HTTP-EQUIV=""CONTENT-TYPE"" CONTENT=""text/html; charset=utf-8"">
@@ -58,24 +58,24 @@ namespace Mono.TextEditor.Tests
 <SPAN style='color:#3364a4;'>class</SPAN><SPAN style='color:#222222;'>&nbsp;Foo&nbsp;</SPAN><SPAN style='color:#222222;'>{}</SPAN></FONT>
 </BODY></HTML>
 ", generatedHtml);
-		}
+    }
 
-		[Test]
-		public void TestXml ()
-		{
-			if (Platform.IsWindows)
-				Assert.Inconclusive ();
-			var data = Create ("");
-			//data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
-			//data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "application/xml");
-			data.Text = @"<foo
+    [Test]
+    public void TestXml ()
+    {
+      if (Platform.IsWindows)
+        Assert.Inconclusive ();
+      var data = Create ("");
+      //data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
+      //data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "application/xml");
+      data.Text = @"<foo
 	attr1 = ""1""
 	attr2 = ""2""
 />";
-			
-			string generatedHtml = HtmlWriter.GenerateHtml (data);
-			Assert.AreEqual (
-				@"<!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.0 Transitional//EN"">
+      
+      string generatedHtml = HtmlWriter.GenerateHtml (data);
+      Assert.AreEqual (
+        @"<!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.0 Transitional//EN"">
 <HTML>
 <HEAD>
 <META HTTP-EQUIV=""CONTENT-TYPE"" CONTENT=""text/html; charset=utf-8"">
@@ -90,10 +90,10 @@ namespace Mono.TextEditor.Tests
 </BODY></HTML>
 "
 , generatedHtml);
-		}
+    }
 
 
 
-	}
+  }
 }
 

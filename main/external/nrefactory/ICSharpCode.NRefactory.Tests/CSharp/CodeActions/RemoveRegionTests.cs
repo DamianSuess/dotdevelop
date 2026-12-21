@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class RemoveRegionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleRegion ()
-		{
-			Test<RemoveRegionAction> (@"class TestClass{
+  [TestFixture]
+  public class RemoveRegionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleRegion ()
+    {
+      Test<RemoveRegionAction> (@"class TestClass{
 #region$ Foo
 	void Test ()
 	{
@@ -47,12 +47,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void TestNestedRegion ()
-		{
-			Test<RemoveRegionAction> (@"class TestClass
+    }
+    
+    [Test]
+    public void TestNestedRegion ()
+    {
+      Test<RemoveRegionAction> (@"class TestClass
 {
 	#region$ Foo
 	void Test ()
@@ -71,13 +71,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		#endregion
 	}
 }");
-		}
-	
+    }
+  
 
-		[Test]
-		public void TestEndRegion ()
-		{
-			Test<RemoveRegionAction> (@"class TestClass{
+    [Test]
+    public void TestEndRegion ()
+    {
+      Test<RemoveRegionAction> (@"class TestClass{
 #region Foo
 	void Test ()
 	{
@@ -88,7 +88,7 @@ $#endregion
 	{
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

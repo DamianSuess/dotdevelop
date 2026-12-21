@@ -30,120 +30,120 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageCompatibilityRunner
-	{
-		IDotNetProject project;
-		IPackageManagementProgressMonitorFactory progressMonitorFactory;
-		ProgressMonitorStatusMessage progressMessage;
-		ProgressMonitor progressMonitor;
-		IPackageManagementEvents packageManagementEvents;
+  internal class PackageCompatibilityRunner
+  {
+    IDotNetProject project;
+    IPackageManagementProgressMonitorFactory progressMonitorFactory;
+    ProgressMonitorStatusMessage progressMessage;
+    ProgressMonitor progressMonitor;
+    IPackageManagementEvents packageManagementEvents;
 
-		public PackageCompatibilityRunner (
-			IDotNetProject project,
-			IPackageManagementProgressMonitorFactory progressMonitorFactory,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			this.project = project;
-			this.progressMonitorFactory = progressMonitorFactory;
-			this.packageManagementEvents = packageManagementEvents;
-		}
+    public PackageCompatibilityRunner (
+      IDotNetProject project,
+      IPackageManagementProgressMonitorFactory progressMonitorFactory,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      this.project = project;
+      this.progressMonitorFactory = progressMonitorFactory;
+      this.packageManagementEvents = packageManagementEvents;
+    }
 
-		public PackageCompatibilityRunner (IDotNetProject project)
-			: this (
-				project,
-				PackageManagementServices.ProgressMonitorFactory,
-				PackageManagementServices.PackageManagementEvents)
-		{
-		}
+    public PackageCompatibilityRunner (IDotNetProject project)
+      : this (
+        project,
+        PackageManagementServices.ProgressMonitorFactory,
+        PackageManagementServices.PackageManagementEvents)
+    {
+    }
 
-		public void Run ()
-		{
-			BackgroundDispatch (() => RunInternal ());
-		}
+    public void Run ()
+    {
+      BackgroundDispatch (() => RunInternal ());
+    }
 
-		protected virtual void BackgroundDispatch (Action action)
-		{
-			PackageManagementBackgroundDispatcher.Dispatch (action);
-		}
+    protected virtual void BackgroundDispatch (Action action)
+    {
+      PackageManagementBackgroundDispatcher.Dispatch (action);
+    }
 
-		void RunInternal ()
-		{
-			progressMessage = CreateCheckingPackageCompatibilityMessage ();
+    void RunInternal ()
+    {
+      progressMessage = CreateCheckingPackageCompatibilityMessage ();
 
-			using (progressMonitor = CreateProgressMonitor ()) {
-				using (PackageManagementEventsMonitor eventMonitor = CreateEventMonitor (progressMonitor)) {
-					try {
-						CheckCompatibility ().Wait ();
-					} catch (Exception ex) {
-						eventMonitor.ReportError (progressMessage, ex);
-					}
-				}
-			}
-		}
+      using (progressMonitor = CreateProgressMonitor ()) {
+        using (PackageManagementEventsMonitor eventMonitor = CreateEventMonitor (progressMonitor)) {
+          try {
+            CheckCompatibility ().Wait ();
+          } catch (Exception ex) {
+            eventMonitor.ReportError (progressMessage, ex);
+          }
+        }
+      }
+    }
 
-		protected virtual ProgressMonitorStatusMessage CreateCheckingPackageCompatibilityMessage ()
-		{
-			return ProgressMonitorStatusMessageFactory.CreateCheckingPackageCompatibilityMessage ();
-		}
+    protected virtual ProgressMonitorStatusMessage CreateCheckingPackageCompatibilityMessage ()
+    {
+      return ProgressMonitorStatusMessageFactory.CreateCheckingPackageCompatibilityMessage ();
+    }
 
-		ProgressMonitor CreateProgressMonitor ()
-		{
-			return progressMonitorFactory.CreateProgressMonitor (progressMessage.Status);
-		}
+    ProgressMonitor CreateProgressMonitor ()
+    {
+      return progressMonitorFactory.CreateProgressMonitor (progressMessage.Status);
+    }
 
-		PackageManagementEventsMonitor CreateEventMonitor (ProgressMonitor monitor)
-		{
-			return CreateEventMonitor (monitor, packageManagementEvents);
-		}
+    PackageManagementEventsMonitor CreateEventMonitor (ProgressMonitor monitor)
+    {
+      return CreateEventMonitor (monitor, packageManagementEvents);
+    }
 
-		protected virtual PackageManagementEventsMonitor CreateEventMonitor (
-			ProgressMonitor monitor,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			return new PackageManagementEventsMonitor (monitor, packageManagementEvents);
-		}
+    protected virtual PackageManagementEventsMonitor CreateEventMonitor (
+      ProgressMonitor monitor,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      return new PackageManagementEventsMonitor (monitor, packageManagementEvents);
+    }
 
-		async Task CheckCompatibility ()
-		{
-			PackageCompatibilityChecker checker = CreatePackageCompatibilityChecker ();
-			await checker.CheckProjectPackages (project);
+    async Task CheckCompatibility ()
+    {
+      PackageCompatibilityChecker checker = CreatePackageCompatibilityChecker ();
+      await checker.CheckProjectPackages (project);
 
-			if (checker.AnyPackagesRequireReinstallation ()) {
-				MarkPackagesForReinstallation (checker);
-				ReportPackageReinstallationWarning (checker);
-			} else {
-				if (checker.PackagesMarkedForReinstallationInPackageReferenceFile ()) {
-					MarkPackagesForReinstallation (checker);
-				}
-				progressMonitor.ReportSuccess (progressMessage.Success);
-			}
-		}
+      if (checker.AnyPackagesRequireReinstallation ()) {
+        MarkPackagesForReinstallation (checker);
+        ReportPackageReinstallationWarning (checker);
+      } else {
+        if (checker.PackagesMarkedForReinstallationInPackageReferenceFile ()) {
+          MarkPackagesForReinstallation (checker);
+        }
+        progressMonitor.ReportSuccess (progressMessage.Success);
+      }
+    }
 
-		protected virtual PackageCompatibilityChecker CreatePackageCompatibilityChecker ()
-		{
-			return new PackageCompatibilityChecker ();
-		}
+    protected virtual PackageCompatibilityChecker CreatePackageCompatibilityChecker ()
+    {
+      return new PackageCompatibilityChecker ();
+    }
 
-		void MarkPackagesForReinstallation (PackageCompatibilityChecker checker)
-		{
-			checker.MarkPackagesForReinstallation ();
-		}
+    void MarkPackagesForReinstallation (PackageCompatibilityChecker checker)
+    {
+      checker.MarkPackagesForReinstallation ();
+    }
 
-		void ReportPackageReinstallationWarning (PackageCompatibilityChecker checker)
-		{
-			checker.GenerateReport (progressMonitor.Log);
-			if (checker.AnyIncompatiblePackages ()) {
-				progressMonitor.ReportError (GettextCatalog.GetString ("Incompatible packages found."), null);
-			} else {
-				progressMonitor.ReportWarning (progressMessage.Warning);
-			}
-			ShowPackageConsole (progressMonitor);
-		}
+    void ReportPackageReinstallationWarning (PackageCompatibilityChecker checker)
+    {
+      checker.GenerateReport (progressMonitor.Log);
+      if (checker.AnyIncompatiblePackages ()) {
+        progressMonitor.ReportError (GettextCatalog.GetString ("Incompatible packages found."), null);
+      } else {
+        progressMonitor.ReportWarning (progressMessage.Warning);
+      }
+      ShowPackageConsole (progressMonitor);
+    }
 
-		protected virtual void ShowPackageConsole (ProgressMonitor progressMonitor)
-		{
-			progressMonitor.ShowPackageConsole ();
-		}
-	}
+    protected virtual void ShowPackageConsole (ProgressMonitor progressMonitor)
+    {
+      progressMonitor.ShowPackageConsole ();
+    }
+  }
 }
 

@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertMethodGroupToLambdaActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestVoidMethod ()
-		{
-			Test<ConvertMethodGroupToLambdaAction>(@"
+  [TestFixture]
+  public class ConvertMethodGroupToLambdaActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestVoidMethod ()
+    {
+      Test<ConvertMethodGroupToLambdaAction>(@"
 using System;
 public class Test
 {
@@ -53,12 +53,12 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestParameter ()
-		{
-			Test<ConvertMethodGroupToLambdaAction>(@"
+    [Test]
+    public void TestParameter ()
+    {
+      Test<ConvertMethodGroupToLambdaAction>(@"
 using System;
 public class Test
 {
@@ -77,12 +77,12 @@ public class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestFunction ()
-		{
-			Test<ConvertMethodGroupToLambdaAction>(@"
+    }
+  
+    [Test]
+    public void TestFunction ()
+    {
+      Test<ConvertMethodGroupToLambdaAction>(@"
 using System;
 public class Test
 {
@@ -101,12 +101,12 @@ public class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestOverloads ()
-		{
-			Test<ConvertMethodGroupToLambdaAction>(@"
+    }
+  
+    [Test]
+    public void TestOverloads ()
+    {
+      Test<ConvertMethodGroupToLambdaAction>(@"
 using System;
 public class Test
 {
@@ -131,9 +131,9 @@ public class Test
 		Action<int, int> act = (arg1, arg2) => Test.Foo (arg1, arg2);
 	}
 }");
-		}
-	
-	
-	}
+    }
+  
+  
+  }
 }
 

@@ -31,31 +31,31 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomePageColumn: Gtk.VBox
-	{
-		public WelcomePageColumn ()
-		{
-			Accessible.SetShouldIgnore (true);
+  public class WelcomePageColumn: Gtk.VBox
+  {
+    public WelcomePageColumn ()
+    {
+      Accessible.SetShouldIgnore (true);
 
-			Spacing = Styles.WelcomeScreen.Spacing;
-			MinWidth = -1;
-		}
+      Spacing = Styles.WelcomeScreen.Spacing;
+      MinWidth = -1;
+    }
 
-		public WelcomePageColumn (params Gtk.Widget[] children): this ()
-		{
-			foreach (var c in children)
-				PackStart (c, false, false, 0);
-		}
+    public WelcomePageColumn (params Gtk.Widget[] children): this ()
+    {
+      foreach (var c in children)
+        PackStart (c, false, false, 0);
+    }
 
-		public int MinWidth { get; set; }
+    public int MinWidth { get; set; }
 
-		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
-		{
-			base.OnGetPreferredWidth (out min_width, out natural_width);
-			if (MinWidth != -1)
-				min_width = Math.Max (min_width, MinWidth);
-			natural_width = Math.Max (min_width, natural_width);
-		}
-	}
+    protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
+    {
+      base.OnGetPreferredWidth (out min_width, out natural_width);
+      if (MinWidth != -1)
+        min_width = Math.Max (min_width, MinWidth);
+      natural_width = Math.Max (min_width, natural_width);
+    }
+  }
 }
 

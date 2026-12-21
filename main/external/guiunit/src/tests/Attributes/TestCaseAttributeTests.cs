@@ -97,12 +97,12 @@ namespace NUnit.Framework.Tests
         }
 
         [Test]
-		public void ConversionOverflowMakesTestNotRunnable()
-		{
-			Test test = (Test)TestBuilder.MakeParameterizedMethodSuite(
-				typeof(TestCaseAttributeFixture), "MethodCausesConversionOverflow").Tests[0];
-			Assert.AreEqual(RunState.NotRunnable, test.RunState);
-		}
+    public void ConversionOverflowMakesTestNotRunnable()
+    {
+      Test test = (Test)TestBuilder.MakeParameterizedMethodSuite(
+        typeof(TestCaseAttributeFixture), "MethodCausesConversionOverflow").Tests[0];
+      Assert.AreEqual(RunState.NotRunnable, test.RunState);
+    }
 
         [TestCase("12-October-1942")]
         public void CanConvertStringToDateTime(DateTime dt)
@@ -129,7 +129,7 @@ namespace NUnit.Framework.Tests
         [TestCase(null)]
         public void CanPassNullAsFirstArgument(object a)
         {
-        	Assert.IsNull(a);
+          Assert.IsNull(a);
         }
 #endif
 
@@ -209,10 +209,10 @@ namespace NUnit.Framework.Tests
         [Test]
         public void CanSpecifyDescription()
         {
-			Test test = (Test)TestBuilder.MakeParameterizedMethodSuite(
-				typeof(TestCaseAttributeFixture), "MethodHasDescriptionSpecified").Tests[0];
-			Assert.AreEqual("My Description", test.Properties.Get(PropertyNames.Description));
-		}
+      Test test = (Test)TestBuilder.MakeParameterizedMethodSuite(
+        typeof(TestCaseAttributeFixture), "MethodHasDescriptionSpecified").Tests[0];
+      Assert.AreEqual("My Description", test.Properties.Get(PropertyNames.Description));
+    }
 
         [Test]
         public void CanSpecifyTestName()
@@ -228,7 +228,7 @@ namespace NUnit.Framework.Tests
         {
             Test test = (Test)TestBuilder.MakeTestCase(
                 typeof(TestCaseAttributeFixture), "MethodHasSingleCategory").Tests[0];
-			IList categories = test.Properties["Category"];
+      IList categories = test.Properties["Category"];
             Assert.AreEqual(new string[] { "XYZ" }, categories);
         }
  
@@ -237,7 +237,7 @@ namespace NUnit.Framework.Tests
         {
             Test test = (Test)TestBuilder.MakeTestCase(
                 typeof(TestCaseAttributeFixture), "MethodHasMultipleCategories").Tests[0];
-			IList categories = test.Properties["Category"];
+      IList categories = test.Properties["Category"];
             Assert.AreEqual(new string[] { "X", "Y", "Z" }, categories);
         }
  
@@ -297,10 +297,10 @@ namespace NUnit.Framework.Tests
             testCase = TestFinder.Find("MethodWithIgnoredTestCases(2)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Ignored));
  
-			testCase = TestFinder.Find("MethodWithIgnoredTestCases(3)", test, false);
+      testCase = TestFinder.Find("MethodWithIgnoredTestCases(3)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Ignored));
             Assert.That(testCase.Properties.GetSetting(PropertyNames.SkipReason, ""), Is.EqualTo("Don't Run Me!"));
-		}
+    }
 
         [Test]
         public void CanMarkIndividualTestCasesExplicit()
@@ -314,9 +314,9 @@ namespace NUnit.Framework.Tests
             testCase = TestFinder.Find("MethodWithExplicitTestCases(2)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Explicit));
  
-			testCase = TestFinder.Find("MethodWithExplicitTestCases(3)", test, false);
+      testCase = TestFinder.Find("MethodWithExplicitTestCases(3)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Explicit));
             Assert.That(testCase.Properties.GetSetting(PropertyNames.SkipReason, ""), Is.EqualTo("Connection failing"));
-		}
+    }
     }
 }

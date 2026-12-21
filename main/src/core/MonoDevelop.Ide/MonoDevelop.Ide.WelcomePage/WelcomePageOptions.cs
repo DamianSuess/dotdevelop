@@ -30,21 +30,21 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	static class WelcomePageOptions
-	{
-		public static bool ShowOnStartup {
-			get { return PropertyService.Get ("WelcomePage.ShowOnStartup", true); }
-			set { PropertyService.Set ("WelcomePage.ShowOnStartup", value); }
-		}
-		
-		public static bool CloseWhenSolutionOpened {
-			get { return PropertyService.Get ("WelcomePage.CloseWhenSolutionOpened", true); }
-			set { PropertyService.Set ("WelcomePage.CloseWhenSolutionOpened", value); }
-		}
-		
-		public static bool UpdateFromInternet {
-			get { return PropertyService.Get ("WelcomePage.UpdateFromInternet", true); }
-			set { PropertyService.Set ("WelcomePage.UpdateFromInternet", value); }
-		}
-	}
+  static class WelcomePageOptions
+  {
+    public static bool ShowOnStartup {
+      get { return PropertyService.Get ("WelcomePage.ShowOnStartup", true); }
+      set { PropertyService.Set ("WelcomePage.ShowOnStartup", value); }
+    }
+    
+    public static bool CloseWhenSolutionOpened {
+      get { return PropertyService.Get ("WelcomePage.CloseWhenSolutionOpened", true); }
+      set { PropertyService.Set ("WelcomePage.CloseWhenSolutionOpened", value); }
+    }
+    
+    public static bool UpdateFromInternet {
+      get { return PropertyService.Get ("WelcomePage.UpdateFromInternet", true); }
+      set { PropertyService.Set ("WelcomePage.UpdateFromInternet", value); }
+    }
+  }
 }

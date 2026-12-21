@@ -40,157 +40,157 @@ using System.Linq;
 
 namespace MonoDevelop.DesignerSupport
 {
-	class MacPropertyGrid : NSView
-	{
-		readonly MacPropertyEditorPanel propertyEditorPanel;
-		readonly MonoDevelopHostResourceProvider hostResourceProvider;
+  class MacPropertyGrid : NSView
+  {
+    readonly MacPropertyEditorPanel propertyEditorPanel;
+    readonly MonoDevelopHostResourceProvider hostResourceProvider;
 
-		ComponentModelEditorProvider editorProvider;
-		ComponentModelTarget currentSelectedObject;
+    ComponentModelEditorProvider editorProvider;
+    ComponentModelTarget currentSelectedObject;
 
-		public event EventHandler Focused;
+    public event EventHandler Focused;
 
-		public bool IsEditing => false;
+    public bool IsEditing => false;
 
-		//Small hack to cover the missing Proppy feature to enable/disable the control
-		public bool Sensitive { get; set; } = true;
-		public override NSView HitTest (CGPoint aPoint)
-		{
-			if (!Sensitive) return null;
-			return base.HitTest (aPoint);
-		}
+    //Small hack to cover the missing Proppy feature to enable/disable the control
+    public bool Sensitive { get; set; } = true;
+    public override NSView HitTest (CGPoint aPoint)
+    {
+      if (!Sensitive) return null;
+      return base.HitTest (aPoint);
+    }
 
-		public event EventHandler PropertyGridChanged;
+    public event EventHandler PropertyGridChanged;
 
-		public MacPropertyGrid () 
-		{
-			hostResourceProvider = new MonoDevelopHostResourceProvider ();
+    public MacPropertyGrid () 
+    {
+      hostResourceProvider = new MonoDevelopHostResourceProvider ();
 
-			propertyEditorPanel = new MacPropertyEditorPanel (hostResourceProvider) {
-				ShowHeader = false
-			};
-			AddSubview (propertyEditorPanel);
+      propertyEditorPanel = new MacPropertyEditorPanel (hostResourceProvider) {
+        ShowHeader = false
+      };
+      AddSubview (propertyEditorPanel);
 
-			#region Header Proppy Hack
+      #region Header Proppy Hack
 
-			var subviews = propertyEditorPanel.Subviews;
-			header = subviews [0];
-			propertyList = subviews [1];
-			internalTableView = propertyList.Subviews.OfType<NSScrollView> ()
-				.FirstOrDefault ().DocumentView as NSTableView;
+      var subviews = propertyEditorPanel.Subviews;
+      header = subviews [0];
+      propertyList = subviews [1];
+      internalTableView = propertyList.Subviews.OfType<NSScrollView> ()
+        .FirstOrDefault ().DocumentView as NSTableView;
 
-			//we need the second item constrained with the property list
-			var topConstraint = propertyEditorPanel.Constraints.FirstOrDefault (s => s.FirstItem == propertyList && s.FirstAttribute == NSLayoutAttribute.Top);
-			border = topConstraint.SecondItem as NSView;
+      //we need the second item constrained with the property list
+      var topConstraint = propertyEditorPanel.Constraints.FirstOrDefault (s => s.FirstItem == propertyList && s.FirstAttribute == NSLayoutAttribute.Top);
+      border = topConstraint.SecondItem as NSView;
 
-			#endregion
+      #endregion
 
-			editorProvider = new ComponentModelEditorProvider ();
-			editorProvider.PropertyChanged += EditorProvider_PropertyChanged;
+      editorProvider = new ComponentModelEditorProvider ();
+      editorProvider.PropertyChanged += EditorProvider_PropertyChanged;
 
-			propertyEditorPanel.TargetPlatform = new TargetPlatform (editorProvider) {
-				AutoExpandAll = true
-			};
-			propertyEditorPanel.ArrangeMode = PropertyArrangeMode.Category;
-		}
+      propertyEditorPanel.TargetPlatform = new TargetPlatform (editorProvider) {
+        AutoExpandAll = true
+      };
+      propertyEditorPanel.ArrangeMode = PropertyArrangeMode.Category;
+    }
 
-		private void EditorProvider_PropertyChanged (object sender, EventArgs e) =>
-			PropertyGridChanged?.Invoke (this, EventArgs.Empty);
+    private void EditorProvider_PropertyChanged (object sender, EventArgs e) =>
+      PropertyGridChanged?.Invoke (this, EventArgs.Empty);
 
-		public override void SetFrameSize (CGSize newSize)
-		{
-			base.SetFrameSize (newSize);
-			propertyEditorPanel.SetFrameSize (newSize);
-		}
+    public override void SetFrameSize (CGSize newSize)
+    {
+      base.SetFrameSize (newSize);
+      propertyEditorPanel.SetFrameSize (newSize);
+    }
 
-		public void BlankPad ()
-		{
-			propertyEditorPanel.SelectedItems.Clear ();
-			currentSelectedObject = null;
-			editorProvider.Clear ();
-		}
+    public void BlankPad ()
+    {
+      propertyEditorPanel.SelectedItems.Clear ();
+      currentSelectedObject = null;
+      editorProvider.Clear ();
+    }
 
-		public object CurrentObject {
-			get => currentSelectedObject.Target;
-		}
+    public object CurrentObject {
+      get => currentSelectedObject.Target;
+    }
 
-		#region Header Proppy Hack
+    #region Header Proppy Hack
 
-		NSView header;
-		NSView propertyList;
-		NSTableView internalTableView;
-		NSView border;
+    NSView header;
+    NSView propertyList;
+    NSTableView internalTableView;
+    NSView border;
 
-		void ShowHeader (bool enabled)
-		{
-			var topConstraint = propertyEditorPanel.Constraints.FirstOrDefault (s => s.FirstItem == propertyList && s.FirstAttribute == NSLayoutAttribute.Top);
-			propertyEditorPanel.RemoveConstraint (topConstraint);
+    void ShowHeader (bool enabled)
+    {
+      var topConstraint = propertyEditorPanel.Constraints.FirstOrDefault (s => s.FirstItem == propertyList && s.FirstAttribute == NSLayoutAttribute.Top);
+      propertyEditorPanel.RemoveConstraint (topConstraint);
 
-			if (enabled) {
-				internalTableView.BackgroundColor = hostResourceProvider.GetNamedColor (NamedResources.PadBackgroundColor);
-				header.Hidden = false;
-				propertyEditorPanel.AddConstraint (NSLayoutConstraint.Create (this.propertyList, NSLayoutAttribute.Top, NSLayoutRelation.Equal, border, NSLayoutAttribute.Bottom, 1, 0));
-			} else {
-				internalTableView.BackgroundColor = NSColor.Clear;
-				header.Hidden = true;
-				propertyEditorPanel.AddConstraint (NSLayoutConstraint.Create (this.propertyList, NSLayoutAttribute.Top, NSLayoutRelation.Equal, propertyEditorPanel, NSLayoutAttribute.Top, 1, 0));
-			}
-		}
+      if (enabled) {
+        internalTableView.BackgroundColor = hostResourceProvider.GetNamedColor (NamedResources.PadBackgroundColor);
+        header.Hidden = false;
+        propertyEditorPanel.AddConstraint (NSLayoutConstraint.Create (this.propertyList, NSLayoutAttribute.Top, NSLayoutRelation.Equal, border, NSLayoutAttribute.Bottom, 1, 0));
+      } else {
+        internalTableView.BackgroundColor = NSColor.Clear;
+        header.Hidden = true;
+        propertyEditorPanel.AddConstraint (NSLayoutConstraint.Create (this.propertyList, NSLayoutAttribute.Top, NSLayoutRelation.Equal, propertyEditorPanel, NSLayoutAttribute.Top, 1, 0));
+      }
+    }
 
-		//HACK: this 
-		public bool ToolbarVisible {
-			get => !header.Hidden;
-			set {
-				//we ensure remove current constraints from proppy
-				ShowHeader (value);
-			}
-		}
+    //HACK: this 
+    public bool ToolbarVisible {
+      get => !header.Hidden;
+      set {
+        //we ensure remove current constraints from proppy
+        ShowHeader (value);
+      }
+    }
 
-		#endregion
+    #endregion
 
-		public void SetCurrentObject (object lastComponent, object [] propertyProviders)
-		{
-			if (lastComponent != null) {
-				var selection = new ComponentModelTarget (lastComponent, propertyProviders);
-				if (currentSelectedObject != selection) {
-					propertyEditorPanel.SelectedItems.Clear ();
-					propertyEditorPanel.SelectedItems.Add (selection);
-					currentSelectedObject = selection;
-				}
-			} else {
-				BlankPad ();
-			}
-		}
+    public void SetCurrentObject (object lastComponent, object [] propertyProviders)
+    {
+      if (lastComponent != null) {
+        var selection = new ComponentModelTarget (lastComponent, propertyProviders);
+        if (currentSelectedObject != selection) {
+          propertyEditorPanel.SelectedItems.Clear ();
+          propertyEditorPanel.SelectedItems.Add (selection);
+          currentSelectedObject = selection;
+        }
+      } else {
+        BlankPad ();
+      }
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing) {
-				if (editorProvider != null) {
-					editorProvider.PropertyChanged -= EditorProvider_PropertyChanged;
-					editorProvider.Dispose ();
-					editorProvider = null;
-				}
-			}
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing) {
+        if (editorProvider != null) {
+          editorProvider.PropertyChanged -= EditorProvider_PropertyChanged;
+          editorProvider.Dispose ();
+          editorProvider = null;
+        }
+      }
+      base.Dispose (disposing);
+    }
+  }
 
-	class MacPropertyEditorPanel : PropertyEditorPanel
-	{
-		public EventHandler Focused;
+  class MacPropertyEditorPanel : PropertyEditorPanel
+  {
+    public EventHandler Focused;
 
-		public MacPropertyEditorPanel (MonoDevelopHostResourceProvider hostResources)
-			: base (hostResources)
-		{
+    public MacPropertyEditorPanel (MonoDevelopHostResourceProvider hostResources)
+      : base (hostResources)
+    {
 
-		}
+    }
 
-		public override bool BecomeFirstResponder ()
-		{
-			Focused?.Invoke (this, EventArgs.Empty);
-			return base.BecomeFirstResponder ();
-		}
-	}
+    public override bool BecomeFirstResponder ()
+    {
+      Focused?.Invoke (this, EventArgs.Empty);
+      return base.BecomeFirstResponder ();
+    }
+  }
 }
 
 #endif

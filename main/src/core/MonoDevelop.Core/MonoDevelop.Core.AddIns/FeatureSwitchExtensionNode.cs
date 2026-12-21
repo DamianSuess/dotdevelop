@@ -29,18 +29,18 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.Addins
 {
-	[ExtensionNode (Description = "Feature switch information.")]
-	sealed class FeatureSwitchExtensionNode : ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description = "Feature switch information.")]
+  sealed class FeatureSwitchExtensionNode : ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("_description", "Id of the feature switch.")]
-		public string Description { get; private set; }
+    [NodeAttribute ("_description", "Id of the feature switch.")]
+    public string Description { get; private set; }
 
-		[NodeAttribute ("defaultValue", "Default value.")]
-		public bool DefaultValue { get; private set; }
+    [NodeAttribute ("defaultValue", "Default value.")]
+    public bool DefaultValue { get; private set; }
 
-		#pragma warning restore 649
-	}
+    #pragma warning restore 649
+  }
 }

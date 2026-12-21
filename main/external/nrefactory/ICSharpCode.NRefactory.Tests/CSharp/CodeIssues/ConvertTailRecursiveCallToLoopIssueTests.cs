@@ -28,14 +28,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[Ignore]
-	[TestFixture]
-	public class ConvertTailRecursiveCallToLoopIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			Test<ConvertTailRecursiveCallToLoopIssue>(@"
+  [Ignore]
+  [TestFixture]
+  public class ConvertTailRecursiveCallToLoopIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      Test<ConvertTailRecursiveCallToLoopIssue>(@"
 public class FooBar
 {
 	public static void Foo(int i)
@@ -58,12 +58,12 @@ public class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestConditionCase ()
-		{
-			Test<ConvertTailRecursiveCallToLoopIssue>(@"
+    [Test]
+    public void TestConditionCase ()
+    {
+      Test<ConvertTailRecursiveCallToLoopIssue>(@"
 public class FooBar
 {
 	public static void Foo(int i)
@@ -88,8 +88,8 @@ public class FooBar
 		}
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

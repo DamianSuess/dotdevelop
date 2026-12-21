@@ -32,18 +32,18 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Tests.Features.Completion
 {
-	[TestFixture]
-	class CastCompletionProviderTests : AbstractCSharpCompletionProviderTests
-	{
-		protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
-		{
-			yield return new CastCompletionProvider ();
-		}
+  [TestFixture]
+  class CastCompletionProviderTests : AbstractCSharpCompletionProviderTests
+  {
+    protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
+    {
+      yield return new CastCompletionProvider ();
+    }
 
-		[Test]
-		public void TestSimple ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestSimple ()
+    {
+      VerifyItemExists (@"
 using System;
 
 class FooBar
@@ -60,13 +60,13 @@ class FooBar
 	}
 }
 ", "Bar");
-		}
+    }
 
-		[Ignore]
-		[Test]
-		public void TestNoUpcastAvailable ()
-		{
-			VerifyNoItemsExist (@"
+    [Ignore]
+    [Test]
+    public void TestNoUpcastAvailable ()
+    {
+      VerifyNoItemsExist (@"
 class A 
 {
 	public int Foo;
@@ -89,12 +89,12 @@ class TestClass
 		}
 }
 }	");
-		}
+    }
 
-		[Test]
-		public void TestReturn ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestReturn ()
+    {
+      VerifyItemExists (@"
 using System;
 
 class FooBar
@@ -113,12 +113,12 @@ class FooBar
 	}
 }
 ", "Bar");
-		}
+    }
 
-		[Test]
-		public void TestContinue ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestContinue ()
+    {
+      VerifyItemExists (@"
 using System;
 
 class FooBar
@@ -137,12 +137,12 @@ class FooBar
 	}
 }
 ", "Bar");
-		}
+    }
 
-		[Test]
-		public void TestBreak ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestBreak ()
+    {
+      VerifyItemExists (@"
 using System;
 
 class FooBar
@@ -161,15 +161,15 @@ class FooBar
 	}
 }
 ", "Bar");
-		}
+    }
 
-		/// <summary>
-		/// Bug 38957 - Casting code completion(one based on if "is") offers wrong in case of "if else if" 
-		/// </summary>
-		[Test]
-		public void TestBug38957 ()
-		{
-			VerifyItemsAbsent (@"
+    /// <summary>
+    /// Bug 38957 - Casting code completion(one based on if "is") offers wrong in case of "if else if" 
+    /// </summary>
+    [Test]
+    public void TestBug38957 ()
+    {
+      VerifyItemsAbsent (@"
 using System;
 
 class FooBar
@@ -185,12 +185,12 @@ class FooBar
 	}
 }
 ", "Bar");
-		}
+    }
 
-		[Test]
-		public void TestExpression ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestExpression ()
+    {
+      VerifyItemExists (@"
 using System;
 
 class FooBar
@@ -205,7 +205,7 @@ class FooBar
 	}
 }
 ", "Bar");
-		}
+    }
 
-	}
+  }
 }

@@ -29,59 +29,59 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class DesignerSurfaceBackend: WidgetBackend, IDesignerSurfaceBackend
-	{
-		Gtk.EventBox box;
-		
-		public DesignerSurfaceBackend ()
-		{
-			box = new DesignerBox ();
-			box.Show ();
-			Widget = box;
-		}
-		
-		public void Load (Widget w)
-		{
-			var wb = (IGtkWidgetBackend) Toolkit.GetBackend (w);
-			box.Add (wb.Widget);
-		}
-	}
-	
-	class DesignerBox: Gtk.EventBox
-	{
-		Gtk.EventBox surface;
-		
-		public DesignerBox ()
-		{
-			this.FixContainerLeak ();
+  public class DesignerSurfaceBackend: WidgetBackend, IDesignerSurfaceBackend
+  {
+    Gtk.EventBox box;
+    
+    public DesignerSurfaceBackend ()
+    {
+      box = new DesignerBox ();
+      box.Show ();
+      Widget = box;
+    }
+    
+    public void Load (Widget w)
+    {
+      var wb = (IGtkWidgetBackend) Toolkit.GetBackend (w);
+      box.Add (wb.Widget);
+    }
+  }
+  
+  class DesignerBox: Gtk.EventBox
+  {
+    Gtk.EventBox surface;
+    
+    public DesignerBox ()
+    {
+      this.FixContainerLeak ();
 
-			surface = new Gtk.EventBox ();
-			surface.ShowAll ();
-			surface.VisibleWindow = false;
-			surface.Parent = this;
-		}
-		
-		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			// Gtk2 Allocation setter simply calls SizeAllocate, so use this directly like with Gtk3
-			surface.SizeAllocate (new Gdk.Rectangle (0,0, allocation.Width, allocation.Height));
-		}
+      surface = new Gtk.EventBox ();
+      surface.ShowAll ();
+      surface.VisibleWindow = false;
+      surface.Parent = this;
+    }
+    
+    protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      // Gtk2 Allocation setter simply calls SizeAllocate, so use this directly like with Gtk3
+      surface.SizeAllocate (new Gdk.Rectangle (0,0, allocation.Width, allocation.Height));
+    }
 
-		#if !XWT_GTK3
-		protected override void OnSizeRequested (ref Gtk.Requisition requisition)
-		{
-			base.OnSizeRequested (ref requisition);
-			surface.SizeRequest ();
-		}
-		#endif
-		
-		protected override void ForAll (bool include_internals, Gtk.Callback callback)
-		{
-			base.ForAll (include_internals, callback);
-			callback (surface);
-		}
-	}
-		
+    #if !XWT_GTK3
+    protected override void OnSizeRequested (ref Gtk.Requisition requisition)
+    {
+      base.OnSizeRequested (ref requisition);
+      surface.SizeRequest ();
+    }
+    #endif
+    
+    protected override void ForAll (bool include_internals, Gtk.Callback callback)
+    {
+      base.ForAll (include_internals, callback);
+      callback (surface);
+    }
+  }
+    
 }
 

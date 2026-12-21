@@ -27,24 +27,24 @@ using System;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	public abstract class CompletionCategory : IComparable<CompletionCategory>
-	{
-		public string DisplayText { get; set; }
+  public abstract class CompletionCategory : IComparable<CompletionCategory>
+  {
+    public string DisplayText { get; set; }
 
-		public string Icon { get; set; }
+    public string Icon { get; set; }
 
-		protected CompletionCategory ()
-		{
-		}
+    protected CompletionCategory ()
+    {
+    }
 
-		protected CompletionCategory (string displayText, string icon)
-		{
-			this.DisplayText = displayText;
-			this.Icon = icon;
-		}
+    protected CompletionCategory (string displayText, string icon)
+    {
+      this.DisplayText = displayText;
+      this.Icon = icon;
+    }
 
-		public abstract int CompareTo (CompletionCategory other);
-	}
+    public abstract int CompareTo (CompletionCategory other);
+  }
 
 }
 

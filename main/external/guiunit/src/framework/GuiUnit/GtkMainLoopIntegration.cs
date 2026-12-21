@@ -28,42 +28,42 @@ using System.Linq;
 
 namespace GuiUnit
 {
-	public class GtkMainLoopIntegration : IMainLoopIntegration
-	{
-		Type Application {
-			get; set;
-		}
+  public class GtkMainLoopIntegration : IMainLoopIntegration
+  {
+    Type Application {
+      get; set;
+    }
 
-		public GtkMainLoopIntegration ()
-		{
-			Application = Type.GetType ("Gtk.Application, gtk-sharp");
-			if (Application == null)
-				throw new NotSupportedException ();
-		}
+    public GtkMainLoopIntegration ()
+    {
+      Application = Type.GetType ("Gtk.Application, gtk-sharp");
+      if (Application == null)
+        throw new NotSupportedException ();
+    }
 
-		public void InitializeToolkit ()
-		{
-			var initMethods = Application.GetMethods (System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-			var initMethod = initMethods.First (m => m.Name == "Init" && m.GetParameters ().Length == 0);
-			initMethod.Invoke (null, null);
-		}
-		public void InvokeOnMainLoop (GuiUnit.InvokerHelper helper)
-		{
-			var invokeOnMainThreadMethods = Application.GetMethods (System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-			var invokeOnMainThreadMethod = invokeOnMainThreadMethods.First (d => d.Name == "Invoke" && d.GetParameters ().Length == 1);
-			EventHandler invoker = delegate { helper.Invoke (); };
-			invokeOnMainThreadMethod.Invoke (null, new [] { invoker });
-		}
+    public void InitializeToolkit ()
+    {
+      var initMethods = Application.GetMethods (System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+      var initMethod = initMethods.First (m => m.Name == "Init" && m.GetParameters ().Length == 0);
+      initMethod.Invoke (null, null);
+    }
+    public void InvokeOnMainLoop (GuiUnit.InvokerHelper helper)
+    {
+      var invokeOnMainThreadMethods = Application.GetMethods (System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+      var invokeOnMainThreadMethod = invokeOnMainThreadMethods.First (d => d.Name == "Invoke" && d.GetParameters ().Length == 1);
+      EventHandler invoker = delegate { helper.Invoke (); };
+      invokeOnMainThreadMethod.Invoke (null, new [] { invoker });
+    }
 
-		public void RunMainLoop ()
-		{
-			Application.GetMethod ("Run").Invoke (null, null);
-		}
+    public void RunMainLoop ()
+    {
+      Application.GetMethod ("Run").Invoke (null, null);
+    }
 
-		public void Shutdown ()
-		{
-			Application.GetMethod ("Quit").Invoke (null, null);
-		}
-	}
+    public void Shutdown ()
+    {
+      Application.GetMethod ("Quit").Invoke (null, null);
+    }
+  }
 }
 

@@ -26,45 +26,45 @@
 
 namespace MonoDevelop.Debugger
 {
-	sealed class ObjectValueDebuggerService : IDebuggerService
-	{
-		public bool IsConnected => DebuggingService.IsConnected;
+  sealed class ObjectValueDebuggerService : IDebuggerService
+  {
+    public bool IsConnected => DebuggingService.IsConnected;
 
-		public bool IsPaused => DebuggingService.IsPaused;
+    public bool IsPaused => DebuggingService.IsPaused;
 
-		public void NotifyVariableChanged ()
-		{
-			DebuggingService.NotifyVariableChanged ();
-		}
+    public void NotifyVariableChanged ()
+    {
+      DebuggingService.NotifyVariableChanged ();
+    }
 
-		public bool HasValueVisualizers (ObjectValueNode node)
-		{
-			var val = node.GetDebuggerObjectValue ();
-			if (val != null) {
-				return DebuggingService.HasValueVisualizers (val);
-			}
+    public bool HasValueVisualizers (ObjectValueNode node)
+    {
+      var val = node.GetDebuggerObjectValue ();
+      if (val != null) {
+        return DebuggingService.HasValueVisualizers (val);
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		public bool HasInlineVisualizer (ObjectValueNode node)
-		{
-			var val = node.GetDebuggerObjectValue ();
-			if (val != null) {
-				return DebuggingService.HasInlineVisualizer (val);
-			}
+    public bool HasInlineVisualizer (ObjectValueNode node)
+    {
+      var val = node.GetDebuggerObjectValue ();
+      if (val != null) {
+        return DebuggingService.HasInlineVisualizer (val);
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		public bool ShowValueVisualizer (ObjectValueNode node)
-		{
-			var val = node.GetDebuggerObjectValue ();
-			if (val != null) {
-				return DebuggingService.ShowValueVisualizer (val);
-			}
+    public bool ShowValueVisualizer (ObjectValueNode node)
+    {
+      var val = node.GetDebuggerObjectValue ();
+      if (val != null) {
+        return DebuggingService.ShowValueVisualizer (val);
+      }
 
-			return false;
-		}
-	}
+      return false;
+    }
+  }
 }

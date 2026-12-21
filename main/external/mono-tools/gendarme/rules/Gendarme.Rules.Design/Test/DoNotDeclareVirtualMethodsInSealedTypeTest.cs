@@ -2,7 +2,7 @@
 // Unit tests for DoNotDeclareVirtualMethodsInSealedTypeRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008,2011 Novell, Inc (http://www.novell.com)
 //
@@ -36,129 +36,129 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	public sealed class SealedClassWithoutVirtualMethods {
-		public int GetInt ()
-		{
-			return 42;
-		}
-	}
+  public sealed class SealedClassWithoutVirtualMethods {
+    public int GetInt ()
+    {
+      return 42;
+    }
+  }
 
-	[TestFixture]
-	public class DoNotDeclareVirtualMethodsInSealedTypeTest : TypeRuleTestFixture<DoNotDeclareVirtualMethodsInSealedTypeRule> {
+  [TestFixture]
+  public class DoNotDeclareVirtualMethodsInSealedTypeTest : TypeRuleTestFixture<DoNotDeclareVirtualMethodsInSealedTypeRule> {
 
-		private TypeDefinition sealed_class_with_virtual_method;
+    private TypeDefinition sealed_class_with_virtual_method;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = System.Reflection.Assembly.GetExecutingAssembly ().Location;
-			AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (unit);
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = System.Reflection.Assembly.GetExecutingAssembly ().Location;
+      AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (unit);
 
-			sealed_class_with_virtual_method = new TypeDefinition (
-				"Test.Rules.Design",
-				"SealedClassWithVirtualMethods",
-				TypeAttributes.Sealed | TypeAttributes.Public,
-				assembly.MainModule.TypeSystem.Object);
+      sealed_class_with_virtual_method = new TypeDefinition (
+        "Test.Rules.Design",
+        "SealedClassWithVirtualMethods",
+        TypeAttributes.Sealed | TypeAttributes.Public,
+        assembly.MainModule.TypeSystem.Object);
 
-			assembly.MainModule.Types.Add (sealed_class_with_virtual_method);
+      assembly.MainModule.Types.Add (sealed_class_with_virtual_method);
 
-			var virtual_method = new MethodDefinition (
-				"VirtualGetInt",
-				MethodAttributes.Virtual | MethodAttributes.Public,
-				assembly.MainModule.TypeSystem.Int32);
+      var virtual_method = new MethodDefinition (
+        "VirtualGetInt",
+        MethodAttributes.Virtual | MethodAttributes.Public,
+        assembly.MainModule.TypeSystem.Int32);
 
-			sealed_class_with_virtual_method.Methods.Add (virtual_method);
-		}
+      sealed_class_with_virtual_method.Methods.Add (virtual_method);
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// delegates are always sealed - but the rule does not apply to them
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			// enums are always sealed - but the rule does not apply to them
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			// interfaces are not sealed - and the rule does not apply to them
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			// struct are always sealed - but we can't declare protected fields in them
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // delegates are always sealed - but the rule does not apply to them
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      // enums are always sealed - but the rule does not apply to them
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      // interfaces are not sealed - and the rule does not apply to them
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      // struct are always sealed - but we can't declare protected fields in them
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		[Test]
-		public void SealedClassWithVirtualMethodTest ()
-		{
-			AssertRuleFailure (sealed_class_with_virtual_method, 1);
-		}
+    [Test]
+    public void SealedClassWithVirtualMethodTest ()
+    {
+      AssertRuleFailure (sealed_class_with_virtual_method, 1);
+    }
 
-		public class UnsealedClass {
+    public class UnsealedClass {
 
-			public virtual int GetInt ()
-			{
-				return 42;
-			}
-		}
+      public virtual int GetInt ()
+      {
+        return 42;
+      }
+    }
 
-		[Test]
-		public void Unsealed ()
-		{
-			AssertRuleDoesNotApply<UnsealedClass> ();
-		}
+    [Test]
+    public void Unsealed ()
+    {
+      AssertRuleDoesNotApply<UnsealedClass> ();
+    }
 
-		public abstract class AbstractClass {
-			public abstract string GetZit ();
-		}
+    public abstract class AbstractClass {
+      public abstract string GetZit ();
+    }
 
-		public sealed class SealedClass : AbstractClass {
+    public sealed class SealedClass : AbstractClass {
 
-			public int GetInt ()
-			{
-				return 42;
-			}
+      public int GetInt ()
+      {
+        return 42;
+      }
 
-			public override string GetZit ()
-			{
-				return String.Empty;
-			}
+      public override string GetZit ()
+      {
+        return String.Empty;
+      }
 
-			public override string ToString ()
-			{
-				return base.ToString ();
-			}
-		}
+      public override string ToString ()
+      {
+        return base.ToString ();
+      }
+    }
 
-		[Test]
-		public void Override ()
-		{
-			AssertRuleDoesNotApply<AbstractClass> ();
-			AssertRuleSuccess<SealedClass> ();
-		}
+    [Test]
+    public void Override ()
+    {
+      AssertRuleDoesNotApply<AbstractClass> ();
+      AssertRuleSuccess<SealedClass> ();
+    }
 
-		// extracted from mono/mcs/class/corlib/System.Collections.Generic/EqualityComparer.cs
-		// they override 'T', not string, base methods
-		sealed class InternalStringComparer : EqualityComparer<string> {
+    // extracted from mono/mcs/class/corlib/System.Collections.Generic/EqualityComparer.cs
+    // they override 'T', not string, base methods
+    sealed class InternalStringComparer : EqualityComparer<string> {
 
-			public override int GetHashCode (string obj)
-			{
-				if (obj == null)
-					return 0;
-				return obj.GetHashCode ();
-			}
+      public override int GetHashCode (string obj)
+      {
+        if (obj == null)
+          return 0;
+        return obj.GetHashCode ();
+      }
 
-			public override bool Equals (string x, string y)
-			{
-				if (x == null)
-					return y == null;
+      public override bool Equals (string x, string y)
+      {
+        if (x == null)
+          return y == null;
 
-				if ((object) x == (object) y)
-					return true;
+        if ((object) x == (object) y)
+          return true;
 
-				return x.Equals (y);
-			}
-		}
+        return x.Equals (y);
+      }
+    }
 
-		[Test]
-		public void Generic ()
-		{
-			AssertRuleSuccess<InternalStringComparer> ();
-		}
-	}
+    [Test]
+    public void Generic ()
+    {
+      AssertRuleSuccess<InternalStringComparer> ();
+    }
+  }
 }

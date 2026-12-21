@@ -30,16 +30,16 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.AnalysisCore
 {
-	public static class AnalysisOptions
-	{
-		public readonly static ConfigurationProperty<bool> EnableFancyFeatures = IdeApp.Preferences.EnableSourceAnalysis;
+  public static class AnalysisOptions
+  {
+    public readonly static ConfigurationProperty<bool> EnableFancyFeatures = IdeApp.Preferences.EnableSourceAnalysis;
 
-		public static ConfigurationProperty<bool> AnalysisEnabled {
-			get { return EnableFancyFeatures; }
-		}
+    public static ConfigurationProperty<bool> AnalysisEnabled {
+      get { return EnableFancyFeatures; }
+    }
 
-		public readonly static ConfigurationProperty<bool> EnableUnitTestEditorIntegration = IdeApp.Preferences.EnableUnitTestEditorIntegration;
+    public readonly static ConfigurationProperty<bool> EnableUnitTestEditorIntegration = IdeApp.Preferences.EnableUnitTestEditorIntegration;
 
-	}
+  }
 }
 

@@ -35,42 +35,42 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCoreRunConfigurationEditor : RunConfigurationEditor
-	{
-		DotNetCoreRunConfigurationEditorWidget widget;
+  class DotNetCoreRunConfigurationEditor : RunConfigurationEditor
+  {
+    DotNetCoreRunConfigurationEditorWidget widget;
 
-		public DotNetCoreRunConfigurationEditor ()
-		{
-			widget = new DotNetCoreRunConfigurationEditorWidget ();
-		}
+    public DotNetCoreRunConfigurationEditor ()
+    {
+      widget = new DotNetCoreRunConfigurationEditorWidget ();
+    }
 
-		public override Control CreateControl ()
-		{
-			return new XwtControl (widget);
-		}
+    public override Control CreateControl ()
+    {
+      return new XwtControl (widget);
+    }
 
-		public override void Load (Project project, SolutionItemRunConfiguration config)
-		{
-			widget.Load (project, (AssemblyRunConfiguration)config);
-			widget.Changed += (sender, e) => NotifyChanged ();
-		}
+    public override void Load (Project project, SolutionItemRunConfiguration config)
+    {
+      widget.Load (project, (AssemblyRunConfiguration)config);
+      widget.Changed += (sender, e) => NotifyChanged ();
+    }
 
-		public override void Save ()
-		{
-			widget.Save ();
-		}
+    public override void Save ()
+    {
+      widget.Save ();
+    }
 
-		public override bool Validate ()
-		{
-			return widget.Validate ();
-		}
-	}
+    public override bool Validate ()
+    {
+      return widget.Validate ();
+    }
+  }
 
-	class DotNetCoreRunConfigurationEditorWidget : DotNetRunConfigurationEditorWidget
-	{
-		public DotNetCoreRunConfigurationEditorWidget ()
-			: base (false)
-		{
-		}
-	}
+  class DotNetCoreRunConfigurationEditorWidget : DotNetRunConfigurationEditorWidget
+  {
+    public DotNetCoreRunConfigurationEditorWidget ()
+      : base (false)
+    {
+    }
+  }
 }

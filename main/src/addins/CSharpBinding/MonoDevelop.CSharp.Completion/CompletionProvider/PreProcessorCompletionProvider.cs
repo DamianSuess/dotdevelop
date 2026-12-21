@@ -34,31 +34,31 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace MonoDevelop.CSharp.Completion.Provider
 {
-	[ExportCompletionProvider ("PreProcessorCompletionProvider", LanguageNames.CSharp)]
-	class PreProcessorCompletionProvider : CommonCompletionProvider
-	{
-		public override bool ShouldTriggerCompletion (SourceText text, int position, CompletionTrigger trigger, Microsoft.CodeAnalysis.Options.OptionSet options)
-		{
-			return trigger.Character == ' ';
-		}
+  [ExportCompletionProvider ("PreProcessorCompletionProvider", LanguageNames.CSharp)]
+  class PreProcessorCompletionProvider : CommonCompletionProvider
+  {
+    public override bool ShouldTriggerCompletion (SourceText text, int position, CompletionTrigger trigger, Microsoft.CodeAnalysis.Options.OptionSet options)
+    {
+      return trigger.Character == ' ';
+    }
 
-		public override async Task ProvideCompletionsAsync (CompletionContext context)
-		{
-			var document = context.Document;
-			var position = context.Position;
-			var cancellationToken = context.CancellationToken;
+    public override async Task ProvideCompletionsAsync (CompletionContext context)
+    {
+      var document = context.Document;
+      var position = context.Position;
+      var cancellationToken = context.CancellationToken;
 
-			var model = await document.GetSemanticModelForSpanAsync (new TextSpan (position, 0), cancellationToken).ConfigureAwait (false);
+      var model = await document.GetSemanticModelForSpanAsync (new TextSpan (position, 0), cancellationToken).ConfigureAwait (false);
 
-			var workspace = document.Project.Solution.Workspace;
-			var ctx = CSharpSyntaxContext.CreateContext (workspace, model, position, cancellationToken);
+      var workspace = document.Project.Solution.Workspace;
+      var ctx = CSharpSyntaxContext.CreateContext (workspace, model, position, cancellationToken);
 
-			if (ctx.IsPreProcessorExpressionContext) {
-				var parseOptions = model.SyntaxTree.Options as CSharpParseOptions;
-				foreach (var define in parseOptions.PreprocessorSymbolNames) {
-					context.AddItem (CompletionItem.Create (define));
-				}
-			}
-		}
-	}
+      if (ctx.IsPreProcessorExpressionContext) {
+        var parseOptions = model.SyntaxTree.Options as CSharpParseOptions;
+        foreach (var define in parseOptions.PreprocessorSymbolNames) {
+          context.AddItem (CompletionItem.Create (define));
+        }
+      }
+    }
+  }
 }

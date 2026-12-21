@@ -29,33 +29,33 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Swaps left and right arguments.", Description = "Swaps left and right arguments.")]
-	public class FlipOperatorArgumentsAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var binop = GetBinaryOperatorExpression(context);
-			if (binop == null) {
-				yield break;
-			}
+  [ContextAction("Swaps left and right arguments.", Description = "Swaps left and right arguments.")]
+  public class FlipOperatorArgumentsAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var binop = GetBinaryOperatorExpression(context);
+      if (binop == null) {
+        yield break;
+      }
 
 
-			yield return new CodeAction(string.Format(context.TranslateString("Flip '{0}' operator arguments"), binop.OperatorToken.ToString()), script => {
-				script.Replace(binop.Left, binop.Right.Clone());
-				script.Replace(binop.Right, binop.Left.Clone());
-			}, binop.OperatorToken);
-		}
-		
-		public static BinaryOperatorExpression GetBinaryOperatorExpression (RefactoringContext context)
-		{
-			var node = context.GetNode<BinaryOperatorExpression> ();
-			
-			if (node == null || !node.OperatorToken.Contains (context.Location))
-				return null;
-			var result = node as BinaryOperatorExpression;
-			if (result == null || (result.Operator != BinaryOperatorType.Equality && result.Operator != BinaryOperatorType.InEquality))
-				return null;
-			return result;
-		}
-	}
+      yield return new CodeAction(string.Format(context.TranslateString("Flip '{0}' operator arguments"), binop.OperatorToken.ToString()), script => {
+        script.Replace(binop.Left, binop.Right.Clone());
+        script.Replace(binop.Right, binop.Left.Clone());
+      }, binop.OperatorToken);
+    }
+    
+    public static BinaryOperatorExpression GetBinaryOperatorExpression (RefactoringContext context)
+    {
+      var node = context.GetNode<BinaryOperatorExpression> ();
+      
+      if (node == null || !node.OperatorToken.Contains (context.Location))
+        return null;
+      var result = node as BinaryOperatorExpression;
+      if (result == null || (result.Operator != BinaryOperatorType.Equality && result.Operator != BinaryOperatorType.InEquality))
+        return null;
+      return result;
+    }
+  }
 }

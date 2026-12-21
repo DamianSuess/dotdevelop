@@ -31,100 +31,100 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class EnsureNuGetPackageBuildImportsTargetUpdaterTests
-	{
-		MSBuildProject msbuildProject;
-		PackageManagementMSBuildExtension msbuildExtension;
-		EnsureNuGetPackageBuildImportsTargetUpdater updater;
+  [TestFixture]
+  public class EnsureNuGetPackageBuildImportsTargetUpdaterTests
+  {
+    MSBuildProject msbuildProject;
+    PackageManagementMSBuildExtension msbuildExtension;
+    EnsureNuGetPackageBuildImportsTargetUpdater updater;
 
-		void CreateMSBuildProject (string xml)
-		{
-			msbuildProject = new MSBuildProject ();
-			msbuildProject.LoadXml (xml);
-		}
+    void CreateMSBuildProject (string xml)
+    {
+      msbuildProject = new MSBuildProject ();
+      msbuildProject.LoadXml (xml);
+    }
 
-		void CreateUpdaterWithImportToRemove (string import)
-		{
-			updater = new EnsureNuGetPackageBuildImportsTargetUpdater ();
-			updater.RemoveImport (import);
-		}
+    void CreateUpdaterWithImportToRemove (string import)
+    {
+      updater = new EnsureNuGetPackageBuildImportsTargetUpdater ();
+      updater.RemoveImport (import);
+    }
 
-		void SaveProject ()
-		{
-			using (updater) {
-				PackageManagementMSBuildExtension.Updater = updater;
-				msbuildExtension = new PackageManagementMSBuildExtension ();
-				msbuildExtension.UpdateProject (msbuildProject);
-			}
-		}
+    void SaveProject ()
+    {
+      using (updater) {
+        PackageManagementMSBuildExtension.Updater = updater;
+        msbuildExtension = new PackageManagementMSBuildExtension ();
+        msbuildExtension.UpdateProject (msbuildProject);
+      }
+    }
 
-		[Test]
-		public void SaveProject_ProjectHasOneImportInNuGetImportAndItIsBeingRemoved_NuGetImportTargetIsRemoved ()
-		{
-			CreateMSBuildProject (
-				"<Project ToolsVersion=\"12.0\" DefaultTargets=\"Build\" xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\r\n" +
-				"  <Target Name=\"EnsureNuGetPackageBuildImports\" BeforeTargets=\"PrepareForBuild\">\r\n" +
-				"    <PropertyGroup>\r\n" +
-				"      <ErrorText>Error.</ErrorText>\r\n" +
-				"    </PropertyGroup>\r\n" +
-				"    <Error Condition=\"!Exists('packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets'))\" />\r\n" +
-				"  </Target>\r\n" +
-				"</Project>");
-			int targetCountBeforeSave = msbuildProject.Targets.Count ();
-			string import = @"packages\Xamarin.Forms.1.2.3.6257\build\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\Xamarin.Forms.targets";
-			CreateUpdaterWithImportToRemove (import);
+    [Test]
+    public void SaveProject_ProjectHasOneImportInNuGetImportAndItIsBeingRemoved_NuGetImportTargetIsRemoved ()
+    {
+      CreateMSBuildProject (
+        "<Project ToolsVersion=\"12.0\" DefaultTargets=\"Build\" xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\r\n" +
+        "  <Target Name=\"EnsureNuGetPackageBuildImports\" BeforeTargets=\"PrepareForBuild\">\r\n" +
+        "    <PropertyGroup>\r\n" +
+        "      <ErrorText>Error.</ErrorText>\r\n" +
+        "    </PropertyGroup>\r\n" +
+        "    <Error Condition=\"!Exists('packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets'))\" />\r\n" +
+        "  </Target>\r\n" +
+        "</Project>");
+      int targetCountBeforeSave = msbuildProject.Targets.Count ();
+      string import = @"packages\Xamarin.Forms.1.2.3.6257\build\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\Xamarin.Forms.targets";
+      CreateUpdaterWithImportToRemove (import);
 
-			SaveProject ();
+      SaveProject ();
 
-			Assert.AreEqual (1, targetCountBeforeSave);
-			Assert.AreEqual (0, msbuildProject.Targets.Count ());
-		}
+      Assert.AreEqual (1, targetCountBeforeSave);
+      Assert.AreEqual (0, msbuildProject.Targets.Count ());
+    }
 
-		[Test]
-		public void SaveProject_ProjectHasOneImportInNuGetImportTargetHasDifferentCaseAndItIsBeingRemoved_NuGetImportTargetIsRemoved ()
-		{
-			CreateMSBuildProject (
-				"<Project ToolsVersion=\"12.0\" DefaultTargets=\"Build\" xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\r\n" +
-				"  <Target Name=\"ENSUREnugetpackagebuildIMPORTS\" BeforeTargets=\"PrepareForBuild\">\r\n" +
-				"    <PropertyGroup>\r\n" +
-				"      <ErrorText>Error.</ErrorText>\r\n" +
-				"    </PropertyGroup>\r\n" +
-				"    <Error Condition=\"!Exists('packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets'))\" />\r\n" +
-				"  </Target>\r\n" +
-				"</Project>");
-			int targetCountBeforeSave = msbuildProject.Targets.Count ();
-			string import = @"packages\Xamarin.Forms.1.2.3.6257\build\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\Xamarin.Forms.targets";
-			CreateUpdaterWithImportToRemove (import);
+    [Test]
+    public void SaveProject_ProjectHasOneImportInNuGetImportTargetHasDifferentCaseAndItIsBeingRemoved_NuGetImportTargetIsRemoved ()
+    {
+      CreateMSBuildProject (
+        "<Project ToolsVersion=\"12.0\" DefaultTargets=\"Build\" xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\r\n" +
+        "  <Target Name=\"ENSUREnugetpackagebuildIMPORTS\" BeforeTargets=\"PrepareForBuild\">\r\n" +
+        "    <PropertyGroup>\r\n" +
+        "      <ErrorText>Error.</ErrorText>\r\n" +
+        "    </PropertyGroup>\r\n" +
+        "    <Error Condition=\"!Exists('packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets'))\" />\r\n" +
+        "  </Target>\r\n" +
+        "</Project>");
+      int targetCountBeforeSave = msbuildProject.Targets.Count ();
+      string import = @"packages\Xamarin.Forms.1.2.3.6257\build\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\Xamarin.Forms.targets";
+      CreateUpdaterWithImportToRemove (import);
 
-			SaveProject ();
+      SaveProject ();
 
-			Assert.AreEqual (1, targetCountBeforeSave);
-			Assert.AreEqual (0, msbuildProject.Targets.Count ());
-		}
+      Assert.AreEqual (1, targetCountBeforeSave);
+      Assert.AreEqual (0, msbuildProject.Targets.Count ());
+    }
 
-		[Test]
-		public void SaveProject_ProjectHasTwoImportsInNuGetImportAndOneBeingRemoved_ImportRemovedFromNuGetImport ()
-		{
-			CreateMSBuildProject (
-				"<Project ToolsVersion=\"12.0\" DefaultTargets=\"Build\" xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\r\n" +
-				"  <Target Name=\"EnsureNuGetPackageBuildImports\" BeforeTargets=\"PrepareForBuild\">\r\n" +
-				"    <PropertyGroup>\r\n" +
-				"      <ErrorText>Error.</ErrorText>\r\n" +
-				"    </PropertyGroup>\r\n" +
-				"    <Error Condition=\"!Exists('packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets'))\" />\r\n" +
-				"    <Error Condition=\"!Exists('packages\\Other.1.1.0\\build\\Other.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Other.1.1.0\\build\\Other.targets'))\" />\r\n" +
-				"  </Target>\r\n" +
-				"</Project>");
-			int taskCountBeforeSave = msbuildProject.Targets.FirstOrDefault ().Tasks.Count ();
-			SaveProject ();
+    [Test]
+    public void SaveProject_ProjectHasTwoImportsInNuGetImportAndOneBeingRemoved_ImportRemovedFromNuGetImport ()
+    {
+      CreateMSBuildProject (
+        "<Project ToolsVersion=\"12.0\" DefaultTargets=\"Build\" xmlns=\"http://schemas.microsoft.com/developer/msbuild/2003\">\r\n" +
+        "  <Target Name=\"EnsureNuGetPackageBuildImports\" BeforeTargets=\"PrepareForBuild\">\r\n" +
+        "    <PropertyGroup>\r\n" +
+        "      <ErrorText>Error.</ErrorText>\r\n" +
+        "    </PropertyGroup>\r\n" +
+        "    <Error Condition=\"!Exists('packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Xamarin.Forms.1.2.3.6257\\build\\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\\Xamarin.Forms.targets'))\" />\r\n" +
+        "    <Error Condition=\"!Exists('packages\\Other.1.1.0\\build\\Other.targets')\" Text=\"$([System.String]::Format('$(ErrorText)', 'packages\\Other.1.1.0\\build\\Other.targets'))\" />\r\n" +
+        "  </Target>\r\n" +
+        "</Project>");
+      int taskCountBeforeSave = msbuildProject.Targets.FirstOrDefault ().Tasks.Count ();
+      SaveProject ();
 
-			MSBuildTarget target = msbuildProject.Targets.FirstOrDefault ();
-			Assert.AreEqual (2, taskCountBeforeSave);
-			Assert.AreEqual (1, target.Tasks.Count ());
-			Assert.IsTrue (target.Tasks.Any (t => t.Condition == @"!Exists('packages\Other.1.1.0\build\Other.targets')"));
-			Assert.IsFalse (target.Tasks.Any (t => t.Condition == @"!Exists('packages\Xamarin.Forms.1.2.3.6257\build\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\Xamarin.Forms.targets')"));
-		}
-	}
+      MSBuildTarget target = msbuildProject.Targets.FirstOrDefault ();
+      Assert.AreEqual (2, taskCountBeforeSave);
+      Assert.AreEqual (1, target.Tasks.Count ());
+      Assert.IsTrue (target.Tasks.Any (t => t.Condition == @"!Exists('packages\Other.1.1.0\build\Other.targets')"));
+      Assert.IsFalse (target.Tasks.Any (t => t.Condition == @"!Exists('packages\Xamarin.Forms.1.2.3.6257\build\portable-win+net45+wp80+MonoAndroid10+MonoTouch10\Xamarin.Forms.targets')"));
+    }
+  }
 }
 

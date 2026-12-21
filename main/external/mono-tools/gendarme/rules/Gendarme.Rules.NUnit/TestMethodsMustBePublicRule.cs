@@ -2,7 +2,7 @@
 // Gendarme.Rules.NUnit.TestMethodsMustBePublicRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,43 +36,43 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.NUnit {
 
-	/// <summary>
-	/// Test method (a method, marked with either TestAttribute, TestCaseAttribute 
-	/// or TestCaseSourceAttribute) is not public. Most NUnit test runners won't 
-	/// execute non-public unit tests.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// [Test]
-	/// private void TestMethod () 
-	/// {
-	///	Assert.AreEqual (10, 20);
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public void TestMethod ()
-	/// {
-	///	Assert.AreEqual (10, 20);
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// Test method (a method, marked with either TestAttribute, TestCaseAttribute 
+  /// or TestCaseSourceAttribute) is not public. Most NUnit test runners won't 
+  /// execute non-public unit tests.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// [Test]
+  /// private void TestMethod () 
+  /// {
+  ///  Assert.AreEqual (10, 20);
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public void TestMethod ()
+  /// {
+  ///  Assert.AreEqual (10, 20);
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("Test method is not marked as public, which means it will not be executed by most test runners.")]
-	[Solution ("Change method visibility to public.")]
-	public class TestMethodsMustBePublicRule : NUnitRule, IMethodRule {
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.IsTest ())
-				return RuleResult.DoesNotApply;
+  [Problem ("Test method is not marked as public, which means it will not be executed by most test runners.")]
+  [Solution ("Change method visibility to public.")]
+  public class TestMethodsMustBePublicRule : NUnitRule, IMethodRule {
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.IsTest ())
+        return RuleResult.DoesNotApply;
 
-			if (!method.IsPublic)
-				Runner.Report (method, Severity.Critical, Confidence.High);
+      if (!method.IsPublic)
+        Runner.Report (method, Severity.Critical, Confidence.High);
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

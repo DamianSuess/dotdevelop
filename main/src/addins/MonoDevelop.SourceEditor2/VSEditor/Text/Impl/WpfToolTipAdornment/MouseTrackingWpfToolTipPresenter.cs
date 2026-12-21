@@ -7,18 +7,18 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
     using Microsoft.VisualStudio.Text.Adornments;
     using Microsoft.VisualStudio.Text.Editor;
     using Microsoft.VisualStudio.Text.Formatting;
-	using Xwt;
+  using Xwt;
     using Rect = Xwt.Rectangle;
     using Point = Xwt.Point;
     using System.Windows.Input;
-	using MonoDevelop.Components;
+  using MonoDevelop.Components;
 
-	internal sealed class MouseTrackingWpfToolTipPresenter : BaseWpfToolTipPresenter
+  internal sealed class MouseTrackingWpfToolTipPresenter : BaseWpfToolTipPresenter
     {
         // The tooltip can cause flickering issues if shown on the pixel row immediately below text. This
         // offset is used to move all tooltips down in order to eliminate the flicker.
         private const int ToolTipVerticalOffset = 1;
-		private object mouseContainer;
+    private object mouseContainer;
 
         public MouseTrackingWpfToolTipPresenter(
             IViewElementFactoryService viewElementFactoryService,
@@ -34,13 +34,13 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
         {
             if (this.mouseContainer != null)
             {
-				if (this.mouseContainer is Xwt.Widget xwtWidget) {
-					xwtWidget.MouseExited -= this.OnMouseLeaveContainer;
-					xwtWidget.MouseMoved -= this.OnMouseMoveContainer;
-				} else if (this.mouseContainer is Gtk.Widget gtkWidget) {
-					gtkWidget.LeaveNotifyEvent -= this.OnMouseLeaveContainer;
-					gtkWidget.MotionNotifyEvent -= this.OnMouseMoveContainer;
-				}
+        if (this.mouseContainer is Xwt.Widget xwtWidget) {
+          xwtWidget.MouseExited -= this.OnMouseLeaveContainer;
+          xwtWidget.MouseMoved -= this.OnMouseMoveContainer;
+        } else if (this.mouseContainer is Gtk.Widget gtkWidget) {
+          gtkWidget.LeaveNotifyEvent -= this.OnMouseLeaveContainer;
+          gtkWidget.MotionNotifyEvent -= this.OnMouseMoveContainer;
+        }
                 this.mouseContainer = null;
             }
 
@@ -71,7 +71,7 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
                     return;
                 }
 
-				this.popup.Location = Xwt.Desktop.MouseLocation;
+        this.popup.Location = Xwt.Desktop.MouseLocation;
             }
 
             base.StartOrUpdate(applicableToSpan, content);
@@ -79,35 +79,35 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
 
         private void SubscribeToContainerUnderMouse()
         {
-			if (!this.isDismissed
-				&& (this.mouseContainer == null)
-				&& (((IMdTextView)textView).VisualElement.IsMouseOver () || (popup.IsMouseOver () && popup.Content != null))) {
-				if (popup.IsMouseOver ()) {
-					mouseContainer = popup.Content;
-				} else {
-					mouseContainer = ((IMdTextView)textView).VisualElement;
-				}
-				if (this.mouseContainer is Xwt.Widget xwtWidget) {
-					xwtWidget.MouseExited += this.OnMouseLeaveContainer;
-					xwtWidget.MouseMoved += this.OnMouseMoveContainer;
-				} else if (this.mouseContainer is Gtk.Widget gtkWidget) {
-					gtkWidget.LeaveNotifyEvent += this.OnMouseLeaveContainer;
-					gtkWidget.MotionNotifyEvent += this.OnMouseMoveContainer;
-				}
-			}
+      if (!this.isDismissed
+        && (this.mouseContainer == null)
+        && (((IMdTextView)textView).VisualElement.IsMouseOver () || (popup.IsMouseOver () && popup.Content != null))) {
+        if (popup.IsMouseOver ()) {
+          mouseContainer = popup.Content;
+        } else {
+          mouseContainer = ((IMdTextView)textView).VisualElement;
+        }
+        if (this.mouseContainer is Xwt.Widget xwtWidget) {
+          xwtWidget.MouseExited += this.OnMouseLeaveContainer;
+          xwtWidget.MouseMoved += this.OnMouseMoveContainer;
+        } else if (this.mouseContainer is Gtk.Widget gtkWidget) {
+          gtkWidget.LeaveNotifyEvent += this.OnMouseLeaveContainer;
+          gtkWidget.MotionNotifyEvent += this.OnMouseMoveContainer;
+        }
+      }
         }
 
         private void UnsubscribeFromMouseContainer()
         {
             if (this.mouseContainer != null)
             {
-				if (this.mouseContainer is Xwt.Widget xwtWidget) {
-					xwtWidget.MouseExited -= this.OnMouseLeaveContainer;
-					xwtWidget.MouseMoved -= this.OnMouseMoveContainer;
-				} else if (this.mouseContainer is Gtk.Widget gtkWidget) {
-					gtkWidget.LeaveNotifyEvent -= this.OnMouseLeaveContainer;
-					gtkWidget.MotionNotifyEvent -= this.OnMouseMoveContainer;
-				}
+        if (this.mouseContainer is Xwt.Widget xwtWidget) {
+          xwtWidget.MouseExited -= this.OnMouseLeaveContainer;
+          xwtWidget.MouseMoved -= this.OnMouseMoveContainer;
+        } else if (this.mouseContainer is Gtk.Widget gtkWidget) {
+          gtkWidget.LeaveNotifyEvent -= this.OnMouseLeaveContainer;
+          gtkWidget.MotionNotifyEvent -= this.OnMouseMoveContainer;
+        }
                 this.mouseContainer = null;
             }
         }

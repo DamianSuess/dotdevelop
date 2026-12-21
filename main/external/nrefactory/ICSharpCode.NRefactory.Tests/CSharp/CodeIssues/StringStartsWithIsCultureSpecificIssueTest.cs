@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class StringStartsWithIsCultureSpecificIssueTest : InspectionActionTestBase
-	{
-		[Test]
-		public void TestStartsWith()
-		{
-			Test<StringStartsWithIsCultureSpecificIssue>(@"
+  [TestFixture]
+  public class StringStartsWithIsCultureSpecificIssueTest : InspectionActionTestBase
+  {
+    [Test]
+    public void TestStartsWith()
+    {
+      Test<StringStartsWithIsCultureSpecificIssue>(@"
 public class Test
 {
 	public void Foo (string bar)
@@ -52,12 +52,12 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<StringStartsWithIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<StringStartsWithIsCultureSpecificIssue>(@"
 public class Test
 {
 	public void Foo (string bar)
@@ -67,8 +67,8 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

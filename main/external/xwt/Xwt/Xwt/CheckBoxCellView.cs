@@ -34,86 +34,86 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public sealed class CheckBoxCellView: CellView, ICheckBoxCellViewFrontend
-	{
-		CheckBoxState state;
-		bool editable;
-		bool allowMixed;
+  public sealed class CheckBoxCellView: CellView, ICheckBoxCellViewFrontend
+  {
+    CheckBoxState state;
+    bool editable;
+    bool allowMixed;
 
-		public IDataField<bool> ActiveField { get; set; }
-		public IDataField<CheckBoxState> StateField { get; set; }
-		public IDataField<bool> EditableField { get; set; }
-		public IDataField<bool> AllowMixedField { get; set; }
+    public IDataField<bool> ActiveField { get; set; }
+    public IDataField<CheckBoxState> StateField { get; set; }
+    public IDataField<bool> EditableField { get; set; }
+    public IDataField<bool> AllowMixedField { get; set; }
 
-		public CheckBoxCellView ()
-		{
-		}
-		
-		public CheckBoxCellView (IDataField<CheckBoxState> field)
-		{
-			StateField = field;
-		}
+    public CheckBoxCellView ()
+    {
+    }
+    
+    public CheckBoxCellView (IDataField<CheckBoxState> field)
+    {
+      StateField = field;
+    }
 
-		public CheckBoxCellView (IDataField<bool> field)
-		{
-			ActiveField = field;
-		}
+    public CheckBoxCellView (IDataField<bool> field)
+    {
+      ActiveField = field;
+    }
 
-		[DefaultValue (false)]
-		public bool Active {
-			get { return State == CheckBoxState.On; }
-			set { State = value.ToCheckBoxState (); }
-		}
+    [DefaultValue (false)]
+    public bool Active {
+      get { return State == CheckBoxState.On; }
+      set { State = value.ToCheckBoxState (); }
+    }
 
-		[DefaultValue (CheckBoxState.Off)]
-		public CheckBoxState State {
-			get {
-				if (StateField != null)
-					return GetValue (StateField, state);
-				return GetValue (ActiveField).ToCheckBoxState ();
-			}
-			set {
-				if (!value.IsValid ()) {
-					throw new ArgumentOutOfRangeException ("Invalid checkbox state");
-				}
-				state = value;
-			}
-		}
-		
-		[DefaultValue (false)]
-		public bool Editable {
-			get {
-				return GetValue (EditableField, editable);
-			}
-			set {
-				editable = value;
-			}
-		}
+    [DefaultValue (CheckBoxState.Off)]
+    public CheckBoxState State {
+      get {
+        if (StateField != null)
+          return GetValue (StateField, state);
+        return GetValue (ActiveField).ToCheckBoxState ();
+      }
+      set {
+        if (!value.IsValid ()) {
+          throw new ArgumentOutOfRangeException ("Invalid checkbox state");
+        }
+        state = value;
+      }
+    }
+    
+    [DefaultValue (false)]
+    public bool Editable {
+      get {
+        return GetValue (EditableField, editable);
+      }
+      set {
+        editable = value;
+      }
+    }
 
-		[DefaultValue (false)]
-		public bool AllowMixed {
-			get {
-				return GetValue (AllowMixedField, allowMixed);
-			}
-			set {
-				allowMixed = value;
-			}
-		}
+    [DefaultValue (false)]
+    public bool AllowMixed {
+      get {
+        return GetValue (AllowMixedField, allowMixed);
+      }
+      set {
+        allowMixed = value;
+      }
+    }
 
-		public event EventHandler<WidgetEventArgs> Toggled;
+    public event EventHandler<WidgetEventArgs> Toggled;
 
-		/// <summary>
-		/// Raises the toggled event
-		/// </summary>
-		/// <returns><c>true</c>, if the event was handled, <c>false</c> otherwise.</returns>
-		public bool RaiseToggled ()
-		{
-			if (Toggled != null) {
-				var args = new WidgetEventArgs ();
-				Toggled (this, args);
-				return args.Handled;
-			}
-			return false;
-		}
-	}
+    /// <summary>
+    /// Raises the toggled event
+    /// </summary>
+    /// <returns><c>true</c>, if the event was handled, <c>false</c> otherwise.</returns>
+    public bool RaiseToggled ()
+    {
+      if (Toggled != null) {
+        var args = new WidgetEventArgs ();
+        Toggled (this, args);
+        return args.Handled;
+      }
+      return false;
+    }
+  }
 }

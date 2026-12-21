@@ -30,78 +30,78 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Simplify negative relational expression",
-					   Description = "Simplify negative relational expression",
+  [IssueDescription ("Simplify negative relational expression",
+             Description = "Simplify negative relational expression",
                        Category = IssueCategories.PracticesAndImprovements,
-					   Severity = Severity.Suggestion)]
-	public class NegativeRelationalExpressionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+             Severity = Severity.Suggestion)]
+  public class NegativeRelationalExpressionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<NegativeRelationalExpressionIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<NegativeRelationalExpressionIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			bool IsFloatingPoint (AstNode node)
-			{
-				var typeDef = ctx.Resolve (node).Type.GetDefinition ();
-				return typeDef != null &&
-					(typeDef.KnownTypeCode == KnownTypeCode.Single || typeDef.KnownTypeCode == KnownTypeCode.Double);
-			}
+      bool IsFloatingPoint (AstNode node)
+      {
+        var typeDef = ctx.Resolve (node).Type.GetDefinition ();
+        return typeDef != null &&
+          (typeDef.KnownTypeCode == KnownTypeCode.Single || typeDef.KnownTypeCode == KnownTypeCode.Double);
+      }
 
-			public override void VisitUnaryOperatorExpression (UnaryOperatorExpression unaryOperatorExpression)
-			{
-				base.VisitUnaryOperatorExpression (unaryOperatorExpression);
+      public override void VisitUnaryOperatorExpression (UnaryOperatorExpression unaryOperatorExpression)
+      {
+        base.VisitUnaryOperatorExpression (unaryOperatorExpression);
 
-				if (unaryOperatorExpression.Operator != UnaryOperatorType.Not)
-					return;
+        if (unaryOperatorExpression.Operator != UnaryOperatorType.Not)
+          return;
 
-				var expr = unaryOperatorExpression.Expression;
-				while (expr != null && expr is ParenthesizedExpression)
-					expr = ((ParenthesizedExpression)expr).Expression;
+        var expr = unaryOperatorExpression.Expression;
+        while (expr != null && expr is ParenthesizedExpression)
+          expr = ((ParenthesizedExpression)expr).Expression;
 
-				var binaryOperatorExpr = expr as BinaryOperatorExpression;
-				if (binaryOperatorExpr == null)
-					return;
-				switch (binaryOperatorExpr.Operator) {
-					case BinaryOperatorType.BitwiseAnd:
-					case BinaryOperatorType.BitwiseOr:
-					case BinaryOperatorType.ConditionalAnd:
-					case BinaryOperatorType.ConditionalOr:
-					case BinaryOperatorType.ExclusiveOr:
-						return;
-				}
+        var binaryOperatorExpr = expr as BinaryOperatorExpression;
+        if (binaryOperatorExpr == null)
+          return;
+        switch (binaryOperatorExpr.Operator) {
+          case BinaryOperatorType.BitwiseAnd:
+          case BinaryOperatorType.BitwiseOr:
+          case BinaryOperatorType.ConditionalAnd:
+          case BinaryOperatorType.ConditionalOr:
+          case BinaryOperatorType.ExclusiveOr:
+            return;
+        }
 
-				var negatedOp = CSharpUtil.NegateRelationalOperator(binaryOperatorExpr.Operator);
-				if (negatedOp == BinaryOperatorType.Any)
-					return;
+        var negatedOp = CSharpUtil.NegateRelationalOperator(binaryOperatorExpr.Operator);
+        if (negatedOp == BinaryOperatorType.Any)
+          return;
 
-				if (IsFloatingPoint (binaryOperatorExpr.Left) || IsFloatingPoint (binaryOperatorExpr.Right)) {
-					if (negatedOp != BinaryOperatorType.Equality && negatedOp != BinaryOperatorType.InEquality)
-						return;
-				}
+        if (IsFloatingPoint (binaryOperatorExpr.Left) || IsFloatingPoint (binaryOperatorExpr.Right)) {
+          if (negatedOp != BinaryOperatorType.Equality && negatedOp != BinaryOperatorType.InEquality)
+            return;
+        }
 
-				AddIssue (new CodeIssue(unaryOperatorExpression, ctx.TranslateString ("Simplify negative relational expression"), ctx.TranslateString ("Simplify negative relational expression"),
-					script => script.Replace (unaryOperatorExpression,
-						new BinaryOperatorExpression (binaryOperatorExpr.Left.Clone (), negatedOp,
-							binaryOperatorExpr.Right.Clone ()))));
-			}
-			
-			public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
-			{
-				if (operatorDeclaration.OperatorType.IsComparisonOperator()) {
-					// Ignore operator declaration; within them it's common to define one operator
-					// by negating another.
-					return;
-				}
-				base.VisitOperatorDeclaration(operatorDeclaration);
-			}
-		}
-	}
+        AddIssue (new CodeIssue(unaryOperatorExpression, ctx.TranslateString ("Simplify negative relational expression"), ctx.TranslateString ("Simplify negative relational expression"),
+          script => script.Replace (unaryOperatorExpression,
+            new BinaryOperatorExpression (binaryOperatorExpr.Left.Clone (), negatedOp,
+              binaryOperatorExpr.Right.Clone ()))));
+      }
+      
+      public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
+      {
+        if (operatorDeclaration.OperatorType.IsComparisonOperator()) {
+          // Ignore operator declaration; within them it's common to define one operator
+          // by negating another.
+          return;
+        }
+        base.VisitOperatorDeclaration(operatorDeclaration);
+      }
+    }
+  }
 }

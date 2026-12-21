@@ -34,18 +34,18 @@ using Microsoft.VisualStudio.Text;
 
 namespace MonoDevelop.VersionControl
 {
-	public class DefaultBlameViewHandler : IVersionControlViewHandler
-	{
-		public static bool DefaultVCSViewCanHandle (VersionControlItem item, DocumentController controller)
-		{
-			return item.Repository.GetFileIsText (item.Path);
-		}
+  public class DefaultBlameViewHandler : IVersionControlViewHandler
+  {
+    public static bool DefaultVCSViewCanHandle (VersionControlItem item, DocumentController controller)
+    {
+      return item.Repository.GetFileIsText (item.Path);
+    }
 
-		public bool CanHandle (VersionControlItem item, DocumentController controller) => DefaultVCSViewCanHandle (item, controller);
+    public bool CanHandle (VersionControlItem item, DocumentController controller) => DefaultVCSViewCanHandle (item, controller);
 
-		public DocumentController CreateView (VersionControlDocumentInfo info)
-		{
-			return new BlameView (info);
-		}
-	}
+    public DocumentController CreateView (VersionControlDocumentInfo info)
+    {
+      return new BlameView (info);
+    }
+  }
 }

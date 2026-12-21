@@ -27,23 +27,23 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	[Flags, Obsolete]
-	public enum MSBuildSupport
-	{
-		/// <summary>
-		/// MSBuild engine is not supported
-		/// </summary>
-		NotSupported = 0,
+  [Flags, Obsolete]
+  public enum MSBuildSupport
+  {
+    /// <summary>
+    /// MSBuild engine is not supported
+    /// </summary>
+    NotSupported = 0,
 
-		/// <summary>
-		/// MSBuild engine is supported and will be used by default
-		/// </summary>
-		Supported = 1,
+    /// <summary>
+    /// MSBuild engine is supported and will be used by default
+    /// </summary>
+    Supported = 1,
 
-		/// <summary>
-		/// MSBuild engine is required
-		/// </summary>
-		Required = 3
-	}
+    /// <summary>
+    /// MSBuild engine is required
+    /// </summary>
+    Required = 3
+  }
 }
 

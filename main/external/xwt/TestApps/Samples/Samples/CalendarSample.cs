@@ -28,54 +28,54 @@ using Xwt;
 
 namespace Samples
 {
-	public class CalendarSample : VBox
-	{
-		public CalendarSample ()
-		{
-			var label = new Label ();
-			var calendar = new Calendar () {
-				ExpandHorizontal = false,
-			};
-			var entry = new TextEntry () {
-				PlaceholderText = "Enter a date to change calendar",
-			};
-			var minimumDate = new TextEntry () {
-				PlaceholderText = "Enter the minimum date of calendar",
-			};
-			var maximumDate = new TextEntry () {
-				PlaceholderText = "Enter the maximum date of calendar",
-			};
+  public class CalendarSample : VBox
+  {
+    public CalendarSample ()
+    {
+      var label = new Label ();
+      var calendar = new Calendar () {
+        ExpandHorizontal = false,
+      };
+      var entry = new TextEntry () {
+        PlaceholderText = "Enter a date to change calendar",
+      };
+      var minimumDate = new TextEntry () {
+        PlaceholderText = "Enter the minimum date of calendar",
+      };
+      var maximumDate = new TextEntry () {
+        PlaceholderText = "Enter the maximum date of calendar",
+      };
 
-			calendar.ValueChanged += delegate {
-				label.Text = string.Format ("Selected date: {0}", calendar.Date.ToShortDateString ());
-				if (entry.Text != string.Empty)
-					entry.Text = calendar.Date.ToShortDateString ();
-			};
-			label.Text = string.Format ("Selected date: {0}", calendar.Date.ToShortDateString ());
+      calendar.ValueChanged += delegate {
+        label.Text = string.Format ("Selected date: {0}", calendar.Date.ToShortDateString ());
+        if (entry.Text != string.Empty)
+          entry.Text = calendar.Date.ToShortDateString ();
+      };
+      label.Text = string.Format ("Selected date: {0}", calendar.Date.ToShortDateString ());
 
-			var button = new Button () {
-				Label = "Change values",
-			};
+      var button = new Button () {
+        Label = "Change values",
+      };
 
-			button.Clicked += delegate {
-				DateTime dateMin;
-				if (DateTime.TryParse (minimumDate.Text, out dateMin))
-					calendar.MinimumDate = dateMin.Date;
-				DateTime dateMax;
-				if (DateTime.TryParse (maximumDate.Text, out dateMax))
-					calendar.MaximumDate = dateMax.Date;
-				DateTime date;
-				if (DateTime.TryParse (entry.Text, out date))
-					calendar.Date = date;
-			};
+      button.Clicked += delegate {
+        DateTime dateMin;
+        if (DateTime.TryParse (minimumDate.Text, out dateMin))
+          calendar.MinimumDate = dateMin.Date;
+        DateTime dateMax;
+        if (DateTime.TryParse (maximumDate.Text, out dateMax))
+          calendar.MaximumDate = dateMax.Date;
+        DateTime date;
+        if (DateTime.TryParse (entry.Text, out date))
+          calendar.Date = date;
+      };
 
-			PackStart (calendar);
-			PackStart (entry);
-			PackStart (minimumDate);
-			PackStart (maximumDate);
-			PackStart (button);
-			PackStart (label);
-		}
-	}
+      PackStart (calendar);
+      PackStart (entry);
+      PackStart (minimumDate);
+      PackStart (maximumDate);
+      PackStart (button);
+      PackStart (label);
+    }
+  }
 }
 

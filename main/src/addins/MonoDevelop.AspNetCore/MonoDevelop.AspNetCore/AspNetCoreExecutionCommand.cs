@@ -28,16 +28,16 @@ using MonoDevelop.DotNetCore;
 
 namespace MonoDevelop.AspNetCore
 {
-	public class AspNetCoreExecutionCommand : DotNetCoreBaseExecutionCommand
-	{
-		public AspNetCoreExecutionCommand (string directory, string outputPath, string arguments)
-			: base (directory, outputPath, arguments)
-		{
-		}
+  public class AspNetCoreExecutionCommand : DotNetCoreBaseExecutionCommand
+  {
+    public AspNetCoreExecutionCommand (string directory, string outputPath, string arguments)
+      : base (directory, outputPath, arguments)
+    {
+    }
 
-		// Since we are now supporting more than one url, we added this property
-		// so that it contains the raw value of AppUrl
-		// which might provide more than one url i.e. https://localhost:5000;http://localhost:5001
-		public string ApplicationURLs { get; set; }
-	}
+    // Since we are now supporting more than one url, we added this property
+    // so that it contains the raw value of AppUrl
+    // which might provide more than one url i.e. https://localhost:5000;http://localhost:5001
+    public string ApplicationURLs { get; set; }
+  }
 }

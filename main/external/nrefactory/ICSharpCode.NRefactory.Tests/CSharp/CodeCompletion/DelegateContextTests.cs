@@ -27,17 +27,17 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class DelegateContextTests : TestBase
-	{
-		/// <summary>
-		/// Bug 4483 - Completion too aggressive for anonymous methods
-		/// </summary>
-		[Test]
-		public void TestBug4483()
-		{
-			// note 'string bar = new Test ().ToString ()' would be valid.
-			CodeCompletionBugTests.CombinedProviderTest(
+  [TestFixture]
+  public class DelegateContextTests : TestBase
+  {
+    /// <summary>
+    /// Bug 4483 - Completion too aggressive for anonymous methods
+    /// </summary>
+    [Test]
+    public void TestBug4483()
+    {
+      // note 'string bar = new Test ().ToString ()' would be valid.
+      CodeCompletionBugTests.CombinedProviderTest(
 @"using System;
 
 public class Test
@@ -48,15 +48,15 @@ public class Test
 	}
 }
 ", provider => {
-				Assert.IsFalse(provider.AutoSelect);
-			});
-		}
+        Assert.IsFalse(provider.AutoSelect);
+      });
+    }
 
-		[Test]
-		public void TestParameterContext()
-		{
-			// note 'string bar = new Test ().ToString ()' would be valid.
-			CodeCompletionBugTests.CombinedProviderTest(
+    [Test]
+    public void TestParameterContext()
+    {
+      // note 'string bar = new Test ().ToString ()' would be valid.
+      CodeCompletionBugTests.CombinedProviderTest(
 @"using System;
 
 public class Test
@@ -67,19 +67,19 @@ public class Test
 	}
 }
 ", provider => {
-				Assert.IsFalse(provider.AutoSelect);
-				Assert.IsNotNull(provider.Find("delegate"));
-			});
-		}
+        Assert.IsFalse(provider.AutoSelect);
+        Assert.IsNotNull(provider.Find("delegate"));
+      });
+    }
 
-		/// <summary>
-		/// Bug 5207 - [regression] delegate completion like event completion 
-		/// </summary>
-		[Test]
-		public void TestBug5207()
-		{
-			// note 'string bar = new Test ().ToString ()' would be valid.
-			CodeCompletionBugTests.CombinedProviderTest(
+    /// <summary>
+    /// Bug 5207 - [regression] delegate completion like event completion 
+    /// </summary>
+    [Test]
+    public void TestBug5207()
+    {
+      // note 'string bar = new Test ().ToString ()' would be valid.
+      CodeCompletionBugTests.CombinedProviderTest(
 @"using System;
 
 public class Test
@@ -92,17 +92,17 @@ public class Test
 	}
 }
 ", provider => {
-				Assert.IsFalse(provider.AutoSelect);
-				Assert.IsNotNull(provider.Find("(arg1, arg2)"));
-			});
-		}
+        Assert.IsFalse(provider.AutoSelect);
+        Assert.IsNotNull(provider.Find("(arg1, arg2)"));
+      });
+    }
 
 
-		[Test]
-		public void TestRefOutParams()
-		{
-			CodeCompletionBugTests.CombinedProviderTest(
-				@"using System;
+    [Test]
+    public void TestRefOutParams()
+    {
+      CodeCompletionBugTests.CombinedProviderTest(
+        @"using System;
 public delegate void FooBar (out int foo, ref int bar, params object[] additional);
 
 public class Test
@@ -115,20 +115,20 @@ public class Test
 	}
 }
 ", provider => {
-				Assert.IsFalse(provider.AutoSelect);
-				Assert.IsNotNull(provider.Find("(out int foo, ref int bar, object[] additional)"));
-				Assert.IsNull(provider.Find("(foo, bar, additional)"));
-			});
-		}
+        Assert.IsFalse(provider.AutoSelect);
+        Assert.IsNotNull(provider.Find("(out int foo, ref int bar, object[] additional)"));
+        Assert.IsNull(provider.Find("(foo, bar, additional)"));
+      });
+    }
 
-		/// <summary>
-		/// Bug 11603 - Event completion includes entries which are invalid
-		/// </summary>
-		[Test]
-		public void TestBug11603()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider(
-				@"using System;
+    /// <summary>
+    /// Bug 11603 - Event completion includes entries which are invalid
+    /// </summary>
+    [Test]
+    public void TestBug11603()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider(
+        @"using System;
 using System.Threading.Tasks;
 
 public class Test
@@ -146,14 +146,14 @@ public class Test
 	}
 }
 ");
-			Assert.IsNull(provider.Find(".ctor"));
-		}
-		
-		[Test]
-		public void TestCrashOnEventHandlerCCWithoutIndentation()
-		{
-			// An off-by-one error in GetLineIndent() was causing an ArgumentOutOfRangeException
-			CodeCompletionBugTests.CombinedProviderTest(
+      Assert.IsNull(provider.Find(".ctor"));
+    }
+    
+    [Test]
+    public void TestCrashOnEventHandlerCCWithoutIndentation()
+    {
+      // An off-by-one error in GetLineIndent() was causing an ArgumentOutOfRangeException
+      CodeCompletionBugTests.CombinedProviderTest(
 @"using System;
 
 public class Test
@@ -164,9 +164,9 @@ $Action act = a$
 }
 }
 ", provider => {
-				Assert.IsFalse(provider.AutoSelect);
-			});
-		}
-	}
+        Assert.IsFalse(provider.AutoSelect);
+      });
+    }
+  }
 }
 

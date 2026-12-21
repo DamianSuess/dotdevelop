@@ -33,88 +33,88 @@ using CoreGraphics;
 
 namespace Xwt.Gtk.Mac
 {
-	public class GtkMacDesktopBackend: GtkDesktopBackend
-	{
-		public static Gdk.Pixbuf GetPixbufFromNSImage (NSImage icon, int width, int height)
-		{
-			var rect = new CGRect (0, 0, width, height);
+  public class GtkMacDesktopBackend: GtkDesktopBackend
+  {
+    public static Gdk.Pixbuf GetPixbufFromNSImage (NSImage icon, int width, int height)
+    {
+      var rect = new CGRect (0, 0, width, height);
 
-			var rep = icon.BestRepresentation (rect, null, null);
-			var bitmap = rep as NSBitmapImageRep;
-			try {
-				if (bitmap == null) {
-					if (rep != null)
-						rep.Dispose ();
-					using (var cgi = icon.AsCGImage (ref rect, null, null)) {
-						if (cgi == null)
-							return null;
-						bitmap = new NSBitmapImageRep (cgi);
-					}
-				}
-				return GetPixbufFromNSBitmapImageRep (bitmap, width, height);
-			} finally {
-				if (bitmap != null)
-					bitmap.Dispose ();
-			}
-		}
+      var rep = icon.BestRepresentation (rect, null, null);
+      var bitmap = rep as NSBitmapImageRep;
+      try {
+        if (bitmap == null) {
+          if (rep != null)
+            rep.Dispose ();
+          using (var cgi = icon.AsCGImage (ref rect, null, null)) {
+            if (cgi == null)
+              return null;
+            bitmap = new NSBitmapImageRep (cgi);
+          }
+        }
+        return GetPixbufFromNSBitmapImageRep (bitmap, width, height);
+      } finally {
+        if (bitmap != null)
+          bitmap.Dispose ();
+      }
+    }
 
-		static Gdk.Pixbuf GetPixbufFromNSBitmapImageRep (NSBitmapImageRep bitmap, int width, int height)
-		{
-			byte[] data;
-			using (var tiff = bitmap.TiffRepresentation) {
-				data = new byte[tiff.Length];
-				System.Runtime.InteropServices.Marshal.Copy (tiff.Bytes, data, 0, data.Length);
-			}
+    static Gdk.Pixbuf GetPixbufFromNSBitmapImageRep (NSBitmapImageRep bitmap, int width, int height)
+    {
+      byte[] data;
+      using (var tiff = bitmap.TiffRepresentation) {
+        data = new byte[tiff.Length];
+        System.Runtime.InteropServices.Marshal.Copy (tiff.Bytes, data, 0, data.Length);
+      }
 
-			int pw = (int)bitmap.PixelsWide, ph = (int)bitmap.PixelsHigh;
-			var pixbuf = new Gdk.Pixbuf (data, pw, ph);
+      int pw = (int)bitmap.PixelsWide, ph = (int)bitmap.PixelsHigh;
+      var pixbuf = new Gdk.Pixbuf (data, pw, ph);
 
-			// if one dimension matches, and the other is same or smaller, use as-is
-			if ((pw == width && ph <= height) || (ph == height && pw <= width))
-				return pixbuf;
+      // if one dimension matches, and the other is same or smaller, use as-is
+      if ((pw == width && ph <= height) || (ph == height && pw <= width))
+        return pixbuf;
 
-			// otherwise scale proportionally such that the largest dimension matches the desired size
-			if (pw == ph) {
-				pw = width;
-				ph = height;
-			} else if (pw > ph) {
-				ph = (int) (width * ((float) ph / pw));
-				pw = width;
-			} else {
-				pw = (int) (height * ((float) pw / ph));
-				ph = height;
-			}
+      // otherwise scale proportionally such that the largest dimension matches the desired size
+      if (pw == ph) {
+        pw = width;
+        ph = height;
+      } else if (pw > ph) {
+        ph = (int) (width * ((float) ph / pw));
+        pw = width;
+      } else {
+        pw = (int) (height * ((float) pw / ph));
+        ph = height;
+      }
 
-			var scaled = pixbuf.ScaleSimple (pw, ph, Gdk.InterpType.Bilinear);
-			pixbuf.Dispose ();
+      var scaled = pixbuf.ScaleSimple (pw, ph, Gdk.InterpType.Bilinear);
+      pixbuf.Dispose ();
 
-			return scaled;
-		}
+      return scaled;
+    }
 
-		public override object GetFileIcon (string filename)
-		{
-			NSImage icon = null;
+    public override object GetFileIcon (string filename)
+    {
+      NSImage icon = null;
 
-			if (Path.IsPathRooted (filename) && File.Exists (filename)) {
-				icon = NSWorkspace.SharedWorkspace.IconForFile (filename);
-			} else {
-				string extension = Path.GetExtension (filename);
-				if (!string.IsNullOrEmpty (extension))
-					icon = NSWorkspace.SharedWorkspace.IconForFileType (extension);
-			}
+      if (Path.IsPathRooted (filename) && File.Exists (filename)) {
+        icon = NSWorkspace.SharedWorkspace.IconForFile (filename);
+      } else {
+        string extension = Path.GetExtension (filename);
+        if (!string.IsNullOrEmpty (extension))
+          icon = NSWorkspace.SharedWorkspace.IconForFileType (extension);
+      }
 
-			if (icon == null) {
-				return base.GetFileIcon (filename);
-			}
+      if (icon == null) {
+        return base.GetFileIcon (filename);
+      }
 
-			int w, h;
-			if (!GTK.Icon.SizeLookup (GTK.IconSize.Menu, out w, out h)) {
-				w = h = 22;
-			}
+      int w, h;
+      if (!GTK.Icon.SizeLookup (GTK.IconSize.Menu, out w, out h)) {
+        w = h = 22;
+      }
 
-			var res = GetPixbufFromNSImage (icon, w, h);
-			return res != null ? new GtkImage (res) : base.GetFileIcon (filename);
-		}
-	}
+      var res = GetPixbufFromNSImage (icon, w, h);
+      return res != null ? new GtkImage (res) : base.GetFileIcon (filename);
+    }
+  }
 }
 

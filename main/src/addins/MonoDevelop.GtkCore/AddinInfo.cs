@@ -4,9 +4,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("GtkCore", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "IDE extensions")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "IDE extensions")]
 
 [assembly:AddinName ("GTK# Visual Designer")]
 [assembly:AddinDescription ("Provides support for visual design of GTK# windows, dialogs and widgets")]

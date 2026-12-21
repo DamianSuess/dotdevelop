@@ -2,9 +2,9 @@
 // Unit Test for AvoidCodeDuplicatedInSiblingClasses Rule.
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2007 Néstor Salceda
+//   (C) 2007 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -38,86 +38,86 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Smells {
 
-	public class BaseClassWithCodeDuplicated {
-		protected IList list;
-	}
+  public class BaseClassWithCodeDuplicated {
+    protected IList list;
+  }
 
-	public class OverriderClassWithCodeDuplicated : BaseClassWithCodeDuplicated {
-		public void CodeDuplicated () 
-		{
-			foreach (int i in list) {
-				Console.WriteLine (i);
-			}
-			list.Add (1);
-		}
-	}
+  public class OverriderClassWithCodeDuplicated : BaseClassWithCodeDuplicated {
+    public void CodeDuplicated () 
+    {
+      foreach (int i in list) {
+        Console.WriteLine (i);
+      }
+      list.Add (1);
+    }
+  }
 
-	public class OtherOverriderWithCodeDuplicated : BaseClassWithCodeDuplicated {
-		public void OtherMethod ()
-		{
-			foreach (int i in list) {
-				Console.WriteLine (i);
-			}
-			list.Remove (1);
-		}
-	}
+  public class OtherOverriderWithCodeDuplicated : BaseClassWithCodeDuplicated {
+    public void OtherMethod ()
+    {
+      foreach (int i in list) {
+        Console.WriteLine (i);
+      }
+      list.Remove (1);
+    }
+  }
 
-	public class BaseClassWithoutCodeDuplicated {
-		protected IList list;
+  public class BaseClassWithoutCodeDuplicated {
+    protected IList list;
 
-		protected void PrintValuesInList () 
-		{
-			foreach (int i in list) {
-				Console.WriteLine (i);
-			}
-		}
-	}
+    protected void PrintValuesInList () 
+    {
+      foreach (int i in list) {
+        Console.WriteLine (i);
+      }
+    }
+  }
 
-	public class OverriderClassWithoutCodeDuplicated : BaseClassWithoutCodeDuplicated {
-		public void SomeCode () 
-		{
-			PrintValuesInList ();
-			list.Add (1);
-		}
-	}
+  public class OverriderClassWithoutCodeDuplicated : BaseClassWithoutCodeDuplicated {
+    public void SomeCode () 
+    {
+      PrintValuesInList ();
+      list.Add (1);
+    }
+  }
 
-	public class OtherOverriderWithoutCodeDuplicated : BaseClassWithoutCodeDuplicated {
-		public void MoreCode ()
-		{
-			PrintValuesInList ();
-			list.Remove (1);
-		}
-	}
+  public class OtherOverriderWithoutCodeDuplicated : BaseClassWithoutCodeDuplicated {
+    public void MoreCode ()
+    {
+      PrintValuesInList ();
+      list.Remove (1);
+    }
+  }
 
-	[TestFixture]
-	public class AvoidCodeDuplicatedInSiblingClassesTest {
-		private ITypeRule rule;
-		private AssemblyDefinition assembly;
-		private TypeDefinition type;
-		private TestRunner runner;
+  [TestFixture]
+  public class AvoidCodeDuplicatedInSiblingClassesTest {
+    private ITypeRule rule;
+    private AssemblyDefinition assembly;
+    private TypeDefinition type;
+    private TestRunner runner;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			rule = new AvoidCodeDuplicatedInSiblingClassesRule ();
-			runner = new TestRunner (rule);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      rule = new AvoidCodeDuplicatedInSiblingClassesRule ();
+      runner = new TestRunner (rule);
+    }
 
-		[Test]
-		public void BaseClassWithCodeDuplicatedTest () 
-		{
-			type = assembly.MainModule.GetType ("Test.Rules.Smells.BaseClassWithCodeDuplicated");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "Test.Rules.Smells.BaseClassWithCodeDuplicated failure test");
-			Assert.AreEqual (1, runner.Defects.Count, "Test.Rules.Smells.BaseClassWithCodeDuplicated defect count check");
-		}
+    [Test]
+    public void BaseClassWithCodeDuplicatedTest () 
+    {
+      type = assembly.MainModule.GetType ("Test.Rules.Smells.BaseClassWithCodeDuplicated");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "Test.Rules.Smells.BaseClassWithCodeDuplicated failure test");
+      Assert.AreEqual (1, runner.Defects.Count, "Test.Rules.Smells.BaseClassWithCodeDuplicated defect count check");
+    }
 
-		[Test]
-		public void BaseClassWithoutCodeDuplicatedTest ()
-		{
-			type = assembly.MainModule.GetType ("Test.Rules.Smells.BaseClassWithoutCodeDuplicated");
-			Assert.AreEqual (RuleResult.Success, runner.CheckType (type));
-		}
-	}
+    [Test]
+    public void BaseClassWithoutCodeDuplicatedTest ()
+    {
+      type = assembly.MainModule.GetType ("Test.Rules.Smells.BaseClassWithoutCodeDuplicated");
+      Assert.AreEqual (RuleResult.Success, runner.CheckType (type));
+    }
+  }
 }

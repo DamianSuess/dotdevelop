@@ -8,20 +8,20 @@ using Foundation;
 
 namespace macdoc
 {
-	[Register ("AppDelegate")]
-	partial class AppDelegate
-	{
-		[Action ("HandlePrint:")]
-		partial void HandlePrint (Foundation.NSObject sender);
+  [Register ("AppDelegate")]
+  partial class AppDelegate
+  {
+    [Action ("HandlePrint:")]
+    partial void HandlePrint (Foundation.NSObject sender);
 
-		[Action ("HandleSearch:")]
-		partial void HandleSearch (Foundation.NSObject sender);
+    [Action ("HandleSearch:")]
+    partial void HandleSearch (Foundation.NSObject sender);
 
-		[Action ("HandleFind:")]
-		partial void HandleFind (AppKit.NSMenuItem sender);
-		
-		void ReleaseDesignerOutlets ()
-		{
-		}
-	}
+    [Action ("HandleFind:")]
+    partial void HandleFind (AppKit.NSMenuItem sender);
+    
+    void ReleaseDesignerOutlets ()
+    {
+    }
+  }
 }

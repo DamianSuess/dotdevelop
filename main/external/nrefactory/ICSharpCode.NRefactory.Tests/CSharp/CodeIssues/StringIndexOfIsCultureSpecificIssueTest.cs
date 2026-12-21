@@ -28,10 +28,10 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class StringIndexOfIsCultureSpecificIssueTest : InspectionActionTestBase
-	{
-		const string stringIndexOfStringCalls = @"using System;
+  [TestFixture]
+  public class StringIndexOfIsCultureSpecificIssueTest : InspectionActionTestBase
+  {
+    const string stringIndexOfStringCalls = @"using System;
 using System.Collections.Generic;
 class Test {
 	public void StringIndexOfStringCalls(List<string> list)
@@ -42,7 +42,7 @@ class Test {
 		list[0].IndexOf(list[1], 0, 10);
 	}
 }";
-		const string stringIndexOfStringCallsWithComparison = @"using System;
+    const string stringIndexOfStringCallsWithComparison = @"using System;
 using System.Collections.Generic;
 class Test {
 	public void StringIndexOfStringCalls(List<string> list)
@@ -53,48 +53,48 @@ class Test {
 		list [0].IndexOf (list [1], 0, 10, StringComparison.Ordinal);
 	}
 }";
-		
-		[Test]
-		public void IndexOfStringCalls()
-		{
-			Test<StringIndexOfIsCultureSpecificIssue>(stringIndexOfStringCalls, 4, stringIndexOfStringCallsWithComparison);
-		}
-		
-		[Test]
-		public void IndexOfStringCallsAlreadyWithComparison()
-		{
-			Test<StringIndexOfIsCultureSpecificIssue>(stringIndexOfStringCallsWithComparison, 0);
-		}
-		
-		[Test]
-		public void StringIndexOfChar()
-		{
-			string program = @"using System;
+    
+    [Test]
+    public void IndexOfStringCalls()
+    {
+      Test<StringIndexOfIsCultureSpecificIssue>(stringIndexOfStringCalls, 4, stringIndexOfStringCallsWithComparison);
+    }
+    
+    [Test]
+    public void IndexOfStringCallsAlreadyWithComparison()
+    {
+      Test<StringIndexOfIsCultureSpecificIssue>(stringIndexOfStringCallsWithComparison, 0);
+    }
+    
+    [Test]
+    public void StringIndexOfChar()
+    {
+      string program = @"using System;
 class Test {
 	void M(string text) {
 		text.IndexOf('.');
 	}
 }";
-			Test<StringIndexOfIsCultureSpecificIssue>(program, 0);
-		}
-		
-		[Test]
-		public void ListIndexOf()
-		{
-			string program = @"using System.Collections.Generic;
+      Test<StringIndexOfIsCultureSpecificIssue>(program, 0);
+    }
+    
+    [Test]
+    public void ListIndexOf()
+    {
+      string program = @"using System.Collections.Generic;
 class Test {
 	void M(List<string> list) {
 		list.IndexOf("".com"");
 	}
 }";
-			Test<StringIndexOfIsCultureSpecificIssue>(program, 0);
-		}
+      Test<StringIndexOfIsCultureSpecificIssue>(program, 0);
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<StringIndexOfIsCultureSpecificIssue>(@"using System;
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<StringIndexOfIsCultureSpecificIssue>(@"using System;
 using System.Collections.Generic;
 class Test {
 	public void StringIndexOfStringCalls(List<string> list)
@@ -103,8 +103,8 @@ class Test {
 		list[0].IndexOf("".com"");
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }

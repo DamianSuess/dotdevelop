@@ -2,7 +2,7 @@
 // Test.Rules.Design.Generic.AvoidExcessiveParametersOnGenericTypesTest
 //
 // Authors:
-//	Nicholas Rioux
+//  Nicholas Rioux
 //
 // Copyright (C) 2010 Nicholas Rioux
 //
@@ -36,33 +36,33 @@ using Test.Rules.Helpers;
 using Test.Rules.Definitions;
 
 namespace Test.Rules.Design.Generic {
-	public class GenericType1<A> { }
-	public class GenericType2<A, B> { }
-	public class GenericType3<A, B, C> { }
+  public class GenericType1<A> { }
+  public class GenericType2<A, B> { }
+  public class GenericType3<A, B, C> { }
 
-	[TestFixture]
-	public class AvoidExcessiveParametersOnGenericTypesTest : TypeRuleTestFixture<AvoidExcessiveParametersOnGenericTypesRule> {
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+  [TestFixture]
+  public class AvoidExcessiveParametersOnGenericTypesTest : TypeRuleTestFixture<AvoidExcessiveParametersOnGenericTypesRule> {
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GenericType1<string>> ();
-			AssertRuleSuccess<GenericType2<string, string>> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GenericType1<string>> ();
+      AssertRuleSuccess<GenericType2<string, string>> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<GenericType3<string, string, string>> (1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<GenericType3<string, string, string>> (1);
+    }
+  }
 }

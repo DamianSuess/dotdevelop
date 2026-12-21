@@ -3,11 +3,11 @@ using System;
 
 namespace TextEditor
 {
-	public class NewCommand: ICommand
-	{
-		public void Run ()
-		{
-			TextEditorApp.NewFile ("");
-		}
-	}
+  public class NewCommand: ICommand
+  {
+    public void Run ()
+    {
+      TextEditorApp.NewFile ("");
+    }
+  }
 }

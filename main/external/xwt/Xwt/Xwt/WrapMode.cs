@@ -9,12 +9,12 @@ using System;
 
 namespace Xwt
 {
-	public enum WrapMode
-	{
-		None,
-		Word,
-		Character,
-		WordAndCharacter
-	}
+  public enum WrapMode
+  {
+    None,
+    Word,
+    Character,
+    WordAndCharacter
+  }
 }
 

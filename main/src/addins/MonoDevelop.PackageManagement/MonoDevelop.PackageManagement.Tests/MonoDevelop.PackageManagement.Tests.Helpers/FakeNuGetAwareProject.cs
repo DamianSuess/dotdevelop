@@ -31,33 +31,33 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeNuGetAwareProject : DummyDotNetProject, INuGetAwareProject
-	{
-		public FakeNuGetAwareProject ()
-		{
-			Initialize (this);
-		}
+  class FakeNuGetAwareProject : DummyDotNetProject, INuGetAwareProject
+  {
+    public FakeNuGetAwareProject ()
+    {
+      Initialize (this);
+    }
 
-		public NuGetProject CreateNuGetProject ()
-		{
-			throw new NotImplementedException ();
-		}
+    public NuGetProject CreateNuGetProject ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Task<bool> HasMissingPackages (IMonoDevelopSolutionManager solutionManager)
-		{
-			throw new NotImplementedException ();
-		}
+    public Task<bool> HasMissingPackages (IMonoDevelopSolutionManager solutionManager)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool HasPackagesReturnValue;
+    public bool HasPackagesReturnValue;
 
-		public bool HasPackages ()
-		{
-			return HasPackagesReturnValue;
-		}
+    public bool HasPackages ()
+    {
+      return HasPackagesReturnValue;
+    }
 
-		public Task RestorePackagesAsync (IMonoDevelopSolutionManager solutionManager, INuGetProjectContext context, CancellationToken token)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public Task RestorePackagesAsync (IMonoDevelopSolutionManager solutionManager, INuGetProjectContext context, CancellationToken token)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }

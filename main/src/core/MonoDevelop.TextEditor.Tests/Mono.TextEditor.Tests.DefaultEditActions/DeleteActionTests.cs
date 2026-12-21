@@ -32,223 +32,223 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests.Actions
 {
-	[TestFixture()]
-	class DeleteActionTests : TextEditorTestBase
-	{
-		[Test]
-		public void TestBackspace ()
-		{
-			var data = Create (@"1234$567890");
-			DeleteActions.Backspace (data);
-			Check (data, @"123$567890");
-		}
-		
-		[Test]
-		public void TestBackspaceCase1 ()
-		{
-			var data = Create (@"$1234567890");
-			DeleteActions.Backspace (data);
-			Check (data, @"$1234567890");
-		}
-		
-		[Test]
-		public void TestDelete ()
-		{
-			var data = Create (@"1234$567890");
-			DeleteActions.Delete (data);
-			Check (data, @"1234$67890");
-		}
-		
-		[Test]
-		public void TestBackspaceDeleteCase1 ()
-		{
-			var data = Create (@"1234567890$");
-			DeleteActions.Delete (data);
-			Check (data, @"1234567890$");
-		}
-		
-		[Test]
-		public void TestDeleteCaretLine ()
-		{
-			var data = Create (@"1234567890
+  [TestFixture()]
+  class DeleteActionTests : TextEditorTestBase
+  {
+    [Test]
+    public void TestBackspace ()
+    {
+      var data = Create (@"1234$567890");
+      DeleteActions.Backspace (data);
+      Check (data, @"123$567890");
+    }
+    
+    [Test]
+    public void TestBackspaceCase1 ()
+    {
+      var data = Create (@"$1234567890");
+      DeleteActions.Backspace (data);
+      Check (data, @"$1234567890");
+    }
+    
+    [Test]
+    public void TestDelete ()
+    {
+      var data = Create (@"1234$567890");
+      DeleteActions.Delete (data);
+      Check (data, @"1234$67890");
+    }
+    
+    [Test]
+    public void TestBackspaceDeleteCase1 ()
+    {
+      var data = Create (@"1234567890$");
+      DeleteActions.Delete (data);
+      Check (data, @"1234567890$");
+    }
+    
+    [Test]
+    public void TestDeleteCaretLine ()
+    {
+      var data = Create (@"1234567890
 1234$67890
 1234567890");
-			DeleteActions.CaretLine (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLine (data);
+      Assert.AreEqual (@"1234567890
 1234567890", data.Document.Text);
-		}
+    }
 
-		[Test]
-		public void TestDeleteCaretLineWithFoldings ()
-		{
-			var data = Create (@"1234567890
+    [Test]
+    public void TestDeleteCaretLineWithFoldings ()
+    {
+      var data = Create (@"1234567890
 1234$678+[90
 1234567890
 123456789]0
 1234567890");
-			DeleteActions.CaretLine (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLine (data);
+      Assert.AreEqual (@"1234567890
 1234567890", data.Document.Text);
-		}
-		
-		[Test]
-		public void TestDeleteCaretLineWithFoldingsCase2 ()
-		{
-			var data = Create (@"1234567890
+    }
+    
+    [Test]
+    public void TestDeleteCaretLineWithFoldingsCase2 ()
+    {
+      var data = Create (@"1234567890
 12+[3467890
 12]34$567+[890
 123456789]0
 1234567890");
-			DeleteActions.CaretLine (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLine (data);
+      Assert.AreEqual (@"1234567890
 1234567890", data.Document.Text);
-		}
+    }
 
-		[Test]
-		public void TestDeleteCaretLineWithSelection ()
-		{
-			var data = Create (@"1234567890
+    [Test]
+    public void TestDeleteCaretLineWithSelection ()
+    {
+      var data = Create (@"1234567890
 1234$<-67890
 1234567890
 12345->67890
 1234567890");
-			DeleteActions.CaretLine (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLine (data);
+      Assert.AreEqual (@"1234567890
 1234567890", data.Document.Text);
-		}
+    }
 
-		[Test]
-		public void TestDeleteCaretLineToStart ()
-		{
-			var data = Create (@"1234567890
+    [Test]
+    public void TestDeleteCaretLineToStart ()
+    {
+      var data = Create (@"1234567890
 1234$67890
 1234567890");
-			DeleteActions.CaretLineToStart (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLineToStart (data);
+      Assert.AreEqual (@"1234567890
 67890
 1234567890", data.Document.Text);
-		}
+    }
 
-		[Test]
-		public void TestDeleteCaretLineToStartWithFoldings ()
-		{
-			var data = Create (@"1234567890
+    [Test]
+    public void TestDeleteCaretLineToStartWithFoldings ()
+    {
+      var data = Create (@"1234567890
 1234+[567890
 1234567890
 123]4$67890
 1234567890");
-			DeleteActions.CaretLineToStart (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLineToStart (data);
+      Assert.AreEqual (@"1234567890
 67890
 1234567890", data.Document.Text);
-		}
+    }
 
-		[Test]
-		public void TestDeleteCaretLineToEnd ()
-		{
-			var data = Create (@"1234567890
+    [Test]
+    public void TestDeleteCaretLineToEnd ()
+    {
+      var data = Create (@"1234567890
 1234$67890
 1234567890");
-			DeleteActions.CaretLineToEnd (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLineToEnd (data);
+      Assert.AreEqual (@"1234567890
 1234
 1234567890", data.Document.Text);
-		}
+    }
 
-		[Test]
-		public void TestDeleteCaretLineToEndWithFoldings ()
-		{
-			var data = Create (@"1234567890
+    [Test]
+    public void TestDeleteCaretLineToEndWithFoldings ()
+    {
+      var data = Create (@"1234567890
 1234$678+[90
 1234567890
 123456789]0
 1234567890");
-			DeleteActions.CaretLineToEnd (data);
-			Assert.AreEqual (@"1234567890
+      DeleteActions.CaretLineToEnd (data);
+      Assert.AreEqual (@"1234567890
 1234
 1234567890", data.Document.Text);
-		}
+    }
 
 
 
-		[Test]
-		public void TestDeletePreviousWord ()
-		{
-			var data = Create (@"      word1 word2 word3$");
-			DeleteActions.PreviousWord (data);
-			Check (data, @"      word1 word2 $");
-			DeleteActions.PreviousWord (data);
-			Check (data, @"      word1 $");
-			DeleteActions.PreviousWord (data);
-			Check (data, @"      $");
-		}
-		
-		[Test]
-		public void TestDeletePreviousSubword ()
-		{
-			var data = Create (@"      SomeLongWord$");
-			DeleteActions.PreviousSubword (data);
-			Check (data, @"      SomeLong$");
-			DeleteActions.PreviousSubword (data);
-			Check (data, @"      Some$");
-			DeleteActions.PreviousSubword (data);
-			Check (data, @"      $");
-		}
+    [Test]
+    public void TestDeletePreviousWord ()
+    {
+      var data = Create (@"      word1 word2 word3$");
+      DeleteActions.PreviousWord (data);
+      Check (data, @"      word1 word2 $");
+      DeleteActions.PreviousWord (data);
+      Check (data, @"      word1 $");
+      DeleteActions.PreviousWord (data);
+      Check (data, @"      $");
+    }
+    
+    [Test]
+    public void TestDeletePreviousSubword ()
+    {
+      var data = Create (@"      SomeLongWord$");
+      DeleteActions.PreviousSubword (data);
+      Check (data, @"      SomeLong$");
+      DeleteActions.PreviousSubword (data);
+      Check (data, @"      Some$");
+      DeleteActions.PreviousSubword (data);
+      Check (data, @"      $");
+    }
 
-		[Test]
-		public void TestDeleteNextWord ()
-		{
-			var data = Create (@"      $word1 word2 word3");
-			DeleteActions.NextWord (data);
-			Check (data, @"      $ word2 word3");
-			DeleteActions.NextWord (data);
-			Check (data, @"      $ word3");
-			DeleteActions.NextWord (data);
-			Check (data, @"      $");
-		}
+    [Test]
+    public void TestDeleteNextWord ()
+    {
+      var data = Create (@"      $word1 word2 word3");
+      DeleteActions.NextWord (data);
+      Check (data, @"      $ word2 word3");
+      DeleteActions.NextWord (data);
+      Check (data, @"      $ word3");
+      DeleteActions.NextWord (data);
+      Check (data, @"      $");
+    }
 
-		[Test]
-		public void TestDeleteNextSubword ()
-		{
-			var data = Create (@"      $SomeLongWord");
-			DeleteActions.NextSubword (data);
-			Check (data, @"      $LongWord");
-			DeleteActions.NextSubword (data);
-			Check (data, @"      $Word");
-			DeleteActions.NextSubword (data);
-			Check (data, @"      $");
-		}
+    [Test]
+    public void TestDeleteNextSubword ()
+    {
+      var data = Create (@"      $SomeLongWord");
+      DeleteActions.NextSubword (data);
+      Check (data, @"      $LongWord");
+      DeleteActions.NextSubword (data);
+      Check (data, @"      $Word");
+      DeleteActions.NextSubword (data);
+      Check (data, @"      $");
+    }
 
-		[Test]
-		public void TestBackspaceUTF32 ()
-		{
-			var data = Create (@"12🚀$34");
-			DeleteActions.Backspace (data);
-			Check (data, @"12$34");
-		}
+    [Test]
+    public void TestBackspaceUTF32 ()
+    {
+      var data = Create (@"12🚀$34");
+      DeleteActions.Backspace (data);
+      Check (data, @"12$34");
+    }
 
-		[Test]
-		public void TestDeleteUTF32 ()
-		{
-			var data = Create (@"12$🚀34");
-			DeleteActions.Delete (data);
-			Check (data, @"12$34");
-		}
+    [Test]
+    public void TestDeleteUTF32 ()
+    {
+      var data = Create (@"12$🚀34");
+      DeleteActions.Delete (data);
+      Check (data, @"12$34");
+    }
 
-		// Bug 624076: No backspace on any smart-indented line in web editors
-		[Test]
-		public void TestVSTS624076 ()
-		{
-			var data = Create ("    \n$");
-			// set indent tracker without smart backspace functionality.
-			data.IndentationTracker = new SmartIndentModeTests.TestIndentTracker("     ", IndentationTrackerFeatures.None);
-			data.Options.IndentStyle = IndentStyle.Virtual;
-			data.Caret.Location = new DocumentLocation (2, 5);
+    // Bug 624076: No backspace on any smart-indented line in web editors
+    [Test]
+    public void TestVSTS624076 ()
+    {
+      var data = Create ("    \n$");
+      // set indent tracker without smart backspace functionality.
+      data.IndentationTracker = new SmartIndentModeTests.TestIndentTracker("     ", IndentationTrackerFeatures.None);
+      data.Options.IndentStyle = IndentStyle.Virtual;
+      data.Caret.Location = new DocumentLocation (2, 5);
 
-			DeleteActions.Backspace (data);
-			// behavior : virtual indent is converted into real indent and 1 space of the real indent is deleted 
-			Check (data, "    \n    $");
-		}
+      DeleteActions.Backspace (data);
+      // behavior : virtual indent is converted into real indent and 1 space of the real indent is deleted 
+      Check (data, "    \n    $");
+    }
 
-	}
+  }
 }

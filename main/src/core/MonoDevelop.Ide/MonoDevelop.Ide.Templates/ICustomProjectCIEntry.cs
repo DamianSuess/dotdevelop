@@ -31,8 +31,8 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	internal interface ICustomProjectCIEntry
-	{
-		ProjectCreateInformation CreateProjectCI (ProjectCreateInformation projectCI);
-	}
+  internal interface ICustomProjectCIEntry
+  {
+    ProjectCreateInformation CreateProjectCI (ProjectCreateInformation projectCI);
+  }
 }

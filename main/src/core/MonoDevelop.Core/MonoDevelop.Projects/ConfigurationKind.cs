@@ -27,11 +27,11 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public enum ConfigurationKind
-	{
-		Blank,
-		Debug,
-		Release
-	}
+  public enum ConfigurationKind
+  {
+    Blank,
+    Debug,
+    Release
+  }
 }
 

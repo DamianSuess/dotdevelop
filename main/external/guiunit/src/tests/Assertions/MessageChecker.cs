@@ -25,26 +25,26 @@ using System;
 
 namespace NUnit.Framework.Assertions
 {
-	/// <summary>
-	/// MessageCheckingTest is an abstract base for tests
-	/// that check for an expected message in the exception
-	/// handler.
-	/// </summary>
-	public abstract class MessageChecker : IExpectException
-	{
-		protected string expectedMessage;
-		protected MessageMatch matchType = MessageMatch.Exact;
+  /// <summary>
+  /// MessageCheckingTest is an abstract base for tests
+  /// that check for an expected message in the exception
+  /// handler.
+  /// </summary>
+  public abstract class MessageChecker : IExpectException
+  {
+    protected string expectedMessage;
+    protected MessageMatch matchType = MessageMatch.Exact;
         protected readonly string NL = NUnit.Env.NewLine;
 
-		[SetUp]
-		public void SetUp()
-		{
-			expectedMessage = null;
-		}
+    [SetUp]
+    public void SetUp()
+    {
+      expectedMessage = null;
+    }
 
-		public void HandleException( Exception ex )
-		{
-			if ( expectedMessage != null )
+    public void HandleException( Exception ex )
+    {
+      if ( expectedMessage != null )
             {
                 switch(matchType)
                 {
@@ -65,6 +65,6 @@ namespace NUnit.Framework.Assertions
 #endif
                 }
             }
-		}
-	}
+    }
+  }
 }

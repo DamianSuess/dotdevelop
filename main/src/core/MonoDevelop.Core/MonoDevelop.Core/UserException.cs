@@ -31,29 +31,29 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	// An exception that can be used to report errors to the user
+  // An exception that can be used to report errors to the user
 
-	public class UserException: ApplicationException
-	{
-		string details;
-		
-		public UserException (string message): base (message)
-		{
-		}
-		
-		public UserException (string message, string details): base (message)
-		{
-			this.details = details;
-		}
-		
-		public string Details {
-			get { return details; }
-		}
+  public class UserException: ApplicationException
+  {
+    string details;
+    
+    public UserException (string message): base (message)
+    {
+    }
+    
+    public UserException (string message, string details): base (message)
+    {
+      this.details = details;
+    }
+    
+    public string Details {
+      get { return details; }
+    }
 
-		/// <summary>
-		/// If true, it means that the error has already been reported to the user (for example, by showing a dialog), so it doesn't have to be reported again.
-		/// </summary>
-		/// <value><c>true</c> if already reported to user; otherwise, <c>false</c>.</value>
-		public bool AlreadyReportedToUser { get; set; }
-	}
+    /// <summary>
+    /// If true, it means that the error has already been reported to the user (for example, by showing a dialog), so it doesn't have to be reported again.
+    /// </summary>
+    /// <value><c>true</c> if already reported to user; otherwise, <c>false</c>.</value>
+    public bool AlreadyReportedToUser { get; set; }
+  }
 }

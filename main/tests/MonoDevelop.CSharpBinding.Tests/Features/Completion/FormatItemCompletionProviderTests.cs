@@ -32,19 +32,19 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Tests.Features.Completion
 {
-	[TestFixture]
-	class FormatItemCompletionProviderTests : AbstractCSharpCompletionProviderTests
-	{
-		protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
-		{
-			yield return new FormatItemCompletionProvider ();
-		}
+  [TestFixture]
+  class FormatItemCompletionProviderTests : AbstractCSharpCompletionProviderTests
+  {
+    protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
+    {
+      yield return new FormatItemCompletionProvider ();
+    }
 
-		[Test]
-		public void TestFormatItem ()
-		{
-			VerifyItemExists (
-				@"
+    [Test]
+    public void TestFormatItem ()
+    {
+      VerifyItemExists (
+        @"
 class TestClass
 {
 	public void Test ()
@@ -52,14 +52,14 @@ class TestClass
 		string.Format("" {0:$$
 	}
 }", "D");
-		}
+    }
 
 
-		[Test]
-		public void TestFalsePositive ()
-		{
-			VerifyNoItemsExist (
-				@"using System;
+    [Test]
+    public void TestFalsePositive ()
+    {
+      VerifyNoItemsExist (
+        @"using System;
 class TestClass
 {
 	public void Test ()
@@ -67,13 +67,13 @@ class TestClass
 		Console.WriteLine (""Hello :$$
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFormatItemRecognition ()
-		{
-			VerifyItemsExist (
-				@"using System;
+    [Test]
+    public void TestFormatItemRecognition ()
+    {
+      VerifyItemsExist (
+        @"using System;
 class TestClass
 {
 	public void Test (Guid i)
@@ -81,14 +81,14 @@ class TestClass
 		string.Format("" ${0:$$"", i);
 	}
 }", "D");
-		}
+    }
 
 
-		[Test]
-		public void TestDontShowupCase ()
-		{
-			VerifyNoItemsExist (
-				@"using System;
+    [Test]
+    public void TestDontShowupCase ()
+    {
+      VerifyNoItemsExist (
+        @"using System;
 class TestClass
 {
 	public void Test (string i)
@@ -96,13 +96,13 @@ class TestClass
 		string.Format("" ${1:$$"", 12, i);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIntToString ()
-		{
-			VerifyItemsExist (
-				@"
+    [Test]
+    public void TestIntToString ()
+    {
+      VerifyItemsExist (
+        @"
 class TestClass
 {
 	public void Test (int i)
@@ -110,13 +110,13 @@ class TestClass
 		i.ToString(""$$
 	}
 }", "D");
-		}
+    }
 
-		[Test]
-		public void TestDateTimeToString ()
-		{
-			VerifyItemsExist (
-				@"using System;
+    [Test]
+    public void TestDateTimeToString ()
+    {
+      VerifyItemsExist (
+        @"using System;
 class TestClass
 {
 	public void Test (DateTime i)
@@ -124,14 +124,14 @@ class TestClass
 		i.ToString(""$$
 	}
 }", "d");
-		}
+    }
 
 
-		[Test]
-		public void TestGuidToString ()
-		{
-			VerifyItemsExist (
-				@"using System;
+    [Test]
+    public void TestGuidToString ()
+    {
+      VerifyItemsExist (
+        @"using System;
 class TestClass
 {
 	public void Test (Guid i)
@@ -139,13 +139,13 @@ class TestClass
 		i.ToString(""$$
 	}
 }", "D");
-		}
+    }
 
-		[Test]
-		public void TestTimeSpanToString ()
-		{
-			VerifyItemsExist (
-				@"using System;
+    [Test]
+    public void TestTimeSpanToString ()
+    {
+      VerifyItemsExist (
+        @"using System;
 class TestClass
 {
 	public void Test (TimeSpan i)
@@ -153,14 +153,14 @@ class TestClass
 		i.ToString(""$$
 	}
 }", "c", "G", "g");
-		}
+    }
 
 
-		[Test]
-		public void TestEnumToString ()
-		{
-			VerifyItemsExist (
-				@"using System;
+    [Test]
+    public void TestEnumToString ()
+    {
+      VerifyItemsExist (
+        @"using System;
 class TestClass
 {
 	public void Test (ConsoleKey i)
@@ -168,6 +168,6 @@ class TestClass
 		i.ToString(""$$
 	}
 }", "D", "F", "G", "X");
-		}
-	}
+    }
+  }
 }

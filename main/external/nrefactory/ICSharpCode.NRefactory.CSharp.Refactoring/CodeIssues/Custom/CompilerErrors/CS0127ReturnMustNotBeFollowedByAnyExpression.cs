@@ -32,51 +32,51 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("CS0127: A method with a void return type cannot return a value.",
-	                  Description = "Since 'function' returns void, a return keyword must not be followed by an object expression",
-	                  Category = IssueCategories.CompilerErrors,
-	                  Severity = Severity.Error)]
-	public class CS0127ReturnMustNotBeFollowedByAnyExpression : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("CS0127: A method with a void return type cannot return a value.",
+                    Description = "Since 'function' returns void, a return keyword must not be followed by an object expression",
+                    Category = IssueCategories.CompilerErrors,
+                    Severity = Severity.Error)]
+  public class CS0127ReturnMustNotBeFollowedByAnyExpression : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<CS0127ReturnMustNotBeFollowedByAnyExpression>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<CS0127ReturnMustNotBeFollowedByAnyExpression>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitReturnStatement(ReturnStatement returnStatement)
-			{
-				base.VisitReturnStatement(returnStatement);
+      public override void VisitReturnStatement(ReturnStatement returnStatement)
+      {
+        base.VisitReturnStatement(returnStatement);
 
-				if (ctx.GetExpectedType(returnStatement.Expression).Kind == TypeKind.Void) {
-					var actions = new List<CodeAction>();
-					actions.Add(new CodeAction(ctx.TranslateString("Remove returned expression"), script => {
-						script.Replace(returnStatement, new ReturnStatement());
-					}, returnStatement));
+        if (ctx.GetExpectedType(returnStatement.Expression).Kind == TypeKind.Void) {
+          var actions = new List<CodeAction>();
+          actions.Add(new CodeAction(ctx.TranslateString("Remove returned expression"), script => {
+            script.Replace(returnStatement, new ReturnStatement());
+          }, returnStatement));
 
-					var method = returnStatement.GetParent<MethodDeclaration>();
-					if (method != null) {
-						var rr = ctx.Resolve(returnStatement.Expression);
-						if (rr != null && !rr.IsError) {
-							actions.Add(new CodeAction(ctx.TranslateString("Change return type of method."), script => {
-								script.Replace(method.ReturnType, ctx.CreateTypeSystemAstBuilder(method).ConvertType(rr.Type));
-							}, returnStatement));
-						}
-					}
+          var method = returnStatement.GetParent<MethodDeclaration>();
+          if (method != null) {
+            var rr = ctx.Resolve(returnStatement.Expression);
+            if (rr != null && !rr.IsError) {
+              actions.Add(new CodeAction(ctx.TranslateString("Change return type of method."), script => {
+                script.Replace(method.ReturnType, ctx.CreateTypeSystemAstBuilder(method).ConvertType(rr.Type));
+              }, returnStatement));
+            }
+          }
 
-					AddIssue(new CodeIssue(
-						returnStatement, 
-						ctx.TranslateString("Return type is 'void'"),
-						actions
-					));
-				}
-			}
-		}
-	}
+          AddIssue(new CodeIssue(
+            returnStatement, 
+            ctx.TranslateString("Return type is 'void'"),
+            actions
+          ));
+        }
+      }
+    }
+  }
 }
 

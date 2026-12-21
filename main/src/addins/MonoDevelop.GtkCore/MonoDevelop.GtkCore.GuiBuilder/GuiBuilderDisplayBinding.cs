@@ -42,80 +42,80 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.GtkCore.GuiBuilder
 {
-	[ExportDocumentControllerFactory (FileExtension = ".cs", InsertBefore = "DefaultDisplayBinding")]
-	public class GuiBuilderDisplayBinding : FileDocumentControllerFactory
-	{
-		public string Name {
-			get { return MonoDevelop.Core.GettextCatalog.GetString ("Window Designer"); }
-		}
-		
-		public bool CanUseAsDefault {
-			get { return true; }
-		}
+  [ExportDocumentControllerFactory (FileExtension = ".cs", InsertBefore = "DefaultDisplayBinding")]
+  public class GuiBuilderDisplayBinding : FileDocumentControllerFactory
+  {
+    public string Name {
+      get { return MonoDevelop.Core.GettextCatalog.GetString ("Window Designer"); }
+    }
+    
+    public bool CanUseAsDefault {
+      get { return true; }
+    }
 
-		protected override async Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (FileDescriptor file)
-		{
-			var list = ImmutableList<DocumentControllerDescription>.Empty;
+    protected override async Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (FileDescriptor file)
+    {
+      var list = ImmutableList<DocumentControllerDescription>.Empty;
 
-			if (file.FilePath.IsNullOrEmpty || !(file.Owner is DotNetProject))
-				return list;
+      if (file.FilePath.IsNullOrEmpty || !(file.Owner is DotNetProject))
+        return list;
 
-			if (!IdeApp.Workspace.IsOpen)
-				return list;
+      if (!IdeApp.Workspace.IsOpen)
+        return list;
 
-			if (GetWindow (file.FilePath, (DotNetProject)file.Owner) == null)
-				return list;
+      if (GetWindow (file.FilePath, (DotNetProject)file.Owner) == null)
+        return list;
 
-			list = list.Add (
-				new DocumentControllerDescription {
-					CanUseAsDefault = true,
-					Role = DocumentControllerRole.VisualDesign,
-					Name = MonoDevelop.Core.GettextCatalog.GetString ("Window Designer")
-				});
+      list = list.Add (
+        new DocumentControllerDescription {
+          CanUseAsDefault = true,
+          Role = DocumentControllerRole.VisualDesign,
+          Name = MonoDevelop.Core.GettextCatalog.GetString ("Window Designer")
+        });
 
-			return list;
-		}
+      return list;
+    }
 
-		public override async Task<DocumentController> CreateController (FileDescriptor file, DocumentControllerDescription controllerDescription)
-		{
-			var window = GetWindow (file.FilePath, (Project)file.Owner);
-			if (window == null)
-				throw new InvalidOperationException ("GetWindow == null");
-			var view = new GuiBuilderView (window);
-			return view;
-		}
-		
-		internal static GuiBuilderWindow GetWindow (string file, Project project)
-		{
-			if (!IdeApp.Workspace.IsOpen)
-				return null;
-			if (!GtkDesignInfo.HasDesignedObjects (project))
-				return null;
-			GtkDesignInfo info = GtkDesignInfo.FromProject (project);
-			if (file.StartsWith (info.GtkGuiFolder))
-				return null;
-			var docId = IdeApp.TypeSystemService.GetDocumentId (project, file);
-			if (docId == null)
-				return null;
-			var doc = IdeApp.TypeSystemService.GetCodeAnalysisDocument (docId);
-			if (doc == null)
-				return null;
-			Microsoft.CodeAnalysis.SemanticModel semanticModel;
-			try {
-				semanticModel = doc.GetSemanticModelAsync ().Result;
-			} catch {
-				return null;
-			}
-			if (semanticModel == null)
-				return null;
-			var root = semanticModel.SyntaxTree.GetRoot ();
-			foreach (var classDeclaration in root.DescendantNodesAndSelf (child => !(child is BaseTypeDeclarationSyntax)).OfType<ClassDeclarationSyntax> ()) {
-				var c = semanticModel.GetDeclaredSymbol (classDeclaration);
-				GuiBuilderWindow win = info.GuiBuilderProject.GetWindowForClass (c.ToDisplayString (Microsoft.CodeAnalysis.SymbolDisplayFormat.CSharpErrorMessageFormat));
-				if (win != null)
-					return win;
-			}
-			return null;
-		}
-	}
+    public override async Task<DocumentController> CreateController (FileDescriptor file, DocumentControllerDescription controllerDescription)
+    {
+      var window = GetWindow (file.FilePath, (Project)file.Owner);
+      if (window == null)
+        throw new InvalidOperationException ("GetWindow == null");
+      var view = new GuiBuilderView (window);
+      return view;
+    }
+    
+    internal static GuiBuilderWindow GetWindow (string file, Project project)
+    {
+      if (!IdeApp.Workspace.IsOpen)
+        return null;
+      if (!GtkDesignInfo.HasDesignedObjects (project))
+        return null;
+      GtkDesignInfo info = GtkDesignInfo.FromProject (project);
+      if (file.StartsWith (info.GtkGuiFolder))
+        return null;
+      var docId = IdeApp.TypeSystemService.GetDocumentId (project, file);
+      if (docId == null)
+        return null;
+      var doc = IdeApp.TypeSystemService.GetCodeAnalysisDocument (docId);
+      if (doc == null)
+        return null;
+      Microsoft.CodeAnalysis.SemanticModel semanticModel;
+      try {
+        semanticModel = doc.GetSemanticModelAsync ().Result;
+      } catch {
+        return null;
+      }
+      if (semanticModel == null)
+        return null;
+      var root = semanticModel.SyntaxTree.GetRoot ();
+      foreach (var classDeclaration in root.DescendantNodesAndSelf (child => !(child is BaseTypeDeclarationSyntax)).OfType<ClassDeclarationSyntax> ()) {
+        var c = semanticModel.GetDeclaredSymbol (classDeclaration);
+        GuiBuilderWindow win = info.GuiBuilderProject.GetWindowForClass (c.ToDisplayString (Microsoft.CodeAnalysis.SymbolDisplayFormat.CSharpErrorMessageFormat));
+        if (win != null)
+          return win;
+      }
+      return null;
+    }
+  }
 }

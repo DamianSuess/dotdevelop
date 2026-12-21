@@ -28,31 +28,31 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PendingPackageActionsInformation
-	{
-		public bool IsInstallPending { get; private set; }
-		public bool IsUninstallPending { get; private set; }
-		public bool IsRestorePending { get; private set; }
+  class PendingPackageActionsInformation
+  {
+    public bool IsInstallPending { get; private set; }
+    public bool IsUninstallPending { get; private set; }
+    public bool IsRestorePending { get; private set; }
 
-		public void Add (IEnumerable<IPackageAction> actions)
-		{
-			foreach (var action in actions)
-				Add (action);
-		}
+    public void Add (IEnumerable<IPackageAction> actions)
+    {
+      foreach (var action in actions)
+        Add (action);
+    }
 
-		public void Add (IPackageAction action)
-		{
-			switch (action.ActionType) {
-			case PackageActionType.Install:
-				IsInstallPending = true;
-				break;
-			case PackageActionType.Uninstall:
-				IsUninstallPending = true;
-				break;
-			case PackageActionType.Restore:
-				IsRestorePending = true;
-				break;
-			}
-		}
-	}
+    public void Add (IPackageAction action)
+    {
+      switch (action.ActionType) {
+      case PackageActionType.Install:
+        IsInstallPending = true;
+        break;
+      case PackageActionType.Uninstall:
+        IsUninstallPending = true;
+        break;
+      case PackageActionType.Restore:
+        IsRestorePending = true;
+        break;
+      }
+    }
+  }
 }

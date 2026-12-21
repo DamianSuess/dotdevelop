@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateEventInvocatorTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleCase ()
-		{
-			Test<CreateEventInvocatorAction> (@"using System;
+  [TestFixture]
+  public class CreateEventInvocatorTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleCase ()
+    {
+      Test<CreateEventInvocatorAction> (@"using System;
 class TestClass
 {
 	public event EventHandler $Tested;
@@ -51,12 +51,12 @@ class TestClass
 	}
 	public event EventHandler Tested;
 }");
-		}
+    }
 
-		[Test()]
-		public void TestNameClash ()
-		{
-			Test<CreateEventInvocatorAction> (@"using System;
+    [Test()]
+    public void TestNameClash ()
+    {
+      Test<CreateEventInvocatorAction> (@"using System;
 class TestClass
 {
 	public event EventHandler $e;
@@ -71,12 +71,12 @@ class TestClass
 	}
 	public event EventHandler e;
 }");
-		}
+    }
 
-		[Test()]
-		public void TestStaticEvent ()
-		{
-			Test<CreateEventInvocatorAction> (@"using System;
+    [Test()]
+    public void TestStaticEvent ()
+    {
+      Test<CreateEventInvocatorAction> (@"using System;
 class TestClass
 {
 	public static event EventHandler $Tested;
@@ -91,9 +91,9 @@ class TestClass
 	}
 	public static event EventHandler Tested;
 }");
-		}
+    }
 
 
-	}
+  }
 }
 

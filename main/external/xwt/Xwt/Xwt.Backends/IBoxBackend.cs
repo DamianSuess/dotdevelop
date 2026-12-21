@@ -28,17 +28,17 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IBoxBackend: IWidgetBackend
-	{
-		void Add (IWidgetBackend widget);
-		void Remove (IWidgetBackend widget);
-		void SetAllocation (IWidgetBackend[] widget, Rectangle[] rect);
-	}
-	
-	public enum Orientation
-	{
-		Horizontal,
-		Vertical
-	}
+  public interface IBoxBackend: IWidgetBackend
+  {
+    void Add (IWidgetBackend widget);
+    void Remove (IWidgetBackend widget);
+    void SetAllocation (IWidgetBackend[] widget, Rectangle[] rect);
+  }
+  
+  public enum Orientation
+  {
+    Horizontal,
+    Vertical
+  }
 }
 

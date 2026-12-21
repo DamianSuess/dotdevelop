@@ -30,49 +30,49 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class GenerateSwitchLabelsTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			string result = RunContextAction (
-				new GenerateSwitchLabelsAction (),
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (ConsoleModifiers mods)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		$switch (mods) {" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (ConsoleModifiers mods)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		switch (mods) {" + Environment.NewLine +
-				"		case ConsoleModifiers.Alt:" + Environment.NewLine +
-				"			break;" + Environment.NewLine +
-				"		case ConsoleModifiers.Shift:" + Environment.NewLine +
-				"			break;" + Environment.NewLine +
-				"		case ConsoleModifiers.Control:" + Environment.NewLine +
-				"			break;" + Environment.NewLine +
-				"		default:" + Environment.NewLine +
-				"			throw new ArgumentOutOfRangeException ();" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class GenerateSwitchLabelsTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      string result = RunContextAction (
+        new GenerateSwitchLabelsAction (),
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (ConsoleModifiers mods)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		$switch (mods) {" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (ConsoleModifiers mods)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		switch (mods) {" + Environment.NewLine +
+        "		case ConsoleModifiers.Alt:" + Environment.NewLine +
+        "			break;" + Environment.NewLine +
+        "		case ConsoleModifiers.Shift:" + Environment.NewLine +
+        "			break;" + Environment.NewLine +
+        "		case ConsoleModifiers.Control:" + Environment.NewLine +
+        "			break;" + Environment.NewLine +
+        "		default:" + Environment.NewLine +
+        "			throw new ArgumentOutOfRangeException ();" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test]
-		public void TestAddMissing ()
-		{
-			Test<GenerateSwitchLabelsAction>(@"
+    [Test]
+    public void TestAddMissing ()
+    {
+      Test<GenerateSwitchLabelsAction>(@"
 using System;
 
 class Foo
@@ -108,7 +108,7 @@ class Foo
 }
 ");
 
-		}
+    }
 
-	}
+  }
 }

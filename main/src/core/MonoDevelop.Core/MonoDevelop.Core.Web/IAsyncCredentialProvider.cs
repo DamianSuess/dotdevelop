@@ -11,15 +11,15 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core.Web
 {
-	interface IAsyncCredentialProvider
-	{
-		string Id { get; }
+  interface IAsyncCredentialProvider
+  {
+    string Id { get; }
 
-		Task<CredentialResponse> GetAsync(
-			Uri uri,
-			IWebProxy proxy,
-			CredentialType type,
-			bool isRetry,
-			CancellationToken cancellationToken);
-	}
+    Task<CredentialResponse> GetAsync(
+      Uri uri,
+      IWebProxy proxy,
+      CredentialType type,
+      bool isRetry,
+      CancellationToken cancellationToken);
+  }
 }

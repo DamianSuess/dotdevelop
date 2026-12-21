@@ -27,22 +27,22 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IComboBoxBackend: IWidgetBackend
-	{
-		void SetViews (CellViewCollection views);
-		void SetSource (IListDataSource source, IBackend sourceBackend);
-		int SelectedRow { get; set; }
-	}
-	
-	public interface IComboBoxEventSink: IWidgetEventSink
-	{
-		void OnSelectionChanged ();
-		bool RowIsSeparator (int rowIndex);
-	}
-	
-	public enum ComboBoxEvent
-	{
-		SelectionChanged
-	}
+  public interface IComboBoxBackend: IWidgetBackend
+  {
+    void SetViews (CellViewCollection views);
+    void SetSource (IListDataSource source, IBackend sourceBackend);
+    int SelectedRow { get; set; }
+  }
+  
+  public interface IComboBoxEventSink: IWidgetEventSink
+  {
+    void OnSelectionChanged ();
+    bool RowIsSeparator (int rowIndex);
+  }
+  
+  public enum ComboBoxEvent
+  {
+    SelectionChanged
+  }
 }
 

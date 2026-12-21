@@ -30,13 +30,13 @@ using System.Text;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateBackingStoreTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleStore ()
-		{
-			Test<CreateBackingStoreAction> (@"class TestClass
+  [TestFixture]
+  public class CreateBackingStoreTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleStore ()
+    {
+      Test<CreateBackingStoreAction> (@"class TestClass
 {
 	string $Test { get; set; }
 }", @"class TestClass
@@ -51,12 +51,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestStaticStore ()
-		{
-			Test<CreateBackingStoreAction> (@"class TestClass
+    [Test()]
+    public void TestStaticStore ()
+    {
+      Test<CreateBackingStoreAction> (@"class TestClass
 {
 	public static string $Test { get; set; }
 }", @"class TestClass
@@ -71,12 +71,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWrongLocation()
-		{
-			TestWrongContext<CreateBackingStoreAction> (@"class TestClass
+    [Test]
+    public void TestWrongLocation()
+    {
+      TestWrongContext<CreateBackingStoreAction> (@"class TestClass
 {
 	public $string Test {
 		get;
@@ -84,7 +84,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<CreateBackingStoreAction> (@"class TestClass
+      TestWrongContext<CreateBackingStoreAction> (@"class TestClass
 {
 	public string $FooBar.Test {
 		get;
@@ -92,14 +92,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<CreateBackingStoreAction> (@"class TestClass
+      TestWrongContext<CreateBackingStoreAction> (@"class TestClass
 {
 	public string Test ${
 		get;
 		set;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

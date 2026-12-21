@@ -38,39 +38,39 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace MonoDevelop.CSharpBinding.Debugging
 {
-	[TestFixture]
-	public class DebuggerCompletionControllerTests : IdeTestBase
-	{
-		async Task<Ide.Gui.Document> GetDocument(string text)
-		{
-			var documentManager = await Runtime.GetService<DocumentManager> ();
-			FilePath filePath = "foo.cs";
-			var content = TestHelper.ToStream (text);
-			var descriptor = new FileDescriptor (filePath, "text/x-csharp", content, null);
-			var file = new FileDocumentController ();
-			await file.Initialize (descriptor);
-			return await documentManager.OpenDocument (file);
-		}
+  [TestFixture]
+  public class DebuggerCompletionControllerTests : IdeTestBase
+  {
+    async Task<Ide.Gui.Document> GetDocument(string text)
+    {
+      var documentManager = await Runtime.GetService<DocumentManager> ();
+      FilePath filePath = "foo.cs";
+      var content = TestHelper.ToStream (text);
+      var descriptor = new FileDescriptor (filePath, "text/x-csharp", content, null);
+      var file = new FileDocumentController ();
+      await file.Initialize (descriptor);
+      return await documentManager.OpenDocument (file);
+    }
 
-		Microsoft.CodeAnalysis.Document GetAnalysisDocument(string text)
-		{
-			var workspace = new AdhocWorkspace ();
+    Microsoft.CodeAnalysis.Document GetAnalysisDocument(string text)
+    {
+      var workspace = new AdhocWorkspace ();
 
-			string projectName = "TestProject";
-			var projectId = ProjectId.CreateNewId ();
-			var versionStamp = VersionStamp.Create ();
-			var projectInfo = ProjectInfo.Create (projectId, versionStamp, projectName, projectName, LanguageNames.CSharp);
-			var sourceText = SourceText.From (text);
-			var project = workspace.AddProject (projectInfo);
-			return workspace.AddDocument (project.Id, "Program.cs", sourceText);
-		}
+      string projectName = "TestProject";
+      var projectId = ProjectId.CreateNewId ();
+      var versionStamp = VersionStamp.Create ();
+      var projectInfo = ProjectInfo.Create (projectId, versionStamp, projectName, projectName, LanguageNames.CSharp);
+      var sourceText = SourceText.From (text);
+      var project = workspace.AddProject (projectInfo);
+      return workspace.AddDocument (project.Id, "Program.cs", sourceText);
+    }
 
-		[Test]
-		public async Task ProvidesCompletions()
-		{
-			var contentType = MimeTypeCatalog.Instance.GetContentTypeForMimeType ("text/x-csharp");
+    [Test]
+    public async Task ProvidesCompletions()
+    {
+      var contentType = MimeTypeCatalog.Instance.GetContentTypeForMimeType ("text/x-csharp");
 
-			var text = @"
+      var text = @"
 namespace console61
 	{
 		class MainClass
@@ -87,39 +87,39 @@ namespace console61
 	}
 ";
 
-			int startOfStatement = text.IndexOf ('$');
-			if (startOfStatement >= 0)
-				text = text.Substring (0, startOfStatement) + text.Substring (startOfStatement + 1);
-			int endOfStatement = text.IndexOf ('$');
-			if (endOfStatement >= 0)
-				text = text.Substring (0, endOfStatement) + text.Substring (endOfStatement + 1);
+      int startOfStatement = text.IndexOf ('$');
+      if (startOfStatement >= 0)
+        text = text.Substring (0, startOfStatement) + text.Substring (startOfStatement + 1);
+      int endOfStatement = text.IndexOf ('$');
+      if (endOfStatement >= 0)
+        text = text.Substring (0, endOfStatement) + text.Substring (endOfStatement + 1);
 
-			var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (text, contentType);
-			var doc = GetAnalysisDocument (text);
-			var controller = new DebuggerCompletionProvider (doc, buffer);
+      var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (text, contentType);
+      var doc = GetAnalysisDocument (text);
+      var controller = new DebuggerCompletionProvider (doc, buffer);
 
-			var snapshot = buffer.CurrentSnapshot;
-			var startLine = snapshot.GetLineFromPosition (startOfStatement);
-			var startColumn = startOfStatement - startLine.Start.Position;
-			var endLine = snapshot.GetLineFromPosition (endOfStatement);
-			var endColumn = endOfStatement - endLine.Start.Position;
+      var snapshot = buffer.CurrentSnapshot;
+      var startLine = snapshot.GetLineFromPosition (startOfStatement);
+      var startColumn = startOfStatement - startLine.Start.Position;
+      var endLine = snapshot.GetLineFromPosition (endOfStatement);
+      var endColumn = endOfStatement - endLine.Start.Position;
 
-			var completionResult =
-				await controller.GetExpressionCompletionDataAsync ("a", new StackFrame (0, new SourceLocation ("", "", startLine.LineNumber, startColumn, endLine.LineNumber, endColumn), "C#"), default);
+      var completionResult =
+        await controller.GetExpressionCompletionDataAsync ("a", new StackFrame (0, new SourceLocation ("", "", startLine.LineNumber, startColumn, endLine.LineNumber, endColumn), "C#"), default);
 
-			var items = completionResult.Items.Select(i => i.Name);
-			Assert.That (items, Contains.Item ("args"));
-			Assert.That (items, Contains.Item ("MainClass"));
-			Assert.That (items, Contains.Item ("Method2"));
-			Assert.AreEqual (1, completionResult.ExpressionLength);
-		}
+      var items = completionResult.Items.Select(i => i.Name);
+      Assert.That (items, Contains.Item ("args"));
+      Assert.That (items, Contains.Item ("MainClass"));
+      Assert.That (items, Contains.Item ("Method2"));
+      Assert.AreEqual (1, completionResult.ExpressionLength);
+    }
 
-		[Test]
-		public async Task HandlesWhenTextBufferChangesAndContainsLessLines ()
-		{
-			var contentType = MimeTypeCatalog.Instance.GetContentTypeForMimeType ("text/x-csharp");
+    [Test]
+    public async Task HandlesWhenTextBufferChangesAndContainsLessLines ()
+    {
+      var contentType = MimeTypeCatalog.Instance.GetContentTypeForMimeType ("text/x-csharp");
 
-			var text = @"
+      var text = @"
 namespace console61
 	{
 		class MainClass
@@ -148,7 +148,7 @@ namespace console61
 	}
 ";
 
-			var textAfter = @"
+      var textAfter = @"
 namespace console61
 	{
 		class MainClass
@@ -161,34 +161,34 @@ namespace console61
 	}
 ";
 
-			int startOfStatement = text.IndexOf ('$');
-			if (startOfStatement >= 0)
-				text = text.Substring (0, startOfStatement) + text.Substring (startOfStatement + 1);
-			int endOfStatement = text.IndexOf ('$');
-			if (endOfStatement >= 0)
-				text = text.Substring (0, endOfStatement) + text.Substring (endOfStatement + 1);
+      int startOfStatement = text.IndexOf ('$');
+      if (startOfStatement >= 0)
+        text = text.Substring (0, startOfStatement) + text.Substring (startOfStatement + 1);
+      int endOfStatement = text.IndexOf ('$');
+      if (endOfStatement >= 0)
+        text = text.Substring (0, endOfStatement) + text.Substring (endOfStatement + 1);
 
-			var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (text, contentType);
-			var doc = GetAnalysisDocument (text);
+      var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (text, contentType);
+      var doc = GetAnalysisDocument (text);
 
-			var snapshot = buffer.CurrentSnapshot;
-			var startLine = snapshot.GetLineFromPosition (startOfStatement);
-			var startColumn = startOfStatement - startLine.Start.Position;
-			var endLine = snapshot.GetLineFromPosition (endOfStatement);
-			var endColumn = endOfStatement - endLine.Start.Position;
+      var snapshot = buffer.CurrentSnapshot;
+      var startLine = snapshot.GetLineFromPosition (startOfStatement);
+      var startColumn = startOfStatement - startLine.Start.Position;
+      var endLine = snapshot.GetLineFromPosition (endOfStatement);
+      var endColumn = endOfStatement - endLine.Start.Position;
 
-			// get the stack frame
-			var stackFrame = new StackFrame (0, new SourceLocation ("", "", startLine.LineNumber, startColumn, endLine.LineNumber, endColumn), "C#");
+      // get the stack frame
+      var stackFrame = new StackFrame (0, new SourceLocation ("", "", startLine.LineNumber, startColumn, endLine.LineNumber, endColumn), "C#");
 
-			// now, alter the source so that the stack frame's location appear after the last line in the buffer
-			var bufferAfter = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (textAfter, contentType);
-			var docAfter = GetAnalysisDocument (textAfter);
-			var controller = new DebuggerCompletionProvider (docAfter, bufferAfter);
+      // now, alter the source so that the stack frame's location appear after the last line in the buffer
+      var bufferAfter = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (textAfter, contentType);
+      var docAfter = GetAnalysisDocument (textAfter);
+      var controller = new DebuggerCompletionProvider (docAfter, bufferAfter);
 
-			var completionResult =
-				await controller.GetExpressionCompletionDataAsync ("a", stackFrame, default);
+      var completionResult =
+        await controller.GetExpressionCompletionDataAsync ("a", stackFrame, default);
 
-			Assert.IsNull (completionResult);
-		}
-	}
+      Assert.IsNull (completionResult);
+    }
+  }
 }

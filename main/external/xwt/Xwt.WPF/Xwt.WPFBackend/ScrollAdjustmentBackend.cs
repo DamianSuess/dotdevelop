@@ -2,7 +2,7 @@
 // ScrollViewBackend.cs
 //
 // Author:
-//	   Eric Maupin <ermau@xamarin.com>
+//     Eric Maupin <ermau@xamarin.com>
 //
 // Copyright (c) 2012 Xamarin, Inc.
 //
@@ -30,20 +30,20 @@ using System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	internal class ScrollAdjustmentBackend
-		: Backend, IScrollAdjustmentBackend, IScrollControlBackend
-	{
-		double scrollValue;
-		double lowerValue;
-		double upperValue;
-		double pageIncrement;
-		double stepIncrement;
-		double pageSize;
+  internal class ScrollAdjustmentBackend
+    : Backend, IScrollAdjustmentBackend, IScrollControlBackend
+  {
+    double scrollValue;
+    double lowerValue;
+    double upperValue;
+    double pageIncrement;
+    double stepIncrement;
+    double pageSize;
         bool isVertical;
-		IScrollAdjustmentEventSink eventSink;
-		IScrollControlEventSink controlEventSink;
+    IScrollAdjustmentEventSink eventSink;
+    IScrollControlEventSink controlEventSink;
 
-		public CustomScrollViewPort TargetViewport { get; set; }
+    public CustomScrollViewPort TargetViewport { get; set; }
 
         public ScrollViewer TargetScrollViewer { get; set; }
 
@@ -60,35 +60,35 @@ namespace Xwt.WPFBackend
         }
 
         public void Initialize(IScrollAdjustmentEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-		}
+    {
+      this.eventSink = eventSink;
+    }
 
-		public void Initialize (IScrollControlEventSink eventSink)
-		{
-			controlEventSink = eventSink;
-		}
+    public void Initialize (IScrollControlEventSink eventSink)
+    {
+      controlEventSink = eventSink;
+    }
 
-		public void SetOffset (double offset)
-		{
-			// The offset is relative to 0, it has to be converted to the lower/upper value range
-			scrollValue = LowerValue + offset;
-			Context.InvokeUserCode (delegate {
-				if (eventSink != null)
-					eventSink.OnValueChanged ();
-				if (controlEventSink != null)
-					controlEventSink.OnValueChanged ();
-			});
-		}
+    public void SetOffset (double offset)
+    {
+      // The offset is relative to 0, it has to be converted to the lower/upper value range
+      scrollValue = LowerValue + offset;
+      Context.InvokeUserCode (delegate {
+        if (eventSink != null)
+          eventSink.OnValueChanged ();
+        if (controlEventSink != null)
+          controlEventSink.OnValueChanged ();
+      });
+    }
 
-		public double Value
-		{
-			get { return scrollValue; }
-			set {
+    public double Value
+    {
+      get { return scrollValue; }
+      set {
                 scrollValue = value;
 
-				// Provide the value to the viewport, which will update
-				// the ScrollView. The viewport expects an offset starting at 0.
+        // Provide the value to the viewport, which will update
+        // the ScrollView. The viewport expects an offset starting at 0.
                 if (TargetViewport != null)
                     TargetViewport.SetOffset(this, value - LowerValue);
 
@@ -97,64 +97,64 @@ namespace Xwt.WPFBackend
 
                 var off = (value - lowerValue) / (upperValue - lowerValue);
 
-				if (TargetScrollViewer != null)	{
-					if (isVertical)
-						TargetScrollViewer.ScrollToVerticalOffset(TargetScrollViewer.ExtentHeight * off);
-					else
-						TargetScrollViewer.ScrollToHorizontalOffset(TargetScrollViewer.ExtentWidth * off);
-				}
-			}
-		}
+        if (TargetScrollViewer != null)  {
+          if (isVertical)
+            TargetScrollViewer.ScrollToVerticalOffset(TargetScrollViewer.ExtentHeight * off);
+          else
+            TargetScrollViewer.ScrollToHorizontalOffset(TargetScrollViewer.ExtentWidth * off);
+        }
+      }
+    }
 
-		public void SetRange (double lowerValue, double upperValue, double pageSize, double pageIncrement, double stepIncrement, double value)
-		{
-			this.lowerValue = lowerValue;
-			this.upperValue = upperValue;
-			this.pageSize = pageSize;
-			InvalidateExtent ();
+    public void SetRange (double lowerValue, double upperValue, double pageSize, double pageIncrement, double stepIncrement, double value)
+    {
+      this.lowerValue = lowerValue;
+      this.upperValue = upperValue;
+      this.pageSize = pageSize;
+      InvalidateExtent ();
 
-			this.pageIncrement = pageIncrement;
-			this.stepIncrement = stepIncrement;
-			InvalidateScrollInfo ();
+      this.pageIncrement = pageIncrement;
+      this.stepIncrement = stepIncrement;
+      InvalidateScrollInfo ();
 
-			Value = value;
-		}
+      Value = value;
+    }
 
-		public double LowerValue
-		{
-			get { return lowerValue; }
-		}
+    public double LowerValue
+    {
+      get { return lowerValue; }
+    }
 
-		public double UpperValue
-		{
-			get { return upperValue; }
-		}
+    public double UpperValue
+    {
+      get { return upperValue; }
+    }
 
-		public double PageIncrement
-		{
-			get { return pageIncrement; }
-		}
+    public double PageIncrement
+    {
+      get { return pageIncrement; }
+    }
 
-		public double StepIncrement
-		{
-			get { return stepIncrement; }
-		}
+    public double StepIncrement
+    {
+      get { return stepIncrement; }
+    }
 
-		public double PageSize
-		{
-			get { return pageSize; }
-		}
+    public double PageSize
+    {
+      get { return pageSize; }
+    }
 
-		void InvalidateScrollInfo ()
-		{
-			if (TargetViewport != null && TargetViewport.ScrollOwner != null)
-				TargetViewport.ScrollOwner.InvalidateScrollInfo ();
-		}
+    void InvalidateScrollInfo ()
+    {
+      if (TargetViewport != null && TargetViewport.ScrollOwner != null)
+        TargetViewport.ScrollOwner.InvalidateScrollInfo ();
+    }
 
-		void InvalidateExtent ()
-		{
-			if (TargetViewport != null)
-				TargetViewport.UpdateCustomExtent ();
-		}
-	}
+    void InvalidateExtent ()
+    {
+      if (TargetViewport != null)
+        TargetViewport.UpdateCustomExtent ();
+    }
+  }
 }

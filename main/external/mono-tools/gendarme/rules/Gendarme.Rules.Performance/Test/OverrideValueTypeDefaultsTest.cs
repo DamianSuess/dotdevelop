@@ -2,7 +2,7 @@
 // Unit tests for OverrideValueTypeDefaultsRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,127 +34,127 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class OverrideValueTypeDefaultsTest : TypeRuleTestFixture<OverrideValueTypeDefaultsRule> {
+  [TestFixture]
+  public class OverrideValueTypeDefaultsTest : TypeRuleTestFixture<OverrideValueTypeDefaultsRule> {
 
-		[Test]
-		public void Class ()
-		{
-			// rule does not apply to class
-			AssertRuleDoesNotApply<OverrideValueTypeDefaultsTest> ();
-		}
+    [Test]
+    public void Class ()
+    {
+      // rule does not apply to class
+      AssertRuleDoesNotApply<OverrideValueTypeDefaultsTest> ();
+    }
 
-		[Test]
-		public void Enum ()
-		{
-			// rule does not apply to enums
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-		}
+    [Test]
+    public void Enum ()
+    {
+      // rule does not apply to enums
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+    }
 
-		[Test]
-		public void Interface ()
-		{
-			// rule does not apply to interface
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+    [Test]
+    public void Interface ()
+    {
+      // rule does not apply to interface
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		public struct EmptyStruct {
-		}
+    public struct EmptyStruct {
+    }
 
-		public struct PublicStruct {
-			int i;
-		}
+    public struct PublicStruct {
+      int i;
+    }
 
-		protected struct ProtectedStruct {
-			object obj;
-		}
+    protected struct ProtectedStruct {
+      object obj;
+    }
 
-		private struct PrivateStruct {
-			EmptyStruct empty;
-			object obj;
-		}
+    private struct PrivateStruct {
+      EmptyStruct empty;
+      object obj;
+    }
 
-		internal struct InternalStruct {
-			string s;
-		}
+    internal struct InternalStruct {
+      string s;
+    }
 
-		public struct EqualsOnly {
-			public override bool Equals (object obj)
-			{
-				return base.Equals (obj);
-			}
-		}
+    public struct EqualsOnly {
+      public override bool Equals (object obj)
+      {
+        return base.Equals (obj);
+      }
+    }
 
-		public struct GetHashCodeOnly {
-			public override int GetHashCode ()
-			{
-				return base.GetHashCode ();
-			}
-		}
+    public struct GetHashCodeOnly {
+      public override int GetHashCode ()
+      {
+        return base.GetHashCode ();
+      }
+    }
 
-		public struct OverridesOnly {
+    public struct OverridesOnly {
 
-			public override bool Equals (object obj)
-			{
-				return base.Equals (obj);
-			}
+      public override bool Equals (object obj)
+      {
+        return base.Equals (obj);
+      }
 
-			public override int GetHashCode ()
-			{
-				return base.GetHashCode ();
-			}
-		}
+      public override int GetHashCode ()
+      {
+        return base.GetHashCode ();
+      }
+    }
 
-		public struct OperatorsOnly {
+    public struct OperatorsOnly {
 
-			public static bool operator== (OperatorsOnly left, OperatorsOnly right)
-			{
-				return left.Equals (right);
-			}
+      public static bool operator== (OperatorsOnly left, OperatorsOnly right)
+      {
+        return left.Equals (right);
+      }
 
-			public static bool operator != (OperatorsOnly left, OperatorsOnly right)
-			{
-				return !left.Equals (right);
-			}
-		}
+      public static bool operator != (OperatorsOnly left, OperatorsOnly right)
+      {
+        return !left.Equals (right);
+      }
+    }
 
-		public struct Ok {
-			public override bool Equals (object obj)
-			{
-				return base.Equals (obj);
-			}
+    public struct Ok {
+      public override bool Equals (object obj)
+      {
+        return base.Equals (obj);
+      }
 
-			public override int GetHashCode ()
-			{
-				return base.GetHashCode ();
-			}
+      public override int GetHashCode ()
+      {
+        return base.GetHashCode ();
+      }
 
-			public static bool operator == (Ok left, Ok right)
-			{
-				return left.Equals (right);
-			}
+      public static bool operator == (Ok left, Ok right)
+      {
+        return left.Equals (right);
+      }
 
-			public static bool operator != (Ok left, Ok right)
-			{
-				return !left.Equals (right);
-			}
-		}
+      public static bool operator != (Ok left, Ok right)
+      {
+        return !left.Equals (right);
+      }
+    }
 
-		[Test]
-		public void Structure ()
-		{
-			AssertRuleFailure<EmptyStruct> ();
-			AssertRuleFailure<PublicStruct> ();
-			AssertRuleFailure<ProtectedStruct> ();
-			AssertRuleFailure<PrivateStruct> ();
-			AssertRuleFailure<InternalStruct> ();
+    [Test]
+    public void Structure ()
+    {
+      AssertRuleFailure<EmptyStruct> ();
+      AssertRuleFailure<PublicStruct> ();
+      AssertRuleFailure<ProtectedStruct> ();
+      AssertRuleFailure<PrivateStruct> ();
+      AssertRuleFailure<InternalStruct> ();
 
-			AssertRuleFailure<EqualsOnly> ();
-			AssertRuleFailure<GetHashCodeOnly> ();
-			AssertRuleFailure<OverridesOnly> ();
-			AssertRuleFailure<OperatorsOnly> ();
+      AssertRuleFailure<EqualsOnly> ();
+      AssertRuleFailure<GetHashCodeOnly> ();
+      AssertRuleFailure<OverridesOnly> ();
+      AssertRuleFailure<OperatorsOnly> ();
 
-			AssertRuleSuccess<Ok> ();
-		}
-	}
+      AssertRuleSuccess<Ok> ();
+    }
+  }
 }

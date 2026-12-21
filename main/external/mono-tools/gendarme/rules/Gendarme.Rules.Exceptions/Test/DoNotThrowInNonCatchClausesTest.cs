@@ -2,7 +2,7 @@
 // Unit Tests for DoNotThrowInNonCatchClausesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -35,102 +35,102 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Exceptions {
 
-	[TestFixture]
-	public class DoNotThrowInNonCatchClausesTest : MethodRuleTestFixture<DoNotThrowInNonCatchClausesRule> {
+  [TestFixture]
+  public class DoNotThrowInNonCatchClausesTest : MethodRuleTestFixture<DoNotThrowInNonCatchClausesRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		void ThrowInTry ()
-		{
-			try {
-				throw new NotImplementedException ("no luck");
-			}
-			finally {
-				Console.WriteLine ();
-			}
-		}
+    void ThrowInTry ()
+    {
+      try {
+        throw new NotImplementedException ("no luck");
+      }
+      finally {
+        Console.WriteLine ();
+      }
+    }
 
-		void ThrowInCatch ()
-		{
-			try {
-				Console.WriteLine ();
-			}
-			catch (Exception e) {
-				throw new NotImplementedException ("no luck", e);
-			}
-		}
+    void ThrowInCatch ()
+    {
+      try {
+        Console.WriteLine ();
+      }
+      catch (Exception e) {
+        throw new NotImplementedException ("no luck", e);
+      }
+    }
 
-		// copied from DontDestroyStackTraceTest since CSC compiles the HandlerEnd as past the method offset
-		void ThrowCatchThrowNew ()
-		{
-			try {
-				throw new NotImplementedException ();
-			}
-			catch (Exception) {
-				throw new NotImplementedException ();
-			}
-		}
+    // copied from DontDestroyStackTraceTest since CSC compiles the HandlerEnd as past the method offset
+    void ThrowCatchThrowNew ()
+    {
+      try {
+        throw new NotImplementedException ();
+      }
+      catch (Exception) {
+        throw new NotImplementedException ();
+      }
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<DoNotThrowInNonCatchClausesTest> ("ThrowInTry");
-			AssertRuleSuccess<DoNotThrowInNonCatchClausesTest> ("ThrowInCatch");
-			AssertRuleSuccess<DoNotThrowInNonCatchClausesTest> ("ThrowCatchThrowNew");
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<DoNotThrowInNonCatchClausesTest> ("ThrowInTry");
+      AssertRuleSuccess<DoNotThrowInNonCatchClausesTest> ("ThrowInCatch");
+      AssertRuleSuccess<DoNotThrowInNonCatchClausesTest> ("ThrowCatchThrowNew");
+    }
 
-		void RethrowInCatch ()
-		{
-			try {
-				Console.WriteLine ();
-			}
-			catch (Exception) {
-				throw; // rethrow in IL which is seen only in catch clauses
-			}
-		}
+    void RethrowInCatch ()
+    {
+      try {
+        Console.WriteLine ();
+      }
+      catch (Exception) {
+        throw; // rethrow in IL which is seen only in catch clauses
+      }
+    }
 
-		[Test]
-		public void Rethrow ()
-		{
-			AssertRuleDoesNotApply<DoNotThrowInNonCatchClausesTest> ("RethrowInCatch");
-		}
+    [Test]
+    public void Rethrow ()
+    {
+      AssertRuleDoesNotApply<DoNotThrowInNonCatchClausesTest> ("RethrowInCatch");
+    }
 
-		void ThrowInFinally ()
-		{
-			try {
-				Console.WriteLine ();
-			}
-			finally {
-				throw new NotImplementedException ("no luck");
-			}
-		}
+    void ThrowInFinally ()
+    {
+      try {
+        Console.WriteLine ();
+      }
+      finally {
+        throw new NotImplementedException ("no luck");
+      }
+    }
 
-		void ThrowInFinallyToo ()
-		{
-			try {
-				throw new NotImplementedException ("no luck");
-			}
-			catch (Exception e) {
-				throw new NotImplementedException ("no more luck", e);
-			}
-			finally {
-				if (GetType ().IsSealed)
-					throw new NotImplementedException ("never any luck");
-				else
-					throw new NotSupportedException ("stop playing cards");
-			}
-		}
+    void ThrowInFinallyToo ()
+    {
+      try {
+        throw new NotImplementedException ("no luck");
+      }
+      catch (Exception e) {
+        throw new NotImplementedException ("no more luck", e);
+      }
+      finally {
+        if (GetType ().IsSealed)
+          throw new NotImplementedException ("never any luck");
+        else
+          throw new NotSupportedException ("stop playing cards");
+      }
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure<DoNotThrowInNonCatchClausesTest> ("ThrowInFinally", 1);
-			AssertRuleFailure<DoNotThrowInNonCatchClausesTest> ("ThrowInFinallyToo", 2);
-		}
-	}
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure<DoNotThrowInNonCatchClausesTest> ("ThrowInFinally", 1);
+      AssertRuleFailure<DoNotThrowInNonCatchClausesTest> ("ThrowInFinallyToo", 2);
+    }
+  }
 }

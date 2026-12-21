@@ -29,8 +29,8 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public interface IPropertyFilter
-	{
-		bool IncludeProperty (Type type, ItemProperty prop, object instance);
-	}
+  public interface IPropertyFilter
+  {
+    bool IncludeProperty (Type type, ItemProperty prop, object instance);
+  }
 }

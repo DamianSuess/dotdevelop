@@ -34,164 +34,164 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Updater
 {
-	public static class UpdateService
-	{
-		static readonly TimeSpan AutoUpdateSpan = TimeSpan.FromDays (1);
+  public static class UpdateService
+  {
+    static readonly TimeSpan AutoUpdateSpan = TimeSpan.FromDays (1);
 
-		static UpdateService ()
-		{
-			NotifyAddinUpdates = true;
-			ScheduleUpdateRun ();
-		}
+    static UpdateService ()
+    {
+      NotifyAddinUpdates = true;
+      ScheduleUpdateRun ();
+    }
 
-		static void ScheduleUpdateRun ()
-		{
-			new Timer (_ => CheckForUpdates (true), null, AutoUpdateSpan, AutoUpdateSpan);
-		}
+    static void ScheduleUpdateRun ()
+    {
+      new Timer (_ => CheckForUpdates (true), null, AutoUpdateSpan, AutoUpdateSpan);
+    }
 
-		public static bool AutoCheckForUpdates {
-			get {
-				return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.CheckForUpdates", true) && Runtime.Preferences.EnableUpdaterForCurrentSession;
-			}
-			set {
-				PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.CheckForUpdates", value);
-			}
-		}
+    public static bool AutoCheckForUpdates {
+      get {
+        return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.CheckForUpdates", true) && Runtime.Preferences.EnableUpdaterForCurrentSession;
+      }
+      set {
+        PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.CheckForUpdates", value);
+      }
+    }
 
-		public static UpdateSpanUnit UpdateSpanUnit {
-			get {
-				return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.UpdateSpanUnit", UpdateSpanUnit.Day);
-			}
-			set {
-				PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.UpdateSpanUnit", value);
-			}
-		}
+    public static UpdateSpanUnit UpdateSpanUnit {
+      get {
+        return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.UpdateSpanUnit", UpdateSpanUnit.Day);
+      }
+      set {
+        PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.UpdateSpanUnit", value);
+      }
+    }
 
-		public static int UpdateSpanValue {
-			get {
-				return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.UpdateSpanValue", 1);
-			}
-			set {
-				PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.UpdateSpanValue", value);
-			}
-		}
+    public static int UpdateSpanValue {
+      get {
+        return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.UpdateSpanValue", 1);
+      }
+      set {
+        PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.UpdateSpanValue", value);
+      }
+    }
 
-		public static UpdateLevel UpdateLevel {
-			get {
-				return UpdateService.UpdateChannel.ToUpdateLevel ();
-			}
-		}
+    public static UpdateLevel UpdateLevel {
+      get {
+        return UpdateService.UpdateChannel.ToUpdateLevel ();
+      }
+    }
 
-		public static UpdateChannel UpdateChannel {
-			get {
-				// Returned Saved Update Level
-				// If empty, use whatever "UpdateLevel" was set to.
-				var updateChannelId = PropertyService.Get<string> ("MonoDevelop.Ide.AddinUpdater.UpdateChannel");
-				if (string.IsNullOrEmpty (updateChannelId))
-					return UpdateChannel.FromUpdateLevel (PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.UpdateLevel", UpdateLevel.Stable));
-				if (UpdateChannel.Stable.Id == updateChannelId)
-					return UpdateChannel.Stable;
-				else if (UpdateChannel.Beta.Id == updateChannelId)
-					return UpdateChannel.Beta;
-				else if (UpdateChannel.Alpha.Id == updateChannelId)
-					return UpdateChannel.Alpha;
-				else if (UpdateChannel.Test.Id == updateChannelId)
-					return UpdateChannel.Test;
-				else
-					return new UpdateChannel (updateChannelId, updateChannelId, "", 0);
-			}
-			set {
-				PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.UpdateChannel", value.Id);
-			}
-		}
+    public static UpdateChannel UpdateChannel {
+      get {
+        // Returned Saved Update Level
+        // If empty, use whatever "UpdateLevel" was set to.
+        var updateChannelId = PropertyService.Get<string> ("MonoDevelop.Ide.AddinUpdater.UpdateChannel");
+        if (string.IsNullOrEmpty (updateChannelId))
+          return UpdateChannel.FromUpdateLevel (PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.UpdateLevel", UpdateLevel.Stable));
+        if (UpdateChannel.Stable.Id == updateChannelId)
+          return UpdateChannel.Stable;
+        else if (UpdateChannel.Beta.Id == updateChannelId)
+          return UpdateChannel.Beta;
+        else if (UpdateChannel.Alpha.Id == updateChannelId)
+          return UpdateChannel.Alpha;
+        else if (UpdateChannel.Test.Id == updateChannelId)
+          return UpdateChannel.Test;
+        else
+          return new UpdateChannel (updateChannelId, updateChannelId, "", 0);
+      }
+      set {
+        PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.UpdateChannel", value.Id);
+      }
+    }
 
-		public static string TestMode {
-			get {
-				string testMode = Environment.GetEnvironmentVariable ("MONODEVELOP_UPDATER_TEST");
-				if (!string.IsNullOrEmpty (testMode))
-					return testMode;
-				else
-					return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.TestMode", "");
-			}
-		}
+    public static string TestMode {
+      get {
+        string testMode = Environment.GetEnvironmentVariable ("MONODEVELOP_UPDATER_TEST");
+        if (!string.IsNullOrEmpty (testMode))
+          return testMode;
+        else
+          return PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.TestMode", "");
+      }
+    }
 
-		public static bool TestModeEnabled {
-			get { return TestMode.Length > 0 && !string.Equals (TestMode, "false", StringComparison.OrdinalIgnoreCase); }
-		}
+    public static bool TestModeEnabled {
+      get { return TestMode.Length > 0 && !string.Equals (TestMode, "false", StringComparison.OrdinalIgnoreCase); }
+    }
 
-		public static bool NotifyAddinUpdates { get; set; }
+    public static bool NotifyAddinUpdates { get; set; }
 
-		internal static void ScheduledCheckForUpdates ()
-		{
-			if (!AutoCheckForUpdates)
-				return;
+    internal static void ScheduledCheckForUpdates ()
+    {
+      if (!AutoCheckForUpdates)
+        return;
 
-			DateTime lastUpdate = PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.LastCheck", DateTime.MinValue);
+      DateTime lastUpdate = PropertyService.Get ("MonoDevelop.Ide.AddinUpdater.LastCheck", DateTime.MinValue);
 
-			bool check = false;
-			if (UpdateSpanUnit == UpdateSpanUnit.Hour) {
-				lastUpdate = lastUpdate.Date;
-				check = (DateTime.Now - lastUpdate).TotalHours >= UpdateSpanValue;
-			} else if (UpdateSpanUnit == UpdateSpanUnit.Day) {
-				lastUpdate = lastUpdate.Date;
-				check = (DateTime.Now - lastUpdate).TotalDays >= UpdateSpanValue;
-			} else {
-				lastUpdate = new DateTime (lastUpdate.Year, lastUpdate.Month, 1, 0, 0, 0);
-				check = DateTime.Now >= lastUpdate.AddMonths (UpdateSpanValue);
-			}
+      bool check = false;
+      if (UpdateSpanUnit == UpdateSpanUnit.Hour) {
+        lastUpdate = lastUpdate.Date;
+        check = (DateTime.Now - lastUpdate).TotalHours >= UpdateSpanValue;
+      } else if (UpdateSpanUnit == UpdateSpanUnit.Day) {
+        lastUpdate = lastUpdate.Date;
+        check = (DateTime.Now - lastUpdate).TotalDays >= UpdateSpanValue;
+      } else {
+        lastUpdate = new DateTime (lastUpdate.Year, lastUpdate.Month, 1, 0, 0, 0);
+        check = DateTime.Now >= lastUpdate.AddMonths (UpdateSpanValue);
+      }
 
-			if (check)
-				CheckForUpdates (true);
-		}
+      if (check)
+        CheckForUpdates (true);
+    }
 
-		public static void CheckForUpdates ()
-		{
-			CheckForUpdates (false);
-		}
+    public static void CheckForUpdates ()
+    {
+      CheckForUpdates (false);
+    }
 
-		static async void CheckForUpdates (bool automatic)
-		{
-			if (automatic && !AutoCheckForUpdates)
-				return;
+    static async void CheckForUpdates (bool automatic)
+    {
+      if (automatic && !AutoCheckForUpdates)
+        return;
 
-			PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.LastCheck", DateTime.Now);
-			PropertyService.SaveProperties ();
-			var handlers = AddinManager.GetExtensionObjects ("/MonoDevelop/Ide/Updater/UpdateHandlers");
+      PropertyService.Set ("MonoDevelop.Ide.AddinUpdater.LastCheck", DateTime.Now);
+      PropertyService.SaveProperties ();
+      var handlers = AddinManager.GetExtensionObjects ("/MonoDevelop/Ide/Updater/UpdateHandlers");
 
-			ProgressMonitor mon = IdeApp.Workbench.ProgressMonitors.GetBackgroundProgressMonitor ("Looking for updates", "md-updates");
+      ProgressMonitor mon = IdeApp.Workbench.ProgressMonitors.GetBackgroundProgressMonitor ("Looking for updates", "md-updates");
 
-			await CheckUpdates (mon, handlers, automatic);
-		}
+      await CheckUpdates (mon, handlers, automatic);
+    }
 
-		static async Task CheckUpdates (ProgressMonitor monitor, object[] handlers, bool automatic)
-		{
-			using (monitor) {
-				// The handler to use is the last one declared in the extension point
-				if (handlers.Length == 0) {
-					if (!automatic)
-						MessageService.ShowError (GettextCatalog.GetString ("No update service is installed."));
-					return;
-				}
-				try {
-					IUpdateHandler uh = (IUpdateHandler) handlers [handlers.Length - 1];
-					await uh.CheckUpdates (monitor, automatic);
-					if (!automatic && monitor.HasErrors) {
-						var error = monitor.Errors [0];
-						MessageService.ShowError (GettextCatalog.GetString ("Could not check for updates"), error.Message, error.Exception);
-					}
-				} catch (Exception ex) {
-					LoggingService.LogError ("Updates check failed for handler of type '" + handlers [handlers.Length - 1].GetType () + "'", ex);
-					if (!automatic)
-						MessageService.ShowError (GettextCatalog.GetString ("Could not check for updates."), ex);
-				}
-			}
-		}
-	}
+    static async Task CheckUpdates (ProgressMonitor monitor, object[] handlers, bool automatic)
+    {
+      using (monitor) {
+        // The handler to use is the last one declared in the extension point
+        if (handlers.Length == 0) {
+          if (!automatic)
+            MessageService.ShowError (GettextCatalog.GetString ("No update service is installed."));
+          return;
+        }
+        try {
+          IUpdateHandler uh = (IUpdateHandler) handlers [handlers.Length - 1];
+          await uh.CheckUpdates (monitor, automatic);
+          if (!automatic && monitor.HasErrors) {
+            var error = monitor.Errors [0];
+            MessageService.ShowError (GettextCatalog.GetString ("Could not check for updates"), error.Message, error.Exception);
+          }
+        } catch (Exception ex) {
+          LoggingService.LogError ("Updates check failed for handler of type '" + handlers [handlers.Length - 1].GetType () + "'", ex);
+          if (!automatic)
+            MessageService.ShowError (GettextCatalog.GetString ("Could not check for updates."), ex);
+        }
+      }
+    }
+  }
 
-	public enum UpdateSpanUnit
-	{
-		Hour,
-		Day,
-		Month
-	}
+  public enum UpdateSpanUnit
+  {
+    Hour,
+    Day,
+    Month
+  }
 }

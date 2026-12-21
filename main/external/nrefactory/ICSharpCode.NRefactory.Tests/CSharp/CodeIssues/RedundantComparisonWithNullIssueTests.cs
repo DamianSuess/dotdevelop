@@ -30,29 +30,29 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantComparisonWithNullIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"using System;class Test {public void test(){int a = 0;if(a is int && a != null){a = 1;}}}";
+  [TestFixture]
+  public class RedundantComparisonWithNullIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"using System;class Test {public void test(){int a = 0;if(a is int && a != null){a = 1;}}}";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			
-			CheckFix(context, issues, @"using System;class Test {public void test(){int a = 0;
+      
+      CheckFix(context, issues, @"using System;class Test {public void test(){int a = 0;
 		if (a is int) {
 			a = 1;
 		}}}");
-		}
+    }
 
-		[Test]
-		public void TestResharperDisable()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisable()
+    {
+      var input = @"using System;
 class Test {
 	public void test(){
 	int a = 0;
@@ -62,31 +62,31 @@ class Test {
 	//Resharper restore RedundantComparisonWithNull
 	}	
 	}";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"using System;class Test {public void test(){int a = 0;while(a != null && a is int){a = 1;}}}";
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"using System;class Test {public void test(){int a = 0;while(a != null && a is int){a = 1;}}}";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			CheckFix(context, issues, @"using System;class Test {public void test(){int a = 0;
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      CheckFix(context, issues, @"using System;class Test {public void test(){int a = 0;
 		while (a is int) {
 			a = 1;
 		}}}");
-		}
+    }
 
-		[Test]
-		public void TestCaseWithFullParens()
-		{
-			var input = 
-				@"using System;
+    [Test]
+    public void TestCaseWithFullParens()
+    {
+      var input = 
+        @"using System;
 class TestClass
 {
 	public void Test(object o)
@@ -96,10 +96,10 @@ class TestClass
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			CheckFix(context, issues, @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      CheckFix(context, issues, @"using System;
 class TestClass
 {
 	public void Test(object o)
@@ -108,7 +108,7 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
         [Test]
         public void TestDisable()
@@ -131,12 +131,12 @@ class TestClass
         }
 
 
-		[Ignore("Extended version")]
-		[Test]
-		public void TestNegatedCase()
-		{
-			var input = 
-				@"using System;
+    [Ignore("Extended version")]
+    [Test]
+    public void TestNegatedCase()
+    {
+      var input = 
+        @"using System;
 class TestClass
 {
 	public void Test(object o)
@@ -146,10 +146,10 @@ class TestClass
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			CheckFix(context, issues, @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantComparisonWithNullIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      CheckFix(context, issues, @"using System;
 class TestClass
 {
 	public void Test(object o)
@@ -158,6 +158,6 @@ class TestClass
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }

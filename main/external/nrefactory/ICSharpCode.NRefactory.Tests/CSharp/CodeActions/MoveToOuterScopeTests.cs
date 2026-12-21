@@ -28,17 +28,17 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class MoveToOuterScopeTests : ContextActionTestBase
-	{
-		void TestStatements (string input, string output) 
-		{
-			Test<MoveToOuterScopeAction>(@"
+  [TestFixture]
+  public class MoveToOuterScopeTests : ContextActionTestBase
+  {
+    void TestStatements (string input, string output) 
+    {
+      Test<MoveToOuterScopeAction>(@"
 class A
 {
 	void F()
 	{"
-	 + input + 
+   + input + 
 @"	}
 }", @"
 class A
@@ -48,12 +48,12 @@ class A
      + output + 
 @"	}
 }");
-		}
+    }
 
-		[Test]
-		public void SimpleCase()
-		{
-			TestStatements(@"
+    [Test]
+    public void SimpleCase()
+    {
+      TestStatements(@"
 	while (true) {
 		int $i = 2;
 	}
@@ -62,12 +62,12 @@ class A
 	while (true) {
 	}
 ");
-		}
-		
-		[Test]
-		public void IgnoresDeclarationsDirectlyInABody()
-		{
-			TestWrongContext<MoveToOuterScopeAction>(@"
+    }
+    
+    [Test]
+    public void IgnoresDeclarationsDirectlyInABody()
+    {
+      TestWrongContext<MoveToOuterScopeAction>(@"
 class A
 {
 	void F()
@@ -75,12 +75,12 @@ class A
 		int $i = 2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void MovesOnlyTheCurrentVariableInitialization()
-		{
-			TestStatements(@"
+    [Test]
+    public void MovesOnlyTheCurrentVariableInitialization()
+    {
+      TestStatements(@"
 	while (true) {
 		int $i = 2, j = 3;
 	}
@@ -90,12 +90,12 @@ class A
 			int j = 3;
 	}
 ");
-		}
-		
-		[Test]
-		public void MovesAllInitializersWhenOnType()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void MovesAllInitializersWhenOnType()
+    {
+      TestStatements(@"
 	while (true) {
 		i$nt i = 2, j = 3;
 	}
@@ -104,12 +104,12 @@ class A
 	while (true) {
 	}
 ");
-		}
-		
-		[Test]
-		public void OnlyMovesDeclarationWhenInitializerDependsOnOtherStatements()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void OnlyMovesDeclarationWhenInitializerDependsOnOtherStatements()
+    {
+      TestStatements(@"
 	while (true) {
 		int i = 2;
 		int $j = i;
@@ -121,12 +121,12 @@ class A
 		j = i;
 	}
 ");
-		}
-		
-		[Test]
-		public void HandlesLambdaDelegate()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void HandlesLambdaDelegate()
+    {
+      TestStatements(@"
 	var action = new Action<int>(i => {
 		int $j = 2;
 	});
@@ -135,12 +135,12 @@ class A
 	var action = new Action<int>(i => {
 	});
 ");
-		}
-		
-		[Test]
-		public void IgnoresDeclarationDirectlyInConstructorBody()
-		{
-			TestWrongContext<MoveToOuterScopeAction>(@"
+    }
+    
+    [Test]
+    public void IgnoresDeclarationDirectlyInConstructorBody()
+    {
+      TestWrongContext<MoveToOuterScopeAction>(@"
 class A
 {
 	public A()
@@ -148,7 +148,7 @@ class A
 		int $i = 2;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

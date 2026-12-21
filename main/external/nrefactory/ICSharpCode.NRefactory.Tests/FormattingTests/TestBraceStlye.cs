@@ -31,17 +31,17 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture()]
-	public class TestBraceStyle : TestBase
-	{
-		[Test]
-		public void TestNamespaceBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.NamespaceBraceStyle = BraceStyle.EndOfLine;
-			policy.ClassBraceStyle = BraceStyle.DoNotChange;
-			
-			var adapter = Test (policy, @"namespace A
+  [TestFixture()]
+  public class TestBraceStyle : TestBase
+  {
+    [Test]
+    public void TestNamespaceBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.NamespaceBraceStyle = BraceStyle.EndOfLine;
+      policy.ClassBraceStyle = BraceStyle.DoNotChange;
+      
+      var adapter = Test (policy, @"namespace A
 {
 namespace B {
 	class Test {}
@@ -52,9 +52,9 @@ namespace B {
 		class Test {}
 	}
 }");
-			
-			policy.NamespaceBraceStyle = BraceStyle.NextLineShifted;
-			Continue (policy, adapter,
+      
+      policy.NamespaceBraceStyle = BraceStyle.NextLineShifted;
+      Continue (policy, adapter,
 @"namespace A
 	{
 	namespace B
@@ -62,16 +62,16 @@ namespace B {
 		class Test {}
 		}
 	}");
-		}
+    }
 
 
-		[Test]
-		public void TestAnonymousMethodBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.AnonymousMethodBraceStyle = BraceStyle.EndOfLine;
+    [Test]
+    public void TestAnonymousMethodBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.AnonymousMethodBraceStyle = BraceStyle.EndOfLine;
 
-			Test (policy,
+      Test (policy,
 @"class Test
 {
 	void Foo ()
@@ -88,67 +88,67 @@ namespace B {
 		};
 	}
 }");
-		}
-		[Test]
-		public void TestClassBraceStlye ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test (policy,
+    }
+    [Test]
+    public void TestClassBraceStlye ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test (policy,
 @"class Test {}",
 @"class Test {
 }");
-		}
+    }
 
-		[Test]
-		public void TestStructBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.StructBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy,
+    [Test]
+    public void TestStructBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.StructBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy,
 @"struct Test {}",
 @"struct Test
 {
 }");
-		}
+    }
 
-		[Test]
-		public void TestInterfaceBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.InterfaceBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy,
+    [Test]
+    public void TestInterfaceBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.InterfaceBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy,
 @"interface Test {}",
 @"interface Test
 {
 }");
-		}
+    }
 
-		[Test]
-		public void TestEnumBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.EnumBraceStyle = BraceStyle.NextLineShifted;
-			
-			Test (policy, @"enum Test {
+    [Test]
+    public void TestEnumBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.EnumBraceStyle = BraceStyle.NextLineShifted;
+      
+      Test (policy, @"enum Test {
 	A
 }",
 @"enum Test
 	{
 	A
 	}");
-		}
+    }
 
-		[Test]
-		public void TestMethodBraceStlye ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.MethodBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestMethodBraceStlye ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.MethodBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy, @"class Test
 {
 	Test MyMethod() {}
 }",
@@ -158,15 +158,15 @@ namespace B {
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConstructorBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.ConstructorBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestConstructorBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.ConstructorBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy, @"class Test
 {
 	Test() {}
 }",
@@ -176,15 +176,15 @@ namespace B {
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDestructorBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.DestructorBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestDestructorBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.DestructorBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy, @"class Test
 {
 	~Test() {}
 }",
@@ -194,15 +194,15 @@ namespace B {
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPropertyBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.PropertyBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestPropertyBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.PropertyBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy, @"class Test
 {
 	Test A {
 		get;
@@ -217,15 +217,15 @@ namespace B {
 		set;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPropertyGetBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.PropertyGetBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestPropertyGetBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.PropertyGetBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy, @"class Test
 {
 	Test A {
 		get {
@@ -244,18 +244,18 @@ namespace B {
 		set;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAllowPropertyGetBlockInline ()
-		{
-			
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.PropertyBraceStyle = BraceStyle.DoNotChange;
-			policy.SimpleGetBlockFormatting = PropertyFormatting.AllowOneLine;
-			policy.SimpleSetBlockFormatting = PropertyFormatting.ForceNewLine;
+    [Test]
+    public void TestAllowPropertyGetBlockInline ()
+    {
+      
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.PropertyBraceStyle = BraceStyle.DoNotChange;
+      policy.SimpleGetBlockFormatting = PropertyFormatting.AllowOneLine;
+      policy.SimpleSetBlockFormatting = PropertyFormatting.ForceNewLine;
 
-			var adapter = Test (policy, @"class Test
+      var adapter = Test (policy, @"class Test
 {
 	Test A {
 		get { return null;}
@@ -271,9 +271,9 @@ namespace B {
 		}
 	}
 }");
-			policy.SimpleGetBlockFormatting = PropertyFormatting.ForceNewLine;
-			policy.SimpleSetBlockFormatting = PropertyFormatting.ForceOneLine;
-			Continue (policy, adapter,
+      policy.SimpleGetBlockFormatting = PropertyFormatting.ForceNewLine;
+      policy.SimpleSetBlockFormatting = PropertyFormatting.ForceOneLine;
+      Continue (policy, adapter,
 @"class Test
 {
 	Test A {
@@ -283,37 +283,37 @@ namespace B {
 		set { ; }
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPropertyForceOneLine ()
-		{
+    [Test]
+    public void TestPropertyForceOneLine ()
+    {
 
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.SimplePropertyFormatting = PropertyFormatting.ForceOneLine;
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.SimplePropertyFormatting = PropertyFormatting.ForceOneLine;
 
-			Test (policy, @"class Test
+      Test (policy, @"class Test
 {
 	Test A {
 		get { return null; }
 		set { ; }
 	}
 }",
-			                    @"class Test
+                          @"class Test
 {
 	Test A { get { return null; } set { ; } }
 }");
-		}
+    }
 
-		[Test]
-		public void TestAllowPropertySetBlockInline ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.PropertyBraceStyle = BraceStyle.DoNotChange;
-			policy.SimpleGetBlockFormatting = PropertyFormatting.ForceNewLine;
-			policy.SimpleSetBlockFormatting = PropertyFormatting.ForceOneLine;
+    [Test]
+    public void TestAllowPropertySetBlockInline ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.PropertyBraceStyle = BraceStyle.DoNotChange;
+      policy.SimpleGetBlockFormatting = PropertyFormatting.ForceNewLine;
+      policy.SimpleSetBlockFormatting = PropertyFormatting.ForceOneLine;
 
-			var adapter = Test (policy, @"class Test
+      var adapter = Test (policy, @"class Test
 {
 	Test A {
 		get { return null; }
@@ -329,9 +329,9 @@ namespace B {
 		set { ; }
 	}
 }");
-			
-			policy.SimpleSetBlockFormatting = PropertyFormatting.ForceNewLine;
-			Continue (policy, adapter,
+      
+      policy.SimpleSetBlockFormatting = PropertyFormatting.ForceNewLine;
+      Continue (policy, adapter,
 @"class Test
 {
 	Test A {
@@ -343,15 +343,15 @@ namespace B {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPropertySetBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.PropertySetBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestPropertySetBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.PropertySetBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy, @"class Test
 {
 	Test A {
 		get;
@@ -370,17 +370,17 @@ namespace B {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEventBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.EventBraceStyle = BraceStyle.NextLine;
-			policy.EventAddBraceStyle = BraceStyle.NextLine;
-			policy.EventRemoveBraceStyle = BraceStyle.NextLine;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestEventBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.EventBraceStyle = BraceStyle.NextLine;
+      policy.EventAddBraceStyle = BraceStyle.NextLine;
+      policy.EventRemoveBraceStyle = BraceStyle.NextLine;
+      
+      Test (policy, @"class Test
 {
 	public event EventHandler Handler {
 		add {
@@ -401,16 +401,16 @@ namespace B {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAllowEventAddBlockInline ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.AllowEventAddBlockInline = true;
-			policy.AllowEventRemoveBlockInline = false;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestAllowEventAddBlockInline ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.AllowEventAddBlockInline = true;
+      policy.AllowEventRemoveBlockInline = false;
+      
+      Test (policy, @"class Test
 {
 	public event EventHandler Handler {
 		add { ; }
@@ -426,16 +426,16 @@ namespace B {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAllowEventRemoveBlockInline ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.AllowEventAddBlockInline = false;
-			policy.AllowEventRemoveBlockInline = true;
-			
-			Test (policy, @"class Test
+    [Test]
+    public void TestAllowEventRemoveBlockInline ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.AllowEventAddBlockInline = false;
+      policy.AllowEventRemoveBlockInline = true;
+      
+      Test (policy, @"class Test
 {
 	public event EventHandler Handler {
 		add { ; }
@@ -451,15 +451,15 @@ namespace B {
 		remove { ; }
 	}
 }");
-		}
+    }
 
-		[Ignore("FixMe")]
-		[Test]
-		public void TestTryCatchWithBannerStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.StatementBraceStyle = BraceStyle.BannerStyle;
-			Test (policy, @"class Test
+    [Ignore("FixMe")]
+    [Test]
+    public void TestTryCatchWithBannerStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.StatementBraceStyle = BraceStyle.BannerStyle;
+      Test (policy, @"class Test
 {
 	void Foo ()
 	{
@@ -480,22 +480,22 @@ namespace B {
 			}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestIndentBlocksInsideExpressions ()
-		{
-			var policy = FormattingOptionsFactory.CreateAllman ();
-			Test (policy,
-				@"class Test
+    [Test]
+    public void TestIndentBlocksInsideExpressions ()
+    {
+      var policy = FormattingOptionsFactory.CreateAllman ();
+      Test (policy,
+        @"class Test
 {
 	void Foo()
 	{
 		FooBar(delegate{Foo();});
 	}
 }",
-				@"class Test
+        @"class Test
 {
 	void Foo()
 	{
@@ -505,17 +505,17 @@ namespace B {
 			});
 	}
 }");
-		}
-	
-		/// <summary>
-		/// Bug 18254 - Allow customization of indentation for anonymous methods
-		/// </summary>
-		[Test]
-		public void TestBug18254 ()
-		{
-			var policy = FormattingOptionsFactory.CreateAllman ();
-			Test (policy,
-				@"class Test
+    }
+  
+    /// <summary>
+    /// Bug 18254 - Allow customization of indentation for anonymous methods
+    /// </summary>
+    [Test]
+    public void TestBug18254 ()
+    {
+      var policy = FormattingOptionsFactory.CreateAllman ();
+      Test (policy,
+        @"class Test
 {
 	void Foo()
 	{
@@ -526,7 +526,7 @@ namespace B {
 
 	}
 }",
-				@"class Test
+        @"class Test
 {
 	void Foo()
 	{
@@ -537,6 +537,6 @@ namespace B {
 
 	}
 }");
-		}
-	}
+    }
+  }
 }

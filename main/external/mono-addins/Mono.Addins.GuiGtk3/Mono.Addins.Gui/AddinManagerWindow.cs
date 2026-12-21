@@ -33,45 +33,45 @@ using System;
 
 namespace Mono.Addins.GuiGtk3
 {
-	public class AddinManagerWindow
-	{
-		private static bool mAllowInstall = true;
-		
-		public static bool AllowInstall
-		{
-			get { return mAllowInstall; }
-			set { mAllowInstall = value; }
-		}
-		
-		private AddinManagerWindow()
-		{
-		}
-		
-		private static AddinManagerDialog Create (Gtk.Window parent)
-		{
-			using (var builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui", null)) {
-				var dlg = new AddinManagerDialog (builder, builder.GetRawOwnedObject ("AddinManagerDialog"));
-				dlg.TransientFor = parent;
-				dlg.AllowInstall = AllowInstall;
-				return dlg;
-			}
-		}
+  public class AddinManagerWindow
+  {
+    private static bool mAllowInstall = true;
+    
+    public static bool AllowInstall
+    {
+      get { return mAllowInstall; }
+      set { mAllowInstall = value; }
+    }
+    
+    private AddinManagerWindow()
+    {
+    }
+    
+    private static AddinManagerDialog Create (Gtk.Window parent)
+    {
+      using (var builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui", null)) {
+        var dlg = new AddinManagerDialog (builder, builder.GetRawOwnedObject ("AddinManagerDialog"));
+        dlg.TransientFor = parent;
+        dlg.AllowInstall = AllowInstall;
+        return dlg;
+      }
+    }
 
-		public static Gtk.Window Show (Gtk.Window parent)
-		{
-			var dlg = Create (parent);
-			dlg.Show ();
-			return dlg;
-		}
+    public static Gtk.Window Show (Gtk.Window parent)
+    {
+      var dlg = Create (parent);
+      dlg.Show ();
+      return dlg;
+    }
 
-		public static void Run (Gtk.Window parent)
-		{
-			var dlg = Create (parent);
-			try {
-				dlg.Run ();
-			} finally {
-				dlg.Destroy ();
-			}
-		}
-	}
+    public static void Run (Gtk.Window parent)
+    {
+      var dlg = Create (parent);
+      try {
+        dlg.Run ();
+      } finally {
+        dlg.Destroy ();
+      }
+    }
+  }
 }

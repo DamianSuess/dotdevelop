@@ -29,22 +29,22 @@ using System.Linq;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class BoolFieldList : ScaffolderField
-	{
-		public BoolFieldList (List<BoolField> options) : base (null, "Options:")
-		{
-			Options = options;
-		}
+  class BoolFieldList : ScaffolderField
+  {
+    public BoolFieldList (List<BoolField> options) : base (null, "Options:")
+    {
+      Options = options;
+    }
 
-		public List<BoolField> Options { get; }
+    public List<BoolField> Options { get; }
 
-		bool IsSelected (BoolField field)
-		{
-			if (!field.IsInverted)
-				return field.Selected;
-			return !field.Selected;
-		}
+    bool IsSelected (BoolField field)
+    {
+      if (!field.IsInverted)
+        return field.Selected;
+      return !field.Selected;
+    }
 
-		public override string SelectedValue => string.Join (" ", Options.Where (IsSelected).Select (o => o.CommandLineName));
-	}
+    public override string SelectedValue => string.Join (" ", Options.Where (IsSelected).Select (o => o.CommandLineName));
+  }
 }

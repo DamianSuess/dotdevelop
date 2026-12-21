@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CanBeReplacedWithTryCastAndCheckForNullIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void SimpleCase()
-		{
-			TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+  [TestFixture]
+  public class CanBeReplacedWithTryCastAndCheckForNullIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void SimpleCase()
+    {
+      TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -49,12 +49,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void ComplexCase()
-		{
-			TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void ComplexCase()
+    {
+      TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public IDisposable Baz (object foo)
@@ -70,12 +70,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void IfElseCase()
-		{
-			TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void IfElseCase()
+    {
+      TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -90,12 +90,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void InvalidIfNoTypeCast()
-		{
-			TestWrongContext<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void InvalidIfNoTypeCast()
+    {
+      TestWrongContext<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -107,12 +107,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void NestedIf()
-		{
-			TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void NestedIf()
+    {
+      TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -126,12 +126,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNegatedCaseWithReturn()
-		{
-			TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void TestNegatedCaseWithReturn()
+    {
+      TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -143,12 +143,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNegatedCaseWithBreak()
-		{
-			TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void TestNegatedCaseWithBreak()
+    {
+      TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -162,12 +162,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCaseWithContinue()
-		{
-			TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void TestCaseWithContinue()
+    {
+      TestIssue<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -184,13 +184,13 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -204,12 +204,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvaludValueType()
-		{
-			TestWrongContext<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
+    [Test]
+    public void TestInvaludValueType()
+    {
+      TestWrongContext<CanBeReplacedWithTryCastAndCheckForNullIssue>(@"
 class Bar
 {
 	public int Baz (object foo)
@@ -222,7 +222,7 @@ class Bar
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

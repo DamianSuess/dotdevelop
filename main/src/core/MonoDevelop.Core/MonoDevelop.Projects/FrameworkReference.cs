@@ -26,24 +26,24 @@
 
 namespace MonoDevelop.Projects
 {
-	/// <summary>
-	/// FrameworkReference is a set of known framework assemblies that are versioned
-	/// with the project's TargetFramework. Introduced with .NET Core 3.0
-	/// https://github.com/dotnet/designs/pull/50
-	/// </summary>
-	[ExportProjectItemType ("FrameworkReference")]
-	public class FrameworkReference : ProjectItem
-	{
-		public FrameworkReference ()
-		{
-		}
+  /// <summary>
+  /// FrameworkReference is a set of known framework assemblies that are versioned
+  /// with the project's TargetFramework. Introduced with .NET Core 3.0
+  /// https://github.com/dotnet/designs/pull/50
+  /// </summary>
+  [ExportProjectItemType ("FrameworkReference")]
+  public class FrameworkReference : ProjectItem
+  {
+    public FrameworkReference ()
+    {
+    }
 
-		internal FrameworkReference (string include, IReadOnlyPropertySet metadata)
-		{
-			Include = include;
-			TargetingPackVersion = metadata.GetValue ("TargetingPackVersion");
-		}
+    internal FrameworkReference (string include, IReadOnlyPropertySet metadata)
+    {
+      Include = include;
+      TargetingPackVersion = metadata.GetValue ("TargetingPackVersion");
+    }
 
-		public string TargetingPackVersion { get; }
-	}
+    public string TargetingPackVersion { get; }
+  }
 }

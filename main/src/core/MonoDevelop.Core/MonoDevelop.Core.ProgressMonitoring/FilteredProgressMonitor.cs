@@ -30,18 +30,18 @@ using System;
 
 namespace MonoDevelop.Core.ProgressMonitoring
 {
-	// This class can be used to filter some of the progress information that
-	// the operation being monitorized provides.
-	public class FilteredProgressMonitor: AggregatedProgressMonitor
-	{
-		public FilteredProgressMonitor (ProgressMonitor targetMonitor)
-			: this (targetMonitor, MonitorAction.WriteLog | MonitorAction.ReportError | MonitorAction.ReportWarning | MonitorAction.ReportSuccess | MonitorAction.Cancel | MonitorAction.FollowerCancel)
-		{
-		}
-		
-		public FilteredProgressMonitor (ProgressMonitor targetMonitor, MonitorAction actionMask)
-		{
-			AddFollowerMonitor (targetMonitor, actionMask);
-		}
-	}
+  // This class can be used to filter some of the progress information that
+  // the operation being monitorized provides.
+  public class FilteredProgressMonitor: AggregatedProgressMonitor
+  {
+    public FilteredProgressMonitor (ProgressMonitor targetMonitor)
+      : this (targetMonitor, MonitorAction.WriteLog | MonitorAction.ReportError | MonitorAction.ReportWarning | MonitorAction.ReportSuccess | MonitorAction.Cancel | MonitorAction.FollowerCancel)
+    {
+    }
+    
+    public FilteredProgressMonitor (ProgressMonitor targetMonitor, MonitorAction actionMask)
+    {
+      AddFollowerMonitor (targetMonitor, actionMask);
+    }
+  }
 }

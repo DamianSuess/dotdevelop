@@ -30,30 +30,30 @@ using System;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertToInitializerTests : ContextActionTestBase
-	{
-		// TODO: Remove this when the formatter handles object and collection initializers
-		// This tests the expected code vs the actual code based on their ASTs instead of the text they produce.
-		public new void Test<T>(string input, string output, int action = 0, bool expectErrors = false)
-			where T : CodeActionProvider, new ()
-		{
-			string result = RunContextAction(new T(), HomogenizeEol(input), action, expectErrors);
+  [TestFixture]
+  public class ConvertToInitializerTests : ContextActionTestBase
+  {
+    // TODO: Remove this when the formatter handles object and collection initializers
+    // This tests the expected code vs the actual code based on their ASTs instead of the text they produce.
+    public new void Test<T>(string input, string output, int action = 0, bool expectErrors = false)
+      where T : CodeActionProvider, new ()
+    {
+      string result = RunContextAction(new T(), HomogenizeEol(input), action, expectErrors);
 
-			var expectedContext = TestRefactoringContext.Create(output, expectErrors);
-			var actualContext = TestRefactoringContext.Create(result, expectErrors);
+      var expectedContext = TestRefactoringContext.Create(output, expectErrors);
+      var actualContext = TestRefactoringContext.Create(result, expectErrors);
 
-			bool passed = expectedContext.RootNode.IsMatch(actualContext.RootNode);
-			if (!passed) {
-				Console.WriteLine("-----------Expected:");
-				Console.WriteLine(output);
-				Console.WriteLine("-----------Got:");
-				Console.WriteLine(result);
-			}
-			Assert.IsTrue(passed, "The generated code and the expected code was not syntactically identical. See output for details.");
-		}
+      bool passed = expectedContext.RootNode.IsMatch(actualContext.RootNode);
+      if (!passed) {
+        Console.WriteLine("-----------Expected:");
+        Console.WriteLine(output);
+        Console.WriteLine("-----------Got:");
+        Console.WriteLine(result);
+      }
+      Assert.IsTrue(passed, "The generated code and the expected code was not syntactically identical. See output for details.");
+    }
 
-		string baseText = @"
+    string baseText = @"
 class TestClass
 {
 	public string Property { get; set; }
@@ -63,11 +63,11 @@ class TestClass
 	void F ()
 	{
 		";
-		
-		[Test]
-		public void SimpleObject()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    
+    [Test]
+    public void SimpleObject()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 	}
@@ -77,12 +77,12 @@ class TestClass
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void SimpleCollection()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void SimpleCollection()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var collection = new System.Collections.Generic.List$<string> ();
 		collection.Add(""string1"");
 		collection.Add(""string2"");
@@ -94,12 +94,12 @@ class TestClass
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void MultiElementCollection()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void MultiElementCollection()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var tc0 = new TestClass();
 		var collection = new System.Collections.Generic.Dictionary$<string, TestClass> ();
 		var tc1 = new TestClass();
@@ -119,12 +119,12 @@ class TestClass
 		collection.Add(""string0"", tc0);
 	}
 }");
-		}
-		
-		[Test]
-		public void CollectionOfObjects()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void CollectionOfObjects()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var collection = new System.Collections.Generic.List$<string> ();
 		var item = new TestClass ();
 		item.Property = ""Value1"";
@@ -149,12 +149,12 @@ class TestClass
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void UnknownTargetForAdd()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void UnknownTargetForAdd()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var collection = new System.Collections.Generic.List<string> ();
 		var item $= new TestClass ();
 		item.Property = ""Value1"";
@@ -168,12 +168,12 @@ class TestClass
 		collection.Add(item);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ObjectContainingCollections()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void ObjectContainingCollections()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value1"";
 		var collection = new System.Collections.Generic.List<TestClass>();
@@ -197,12 +197,12 @@ class TestClass
 	
 	public System.Collections.Generic.IList<TestClass> Children;
 }");
-		}
+    }
 
-		[Test]
-		public void SplitAssignmentAndInitialization()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void SplitAssignmentAndInitialization()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		TestClass variable;
 		variable = new Test$Class ();
 		variable.Property = ""Value"";
@@ -214,12 +214,12 @@ class TestClass
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void MemberAssignment()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void MemberAssignment()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		Nested = new Test$Class ();
 		Nested.Property = ""Value"";
 	}
@@ -229,12 +229,12 @@ class TestClass
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void MultipleMemberAssignments()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void MultipleMemberAssignments()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		Nested = new Test$Class ();
 		Nested = new TestClass ();
 		Nested.Property = ""Value"";
@@ -245,12 +245,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void NonCreatingInitialization()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void NonCreatingInitialization()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Nested.Nested.Property = ""Value"";
 	}
@@ -264,12 +264,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresLinesPreceedingInitialization()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void IgnoresLinesPreceedingInitialization()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		System.Console.WriteLine(""One"");
 		for(;;) {
 			System.Console.WriteLine(""Two"");
@@ -289,12 +289,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void NestedObject()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void NestedObject()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 		variable.Nested = new TestClass();
@@ -314,12 +314,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void NestedObjectWithSkippedLevel()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void NestedObjectWithSkippedLevel()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 		variable.Nested.Nested = new TestClass();
@@ -336,12 +336,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void KeepsOriginalInitializer()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void KeepsOriginalInitializer()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class () {
 			Property = ""Value""
 		};
@@ -354,13 +354,13 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		[Ignore("The pattern matching comparison does not find differences in comments. UnIgnore this when the regular test method is used again.")]
-		public void MovesComments()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    [Ignore("The pattern matching comparison does not find differences in comments. UnIgnore this when the regular test method is used again.")]
+    public void MovesComments()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class () {
 			Property = ""Value""
 		};
@@ -377,12 +377,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void StopsAtArbitraryStatement()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void StopsAtArbitraryStatement()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 		variable.Nested = new TestClass();
@@ -398,12 +398,12 @@ class TestClass
 		variable.Nested.Property = ""NestedValue"";
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void StopsAtVariableDependentStatement()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void StopsAtVariableDependentStatement()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 		variable.Nested = new TestClass();
@@ -417,12 +417,12 @@ class TestClass
 		variable.Nested.Property = variable.ToString();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void StopsAtVariableDependentCreationStatement()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void StopsAtVariableDependentCreationStatement()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 		var nested = new TestClass(variable);
@@ -436,12 +436,12 @@ class TestClass
 		variable.Nested = nested;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesIrrelevantAccessesAtTheEnd()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void HandlesIrrelevantAccessesAtTheEnd()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var tc = new TestClass();
 		tc.Property = ""1"";
 		var tc$2 = new TestClass();
@@ -462,12 +462,12 @@ class TestClass
 		tc.Nested = tc2;
 	}
 }");
-		}
-		
-		[Test]
-		public void HandlesAssignmentWhereRightExpressionIsNotVisited()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void HandlesAssignmentWhereRightExpressionIsNotVisited()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var tc = new TestClass();
 		tc.Property = ""1"";
 		var tc$2 = new TestClass();
@@ -485,12 +485,12 @@ class TestClass
 		tc.Nested = tc2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesAssignmentToExistingVariable()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void HandlesAssignmentToExistingVariable()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 		variable = new TestClass();
@@ -502,12 +502,12 @@ class TestClass
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void HandlesAssignmentToFinalVariable()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void HandlesAssignmentToFinalVariable()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var _variable = new Test$Class ();
 		_variable.Property = ""Value"";
 		var variable = _variable;
@@ -518,12 +518,12 @@ class TestClass
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void FinalVariableAssignmentOfOtherInitializer()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void FinalVariableAssignmentOfOtherInitializer()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var tc $= new TestClass ();
 		tc.Property = ""Value"";
 		var _variable = new TestClass ();
@@ -537,12 +537,12 @@ class TestClass
 		var variable = _variable;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void StopsAtMemberDependentStatement()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void StopsAtMemberDependentStatement()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		Nested = new Test$Class ();
 		Nested.Nested = new TestClass();
 		Nested.Property = ""Value"";
@@ -558,12 +558,12 @@ class TestClass
 		Nested.Nested.Nested = new TestClass();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void KeepsStatementsWhichAreNotAdded()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    [Test]
+    public void KeepsStatementsWhichAreNotAdded()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var collection = new System.Collections.Generic.List$<string> ();
 		var item = new TestClass ();
 		item.Property = ""Value1"";
@@ -592,12 +592,12 @@ class TestClass
 		item = new TestClass();
 	}
 }");
-		}
-		
-		[Test]
-		public void StopsAtUnresolvableAssignmentTarget()
-		{
-			Test<ConvertToInitializerAction>(baseText + @"
+    }
+    
+    [Test]
+    public void StopsAtUnresolvableAssignmentTarget()
+    {
+      Test<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		variable.Property = ""Value"";
 		Variable.Nested = new TestClass();
@@ -609,23 +609,23 @@ class TestClass
 		Variable.Nested = new TestClass();
 	}
 }"
-			                                 );
-		}
-		
-		[Test]
-		public void NoActionForSingleStepInitializers()
-		{
-			TestWrongContext<ConvertToInitializerAction>(baseText + @"
+                                       );
+    }
+    
+    [Test]
+    public void NoActionForSingleStepInitializers()
+    {
+      TestWrongContext<ConvertToInitializerAction>(baseText + @"
 		var variable = new Test$Class ();
 		var s = string.Empty;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresNonCreation()
-		{
-			TestWrongContext<ConvertToInitializerAction>(@"
+    [Test]
+    public void IgnoresNonCreation()
+    {
+      TestWrongContext<ConvertToInitializerAction>(@"
 class TestClass
 {
 	void F()
@@ -634,12 +634,12 @@ class TestClass
 		var variable = new TestClass();
 	}
 }");
-		}
-		
-		[Test]
-		public void IgnoresSingleCreation()
-		{
-			TestWrongContext<ConvertToInitializerAction>(@"
+    }
+    
+    [Test]
+    public void IgnoresSingleCreation()
+    {
+      TestWrongContext<ConvertToInitializerAction>(@"
 class TestClass
 {
 	void F()
@@ -647,12 +647,12 @@ class TestClass
 		var variable = new $TestClass();
 	}
 }");
-		}
-		
-		[Test]
-		public void DoesNotCrashOnDeclarationInitializedToVariable()
-		{
-			TestWrongContext<ConvertToInitializerAction>(@"
+    }
+    
+    [Test]
+    public void DoesNotCrashOnDeclarationInitializedToVariable()
+    {
+      TestWrongContext<ConvertToInitializerAction>(@"
 class TestClass
 {
 	void F()
@@ -663,12 +663,12 @@ class TestClass
 		s = """";
 	}
 }");
-		}
-		
-		[Test]
-		public void DoesNotCrashOnVariableDeclarationWithoutInitializer()
-		{
-			TestWrongContext<ConvertToInitializerAction>(@"
+    }
+    
+    [Test]
+    public void DoesNotCrashOnVariableDeclarationWithoutInitializer()
+    {
+      TestWrongContext<ConvertToInitializerAction>(@"
 class TestClass
 {
 	void F()
@@ -677,12 +677,12 @@ class TestClass
 		TestClass s2;
 	}
 }");
-		}
-		
-		[Test]
-		public void DoesNotCrashOnDelegateAssignment()
-		{
-			TestWrongContext<ConvertToInitializerAction>(@"
+    }
+    
+    [Test]
+    public void DoesNotCrashOnDelegateAssignment()
+    {
+      TestWrongContext<ConvertToInitializerAction>(@"
 using System;
 using System.Collections.Generic;
 class TestClass {
@@ -697,8 +697,8 @@ class CheckBox : Control {
 	public EventHandler CheckedChanged;
 }
 ");
-			
-		}
-	}
+      
+    }
+  }
 }
 

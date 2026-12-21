@@ -33,90 +33,90 @@ using MonoDevelop.Refactoring;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	static class GotoBaseDeclarationHandler
-	{
-		public static string GetDescription (ISymbol symbol)
-		{
-			if (symbol == null)
-				throw new ArgumentNullException (nameof(symbol));
-			switch (symbol.Kind) {
-			case SymbolKind.NamedType:
-				return GettextCatalog.GetString ("Go to _Base Type");
-			case SymbolKind.Property:
-				var property = (IPropertySymbol)symbol;
-				return property.OverriddenProperty != null ? GettextCatalog.GetString ("Go to _Base Property") : GettextCatalog.GetString ("Go to _Interface Property");
-			case SymbolKind.Event:
-				var evt = (IEventSymbol)symbol;
-				return evt.OverriddenEvent != null ? GettextCatalog.GetString ("Go to _Base Event") : GettextCatalog.GetString ("Go to _Interface Event");
-			case SymbolKind.Method:
-				var method = (IMethodSymbol)symbol;
-				return method.OverriddenMethod != null ? GettextCatalog.GetString ("Go to _Base Method") : GettextCatalog.GetString ("Go to _Interface Method");
-			}
-			return GettextCatalog.GetString ("Go to _Base Symbol");
-		}
+  static class GotoBaseDeclarationHandler
+  {
+    public static string GetDescription (ISymbol symbol)
+    {
+      if (symbol == null)
+        throw new ArgumentNullException (nameof(symbol));
+      switch (symbol.Kind) {
+      case SymbolKind.NamedType:
+        return GettextCatalog.GetString ("Go to _Base Type");
+      case SymbolKind.Property:
+        var property = (IPropertySymbol)symbol;
+        return property.OverriddenProperty != null ? GettextCatalog.GetString ("Go to _Base Property") : GettextCatalog.GetString ("Go to _Interface Property");
+      case SymbolKind.Event:
+        var evt = (IEventSymbol)symbol;
+        return evt.OverriddenEvent != null ? GettextCatalog.GetString ("Go to _Base Event") : GettextCatalog.GetString ("Go to _Interface Event");
+      case SymbolKind.Method:
+        var method = (IMethodSymbol)symbol;
+        return method.OverriddenMethod != null ? GettextCatalog.GetString ("Go to _Base Method") : GettextCatalog.GetString ("Go to _Interface Method");
+      }
+      return GettextCatalog.GetString ("Go to _Base Symbol");
+    }
 
-		public static bool CanGotoBase (ISymbol symbol)
-		{
-			if (symbol == null)
-				return false;
-			switch (symbol.Kind) {
-			case SymbolKind.NamedType:
-				return true;
-			case SymbolKind.Property:
-				var property = (IPropertySymbol)symbol;
-				return property.OverriddenProperty != null || property.ExplicitInterfaceImplementations.Length > 0;
-			case SymbolKind.Event:
-				var evt = (IEventSymbol)symbol;
-				return evt.OverriddenEvent != null || evt.ExplicitInterfaceImplementations.Length > 0;
-			case SymbolKind.Method:
-				var method = (IMethodSymbol)symbol;
-				return method.OverriddenMethod != null || method.ExplicitInterfaceImplementations.Length > 0;
-			}
-			return false;
-		}
+    public static bool CanGotoBase (ISymbol symbol)
+    {
+      if (symbol == null)
+        return false;
+      switch (symbol.Kind) {
+      case SymbolKind.NamedType:
+        return true;
+      case SymbolKind.Property:
+        var property = (IPropertySymbol)symbol;
+        return property.OverriddenProperty != null || property.ExplicitInterfaceImplementations.Length > 0;
+      case SymbolKind.Event:
+        var evt = (IEventSymbol)symbol;
+        return evt.OverriddenEvent != null || evt.ExplicitInterfaceImplementations.Length > 0;
+      case SymbolKind.Method:
+        var method = (IMethodSymbol)symbol;
+        return method.OverriddenMethod != null || method.ExplicitInterfaceImplementations.Length > 0;
+      }
+      return false;
+    }
 
-		public static async Task GotoBase (MonoDevelop.Ide.Gui.Document doc, ISymbol symbol)
-		{
-			if (doc == null)
-				throw new ArgumentNullException (nameof(doc));
-			if (symbol == null)
-				throw new ArgumentNullException (nameof(symbol));
+    public static async Task GotoBase (MonoDevelop.Ide.Gui.Document doc, ISymbol symbol)
+    {
+      if (doc == null)
+        throw new ArgumentNullException (nameof(doc));
+      if (symbol == null)
+        throw new ArgumentNullException (nameof(symbol));
 
-			var metadata = Navigation.Counters.CreateNavigateToMetadata ("Base");
-			using (var timer = Navigation.Counters.NavigateTo.BeginTiming (metadata)) {
-				await GotoBaseInternal (doc, symbol);
-				metadata.SetResult (true);
-			}
-		}
+      var metadata = Navigation.Counters.CreateNavigateToMetadata ("Base");
+      using (var timer = Navigation.Counters.NavigateTo.BeginTiming (metadata)) {
+        await GotoBaseInternal (doc, symbol);
+        metadata.SetResult (true);
+      }
+    }
 
-		static Task GotoBaseInternal (MonoDevelop.Ide.Gui.Document doc, ISymbol symbol)
-		{
-			switch (symbol.Kind) {
-			case SymbolKind.NamedType:
-				return RefactoringService.RoslynJumpToDeclaration (((ITypeSymbol)symbol).BaseType, doc.Owner);
-			case SymbolKind.Property:
-				var property = (IPropertySymbol)symbol;
-				if (property.OverriddenProperty != null)
-					return RefactoringService.RoslynJumpToDeclaration (property.OverriddenProperty, doc.Owner);
-				else
-					return RefactoringService.RoslynJumpToDeclaration (property.ExplicitInterfaceImplementations.First (), doc.Owner);
-			case SymbolKind.Event:
-				var evt = (IEventSymbol)symbol;
-				if (evt.OverriddenEvent != null)
-					return RefactoringService.RoslynJumpToDeclaration (evt.OverriddenEvent, doc.Owner);
-				else
-					return RefactoringService.RoslynJumpToDeclaration (evt.ExplicitInterfaceImplementations.First (), doc.Owner);
-			case SymbolKind.Method:
-				var method = (IMethodSymbol)symbol;
-				if (method.OverriddenMethod != null)
-					return RefactoringService.RoslynJumpToDeclaration (method.OverriddenMethod, doc.Owner);
-				else
-					return RefactoringService.RoslynJumpToDeclaration (method.ExplicitInterfaceImplementations.First (), doc.Owner);
-			default:
-				// CanGotoBase should prevent this from happening.
-				throw new ArgumentException (string.Format ("Invalid symbol.Kind {0}", symbol.Kind));
-			}
-		}
-	}
+    static Task GotoBaseInternal (MonoDevelop.Ide.Gui.Document doc, ISymbol symbol)
+    {
+      switch (symbol.Kind) {
+      case SymbolKind.NamedType:
+        return RefactoringService.RoslynJumpToDeclaration (((ITypeSymbol)symbol).BaseType, doc.Owner);
+      case SymbolKind.Property:
+        var property = (IPropertySymbol)symbol;
+        if (property.OverriddenProperty != null)
+          return RefactoringService.RoslynJumpToDeclaration (property.OverriddenProperty, doc.Owner);
+        else
+          return RefactoringService.RoslynJumpToDeclaration (property.ExplicitInterfaceImplementations.First (), doc.Owner);
+      case SymbolKind.Event:
+        var evt = (IEventSymbol)symbol;
+        if (evt.OverriddenEvent != null)
+          return RefactoringService.RoslynJumpToDeclaration (evt.OverriddenEvent, doc.Owner);
+        else
+          return RefactoringService.RoslynJumpToDeclaration (evt.ExplicitInterfaceImplementations.First (), doc.Owner);
+      case SymbolKind.Method:
+        var method = (IMethodSymbol)symbol;
+        if (method.OverriddenMethod != null)
+          return RefactoringService.RoslynJumpToDeclaration (method.OverriddenMethod, doc.Owner);
+        else
+          return RefactoringService.RoslynJumpToDeclaration (method.ExplicitInterfaceImplementations.First (), doc.Owner);
+      default:
+        // CanGotoBase should prevent this from happening.
+        throw new ArgumentException (string.Format ("Invalid symbol.Kind {0}", symbol.Kind));
+      }
+    }
+  }
 }
 

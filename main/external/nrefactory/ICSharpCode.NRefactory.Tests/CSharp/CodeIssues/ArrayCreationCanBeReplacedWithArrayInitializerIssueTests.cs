@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ArrayCreationCanBeReplacedWithArrayInitializerIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestVariableDeclaration()
-		{
-			var input = @"
+  [TestFixture]
+  public class ArrayCreationCanBeReplacedWithArrayInitializerIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestVariableDeclaration()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -42,7 +42,7 @@ class TestClass
 		int[] foo = new int[] {1, 2, 3};
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -50,29 +50,29 @@ class TestClass
 		int[] foo = {1, 2, 3};
 	}
 }";
-			Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 1, output);
-		}
+      Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestFieldDeclaration()
-		{
-			var input = @"
+    [Test]
+    public void TestFieldDeclaration()
+    {
+      var input = @"
 class TestClass
 {
 	public int[] filed = new [] {1,2,3};
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	public int[] filed = {1,2,3};
 }";
-			Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 1, output);
-		}
+      Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestNoProblem1()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem1()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -80,13 +80,13 @@ class TestClass
 		var foo = new[] {1, 2, 3};
 	}
 }";
-			Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 0);
-		}
+      Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNoProblem2()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem2()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -94,13 +94,13 @@ class TestClass
 		var foo = new int[] {1, 2, 3};
 	}
 }";
-			Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 0);
-		}
+      Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNoProblem3()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem3()
+    {
+      var input = @"
 class TestClass
 {
 	Void Foo(int[] a)
@@ -110,7 +110,7 @@ class TestClass
 		Foo(new int[]{1,2,3});
 	}
 }";
-			Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 0);
-		}
-	}
+      Test<ArrayCreationCanBeReplacedWithArrayInitializerIssue>(input, 0);
+    }
+  }
 }

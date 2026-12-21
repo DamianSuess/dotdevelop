@@ -28,19 +28,19 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	public class DotNetExecutionHandler: IExecutionHandler
-	{
-		public bool CanExecute (ExecutionCommand command)
-		{
-			return command is DotNetExecutionCommand;
-		}
-		
-		public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
-		{
-			DotNetExecutionCommand cmd = (DotNetExecutionCommand) command;
-			if (cmd.TargetRuntime == null)
-				cmd.TargetRuntime = Runtime.SystemAssemblyService.DefaultRuntime;
-			return cmd.TargetRuntime.GetExecutionHandler ().Execute (cmd, console);
-		}
-	}
+  public class DotNetExecutionHandler: IExecutionHandler
+  {
+    public bool CanExecute (ExecutionCommand command)
+    {
+      return command is DotNetExecutionCommand;
+    }
+    
+    public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
+    {
+      DotNetExecutionCommand cmd = (DotNetExecutionCommand) command;
+      if (cmd.TargetRuntime == null)
+        cmd.TargetRuntime = Runtime.SystemAssemblyService.DefaultRuntime;
+      return cmd.TargetRuntime.GetExecutionHandler ().Execute (cmd, console);
+    }
+  }
 }

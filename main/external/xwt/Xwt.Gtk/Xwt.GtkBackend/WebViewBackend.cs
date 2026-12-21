@@ -30,160 +30,160 @@ using Xwt.GtkBackend.WebKit;
 
 namespace Xwt.GtkBackend
 {
-	public class WebViewBackend : WidgetBackend, IWebViewBackend
-	{
-		WebKit.WebView view;
+  public class WebViewBackend : WidgetBackend, IWebViewBackend
+  {
+    WebKit.WebView view;
 
-		public WebViewBackend ()
-		{
-		}
+    public WebViewBackend ()
+    {
+    }
 
-		public override void Initialize()
-		{
-			NeedsEventBox = false;
-			base.Initialize ();
+    public override void Initialize()
+    {
+      NeedsEventBox = false;
+      base.Initialize ();
 
-			view = new WebKit.WebView ();
-			view.ContextMenu += HandleContextMenuRequest;
-			Widget = view;
-			Widget.Show ();
-		}
+      view = new WebKit.WebView ();
+      view.ContextMenu += HandleContextMenuRequest;
+      Widget = view;
+      Widget.Show ();
+    }
 
-		public string Url {
-			get { return view.Uri; }
-			set {
-				view.LoadUri (value);
-			}
-		}
+    public string Url {
+      get { return view.Uri; }
+      set {
+        view.LoadUri (value);
+      }
+    }
 
-		public string Title {
-			get {
-				return view.Title;
-			}
-		}
+    public string Title {
+      get {
+        return view.Title;
+      }
+    }
 
-		public double LoadProgress {
-			get {
-				return view.LoadProgress;
-			}
-		}
+    public double LoadProgress {
+      get {
+        return view.LoadProgress;
+      }
+    }
 
-		public bool CanGoBack {
-			get {
-				return view.CanGoBack ();
-			}
-		}
+    public bool CanGoBack {
+      get {
+        return view.CanGoBack ();
+      }
+    }
 
-		public bool CanGoForward {
-			get {
-				return view.CanGoForward ();
-			}
-		}
+    public bool CanGoForward {
+      get {
+        return view.CanGoForward ();
+      }
+    }
 
-		public bool ContextMenuEnabled { get; set; }
+    public bool ContextMenuEnabled { get; set; }
 
-		public bool DrawsBackground {
-			get {
-				return !view.Transparent;
-			}
-			set {
-				view.Transparent = !value;
-			}
-		}
+    public bool DrawsBackground {
+      get {
+        return !view.Transparent;
+      }
+      set {
+        view.Transparent = !value;
+      }
+    }
 
-		public bool ScrollBarsEnabled {
-			get {
-				return view.SelfScrolling;
-			}
-			set {
-				view.SelfScrolling = value;
-			}
-		}
+    public bool ScrollBarsEnabled {
+      get {
+        return view.SelfScrolling;
+      }
+      set {
+        view.SelfScrolling = value;
+      }
+    }
 
-		public string CustomCss { get; set; }
+    public string CustomCss { get; set; }
 
-		public void GoBack ()
-		{
-			view.GoBack ();
-		}
+    public void GoBack ()
+    {
+      view.GoBack ();
+    }
 
-		public void GoForward ()
-		{
-			view.GoForward ();
-		}
+    public void GoForward ()
+    {
+      view.GoForward ();
+    }
 
-		public void Reload ()
-		{
-			view.Reload ();
-		}
+    public void Reload ()
+    {
+      view.Reload ();
+    }
 
-		public void StopLoading ()
-		{
-			view.StopLoading ();
-		}
+    public void StopLoading ()
+    {
+      view.StopLoading ();
+    }
 
-		public void LoadHtml (string content, string base_uri)
-		{
-			view.LoadHtmlString (content, base_uri);
-		}
+    public void LoadHtml (string content, string base_uri)
+    {
+      view.LoadHtmlString (content, base_uri);
+    }
 
-		protected new IWebViewEventSink EventSink {
-			get { return (IWebViewEventSink)base.EventSink; }
-		}
+    protected new IWebViewEventSink EventSink {
+      get { return (IWebViewEventSink)base.EventSink; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is WebViewEvent) {
-				switch ((WebViewEvent)eventId) {
-					case WebViewEvent.NavigateToUrl: view.NavigationRequested += HandleNavigationRequested; break;
-					case WebViewEvent.Loading: view.LoadStarted += HandleLoadStarted; break;
-					case WebViewEvent.Loaded: view.LoadFinished += HandleLoadFinished; break;
-					case WebViewEvent.TitleChanged: view.TitleChanged += HandleTitleChanged; break;
-				}
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is WebViewEvent) {
+        switch ((WebViewEvent)eventId) {
+          case WebViewEvent.NavigateToUrl: view.NavigationRequested += HandleNavigationRequested; break;
+          case WebViewEvent.Loading: view.LoadStarted += HandleLoadStarted; break;
+          case WebViewEvent.Loaded: view.LoadFinished += HandleLoadFinished; break;
+          case WebViewEvent.TitleChanged: view.TitleChanged += HandleTitleChanged; break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is WebViewEvent) {
-				switch ((WebViewEvent)eventId) {
-					case WebViewEvent.NavigateToUrl: view.NavigationRequested -= HandleNavigationRequested; break;
-					case WebViewEvent.Loading: view.LoadStarted -= HandleLoadStarted; break;
-					case WebViewEvent.Loaded: view.LoadFinished -= HandleLoadFinished; break;
-					case WebViewEvent.TitleChanged: view.TitleChanged -= HandleTitleChanged; break;
-				}
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is WebViewEvent) {
+        switch ((WebViewEvent)eventId) {
+          case WebViewEvent.NavigateToUrl: view.NavigationRequested -= HandleNavigationRequested; break;
+          case WebViewEvent.Loading: view.LoadStarted -= HandleLoadStarted; break;
+          case WebViewEvent.Loaded: view.LoadFinished -= HandleLoadFinished; break;
+          case WebViewEvent.TitleChanged: view.TitleChanged -= HandleTitleChanged; break;
+        }
+      }
+    }
 
-		void HandleNavigationRequested (object sender, WebKit.NavigationRequestedArgs e)
-		{
-			ApplicationContext.InvokeUserCode (delegate {
-				if (EventSink.OnNavigateToUrl (e.Request.Uri))
-					e.RetVal = NavigationResponse.Ignore;
-			});
-		}
+    void HandleNavigationRequested (object sender, WebKit.NavigationRequestedArgs e)
+    {
+      ApplicationContext.InvokeUserCode (delegate {
+        if (EventSink.OnNavigateToUrl (e.Request.Uri))
+          e.RetVal = NavigationResponse.Ignore;
+      });
+    }
 
-		void HandleLoadStarted (object o, EventArgs args)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnLoading);
-		}
+    void HandleLoadStarted (object o, EventArgs args)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnLoading);
+    }
 
-		void HandleLoadFinished (object o, EventArgs args)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnLoaded);
-		}
+    void HandleLoadFinished (object o, EventArgs args)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnLoaded);
+    }
 
-		void HandleTitleChanged (object sender, WebKit.TitleChangedArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnTitleChanged);
-		}
+    void HandleTitleChanged (object sender, WebKit.TitleChangedArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnTitleChanged);
+    }
 
-		void HandleContextMenuRequest (object sender, ContextMenuArgs e)
-		{
-			e.RetVal = !ContextMenuEnabled;
-		}
-	}
+    void HandleContextMenuRequest (object sender, ContextMenuArgs e)
+    {
+      e.RetVal = !ContextMenuEnabled;
+    }
+  }
 }
 

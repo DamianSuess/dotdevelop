@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class SimplifyIfFlowTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test()
-		{
-			Test<SimplifyIfFlowAction>(
+  [TestFixture]
+  public class SimplifyIfFlowTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test()
+    {
+      Test<SimplifyIfFlowAction>(
 @"class TestClass
 {
 	void Test ()
@@ -53,7 +53,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Case1 ();
 	}
 }"
-			);
-		}
-	}
+      );
+    }
+  }
 }

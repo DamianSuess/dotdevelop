@@ -29,59 +29,59 @@ using System.Linq;
 
 namespace MDBuildTasks
 {
-	public class CollectExtensionContent : Task
-	{
-		[Required]
-		public ITaskItem[] ExtensionContent { get; set; }
+  public class CollectExtensionContent : Task
+  {
+    [Required]
+    public ITaskItem[] ExtensionContent { get; set; }
 
-		[Output]
-		public ITaskItem[] ExtensionContentWithLinkMetadata { get; set; }
+    [Output]
+    public ITaskItem[] ExtensionContentWithLinkMetadata { get; set; }
 
-		public override bool Execute ()
-		{
-			var items = new List<ITaskItem> ();
+    public override bool Execute ()
+    {
+      var items = new List<ITaskItem> ();
 
-			foreach (var file in ExtensionContent) {
-				string path = file.GetMetadata ("FullPath");
-				var link = GetLinkPath (file, path);
-				var item = new TaskItem (path);
-				item.SetMetadata ("Link", link);
-				items.Add (item);
-			}
+      foreach (var file in ExtensionContent) {
+        string path = file.GetMetadata ("FullPath");
+        var link = GetLinkPath (file, path);
+        var item = new TaskItem (path);
+        item.SetMetadata ("Link", link);
+        items.Add (item);
+      }
 
-			ExtensionContentWithLinkMetadata = items.ToArray ();
+      ExtensionContentWithLinkMetadata = items.ToArray ();
 
-			return true;
-		}
+      return true;
+    }
 
-		static string GetLinkPath (ITaskItem file, string path)
-		{
-			string link = file.GetMetadata ("Link");
-			if (!string.IsNullOrEmpty (link)) {
-				return link;
-			}
+    static string GetLinkPath (ITaskItem file, string path)
+    {
+      string link = file.GetMetadata ("Link");
+      if (!string.IsNullOrEmpty (link)) {
+        return link;
+      }
 
-			string projectDir;
-			var definingProject = file.GetMetadata ("DefiningProjectFullPath");
-			if (!string.IsNullOrEmpty (definingProject)) {
-				projectDir = Path.GetDirectoryName (definingProject);
-			} else {
-				projectDir = Environment.CurrentDirectory;
-			}
+      string projectDir;
+      var definingProject = file.GetMetadata ("DefiningProjectFullPath");
+      if (!string.IsNullOrEmpty (definingProject)) {
+        projectDir = Path.GetDirectoryName (definingProject);
+      } else {
+        projectDir = Environment.CurrentDirectory;
+      }
 
-			projectDir = Path.GetFullPath (projectDir);
-			if (projectDir[projectDir.Length - 1] != Path.DirectorySeparatorChar) {
-				projectDir += Path.DirectorySeparatorChar;
-			}
+      projectDir = Path.GetFullPath (projectDir);
+      if (projectDir[projectDir.Length - 1] != Path.DirectorySeparatorChar) {
+        projectDir += Path.DirectorySeparatorChar;
+      }
 
-			if (path.StartsWith (projectDir, StringComparison.Ordinal)) {
-				link = path.Substring (projectDir.Length);
-			} else {
-				link = Path.GetFileName (path);
-			}
+      if (path.StartsWith (projectDir, StringComparison.Ordinal)) {
+        link = path.Substring (projectDir.Length);
+      } else {
+        link = Path.GetFileName (path);
+      }
 
-			return link;
-		}
-	}
+      return link;
+    }
+  }
 }
 

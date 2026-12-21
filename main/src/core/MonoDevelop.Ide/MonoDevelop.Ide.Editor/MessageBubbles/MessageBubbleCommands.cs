@@ -27,53 +27,53 @@ using System;
 using MonoDevelop.Ide;
 using MonoDevelop.Components.Commands;
 using MonoDevelop.Core;
-	
+  
 namespace MonoDevelop.Ide.Editor
 {
-	enum MessageBubbleCommands
-	{
-		Toggle,
-		HideIssues,
-		ToggleIssues
-	}
-	
-	class HideIssuesHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			base.Update (info);
-			info.Checked = IdeApp.Preferences.DefaultHideMessageBubbles;
-		}
-		
-		protected override void Run (object data)
-		{
-			IdeApp.Preferences.DefaultHideMessageBubbles.Value = !IdeApp.Preferences.DefaultHideMessageBubbles.Value;
-		}
-	}
-	
-	class ToggleIssuesHandler : CommandHandler 
-	{
-		protected override void Run (object data)
-		{
-			Action action = data as Action;
-			if (action != null)
-				action ();
-		}
-		
-		protected override void Update (CommandArrayInfo ainfo)
-		{
-			CommandInfo info = ainfo.Add (GettextCatalog.GetString ("E_rrors"), new Action (delegate {
-				IdeApp.Preferences.ShowMessageBubbles.Value = ShowMessageBubbles.ForErrors;
-				IdeApp.Preferences.DefaultHideMessageBubbles.Value = false;
-			}));
-			info.Checked = !IdeApp.Preferences.DefaultHideMessageBubbles && IdeApp.Preferences.ShowMessageBubbles.Value == ShowMessageBubbles.ForErrors;
+  enum MessageBubbleCommands
+  {
+    Toggle,
+    HideIssues,
+    ToggleIssues
+  }
+  
+  class HideIssuesHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      base.Update (info);
+      info.Checked = IdeApp.Preferences.DefaultHideMessageBubbles;
+    }
+    
+    protected override void Run (object data)
+    {
+      IdeApp.Preferences.DefaultHideMessageBubbles.Value = !IdeApp.Preferences.DefaultHideMessageBubbles.Value;
+    }
+  }
+  
+  class ToggleIssuesHandler : CommandHandler 
+  {
+    protected override void Run (object data)
+    {
+      Action action = data as Action;
+      if (action != null)
+        action ();
+    }
+    
+    protected override void Update (CommandArrayInfo ainfo)
+    {
+      CommandInfo info = ainfo.Add (GettextCatalog.GetString ("E_rrors"), new Action (delegate {
+        IdeApp.Preferences.ShowMessageBubbles.Value = ShowMessageBubbles.ForErrors;
+        IdeApp.Preferences.DefaultHideMessageBubbles.Value = false;
+      }));
+      info.Checked = !IdeApp.Preferences.DefaultHideMessageBubbles && IdeApp.Preferences.ShowMessageBubbles.Value == ShowMessageBubbles.ForErrors;
 
-			info = ainfo.Add (GettextCatalog.GetString ("_Errors and Warnings"), new Action (delegate {
-				IdeApp.Preferences.ShowMessageBubbles.Value = ShowMessageBubbles.ForErrorsAndWarnings;
-				IdeApp.Preferences.DefaultHideMessageBubbles.Value = false;
-			}));
-			info.Checked = !IdeApp.Preferences.DefaultHideMessageBubbles && IdeApp.Preferences.ShowMessageBubbles == ShowMessageBubbles.ForErrorsAndWarnings;
-		}
-	}
+      info = ainfo.Add (GettextCatalog.GetString ("_Errors and Warnings"), new Action (delegate {
+        IdeApp.Preferences.ShowMessageBubbles.Value = ShowMessageBubbles.ForErrorsAndWarnings;
+        IdeApp.Preferences.DefaultHideMessageBubbles.Value = false;
+      }));
+      info.Checked = !IdeApp.Preferences.DefaultHideMessageBubbles && IdeApp.Preferences.ShowMessageBubbles == ShowMessageBubbles.ForErrorsAndWarnings;
+    }
+  }
 }
 

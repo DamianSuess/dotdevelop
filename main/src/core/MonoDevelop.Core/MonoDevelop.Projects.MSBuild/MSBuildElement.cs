@@ -26,44 +26,44 @@
 using System;
 namespace MonoDevelop.Projects.MSBuild
 {
-	public abstract class MSBuildElement: MSBuildObject
-	{
-		string condition;
+  public abstract class MSBuildElement: MSBuildObject
+  {
+    string condition;
 
-		static readonly string [] knownAttributes = { "Label", "Condition" };
+    static readonly string [] knownAttributes = { "Label", "Condition" };
 
-		internal override string [] GetKnownAttributes ()
-		{
-			return knownAttributes;
-		}
+    internal override string [] GetKnownAttributes ()
+    {
+      return knownAttributes;
+    }
 
-		internal override void ReadAttribute (string name, string value)
-		{
-			switch (name) {
-				case "Label": Label = value; break;
-				case "Condition": Condition = value; break;
-			}
-		}
+    internal override void ReadAttribute (string name, string value)
+    {
+      switch (name) {
+        case "Label": Label = value; break;
+        case "Condition": Condition = value; break;
+      }
+    }
 
-		internal override string WriteAttribute (string name)
-		{
-			switch (name) {
-				case "Label": return Label != null && Label.Length > 0 ? Label : null;
-				case "Condition": return Condition.Length > 0 ? Condition : null;
-			}
-			return null;
-		}
+    internal override string WriteAttribute (string name)
+    {
+      switch (name) {
+        case "Label": return Label != null && Label.Length > 0 ? Label : null;
+        case "Condition": return Condition.Length > 0 ? Condition : null;
+      }
+      return null;
+    }
 
-		public string Label { get; set; }
+    public string Label { get; set; }
 
-		public string Condition {
-			get {
-				return condition ?? "";
-			}
-			set {
-				condition = value;
-			}
-		}
-	}
+    public string Condition {
+      get {
+        return condition ?? "";
+      }
+      set {
+        condition = value;
+      }
+    }
+  }
 }
 

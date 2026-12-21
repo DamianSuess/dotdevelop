@@ -25,13 +25,13 @@ using Microsoft.VisualStudio.Text.Editor.Expansion;
 
 namespace MonoDevelop.TextEditor
 {
-	[Export]
-	class CocoaTextViewImports : TextViewImports
-	{
-		[Import]
-		public ICocoaTextEditorFactoryService TextEditorFactoryService { get; set; }
+  [Export]
+  class CocoaTextViewImports : TextViewImports
+  {
+    [Import]
+    public ICocoaTextEditorFactoryService TextEditorFactoryService { get; set; }
 
-		[Import]
-		public IExpansionManager ExpansionManager { get; set; }
-	}
+    [Import]
+    public IExpansionManager ExpansionManager { get; set; }
+  }
 }

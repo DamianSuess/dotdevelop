@@ -28,27 +28,27 @@ using System.Linq;
 
 namespace MonoDevelop.MacIntegration.MainToolbar
 {
-	public class NSFocusButton: NSButton
-	{
-		/*
-		public override void KeyDown (NSEvent theEvent)
-		{
-			var key = theEvent.Characters.FirstOrDefault ();
-			var nextKeyView = GetNextFocusable (NextKeyView);
-			if (nextKeyView != null && key == '\t') {
-				Window.MakeFirstResponder (nextKeyView);
-				return;
-			}
-			base.KeyDown (theEvent);
-		}
+  public class NSFocusButton: NSButton
+  {
+    /*
+    public override void KeyDown (NSEvent theEvent)
+    {
+      var key = theEvent.Characters.FirstOrDefault ();
+      var nextKeyView = GetNextFocusable (NextKeyView);
+      if (nextKeyView != null && key == '\t') {
+        Window.MakeFirstResponder (nextKeyView);
+        return;
+      }
+      base.KeyDown (theEvent);
+    }
 
-		NSView GetNextFocusable(NSView view)
-		{
-			if (view == null || view is NSFocusButton || view is NSSearchField || view is NSPathControl)
-				return view;
-			
-			return GetNextFocusable (view.NextKeyView);
-		}
-		*/
-	}
+    NSView GetNextFocusable(NSView view)
+    {
+      if (view == null || view is NSFocusButton || view is NSSearchField || view is NSPathControl)
+        return view;
+      
+      return GetNextFocusable (view.NextKeyView);
+    }
+    */
+  }
 }

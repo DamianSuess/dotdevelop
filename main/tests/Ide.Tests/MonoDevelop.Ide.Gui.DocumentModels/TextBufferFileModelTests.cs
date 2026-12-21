@@ -32,38 +32,38 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.Gui.DocumentModels
 {
-	public class TextBufferFileModelTests: TextFileModelTests
-	{
-		public override DocumentModel CreateModel ()
-		{
-			return new TextBufferFileModel ();
-		}
+  public class TextBufferFileModelTests: TextFileModelTests
+  {
+    public override DocumentModel CreateModel ()
+    {
+      return new TextBufferFileModel ();
+    }
 
-		[Test]
-		public void CreateNewTextBufferFile ()
-		{
-			using (var model = new TextBufferFileModel ()) {
-				model.CreateNew ("foo.cs", null);
-				Assert.AreEqual ("CSharp", model.TextBuffer.ContentType.TypeName);
-			}
-			using (var model = new TextBufferFileModel ()) {
-				model.CreateNew (null, "text/x-csharp");
-				Assert.AreEqual ("CSharp", model.TextBuffer.ContentType.TypeName);
-			}
-		}
+    [Test]
+    public void CreateNewTextBufferFile ()
+    {
+      using (var model = new TextBufferFileModel ()) {
+        model.CreateNew ("foo.cs", null);
+        Assert.AreEqual ("CSharp", model.TextBuffer.ContentType.TypeName);
+      }
+      using (var model = new TextBufferFileModel ()) {
+        model.CreateNew (null, "text/x-csharp");
+        Assert.AreEqual ("CSharp", model.TextBuffer.ContentType.TypeName);
+      }
+    }
 
-		[Test]
-		public async Task CreateNewTextBufferFileRenameWhenSaving ()
-		{
-			using (var model = new TextBufferFileModel ()) {
-				model.CreateNew ("foo.cs", null);
-				Assert.AreEqual ("CSharp", model.TextBuffer.ContentType.TypeName);
+    [Test]
+    public async Task CreateNewTextBufferFileRenameWhenSaving ()
+    {
+      using (var model = new TextBufferFileModel ()) {
+        model.CreateNew ("foo.cs", null);
+        Assert.AreEqual ("CSharp", model.TextBuffer.ContentType.TypeName);
 
-				var dir = UnitTests.Util.CreateTmpDir ("CreateNewFileRenameWhenSaving");
-				var file = Path.Combine (dir, "bar.txt");
-				await model.SaveAs (file);
-				Assert.AreEqual ("text", model.TextBuffer.ContentType.TypeName);
-			}
-		}
-	}
+        var dir = UnitTests.Util.CreateTmpDir ("CreateNewFileRenameWhenSaving");
+        var file = Path.Combine (dir, "bar.txt");
+        await model.SaveAs (file);
+        Assert.AreEqual ("text", model.TextBuffer.ContentType.TypeName);
+      }
+    }
+  }
 }

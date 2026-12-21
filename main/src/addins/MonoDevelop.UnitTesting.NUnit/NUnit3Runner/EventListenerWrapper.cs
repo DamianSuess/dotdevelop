@@ -35,142 +35,142 @@ using MonoDevelop.UnitTesting.NUnit;
 namespace NUnit3Runner
 {
 
-	class EventListenerWrapper: MarshalByRefObject, ITestEventListener
-	{
-		RemoteProcessServer server;
+  class EventListenerWrapper: MarshalByRefObject, ITestEventListener
+  {
+    RemoteProcessServer server;
 
-		public EventListenerWrapper (RemoteProcessServer server)
-		{
-			this.server = server;
-		}
-		
-		public void SuiteFinished (XmlNode testResult)
-		{
-			var testName = testResult.Attributes["fullname"].Value;
-			server.SendMessage (new SuiteFinishedMessage {
-				Suite = testName,
-				Result = GetLocalTestResult (testResult)
-			});
-		}
+    public EventListenerWrapper (RemoteProcessServer server)
+    {
+      this.server = server;
+    }
+    
+    public void SuiteFinished (XmlNode testResult)
+    {
+      var testName = testResult.Attributes["fullname"].Value;
+      server.SendMessage (new SuiteFinishedMessage {
+        Suite = testName,
+        Result = GetLocalTestResult (testResult)
+      });
+    }
 
-		public void SuiteStarted (XmlNode testResult)
-		{
-			var testName = testResult.Attributes["fullname"].Value;
-			server.SendMessage (new SuiteStartedMessage {
-				Suite = testName
-			});
-		}
-		
-		public void TestFinished (XmlNode testResult)
-		{
-			var testName = testResult.Attributes["fullname"].Value;
-			server.SendMessage (new TestFinishedMessage {
-				TestCase = testName,
-				Result = GetLocalTestResult (testResult)
-			});
-		}
-		
-		public void TestStarted (XmlNode data)
-		{
-			var testName = data.Attributes["fullname"].Value;
-			server.SendMessage (new TestStartedMessage {
-				TestCase = testName
-			});
-		}
-		
-		public override object InitializeLifetimeService ()
-		{
-			return null;
-		}
-		
-		string GetTestName (XmlNode data)
-		{
-			return data.Attributes["fullname"].Value;
-		}
-		
-		public RemoteTestResult GetLocalTestResult (XmlNode t)
-		{
-			var e = (XmlElement)t;
+    public void SuiteStarted (XmlNode testResult)
+    {
+      var testName = testResult.Attributes["fullname"].Value;
+      server.SendMessage (new SuiteStartedMessage {
+        Suite = testName
+      });
+    }
+    
+    public void TestFinished (XmlNode testResult)
+    {
+      var testName = testResult.Attributes["fullname"].Value;
+      server.SendMessage (new TestFinishedMessage {
+        TestCase = testName,
+        Result = GetLocalTestResult (testResult)
+      });
+    }
+    
+    public void TestStarted (XmlNode data)
+    {
+      var testName = data.Attributes["fullname"].Value;
+      server.SendMessage (new TestStartedMessage {
+        TestCase = testName
+      });
+    }
+    
+    public override object InitializeLifetimeService ()
+    {
+      return null;
+    }
+    
+    string GetTestName (XmlNode data)
+    {
+      return data.Attributes["fullname"].Value;
+    }
+    
+    public RemoteTestResult GetLocalTestResult (XmlNode t)
+    {
+      var e = (XmlElement)t;
 
-			RemoteTestResult res = new RemoteTestResult ();
+      RemoteTestResult res = new RemoteTestResult ();
 
-			if (e.LocalName == "test-suite") {
-				int r;
-				if (int.TryParse (e.GetAttribute ("failed"), out r))
-					res.Failures = r;
+      if (e.LocalName == "test-suite") {
+        int r;
+        if (int.TryParse (e.GetAttribute ("failed"), out r))
+          res.Failures = r;
 
-				if (int.TryParse (e.GetAttribute ("skipped"), out r))
-					res.Ignored = r;
+        if (int.TryParse (e.GetAttribute ("skipped"), out r))
+          res.Ignored = r;
 
-				if (int.TryParse (e.GetAttribute ("inconclusive"), out r))
-					res.Inconclusive = r;
+        if (int.TryParse (e.GetAttribute ("inconclusive"), out r))
+          res.Inconclusive = r;
 
-				if (int.TryParse (e.GetAttribute ("passed"), out r))
-					res.Passed = r;
-			
-				res.NotRunnable = 0;
-				res.Errors = 0;
+        if (int.TryParse (e.GetAttribute ("passed"), out r))
+          res.Passed = r;
+      
+        res.NotRunnable = 0;
+        res.Errors = 0;
 
-			} else if (e.LocalName == "test-case") {
-				var runResult = e.GetAttribute ("result");
-				if (runResult == "Passed")
-					res.Passed = 1;
-				else if (runResult == "Failed") {
-					res.Failures = 1;
-					var msg = e.SelectSingleNode ("failure/message");
-					if (msg != null)
-						res.Message = msg.InnerText;
-					var stack = e.SelectSingleNode ("failure/stack-trace");
-					if (stack != null)
-						res.StackTrace = stack.InnerText;
-				}
-				else if (runResult == "Skipped") {
-					res.Skipped = 1;
-					var msg = e.SelectSingleNode ("reason/message");
-					if (msg != null)
-						res.Message = msg.InnerText;
-				} else if (runResult == "Inconclusive") {
-					res.Inconclusive = 1;
-					var msg = e.SelectSingleNode ("reason/message");
-					if (msg != null)
-						res.Message = msg.InnerText;
-				}
-			}
+      } else if (e.LocalName == "test-case") {
+        var runResult = e.GetAttribute ("result");
+        if (runResult == "Passed")
+          res.Passed = 1;
+        else if (runResult == "Failed") {
+          res.Failures = 1;
+          var msg = e.SelectSingleNode ("failure/message");
+          if (msg != null)
+            res.Message = msg.InnerText;
+          var stack = e.SelectSingleNode ("failure/stack-trace");
+          if (stack != null)
+            res.StackTrace = stack.InnerText;
+        }
+        else if (runResult == "Skipped") {
+          res.Skipped = 1;
+          var msg = e.SelectSingleNode ("reason/message");
+          if (msg != null)
+            res.Message = msg.InnerText;
+        } else if (runResult == "Inconclusive") {
+          res.Inconclusive = 1;
+          var msg = e.SelectSingleNode ("reason/message");
+          if (msg != null)
+            res.Message = msg.InnerText;
+        }
+      }
 
-			double d;
-			if (double.TryParse (e.GetAttribute ("duration"), NumberStyles.Any, CultureInfo.InvariantCulture, out d))
-				res.Time = TimeSpan.FromSeconds (d);
+      double d;
+      if (double.TryParse (e.GetAttribute ("duration"), NumberStyles.Any, CultureInfo.InvariantCulture, out d))
+        res.Time = TimeSpan.FromSeconds (d);
 
-			var output = e.SelectSingleNode ("output");
-			if (output != null) {
-				Console.WriteLine (output.InnerText);
-				res.ConsoleOutput = output.InnerText;
-			}
-			
-			return res;
-		}
+      var output = e.SelectSingleNode ("output");
+      if (output != null) {
+        Console.WriteLine (output.InnerText);
+        res.ConsoleOutput = output.InnerText;
+      }
+      
+      return res;
+    }
 
-		public void UnhandledException (Exception exception)
-		{
-		}
+    public void UnhandledException (Exception exception)
+    {
+    }
 
-		void ITestEventListener.OnTestEvent (string report)
-		{
-			var doc = new XmlDocument();
-			doc.LoadXml (report);
+    void ITestEventListener.OnTestEvent (string report)
+    {
+      var doc = new XmlDocument();
+      doc.LoadXml (report);
 
-			var testEvent = doc.FirstChild;
-			switch (testEvent.Name)
-			{
-				case "test-case":
-				TestFinished (testEvent);
-				break;
+      var testEvent = doc.FirstChild;
+      switch (testEvent.Name)
+      {
+        case "test-case":
+        TestFinished (testEvent);
+        break;
 
-				case "test-suite":
-				SuiteFinished (testEvent);
-				break;
-			}
-		}
-	}
-	
+        case "test-suite":
+        SuiteFinished (testEvent);
+        break;
+      }
+    }
+  }
+  
 }

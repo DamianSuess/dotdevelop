@@ -39,20 +39,20 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	interface IListDataProvider
-	{
-		int ItemCount { get; }
-		string GetText (int n);
-		int [] GetHighlightedTextIndices (int n);
-		string GetMarkup (int n);
-		bool HasMarkup (int n);
-		string GetCompletionText (int n);
-		CompletionData GetCompletionData (int n);
-		string GetDescription (int n, bool isSelected);
-		string GetRightSideDescription (int n, bool isSelected);
-		Xwt.Drawing.Image GetIcon (int n);
-		int CompareTo (int n, int m);
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  interface IListDataProvider
+  {
+    int ItemCount { get; }
+    string GetText (int n);
+    int [] GetHighlightedTextIndices (int n);
+    string GetMarkup (int n);
+    bool HasMarkup (int n);
+    string GetCompletionText (int n);
+    CompletionData GetCompletionData (int n);
+    string GetDescription (int n, bool isSelected);
+    string GetRightSideDescription (int n, bool isSelected);
+    Xwt.Drawing.Image GetIcon (int n);
+    int CompareTo (int n, int m);
+  }
 }
 

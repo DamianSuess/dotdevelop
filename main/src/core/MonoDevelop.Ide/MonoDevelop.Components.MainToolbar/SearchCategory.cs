@@ -31,69 +31,69 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	public abstract class SearchCategory : IComparable<SearchCategory>
-	{
-		protected const int FirstCategoryOrder = -100;
-		protected const int HighPriorityResultsOrder = -50;
-		protected const int CommandCategoryOrder = 50;
-		protected const int LoadingCategoryOrder = 100;
-		protected const int SearchPackagesOrder = 149;
-		protected const int SearchInSolutionOrder = 150;
+  public abstract class SearchCategory : IComparable<SearchCategory>
+  {
+    protected const int FirstCategoryOrder = -100;
+    protected const int HighPriorityResultsOrder = -50;
+    protected const int CommandCategoryOrder = 50;
+    protected const int LoadingCategoryOrder = 100;
+    protected const int SearchPackagesOrder = 149;
+    protected const int SearchInSolutionOrder = 150;
 
-		protected int sortOrder;
-		internal int SortOrder => sortOrder;
+    protected int sortOrder;
+    internal int SortOrder => sortOrder;
 
-		internal class DataItemComparer : IComparer<SearchResult>
-		{
-			public int Compare (SearchResult o1, SearchResult o2)
-			{
-				var r = o2.Rank.CompareTo (o1.Rank);
-				if (r == 0)
-					r = o1.SearchResultType.CompareTo (o2.SearchResultType);
-				if (r == 0)
-					return string.CompareOrdinal (o1.MatchedString, o2.MatchedString);
-				return r;
-			}
-		}
+    internal class DataItemComparer : IComparer<SearchResult>
+    {
+      public int Compare (SearchResult o1, SearchResult o2)
+      {
+        var r = o2.Rank.CompareTo (o1.Rank);
+        if (r == 0)
+          r = o1.SearchResultType.CompareTo (o2.SearchResultType);
+        if (r == 0)
+          return string.CompareOrdinal (o1.MatchedString, o2.MatchedString);
+        return r;
+      }
+    }
 
-		protected struct MatchResult
-		{
-			public bool Match;
-			public int Rank;
+    protected struct MatchResult
+    {
+      public bool Match;
+      public int Rank;
 
-			public MatchResult (bool match, int rank)
-			{
-				this.Match = match;
-				this.Rank = rank;
-			}
-		}
+      public MatchResult (bool match, int rank)
+      {
+        this.Match = match;
+        this.Rank = rank;
+      }
+    }
 
-		public string Name  {
-			get;
-			set;
-		}
+    public string Name  {
+      get;
+      set;
+    }
 
-		public abstract string[] Tags {
-			get;
-		}
+    public abstract string[] Tags {
+      get;
+    }
 
-		public SearchCategory (string name)
-		{
-			this.Name = name;
-		}
+    public SearchCategory (string name)
+    {
+      this.Name = name;
+    }
 
-		public abstract bool IsValidTag (string tag);
+    public abstract bool IsValidTag (string tag);
 
-		public abstract Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern pattern, CancellationToken token);
+    public abstract Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern pattern, CancellationToken token);
 
-		public virtual void Initialize (XwtPopup popupWindow)
-		{
-			
-		}
+    public virtual void Initialize (XwtPopup popupWindow)
+    {
+      
+    }
 
-		public int CompareTo (SearchCategory other)
-		{
-			return sortOrder.CompareTo (other.sortOrder);
-		}
-	}
+    public int CompareTo (SearchCategory other)
+    {
+      return sortOrder.CompareTo (other.sortOrder);
+    }
+  }
 }

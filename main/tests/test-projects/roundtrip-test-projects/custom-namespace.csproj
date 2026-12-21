@@ -33,11 +33,11 @@
     <Ext Include="Foo" />
   </ItemGroup>
   <ProjectExtensions>
-  	<Foo>
-  		<b:Bar xmlns:b="test">
-  			<c />
-  			<b:d />
-  		</b:Bar>
-  	</Foo>
+    <Foo>
+      <b:Bar xmlns:b="test">
+        <c />
+        <b:d />
+      </b:Bar>
+    </Foo>
   </ProjectExtensions>
 </Project>

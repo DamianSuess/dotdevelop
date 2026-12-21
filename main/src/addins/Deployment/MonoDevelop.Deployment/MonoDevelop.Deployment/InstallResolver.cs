@@ -36,98 +36,98 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Deployment
 {
-	class InstallResolver: IDirectoryResolver
-	{
-		string appName;
-		
-		public void Install (ProgressMonitor monitor, SolutionFolderItem entry, string appName, string prefix, ConfigurationSelector configuration)
-		{
-			this.appName = appName;
-			
-			using (DeployContext ctx = new DeployContext (this, DeployService.CurrentPlatform, prefix)) {
-				InstallEntry (monitor, ctx, entry, configuration);
-			}
-		}
-		
-		void InstallEntry (ProgressMonitor monitor, DeployContext ctx, SolutionFolderItem entry, ConfigurationSelector configuration)
-		{
-			foreach (DeployFile df in DeployService.GetDeployFiles (ctx, new SolutionFolderItem[] { entry }, configuration)) {
-				string targetPath = df.ResolvedTargetFile;
-				if (targetPath == null) {
-					monitor.ReportWarning ("Could not copy file '" + df.RelativeTargetPath + "': Unknown target directory.");
-					continue;
-				}
-				
-				CopyFile (monitor, df.SourcePath, df.ResolvedTargetFile, df.FileAttributes);
-			}
-			
-			SolutionFolder c = entry as SolutionFolder;
-			if (c != null) {
-				monitor.BeginTask ("Installing solution '" + c.Name + "'", c.Items.Count);
-				foreach (SolutionFolderItem ce in c.Items) {
-					InstallEntry (monitor, ctx, ce, configuration);
-					monitor.Step (1);
-				}
-				monitor.EndTask ();
-			}
-		}
-		
-		void CopyFile (ProgressMonitor monitor, string src, string dest, DeployFileAttributes atts)
-		{
-			dest = FileService.GetFullPath (dest);
-			monitor.Log.WriteLine (GettextCatalog.GetString ("Deploying file {0}.", dest));
-			
-			string targetDir = Path.GetDirectoryName (dest);
-			if (!Directory.Exists (targetDir))
-				Directory.CreateDirectory (targetDir);
-			FileService.CopyFile (src, dest);
-			
-			Mono.Unix.Native.FilePermissions perms = Mono.Unix.Native.FilePermissions.DEFFILEMODE;
-			if ((atts & DeployFileAttributes.Executable) != 0)
-				perms |= Mono.Unix.Native.FilePermissions.S_IXGRP | Mono.Unix.Native.FilePermissions.S_IXUSR | Mono.Unix.Native.FilePermissions.S_IXOTH;
-			if ((atts & DeployFileAttributes.ReadOnly) != 0)
-				perms &= ~(Mono.Unix.Native.FilePermissions.S_IWGRP | Mono.Unix.Native.FilePermissions.S_IWOTH | Mono.Unix.Native.FilePermissions.S_IWUSR);
-			if (perms != Mono.Unix.Native.FilePermissions.DEFFILEMODE)
-				Mono.Unix.Native.Syscall.chmod (dest, perms);
-		}
-		
-		public string GetDirectory (DeployContext ctx, string folderId)
-		{
-			switch (folderId) {
-			case TargetDirectory.ProgramFiles:
-				return Path.Combine (ctx.GetDirectory (TargetDirectory.ProgramFilesRoot), appName);
-			case TargetDirectory.CommonApplicationData:
-				return Path.Combine (ctx.GetDirectory (TargetDirectory.ProgramFilesRoot), appName);
-			}
+  class InstallResolver: IDirectoryResolver
+  {
+    string appName;
+    
+    public void Install (ProgressMonitor monitor, SolutionFolderItem entry, string appName, string prefix, ConfigurationSelector configuration)
+    {
+      this.appName = appName;
+      
+      using (DeployContext ctx = new DeployContext (this, DeployService.CurrentPlatform, prefix)) {
+        InstallEntry (monitor, ctx, entry, configuration);
+      }
+    }
+    
+    void InstallEntry (ProgressMonitor monitor, DeployContext ctx, SolutionFolderItem entry, ConfigurationSelector configuration)
+    {
+      foreach (DeployFile df in DeployService.GetDeployFiles (ctx, new SolutionFolderItem[] { entry }, configuration)) {
+        string targetPath = df.ResolvedTargetFile;
+        if (targetPath == null) {
+          monitor.ReportWarning ("Could not copy file '" + df.RelativeTargetPath + "': Unknown target directory.");
+          continue;
+        }
+        
+        CopyFile (monitor, df.SourcePath, df.ResolvedTargetFile, df.FileAttributes);
+      }
+      
+      SolutionFolder c = entry as SolutionFolder;
+      if (c != null) {
+        monitor.BeginTask ("Installing solution '" + c.Name + "'", c.Items.Count);
+        foreach (SolutionFolderItem ce in c.Items) {
+          InstallEntry (monitor, ctx, ce, configuration);
+          monitor.Step (1);
+        }
+        monitor.EndTask ();
+      }
+    }
+    
+    void CopyFile (ProgressMonitor monitor, string src, string dest, DeployFileAttributes atts)
+    {
+      dest = FileService.GetFullPath (dest);
+      monitor.Log.WriteLine (GettextCatalog.GetString ("Deploying file {0}.", dest));
+      
+      string targetDir = Path.GetDirectoryName (dest);
+      if (!Directory.Exists (targetDir))
+        Directory.CreateDirectory (targetDir);
+      FileService.CopyFile (src, dest);
+      
+      Mono.Unix.Native.FilePermissions perms = Mono.Unix.Native.FilePermissions.DEFFILEMODE;
+      if ((atts & DeployFileAttributes.Executable) != 0)
+        perms |= Mono.Unix.Native.FilePermissions.S_IXGRP | Mono.Unix.Native.FilePermissions.S_IXUSR | Mono.Unix.Native.FilePermissions.S_IXOTH;
+      if ((atts & DeployFileAttributes.ReadOnly) != 0)
+        perms &= ~(Mono.Unix.Native.FilePermissions.S_IWGRP | Mono.Unix.Native.FilePermissions.S_IWOTH | Mono.Unix.Native.FilePermissions.S_IWUSR);
+      if (perms != Mono.Unix.Native.FilePermissions.DEFFILEMODE)
+        Mono.Unix.Native.Syscall.chmod (dest, perms);
+    }
+    
+    public string GetDirectory (DeployContext ctx, string folderId)
+    {
+      switch (folderId) {
+      case TargetDirectory.ProgramFiles:
+        return Path.Combine (ctx.GetDirectory (TargetDirectory.ProgramFilesRoot), appName);
+      case TargetDirectory.CommonApplicationData:
+        return Path.Combine (ctx.GetDirectory (TargetDirectory.ProgramFilesRoot), appName);
+      }
 
-			if (ctx.Platform == "Linux" || ctx.Platform == "Unix") {
-				string prefix = ctx.Prefix;
-				if (prefix == null)
-					prefix = "/usr/local";
-				switch (folderId) {
-				case TargetDirectory.ProgramFilesRoot:
-					return Path.Combine (prefix, "lib");
-				case TargetDirectory.CommonApplicationDataRoot:
-					return Path.Combine (prefix, "share");
-				case TargetDirectory.Binaries:
-					return Path.Combine (prefix, "bin");
-				case TargetDirectory.IncludeRoot:
-					return Path.Combine (prefix, "include");
-				case TargetDirectory.Include:
-					return Path.Combine (ctx.GetDirectory (TargetDirectory.IncludeRoot), appName);
-				}
-			}
-			else if (ctx.Platform == "Windows") {
-				switch (folderId) {
-				case TargetDirectory.ProgramFilesRoot:
-					return Environment.GetFolderPath (Environment.SpecialFolder.ProgramFiles);
-				case TargetDirectory.Binaries:
-					return Path.Combine (ctx.GetDirectory (TargetDirectory.ProgramFilesRoot), appName);
-				case TargetDirectory.CommonApplicationDataRoot:
-					return Environment.GetFolderPath (Environment.SpecialFolder.CommonApplicationData);
-				}
-			}
-			return null;
-		}
-	}
+      if (ctx.Platform == "Linux" || ctx.Platform == "Unix") {
+        string prefix = ctx.Prefix;
+        if (prefix == null)
+          prefix = "/usr/local";
+        switch (folderId) {
+        case TargetDirectory.ProgramFilesRoot:
+          return Path.Combine (prefix, "lib");
+        case TargetDirectory.CommonApplicationDataRoot:
+          return Path.Combine (prefix, "share");
+        case TargetDirectory.Binaries:
+          return Path.Combine (prefix, "bin");
+        case TargetDirectory.IncludeRoot:
+          return Path.Combine (prefix, "include");
+        case TargetDirectory.Include:
+          return Path.Combine (ctx.GetDirectory (TargetDirectory.IncludeRoot), appName);
+        }
+      }
+      else if (ctx.Platform == "Windows") {
+        switch (folderId) {
+        case TargetDirectory.ProgramFilesRoot:
+          return Environment.GetFolderPath (Environment.SpecialFolder.ProgramFiles);
+        case TargetDirectory.Binaries:
+          return Path.Combine (ctx.GetDirectory (TargetDirectory.ProgramFilesRoot), appName);
+        case TargetDirectory.CommonApplicationDataRoot:
+          return Environment.GetFolderPath (Environment.SpecialFolder.CommonApplicationData);
+        }
+      }
+      return null;
+    }
+  }
 }

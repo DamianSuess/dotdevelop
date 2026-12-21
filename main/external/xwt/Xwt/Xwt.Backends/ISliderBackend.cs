@@ -28,32 +28,32 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ISliderBackend : IWidgetBackend
-	{
-		/// <summary>
-		/// Initializes the slider
-		/// </summary>
-		/// <param name='dir'>
-		/// Orientation of the slider
-		/// </param>
-		void Initialize (Orientation dir);
+  public interface ISliderBackend : IWidgetBackend
+  {
+    /// <summary>
+    /// Initializes the slider
+    /// </summary>
+    /// <param name='dir'>
+    /// Orientation of the slider
+    /// </param>
+    void Initialize (Orientation dir);
 
-		double Value { get; set; }
-		double MinimumValue { get; set; }
-		double MaximumValue { get; set; }
-		double StepIncrement { get; set; }
-		bool SnapToTicks { get; set; }
-		double SliderPosition { get; }
-	}
-	
-	public interface ISliderEventSink: IWidgetEventSink
-	{
-		void ValueChanged ();
-	}
-	
-	public enum SliderEvent
-	{
-		ValueChanged
-	}
+    double Value { get; set; }
+    double MinimumValue { get; set; }
+    double MaximumValue { get; set; }
+    double StepIncrement { get; set; }
+    bool SnapToTicks { get; set; }
+    double SliderPosition { get; }
+  }
+  
+  public interface ISliderEventSink: IWidgetEventSink
+  {
+    void ValueChanged ();
+  }
+  
+  public enum SliderEvent
+  {
+    ValueChanged
+  }
 }
 

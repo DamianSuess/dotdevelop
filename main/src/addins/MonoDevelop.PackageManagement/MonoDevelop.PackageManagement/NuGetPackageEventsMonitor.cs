@@ -29,64 +29,64 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class NuGetPackageEventsMonitor : IDisposable
-	{
-		IDotNetProject project;
-		PackageEvents packageEvents;
-		PackageManagementEvents packageManagementEvents;
+  internal class NuGetPackageEventsMonitor : IDisposable
+  {
+    IDotNetProject project;
+    PackageEvents packageEvents;
+    PackageManagementEvents packageManagementEvents;
 
-		public NuGetPackageEventsMonitor (IDotNetProject project)
-			: this (
-				project,
-				PackageManagementServices.PackageManagementEvents)
-		{
-		}
+    public NuGetPackageEventsMonitor (IDotNetProject project)
+      : this (
+        project,
+        PackageManagementServices.PackageManagementEvents)
+    {
+    }
 
-		public NuGetPackageEventsMonitor (
-			IDotNetProject project,
-			IPackageManagementEvents packageManagementEvents)
-			: this (
-				project,
-				new PackageEventsProvider (),
-				packageManagementEvents)
-		{
-		}
+    public NuGetPackageEventsMonitor (
+      IDotNetProject project,
+      IPackageManagementEvents packageManagementEvents)
+      : this (
+        project,
+        new PackageEventsProvider (),
+        packageManagementEvents)
+    {
+    }
 
-		public NuGetPackageEventsMonitor (
-			IDotNetProject project,
-			IPackageEventsProvider provider,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			this.project = project;
-			packageEvents = provider.GetPackageEvents ();
-			this.packageManagementEvents = (PackageManagementEvents)packageManagementEvents;
+    public NuGetPackageEventsMonitor (
+      IDotNetProject project,
+      IPackageEventsProvider provider,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      this.project = project;
+      packageEvents = provider.GetPackageEvents ();
+      this.packageManagementEvents = (PackageManagementEvents)packageManagementEvents;
 
-			packageEvents.PackageReferenceAdded += PackageReferenceAdded;
-			packageEvents.PackageUninstalling += PackageUninstalling;
-			packageEvents.PackageUninstalled += PackageUninstalled;
-		}
+      packageEvents.PackageReferenceAdded += PackageReferenceAdded;
+      packageEvents.PackageUninstalling += PackageUninstalling;
+      packageEvents.PackageUninstalled += PackageUninstalled;
+    }
 
-		public void Dispose ()
-		{
-			packageEvents.PackageReferenceAdded -= PackageReferenceAdded;
-			packageEvents.PackageUninstalling -= PackageUninstalling;
-			packageEvents.PackageUninstalled -= PackageUninstalled;
-		}
+    public void Dispose ()
+    {
+      packageEvents.PackageReferenceAdded -= PackageReferenceAdded;
+      packageEvents.PackageUninstalling -= PackageUninstalling;
+      packageEvents.PackageUninstalled -= PackageUninstalled;
+    }
 
-		void PackageReferenceAdded (object sender, PackageEventArgs e)
-		{
-			packageManagementEvents.OnPackageInstalled (project, e);
-		}
+    void PackageReferenceAdded (object sender, PackageEventArgs e)
+    {
+      packageManagementEvents.OnPackageInstalled (project, e);
+    }
 
-		void PackageUninstalling (object sender, PackageEventArgs e)
-		{
-			packageManagementEvents.OnPackageUninstalling (project, e);
-		}
+    void PackageUninstalling (object sender, PackageEventArgs e)
+    {
+      packageManagementEvents.OnPackageUninstalling (project, e);
+    }
 
-		void PackageUninstalled (object sender, PackageEventArgs e)
-		{
-			packageManagementEvents.OnPackageUninstalled (project, e);
-		}
-	}
+    void PackageUninstalled (object sender, PackageEventArgs e)
+    {
+      packageManagementEvents.OnPackageUninstalled (project, e);
+    }
+  }
 }
 

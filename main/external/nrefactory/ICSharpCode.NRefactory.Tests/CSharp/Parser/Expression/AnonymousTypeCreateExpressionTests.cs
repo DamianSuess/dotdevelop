@@ -21,20 +21,20 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class AnonymousTypeCreateExpressionTests
-	{
-		[Test]
-		public void Simple()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"new { Name = \"Test\", Price, Something.Property }",
-				new AnonymousTypeCreateExpression {
-					Initializers = {
-						new NamedExpression("Name", new PrimitiveExpression("Test")),
-						new IdentifierExpression("Price"),
-						new IdentifierExpression("Something").Member("Property")
-					}});
-		}
-	}
+  [TestFixture]
+  public class AnonymousTypeCreateExpressionTests
+  {
+    [Test]
+    public void Simple()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "new { Name = \"Test\", Price, Something.Property }",
+        new AnonymousTypeCreateExpression {
+          Initializers = {
+            new NamedExpression("Name", new PrimitiveExpression("Test")),
+            new IdentifierExpression("Price"),
+            new IdentifierExpression("Something").Member("Property")
+          }});
+    }
+  }
 }

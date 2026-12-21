@@ -27,16 +27,16 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Replace with OfType<T>().Where()",
-	                  Description = "Replace with call to OfType<T>().Where()",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "ReplaceWithOfType.Where")]
-	public class ReplaceWithOfTypeWhereIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new ReplaceWithOfTypeAnyIssue.GatherVisitor<ReplaceWithOfTypeWhereIssue>(context, "Where");
-		}
-	}
+  [IssueDescription("Replace with OfType<T>().Where()",
+                    Description = "Replace with call to OfType<T>().Where()",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "ReplaceWithOfType.Where")]
+  public class ReplaceWithOfTypeWhereIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new ReplaceWithOfTypeAnyIssue.GatherVisitor<ReplaceWithOfTypeWhereIssue>(context, "Where");
+    }
+  }
 }

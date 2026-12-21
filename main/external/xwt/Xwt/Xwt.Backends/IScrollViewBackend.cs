@@ -27,29 +27,29 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IScrollViewBackend: IWidgetBackend, IChildPlacementHandler, IScrollableWidgetBackend
-	{
-		void SetChild (IWidgetBackend child);
-		
-		bool BorderVisible {
-			get;
-			set;
-		}
-		
-		Rectangle VisibleRect { get; }
-		
-		void SetChildSize (Size size);
-	}
-	
-	public interface IScrollViewEventSink: IWidgetEventSink
-	{
-		void OnVisibleRectChanged ();
-	}
-	
-	
-	public enum ScrollViewEvent
-	{
-		VisibleRectChanged = 1
-	}
+  public interface IScrollViewBackend: IWidgetBackend, IChildPlacementHandler, IScrollableWidgetBackend
+  {
+    void SetChild (IWidgetBackend child);
+    
+    bool BorderVisible {
+      get;
+      set;
+    }
+    
+    Rectangle VisibleRect { get; }
+    
+    void SetChildSize (Size size);
+  }
+  
+  public interface IScrollViewEventSink: IWidgetEventSink
+  {
+    void OnVisibleRectChanged ();
+  }
+  
+  
+  public enum ScrollViewEvent
+  {
+    VisibleRectChanged = 1
+  }
 }
 

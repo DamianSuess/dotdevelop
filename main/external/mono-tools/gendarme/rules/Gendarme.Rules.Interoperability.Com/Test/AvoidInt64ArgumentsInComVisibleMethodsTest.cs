@@ -2,7 +2,7 @@
 // AvoidInt64ArgumentsInComVisibleMethodsTest.cs
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -42,80 +42,80 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Interoperability.Com {
 
-	[TestFixture]
-	public class AvoidInt64ArgumentsInComVisibleMethodsTest : MethodRuleTestFixture<AvoidInt64ArgumentsInComVisibleMethodsRule> {
+  [TestFixture]
+  public class AvoidInt64ArgumentsInComVisibleMethodsTest : MethodRuleTestFixture<AvoidInt64ArgumentsInComVisibleMethodsRule> {
 
-		[ComVisible (true)]
-		public class ComVisibleClass {
+    [ComVisible (true)]
+    public class ComVisibleClass {
 
-			public void BadMethod (string a, long b)
-			{
-				return;
-			}
+      public void BadMethod (string a, long b)
+      {
+        return;
+      }
 
-			public void BadMethodWithTwoBadArgs (long a, string b, long c)
-			{
-				return;
-			}
+      public void BadMethodWithTwoBadArgs (long a, string b, long c)
+      {
+        return;
+      }
 
-			public void GoodMethod (string a, int b)
-			{
-				return;
-			}
+      public void GoodMethod (string a, int b)
+      {
+        return;
+      }
 
-			[ComVisible (false)]
-			public void InvisibleMethod (string a, long b)
-			{
-				return;
-			}
-		}
+      [ComVisible (false)]
+      public void InvisibleMethod (string a, long b)
+      {
+        return;
+      }
+    }
 
-		[ComVisible (false)]
-		public class ComInvisibleClass {
+    [ComVisible (false)]
+    public class ComInvisibleClass {
 
-			public void MethodWithInt64 (string a, long b)
-			{
-			}
+      public void MethodWithInt64 (string a, long b)
+      {
+      }
 
-			public void MethodWithInt32 (string a, int b)
-			{
-			}
-		}
+      public void MethodWithInt32 (string a, int b)
+      {
+      }
+    }
 
-		public class ClassWithoutAttributes {
+    public class ClassWithoutAttributes {
 
-			public void MethodWithInt64 (string a, long b)
-			{
-			}
+      public void MethodWithInt64 (string a, long b)
+      {
+      }
 
-			public void MethodWithInt32 (string a, int b)
-			{
-			}
-		}
+      public void MethodWithInt32 (string a, int b)
+      {
+      }
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<ComVisibleClass> ("InvisibleMethod");
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<ComVisibleClass> ("InvisibleMethod");
 
-			AssertRuleDoesNotApply<ComInvisibleClass> ("MethodWithInt64");
-			AssertRuleDoesNotApply<ComInvisibleClass> ("MethodWithInt32");
+      AssertRuleDoesNotApply<ComInvisibleClass> ("MethodWithInt64");
+      AssertRuleDoesNotApply<ComInvisibleClass> ("MethodWithInt32");
 
-			AssertRuleDoesNotApply<ClassWithoutAttributes> ("MethodWithInt64");
-			AssertRuleDoesNotApply<ClassWithoutAttributes> ("MethodWithInt32");
-		}
+      AssertRuleDoesNotApply<ClassWithoutAttributes> ("MethodWithInt64");
+      AssertRuleDoesNotApply<ClassWithoutAttributes> ("MethodWithInt32");
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<ComVisibleClass> ("GoodMethod");
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<ComVisibleClass> ("GoodMethod");
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<ComVisibleClass> ("BadMethod", 1);
-			AssertRuleFailure<ComVisibleClass> ("BadMethodWithTwoBadArgs", 2);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<ComVisibleClass> ("BadMethod", 1);
+      AssertRuleFailure<ComVisibleClass> ("BadMethodWithTwoBadArgs", 2);
+    }
+  }
 }

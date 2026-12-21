@@ -27,25 +27,25 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core
 {
-	/// <summary>
-	/// A service
-	/// </summary>
-	public interface IService
-	{
-		/// <summary>
-		/// Initializes the service
-		/// </summary>
-		/// <returns>The initialize.</returns>
-		/// <param name="serviceProvider">Service provider that can be used to initialize other services</param>
-		Task Initialize (ServiceProvider serviceProvider);
+  /// <summary>
+  /// A service
+  /// </summary>
+  public interface IService
+  {
+    /// <summary>
+    /// Initializes the service
+    /// </summary>
+    /// <returns>The initialize.</returns>
+    /// <param name="serviceProvider">Service provider that can be used to initialize other services</param>
+    Task Initialize (ServiceProvider serviceProvider);
 
-		/// <summary>
-		/// Releases all resource used by the <see cref="T:MonoDevelop.Core.IService"/> object.
-		/// </summary>
-		/// <remarks>Call <see cref="Dispose"/> when you are finished using the <see cref="T:MonoDevelop.Core.IService"/>. The
-		/// <see cref="Dispose"/> method leaves the <see cref="T:MonoDevelop.Core.IService"/> in an unusable state. After
-		/// calling <see cref="Dispose"/>, you must release all references to the <see cref="T:MonoDevelop.Core.IService"/> so
-		/// the garbage collector can reclaim the memory that the <see cref="T:MonoDevelop.Core.IService"/> was occupying.</remarks>
-		Task Dispose ();
-	}
+    /// <summary>
+    /// Releases all resource used by the <see cref="T:MonoDevelop.Core.IService"/> object.
+    /// </summary>
+    /// <remarks>Call <see cref="Dispose"/> when you are finished using the <see cref="T:MonoDevelop.Core.IService"/>. The
+    /// <see cref="Dispose"/> method leaves the <see cref="T:MonoDevelop.Core.IService"/> in an unusable state. After
+    /// calling <see cref="Dispose"/>, you must release all references to the <see cref="T:MonoDevelop.Core.IService"/> so
+    /// the garbage collector can reclaim the memory that the <see cref="T:MonoDevelop.Core.IService"/> was occupying.</remarks>
+    Task Dispose ();
+  }
 }

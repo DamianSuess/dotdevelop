@@ -29,44 +29,44 @@ using MonoDevelop.PackageManagement.NodeBuilders;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageReinstaller
-	{
-		IBackgroundPackageActionRunner runner;
+  internal class PackageReinstaller
+  {
+    IBackgroundPackageActionRunner runner;
 
-		public PackageReinstaller ()
-			: this (
-				PackageManagementServices.BackgroundPackageActionRunner)
-		{
-		}
+    public PackageReinstaller ()
+      : this (
+        PackageManagementServices.BackgroundPackageActionRunner)
+    {
+    }
 
-		public PackageReinstaller (
-			IBackgroundPackageActionRunner runner)
-		{
-			this.runner = runner;
-		}
+    public PackageReinstaller (
+      IBackgroundPackageActionRunner runner)
+    {
+      this.runner = runner;
+    }
 
-		public void Run (PackageReferenceNode packageReferenceNode)
-		{
-			ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRetargetingSinglePackageMessage (packageReferenceNode.Id);
-			Run (packageReferenceNode, progressMessage);
-		}
+    public void Run (PackageReferenceNode packageReferenceNode)
+    {
+      ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRetargetingSinglePackageMessage (packageReferenceNode.Id);
+      Run (packageReferenceNode, progressMessage);
+    }
 
-		public void Run (PackageReferenceNode packageReferenceNode, ProgressMonitorStatusMessage progressMessage)
-		{
-			try {
-				var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (packageReferenceNode.Project.ParentSolution);
+    public void Run (PackageReferenceNode packageReferenceNode, ProgressMonitorStatusMessage progressMessage)
+    {
+      try {
+        var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (packageReferenceNode.Project.ParentSolution);
 
-				var action = new ReinstallNuGetPackageAction (
-					packageReferenceNode.Project,
-					solutionManager);
-				action.PackageId = packageReferenceNode.Id;
-				action.Version = packageReferenceNode.Version;
+        var action = new ReinstallNuGetPackageAction (
+          packageReferenceNode.Project,
+          solutionManager);
+        action.PackageId = packageReferenceNode.Id;
+        action.Version = packageReferenceNode.Version;
 
-				runner.Run (progressMessage, action);
-			} catch (Exception ex) {
-				runner.ShowError (progressMessage, ex);
-			}
-		}
-	}
+        runner.Run (progressMessage, action);
+      } catch (Exception ex) {
+        runner.ShowError (progressMessage, ex);
+      }
+    }
+  }
 }
 

@@ -32,21 +32,21 @@ using Catalog = MonoDevelop.GtkCatalog;
 
 namespace Mono.Addins.GuiGtk3
 {
-	public class AddinInstaller: IAddinInstaller
-	{
-		public void InstallAddins (AddinRegistry reg, string message, string[] addinIds)
-		{
-			Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.AddinInstallerDialog.ui", null);
-			AddinInstallerDialog dlg = new AddinInstallerDialog (reg, message, addinIds, builder, builder.GetRawOwnedObject ("AddinInstallerDialog"));
-			try {
-				if (dlg.Run () == (int) Gtk.ResponseType.Cancel)
-					throw new InstallException (Catalog.GetString ("Installation cancelled"));
-				else if (dlg.ErrMessage != null)
-					throw new InstallException (dlg.ErrMessage);
-			}
-			finally {
-				dlg.Destroy ();
-			}
-		}
-	}
+  public class AddinInstaller: IAddinInstaller
+  {
+    public void InstallAddins (AddinRegistry reg, string message, string[] addinIds)
+    {
+      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.AddinInstallerDialog.ui", null);
+      AddinInstallerDialog dlg = new AddinInstallerDialog (reg, message, addinIds, builder, builder.GetRawOwnedObject ("AddinInstallerDialog"));
+      try {
+        if (dlg.Run () == (int) Gtk.ResponseType.Cancel)
+          throw new InstallException (Catalog.GetString ("Installation cancelled"));
+        else if (dlg.ErrMessage != null)
+          throw new InstallException (dlg.ErrMessage);
+      }
+      finally {
+        dlg.Destroy ();
+      }
+    }
+  }
 }

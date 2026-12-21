@@ -37,21 +37,21 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public class PropertyNodeBuilder : MemberNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof (IPropertySymbol); }
-		}
+  public class PropertyNodeBuilder : MemberNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof (IPropertySymbol); }
+    }
 
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/Property"; }
-		}
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/Property"; }
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var data = dataObject as IPropertySymbol;
-			nodeInfo.Label = Ambience.EscapeText (((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat));
-			nodeInfo.Icon = Context.GetIcon (data.GetStockIcon ());
-		}
-	}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var data = dataObject as IPropertySymbol;
+      nodeInfo.Label = Ambience.EscapeText (((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat));
+      nodeInfo.Icon = Context.GetIcon (data.GetStockIcon ());
+    }
+  }
 }

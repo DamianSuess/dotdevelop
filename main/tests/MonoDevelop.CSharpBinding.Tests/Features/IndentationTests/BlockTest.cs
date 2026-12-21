@@ -30,195 +30,195 @@ using Microsoft.CodeAnalysis.CSharp.Formatting;
 
 namespace ICSharpCode.NRefactory6.IndentationTests
 {
-	[TestFixture]
-	class BracketsTest
-	{
-		[Test]
-		public void TestBrackets_Simple()
-		{
-			var indent = Helper.CreateEngine(@"
+  [TestFixture]
+  class BracketsTest
+  {
+    [Test]
+    public void TestBrackets_Simple()
+    {
+      var indent = Helper.CreateEngine(@"
 namespace Foo {
 	class Foo {
 		$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_PreProcessor_If()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_PreProcessor_If()
+    {
+      var indent = Helper.CreateEngine(@"
 namespace Foo {
 	class Foo {
 #if NOTTHERE
 	{
 #endif
 		$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_PreProcessor_If2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_PreProcessor_If2()
+    {
+      var indent = Helper.CreateEngine(@"
 namespace Foo {
 	class Foo {
 #if NOTTHERE || true
 		{
 #endif
 		$");
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_If_AllmanOpenBrace()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_If_AllmanOpenBrace()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		if (true)
 		{$", FormattingOptionsFactory.CreateAllman());
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_If_MonoOpenBrace()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_If_MonoOpenBrace()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		if (true) {$", FormattingOptionsFactory.CreateMono());
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
 
 
-		[Test]
-		public void TestBrackets_If()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_If()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		if (true)$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_While()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_While()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		while (true)$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_For()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_For()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		for (;;)$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Foreach()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Foreach()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		foreach (var v in V)$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Do()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Do()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do
 			$");
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Do2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Do2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do
 			;
 $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NestedDo()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NestedDo()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do do
 			$");
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NestedDo2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NestedDo2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do do
 				;
 $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NestedDoContinuationSetBack()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NestedDoContinuationSetBack()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do do do
 			foo();
 $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NestedDoContinuationSetBack2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NestedDoContinuationSetBack2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
@@ -227,178 +227,178 @@ class Foo {
 				do
 					foo();
 $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NestedDoContinuation_ExpressionEnded()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NestedDoContinuation_ExpressionEnded()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do do do foo(); $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NestedDoContinuation_ExpressionNotEnded()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NestedDoContinuation_ExpressionNotEnded()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do do do foo() $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NestedDoContinuation_ExpressionNotEnded2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NestedDoContinuation_ExpressionNotEnded2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		do do do 
 			foo() $");
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_ThisLineIndentAfterCurlyBrace()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_ThisLineIndentAfterCurlyBrace()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 	}$");
-			Assert.AreEqual("\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_ThisLineIndentAfterCurlyBrace2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_ThisLineIndentAfterCurlyBrace2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ }$");
-			Assert.AreEqual("\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Parameters()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Parameters()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		Foo(true,$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t    ", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t    ", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Parameters2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Parameters2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		Foo($");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Parenthesis()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Parenthesis()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		Foooo(a, b, c, // ) 
 				$");
-			Assert.AreEqual("\t\t      ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t      ", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t      ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t      ", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Parenthesis2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Parenthesis2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		Foooo(a, b, c, // ) 
 				d) $");
-			Assert.AreEqual("\t\t      ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t      ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_SquareBrackets()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_SquareBrackets()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = [a, b, c, // ] 
 					$");
-			Assert.AreEqual("\t\t         ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t         ", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t         ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t         ", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_SquareBrackets2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_SquareBrackets2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = [a, b, c, // ]
 					d]; $");
-			Assert.AreEqual("\t\t         ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t         ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_AngleBrackets()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_AngleBrackets()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		Func<a, b, c, // > 
 				$");
-			Assert.Inconclusive("Not implemented.");
-			Assert.AreEqual("\t\t     ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t     ", indent.NextLineIndent);
-		}
+      Assert.Inconclusive("Not implemented.");
+      Assert.AreEqual("\t\t     ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t     ", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_AngleBrackets2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_AngleBrackets2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		Func<a, b, c, // >
 				d> $");
-			Assert.Inconclusive("Not implemented.");
-			Assert.AreEqual("\t\t     ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.Inconclusive("Not implemented.");
+      Assert.AreEqual("\t\t     ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_Nested()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_Nested()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
@@ -406,123 +406,123 @@ class Foo {
 		                   G], // G
 		              e), $    // e
 			f);");
-			Assert.AreEqual("\t\t              ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t    ", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t              ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t    ", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_NotLineStart()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_NotLineStart()
+    {
+      var indent = Helper.CreateEngine(@"
 namespace Foo {
 	class Foo {
 		void Test(int i,
 		          double d) { $");
-			Assert.AreEqual("\t\t          ", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t          ", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_RightHandExpression()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_RightHandExpression()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = from i in I
 				where i == ';'
 				select i; $");
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_DotExpression()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_DotExpression()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = I.Where(i => i == ';')
 			.Select(i => i); $");
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_LambdaExpression()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_LambdaExpression()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = () => { $
 		};");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_LambdaExpression2()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_LambdaExpression2()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = () => {
 		}; $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_EqualContinuation()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_EqualContinuation()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = 
 			0; $");
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_EqualExtraSpaces()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_EqualExtraSpaces()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		var v = 1 + $");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Option no longer supported")]
-		[Test]
-		public void TestBrackets_NamespaceIndentingOff()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-//			fmt.IndentNamespaceBody = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Option no longer supported")]
+    [Test]
+    public void TestBrackets_NamespaceIndentingOff()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+//      fmt.IndentNamespaceBody = false;
+      var indent = Helper.CreateEngine(@"
 namespace Bar {
 class Foo {
 void Test ()
 {
 	$", fmt);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void ThisLineIndentInCollectionInitializer()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void ThisLineIndentInCollectionInitializer()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -533,14 +533,14 @@ class Foo {
 				IndentClassBody = true,
 				$
 ");
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_AnonymousMethodAsParameter()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_AnonymousMethodAsParameter()
+    {
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -550,17 +550,17 @@ class Foo {
 				evlel();
 				$
 ");
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_AnonymousMethodAsParameterCase2()
-		{
-			var opt = FormattingOptionsFactory.CreateMono();
-			//opt.AlignToFirstMethodCallArgument = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_AnonymousMethodAsParameterCase2()
+    {
+      var opt = FormattingOptionsFactory.CreateMono();
+      //opt.AlignToFirstMethodCallArgument = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -570,18 +570,18 @@ class Foo {
 				evlel();
 				$
 ", opt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_StackedIfElse_AlignElseToCorrectIf()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			//fmt.AlignEmbeddedStatements = false;
-			//fmt.AlignElseInIfStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_StackedIfElse_AlignElseToCorrectIf()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      //fmt.AlignEmbeddedStatements = false;
+      //fmt.AlignElseInIfStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -589,17 +589,17 @@ class Foo {
 			if (true)
 			{ }
 			else $ ", fmt);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_StackedIfElse_AlignElseToCorrectIf2()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			//fmt.AlignEmbeddedStatements = false;
-			//fmt.AlignElseInIfStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_StackedIfElse_AlignElseToCorrectIf2()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      //fmt.AlignEmbeddedStatements = false;
+      //fmt.AlignElseInIfStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -611,16 +611,16 @@ class Foo {
 					else
 						;
 				else $ ", fmt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_StackedIfElse_BreakNestedStatementsOnSemicolon()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_StackedIfElse_BreakNestedStatementsOnSemicolon()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -631,17 +631,17 @@ class Foo {
 						;
 		; // this should break the nested statements
 		else $ ", fmt);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_StackedIfElse_ElseIf()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			// fmt.AlignElseInIfStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_StackedIfElse_ElseIf()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      // fmt.AlignElseInIfStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -654,16 +654,16 @@ class Foo {
 				else if (false)
 				{ }
 				else $ ", fmt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_StackedIfElse_BreakNestedStatementsOnIf()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = true;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_StackedIfElse_BreakNestedStatementsOnIf()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = true;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -683,16 +683,16 @@ class Foo {
 		else 
 			;
 		else $ ", fmt);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_StackedIfElse_BreakNestedStatementsOnAnyStatement()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = true;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_StackedIfElse_BreakNestedStatementsOnAnyStatement()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = true;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -710,16 +710,16 @@ class Foo {
 		lock (this) // any statement should break the nested statements
 			;
 		else $ ", fmt);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_StackedIfElse_BreakNestedStatementsOnAnonymousBlock()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_StackedIfElse_BreakNestedStatementsOnAnonymousBlock()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -730,17 +730,17 @@ class Foo {
 						;
 		{ } // this should break the nested statements
 		else $ ", fmt);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_StackedIfElseIf_IfInNewLine()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_StackedIfElseIf_IfInNewLine()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -750,17 +750,17 @@ class Foo {
 			if (true) {
 				$
 ", fmt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_RemoveStatementContinuationWhenNoSemicolon()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_RemoveStatementContinuationWhenNoSemicolon()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{ 
@@ -770,17 +770,17 @@ class Foo {
 				{
 					// ...
 				} $ ", fmt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore]
-		[Test]
-		public void TestBrackets_CustomIndent()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore]
+    [Test]
+    public void TestBrackets_CustomIndent()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
@@ -789,17 +789,17 @@ class Foo {
 			{
 				$ 
 			}", fmt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore]
-		[Test]
-		public void TestBrackets_CustomIndent2()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore]
+    [Test]
+    public void TestBrackets_CustomIndent2()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
@@ -807,34 +807,34 @@ class Foo {
 				{
 					// ...
 				} $ ", fmt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore]
-		[Test]
-		public void TestBrackets_CustomIndent3()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore]
+    [Test]
+    public void TestBrackets_CustomIndent3()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		using (this)
 					if (true)
 					{ } $ ", fmt);
-			Assert.AreEqual("\t\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore]
-		[Test]
-		public void TestBrackets_CustomIndent4()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore]
+    [Test]
+    public void TestBrackets_CustomIndent4()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
@@ -843,33 +843,33 @@ class Foo {
 					if (true)
 					{ } $ 
 			}", fmt);
-			Assert.AreEqual("\t\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_CustomIndent5()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_CustomIndent5()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
 		using (this)
 if (true)
 { } $ ", fmt);
-			Assert.AreEqual("", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_CustomIndent6()
-		{
-			var fmt = FormattingOptionsFactory.CreateMono();
-			// fmt.AlignEmbeddedStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_CustomIndent6()
+    {
+      var fmt = FormattingOptionsFactory.CreateMono();
+      // fmt.AlignEmbeddedStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	void Test ()
 	{
@@ -878,18 +878,18 @@ class Foo {
 	{
 				$	
 	}", fmt);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_AnonymousMethodAsFirstParameterWithoutAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_AnonymousMethodAsFirstParameterWithoutAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -897,17 +897,17 @@ class Foo
 		Foo (delegate {
 			$
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_AnonymousMethodOpenBracketAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateAllman();
-			// policy.IndentBlocksInsideExpressions = false;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_AnonymousMethodOpenBracketAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateAllman();
+      // policy.IndentBlocksInsideExpressions = false;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -915,16 +915,16 @@ class Foo
 		Foo (delegate
 		{$
 ", policy);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestBrackets_AnonymousMethodCloseingBracketAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateAllman();
-			// policy.IndentBlocksInsideExpressions = false;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestBrackets_AnonymousMethodCloseingBracketAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateAllman();
+      // policy.IndentBlocksInsideExpressions = false;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -933,17 +933,17 @@ class Foo
 		{
 		}$
 ", policy);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_ArrayCreationAsFirstParameterWithoutAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_ArrayCreationAsFirstParameterWithoutAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -951,18 +951,18 @@ class Foo
 		Foo (new int[] {
 			$
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_ObjectCreationAsFirstParameterWithoutAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_ObjectCreationAsFirstParameterWithoutAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -970,18 +970,18 @@ class Foo
 		Foo (new MyOBject {
 			$
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_ArrayCreationAsFirstIndexerParameterWithoutAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_ArrayCreationAsFirstIndexerParameterWithoutAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = false;
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -989,21 +989,21 @@ class Foo
 		Foo [new int[] {
 			$
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
 
-		/// <summary>
-		/// Bug 16231 - smart indent broken in 4.2.0
-		/// </summary>
-		[Ignore("Not supported anymore")]
-			[Test]
-		public void TestBug16231()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
+    /// <summary>
+    /// Bug 16231 - smart indent broken in 4.2.0
+    /// </summary>
+    [Ignore("Not supported anymore")]
+      [Test]
+    public void TestBug16231()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -1013,16 +1013,16 @@ class Foo
 		if (true) {
 			$
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestComplexIfElseElsePlacement_AlignmentOff()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.AlignElseInIfStatements = false;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestComplexIfElseElsePlacement_AlignmentOff()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.AlignElseInIfStatements = false;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -1034,17 +1034,17 @@ class Foo
 				a = 2;
 			else$
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestComplexIfElseElsePlacement_AlignmentOn()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.AlignElseInIfStatements = true;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestComplexIfElseElsePlacement_AlignmentOn()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.AlignElseInIfStatements = true;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test ()
@@ -1056,75 +1056,75 @@ class Foo
 				a = 2;
 		else$
 ", policy);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestNextLineShifted_OpeningBrace()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.ClassBraceStyle = BraceStyle.NextLineShifted;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestNextLineShifted_OpeningBrace()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.ClassBraceStyle = BraceStyle.NextLineShifted;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {$
 ", policy);
-			Assert.AreEqual("\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestNextLineShifted_ClosingBrace()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.ClassBraceStyle = BraceStyle.NextLineShifted;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestNextLineShifted_ClosingBrace()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.ClassBraceStyle = BraceStyle.NextLineShifted;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 	{
 	}$
 ", policy);
-			Assert.AreEqual("\t", indent.ThisLineIndent);
-			Assert.AreEqual("", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t", indent.ThisLineIndent);
+      Assert.AreEqual("", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestNextLineShifted2()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.ClassBraceStyle = BraceStyle.NextLineShifted2;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestNextLineShifted2()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.ClassBraceStyle = BraceStyle.NextLineShifted2;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {$
 ", policy);
-			Assert.AreEqual("\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBanner_ClosingBrace()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.ClassBraceStyle = BraceStyle.BannerStyle;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBanner_ClosingBrace()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.ClassBraceStyle = BraceStyle.BannerStyle;
+      var indent = Helper.CreateEngine(@"
 class Foo {
 	}$
 ", policy);
-			Assert.AreEqual("\t", indent.ThisLineIndent);
-			Assert.AreEqual("", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t", indent.ThisLineIndent);
+      Assert.AreEqual("", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestNextLineShifted_IfStatement()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.StatementBraceStyle = BraceStyle.NextLineShifted;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestNextLineShifted_IfStatement()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.StatementBraceStyle = BraceStyle.NextLineShifted;
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	public static void Main (string[] args)
@@ -1133,16 +1133,16 @@ class Foo
 		{$
 	}
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestPreprocessorIndenting_Case1()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.StatementBraceStyle = BraceStyle.NextLineShifted;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestPreprocessorIndenting_Case1()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.StatementBraceStyle = BraceStyle.NextLineShifted;
+      var indent = Helper.CreateEngine(@"
 using System;
 
 class X
@@ -1162,15 +1162,15 @@ class X
 	{
 	}
 }", policy);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+    }
 
-		[Test]
-		public void TestPreprocessorIndenting_Case2()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.StatementBraceStyle = BraceStyle.NextLineShifted;
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void TestPreprocessorIndenting_Case2()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.StatementBraceStyle = BraceStyle.NextLineShifted;
+      var indent = Helper.CreateEngine(@"
 using System;
 
 class X
@@ -1190,17 +1190,17 @@ class X
 	{
 	}
 }", policy);
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestPreprocessorIndenting_Case3()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			// policy.StatementBraceStyle = BraceStyle.NextLineShifted;
-			var indent = Helper.CreateEngine(@"
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestPreprocessorIndenting_Case3()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      // policy.StatementBraceStyle = BraceStyle.NextLineShifted;
+      var indent = Helper.CreateEngine(@"
 using System;
 
 class X
@@ -1220,17 +1220,17 @@ class X
 	{
 	}
 }", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_IndentBlocksInsideExpressionsOpenBrace()
-		{
-			var policy = FormattingOptionsFactory.CreateAllman();
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_IndentBlocksInsideExpressionsOpenBrace()
+    {
+      var policy = FormattingOptionsFactory.CreateAllman();
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test()
@@ -1238,17 +1238,17 @@ class Foo
 		Foo (new MyOBject
 			{$
 ", policy);
-			Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBrackets_IndentBlocksInsideExpressions()
-		{
-			var policy = FormattingOptionsFactory.CreateAllman();
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBrackets_IndentBlocksInsideExpressions()
+    {
+      var policy = FormattingOptionsFactory.CreateAllman();
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 class Foo 
 {
 	void Test()
@@ -1257,20 +1257,20 @@ class Foo
 			{
 				$
 ", policy);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-		/// <summary>
-		/// Bug 18463 - Indentation does not work when typed statement does not require semicolon
-		/// </summary>
-		[Ignore("Not supported anymore")]
-		[Test]
-		public void TestBug18463()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
+    /// <summary>
+    /// Bug 18463 - Indentation does not work when typed statement does not require semicolon
+    /// </summary>
+    [Ignore("Not supported anymore")]
+    [Test]
+    public void TestBug18463()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
 
-			var indent = Helper.CreateEngine(@"
+      var indent = Helper.CreateEngine(@"
 namespace FooBar
 {
 	class TestProject
@@ -1288,9 +1288,9 @@ namespace FooBar
 			if (true) {
 				$
 ", policy);
-			Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t\t\t", indent.NextLineIndent);
+    }
 
-	}
+  }
 }

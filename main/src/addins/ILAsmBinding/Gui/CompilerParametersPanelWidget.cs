@@ -31,57 +31,57 @@ using Gtk;
 
 namespace ILAsmBinding
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class CompilerParametersPanelWidget : Bin
-	{
-		public CompilerParametersPanelWidget()
-		{
-			this.Build();
-			
-			var store = new ListStore (typeof (string));
-			store.AppendValues (GettextCatalog.GetString ("Executable"));
-			store.AppendValues (GettextCatalog.GetString ("Library"));
-			compileTargetCombo.Model = store;
-			var cr = new CellRendererText ();
-			compileTargetCombo.PackStart (cr, true);
-			compileTargetCombo.AddAttribute (cr, "text", 0);
-		}
-		
-		DotNetProject project;
-		DotNetProjectConfiguration configuration;
-		public void Load (DotNetProject project, DotNetProjectConfiguration configuration)
-		{
-			this.project       = project;
-			this.configuration = configuration;
-			compileTargetCombo.Active          = configuration.CompileTarget == CompileTarget.Exe ? 0 : 1;
-			checkbuttonIncludeDebugInfo.Active = configuration.DebugSymbols;
-		}
-		
-		public void Store ()
-		{
-			project.CompileTarget = compileTargetCombo.Active == 0 ? CompileTarget.Exe : CompileTarget.Library;
-			configuration.DebugSymbols = checkbuttonIncludeDebugInfo.Active;
-		}
-	}
-	
-	class CompilerParametersPanel : MonoDevelop.Ide.Gui.Dialogs.MultiConfigItemOptionsPanel
-	{
-		CompilerParametersPanelWidget widget;
-		
-		public override Control CreatePanelWidget()
-		{
-			return widget = new CompilerParametersPanelWidget ();
-		}
-		
-		public override void LoadConfigData ()
-		{
-			widget.Load (ConfiguredProject as DotNetProject, (DotNetProjectConfiguration) CurrentConfiguration);
-			widget.ShowAll ();
-		}
-		
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class CompilerParametersPanelWidget : Bin
+  {
+    public CompilerParametersPanelWidget()
+    {
+      this.Build();
+      
+      var store = new ListStore (typeof (string));
+      store.AppendValues (GettextCatalog.GetString ("Executable"));
+      store.AppendValues (GettextCatalog.GetString ("Library"));
+      compileTargetCombo.Model = store;
+      var cr = new CellRendererText ();
+      compileTargetCombo.PackStart (cr, true);
+      compileTargetCombo.AddAttribute (cr, "text", 0);
+    }
+    
+    DotNetProject project;
+    DotNetProjectConfiguration configuration;
+    public void Load (DotNetProject project, DotNetProjectConfiguration configuration)
+    {
+      this.project       = project;
+      this.configuration = configuration;
+      compileTargetCombo.Active          = configuration.CompileTarget == CompileTarget.Exe ? 0 : 1;
+      checkbuttonIncludeDebugInfo.Active = configuration.DebugSymbols;
+    }
+    
+    public void Store ()
+    {
+      project.CompileTarget = compileTargetCombo.Active == 0 ? CompileTarget.Exe : CompileTarget.Library;
+      configuration.DebugSymbols = checkbuttonIncludeDebugInfo.Active;
+    }
+  }
+  
+  class CompilerParametersPanel : MonoDevelop.Ide.Gui.Dialogs.MultiConfigItemOptionsPanel
+  {
+    CompilerParametersPanelWidget widget;
+    
+    public override Control CreatePanelWidget()
+    {
+      return widget = new CompilerParametersPanelWidget ();
+    }
+    
+    public override void LoadConfigData ()
+    {
+      widget.Load (ConfiguredProject as DotNetProject, (DotNetProjectConfiguration) CurrentConfiguration);
+      widget.ShowAll ();
+    }
+    
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
 }

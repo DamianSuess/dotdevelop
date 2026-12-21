@@ -33,106 +33,106 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementWorkspace
-	{
-		ImmutableList<MonoDevelopSolutionManager> solutionManagers = ImmutableList<MonoDevelopSolutionManager>.Empty;
+  internal class PackageManagementWorkspace
+  {
+    ImmutableList<MonoDevelopSolutionManager> solutionManagers = ImmutableList<MonoDevelopSolutionManager>.Empty;
 
-		public PackageManagementWorkspace ()
-		{
-			Runtime.ServiceProvider.WhenServiceInitialized<RootWorkspace> (s => {
-				s.SolutionLoaded += SolutionLoaded;
-				s.SolutionUnloaded += SolutionUnloaded;
-				s.ItemAddedToSolution += SolutionItemAddedOrRemoved;
-				s.ItemRemovedFromSolution += SolutionItemAddedOrRemoved;
-				s.ActiveConfigurationChanged += ActiveConfigurationChanged;
-			});
-		}
+    public PackageManagementWorkspace ()
+    {
+      Runtime.ServiceProvider.WhenServiceInitialized<RootWorkspace> (s => {
+        s.SolutionLoaded += SolutionLoaded;
+        s.SolutionUnloaded += SolutionUnloaded;
+        s.ItemAddedToSolution += SolutionItemAddedOrRemoved;
+        s.ItemRemovedFromSolution += SolutionItemAddedOrRemoved;
+        s.ActiveConfigurationChanged += ActiveConfigurationChanged;
+      });
+    }
 
-		void ActiveConfigurationChanged (object sender, EventArgs e)
-		{
-			try {
-				foreach (MonoDevelopSolutionManager solutionManager in solutionManagers) {
-					solutionManager.ClearProjectCache ();
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("Error updating solution manager after configuration changed.", ex);
-			}
-		}
+    void ActiveConfigurationChanged (object sender, EventArgs e)
+    {
+      try {
+        foreach (MonoDevelopSolutionManager solutionManager in solutionManagers) {
+          solutionManager.ClearProjectCache ();
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("Error updating solution manager after configuration changed.", ex);
+      }
+    }
 
-		void SolutionLoaded (object sender, SolutionEventArgs e)
-		{
-			try {
-				Runtime.RunInMainThread (() => {
-					AddSolution (e.Solution);
-				});
-			} catch (Exception ex) {
-				LoggingService.LogError ("Unable to create solution manager.", ex);
-			}
-		}
+    void SolutionLoaded (object sender, SolutionEventArgs e)
+    {
+      try {
+        Runtime.RunInMainThread (() => {
+          AddSolution (e.Solution);
+        });
+      } catch (Exception ex) {
+        LoggingService.LogError ("Unable to create solution manager.", ex);
+      }
+    }
 
-		void SolutionUnloaded (object sender, SolutionEventArgs e)
-		{
-			try {
-				Runtime.RunInMainThread (() => {
-					RemoveSolution (e.Solution);
-				});
-			} catch (Exception ex) {
-				LoggingService.LogError ("Unable to unload solution manager.", ex);
-			}
-		}
+    void SolutionUnloaded (object sender, SolutionEventArgs e)
+    {
+      try {
+        Runtime.RunInMainThread (() => {
+          RemoveSolution (e.Solution);
+        });
+      } catch (Exception ex) {
+        LoggingService.LogError ("Unable to unload solution manager.", ex);
+      }
+    }
 
-		void AddSolution (Solution solution)
-		{
-			var solutionManager = new MonoDevelopSolutionManager (solution);
-			solutionManagers = solutionManagers.Add (solutionManager);
-		}
+    void AddSolution (Solution solution)
+    {
+      var solutionManager = new MonoDevelopSolutionManager (solution);
+      solutionManagers = solutionManagers.Add (solutionManager);
+    }
 
-		void RemoveSolution (Solution solution)
-		{
-			solutionManagers = solutionManagers.RemoveAll (manager => manager.Solution == solution);
-		}
+    void RemoveSolution (Solution solution)
+    {
+      solutionManagers = solutionManagers.RemoveAll (manager => manager.Solution == solution);
+    }
 
-		/// <summary>
-		/// Get the solution manager.
-		/// 
-		/// NOTE: This method is known to be called from the threadpool, while the UI thread is blocking.
-		/// Therefore, it must be thread-safe and not defer to and then block other threads.
-		/// </summary>
-		public IMonoDevelopSolutionManager GetSolutionManager (Solution solution)
-		{
-			return GetSolutionManager (new SolutionProxy (solution));
-		}
+    /// <summary>
+    /// Get the solution manager.
+    /// 
+    /// NOTE: This method is known to be called from the threadpool, while the UI thread is blocking.
+    /// Therefore, it must be thread-safe and not defer to and then block other threads.
+    /// </summary>
+    public IMonoDevelopSolutionManager GetSolutionManager (Solution solution)
+    {
+      return GetSolutionManager (new SolutionProxy (solution));
+    }
 
-		/// <summary>
-		/// Get the solution manager.
-		/// 
-		/// NOTE: This method is known to be called from the threadpool, while the UI thread is blocking.
-		/// Therefore, it must be thread-safe and not defer to and then block other threads.
-		/// </summary>
-		public IMonoDevelopSolutionManager GetSolutionManager (ISolution solution)
-		{
-			var solutionManager = solutionManagers.FirstOrDefault (manager => manager.Solution == solution.Solution);
-			if (solutionManager != null) {
-				return solutionManager;
-			}
+    /// <summary>
+    /// Get the solution manager.
+    /// 
+    /// NOTE: This method is known to be called from the threadpool, while the UI thread is blocking.
+    /// Therefore, it must be thread-safe and not defer to and then block other threads.
+    /// </summary>
+    public IMonoDevelopSolutionManager GetSolutionManager (ISolution solution)
+    {
+      var solutionManager = solutionManagers.FirstOrDefault (manager => manager.Solution == solution.Solution);
+      if (solutionManager != null) {
+        return solutionManager;
+      }
 
-			return new MonoDevelopSolutionManager (solution);
-		}
+      return new MonoDevelopSolutionManager (solution);
+    }
 
-		public void ReloadSettings ()
-		{
-			Runtime.AssertMainThread ();
+    public void ReloadSettings ()
+    {
+      Runtime.AssertMainThread ();
 
-			foreach (IMonoDevelopSolutionManager solutionManager in solutionManagers) {
-				solutionManager.ReloadSettings ();
-			}
-		}
+      foreach (IMonoDevelopSolutionManager solutionManager in solutionManagers) {
+        solutionManager.ReloadSettings ();
+      }
+    }
 
-		void SolutionItemAddedOrRemoved (object sender, SolutionItemChangeEventArgs e)
-		{
-			var solutionManager = (MonoDevelopSolutionManager) GetSolutionManager (e.Solution);
-			solutionManager.ClearProjectCache ();
-		}
-	}
+    void SolutionItemAddedOrRemoved (object sender, SolutionItemChangeEventArgs e)
+    {
+      var solutionManager = (MonoDevelopSolutionManager) GetSolutionManager (e.Solution);
+      solutionManager.ClearProjectCache ();
+    }
+  }
 }
 

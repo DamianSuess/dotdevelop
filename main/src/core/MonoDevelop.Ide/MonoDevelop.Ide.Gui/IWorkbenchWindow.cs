@@ -37,28 +37,28 @@ using MonoDevelop.Ide.Gui.Shell;
 
 namespace MonoDevelop.Ide.Gui
 {
-	interface IWorkbenchWindow
-	{
-		Document Document { get; set; }
-		string Title { get; }
-		bool ShowNotification { get; set; }
-		IShellNotebook Notebook { get; }
-		bool ContentVisible { get; }
+  interface IWorkbenchWindow
+  {
+    Document Document { get; set; }
+    string Title { get; }
+    bool ShowNotification { get; set; }
+    IShellNotebook Notebook { get; }
+    bool ContentVisible { get; }
 
-		void SelectWindow ();
+    void SelectWindow ();
 
-		IShellDocumentViewContent CreateViewContent ();
-		IShellDocumentViewContainer CreateViewContainer ();
+    IShellDocumentViewContent CreateViewContent ();
+    IShellDocumentViewContainer CreateViewContainer ();
 
-		void SetRootView (IShellDocumentViewItem view);
+    void SetRootView (IShellDocumentViewItem view);
 
-		event EventHandler CloseRequested;
-		event EventHandler<NotebookChangeEventArgs> NotebookChanged;
-	}
+    event EventHandler CloseRequested;
+    event EventHandler<NotebookChangeEventArgs> NotebookChanged;
+  }
 
-	internal class NotebookChangeEventArgs : EventArgs
-	{
-		public IShellNotebook OldNotebook { get; set; }
-		public IShellNotebook NewNotebook { get; set; }
-	}
+  internal class NotebookChangeEventArgs : EventArgs
+  {
+    public IShellNotebook OldNotebook { get; set; }
+    public IShellNotebook NewNotebook { get; set; }
+  }
 }

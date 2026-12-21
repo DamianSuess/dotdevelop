@@ -37,37 +37,37 @@ using System.Diagnostics;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public abstract class TestBase 
-	{
-		class TestListener : TraceListener
-		{
-			public override void Fail (string message)
-			{
-				throw new Exception ("Assertion failed:"+  message);
-			}
-			public override void Write (string o)
-			{
-				Console.Write (o);
-			}
-			public override void WriteLine (string o)
-			{
-				Console.WriteLine (o);
-			}
-		}
-		TestListener listener = new TestListener ();
-		
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			System.Diagnostics.Debug.Listeners.Add (listener);
-		}
-		
-		[TestFixtureTearDown]
-		public void FixtureTearDown ()
-		{
-			System.Diagnostics.Debug.Listeners.Remove (listener);
-		}
-	}
-	
+  [TestFixture]
+  public abstract class TestBase 
+  {
+    class TestListener : TraceListener
+    {
+      public override void Fail (string message)
+      {
+        throw new Exception ("Assertion failed:"+  message);
+      }
+      public override void Write (string o)
+      {
+        Console.Write (o);
+      }
+      public override void WriteLine (string o)
+      {
+        Console.WriteLine (o);
+      }
+    }
+    TestListener listener = new TestListener ();
+    
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      System.Diagnostics.Debug.Listeners.Add (listener);
+    }
+    
+    [TestFixtureTearDown]
+    public void FixtureTearDown ()
+    {
+      System.Diagnostics.Debug.Listeners.Remove (listener);
+    }
+  }
+  
 }

@@ -28,38 +28,38 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding
 {
-	[TestFixture]
-	public class CSharpProjectPropertiesTests
-	{
-		[Test]
-		public void TestRemovalOfDefineSymbolsDuplications()
-		{
-			Test ("  asd  ");
-			Test ("  asd  ;asd", "asd");
-			Test ("  asd  ;asd  ", "asd  ");
-			Test ("  asd");
-			Test (" asd ");
-			Test (" asd");
-			Test ("asd");
-			Test ("asd  ");
-			Test (" asd; asdR");
-			Test (" asd; asdR");
-			Test (" asd; asdR");
-			Test ("asd; asd ", "asd ");
-			Test ("asd; asd  ", "asd  ");
-			Test ("asd; asd  ;AA ", "asd  ;AA ");
-			Test ("asd; asd  ;AA", "asd  ;AA");
-			Test ("asd; TT\t\tasd", "TT\t\tasd");
-			Test ("asd; asd TT\t\t", "asd TT\t\t");
-			Test ("asd\t\t\t\tasd ", "asd ");
-		}
+  [TestFixture]
+  public class CSharpProjectPropertiesTests
+  {
+    [Test]
+    public void TestRemovalOfDefineSymbolsDuplications()
+    {
+      Test ("  asd  ");
+      Test ("  asd  ;asd", "asd");
+      Test ("  asd  ;asd  ", "asd  ");
+      Test ("  asd");
+      Test (" asd ");
+      Test (" asd");
+      Test ("asd");
+      Test ("asd  ");
+      Test (" asd; asdR");
+      Test (" asd; asdR");
+      Test (" asd; asdR");
+      Test ("asd; asd ", "asd ");
+      Test ("asd; asd  ", "asd  ");
+      Test ("asd; asd  ;AA ", "asd  ;AA ");
+      Test ("asd; asd  ;AA", "asd  ;AA");
+      Test ("asd; TT\t\tasd", "TT\t\tasd");
+      Test ("asd; asd TT\t\t", "asd TT\t\t");
+      Test ("asd\t\t\t\tasd ", "asd ");
+    }
 
-		static void Test (string str, string expected = null)
-		{
-			if (expected == null)
-				expected = str;
-			Assert.AreEqual (expected, MonoDevelop.CSharp.Project.CodeGenerationPanelWidget.RemoveDuplicateDefinedSymbols (str));
-		}
-	}
+    static void Test (string str, string expected = null)
+    {
+      if (expected == null)
+        expected = str;
+      Assert.AreEqual (expected, MonoDevelop.CSharp.Project.CodeGenerationPanelWidget.RemoveDuplicateDefinedSymbols (str));
+    }
+  }
 }
 

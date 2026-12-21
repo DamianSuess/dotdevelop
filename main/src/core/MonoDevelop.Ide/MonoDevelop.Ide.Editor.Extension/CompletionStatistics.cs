@@ -31,124 +31,124 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	class CompletionStatistics
-	{
-		static readonly ImmutableArray<int> bucketUpperLimit = ImmutableArray.Create<int> (
-			8, 16, 32, 64, 128, 256, 512
-		);
-		readonly BucketTimings bucketTimings = new BucketTimings (bucketUpperLimit);
+  class CompletionStatistics
+  {
+    static readonly ImmutableArray<int> bucketUpperLimit = ImmutableArray.Create<int> (
+      8, 16, 32, 64, 128, 256, 512
+    );
+    readonly BucketTimings bucketTimings = new BucketTimings (bucketUpperLimit);
 
-		TimeSpan maxTime;
-		TimeSpan minTime = TimeSpan.MaxValue;
-		TimeSpan totalTime;
-		TimeSpan? firstTime;
-		int timingsCount;
-		int failureCount;
-		int cancelCount;
-		int successCount;
+    TimeSpan maxTime;
+    TimeSpan minTime = TimeSpan.MaxValue;
+    TimeSpan totalTime;
+    TimeSpan? firstTime;
+    int timingsCount;
+    int failureCount;
+    int cancelCount;
+    int successCount;
 
-		public void OnSuccess (TimeSpan duration)
-		{
-			successCount++;
-			AddTime (duration);
-		}
+    public void OnSuccess (TimeSpan duration)
+    {
+      successCount++;
+      AddTime (duration);
+    }
 
-		public void OnFailure (TimeSpan duration)
-		{
-			failureCount++;
-			AddTime (duration);
-		}
+    public void OnFailure (TimeSpan duration)
+    {
+      failureCount++;
+      AddTime (duration);
+    }
 
-		public void OnUserCanceled (TimeSpan duration)
-		{
-			cancelCount++;
-			AddTime (duration);
-		}
+    public void OnUserCanceled (TimeSpan duration)
+    {
+      cancelCount++;
+      AddTime (duration);
+    }
 
-		void AddTime (TimeSpan duration)
-		{
-			if (duration > maxTime) {
-				maxTime = duration;
-			}
+    void AddTime (TimeSpan duration)
+    {
+      if (duration > maxTime) {
+        maxTime = duration;
+      }
 
-			if (duration < minTime) {
-				minTime = duration;
-			}
+      if (duration < minTime) {
+        minTime = duration;
+      }
 
-			if (!firstTime.HasValue) {
-				firstTime = duration;
-			}
+      if (!firstTime.HasValue) {
+        firstTime = duration;
+      }
 
-			totalTime += duration;
-			timingsCount++;
+      totalTime += duration;
+      timingsCount++;
 
-			bucketTimings.Add (duration);
-		}
+      bucketTimings.Add (duration);
+    }
 
-		public void Report ()
-		{
-			if (timingsCount == 0) {
-				// No timings recorded.
-				return;
-			}
+    public void Report ()
+    {
+      if (timingsCount == 0) {
+        // No timings recorded.
+        return;
+      }
 
-			var average = totalTime.TotalMilliseconds / timingsCount;
+      var average = totalTime.TotalMilliseconds / timingsCount;
 
-			var metadata = new CompletionStatisticsMetadata {
-				AverageDuration = average,
-				FirstDuration = firstTime.Value.TotalMilliseconds,
-				MaximumDuration = maxTime.TotalMilliseconds,
-				MinimumDuration = minTime.TotalMilliseconds,
-				FailureCount = failureCount,
-				SuccessCount = successCount,
-				CancelCount = cancelCount
-			};
+      var metadata = new CompletionStatisticsMetadata {
+        AverageDuration = average,
+        FirstDuration = firstTime.Value.TotalMilliseconds,
+        MaximumDuration = maxTime.TotalMilliseconds,
+        MinimumDuration = minTime.TotalMilliseconds,
+        FailureCount = failureCount,
+        SuccessCount = successCount,
+        CancelCount = cancelCount
+      };
 
-			bucketTimings.AddTo (metadata);
+      bucketTimings.AddTo (metadata);
 
-			Counters.CodeCompletionStats.Inc (metadata);
-		}
-	}
+      Counters.CodeCompletionStats.Inc (metadata);
+    }
+  }
 
-	class CompletionStatisticsMetadata : CounterMetadata
-	{
-		public CompletionStatisticsMetadata ()
-		{
-		}
+  class CompletionStatisticsMetadata : CounterMetadata
+  {
+    public CompletionStatisticsMetadata ()
+    {
+    }
 
-		public double AverageDuration {
-			get => GetProperty<double> ();
-			set => SetProperty (value);
-		}
+    public double AverageDuration {
+      get => GetProperty<double> ();
+      set => SetProperty (value);
+    }
 
-		public double FirstDuration {
-			get => GetProperty<double> ();
-			set => SetProperty (value);
-		}
+    public double FirstDuration {
+      get => GetProperty<double> ();
+      set => SetProperty (value);
+    }
 
-		public double MaximumDuration {
-			get => GetProperty<double> ();
-			set => SetProperty (value);
-		}
+    public double MaximumDuration {
+      get => GetProperty<double> ();
+      set => SetProperty (value);
+    }
 
-		public double MinimumDuration {
-			get => GetProperty<double> ();
-			set => SetProperty (value);
-		}
+    public double MinimumDuration {
+      get => GetProperty<double> ();
+      set => SetProperty (value);
+    }
 
-		public int FailureCount {
-			get => GetProperty<int> ();
-			set => SetProperty (value);
-		}
+    public int FailureCount {
+      get => GetProperty<int> ();
+      set => SetProperty (value);
+    }
 
-		public int SuccessCount {
-			get => GetProperty<int> ();
-			set => SetProperty (value);
-		}
+    public int SuccessCount {
+      get => GetProperty<int> ();
+      set => SetProperty (value);
+    }
 
-		public int CancelCount {
-			get => GetProperty<int> ();
-			set => SetProperty (value);
-		}
-	}
+    public int CancelCount {
+      get => GetProperty<int> ();
+      set => SetProperty (value);
+    }
+  }
 }

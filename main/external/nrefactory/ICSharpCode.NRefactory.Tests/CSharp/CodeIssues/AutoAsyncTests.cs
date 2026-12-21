@@ -30,12 +30,12 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class AutoAsyncTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimple() {
-			Test<AutoAsyncIssue>(@"
+  [TestFixture]
+  public class AutoAsyncTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimple() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -54,11 +54,11 @@ class TestClass
 		return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIncorrectlyInitializedCompletionSource() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestIncorrectlyInitializedCompletionSource() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -73,11 +73,11 @@ class TestClass
 		return tcs.Task;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTaskWithoutResult() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestTaskWithoutResult() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -97,11 +97,11 @@ class TestClass
 		return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAsyncContinueWith() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestAsyncContinueWith() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -127,11 +127,11 @@ class TestClass
 		return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTaskWithoutResultExtraName() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestTaskWithoutResultExtraName() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -153,11 +153,11 @@ class TestClass
 		return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBasicContinueWith() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestBasicContinueWith() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -187,11 +187,11 @@ class TestClass
 		return precedentResult;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTaskWithoutCompletionSource() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestTaskWithoutCompletionSource() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -219,11 +219,11 @@ class TestClass
 		return 3;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestContinueWithUsingPrecedent() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestContinueWithUsingPrecedent() {
+      Test<AutoAsyncIssue>(@"
 using System;
 using System.Threading.Tasks;
 class TestClass
@@ -258,11 +258,11 @@ class TestClass
 		return precedentResult;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestContinueWithUsingPrecedentTaskWithNoParameters() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestContinueWithUsingPrecedentTaskWithNoParameters() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -295,11 +295,11 @@ class TestClass
 		return 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBasicContinueWithExtraName() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestBasicContinueWithExtraName() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -331,11 +331,11 @@ class TestClass
 		return precedentResult;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConditionalReturn() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestConditionalReturn() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -371,11 +371,11 @@ class TestClass
 			return i;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConditionalContinueWith() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestConditionalContinueWith() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -420,11 +420,11 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDelegate() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestDelegate() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -454,11 +454,11 @@ class TestClass
 		return 42;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTwoContinueWith() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestTwoContinueWith() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -491,11 +491,11 @@ class TestClass
 		return precedentResult + precedent2Result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChainedContinueWith() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestChainedContinueWith() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -528,11 +528,11 @@ class TestClass
 		return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantReturn() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestRedundantReturn() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -552,11 +552,11 @@ class TestClass
 		return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNotInEnd() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestNotInEnd() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -571,11 +571,11 @@ class TestClass
 		return tcs.Task;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidChainedMethodAfterContinueWith() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestInvalidChainedMethodAfterContinueWith() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -589,11 +589,11 @@ class TestClass
 		return tcs.Task;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestContinuationAfterSetResult() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestContinuationAfterSetResult() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -608,11 +608,11 @@ class TestClass
 		return tcs.Task;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidInLambda() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestInvalidInLambda() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System;
 using System.Threading.Tasks;
 class TestClass
@@ -624,11 +624,11 @@ class TestClass
 		return tcs.Task;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidContinue() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestInvalidContinue() {
+      Test<AutoAsyncIssue>(@"
 using System;
 using System.Threading.Tasks;
 class TestClass
@@ -657,11 +657,11 @@ class TestClass
 		return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLongInvalidContinue() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestLongInvalidContinue() {
+      Test<AutoAsyncIssue>(@"
 using System;
 using System.Threading.Tasks;
 class TestClass
@@ -694,11 +694,11 @@ class TestClass
 		return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForBadReturn() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestDisabledForBadReturn() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -709,11 +709,11 @@ class TestClass
 		return null;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForNoAction() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestDisabledForNoAction() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -721,11 +721,11 @@ class TestClass
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestValidVoid() {
-			Test<AutoAsyncIssue>(@"
+    [Test]
+    public void TestValidVoid() {
+      Test<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -747,11 +747,11 @@ class TestClass
 		Console.WriteLine (1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForBadMultipleReturns() {
-			TestWrongContext<AutoAsyncIssue>(@"
+    [Test]
+    public void TestDisabledForBadMultipleReturns() {
+      TestWrongContext<AutoAsyncIssue>(@"
 using System.Threading.Tasks;
 class TestClass
 {
@@ -764,7 +764,7 @@ class TestClass
 		return tcs;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

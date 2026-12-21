@@ -5,13 +5,13 @@ using NuGet.Protocol.Core.Types;
 
 namespace NuGet.PackageManagement.UI
 {
-	/// <summary>
-	/// Most commonly used continuation token for plain package feeds.
-	/// </summary>
-	internal class FeedSearchContinuationToken : ContinuationToken
-	{
-		public int StartIndex { get; set; }
-		public string SearchString { get; set; }
-		public SearchFilter SearchFilter { get; set; }
-	}
+  /// <summary>
+  /// Most commonly used continuation token for plain package feeds.
+  /// </summary>
+  internal class FeedSearchContinuationToken : ContinuationToken
+  {
+    public int StartIndex { get; set; }
+    public string SearchString { get; set; }
+    public SearchFilter SearchFilter { get; set; }
+  }
 }

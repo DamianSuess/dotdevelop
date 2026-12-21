@@ -29,32 +29,32 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.PackageManagement.Gui
 {
-	partial class PackageSourcesLoadErrorWidget
-	{
-		string nugetConfigFileName;
+  partial class PackageSourcesLoadErrorWidget
+  {
+    string nugetConfigFileName;
 
-		public PackageSourcesLoadErrorWidget (
-			string message,
-			string secondaryMessage,
-			string nugetConfigFileName)
-		{
-			Build ();
+    public PackageSourcesLoadErrorWidget (
+      string message,
+      string secondaryMessage,
+      string nugetConfigFileName)
+    {
+      Build ();
 
-			this.nugetConfigFileName = nugetConfigFileName;
+      this.nugetConfigFileName = nugetConfigFileName;
 
-			mainMessageLabel.Markup = "<b>" + message + "</b>";
-			secondaryMessageLabel.Text = secondaryMessage;
+      mainMessageLabel.Markup = "<b>" + message + "</b>";
+      secondaryMessageLabel.Text = secondaryMessage;
 
-			if (nugetConfigFileName != null) {
-				openNuGetConfigFileLabel.SetLinkHandler (OpenNuGetConfigFile);
-			} else {
-				openNuGetConfigFileLabel.Visible = false;
-			}
-		}
+      if (nugetConfigFileName != null) {
+        openNuGetConfigFileLabel.SetLinkHandler (OpenNuGetConfigFile);
+      } else {
+        openNuGetConfigFileLabel.Visible = false;
+      }
+    }
 
-		void OpenNuGetConfigFile (string url)
-		{
-			IdeApp.Workbench.OpenDocument (nugetConfigFileName, null, true);
-		}
-	}
+    void OpenNuGetConfigFile (string url)
+    {
+      IdeApp.Workbench.OpenDocument (nugetConfigFileName, null, true);
+    }
+  }
 }

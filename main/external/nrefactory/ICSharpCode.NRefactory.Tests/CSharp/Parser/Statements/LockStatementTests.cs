@@ -21,14 +21,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class LockStatementTests
-	{
-		[Test]
-		public void LockStatementTest()
-		{
-			ParseUtilCSharp.ParseStatement<LockStatement>("lock (myObj) {}");
-			// TODO : Extend test.
-		}
-	}
+  [TestFixture]
+  public class LockStatementTests
+  {
+    [Test]
+    public void LockStatementTest()
+    {
+      ParseUtilCSharp.ParseStatement<LockStatement>("lock (myObj) {}");
+      // TODO : Extend test.
+    }
+  }
 }

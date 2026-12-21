@@ -34,280 +34,280 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.JSon
 {
-	class JSonIndentEngine : IStateMachineIndentEngine
-	{
-		Ide.Editor.TextEditor editor;
-		int offset, line, column;
-		internal int thisLineIndent, nextLineIndent;
-		StringBuilder currentIndent;
-		// char previousNewline = '\0';
-		char previousChar = '\0';
-		bool isLineStart;
-		bool isInString;
+  class JSonIndentEngine : IStateMachineIndentEngine
+  {
+    Ide.Editor.TextEditor editor;
+    int offset, line, column;
+    internal int thisLineIndent, nextLineIndent;
+    StringBuilder currentIndent;
+    // char previousNewline = '\0';
+    char previousChar = '\0';
+    bool isLineStart;
+    bool isInString;
 
-		public JSonIndentEngine (Ide.Editor.TextEditor editor)
-		{
-			if (editor == null)
-				throw new ArgumentNullException (nameof(editor));
-			this.editor = editor;
-			Reset ();
-		}
+    public JSonIndentEngine (Ide.Editor.TextEditor editor)
+    {
+      if (editor == null)
+        throw new ArgumentNullException (nameof(editor));
+      this.editor = editor;
+      Reset ();
+    }
 
-		JSonIndentEngine (JSonIndentEngine jSonIndentEngine)
-		{
-			this.editor = jSonIndentEngine.editor;
-			this.offset = jSonIndentEngine.offset;
-			this.line = jSonIndentEngine.line;
-			this.column = jSonIndentEngine.column;
-			this.thisLineIndent = jSonIndentEngine.thisLineIndent;
-			this.nextLineIndent = jSonIndentEngine.nextLineIndent;
-			this.currentIndent = jSonIndentEngine.currentIndent != null ? new StringBuilder (jSonIndentEngine.currentIndent.ToString ()) : null;
-			this.previousChar = jSonIndentEngine.previousChar;
-			this.isLineStart = jSonIndentEngine.isLineStart;
-			this.isInString = jSonIndentEngine.isInString;
-		}
+    JSonIndentEngine (JSonIndentEngine jSonIndentEngine)
+    {
+      this.editor = jSonIndentEngine.editor;
+      this.offset = jSonIndentEngine.offset;
+      this.line = jSonIndentEngine.line;
+      this.column = jSonIndentEngine.column;
+      this.thisLineIndent = jSonIndentEngine.thisLineIndent;
+      this.nextLineIndent = jSonIndentEngine.nextLineIndent;
+      this.currentIndent = jSonIndentEngine.currentIndent != null ? new StringBuilder (jSonIndentEngine.currentIndent.ToString ()) : null;
+      this.previousChar = jSonIndentEngine.previousChar;
+      this.isLineStart = jSonIndentEngine.isLineStart;
+      this.isInString = jSonIndentEngine.isInString;
+    }
 
-		#region IStateMachineIndentEngine implementation
+    #region IStateMachineIndentEngine implementation
 
-		public IStateMachineIndentEngine Clone ()
-		{
-			return new JSonIndentEngine (this);
-		}
+    public IStateMachineIndentEngine Clone ()
+    {
+      return new JSonIndentEngine (this);
+    }
 
-		public bool IsInsidePreprocessorDirective {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsidePreprocessorDirective {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsidePreprocessorComment {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsidePreprocessorComment {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideStringLiteral {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideStringLiteral {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideVerbatimString {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideVerbatimString {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideCharacter {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideCharacter {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideString {
-			get {
-				return isInString;
-			}
-		}
+    public bool IsInsideString {
+      get {
+        return isInString;
+      }
+    }
 
-		public bool IsInsideLineComment {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideLineComment {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideMultiLineComment {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideMultiLineComment {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideDocLineComment {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideDocLineComment {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideComment {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideComment {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideOrdinaryComment {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideOrdinaryComment {
+      get {
+        return false;
+      }
+    }
 
-		public bool IsInsideOrdinaryCommentOrString {
-			get {
-				return false;
-			}
-		}
+    public bool IsInsideOrdinaryCommentOrString {
+      get {
+        return false;
+      }
+    }
 
-		public bool LineBeganInsideVerbatimString {
-			get {
-				return false;
-			}
-		}
+    public bool LineBeganInsideVerbatimString {
+      get {
+        return false;
+      }
+    }
 
-		public bool LineBeganInsideMultiLineComment {
-			get {
-				return false;
-			}
-		}
+    public bool LineBeganInsideMultiLineComment {
+      get {
+        return false;
+      }
+    }
 
-		#endregion
+    #endregion
 
-		#region IDocumentIndentEngine implementation
-		int savedStringIndent;
-		public void Push (char ch)
-		{
-			var isNewLine = NewLine.IsNewLine (ch);
-			if (!isNewLine) {
-				if (ch == '"') {
-					isInString = !IsInsideString;
-					if (isInString) {
-						savedStringIndent = nextLineIndent;
-						nextLineIndent = 0;
-					} else {
-						nextLineIndent = savedStringIndent;
-					}
-				}
-				if (ch == '{' || ch == '[') {
-					nextLineIndent++;
-				} else if (ch == '}' || ch == ']') {
-					if (thisLineIndent > 0)
-						thisLineIndent--;
-					if (nextLineIndent > 0)
-						nextLineIndent--;
-				} 
-			} else {
-				if (ch == NewLine.LF && previousChar == NewLine.CR) {
-					offset++;
-					previousChar = ch;
-					return;
-				}
-			}
+    #region IDocumentIndentEngine implementation
+    int savedStringIndent;
+    public void Push (char ch)
+    {
+      var isNewLine = NewLine.IsNewLine (ch);
+      if (!isNewLine) {
+        if (ch == '"') {
+          isInString = !IsInsideString;
+          if (isInString) {
+            savedStringIndent = nextLineIndent;
+            nextLineIndent = 0;
+          } else {
+            nextLineIndent = savedStringIndent;
+          }
+        }
+        if (ch == '{' || ch == '[') {
+          nextLineIndent++;
+        } else if (ch == '}' || ch == ']') {
+          if (thisLineIndent > 0)
+            thisLineIndent--;
+          if (nextLineIndent > 0)
+            nextLineIndent--;
+        } 
+      } else {
+        if (ch == NewLine.LF && previousChar == NewLine.CR) {
+          offset++;
+          previousChar = ch;
+          return;
+        }
+      }
 
-			offset++;
-			if (!isNewLine) {
-				// previousNewline = '\0';
+      offset++;
+      if (!isNewLine) {
+        // previousNewline = '\0';
 
-				isLineStart &= char.IsWhiteSpace (ch);
+        isLineStart &= char.IsWhiteSpace (ch);
 
-				if (isLineStart)
-					currentIndent.Append (ch);
+        if (isLineStart)
+          currentIndent.Append (ch);
 
-				if (ch == '\t') {
-					var nextTabStop = (column - 1 + editor.Options.IndentationSize) / editor.Options.IndentationSize;
-					column = 1 + nextTabStop * editor.Options.IndentationSize;
-				} else {
-					column++;
-				}
-			} else {
-				// previousNewline = ch;
-				currentIndent.Length = 0;
-				isLineStart = true;
-				column = 1;
-				line++;
-				thisLineIndent = nextLineIndent;
-			}
-			previousChar = ch;
-		}
+        if (ch == '\t') {
+          var nextTabStop = (column - 1 + editor.Options.IndentationSize) / editor.Options.IndentationSize;
+          column = 1 + nextTabStop * editor.Options.IndentationSize;
+        } else {
+          column++;
+        }
+      } else {
+        // previousNewline = ch;
+        currentIndent.Length = 0;
+        isLineStart = true;
+        column = 1;
+        line++;
+        thisLineIndent = nextLineIndent;
+      }
+      previousChar = ch;
+    }
 
-		public void Reset ()
-		{
-			offset = 0;
-			line = column = 1;
-			thisLineIndent = 0;
-			nextLineIndent = 0;
-			currentIndent = new StringBuilder ();
-			// previousNewline = '\0';
-			previousChar = '\0';
-			isLineStart = true;
-			isInString = false;
-		}
+    public void Reset ()
+    {
+      offset = 0;
+      line = column = 1;
+      thisLineIndent = 0;
+      nextLineIndent = 0;
+      currentIndent = new StringBuilder ();
+      // previousNewline = '\0';
+      previousChar = '\0';
+      isLineStart = true;
+      isInString = false;
+    }
 
-		public void Update (SourceText sourceText, int offset)
-		{
-			if (Offset > offset)
-				Reset ();
+    public void Update (SourceText sourceText, int offset)
+    {
+      if (Offset > offset)
+        Reset ();
 
-			while (Offset < offset) {
-				Push (sourceText [Offset]);
-			}
-		}
+      while (Offset < offset) {
+        Push (sourceText [Offset]);
+      }
+    }
 
-		IDocumentIndentEngine IDocumentIndentEngine.Clone ()
-		{
-			return Clone ();
-		}
+    IDocumentIndentEngine IDocumentIndentEngine.Clone ()
+    {
+      return Clone ();
+    }
 
-		SourceText sourceText;
+    SourceText sourceText;
 
-		public SourceText Document {
-			get {
-				return sourceText ?? (sourceText = new MonoDevelopSourceText (editor));
-			}
-		}
+    public SourceText Document {
+      get {
+        return sourceText ?? (sourceText = new MonoDevelopSourceText (editor));
+      }
+    }
 
-		public string ThisLineIndent {
-			get {
-				if (editor.Options.TabsToSpaces)
-					return new string(' ', thisLineIndent * editor.Options.TabSize);
-				return new string('\t', thisLineIndent);
-			}
-		}
+    public string ThisLineIndent {
+      get {
+        if (editor.Options.TabsToSpaces)
+          return new string(' ', thisLineIndent * editor.Options.TabSize);
+        return new string('\t', thisLineIndent);
+      }
+    }
 
-		public string NextLineIndent {
-			get {
-				if (editor.Options.TabsToSpaces)
-					return new string(' ', nextLineIndent * editor.Options.TabSize);
-				return new string('\t', nextLineIndent);
-			}
-		}
+    public string NextLineIndent {
+      get {
+        if (editor.Options.TabsToSpaces)
+          return new string(' ', nextLineIndent * editor.Options.TabSize);
+        return new string('\t', nextLineIndent);
+      }
+    }
 
-		public string CurrentIndent {
-			get {
-				return currentIndent.ToString ();
-			}
-		}
+    public string CurrentIndent {
+      get {
+        return currentIndent.ToString ();
+      }
+    }
 
-		public bool NeedsReindent {
-			get {
-				return ThisLineIndent != CurrentIndent;
-			}
-		}
+    public bool NeedsReindent {
+      get {
+        return ThisLineIndent != CurrentIndent;
+      }
+    }
 
-		public int Offset {
-			get {
-				return offset;
-			}
-		}
+    public int Offset {
+      get {
+        return offset;
+      }
+    }
 //
-//		public TextLocation Location {
-//			get {
-//				return new TextLocation (line, column);
-//			}
-//		}
+//    public TextLocation Location {
+//      get {
+//        return new TextLocation (line, column);
+//      }
+//    }
 
-		public bool EnableCustomIndentLevels {
-			get;
-			set;
-		}
+    public bool EnableCustomIndentLevels {
+      get;
+      set;
+    }
 
-		#endregion
+    #endregion
 
-		#region ICloneable implementation
+    #region ICloneable implementation
 
-		object ICloneable.Clone ()
-		{
-			return Clone ();
-		}
+    object ICloneable.Clone ()
+    {
+      return Clone ();
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

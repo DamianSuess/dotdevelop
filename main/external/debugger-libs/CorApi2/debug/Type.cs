@@ -88,20 +88,20 @@ namespace Microsoft.Samples.Debugging.CorDebug
             return dv==null?null:new CorValue (dv);
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         // Expose IEnumerable, which can be used with for-each constructs.
         // This will provide an collection of CorType parameters.
-		public CorType[] TypeParameters
+    public CorType[] TypeParameters
         {
             get
             {
-				List<CorType> list = new List<CorType> ();
+        List<CorType> list = new List<CorType> ();
                 ICorDebugTypeEnum etp = null;
                 m_type.EnumerateTypeParameters (out etp);
                 if (etp==null) return null;
-				foreach (CorType t in new CorTypeEnumerator (etp))
-					list.Add (t);
-				return list.ToArray ();
+        foreach (CorType t in new CorTypeEnumerator (etp))
+          list.Add (t);
+        return list.ToArray ();
                 //return new CorTypeEnumerator (etp);
             }
         }

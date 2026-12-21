@@ -33,31 +33,31 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.CodeTemplates
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
-	public interface ICodeTemplateHandler
-	{
-		void InsertTemplate (CodeTemplate template, TextEditor editor, DocumentContext context);
-	}
-	
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	class CodeTemplateCompletionData : CompletionData
-	{
-		readonly TextEditorExtension doc;
-		readonly CodeTemplate template;
-		
-		public CodeTemplateCompletionData (TextEditorExtension doc, CodeTemplate template)
-		{
-			this.doc      = doc;
-			this.template = template;
-			this.CompletionText = template.Shortcut;
-			this.Icon        = template.Icon;
-			this.DisplayText = template.Shortcut;
-			this.Description = template.Shortcut + Environment.NewLine + GettextCatalog.GetString (template.Description);
-		}
-		
-		public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
-		{
-			template.Insert (doc.Editor, doc.DocumentContext);
-		}
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
+  public interface ICodeTemplateHandler
+  {
+    void InsertTemplate (CodeTemplate template, TextEditor editor, DocumentContext context);
+  }
+  
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  class CodeTemplateCompletionData : CompletionData
+  {
+    readonly TextEditorExtension doc;
+    readonly CodeTemplate template;
+    
+    public CodeTemplateCompletionData (TextEditorExtension doc, CodeTemplate template)
+    {
+      this.doc      = doc;
+      this.template = template;
+      this.CompletionText = template.Shortcut;
+      this.Icon        = template.Icon;
+      this.DisplayText = template.Shortcut;
+      this.Description = template.Shortcut + Environment.NewLine + GettextCatalog.GetString (template.Description);
+    }
+    
+    public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
+    {
+      template.Insert (doc.Editor, doc.DocumentContext);
+    }
+  }
 }

@@ -36,112 +36,112 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.PerfTests
 {
-	[TestFixture]
-	[BenchmarkCategory]
-	public class TestFileWatcherHandlers : UITestBase
-	{
-		public override void SetUp ()
-		{
-			InstrumentationService.Enabled = true;
-			PreStart ();
-		}
+  [TestFixture]
+  [BenchmarkCategory]
+  public class TestFileWatcherHandlers : UITestBase
+  {
+    public override void SetUp ()
+    {
+      InstrumentationService.Enabled = true;
+      PreStart ();
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.20)]
-		public void TestHandlers ()
-		{
-			const int fileCount = 1000;
-			OpenApplicationAndWait ();
+    [Test]
+    [Benchmark (Tolerance = 0.20)]
+    public void TestHandlers ()
+    {
+      const int fileCount = 1000;
+      OpenApplicationAndWait ();
 
-			var solutionDirectory = Path.GetDirectoryName (OpenExampleSolutionAndWait (out _));
-			var stressDirectory = Path.Combine (solutionDirectory, "sdk-library", "stress_fsw");
+      var solutionDirectory = Path.GetDirectoryName (OpenExampleSolutionAndWait (out _));
+      var stressDirectory = Path.Combine (solutionDirectory, "sdk-library", "stress_fsw");
 
-			// Wait for the Workspace to finish loading.
-			if (Session.GetTimerCount ("Ide.Workspace.RoslynWorkspaceLoaded") == 0) {
-				Session.RunAndWaitForTimer (() => { }, "Ide.Workspace.RoslynWorkspaceLoaded", 100 * 1000);
-			}
+      // Wait for the Workspace to finish loading.
+      if (Session.GetTimerCount ("Ide.Workspace.RoslynWorkspaceLoaded") == 0) {
+        Session.RunAndWaitForTimer (() => { }, "Ide.Workspace.RoslynWorkspaceLoaded", 100 * 1000);
+      }
 
-			StressFileWatchers (stressDirectory, fileCount);
+      StressFileWatchers (stressDirectory, fileCount);
 
-			var totalTime = TimeSpan.Zero;
+      var totalTime = TimeSpan.Zero;
 
-			foreach (var kvp in trackedCounters) {
-				const string UIThreadMethod = "MonoDevelop.Core.FileService.eventQueue.GetTimings";
-				const string BackgroundMethod = "MonoDevelop.Projects.FileWatcherService.Timings.GetTimings";
+      foreach (var kvp in trackedCounters) {
+        const string UIThreadMethod = "MonoDevelop.Core.FileService.eventQueue.GetTimings";
+        const string BackgroundMethod = "MonoDevelop.Projects.FileWatcherService.Timings.GetTimings";
 
-				var enumValue = kvp.Key;
-				var counterId = kvp.Value;
-				var counterValue = Session.WaitForCounterToExceed (counterId, 0);
+        var enumValue = kvp.Key;
+        var counterId = kvp.Value;
+        var counterValue = Session.WaitForCounterToExceed (counterId, 0);
 
-				var durationUI = GetDuration (UIThreadMethod, enumValue);
-				var durationBackground = GetDuration (BackgroundMethod, enumValue);
+        var durationUI = GetDuration (UIThreadMethod, enumValue);
+        var durationBackground = GetDuration (BackgroundMethod, enumValue);
 
-				Console.WriteLine (
-					"Processed {0} events {1} in UI '{2}' BG '{3}'",
-					counterValue.ToString (),
-					counterId,
-					durationUI.ToString (),
-					durationBackground.ToString ()
-				);
+        Console.WriteLine (
+          "Processed {0} events {1} in UI '{2}' BG '{3}'",
+          counterValue.ToString (),
+          counterId,
+          durationUI.ToString (),
+          durationBackground.ToString ()
+        );
 
-				totalTime += durationUI + durationBackground;
-			}
+        totalTime += durationUI + durationBackground;
+      }
 
-			Benchmark.SetTime (totalTime.TotalSeconds);
-		}
+      Benchmark.SetTime (totalTime.TotalSeconds);
+    }
 
-		const int Created = 0;
-		const int Changed = 1;
-		const int Removed = 4;
-		const int Renamed = 5;
-		static readonly Dictionary<int, string> trackedCounters = new Dictionary<int, string> {
-			{ Created, "FileService.FilesCreated" },
-			{ Changed, "FileService.FilesChanged" },
-			{ Removed, "FileService.FilesRemoved" },
-			{ Renamed, "FileService.FilesRenamed" },
-		};
+    const int Created = 0;
+    const int Changed = 1;
+    const int Removed = 4;
+    const int Renamed = 5;
+    static readonly Dictionary<int, string> trackedCounters = new Dictionary<int, string> {
+      { Created, "FileService.FilesCreated" },
+      { Changed, "FileService.FilesChanged" },
+      { Removed, "FileService.FilesRemoved" },
+      { Renamed, "FileService.FilesRenamed" },
+    };
 
-		void StressFileWatchers (string stressDirectory, int fileCount)
-		{
-			// Initial stabilization might take a bit.
-			foreach (var counter in trackedCounters) {
-				Session.WaitForCounterToStabilize (counter.Value, 40 * 1000, 1000);
-			}
+    void StressFileWatchers (string stressDirectory, int fileCount)
+    {
+      // Initial stabilization might take a bit.
+      foreach (var counter in trackedCounters) {
+        Session.WaitForCounterToStabilize (counter.Value, 40 * 1000, 1000);
+      }
 
-			Directory.CreateDirectory (stressDirectory);
+      Directory.CreateDirectory (stressDirectory);
 
-			// Create file.txt
-			Run (file => File.WriteAllText (file, file), trackedCounters [Created]);
+      // Create file.txt
+      Run (file => File.WriteAllText (file, file), trackedCounters [Created]);
 
-			// Modify file.txt
-			Run (file => File.SetLastWriteTimeUtc (file, DateTime.UtcNow), trackedCounters [Changed]);
+      // Modify file.txt
+      Run (file => File.SetLastWriteTimeUtc (file, DateTime.UtcNow), trackedCounters [Changed]);
 
-			// Rename file.txt -> file.txt2
-			Run (file => FileService.SystemRename (file, file + "2"), trackedCounters [Renamed]);
+      // Rename file.txt -> file.txt2
+      Run (file => FileService.SystemRename (file, file + "2"), trackedCounters [Renamed]);
 
-			// Delete file.txt2
-			Run (file => File.Delete (file + "2"), trackedCounters [Removed]);
+      // Delete file.txt2
+      Run (file => File.Delete (file + "2"), trackedCounters [Removed]);
 
-			// Delete the directory.
-			Directory.Delete (stressDirectory, true);
+      // Delete the directory.
+      Directory.Delete (stressDirectory, true);
 
-			void Run (Action<string> action, string counterId)
-			{
-				var initial = Session.WaitForCounterToStabilize (counterId, 10 * 1000, 1000);
+      void Run (Action<string> action, string counterId)
+      {
+        var initial = Session.WaitForCounterToStabilize (counterId, 10 * 1000, 1000);
 
-				for (int i = 0; i < fileCount; ++i) {
-					var file = Path.Combine (stressDirectory, i.ToString () + ".txt");
-					action (file);
-				}
+        for (int i = 0; i < fileCount; ++i) {
+          var file = Path.Combine (stressDirectory, i.ToString () + ".txt");
+          action (file);
+        }
 
-				Session.WaitForCounterToExceed (counterId, initial + fileCount, 2 * 60 * 1000);
-			}
-		}
+        Session.WaitForCounterToExceed (counterId, initial + fileCount, 2 * 60 * 1000);
+      }
+    }
 
-		TimeSpan GetDuration (string counter, int enumValue)
-		{
-			Array values = typeof (FileService).GetNestedType ("EventDataKind", System.Reflection.BindingFlags.NonPublic).GetEnumValues ();
-			return Session.GlobalInvoke<TimeSpan> (counter, values.GetValue (enumValue));
-		}
-	}
+    TimeSpan GetDuration (string counter, int enumValue)
+    {
+      Array values = typeof (FileService).GetNestedType ("EventDataKind", System.Reflection.BindingFlags.NonPublic).GetEnumValues ();
+      return Session.GlobalInvoke<TimeSpan> (counter, values.GetValue (enumValue));
+    }
+  }
 }

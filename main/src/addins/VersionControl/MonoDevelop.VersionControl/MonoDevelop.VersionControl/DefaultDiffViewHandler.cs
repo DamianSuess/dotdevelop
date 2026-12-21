@@ -32,13 +32,13 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.VersionControl
 {
-	public class DefaultDiffViewHandler : IVersionControlViewHandler
-	{
-		public bool CanHandle (VersionControlItem item, DocumentController controller) => DefaultBlameViewHandler.DefaultVCSViewCanHandle (item, controller);
+  public class DefaultDiffViewHandler : IVersionControlViewHandler
+  {
+    public bool CanHandle (VersionControlItem item, DocumentController controller) => DefaultBlameViewHandler.DefaultVCSViewCanHandle (item, controller);
 
-		public DocumentController CreateView (VersionControlDocumentInfo info)
-		{
-			return new DiffView (info);
-		}
-	}
+    public DocumentController CreateView (VersionControlDocumentInfo info)
+    {
+      return new DiffView (info);
+    }
+  }
 }

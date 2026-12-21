@@ -31,112 +31,112 @@ using System.IO;
 
 namespace UnitTests
 {
-	public static class Util
-	{
-		static string rootDir;
-		static int projectId;
-		static bool tempDirClean;
+  public static class Util
+  {
+    static string rootDir;
+    static int projectId;
+    static bool tempDirClean;
 
-		public static string TestsRootDir {
-			get {
-				if (rootDir == null)
-					rootDir = Path.GetFullPath (Path.Combine (Path.GetDirectoryName (typeof(Util).Assembly.Location), "..", "..", "..", ".."));
-				return rootDir;
-			}
-		}
+    public static string TestsRootDir {
+      get {
+        if (rootDir == null)
+          rootDir = Path.GetFullPath (Path.Combine (Path.GetDirectoryName (typeof(Util).Assembly.Location), "..", "..", "..", ".."));
+        return rootDir;
+      }
+    }
 
-		public static string TmpDir {
-			get {
-				var dir = Path.Combine (TestsRootDir, "tmp");
-				if (!tempDirClean) {
-					tempDirClean = true;
-					ClearTmpDir ();
-				}
-				return dir;
-			}
-		}
+    public static string TmpDir {
+      get {
+        var dir = Path.Combine (TestsRootDir, "tmp");
+        if (!tempDirClean) {
+          tempDirClean = true;
+          ClearTmpDir ();
+        }
+        return dir;
+      }
+    }
 
-		public static string Infoset (XmlNode nod)
-		{
-			StringBuilder sb = new StringBuilder ();
-			GetInfoset (nod, sb);
-			return sb.ToString ();
-		}
+    public static string Infoset (XmlNode nod)
+    {
+      StringBuilder sb = new StringBuilder ();
+      GetInfoset (nod, sb);
+      return sb.ToString ();
+    }
 
-		static void GetInfoset (XmlNode nod, StringBuilder sb)
-		{
-			switch (nod.NodeType) {
-			case XmlNodeType.Document:
-				GetInfoset (((XmlDocument)nod).DocumentElement, sb);
-				break;
-			case XmlNodeType.Attribute:
-				if (nod.LocalName == "xmlns" && nod.NamespaceURI == "http://www.w3.org/2000/xmlns/") return;
-				sb.Append (" " + nod.NamespaceURI + ":" + nod.LocalName + "='" + nod.Value + "'");
-				break;
+    static void GetInfoset (XmlNode nod, StringBuilder sb)
+    {
+      switch (nod.NodeType) {
+      case XmlNodeType.Document:
+        GetInfoset (((XmlDocument)nod).DocumentElement, sb);
+        break;
+      case XmlNodeType.Attribute:
+        if (nod.LocalName == "xmlns" && nod.NamespaceURI == "http://www.w3.org/2000/xmlns/") return;
+        sb.Append (" " + nod.NamespaceURI + ":" + nod.LocalName + "='" + nod.Value + "'");
+        break;
 
-			case XmlNodeType.Element:
-				XmlElement elem = (XmlElement) nod;
-				sb.Append ("<" + elem.NamespaceURI + ":" + elem.LocalName);
+      case XmlNodeType.Element:
+        XmlElement elem = (XmlElement) nod;
+        sb.Append ("<" + elem.NamespaceURI + ":" + elem.LocalName);
 
-				ArrayList ats = new ArrayList ();
-				foreach (XmlAttribute at in elem.Attributes)
-					ats.Add (at.LocalName + " " + at.NamespaceURI);
+        ArrayList ats = new ArrayList ();
+        foreach (XmlAttribute at in elem.Attributes)
+          ats.Add (at.LocalName + " " + at.NamespaceURI);
 
-				ats.Sort ();
+        ats.Sort ();
 
-				foreach (string name in ats) {
-					string[] nn = name.Split (' ');
-					GetInfoset (elem.Attributes[nn[0], nn[1]], sb);
-				}
+        foreach (string name in ats) {
+          string[] nn = name.Split (' ');
+          GetInfoset (elem.Attributes[nn[0], nn[1]], sb);
+        }
 
-				sb.Append (">");
-				foreach (XmlNode cn in elem.ChildNodes)
-					GetInfoset (cn, sb);
-				sb.Append ("</>");
-				break;
+        sb.Append (">");
+        foreach (XmlNode cn in elem.ChildNodes)
+          GetInfoset (cn, sb);
+        sb.Append ("</>");
+        break;
 
-			default:
-				sb.Append (nod.OuterXml);
-				break;
-			}
-		}
+      default:
+        sb.Append (nod.OuterXml);
+        break;
+      }
+    }
 
-		public static string GetSampleDirectory (string directoryName)
-		{
-			string srcDir = Path.Combine (TestsRootDir, "test-files", directoryName);
-			string tmpDir = CreateTmpDir (Path.GetFileName (srcDir));
-			CopyDir (srcDir, tmpDir);
-			return tmpDir;
-		}
+    public static string GetSampleDirectory (string directoryName)
+    {
+      string srcDir = Path.Combine (TestsRootDir, "test-files", directoryName);
+      string tmpDir = CreateTmpDir (Path.GetFileName (srcDir));
+      CopyDir (srcDir, tmpDir);
+      return tmpDir;
+    }
 
-		public static string CreateTmpDir (string hint)
-		{
-			string tmpDir = Path.Combine (TmpDir, hint + "-" + projectId.ToString ());
-			projectId++;
+    public static string CreateTmpDir (string hint)
+    {
+      string tmpDir = Path.Combine (TmpDir, hint + "-" + projectId.ToString ());
+      projectId++;
 
-			if (!Directory.Exists (tmpDir))
-				Directory.CreateDirectory (tmpDir);
-			return tmpDir;
-		}
+      if (!Directory.Exists (tmpDir))
+        Directory.CreateDirectory (tmpDir);
+      return tmpDir;
+    }
 
-		public static void ClearTmpDir ()
-		{
-			if (Directory.Exists (TmpDir))
-				Directory.Delete (TmpDir, true);
-			projectId = 1;
-		}
+    public static void ClearTmpDir ()
+    {
+      if (Directory.Exists (TmpDir))
+        Directory.Delete (TmpDir, true);
+      projectId = 1;
+    }
 
-		static void CopyDir (string src, string dst)
-		{
-			if (!Directory.Exists (dst))
-				Directory.CreateDirectory (dst);
+    static void CopyDir (string src, string dst)
+    {
+      if (!Directory.Exists (dst))
+        Directory.CreateDirectory (dst);
 
-			foreach (string file in Directory.GetFiles (src))
-				File.Copy (file, Path.Combine (dst, Path.GetFileName (file)), overwrite: true);
+      foreach (string file in Directory.GetFiles (src))
+        File.Copy (file, Path.Combine (dst, Path.GetFileName (file)), overwrite: true);
 
-			foreach (string dir in Directory.GetDirectories (src))
-				CopyDir (dir, Path.Combine (dst, Path.GetFileName (dir)));
-		}
-	}
+      foreach (string dir in Directory.GetDirectories (src))
+        CopyDir (dir, Path.Combine (dst, Path.GetFileName (dir)));
+    }
+  }
 }
 

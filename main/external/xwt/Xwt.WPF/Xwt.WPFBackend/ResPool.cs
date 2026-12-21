@@ -37,24 +37,24 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	public static class ResPool
-	{
-		static Dictionary<Color, SolidColorBrush> solidBrushes = new Dictionary<Color, SolidColorBrush> ();
+  public static class ResPool
+  {
+    static Dictionary<Color, SolidColorBrush> solidBrushes = new Dictionary<Color, SolidColorBrush> ();
 
-		public static SolidColorBrush GetSolidBrush (Xwt.Drawing.Color color)
-		{
-			return GetSolidBrush (DataConverter.ToWpfColor (color));
-		}
+    public static SolidColorBrush GetSolidBrush (Xwt.Drawing.Color color)
+    {
+      return GetSolidBrush (DataConverter.ToWpfColor (color));
+    }
 
-		public static SolidColorBrush GetSolidBrush (Color color)
-		{
-			lock (solidBrushes) {
-				SolidColorBrush brush;
-				if (!solidBrushes.TryGetValue (color, out brush))
-					solidBrushes [color] = brush = new SolidColorBrush (color);
+    public static SolidColorBrush GetSolidBrush (Color color)
+    {
+      lock (solidBrushes) {
+        SolidColorBrush brush;
+        if (!solidBrushes.TryGetValue (color, out brush))
+          solidBrushes [color] = brush = new SolidColorBrush (color);
 
-				return brush;
-			}
-		}
-	}
+        return brush;
+      }
+    }
+  }
 }

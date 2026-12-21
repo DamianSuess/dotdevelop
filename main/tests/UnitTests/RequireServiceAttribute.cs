@@ -27,14 +27,14 @@ using System;
 
 namespace UnitTests
 {
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
-	public class RequireServiceAttribute: Attribute
-	{
-		public RequireServiceAttribute (Type serviceType)
-		{
-			ServiceType = serviceType;
-		}
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
+  public class RequireServiceAttribute: Attribute
+  {
+    public RequireServiceAttribute (Type serviceType)
+    {
+      ServiceType = serviceType;
+    }
 
-		public Type ServiceType { get; }
-	}
+    public Type ServiceType { get; }
+  }
 }

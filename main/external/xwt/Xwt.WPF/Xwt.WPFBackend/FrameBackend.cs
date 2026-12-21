@@ -37,129 +37,129 @@ using Color = Xwt.Drawing.Color;
 
 namespace Xwt.WPFBackend
 {
-	public class FrameBackend
-		: WidgetBackend, IFrameBackend
-	{
-		public FrameBackend()
-		{
-			ExGrid grid = new ExGrid();
-			grid.Children.Add (this.groupBox = new SWC.GroupBox ());
-			grid.Children.Add (this.flippedGroupBox = new SWC.GroupBox ());
-			groupBox.SizeChanged += delegate (object sender, SizeChangedEventArgs e)
-			{
-				flippedGroupBox.RenderSize = groupBox.RenderSize;
-			};
+  public class FrameBackend
+    : WidgetBackend, IFrameBackend
+  {
+    public FrameBackend()
+    {
+      ExGrid grid = new ExGrid();
+      grid.Children.Add (this.groupBox = new SWC.GroupBox ());
+      grid.Children.Add (this.flippedGroupBox = new SWC.GroupBox ());
+      groupBox.SizeChanged += delegate (object sender, SizeChangedEventArgs e)
+      {
+        flippedGroupBox.RenderSize = groupBox.RenderSize;
+      };
 
-			this.flippedGroupBox.SetBinding (UIElement.IsEnabledProperty, new Binding ("IsEnabled") { Source = this.groupBox });
-			this.flippedGroupBox.SetBinding (Control.BorderBrushProperty, new Binding ("BorderBrush") { Source = this.groupBox });
-			this.flippedGroupBox.SetBinding (Control.BorderThicknessProperty,
-				new Binding ("BorderThickness") {
-					Source = this.groupBox,
-					Converter =  new HFlippedBorderThicknessConverter ()
-				});
+      this.flippedGroupBox.SetBinding (UIElement.IsEnabledProperty, new Binding ("IsEnabled") { Source = this.groupBox });
+      this.flippedGroupBox.SetBinding (Control.BorderBrushProperty, new Binding ("BorderBrush") { Source = this.groupBox });
+      this.flippedGroupBox.SetBinding (Control.BorderThicknessProperty,
+        new Binding ("BorderThickness") {
+          Source = this.groupBox,
+          Converter =  new HFlippedBorderThicknessConverter ()
+        });
 
-			this.flippedGroupBox.RenderTransformOrigin = new System.Windows.Point (0.5, 0.5);
-			this.flippedGroupBox.RenderTransform = new ScaleTransform (-1, 1);
-			this.flippedGroupBox.Focusable = false;
-			SWC.Panel.SetZIndex (this.flippedGroupBox, -1);
+      this.flippedGroupBox.RenderTransformOrigin = new System.Windows.Point (0.5, 0.5);
+      this.flippedGroupBox.RenderTransform = new ScaleTransform (-1, 1);
+      this.flippedGroupBox.Focusable = false;
+      SWC.Panel.SetZIndex (this.flippedGroupBox, -1);
 
-			Widget = grid;
-		}
+      Widget = grid;
+    }
 
-		public string Label
-		{
-			get { return this.label; }
-			set
-			{
-				if (this.label == value)
-					return;
+    public string Label
+    {
+      get { return this.label; }
+      set
+      {
+        if (this.label == value)
+          return;
 
-				this.label = value;
-				GroupBox.Header = value;
+        this.label = value;
+        GroupBox.Header = value;
 
-				this.flippedGroupBox.Visibility = String.IsNullOrEmpty (value) ? Visibility.Visible : Visibility.Collapsed;
-			}
-		}
+        this.flippedGroupBox.Visibility = String.IsNullOrEmpty (value) ? Visibility.Visible : Visibility.Collapsed;
+      }
+    }
 
-		public Color BorderColor
-		{
-			get { return GroupBox.BorderBrush.ToXwtColor(); }
-			set
-			{
-				if (this.frameType == FrameType.WidgetBox)
-					return;
+    public Color BorderColor
+    {
+      get { return GroupBox.BorderBrush.ToXwtColor(); }
+      set
+      {
+        if (this.frameType == FrameType.WidgetBox)
+          return;
 
-				GroupBox.BorderBrush = new SolidColorBrush (value.ToWpfColor ());
-			}
-		}
+        GroupBox.BorderBrush = new SolidColorBrush (value.ToWpfColor ());
+      }
+    }
 
-		public void SetFrameType (FrameType type)
-		{
-			this.frameType = type;
-			
-			if (type == FrameType.WidgetBox) {
-				GroupBox.ClearValue (Control.BorderThicknessProperty);
-				GroupBox.ClearValue (Control.BorderBrushProperty);
-				GroupBox.ClearValue (Control.PaddingProperty);
-			}
-		}
+    public void SetFrameType (FrameType type)
+    {
+      this.frameType = type;
+      
+      if (type == FrameType.WidgetBox) {
+        GroupBox.ClearValue (Control.BorderThicknessProperty);
+        GroupBox.ClearValue (Control.BorderBrushProperty);
+        GroupBox.ClearValue (Control.PaddingProperty);
+      }
+    }
 
-		public void SetContent (IWidgetBackend child)
-		{
-			if (child == null)
-			{
-				GroupBox.Content = null;
-			}
-			else
-			{
-				GroupBox.Content = child.NativeWidget;
-				SetChildPlacement(child);
-			}
-		}
+    public void SetContent (IWidgetBackend child)
+    {
+      if (child == null)
+      {
+        GroupBox.Content = null;
+      }
+      else
+      {
+        GroupBox.Content = child.NativeWidget;
+        SetChildPlacement(child);
+      }
+    }
 
-		public void SetBorderSize (double left, double right, double top, double bottom)
-		{
-			if (this.frameType == FrameType.WidgetBox)
-				return;
+    public void SetBorderSize (double left, double right, double top, double bottom)
+    {
+      if (this.frameType == FrameType.WidgetBox)
+        return;
 
-			GroupBox.BorderThickness = new Thickness (left, top, right, bottom);
-		}
+      GroupBox.BorderThickness = new Thickness (left, top, right, bottom);
+    }
 
-		public void SetPadding (double left, double right, double top, double bottom)
-		{
-			if (this.frameType == FrameType.WidgetBox)
-				return;
+    public void SetPadding (double left, double right, double top, double bottom)
+    {
+      if (this.frameType == FrameType.WidgetBox)
+        return;
 
-			GroupBox.Padding = new Thickness (left, top, right, bottom);
-		}
+      GroupBox.Padding = new Thickness (left, top, right, bottom);
+    }
 
-		private SWC.GroupBox GroupBox {
-			get { return this.groupBox; }
-		}
+    private SWC.GroupBox GroupBox {
+      get { return this.groupBox; }
+    }
 
-		private readonly SWC.GroupBox groupBox;
-		private readonly SWC.GroupBox flippedGroupBox;
+    private readonly SWC.GroupBox groupBox;
+    private readonly SWC.GroupBox flippedGroupBox;
 
-		private FrameType frameType;
-		private string label;
+    private FrameType frameType;
+    private string label;
 
-		private class HFlippedBorderThicknessConverter
-			: IValueConverter
-		{
-			public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
-			{
-				Thickness t = (Thickness) value;
-				double right = t.Right;
-				t.Right = t.Left;
-				t.Left = right;
+    private class HFlippedBorderThicknessConverter
+      : IValueConverter
+    {
+      public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
+      {
+        Thickness t = (Thickness) value;
+        double right = t.Right;
+        t.Right = t.Left;
+        t.Left = right;
 
-				return t;
-			}
+        return t;
+      }
 
-			public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
-			{
-				throw new NotImplementedException ();
-			}
-		}
-	}
+      public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
+      {
+        throw new NotImplementedException ();
+      }
+    }
+  }
 }

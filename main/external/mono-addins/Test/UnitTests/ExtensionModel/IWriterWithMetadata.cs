@@ -29,29 +29,29 @@ using Mono.Addins;
 
 namespace SimpleApp
 {
-	[TypeExtensionPoint (ExtensionAttributeType=typeof(WriterWithMetadataAttribute))]
-	public interface IWriterWithMetadata
-	{
-		string Write ();
-	}
-	
-	public class WriterWithMetadataAttribute: CustomExtensionAttribute
-	{
-		public WriterWithMetadataAttribute ()
-		{
-		}
-		
-		public WriterWithMetadataAttribute ([NodeAttribute ("Name")] string name, [NodeAttribute ("Version")] int version)
-		{
-			Name = name;
-			Version = version;
-		}
-		
-		[NodeAttribute]
-		public string Name { get; set; }
-		
-		[NodeAttribute]
-		public int Version { get; set; }
-	}
+  [TypeExtensionPoint (ExtensionAttributeType=typeof(WriterWithMetadataAttribute))]
+  public interface IWriterWithMetadata
+  {
+    string Write ();
+  }
+  
+  public class WriterWithMetadataAttribute: CustomExtensionAttribute
+  {
+    public WriterWithMetadataAttribute ()
+    {
+    }
+    
+    public WriterWithMetadataAttribute ([NodeAttribute ("Name")] string name, [NodeAttribute ("Version")] int version)
+    {
+      Name = name;
+      Version = version;
+    }
+    
+    [NodeAttribute]
+    public string Name { get; set; }
+    
+    [NodeAttribute]
+    public int Version { get; set; }
+  }
 }
 

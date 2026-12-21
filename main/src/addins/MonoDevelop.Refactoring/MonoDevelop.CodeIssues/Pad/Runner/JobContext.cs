@@ -27,40 +27,40 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class JobContext : IJobContext
-	{
-		readonly IAnalysisJob job;
+  public class JobContext : IJobContext
+  {
+    readonly IAnalysisJob job;
 
-		readonly AnalysisJobQueue queue;
+    readonly AnalysisJobQueue queue;
 
-		readonly CodeAnalysisBatchRunner runner;
+    readonly CodeAnalysisBatchRunner runner;
 
-		public JobContext(IAnalysisJob job, AnalysisJobQueue queue, CodeAnalysisBatchRunner runner)
-		{
-			if (job == null)
-				throw new ArgumentNullException (nameof(job));
-			if (queue == null)
-				throw new ArgumentNullException (nameof(queue));
-			if (runner == null)
-				throw new ArgumentNullException (nameof(runner));
-			this.job = job;
-			this.queue = queue;
-			this.runner = runner;
-		}
+    public JobContext(IAnalysisJob job, AnalysisJobQueue queue, CodeAnalysisBatchRunner runner)
+    {
+      if (job == null)
+        throw new ArgumentNullException (nameof(job));
+      if (queue == null)
+        throw new ArgumentNullException (nameof(queue));
+      if (runner == null)
+        throw new ArgumentNullException (nameof(runner));
+      this.job = job;
+      this.queue = queue;
+      this.runner = runner;
+    }
 
-		#region IJobContext implementation
-		public void CancelJob ()
-		{
-			job.NotifyCancelled ();
-			queue.Remove (job);
-		}
+    #region IJobContext implementation
+    public void CancelJob ()
+    {
+      job.NotifyCancelled ();
+      queue.Remove (job);
+    }
 
-		public IAnalysisJob Job {
-			get {
-				return job;
-			}
-		}
-		#endregion
-	}
+    public IAnalysisJob Job {
+      get {
+        return job;
+      }
+    }
+    #endregion
+  }
 }
 

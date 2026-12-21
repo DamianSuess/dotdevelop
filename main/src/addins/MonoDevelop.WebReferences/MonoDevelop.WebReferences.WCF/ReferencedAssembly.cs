@@ -28,9 +28,9 @@ using System.Xml.Serialization;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	public class ReferencedAssembly
-	{
-		[XmlAttribute]
-		public string AssemblyName { get; set; }
-	}
+  public class ReferencedAssembly
+  {
+    [XmlAttribute]
+    public string AssemblyName { get; set; }
+  }
 }

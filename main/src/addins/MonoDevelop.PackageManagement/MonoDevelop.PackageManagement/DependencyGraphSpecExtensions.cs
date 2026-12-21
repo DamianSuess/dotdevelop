@@ -29,25 +29,25 @@ using NuGet.ProjectModel;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class DependencyGraphSpecExtensions
-	{
-		public static IReadOnlyList<PackageSpec> GetProjectSpecs (this DependencyGraphSpec dependencySpec, string projectPath)
-		{
-			var mainProjectSpec = dependencySpec.GetProjectSpec (projectPath);
-			if (mainProjectSpec == null)
-				return null;
+  static class DependencyGraphSpecExtensions
+  {
+    public static IReadOnlyList<PackageSpec> GetProjectSpecs (this DependencyGraphSpec dependencySpec, string projectPath)
+    {
+      var mainProjectSpec = dependencySpec.GetProjectSpec (projectPath);
+      if (mainProjectSpec == null)
+        return null;
 
-			var specs = new List<PackageSpec> ();
-			specs.Add (mainProjectSpec);
+      var specs = new List<PackageSpec> ();
+      specs.Add (mainProjectSpec);
 
-			// Look for any DotNetCliTools
-			foreach (var spec in dependencySpec.Projects) {
-				if (spec.IsDotNetCliToolPackageSpecForProject (projectPath)) {
-					specs.Add (spec);
-				}
-			}
+      // Look for any DotNetCliTools
+      foreach (var spec in dependencySpec.Projects) {
+        if (spec.IsDotNetCliToolPackageSpecForProject (projectPath)) {
+          specs.Add (spec);
+        }
+      }
 
-			return specs;
-		}
-	}
+      return specs;
+    }
+  }
 }

@@ -31,68 +31,68 @@ using System.Linq;
 
 namespace MonoDevelop.Core.Collections
 {
-	/// <summary>
-	/// A dictionary that allows multiple items for a single key.
-	/// </summary>
-	class LookupTable<TKey, TElement>
-	{
-		Dictionary<TKey, (TElement Item, ImmutableList<TElement>.Builder List)> lookupItems = new Dictionary<TKey, (TElement Item, ImmutableList<TElement>.Builder List)> ();
+  /// <summary>
+  /// A dictionary that allows multiple items for a single key.
+  /// </summary>
+  class LookupTable<TKey, TElement>
+  {
+    Dictionary<TKey, (TElement Item, ImmutableList<TElement>.Builder List)> lookupItems = new Dictionary<TKey, (TElement Item, ImmutableList<TElement>.Builder List)> ();
 
-		public void Add (TKey key, TElement item)
-		{
-			(TElement Item, ImmutableList<TElement>.Builder List) existingItem;
+    public void Add (TKey key, TElement item)
+    {
+      (TElement Item, ImmutableList<TElement>.Builder List) existingItem;
 
-			if (lookupItems.TryGetValue (key, out existingItem)) {
-				if (existingItem.List == null) {
-					existingItem.List = ImmutableList.CreateBuilder<TElement> ();
-					existingItem.List.Add (existingItem.Item);
-					// Need to add the updated tuple back to the dictionary
-					// otherwise the list is not added.
-					lookupItems [key] = existingItem;
-				}
-				existingItem.List.Add (item);
-			} else {
-				lookupItems.Add (key, (item, null));
-			}
-		}
+      if (lookupItems.TryGetValue (key, out existingItem)) {
+        if (existingItem.List == null) {
+          existingItem.List = ImmutableList.CreateBuilder<TElement> ();
+          existingItem.List.Add (existingItem.Item);
+          // Need to add the updated tuple back to the dictionary
+          // otherwise the list is not added.
+          lookupItems [key] = existingItem;
+        }
+        existingItem.List.Add (item);
+      } else {
+        lookupItems.Add (key, (item, null));
+      }
+    }
 
-		public IEnumerable<TElement> GetItems (TKey key)
-		{
-			(TElement Item, ImmutableList<TElement>.Builder List) existingItem;
+    public IEnumerable<TElement> GetItems (TKey key)
+    {
+      (TElement Item, ImmutableList<TElement>.Builder List) existingItem;
 
-			if (lookupItems.TryGetValue (key, out existingItem)) {
-				if (existingItem.List != null) {
-					return existingItem.List;
-				} else {
-					return GetSingleItemAsEnumerable (existingItem.Item);
-				}
-			}
+      if (lookupItems.TryGetValue (key, out existingItem)) {
+        if (existingItem.List != null) {
+          return existingItem.List;
+        } else {
+          return GetSingleItemAsEnumerable (existingItem.Item);
+        }
+      }
 
-			return Enumerable.Empty<TElement> ();
-		}
+      return Enumerable.Empty<TElement> ();
+    }
 
-		IEnumerable<TElement> GetSingleItemAsEnumerable (TElement item)
-		{
-			yield return item;
-		}
+    IEnumerable<TElement> GetSingleItemAsEnumerable (TElement item)
+    {
+      yield return item;
+    }
 
-		public bool Remove (TKey key, TElement item)
-		{
-			(TElement Item, ImmutableList<TElement>.Builder List) existingItem;
+    public bool Remove (TKey key, TElement item)
+    {
+      (TElement Item, ImmutableList<TElement>.Builder List) existingItem;
 
-			if (lookupItems.TryGetValue (key, out existingItem)) {
-				if (existingItem.List != null) {
-					existingItem.List.Remove (item);
-					if (!existingItem.List.Any ()) {
-						lookupItems.Remove (key);
-					}
-				} else {
-					lookupItems.Remove (key);
-				}
-				return true;
-			}
+      if (lookupItems.TryGetValue (key, out existingItem)) {
+        if (existingItem.List != null) {
+          existingItem.List.Remove (item);
+          if (!existingItem.List.Any ()) {
+            lookupItems.Remove (key);
+          }
+        } else {
+          lookupItems.Remove (key);
+        }
+        return true;
+      }
 
-			return false;
-		}
-	}
+      return false;
+    }
+  }
 }

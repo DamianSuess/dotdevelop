@@ -29,42 +29,42 @@
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Negate a relational expression", Description = "Negate a relational expression.")]
-	public class NegateRelationalExpressionAction : CodeActionProvider
-	{
-		public static bool GetLogicalExpression (RefactoringContext context, out Expression expr, out AstNode token)
-		{
-			expr = null;
-			token = null;
-			var bOp = context.GetNode<BinaryOperatorExpression>();
-			if (bOp != null && bOp.OperatorToken.Contains(context.Location) && CSharpUtil.IsRelationalOperator (bOp.Operator)) {
-				expr = bOp;
-				token = bOp.OperatorToken;
-				return true;
-			}
+  [ContextAction ("Negate a relational expression", Description = "Negate a relational expression.")]
+  public class NegateRelationalExpressionAction : CodeActionProvider
+  {
+    public static bool GetLogicalExpression (RefactoringContext context, out Expression expr, out AstNode token)
+    {
+      expr = null;
+      token = null;
+      var bOp = context.GetNode<BinaryOperatorExpression>();
+      if (bOp != null && bOp.OperatorToken.Contains(context.Location) && CSharpUtil.IsRelationalOperator (bOp.Operator)) {
+        expr = bOp;
+        token = bOp.OperatorToken;
+        return true;
+      }
 
-			var uOp = context.GetNode<UnaryOperatorExpression>();
-			if (uOp != null && uOp.OperatorToken.Contains(context.Location) && uOp.Operator == UnaryOperatorType.Not) {
-				expr = uOp;
-				token = uOp.OperatorToken;
-				return true;
-			}
-			return false;
-		}
+      var uOp = context.GetNode<UnaryOperatorExpression>();
+      if (uOp != null && uOp.OperatorToken.Contains(context.Location) && uOp.Operator == UnaryOperatorType.Not) {
+        expr = uOp;
+        token = uOp.OperatorToken;
+        return true;
+      }
+      return false;
+    }
 
-		public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			Expression expr = null;
-			AstNode token;
-			if (!GetLogicalExpression (context, out expr, out token))
-				yield break;
-			yield return new CodeAction (
-				string.Format (context.TranslateString ("Negate '{0}'"), expr),
-				script => {
-					script.Replace (expr, CSharpUtil.InvertCondition(expr));
-				}, 
-				token
-			);
-		}
-	}
+    public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      Expression expr = null;
+      AstNode token;
+      if (!GetLogicalExpression (context, out expr, out token))
+        yield break;
+      yield return new CodeAction (
+        string.Format (context.TranslateString ("Negate '{0}'"), expr),
+        script => {
+          script.Replace (expr, CSharpUtil.InvertCondition(expr));
+        }, 
+        token
+      );
+    }
+  }
 }

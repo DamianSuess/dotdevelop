@@ -2,7 +2,7 @@
 // Unit tests for SystemWindowsFormsExecutableTargetRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2006,2008 Novell, Inc (http://www.novell.com)
 //
@@ -40,49 +40,49 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Ui {
 
-	[TestFixture]
-	public class GtkSharpExecutableTargetTest {
+  [TestFixture]
+  public class GtkSharpExecutableTargetTest {
 
-		private IAssemblyRule rule;
-		private TestRunner runner;
+    private IAssemblyRule rule;
+    private TestRunner runner;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			rule = new GtkSharpExecutableTargetRule ();
-			runner = new TestRunner (rule);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      rule = new GtkSharpExecutableTargetRule ();
+      runner = new TestRunner (rule);
+    }
 
-		[Test]
-		public void Library ()
-		{
-			AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (Assembly.GetExecutingAssembly ().Location);
-			// this (unit test) assembly is a library (dll) and has no entry point
-			Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckAssembly (assembly));
-		}
+    [Test]
+    public void Library ()
+    {
+      AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (Assembly.GetExecutingAssembly ().Location);
+      // this (unit test) assembly is a library (dll) and has no entry point
+      Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckAssembly (assembly));
+    }
 
-		[Test]
-		public void ConsoleExe ()
-		{
-			AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (new MemoryStream (ExecutableTargetTest.conexe_exe));
-			// this assembly is a executable (exe) but doesn't refer to SWF
-			Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckAssembly (assembly));
-		}
+    [Test]
+    public void ConsoleExe ()
+    {
+      AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (new MemoryStream (ExecutableTargetTest.conexe_exe));
+      // this assembly is a executable (exe) but doesn't refer to SWF
+      Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckAssembly (assembly));
+    }
 
-		[Test]
-		public void WinExe ()
-		{
-			AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (new MemoryStream (ExecutableTargetTest.gtk_winexe_exe));
-			// this assembly is a executable (exe), refer to gtk-sharp and is compiled with /winexe
-			Assert.AreEqual (RuleResult.Success, runner.CheckAssembly (assembly));
-		}
+    [Test]
+    public void WinExe ()
+    {
+      AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (new MemoryStream (ExecutableTargetTest.gtk_winexe_exe));
+      // this assembly is a executable (exe), refer to gtk-sharp and is compiled with /winexe
+      Assert.AreEqual (RuleResult.Success, runner.CheckAssembly (assembly));
+    }
 
-		[Test]
-		public void GtkExe ()
-		{
-			AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (new MemoryStream (ExecutableTargetTest.gtkexe_exe));
-			// this assembly is a executable (exe) and refer to gtk-sharp but isn't compiled with /winexe
-			Assert.AreEqual (RuleResult.Failure, runner.CheckAssembly (assembly));
-		}
-	}
+    [Test]
+    public void GtkExe ()
+    {
+      AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (new MemoryStream (ExecutableTargetTest.gtkexe_exe));
+      // this assembly is a executable (exe) and refer to gtk-sharp but isn't compiled with /winexe
+      Assert.AreEqual (RuleResult.Failure, runner.CheckAssembly (assembly));
+    }
+  }
 }

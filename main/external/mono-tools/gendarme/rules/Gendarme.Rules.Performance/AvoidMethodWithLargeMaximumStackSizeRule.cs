@@ -2,7 +2,7 @@
 // Gendarme.Rules.Performance.AvoidMethodWithLargeMaximumStackSizeRule
 //
 // Authors:
-//	Jb Evain <jbevain@novell.com>
+//  Jb Evain <jbevain@novell.com>
 //
 // Copyright (C) 2009 Novell, Inc (http://www.novell.com)
 //
@@ -37,38 +37,38 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Performance {
 
-	/// <summary>
-	/// This rule fires if a method has a large maximum stack size (default is
-	/// 100). Having a large maximum stack size makes it hard to generate code that 
-	/// performs well and, likely, makes the code harder to understand.
-	/// </summary>
-	/// <remarks>This rule is available since Gendarme 2.6</remarks>
+  /// <summary>
+  /// This rule fires if a method has a large maximum stack size (default is
+  /// 100). Having a large maximum stack size makes it hard to generate code that 
+  /// performs well and, likely, makes the code harder to understand.
+  /// </summary>
+  /// <remarks>This rule is available since Gendarme 2.6</remarks>
 
-	[Problem ("The method has a large max stack, which is a sign of complex code.")]
-	[Solution ("Refactor your code to reduce the size of the method.")]
-	public class AvoidMethodWithLargeMaximumStackSizeRule : Rule, IMethodRule {
+  [Problem ("The method has a large max stack, which is a sign of complex code.")]
+  [Solution ("Refactor your code to reduce the size of the method.")]
+  public class AvoidMethodWithLargeMaximumStackSizeRule : Rule, IMethodRule {
 
-		private int max_stack_size = 100;
+    private int max_stack_size = 100;
 
-		public int MaximumStackSize {
-			get { return max_stack_size; }
-			set { max_stack_size = value; }
-		}
+    public int MaximumStackSize {
+      get { return max_stack_size; }
+      set { max_stack_size = value; }
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// ingore methods without body and generated code
-			if (!method.HasBody || method.IsGeneratedCode ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // ingore methods without body and generated code
+      if (!method.HasBody || method.IsGeneratedCode ())
+        return RuleResult.DoesNotApply;
 
-			int num = method.Body.MaxStackSize;
-			if (num <= MaximumStackSize)
-				return RuleResult.Success;
+      int num = method.Body.MaxStackSize;
+      if (num <= MaximumStackSize)
+        return RuleResult.Success;
 
-			string msg = String.Format (CultureInfo.InvariantCulture, 
-				"Found {0} maximum stack size (maximum {1}).", num, MaximumStackSize);
-			Runner.Report (method, Severity.High, Confidence.High, msg);
-			return RuleResult.Failure;
-		}
-	}
+      string msg = String.Format (CultureInfo.InvariantCulture, 
+        "Found {0} maximum stack size (maximum {1}).", num, MaximumStackSize);
+      Runner.Report (method, Severity.High, Confidence.High, msg);
+      return RuleResult.Failure;
+    }
+  }
 }

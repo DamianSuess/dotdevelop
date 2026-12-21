@@ -30,50 +30,50 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("Call resolves to Object.GetHashCode, which is reference based",
-//	                   Description = "Finds calls to Object.GetHashCode inside overridden GetHashCode.",
-//	                   Category = IssueCategories.CodeQualityIssues,
-//	                   Severity = Severity.Warning,
+//  [IssueDescription("Call resolves to Object.GetHashCode, which is reference based",
+//                     Description = "Finds calls to Object.GetHashCode inside overridden GetHashCode.",
+//                     Category = IssueCategories.CodeQualityIssues,
+//                     Severity = Severity.Warning,
 //                       AnalysisDisableKeyword = "BaseObjectGetHashCodeCallInGetHashCode")]
-	public class IncorrectCallToObjectGetHashCodeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<IncorrectCallToObjectGetHashCodeIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+  public class IncorrectCallToObjectGetHashCodeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<IncorrectCallToObjectGetHashCodeIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				// Check that this declaration is a GetHashCode override, _then_ continue traversing
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        // Check that this declaration is a GetHashCode override, _then_ continue traversing
 
-				if (methodDeclaration.Name != "GetHashCode") {
-					return;
-				}
-				if (!methodDeclaration.Modifiers.HasFlag(Modifiers.Override)) {
-					return;
-				}
+        if (methodDeclaration.Name != "GetHashCode") {
+          return;
+        }
+        if (!methodDeclaration.Modifiers.HasFlag(Modifiers.Override)) {
+          return;
+        }
 
-				base.VisitMethodDeclaration(methodDeclaration);
-			}
+        base.VisitMethodDeclaration(methodDeclaration);
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
 
-				var resolveResult = ctx.Resolve(invocationExpression) as InvocationResolveResult;
-				if (resolveResult == null || !(resolveResult.TargetResult is ThisResolveResult) || resolveResult.Member.Name != "GetHashCode" ||
-				    !resolveResult.Member.DeclaringTypeDefinition.IsKnownType(KnownTypeCode.Object)) {
-					return;
-				}
-				AddIssue(new CodeIssue(invocationExpression, ctx.TranslateString("Call resolves to Object.GetHashCode, which is reference based")));
-			}
-		}
-	}
+        var resolveResult = ctx.Resolve(invocationExpression) as InvocationResolveResult;
+        if (resolveResult == null || !(resolveResult.TargetResult is ThisResolveResult) || resolveResult.Member.Name != "GetHashCode" ||
+            !resolveResult.Member.DeclaringTypeDefinition.IsKnownType(KnownTypeCode.Object)) {
+          return;
+        }
+        AddIssue(new CodeIssue(invocationExpression, ctx.TranslateString("Call resolves to Object.GetHashCode, which is reference based")));
+      }
+    }
+  }
 }
 

@@ -27,13 +27,13 @@ using Xwt;
 
 namespace MonoDevelop.PackageManagement
 {
-	class AccessibleSpacerCellView : CanvasCellView
-	{
-		static Size size = new Size (5, 5);
+  class AccessibleSpacerCellView : CanvasCellView
+  {
+    static Size size = new Size (5, 5);
 
-		protected override Size OnGetRequiredSize (SizeConstraint widthConstraint)
-		{
-			return size;
-		}
-	}
+    protected override Size OnGetRequiredSize (SizeConstraint widthConstraint)
+    {
+      return size;
+    }
+  }
 }

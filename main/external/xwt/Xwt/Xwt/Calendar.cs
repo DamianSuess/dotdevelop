@@ -28,91 +28,91 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	[BackendType (typeof(ICalendarBackend))]
-	public class Calendar : Widget
-	{
-		EventHandler valueChanged;
+  [BackendType (typeof(ICalendarBackend))]
+  public class Calendar : Widget
+  {
+    EventHandler valueChanged;
 
-		static Calendar ()
-		{
-			MapEvent (CalendarEvent.ValueChanged, typeof(Calendar), "OnValueChanged");
-		}
+    static Calendar ()
+    {
+      MapEvent (CalendarEvent.ValueChanged, typeof(Calendar), "OnValueChanged");
+    }
 
-		protected new class WidgetBackendHost: Widget.WidgetBackendHost, ICalendarEventSink
-		{
-			public void OnValueChanged ()
-			{
-				((Calendar)Parent).OnValueChanged (EventArgs.Empty);
-			}
-		}
+    protected new class WidgetBackendHost: Widget.WidgetBackendHost, ICalendarEventSink
+    {
+      public void OnValueChanged ()
+      {
+        ((Calendar)Parent).OnValueChanged (EventArgs.Empty);
+      }
+    }
 
-		public Calendar ()
-		{
-			MinimumDate = DateTime.MinValue;
-			MaximumDate = DateTime.MaxValue;
-			Date = DateTime.Now;
-		}
+    public Calendar ()
+    {
+      MinimumDate = DateTime.MinValue;
+      MaximumDate = DateTime.MaxValue;
+      Date = DateTime.Now;
+    }
 
-		ICalendarBackend Backend {
-			get { return (ICalendarBackend)BackendHost.Backend; }
-		}
+    ICalendarBackend Backend {
+      get { return (ICalendarBackend)BackendHost.Backend; }
+    }
 
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
 
-		public DateTime Date {
-			get {
-				return Backend.Date;
-			}
-			set {
-				Backend.Date = value;
-			}
-		}
+    public DateTime Date {
+      get {
+        return Backend.Date;
+      }
+      set {
+        Backend.Date = value;
+      }
+    }
 
-		public DateTime MinimumDate {
-			get {
-				return Backend.MinimumDate;
-			}
-			set {
-				Backend.MinimumDate = value;
-				if (MinimumDate > MaximumDate)
-					MaximumDate = MinimumDate;
-				if (Date < MinimumDate)
-					Date = MinimumDate;
-			}
-		}
+    public DateTime MinimumDate {
+      get {
+        return Backend.MinimumDate;
+      }
+      set {
+        Backend.MinimumDate = value;
+        if (MinimumDate > MaximumDate)
+          MaximumDate = MinimumDate;
+        if (Date < MinimumDate)
+          Date = MinimumDate;
+      }
+    }
 
-		public DateTime MaximumDate {
-			get {
-				return Backend.MaximumDate;
-			}
-			set {
-				Backend.MaximumDate = value;
-				if (MaximumDate < MinimumDate)
-					MinimumDate = MaximumDate;
-				if (Date > MaximumDate)
-					Date = MaximumDate;
-			}
-		}
+    public DateTime MaximumDate {
+      get {
+        return Backend.MaximumDate;
+      }
+      set {
+        Backend.MaximumDate = value;
+        if (MaximumDate < MinimumDate)
+          MinimumDate = MaximumDate;
+        if (Date > MaximumDate)
+          Date = MaximumDate;
+      }
+    }
 
-		protected virtual void OnValueChanged (EventArgs e)
-		{
-			if (valueChanged != null)
-				valueChanged (this, e);
-		}
+    protected virtual void OnValueChanged (EventArgs e)
+    {
+      if (valueChanged != null)
+        valueChanged (this, e);
+    }
 
-		public event EventHandler ValueChanged {
-			add {
-				BackendHost.OnBeforeEventAdd (CalendarEvent.ValueChanged, valueChanged);
-				valueChanged += value;
-			}
-			remove {
-				valueChanged -= value;
-				BackendHost.OnAfterEventRemove (CalendarEvent.ValueChanged, valueChanged);
-			}
-		}
-	}
+    public event EventHandler ValueChanged {
+      add {
+        BackendHost.OnBeforeEventAdd (CalendarEvent.ValueChanged, valueChanged);
+        valueChanged += value;
+      }
+      remove {
+        valueChanged -= value;
+        BackendHost.OnAfterEventRemove (CalendarEvent.ValueChanged, valueChanged);
+      }
+    }
+  }
 }
 

@@ -31,104 +31,104 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide
 {
-	class ThreadedRenderer : IDisposable
-	{
-		Gtk.Widget owner;
-		SurfaceWrapper surface;
-		ManualResetEventSlim runningSignal;
+  class ThreadedRenderer : IDisposable
+  {
+    Gtk.Widget owner;
+    SurfaceWrapper surface;
+    ManualResetEventSlim runningSignal;
 
-		static ThreadedRenderer ()
-		{
-			// Initialize enough threads for all renderers at once so they dont all stutter at the start
-			ThreadPool.SetMinThreads (20, 20);
-		}
+    static ThreadedRenderer ()
+    {
+      // Initialize enough threads for all renderers at once so they dont all stutter at the start
+      ThreadPool.SetMinThreads (20, 20);
+    }
 
-		public ThreadedRenderer (Gtk.Widget owner)
-		{
-			this.owner = owner;
-			runningSignal = new ManualResetEventSlim (true);
-		}
+    public ThreadedRenderer (Gtk.Widget owner)
+    {
+      this.owner = owner;
+      runningSignal = new ManualResetEventSlim (true);
+    }
 
-		public void Dispose ()
-		{
-			if (surface != null)
-				surface.Dispose ();
-		}
+    public void Dispose ()
+    {
+      if (surface != null)
+        surface.Dispose ();
+    }
 
-		double Scale {
-			get;
-			set;
-		}
+    double Scale {
+      get;
+      set;
+    }
 
-		int TargetWidth {
-			get { return (int)(owner.Allocation.Width * Scale); }
-		}
+    int TargetWidth {
+      get { return (int)(owner.Allocation.Width * Scale); }
+    }
 
-		int TargetHeight {
-			get { return (int)(owner.Allocation.Height * Scale); }
-		}
+    int TargetHeight {
+      get { return (int)(owner.Allocation.Height * Scale); }
+    }
 
-		void UpdateScale ()
-		{
-			if (MonoDevelop.Core.Platform.IsMac) {
-				using (var similar = Gdk.CairoHelper.Create (owner.GdkWindow)) {
-					Scale = QuartzSurface.GetRetinaScale (similar);
-				}
-			} else {
-				Scale = 1;
-			}
-		}
+    void UpdateScale ()
+    {
+      if (MonoDevelop.Core.Platform.IsMac) {
+        using (var similar = Gdk.CairoHelper.Create (owner.GdkWindow)) {
+          Scale = QuartzSurface.GetRetinaScale (similar);
+        }
+      } else {
+        Scale = 1;
+      }
+    }
 
-		public void QueueThreadedDraw (Action<Cairo.Context> drawCallback)
-		{
-			if (!owner.IsRealized)
-				return;
+    public void QueueThreadedDraw (Action<Cairo.Context> drawCallback)
+    {
+      if (!owner.IsRealized)
+        return;
 
-			runningSignal.Wait ();
+      runningSignal.Wait ();
 
-			UpdateScale ();
+      UpdateScale ();
 
-			if (surface == null || surface.Height != TargetHeight || surface.Width != TargetWidth) {
-				using (var similar = Gdk.CairoHelper.Create (owner.GdkWindow)) {
-					if (surface != null)
-						surface.Dispose ();
-					surface = new SurfaceWrapper (similar, TargetWidth, TargetHeight);
-				}
-			}
-			runningSignal.Reset ();
-			this.OnDraw (drawCallback);
-			//ThreadPool.QueueUserWorkItem (new WaitCallback (this.OnDraw), drawCallback);
-			owner.QueueDraw ();
-		}
+      if (surface == null || surface.Height != TargetHeight || surface.Width != TargetWidth) {
+        using (var similar = Gdk.CairoHelper.Create (owner.GdkWindow)) {
+          if (surface != null)
+            surface.Dispose ();
+          surface = new SurfaceWrapper (similar, TargetWidth, TargetHeight);
+        }
+      }
+      runningSignal.Reset ();
+      this.OnDraw (drawCallback);
+      //ThreadPool.QueueUserWorkItem (new WaitCallback (this.OnDraw), drawCallback);
+      owner.QueueDraw ();
+    }
 
-		public bool Show (Cairo.Context context)
-		{
-			UpdateScale ();
-			if (surface == null || surface.Width != TargetWidth || surface.Height != TargetHeight)
-				return false;
+    public bool Show (Cairo.Context context)
+    {
+      UpdateScale ();
+      if (surface == null || surface.Width != TargetWidth || surface.Height != TargetHeight)
+        return false;
 
-			runningSignal.Wait ();
-			context.Scale (1 / Scale, 1 / Scale);
-			surface.Surface.Show (context, owner.Allocation.X * Scale, owner.Allocation.Y * Scale);
-			context.Scale (Scale, Scale);
-			return true;
-		}
+      runningSignal.Wait ();
+      context.Scale (1 / Scale, 1 / Scale);
+      surface.Surface.Show (context, owner.Allocation.X * Scale, owner.Allocation.Y * Scale);
+      context.Scale (Scale, Scale);
+      return true;
+    }
 
-		void OnDraw (object data)
-		{
-			Action<Cairo.Context> callback = (Action<Cairo.Context>) data;
+    void OnDraw (object data)
+    {
+      Action<Cairo.Context> callback = (Action<Cairo.Context>) data;
 
-			using (var context = new Cairo.Context (surface.Surface)) {
-				context.Operator = Cairo.Operator.Source;
-				context.SetSourceRGBA (0, 0, 0, 0);
-				context.Paint ();
-				context.Operator = Cairo.Operator.Over;
+      using (var context = new Cairo.Context (surface.Surface)) {
+        context.Operator = Cairo.Operator.Source;
+        context.SetSourceRGBA (0, 0, 0, 0);
+        context.Paint ();
+        context.Operator = Cairo.Operator.Over;
 
-				context.Scale (Scale, Scale);
-				callback (context);
-			}
-			runningSignal.Set ();
-		}
-	}
+        context.Scale (Scale, Scale);
+        callback (context);
+      }
+      runningSignal.Set ();
+    }
+  }
 }
 

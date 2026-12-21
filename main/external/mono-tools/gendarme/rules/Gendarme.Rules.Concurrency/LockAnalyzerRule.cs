@@ -2,7 +2,7 @@
 // Gendarme.Rules.Concurrency.LockAnalyzerRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008,2010 Novell, Inc (http://www.novell.com)
 //
@@ -38,42 +38,42 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Concurrency {
 
-	[EngineDependency (typeof (OpCodeEngine))]
-	abstract public class LockAnalyzerRule : Rule, IMethodRule {
+  [EngineDependency (typeof (OpCodeEngine))]
+  abstract public class LockAnalyzerRule : Rule, IMethodRule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// is this module using Monitor.Enter ? (lock in c#)
-			// if not then this rule does not need to be executed for the module
-			// note: mscorlib.dll is an exception since it defines, not refer, System.Threading.Monitor
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
-					e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
-						return tr.IsNamed ("System.Threading", "Monitor");
-					}));
-			};
-		}
+      // is this module using Monitor.Enter ? (lock in c#)
+      // if not then this rule does not need to be executed for the module
+      // note: mscorlib.dll is an exception since it defines, not refer, System.Threading.Monitor
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
+          e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
+            return tr.IsNamed ("System.Threading", "Monitor");
+          }));
+      };
+    }
 
 
-		abstract public void Analyze (MethodDefinition method, MethodReference enter, Instruction ins);
+    abstract public void Analyze (MethodDefinition method, MethodReference enter, Instruction ins);
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			// avoid looping if we're sure there's no call in the method
-			if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-				return RuleResult.DoesNotApply;
+      // avoid looping if we're sure there's no call in the method
+      if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+        return RuleResult.DoesNotApply;
 
-			foreach (Instruction ins in method.Body.Instructions) {
-				MethodReference mr = ins.GetMethod ();
-				if (mr.IsNamed ("System.Threading", "Monitor", "Enter"))
-					Analyze (method, mr, ins);
-			}
-			return Runner.CurrentRuleResult;
-		}
-	}
+      foreach (Instruction ins in method.Body.Instructions) {
+        MethodReference mr = ins.GetMethod ();
+        if (mr.IsNamed ("System.Threading", "Monitor", "Enter"))
+          Analyze (method, mr, ins);
+      }
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

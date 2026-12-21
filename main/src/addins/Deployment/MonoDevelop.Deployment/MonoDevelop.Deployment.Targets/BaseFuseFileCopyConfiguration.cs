@@ -32,24 +32,24 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Deployment.Targets
 {
-	
-	
-	public abstract class BaseFuseFileCopyConfiguration : LocalFileCopyConfiguration
-	{
-		string extraMountArguments = string.Empty;
-		
-		[ItemProperty]
-		public string ExtraMountArguments {
-			set { extraMountArguments = value; }
-			get { return extraMountArguments; }
-		}
-		
-		public override void CopyFrom (FileCopyConfiguration other)
-		{
-			base.CopyFrom (other);
-			BaseFuseFileCopyConfiguration conf = other as BaseFuseFileCopyConfiguration;
-			if (conf != null)
-				extraMountArguments= conf.extraMountArguments;
-		}
-	}
+  
+  
+  public abstract class BaseFuseFileCopyConfiguration : LocalFileCopyConfiguration
+  {
+    string extraMountArguments = string.Empty;
+    
+    [ItemProperty]
+    public string ExtraMountArguments {
+      set { extraMountArguments = value; }
+      get { return extraMountArguments; }
+    }
+    
+    public override void CopyFrom (FileCopyConfiguration other)
+    {
+      base.CopyFrom (other);
+      BaseFuseFileCopyConfiguration conf = other as BaseFuseFileCopyConfiguration;
+      if (conf != null)
+        extraMountArguments= conf.extraMountArguments;
+    }
+  }
 }

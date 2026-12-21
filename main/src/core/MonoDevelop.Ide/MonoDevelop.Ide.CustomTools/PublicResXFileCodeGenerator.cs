@@ -42,11 +42,11 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.CustomTools
 {
-	public class PublicResXFileCodeGenerator : ISingleFileCustomTool
-	{
-		public Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
-		{
-			return ResXFileCodeGenerator.GenerateFile (file, result, false);
-		}
-	}
+  public class PublicResXFileCodeGenerator : ISingleFileCustomTool
+  {
+    public Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
+    {
+      return ResXFileCodeGenerator.GenerateFile (file, result, false);
+    }
+  }
 }

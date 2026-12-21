@@ -30,50 +30,50 @@ using Foundation;
 
 namespace Xwt.Mac
 {
-	static class Messaging
-	{
-		const string LIBOBJC_DYLIB = "objc";
+  static class Messaging
+  {
+    const string LIBOBJC_DYLIB = "objc";
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
-		public static extern void void_objc_msgSend_int_NSRange (IntPtr handle, IntPtr sel, IntPtr a1, NSRange a2);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
+    public static extern void void_objc_msgSend_int_NSRange (IntPtr handle, IntPtr sel, IntPtr a1, NSRange a2);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
-		public static extern void void_objc_msgSend (IntPtr handle, IntPtr sel);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
+    public static extern void void_objc_msgSend (IntPtr handle, IntPtr sel);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
-		public static extern bool bool_objc_msgSend_IntPtr_IntPtr (IntPtr handle, IntPtr sel, IntPtr a1, IntPtr a2);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
+    public static extern bool bool_objc_msgSend_IntPtr_IntPtr (IntPtr handle, IntPtr sel, IntPtr a1, IntPtr a2);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSendSuper")]
-		public static extern IntPtr IntPtr_objc_msgSendSuper_IntPtr (IntPtr superHandle, IntPtr sel, IntPtr a1);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSendSuper")]
+    public static extern IntPtr IntPtr_objc_msgSendSuper_IntPtr (IntPtr superHandle, IntPtr sel, IntPtr a1);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
-		public static extern IntPtr IntPtr_objc_msgSend_IntPtr (IntPtr handle, IntPtr sel, IntPtr a1);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
+    public static extern IntPtr IntPtr_objc_msgSend_IntPtr (IntPtr handle, IntPtr sel, IntPtr a1);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
-		public static extern IntPtr IntPtr_objc_msgSend (IntPtr handle, IntPtr sel);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
+    public static extern IntPtr IntPtr_objc_msgSend (IntPtr handle, IntPtr sel);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
-		public static extern IntPtr IntPtr_objc_msgSend_IntPtr_IntPtr (IntPtr handle, IntPtr sel, IntPtr a1, IntPtr a2);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
+    public static extern IntPtr IntPtr_objc_msgSend_IntPtr_IntPtr (IntPtr handle, IntPtr sel, IntPtr a1, IntPtr a2);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
-		public static extern void void_objc_msgSend_bool (IntPtr handle, IntPtr sel, bool a1);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint="objc_msgSend")]
+    public static extern void void_objc_msgSend_bool (IntPtr handle, IntPtr sel, bool a1);
 
-		//[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
-		//public static extern long Int64_objc_msgSend (IntPtr receiver, IntPtr selector);
+    //[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
+    //public static extern long Int64_objc_msgSend (IntPtr receiver, IntPtr selector);
 
-		//[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
-		//public static extern int int_objc_msgSend (IntPtr receiver, IntPtr selector);
+    //[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
+    //public static extern int int_objc_msgSend (IntPtr receiver, IntPtr selector);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
-		public static extern void void_objc_msgSend_int (IntPtr receiver, IntPtr selector, int arg1);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
+    public static extern void void_objc_msgSend_int (IntPtr receiver, IntPtr selector, int arg1);
 
-		[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
-		public static extern void void_objc_msgSend_Int64 (IntPtr receiver, IntPtr selector, long arg1);
+    [DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSend")]
+    public static extern void void_objc_msgSend_Int64 (IntPtr receiver, IntPtr selector, long arg1);
 
-		//[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSendSuper")]
-		//public static extern void void_objc_msgSendSuper_int (IntPtr receiver, IntPtr selector, int arg1);
+    //[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSendSuper")]
+    //public static extern void void_objc_msgSendSuper_int (IntPtr receiver, IntPtr selector, int arg1);
 
-		//[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSendSuper")]
-		//public static extern void void_objc_msgSendSuper_Int64 (IntPtr receiver, IntPtr selector, long arg1);
-	}
+    //[DllImport (LIBOBJC_DYLIB, EntryPoint = "objc_msgSendSuper")]
+    //public static extern void void_objc_msgSendSuper_Int64 (IntPtr receiver, IntPtr selector, long arg1);
+  }
 }

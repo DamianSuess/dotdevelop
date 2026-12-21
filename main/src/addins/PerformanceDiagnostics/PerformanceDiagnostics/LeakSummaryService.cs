@@ -29,16 +29,16 @@ using System.Threading.Tasks;
 
 namespace PerformanceDiagnosticsAddIn
 {
-	public static class LeakSummaryService
-	{
-		public static async Task Dump (TextWriter log)
-		{
-			var (summary, delta) = await LeakHelpers.GetSummary (steady: true);
-			log.WriteLine ("Summary:");
-			log.WriteLine (summary);
-			log.WriteLine ();
-			log.WriteLine ("Delta:");
-			log.WriteLine (delta);
-		}
-	}
+  public static class LeakSummaryService
+  {
+    public static async Task Dump (TextWriter log)
+    {
+      var (summary, delta) = await LeakHelpers.GetSummary (steady: true);
+      log.WriteLine ("Summary:");
+      log.WriteLine (summary);
+      log.WriteLine ();
+      log.WriteLine ("Delta:");
+      log.WriteLine (delta);
+    }
+  }
 }

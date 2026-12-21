@@ -30,36 +30,36 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProjectModifiedEventArgs : EventArgs
-	{
-		public ProjectModifiedEventArgs (IDotNetProject project, string propertyName)
-		{
-			Project = project;
-			PropertyName = propertyName;
-		}
+  internal class ProjectModifiedEventArgs : EventArgs
+  {
+    public ProjectModifiedEventArgs (IDotNetProject project, string propertyName)
+    {
+      Project = project;
+      PropertyName = propertyName;
+    }
 
-		public ProjectModifiedEventArgs (DotNetProject project, string propertyName)
-			: this (new DotNetProjectProxy (project), propertyName)
-		{
-		}
+    public ProjectModifiedEventArgs (DotNetProject project, string propertyName)
+      : this (new DotNetProjectProxy (project), propertyName)
+    {
+    }
 
-		public IDotNetProject Project { get; private set; }
-		public string PropertyName { get; private set; }
+    public IDotNetProject Project { get; private set; }
+    public string PropertyName { get; private set; }
 
-		public bool IsTargetFramework ()
-		{
-			return String.Equals ("TargetFramework", PropertyName, StringComparison.OrdinalIgnoreCase);
-		}
+    public bool IsTargetFramework ()
+    {
+      return String.Equals ("TargetFramework", PropertyName, StringComparison.OrdinalIgnoreCase);
+    }
 
-		public static IEnumerable<ProjectModifiedEventArgs> Create (SolutionItemModifiedEventArgs e)
-		{
-			foreach (SolutionItemModifiedEventInfo eventInfo in e) {
-				var project = eventInfo.SolutionItem as DotNetProject;
-				if (project != null) {
-					yield return new ProjectModifiedEventArgs (project, eventInfo.Hint);
-				}
-			}
-		}
-	}
+    public static IEnumerable<ProjectModifiedEventArgs> Create (SolutionItemModifiedEventArgs e)
+    {
+      foreach (SolutionItemModifiedEventInfo eventInfo in e) {
+        var project = eventInfo.SolutionItem as DotNetProject;
+        if (project != null) {
+          yield return new ProjectModifiedEventArgs (project, eventInfo.Hint);
+        }
+      }
+    }
+  }
 }
 

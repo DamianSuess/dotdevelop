@@ -26,19 +26,19 @@
 using System;
 namespace MonoDevelop.Ide.Desktop
 {
-	public abstract class MemoryMonitor
-	{
-		/// <summary>
-		/// Notify that the platform memory status has changed.
-		/// </summary>
-		protected virtual void OnStatusChanged (PlatformMemoryStatusEventArgs args)
-		{
-			StatusChanged?.SafeInvoke (this, args);
-		}
+  public abstract class MemoryMonitor
+  {
+    /// <summary>
+    /// Notify that the platform memory status has changed.
+    /// </summary>
+    protected virtual void OnStatusChanged (PlatformMemoryStatusEventArgs args)
+    {
+      StatusChanged?.SafeInvoke (this, args);
+    }
 
-		/// <summary>
-		/// Occurs then the OS signals that the memory status has changed.
-		/// </summary>
-		public event EventHandler<PlatformMemoryStatusEventArgs> StatusChanged;
-	}
+    /// <summary>
+    /// Occurs then the OS signals that the memory status has changed.
+    /// </summary>
+    public event EventHandler<PlatformMemoryStatusEventArgs> StatusChanged;
+  }
 }

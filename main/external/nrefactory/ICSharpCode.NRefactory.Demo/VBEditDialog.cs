@@ -22,12 +22,12 @@ using System.Windows.Forms;
 
 namespace ICSharpCode.NRefactory.Demo
 {
-	public partial class VBEditDialog
-	{
-		public VBEditDialog(object element)
-		{
-			InitializeComponent();
-			propertyGrid.SelectedObject = element;
-		}
-	}
+  public partial class VBEditDialog
+  {
+    public VBEditDialog(object element)
+    {
+      InitializeComponent();
+      propertyGrid.SelectedObject = element;
+    }
+  }
 }

@@ -31,56 +31,56 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ManagePackagesDialogRunner
-	{
-		static RecentManagedNuGetPackagesRepository recentPackagesRepository = new RecentManagedNuGetPackagesRepository ();
+  internal class ManagePackagesDialogRunner
+  {
+    static RecentManagedNuGetPackagesRepository recentPackagesRepository = new RecentManagedNuGetPackagesRepository ();
 
-		public void Run (IDotNetProject project = null, string initialSearch = null)
-		{
-			try {
-				PackageManagementCredentialService.Reset ();
-				bool configurePackageSources = false;
-				do {
-					using (ManagePackagesDialog dialog = CreateDialog (initialSearch, project)) {
-						dialog.ShowWithParent ();
-						configurePackageSources = dialog.ShowPreferencesForPackageSources;
-						initialSearch = dialog.SearchText;
-					}
-					if (configurePackageSources) {
-						ShowPreferencesForPackageSources ();
-					}
-				} while (configurePackageSources);
+    public void Run (IDotNetProject project = null, string initialSearch = null)
+    {
+      try {
+        PackageManagementCredentialService.Reset ();
+        bool configurePackageSources = false;
+        do {
+          using (ManagePackagesDialog dialog = CreateDialog (initialSearch, project)) {
+            dialog.ShowWithParent ();
+            configurePackageSources = dialog.ShowPreferencesForPackageSources;
+            initialSearch = dialog.SearchText;
+          }
+          if (configurePackageSources) {
+            ShowPreferencesForPackageSources ();
+          }
+        } while (configurePackageSources);
 
-			} catch (Exception ex) {
-				LoggingService.LogInternalError (ex);
-			}
-		}
+      } catch (Exception ex) {
+        LoggingService.LogInternalError (ex);
+      }
+    }
 
-		public void Run (Project project, string initialSearch = null)
-		{
-			Run (CreateDotNetProjectProxy (project), initialSearch);
-		}
+    public void Run (Project project, string initialSearch = null)
+    {
+      Run (CreateDotNetProjectProxy (project), initialSearch);
+    }
 
-		IDotNetProject CreateDotNetProjectProxy (Project project)
-		{
-			if (project is DotNetProject dotNetProject)
-				return new DotNetProjectProxy (dotNetProject);
+    IDotNetProject CreateDotNetProjectProxy (Project project)
+    {
+      if (project is DotNetProject dotNetProject)
+        return new DotNetProjectProxy (dotNetProject);
 
-			return null;
-		}
+      return null;
+    }
 
-		ManagePackagesDialog CreateDialog (string initialSearch, IDotNetProject project)
-		{
-			var viewModel = ManagePackagesViewModel.Create (recentPackagesRepository, project);
-			return new ManagePackagesDialog (
-				viewModel,
-				initialSearch);
-		}
+    ManagePackagesDialog CreateDialog (string initialSearch, IDotNetProject project)
+    {
+      var viewModel = ManagePackagesViewModel.Create (recentPackagesRepository, project);
+      return new ManagePackagesDialog (
+        viewModel,
+        initialSearch);
+    }
 
-		void ShowPreferencesForPackageSources ()
-		{
-			IdeApp.Workbench.ShowGlobalPreferencesDialog (null, "PackageSources");
-		}
-	}
+    void ShowPreferencesForPackageSources ()
+    {
+      IdeApp.Workbench.ShowGlobalPreferencesDialog (null, "PackageSources");
+    }
+  }
 }
 

@@ -29,12 +29,12 @@ using System.IO;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class FileRemover : IFileRemover
-	{
-		public void RemoveFile (string fileName)
-		{
-			File.Delete (fileName);
-		}
-	}
+  internal class FileRemover : IFileRemover
+  {
+    public void RemoveFile (string fileName)
+    {
+      File.Delete (fileName);
+    }
+  }
 }
 

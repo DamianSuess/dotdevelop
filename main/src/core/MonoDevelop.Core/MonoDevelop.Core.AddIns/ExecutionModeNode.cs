@@ -29,15 +29,15 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Core.AddIns
 {
-	class ExecutionModeNode: TypeExtensionNode, IExecutionMode
-	{
-		[NodeAttribute ("_name", Localizable = true)]
-		public string Name { get; private set; }
-		
-		public IExecutionHandler ExecutionHandler {
-			get {
-				return (IExecutionHandler) GetInstance (typeof(IExecutionHandler)); 
-			}
-		}
-	}
+  class ExecutionModeNode: TypeExtensionNode, IExecutionMode
+  {
+    [NodeAttribute ("_name", Localizable = true)]
+    public string Name { get; private set; }
+    
+    public IExecutionHandler ExecutionHandler {
+      get {
+        return (IExecutionHandler) GetInstance (typeof(IExecutionHandler)); 
+      }
+    }
+  }
 }

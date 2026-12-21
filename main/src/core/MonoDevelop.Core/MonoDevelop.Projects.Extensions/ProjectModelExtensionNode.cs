@@ -28,18 +28,18 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	[ExtensionNode (ExtensionAttributeType = typeof(ExportProjectModelExtensionAttribute))]
-	public class ProjectModelExtensionNode: TypeExtensionNode
-	{
-		public virtual bool CanHandleObject (object ob)
-		{
-			return ob is WorkspaceObject;
-		}
+  [ExtensionNode (ExtensionAttributeType = typeof(ExportProjectModelExtensionAttribute))]
+  public class ProjectModelExtensionNode: TypeExtensionNode
+  {
+    public virtual bool CanHandleObject (object ob)
+    {
+      return ob is WorkspaceObject;
+    }
 
-		public virtual WorkspaceObjectExtension CreateExtension ()
-		{
-			return (WorkspaceObjectExtension) CreateInstance (typeof(WorkspaceObjectExtension));
-		}
-	}
+    public virtual WorkspaceObjectExtension CreateExtension ()
+    {
+      return (WorkspaceObjectExtension) CreateInstance (typeof(WorkspaceObjectExtension));
+    }
+  }
 }
 

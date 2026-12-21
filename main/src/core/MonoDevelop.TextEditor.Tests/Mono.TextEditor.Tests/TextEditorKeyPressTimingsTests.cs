@@ -31,55 +31,55 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture]
-	class TextEditorKeyPressTimingsTests : TextEditorTestBase
-	{
-		const double TicksPerMillisecond = 1e4;
+  [TestFixture]
+  class TextEditorKeyPressTimingsTests : TextEditorTestBase
+  {
+    const double TicksPerMillisecond = 1e4;
 
-		static TypingTimingMetadata TimeAction (Action action)
-		{
-			var timings = new TextEditorKeyPressTimings (null);
+    static TypingTimingMetadata TimeAction (Action action)
+    {
+      var timings = new TextEditorKeyPressTimings (null);
 
-			var telemetry = IdeServices.DesktopService.PlatformTelemetry;
-			if (telemetry == null)
-				Assert.Ignore ("Platform does not implement telemetry details");
+      var telemetry = IdeServices.DesktopService.PlatformTelemetry;
+      if (telemetry == null)
+        Assert.Ignore ("Platform does not implement telemetry details");
 
-			timings.StartTimer (telemetry.TimeSinceMachineStart);
-			action ();
-			timings.EndTimer ();
+      timings.StartTimer (telemetry.TimeSinceMachineStart);
+      action ();
+      timings.EndTimer ();
 
-			return timings.GetTypingTimingMetadata (null, null, 0, 0);
-		}
+      return timings.GetTypingTimingMetadata (null, null, 0, 0);
+    }
 
-		[Test]
-		public void TestSimpleTimer ()
-		{
-			var metadata = TimeAction (() => Thread.Sleep (800));
-			Assert.That (metadata.First, Is.InRange (800, 1600));
-			Assert.That (metadata.SessionLength, Is.GreaterThanOrEqualTo (0));
-		}
+    [Test]
+    public void TestSimpleTimer ()
+    {
+      var metadata = TimeAction (() => Thread.Sleep (800));
+      Assert.That (metadata.First, Is.InRange (800, 1600));
+      Assert.That (metadata.SessionLength, Is.GreaterThanOrEqualTo (0));
+    }
 
-		[Test]
-		public void TestHighPrecision ()
-		{
-			const int rounds = 200;
-			int assertPasses = 0;
+    [Test]
+    public void TestHighPrecision ()
+    {
+      const int rounds = 200;
+      int assertPasses = 0;
 
-			for (int i = 0; i < rounds; i++) {
-				var metadata = TimeAction (() => {
-					// just do a bunch of CPU busy work so each iteration has very different timings
-					for (int j = 0; j < 100; j++) {
-						var buffer = new byte [new Random ().Next (1, 4096)];
-						RandomNumberGenerator.Create ().GetBytes (buffer);
-					}
-				});
+      for (int i = 0; i < rounds; i++) {
+        var metadata = TimeAction (() => {
+          // just do a bunch of CPU busy work so each iteration has very different timings
+          for (int j = 0; j < 100; j++) {
+            var buffer = new byte [new Random ().Next (1, 4096)];
+            RandomNumberGenerator.Create ().GetBytes (buffer);
+          }
+        });
 
-				if (metadata.First - Math.Truncate (metadata.First) > 0)
-					assertPasses++;
-			}
+        if (metadata.First - Math.Truncate (metadata.First) > 0)
+          assertPasses++;
+      }
 
-			// at least 80% of action timings should have precision better than one millisecond
-			Assert.That (assertPasses / (double)rounds, Is.GreaterThan (0.80));
-		}
-	}
+      // at least 80% of action timings should have precision better than one millisecond
+      Assert.That (assertPasses / (double)rounds, Is.GreaterThan (0.80));
+    }
+  }
 }

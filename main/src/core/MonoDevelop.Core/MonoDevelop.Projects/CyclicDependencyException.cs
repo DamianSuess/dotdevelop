@@ -29,10 +29,10 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public class CyclicDependencyException: Exception
-	{
-		public CyclicDependencyException (): base (GettextCatalog.GetString ("A cyclic build dependency has been detected."))
-		{
-		}
-	}
+  public class CyclicDependencyException: Exception
+  {
+    public CyclicDependencyException (): base (GettextCatalog.GetString ("A cyclic build dependency has been detected."))
+    {
+    }
+  }
 }

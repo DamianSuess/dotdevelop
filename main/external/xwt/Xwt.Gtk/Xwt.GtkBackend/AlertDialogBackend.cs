@@ -57,47 +57,47 @@ using System.Linq;
 
 namespace Xwt.GtkBackend
 {
-	public class AlertDialogBackend: IAlertDialogBackend
-	{
-		ApplicationContext context;
+  public class AlertDialogBackend: IAlertDialogBackend
+  {
+    ApplicationContext context;
 
-		#region IAlertDialogBackend implementation
-		
-		public void Dispose ()
-		{
-		}
+    #region IAlertDialogBackend implementation
+    
+    public void Dispose ()
+    {
+    }
 
-		public void Initialize (ApplicationContext context)
-		{
-			this.context = context;
-		}
+    public void Initialize (ApplicationContext context)
+    {
+      this.context = context;
+    }
 
-		public Command Run (WindowFrame transientFor, MessageDescription message)
-		{			
-			GtkAlertDialog alertDialog = new GtkAlertDialog (context, message);
-			alertDialog.FocusButton (message.DefaultButton);
-			var win = context.Toolkit.GetNativeWindow (transientFor) as Gtk.Window;
-			MessageService.ShowCustomDialog (alertDialog, win);
-			if (alertDialog.ApplyToAll)
-				ApplyToAll = true;
-			var res = alertDialog.ResultButton;
-			
-			if (res == null) {
-				// If the dialog is closed clicking the close window button we may have no result.
-				// In that case, try to find a cancelling button
-				if (message.Buttons.Contains (Command.Cancel))
-					return Command.Cancel;
-				else if (message.Buttons.Contains (Command.No))
-					return Command.No;
-				else if (message.Buttons.Contains (Command.Close))
-					return Command.Close;
-			}
-			return res;
-		}
+    public Command Run (WindowFrame transientFor, MessageDescription message)
+    {      
+      GtkAlertDialog alertDialog = new GtkAlertDialog (context, message);
+      alertDialog.FocusButton (message.DefaultButton);
+      var win = context.Toolkit.GetNativeWindow (transientFor) as Gtk.Window;
+      MessageService.ShowCustomDialog (alertDialog, win);
+      if (alertDialog.ApplyToAll)
+        ApplyToAll = true;
+      var res = alertDialog.ResultButton;
+      
+      if (res == null) {
+        // If the dialog is closed clicking the close window button we may have no result.
+        // In that case, try to find a cancelling button
+        if (message.Buttons.Contains (Command.Cancel))
+          return Command.Cancel;
+        else if (message.Buttons.Contains (Command.No))
+          return Command.No;
+        else if (message.Buttons.Contains (Command.Close))
+          return Command.Close;
+      }
+      return res;
+    }
 
-		public bool ApplyToAll { get; set; }
-		
-		#endregion
-	}
+    public bool ApplyToAll { get; set; }
+    
+    #endregion
+  }
 }
 

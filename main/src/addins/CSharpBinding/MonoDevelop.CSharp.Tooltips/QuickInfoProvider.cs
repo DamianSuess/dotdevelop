@@ -58,74 +58,74 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.SourceEditor
 {
-	static class QuickInfoProvider
-	{
-		public static async Task<TooltipInformation> GetQuickInfoAsync (int caretOffset, EditorTheme theme, DocumentContext ctx, ISymbol symbol, CancellationToken cancellationToken = default (CancellationToken))
-		{
-			var tooltipInfo = new TooltipInformation ();
+  static class QuickInfoProvider
+  {
+    public static async Task<TooltipInformation> GetQuickInfoAsync (int caretOffset, EditorTheme theme, DocumentContext ctx, ISymbol symbol, CancellationToken cancellationToken = default (CancellationToken))
+    {
+      var tooltipInfo = new TooltipInformation ();
 
-			var model = await ctx.AnalysisDocument.GetSemanticModelAsync ();
-			var descriptionService = ctx.RoslynWorkspace.Services.GetLanguageServices (model.Language).GetService<ISymbolDisplayService> ();
+      var model = await ctx.AnalysisDocument.GetSemanticModelAsync ();
+      var descriptionService = ctx.RoslynWorkspace.Services.GetLanguageServices (model.Language).GetService<ISymbolDisplayService> ();
 
-			var sections = await descriptionService.ToDescriptionGroupsAsync (ctx.RoslynWorkspace, model, caretOffset, new [] { symbol }.AsImmutable (), default (CancellationToken)).ConfigureAwait (false);
+      var sections = await descriptionService.ToDescriptionGroupsAsync (ctx.RoslynWorkspace, model, caretOffset, new [] { symbol }.AsImmutable (), default (CancellationToken)).ConfigureAwait (false);
 
-			ImmutableArray<TaggedText> parts;
+      ImmutableArray<TaggedText> parts;
 
-			var sb = StringBuilderCache.Allocate ();
+      var sb = StringBuilderCache.Allocate ();
 
-			if (sections.TryGetValue (SymbolDescriptionGroups.MainDescription, out parts)) {
-				TaggedTextUtil.AppendTaggedText (sb, theme, parts);
-			}
+      if (sections.TryGetValue (SymbolDescriptionGroups.MainDescription, out parts)) {
+        TaggedTextUtil.AppendTaggedText (sb, theme, parts);
+      }
 
-			// if generating quick info for an attribute, bind to the class instead of the constructor
-			if (symbol.ContainingType?.IsAttribute () == true) {
-				symbol = symbol.ContainingType;
-			}
+      // if generating quick info for an attribute, bind to the class instead of the constructor
+      if (symbol.ContainingType?.IsAttribute () == true) {
+        symbol = symbol.ContainingType;
+      }
 
-			var formatter = ctx.RoslynWorkspace.Services.GetLanguageServices (model.Language).GetService<IDocumentationCommentFormattingService> ();
-			var documentation = symbol.GetDocumentationParts (model, caretOffset, formatter, cancellationToken);
-			//sb.Append ("<span font='");
-			//sb.Append (IdeServices.FontService.SansFontName);
-			//sb.Append("' size='small'>");
+      var formatter = ctx.RoslynWorkspace.Services.GetLanguageServices (model.Language).GetService<IDocumentationCommentFormattingService> ();
+      var documentation = symbol.GetDocumentationParts (model, caretOffset, formatter, cancellationToken);
+      //sb.Append ("<span font='");
+      //sb.Append (IdeServices.FontService.SansFontName);
+      //sb.Append("' size='small'>");
 
-			if (documentation != null && documentation.Any ()) {
-				sb.AppendLine ();
-				sb.AppendLine ();
-				TaggedTextUtil.AppendTaggedText (sb, theme, documentation);
-			}
+      if (documentation != null && documentation.Any ()) {
+        sb.AppendLine ();
+        sb.AppendLine ();
+        TaggedTextUtil.AppendTaggedText (sb, theme, documentation);
+      }
 
-			if (sections.TryGetValue (SymbolDescriptionGroups.AnonymousTypes, out parts)) {
-				if (!parts.IsDefaultOrEmpty) {
-					sb.AppendLine ();
-					TaggedTextUtil.AppendTaggedText (sb, theme, parts);
-				}
-			}
+      if (sections.TryGetValue (SymbolDescriptionGroups.AnonymousTypes, out parts)) {
+        if (!parts.IsDefaultOrEmpty) {
+          sb.AppendLine ();
+          TaggedTextUtil.AppendTaggedText (sb, theme, parts);
+        }
+      }
 
-			if (sections.TryGetValue (SymbolDescriptionGroups.AwaitableUsageText, out parts)) {
-				if (!parts.IsDefaultOrEmpty) {
-					sb.AppendLine ();
-					TaggedTextUtil.AppendTaggedText (sb, theme, parts);
-				}
-			}
+      if (sections.TryGetValue (SymbolDescriptionGroups.AwaitableUsageText, out parts)) {
+        if (!parts.IsDefaultOrEmpty) {
+          sb.AppendLine ();
+          TaggedTextUtil.AppendTaggedText (sb, theme, parts);
+        }
+      }
 
 
-			if (sections.TryGetValue (SymbolDescriptionGroups.Exceptions, out parts)) {
-				if (!parts.IsDefaultOrEmpty) {
-					sb.AppendLine ();
-					TaggedTextUtil.AppendTaggedText (sb, theme, parts);
-				}
-			}
+      if (sections.TryGetValue (SymbolDescriptionGroups.Exceptions, out parts)) {
+        if (!parts.IsDefaultOrEmpty) {
+          sb.AppendLine ();
+          TaggedTextUtil.AppendTaggedText (sb, theme, parts);
+        }
+      }
 
-			if (sections.TryGetValue (SymbolDescriptionGroups.Captures, out parts)) {
-				if (!parts.IsDefaultOrEmpty) {
-					sb.AppendLine ();
-					TaggedTextUtil.AppendTaggedText (sb, theme, parts);
-				}
-			}
-			sb.Append ("</span>");
+      if (sections.TryGetValue (SymbolDescriptionGroups.Captures, out parts)) {
+        if (!parts.IsDefaultOrEmpty) {
+          sb.AppendLine ();
+          TaggedTextUtil.AppendTaggedText (sb, theme, parts);
+        }
+      }
+      sb.Append ("</span>");
 
-			tooltipInfo.SignatureMarkup = StringBuilderCache.ReturnAndFree (sb);
-			return tooltipInfo;
-		}
-	}
+      tooltipInfo.SignatureMarkup = StringBuilderCache.ReturnAndFree (sb);
+      return tooltipInfo;
+    }
+  }
 }

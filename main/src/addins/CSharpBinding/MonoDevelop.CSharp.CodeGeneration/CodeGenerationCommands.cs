@@ -26,8 +26,8 @@
 
 namespace MonoDevelop.CodeGeneration
 {
-	enum CodeGenerationCommands
-	{
-		ShowCodeGenerationWindow
-	}
+  enum CodeGenerationCommands
+  {
+    ShowCodeGenerationWindow
+  }
 }

@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt
 {
-	public enum DesktopType
-	{
-		Linux,
-		Windows,
-		Mac
-	}
+  public enum DesktopType
+  {
+    Linux,
+    Windows,
+    Mac
+  }
 }
 

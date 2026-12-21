@@ -31,59 +31,59 @@ using Gdk;
 
 namespace MonoDevelop.Components.Chart
 {
-	public class ChartCursor
-	{
-		double val;
-		internal AxisDimension Dimension;
-		Gdk.Color color;
-		int handleSize = 6;
-		bool visible = true;
-		bool showValueLabel;
-		Axis labelAxis;
-		
-		public double Value {
-			get { return val; }
-			set { val = value; OnValueChanged (); }
-		}
-		
-		public bool Visible {
-			get { return visible; }
-			set { visible = value; OnLayoutChanged (); }
-		}
-		
-		public Gdk.Color Color {
-			get { return color; }
-			set { color = value; OnLayoutChanged (); }
-		}
-		
-		public int HandleSize {
-			get { return handleSize; }
-			set { handleSize = value; OnLayoutChanged (); }
-		}
-		
-		public bool ShowValueLabel {
-			get { return showValueLabel; }
-			set { showValueLabel = value; OnLayoutChanged (); }
-		}
-		
-		public Axis LabelAxis {
-			get { return labelAxis; }
-			set { labelAxis = value; OnLayoutChanged (); }
-		}
-		
-		public virtual void OnValueChanged ()
-		{
-			if (ValueChanged != null)
-				ValueChanged (this, EventArgs.Empty);
-		}
-		
-		public virtual void OnLayoutChanged ()
-		{
-			if (LayoutChanged != null)
-				LayoutChanged (this, EventArgs.Empty);
-		}
-		
-		public EventHandler ValueChanged;
-		public EventHandler LayoutChanged;
-	}
+  public class ChartCursor
+  {
+    double val;
+    internal AxisDimension Dimension;
+    Gdk.Color color;
+    int handleSize = 6;
+    bool visible = true;
+    bool showValueLabel;
+    Axis labelAxis;
+    
+    public double Value {
+      get { return val; }
+      set { val = value; OnValueChanged (); }
+    }
+    
+    public bool Visible {
+      get { return visible; }
+      set { visible = value; OnLayoutChanged (); }
+    }
+    
+    public Gdk.Color Color {
+      get { return color; }
+      set { color = value; OnLayoutChanged (); }
+    }
+    
+    public int HandleSize {
+      get { return handleSize; }
+      set { handleSize = value; OnLayoutChanged (); }
+    }
+    
+    public bool ShowValueLabel {
+      get { return showValueLabel; }
+      set { showValueLabel = value; OnLayoutChanged (); }
+    }
+    
+    public Axis LabelAxis {
+      get { return labelAxis; }
+      set { labelAxis = value; OnLayoutChanged (); }
+    }
+    
+    public virtual void OnValueChanged ()
+    {
+      if (ValueChanged != null)
+        ValueChanged (this, EventArgs.Empty);
+    }
+    
+    public virtual void OnLayoutChanged ()
+    {
+      if (LayoutChanged != null)
+        LayoutChanged (this, EventArgs.Empty);
+    }
+    
+    public EventHandler ValueChanged;
+    public EventHandler LayoutChanged;
+  }
 }

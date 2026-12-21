@@ -33,36 +33,36 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core
 {
-	public class ApplicationService
-	{
-		public Task<int> StartApplication (string appId, string[] parameters)
-		{
-			var app = GetApplication (appId);
-			if (app == null)
-				throw new InstallException ("Application not found: " + appId);
-			return app.Run (parameters);
-		}
+  public class ApplicationService
+  {
+    public Task<int> StartApplication (string appId, string[] parameters)
+    {
+      var app = GetApplication (appId);
+      if (app == null)
+        throw new InstallException ("Application not found: " + appId);
+      return app.Run (parameters);
+    }
 
-		public IApplication GetApplication (string appId)
-		{
-			ExtensionNode node = AddinManager.GetExtensionNode ("/MonoDevelop/Core/Applications/" + appId);
-			if (node == null)
-				return null;
-			
-			var apnode = node as ApplicationExtensionNode;
-			if (apnode == null)
-				throw new Exception ("Invalid node type");
-			
-			return (IApplication) apnode.CreateInstance ();
-		}
-		
-		public IApplicationInfo[] GetApplications ()
-		{
-			ExtensionNodeList nodes = AddinManager.GetExtensionNodes ("/MonoDevelop/Core/Applications");
-			IApplicationInfo[] apps = new IApplicationInfo [nodes.Count];
-			for (int n=0; n<nodes.Count; n++)
-				apps [n] = (ApplicationExtensionNode) nodes [n];
-			return apps;
-		}
-	}
+    public IApplication GetApplication (string appId)
+    {
+      ExtensionNode node = AddinManager.GetExtensionNode ("/MonoDevelop/Core/Applications/" + appId);
+      if (node == null)
+        return null;
+      
+      var apnode = node as ApplicationExtensionNode;
+      if (apnode == null)
+        throw new Exception ("Invalid node type");
+      
+      return (IApplication) apnode.CreateInstance ();
+    }
+    
+    public IApplicationInfo[] GetApplications ()
+    {
+      ExtensionNodeList nodes = AddinManager.GetExtensionNodes ("/MonoDevelop/Core/Applications");
+      IApplicationInfo[] apps = new IApplicationInfo [nodes.Count];
+      for (int n=0; n<nodes.Count; n++)
+        apps [n] = (ApplicationExtensionNode) nodes [n];
+      return apps;
+    }
+  }
 }

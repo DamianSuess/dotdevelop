@@ -253,7 +253,7 @@ namespace NetcoreDbgTest.VSCode
         {
             command = "evaluate";
         }
-		public EvaluateArguments arguments = new EvaluateArguments();
+    public EvaluateArguments arguments = new EvaluateArguments();
     }
 
     public class EvaluateArguments {

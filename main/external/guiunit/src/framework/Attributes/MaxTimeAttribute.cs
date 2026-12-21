@@ -28,17 +28,17 @@ using NUnit.Framework.Internal;
 
 namespace NUnit.Framework
 {
-	/// <summary>
-	/// Summary description for MaxTimeAttribute.
-	/// </summary>
-	[AttributeUsage( AttributeTargets.Method, AllowMultiple=false, Inherited=false )]
-	public sealed class MaxTimeAttribute : PropertyAttribute, ICommandDecorator
-	{
+  /// <summary>
+  /// Summary description for MaxTimeAttribute.
+  /// </summary>
+  [AttributeUsage( AttributeTargets.Method, AllowMultiple=false, Inherited=false )]
+  public sealed class MaxTimeAttribute : PropertyAttribute, ICommandDecorator
+  {
         /// <summary>
         /// Construct a MaxTimeAttribute, given a time in milliseconds.
         /// </summary>
         /// <param name="milliseconds">The maximum elapsed time in milliseconds</param>
-		public MaxTimeAttribute( int milliseconds )
+    public MaxTimeAttribute( int milliseconds )
             : base( milliseconds ) { }
 
         #region ICommandDecorator Members

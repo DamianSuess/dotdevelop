@@ -30,12 +30,12 @@ using System.Linq;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class AssemblyBrowserHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeApp.Workbench.OpenDocument (AssemblyBrowserDescriptor.Instance);
-		}
-	}
+  class AssemblyBrowserHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      IdeApp.Workbench.OpenDocument (AssemblyBrowserDescriptor.Instance);
+    }
+  }
 }
 

@@ -29,23 +29,23 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.CodeTemplates
 {
-	public interface IListDataProvider<T>
-	{
-		int Count {
-			get; 
-		}
-		
-		T this[int index] { 
-			get;
-		}
-		
-		Xwt.Drawing.Image GetIcon (int index);
-		string GetText (int index);
-	}
-	
-	public interface IMarkupListDataProvider<T> : IListDataProvider<T>
-	{
-		bool HasMarkup (int index);
-		string GetMarkup (int index);
-	}
+  public interface IListDataProvider<T>
+  {
+    int Count {
+      get; 
+    }
+    
+    T this[int index] { 
+      get;
+    }
+    
+    Xwt.Drawing.Image GetIcon (int index);
+    string GetText (int index);
+  }
+  
+  public interface IMarkupListDataProvider<T> : IListDataProvider<T>
+  {
+    bool HasMarkup (int index);
+    string GetMarkup (int index);
+  }
 }

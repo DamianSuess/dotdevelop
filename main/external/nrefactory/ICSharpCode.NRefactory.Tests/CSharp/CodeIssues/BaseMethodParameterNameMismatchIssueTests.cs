@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class BaseMethodParameterNameMismatchIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestMethod ()
-		{
-			Test<BaseMethodParameterNameMismatchIssue>(@"
+  [TestFixture]
+  public class BaseMethodParameterNameMismatchIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestMethod ()
+    {
+      Test<BaseMethodParameterNameMismatchIssue>(@"
 class Foo
 {
 	public virtual void FooBar (int bar) {}
@@ -59,12 +59,12 @@ class Bar : Foo
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestIndexer ()
-		{
-			Test<BaseMethodParameterNameMismatchIssue>(@"
+    }
+  
+    [Test]
+    public void TestIndexer ()
+    {
+      Test<BaseMethodParameterNameMismatchIssue>(@"
 class Foo
 {
 	protected virtual int this[int i, int j] { get { return 1; } }
@@ -85,7 +85,7 @@ class Bar : Foo
 	protected override int this[int i, int j] { get { return 1; } }
 }
 ");
-		}
-	}
+    }
+  }
 }
 

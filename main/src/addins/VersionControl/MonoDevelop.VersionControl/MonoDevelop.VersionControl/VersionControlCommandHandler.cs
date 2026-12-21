@@ -32,89 +32,89 @@ using System;
 
 namespace MonoDevelop.VersionControl
 {
-	public class VersionControlCommandHandler : NodeCommandHandler 
-	{
-		VersionControlItemList items;
-		
-		public void Init (VersionControlItemList items)
-		{
-			this.items = items;
-		}
-		
-		protected internal override bool MultipleSelectedNodes {
-			get {
-				if (items != null)
-					return items.Count > 1;
-				else
-					return base.MultipleSelectedNodes;
-			}
-		}
-		
-		public VersionControlItemList GetItems (bool projRecurse = true)
-		{
-			// Cached items are used only in the status view, not in the project pad.
-			if (items != null)
-				return items;
+  public class VersionControlCommandHandler : NodeCommandHandler 
+  {
+    VersionControlItemList items;
+    
+    public void Init (VersionControlItemList items)
+    {
+      this.items = items;
+    }
+    
+    protected internal override bool MultipleSelectedNodes {
+      get {
+        if (items != null)
+          return items.Count > 1;
+        else
+          return base.MultipleSelectedNodes;
+      }
+    }
+    
+    public VersionControlItemList GetItems (bool projRecurse = true)
+    {
+      // Cached items are used only in the status view, not in the project pad.
+      if (items != null)
+        return items;
 
-			// Don't cache node items because they can change
-			VersionControlItemList nodeItems = new VersionControlItemList ();
-			foreach (ITreeNavigator node in CurrentNodes) {
-				VersionControlItem item = CreateItem (node.DataItem, projRecurse);
-				if (item != null)
-					nodeItems.Add (item);
-			}
-			return nodeItems;
-		}
-		
-		public static VersionControlItem CreateItem (object obj, bool projRecurse = true)
-		{
-			string path;
-			bool isDir;
-			WorkspaceObject pentry;
-			VersionInfo versionInfo = null;
+      // Don't cache node items because they can change
+      VersionControlItemList nodeItems = new VersionControlItemList ();
+      foreach (ITreeNavigator node in CurrentNodes) {
+        VersionControlItem item = CreateItem (node.DataItem, projRecurse);
+        if (item != null)
+          nodeItems.Add (item);
+      }
+      return nodeItems;
+    }
+    
+    public static VersionControlItem CreateItem (object obj, bool projRecurse = true)
+    {
+      string path;
+      bool isDir;
+      WorkspaceObject pentry;
+      VersionInfo versionInfo = null;
 
-			if (obj is ProjectFile) {
-				ProjectFile file = (ProjectFile)obj;
-				path = file.FilePath;
-				isDir = false;
-				pentry = file.Project;
-			} else if (obj is SystemFile) {
-				SystemFile file = (SystemFile)obj;
-				path = file.Path;
-				isDir = false;
-				pentry = file.ParentWorkspaceObject;
-			} else if (obj is ProjectFolder) {
-				ProjectFolder f = (ProjectFolder)obj;
-				path = f.Path;
-				isDir = true;
-				pentry = f.ParentWorkspaceObject;
-			} else if (!projRecurse && obj is Solution) {
-				Solution sol = (Solution)obj;
-				path = sol.FileName;
-				isDir = false;
-				pentry = sol;
-			} else if (!projRecurse && obj is Project) {
-				Project proj = (Project)obj;
-				path = proj.FileName;
-				isDir = false;
-				pentry = proj;
-			} else if (!projRecurse && obj is UnknownSolutionItem) {
-				UnknownSolutionItem item = (UnknownSolutionItem)obj;
-				path = item.FileName;
-				isDir = false;
-				pentry = item;
-			} else if (obj is WorkspaceObject) {
-				pentry = ((WorkspaceObject)obj);
-				path = pentry.BaseDirectory;
-				isDir = true;
-			} else
-				return null;
+      if (obj is ProjectFile) {
+        ProjectFile file = (ProjectFile)obj;
+        path = file.FilePath;
+        isDir = false;
+        pentry = file.Project;
+      } else if (obj is SystemFile) {
+        SystemFile file = (SystemFile)obj;
+        path = file.Path;
+        isDir = false;
+        pentry = file.ParentWorkspaceObject;
+      } else if (obj is ProjectFolder) {
+        ProjectFolder f = (ProjectFolder)obj;
+        path = f.Path;
+        isDir = true;
+        pentry = f.ParentWorkspaceObject;
+      } else if (!projRecurse && obj is Solution) {
+        Solution sol = (Solution)obj;
+        path = sol.FileName;
+        isDir = false;
+        pentry = sol;
+      } else if (!projRecurse && obj is Project) {
+        Project proj = (Project)obj;
+        path = proj.FileName;
+        isDir = false;
+        pentry = proj;
+      } else if (!projRecurse && obj is UnknownSolutionItem) {
+        UnknownSolutionItem item = (UnknownSolutionItem)obj;
+        path = item.FileName;
+        isDir = false;
+        pentry = item;
+      } else if (obj is WorkspaceObject) {
+        pentry = ((WorkspaceObject)obj);
+        path = pentry.BaseDirectory;
+        isDir = true;
+      } else
+        return null;
 
-			if (pentry == null)
-				return null;
+      if (pentry == null)
+        return null;
 
-			return new VersionControlItem (VersionControlService.GetRepository (pentry), pentry, path, isDir, versionInfo);
-		}
-		
-	}
+      return new VersionControlItem (VersionControlService.GetRepository (pentry), pentry, path, isDir, versionInfo);
+    }
+    
+  }
 }

@@ -38,11 +38,11 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode ("NodeBuilder", "A node builder for a SolutionPad. The specified class must subclass MonoDevelop.Ide.Gui.Pads.NodeBuilder or MonoDevelop.Ide.Gui.Pads.NodeBuilderExtension.")]
-	internal class NodeBuilderCodon : TypeExtensionNode
-	{
-		public NodeBuilder NodeBuilder {
-			get { return (NodeBuilder) GetInstance (typeof(NodeBuilder)); }
-		}
-	}
+  [ExtensionNode ("NodeBuilder", "A node builder for a SolutionPad. The specified class must subclass MonoDevelop.Ide.Gui.Pads.NodeBuilder or MonoDevelop.Ide.Gui.Pads.NodeBuilderExtension.")]
+  internal class NodeBuilderCodon : TypeExtensionNode
+  {
+    public NodeBuilder NodeBuilder {
+      get { return (NodeBuilder) GetInstance (typeof(NodeBuilder)); }
+    }
+  }
 }

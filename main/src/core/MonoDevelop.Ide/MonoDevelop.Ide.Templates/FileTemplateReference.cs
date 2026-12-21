@@ -38,107 +38,107 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class FileTemplateReference : FileDescriptionTemplate
-	{
-		FileTemplate innerTemplate;		
-		string name;
-		bool suppressAutoOpen;
-		
-		public override void Load (XmlElement filenode, FilePath baseDirectory)
-		{
-			name = filenode.GetAttribute ("name");
-			string templateID = filenode.GetAttribute ("TemplateID");
-			if (string.IsNullOrEmpty (templateID))
-				throw new InvalidOperationException ("TemplateID not set");
-			innerTemplate = FileTemplate.GetFileTemplateByID (templateID);
-			if (innerTemplate == null)
-				throw new InvalidOperationException ("Could not find template with ID " + templateID);
-			
-			string suppressAutoOpenStr = filenode.GetAttribute ("SuppressAutoOpen");
-			if (!string.IsNullOrEmpty (suppressAutoOpenStr)) {
-				try {
-					suppressAutoOpen = bool.Parse (suppressAutoOpenStr);
-				} catch (FormatException) {
-					throw new InvalidOperationException ("Invalid value for SuppressAutoOpen in template.");
-				}
-			}
-		}
+  public class FileTemplateReference : FileDescriptionTemplate
+  {
+    FileTemplate innerTemplate;    
+    string name;
+    bool suppressAutoOpen;
+    
+    public override void Load (XmlElement filenode, FilePath baseDirectory)
+    {
+      name = filenode.GetAttribute ("name");
+      string templateID = filenode.GetAttribute ("TemplateID");
+      if (string.IsNullOrEmpty (templateID))
+        throw new InvalidOperationException ("TemplateID not set");
+      innerTemplate = FileTemplate.GetFileTemplateByID (templateID);
+      if (innerTemplate == null)
+        throw new InvalidOperationException ("Could not find template with ID " + templateID);
+      
+      string suppressAutoOpenStr = filenode.GetAttribute ("SuppressAutoOpen");
+      if (!string.IsNullOrEmpty (suppressAutoOpenStr)) {
+        try {
+          suppressAutoOpen = bool.Parse (suppressAutoOpenStr);
+        } catch (FormatException) {
+          throw new InvalidOperationException ("Invalid value for SuppressAutoOpen in template.");
+        }
+      }
+    }
 
-		public override string Name {
-			get { return name;}
-		}
-		
-		public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName)
-		{
-			string[,] customTags = new string[,] {
-				{"ProjectName", project.Name},
-				{"EntryName", entryName},
-				{"EscapedProjectName", GetDotNetIdentifier (project.Name) }
-			};				
-			
-			string substName = StringParserService.Parse (this.name, customTags);
-			
-			foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
-				if (fdt.EvaluateCreateCondition ()) {
-					if (!await fdt.AddToProjectAsync (policyParent, project, language, directory, substName))
-						return false;
-				}
-			}
-			return true;
-		}
+    public override string Name {
+      get { return name;}
+    }
+    
+    public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName)
+    {
+      string[,] customTags = new string[,] {
+        {"ProjectName", project.Name},
+        {"EntryName", entryName},
+        {"EscapedProjectName", GetDotNetIdentifier (project.Name) }
+      };        
+      
+      string substName = StringParserService.Parse (this.name, customTags);
+      
+      foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
+        if (fdt.EvaluateCreateCondition ()) {
+          if (!await fdt.AddToProjectAsync (policyParent, project, language, directory, substName))
+            return false;
+        }
+      }
+      return true;
+    }
 
-		[Obsolete ("Use public Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName).")]
-		public override bool AddToProject (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName)
-		{
-			string[,] customTags = new string[,] {
-				{"ProjectName", project.Name},
-				{"EntryName", entryName},
-				{"EscapedProjectName", GetDotNetIdentifier (project.Name) }
-			};
+    [Obsolete ("Use public Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName).")]
+    public override bool AddToProject (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName)
+    {
+      string[,] customTags = new string[,] {
+        {"ProjectName", project.Name},
+        {"EntryName", entryName},
+        {"EscapedProjectName", GetDotNetIdentifier (project.Name) }
+      };
 
-			string substName = StringParserService.Parse (this.name, customTags);
+      string substName = StringParserService.Parse (this.name, customTags);
 
-			foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
-				if (fdt.EvaluateCreateCondition ()) {
-					if (!fdt.AddToProject (policyParent, project, language, directory, substName))
-						return false;
-				}
-			}
-			return true;
-		}
+      foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
+        if (fdt.EvaluateCreateCondition ()) {
+          if (!fdt.AddToProject (policyParent, project, language, directory, substName))
+            return false;
+        }
+      }
+      return true;
+    }
 
-		static string GetDotNetIdentifier (string identifier)
-		{
-			var sb = new System.Text.StringBuilder ();
-			foreach (char c in identifier)
-				if (char.IsLetter (c) || c == '_' || (sb.Length > 0 && char.IsNumber (c)))
-					sb.Append (c);
-			if (sb.Length > 0)
-				return sb.ToString ();
-			else
-				return "Application";
-		}
-		
-		public override void Show ()
-		{
-			if (suppressAutoOpen)
-				return;
-			foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
-				fdt.Show ();
-			}
-		}
-		
-		public override bool IsValidName (string name, string language)
-		{
-			return innerTemplate.IsValidName (name, language);
-		}
+    static string GetDotNetIdentifier (string identifier)
+    {
+      var sb = new System.Text.StringBuilder ();
+      foreach (char c in identifier)
+        if (char.IsLetter (c) || c == '_' || (sb.Length > 0 && char.IsNumber (c)))
+          sb.Append (c);
+      if (sb.Length > 0)
+        return sb.ToString ();
+      else
+        return "Application";
+    }
+    
+    public override void Show ()
+    {
+      if (suppressAutoOpen)
+        return;
+      foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
+        fdt.Show ();
+      }
+    }
+    
+    public override bool IsValidName (string name, string language)
+    {
+      return innerTemplate.IsValidName (name, language);
+    }
 
-		internal override void SetProjectTagModel (IStringTagModel tagModel)
-		{
-			base.SetProjectTagModel (tagModel);
-			foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
-				fdt.SetProjectTagModel (tagModel);
-			}
-		}
-	}
+    internal override void SetProjectTagModel (IStringTagModel tagModel)
+    {
+      base.SetProjectTagModel (tagModel);
+      foreach (FileDescriptionTemplate fdt in innerTemplate.Files) {
+        fdt.SetProjectTagModel (tagModel);
+      }
+    }
+  }
 }

@@ -26,22 +26,22 @@
 using System;
 namespace MonoDevelop.Ide.Editor
 {
-	public class MarkupOptions
-	{
-		public bool FitIdeStyle { get; set; } = false;
-		public MarkupFormat MarkupFormat { get; set; } = MarkupFormat.Pango;
+  public class MarkupOptions
+  {
+    public bool FitIdeStyle { get; set; } = false;
+    public MarkupFormat MarkupFormat { get; set; } = MarkupFormat.Pango;
 
-		public MarkupOptions (MarkupFormat markupFormat, bool fitIdeStyle = false)
-		{
-			FitIdeStyle = fitIdeStyle;
-			MarkupFormat = markupFormat;
-		}
-	}
+    public MarkupOptions (MarkupFormat markupFormat, bool fitIdeStyle = false)
+    {
+      FitIdeStyle = fitIdeStyle;
+      MarkupFormat = markupFormat;
+    }
+  }
 
-	public enum MarkupFormat
-	{
-		Pango,
-		Html,
-		RichText
-	}
+  public enum MarkupFormat
+  {
+    Pango,
+    Html,
+    RichText
+  }
 }

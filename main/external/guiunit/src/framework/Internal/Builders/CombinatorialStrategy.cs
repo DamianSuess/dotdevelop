@@ -67,7 +67,7 @@ namespace NUnit.Framework.Builders
                 {
                     enumerators[index] = Sources[index].GetEnumerator();
                     if (!enumerators[index].MoveNext())
-						return testCases;
+            return testCases;
                 }
 
                 object[] testdata = new object[Sources.Length];
@@ -77,7 +77,7 @@ namespace NUnit.Framework.Builders
 
                 ParameterSet parms = new ParameterSet();
                 parms.Arguments = testdata;
-				testCases.Add(parms);
+        testCases.Add(parms);
 
                 index = Sources.Length;
 
@@ -86,7 +86,7 @@ namespace NUnit.Framework.Builders
                 if (index < 0) break;
             }
 
-			return testCases;
+      return testCases;
         }
     }
 }

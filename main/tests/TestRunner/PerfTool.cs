@@ -33,46 +33,46 @@ using MonoDevelop.Tests.TestRunner.TestModel;
 
 namespace MonoDevelop.Tests.TestRunner
 {
-	sealed class PerfTool : IApplication
-	{
-		public Task<int> Run (string [] arguments)
-			=> Task.FromResult (RunInternal (arguments));
+  sealed class PerfTool : IApplication
+  {
+    public Task<int> Run (string [] arguments)
+      => Task.FromResult (RunInternal (arguments));
 
-		static int RunInternal (string[] args)
-		{
-			if (args.Length == 0 || args.Length > 2) {
-				return PrintHelp ();
-			}
+    static int RunInternal (string[] args)
+    {
+      if (args.Length == 0 || args.Length > 2) {
+        return PrintHelp ();
+      }
 
-			var baseFile = args [0];
-			var inputFile = args [1];
+      var baseFile = args [0];
+      var inputFile = args [1];
 
-			return UpdateBaseLine (baseFile, inputFile);
-		}
+      return UpdateBaseLine (baseFile, inputFile);
+    }
 
-		static int UpdateBaseLine (string baseFile, string inputFile)
-		{
-			var inputTestSuite = new TestSuiteResult ();
-			inputTestSuite.Read (inputFile);
+    static int UpdateBaseLine (string baseFile, string inputFile)
+    {
+      var inputTestSuite = new TestSuiteResult ();
+      inputTestSuite.Read (inputFile);
 
-			if (File.Exists (baseFile)) {
-				var baseTestSuite = new TestSuiteResult ();
-				baseTestSuite.Read (baseFile);
-				inputTestSuite.UpgradeToBaseline (baseTestSuite);
-			}
+      if (File.Exists (baseFile)) {
+        var baseTestSuite = new TestSuiteResult ();
+        baseTestSuite.Read (baseFile);
+        inputTestSuite.UpgradeToBaseline (baseTestSuite);
+      }
 
-			inputTestSuite.Write (baseFile);
+      inputTestSuite.Write (baseFile);
 
-			return 0;
-		}
+      return 0;
+    }
 
-		static int PrintHelp ()
-		{
-			Console.WriteLine ("Usage:");
-			Console.WriteLine ("update-baseline <base-file> <input-file> [testcase]");
-			Console.WriteLine ("    Updates the results in base-file that have improved in input-file");
+    static int PrintHelp ()
+    {
+      Console.WriteLine ("Usage:");
+      Console.WriteLine ("update-baseline <base-file> <input-file> [testcase]");
+      Console.WriteLine ("    Updates the results in base-file that have improved in input-file");
 
-			return 1;
-		}
-	}
+      return 1;
+    }
+  }
 }

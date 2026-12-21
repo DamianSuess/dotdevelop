@@ -28,39 +28,39 @@ using System.IO;
 
 namespace GuiCompare
 {
-	public partial class CustomCompare : Gtk.Dialog
-	{	
-		public CustomCompare()
-		{
-			this.Build();
-		}
-		
-		CompareDefinition Error (string format, params string [] args)
-		{
-			MessageDialog md = new MessageDialog (this, DialogFlags.DestroyWithParent, MessageType.Error, ButtonsType.Close, String.Format (format, args));
-			md.Run ();
-			md.Destroy ();
-			return null;
-		}
-		
-		public CompareDefinition GetCompare ()
-		{
-			if (String.IsNullOrEmpty (reference.File))
-				return Error ("No reference file was provided");
-			
-			if (String.IsNullOrEmpty (target.File))
-				return Error ("No target file was provided");
-			
-			if (!File.Exists (reference.File))
-				return Error ("Reference file {0} does not exist", reference.File);
-				
-			if (!File.Exists (target.File))
-				return Error ("Target file {0} does not exist", target.File);
-				
-			
-			CompareDefinition cd = new CompareDefinition (reference.IsInfo, reference.File, target.IsInfo, target.File);
-			cd.IsCustom = true;
-			return cd;
-		}
-	}
+  public partial class CustomCompare : Gtk.Dialog
+  {  
+    public CustomCompare()
+    {
+      this.Build();
+    }
+    
+    CompareDefinition Error (string format, params string [] args)
+    {
+      MessageDialog md = new MessageDialog (this, DialogFlags.DestroyWithParent, MessageType.Error, ButtonsType.Close, String.Format (format, args));
+      md.Run ();
+      md.Destroy ();
+      return null;
+    }
+    
+    public CompareDefinition GetCompare ()
+    {
+      if (String.IsNullOrEmpty (reference.File))
+        return Error ("No reference file was provided");
+      
+      if (String.IsNullOrEmpty (target.File))
+        return Error ("No target file was provided");
+      
+      if (!File.Exists (reference.File))
+        return Error ("Reference file {0} does not exist", reference.File);
+        
+      if (!File.Exists (target.File))
+        return Error ("Target file {0} does not exist", target.File);
+        
+      
+      CompareDefinition cd = new CompareDefinition (reference.IsInfo, reference.File, target.IsInfo, target.File);
+      cd.IsCustom = true;
+      return cd;
+    }
+  }
 }

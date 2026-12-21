@@ -40,265 +40,265 @@ using Newtonsoft.Json;
 
 namespace MonoDevelop.Ide.Composition
 {
-	public partial class CompositionManager
-	{
-		/// <summary>
-		/// Used by tests to inject changes into the cache data in memory so it asserts whether caching can be used.
-		/// </summary>
-		internal interface ICachingFaultInjector
-		{
-			void FaultAssemblyInfo (MefControlCacheAssemblyInfo info);
-			void FaultWritingComposition ();
-		}
+  public partial class CompositionManager
+  {
+    /// <summary>
+    /// Used by tests to inject changes into the cache data in memory so it asserts whether caching can be used.
+    /// </summary>
+    internal interface ICachingFaultInjector
+    {
+      void FaultAssemblyInfo (MefControlCacheAssemblyInfo info);
+      void FaultWritingComposition ();
+    }
 
-		internal class RuntimeCompositionExceptionHandler
-		{
-			public virtual void HandleException (string message, Exception e)
-			{
-				LoggingService.LogInternalError (message, e);
-			}
-		}
+    internal class RuntimeCompositionExceptionHandler
+    {
+      public virtual void HandleException (string message, Exception e)
+      {
+        LoggingService.LogInternalError (message, e);
+      }
+    }
 
-		/// <summary>
-		/// Class used to validate whether a MEF cache is re-usable for a given set of assemblies.
-		/// </summary>
-		internal class Caching
-		{
-			readonly ICachingFaultInjector? cachingFaultInjector;
-			readonly RuntimeCompositionExceptionHandler exceptionHandler;
+    /// <summary>
+    /// Class used to validate whether a MEF cache is re-usable for a given set of assemblies.
+    /// </summary>
+    internal class Caching
+    {
+      readonly ICachingFaultInjector? cachingFaultInjector;
+      readonly RuntimeCompositionExceptionHandler exceptionHandler;
 
-			Task saveTask = Task.CompletedTask;
-			readonly HashSet<Assembly> loadedAssemblies;
-			public HashSet<Assembly> MefAssemblies { get; }
-			internal string MefCacheFile { get; }
-			internal string MefCacheControlFile { get; }
+      Task saveTask = Task.CompletedTask;
+      readonly HashSet<Assembly> loadedAssemblies;
+      public HashSet<Assembly> MefAssemblies { get; }
+      internal string MefCacheFile { get; }
+      internal string MefCacheControlFile { get; }
 
-			public Caching (HashSet<Assembly> mefAssemblies, RuntimeCompositionExceptionHandler exceptionHandler, Func<string, string>? getCacheFilePath = null, ICachingFaultInjector? cachingFaultInjector = null)
-			{
-				getCacheFilePath = getCacheFilePath ?? (file => Path.Combine (AddinManager.CurrentAddin.PrivateDataPath, file));
+      public Caching (HashSet<Assembly> mefAssemblies, RuntimeCompositionExceptionHandler exceptionHandler, Func<string, string>? getCacheFilePath = null, ICachingFaultInjector? cachingFaultInjector = null)
+      {
+        getCacheFilePath = getCacheFilePath ?? (file => Path.Combine (AddinManager.CurrentAddin.PrivateDataPath, file));
 
-				// TODO: .NET 4.7.2 has a capacity constructor - https://github.com/mono/monodevelop/issues/7198
-				loadedAssemblies = new HashSet<Assembly> ();
-				foreach (var asm in AppDomain.CurrentDomain.GetAssemblies ()) {
-					if (asm.IsDynamic)
-						continue;
+        // TODO: .NET 4.7.2 has a capacity constructor - https://github.com/mono/monodevelop/issues/7198
+        loadedAssemblies = new HashSet<Assembly> ();
+        foreach (var asm in AppDomain.CurrentDomain.GetAssemblies ()) {
+          if (asm.IsDynamic)
+            continue;
 
-					loadedAssemblies.Add (asm);
-				}
+          loadedAssemblies.Add (asm);
+        }
 
-				MefAssemblies = mefAssemblies;
-				MefCacheFile = getCacheFilePath ("mef-cache");
-				MefCacheControlFile = getCacheFilePath ("mef-cache-control");
-				this.cachingFaultInjector = cachingFaultInjector;
-				this.exceptionHandler = exceptionHandler ?? new RuntimeCompositionExceptionHandler ();
-			}
+        MefAssemblies = mefAssemblies;
+        MefCacheFile = getCacheFilePath ("mef-cache");
+        MefCacheControlFile = getCacheFilePath ("mef-cache-control");
+        this.cachingFaultInjector = cachingFaultInjector;
+        this.exceptionHandler = exceptionHandler ?? new RuntimeCompositionExceptionHandler ();
+      }
 
-			void IdeApp_Exiting (object sender, ExitEventArgs args)
-			{
-				// As of the time this code was written, serializing the cache takes 200ms.
-				// Maybe show a dialog and progress bar here that we're closing after save.
-				// We cannot cancel the save, vs-mef doesn't use the cancellation tokens in the API.
-				saveTask.Wait ();
-			}
+      void IdeApp_Exiting (object sender, ExitEventArgs args)
+      {
+        // As of the time this code was written, serializing the cache takes 200ms.
+        // Maybe show a dialog and progress bar here that we're closing after save.
+        // We cannot cancel the save, vs-mef doesn't use the cancellation tokens in the API.
+        saveTask.Wait ();
+      }
 
-			internal Stream OpenCacheStream () => File.Open (MefCacheFile, FileMode.Open);
+      internal Stream OpenCacheStream () => File.Open (MefCacheFile, FileMode.Open);
 
-			internal void DeleteFiles ()
-			{
-				try {
-					File.Delete (MefCacheFile);
-				} catch (Exception ex) {
-					LoggingService.LogError ("Could not delete MEF cache file", ex);
-				}
+      internal void DeleteFiles ()
+      {
+        try {
+          File.Delete (MefCacheFile);
+        } catch (Exception ex) {
+          LoggingService.LogError ("Could not delete MEF cache file", ex);
+        }
 
-				try {
-					File.Delete (MefCacheControlFile);
-				} catch (Exception ex) {
-					LoggingService.LogError ("Could not delete MEF cache control file", ex);
-				}
-			}
+        try {
+          File.Delete (MefCacheControlFile);
+        } catch (Exception ex) {
+          LoggingService.LogError ("Could not delete MEF cache control file", ex);
+        }
+      }
 
-			internal bool CanUse (bool handleExceptions = true)
-			{
-				// If we don't have a control file, bail early
-				if (!File.Exists (MefCacheControlFile) || !File.Exists (MefCacheFile))
-					return false;
+      internal bool CanUse (bool handleExceptions = true)
+      {
+        // If we don't have a control file, bail early
+        if (!File.Exists (MefCacheControlFile) || !File.Exists (MefCacheFile))
+          return false;
 
-				// Read the cache from disk
-				var serializer = new JsonSerializer ();
-				MefControlCache controlCache;
+        // Read the cache from disk
+        var serializer = new JsonSerializer ();
+        MefControlCache controlCache;
 
-				try {
-					using (var sr = File.OpenText (MefCacheControlFile)) {
-						controlCache = (MefControlCache)serializer.Deserialize (sr, typeof (MefControlCache));
-					}
-				} catch (Exception ex) {
-					LoggingService.LogError ("Could not deserialize MEF cache control", ex);
-					DeleteFiles ();
-					return false;
-				}
+        try {
+          using (var sr = File.OpenText (MefCacheControlFile)) {
+            controlCache = (MefControlCache)serializer.Deserialize (sr, typeof (MefControlCache));
+          }
+        } catch (Exception ex) {
+          LoggingService.LogError ("Could not deserialize MEF cache control", ex);
+          DeleteFiles ();
+          return false;
+        }
 
-				//this can return null (if the cache format changed?). clean up and start over.
-				if (controlCache == null) {
-					LoggingService.LogError ("MEF cache control deserialized as null");
-					DeleteFiles ();
-					return false;
-				}
+        //this can return null (if the cache format changed?). clean up and start over.
+        if (controlCache == null) {
+          LoggingService.LogError ("MEF cache control deserialized as null");
+          DeleteFiles ();
+          return false;
+        }
 
-				try {
-					// Short-circuit on number of assemblies change
-					if (controlCache.MefAssemblyInfos.Count != MefAssemblies.Count)
-						return false;
+        try {
+          // Short-circuit on number of assemblies change
+          if (controlCache.MefAssemblyInfos.Count != MefAssemblies.Count)
+            return false;
 
-					if (!ValidateAssemblyCacheListIntegrity (MefAssemblies, controlCache.MefAssemblyInfos, cachingFaultInjector))
-						return false;
+          if (!ValidateAssemblyCacheListIntegrity (MefAssemblies, controlCache.MefAssemblyInfos, cachingFaultInjector))
+            return false;
 
-					if (!ValidateAssemblyCacheListIntegrity (loadedAssemblies, controlCache.AdditionalInputAssemblyInfos, cachingFaultInjector))
-						return false;
-				} catch (Exception e) {
-					if (!handleExceptions)
-						throw;
+          if (!ValidateAssemblyCacheListIntegrity (loadedAssemblies, controlCache.AdditionalInputAssemblyInfos, cachingFaultInjector))
+            return false;
+        } catch (Exception e) {
+          if (!handleExceptions)
+            throw;
 
-					LoggingService.LogError ("MEF cache validation failed", e);
-					return false;
-				}
+          LoggingService.LogError ("MEF cache validation failed", e);
+          return false;
+        }
 
-				return true;
-			}
+        return true;
+      }
 
-			static bool ValidateAssemblyCacheListIntegrity (HashSet<Assembly> assemblies, List<MefControlCacheAssemblyInfo> cachedAssemblyInfos, ICachingFaultInjector? cachingFaultInjector)
-			{
-				var currentAssemblies = new Dictionary<string, Guid> (assemblies.Count);
-				foreach (var asm in assemblies)
-					currentAssemblies.Add (asm.Location, asm.ManifestModule.ModuleVersionId);
+      static bool ValidateAssemblyCacheListIntegrity (HashSet<Assembly> assemblies, List<MefControlCacheAssemblyInfo> cachedAssemblyInfos, ICachingFaultInjector? cachingFaultInjector)
+      {
+        var currentAssemblies = new Dictionary<string, Guid> (assemblies.Count);
+        foreach (var asm in assemblies)
+          currentAssemblies.Add (asm.Location, asm.ManifestModule.ModuleVersionId);
 
-				foreach (var assemblyInfo in cachedAssemblyInfos) {
-					cachingFaultInjector?.FaultAssemblyInfo (assemblyInfo);
+        foreach (var assemblyInfo in cachedAssemblyInfos) {
+          cachingFaultInjector?.FaultAssemblyInfo (assemblyInfo);
 
-					if (!currentAssemblies.TryGetValue (assemblyInfo.Location, out var mvid))
-						return false;
+          if (!currentAssemblies.TryGetValue (assemblyInfo.Location, out var mvid))
+            return false;
 
-					if (mvid != assemblyInfo.ModuleVersionId)
-						return false;
-				}
-				return true;
-			}
+          if (mvid != assemblyInfo.ModuleVersionId)
+            return false;
+        }
+        return true;
+      }
 
-			internal Task Write (RuntimeComposition runtimeComposition, ComposableCatalog catalog, CachedComposition cacheManager)
-			{
-				return Runtime.RunInMainThread (async () => {
-					IdeApp.Exiting += IdeApp_Exiting;
+      internal Task Write (RuntimeComposition runtimeComposition, ComposableCatalog catalog, CachedComposition cacheManager)
+      {
+        return Runtime.RunInMainThread (async () => {
+          IdeApp.Exiting += IdeApp_Exiting;
 
-					saveTask = Task.Run (async () => {
-						try {
-							cachingFaultInjector?.FaultWritingComposition ();
-							await WriteMefCache (runtimeComposition, catalog, cacheManager);
-						} catch (Exception ex) {
-							DeleteFiles ();
+          saveTask = Task.Run (async () => {
+            try {
+              cachingFaultInjector?.FaultWritingComposition ();
+              await WriteMefCache (runtimeComposition, catalog, cacheManager);
+            } catch (Exception ex) {
+              DeleteFiles ();
 
-							Runtime.RunInMainThread (() => {
-								exceptionHandler.HandleException ("Failed to write MEF cache", ex);
-							}).Ignore ();
-						}
-					});
-					await saveTask;
+              Runtime.RunInMainThread (() => {
+                exceptionHandler.HandleException ("Failed to write MEF cache", ex);
+              }).Ignore ();
+            }
+          });
+          await saveTask;
 
-					IdeApp.Exiting -= IdeApp_Exiting;
-					saveTask = Task.CompletedTask;
-				});
-			}
+          IdeApp.Exiting -= IdeApp_Exiting;
+          saveTask = Task.CompletedTask;
+        });
+      }
 
-			async Task WriteMefCache (RuntimeComposition runtimeComposition, ComposableCatalog catalog, CachedComposition cacheManager)
-			{
-				using (var timer = Counters.CompositionSave.BeginTiming ()) {
-					WriteMefCacheControl (catalog, timer);
+      async Task WriteMefCache (RuntimeComposition runtimeComposition, ComposableCatalog catalog, CachedComposition cacheManager)
+      {
+        using (var timer = Counters.CompositionSave.BeginTiming ()) {
+          WriteMefCacheControl (catalog, timer);
 
-					// Serialize the MEF cache.
-					using (var stream = File.Open (MefCacheFile, FileMode.Create)) {
-						await cacheManager.SaveAsync (runtimeComposition, stream);
-					}
-				}
-			}
+          // Serialize the MEF cache.
+          using (var stream = File.Open (MefCacheFile, FileMode.Create)) {
+            await cacheManager.SaveAsync (runtimeComposition, stream);
+          }
+        }
+      }
 
-			void WriteMefCacheControl (ComposableCatalog catalog, ITimeTracker timer)
-			{
-				var mefAssemblyNames = new HashSet<string> ();
-				var mefAssemblyInfos = new List<MefControlCacheAssemblyInfo> ();
+      void WriteMefCacheControl (ComposableCatalog catalog, ITimeTracker timer)
+      {
+        var mefAssemblyNames = new HashSet<string> ();
+        var mefAssemblyInfos = new List<MefControlCacheAssemblyInfo> ();
 
-				foreach (var assembly in MefAssemblies) {
-					mefAssemblyNames.Add (assembly.GetName ().ToString ());
+        foreach (var assembly in MefAssemblies) {
+          mefAssemblyNames.Add (assembly.GetName ().ToString ());
 
-					mefAssemblyInfos.Add (new MefControlCacheAssemblyInfo {
-						Location = assembly.Location,
-						ModuleVersionId = assembly.ManifestModule.ModuleVersionId,
-					});
-				}
+          mefAssemblyInfos.Add (new MefControlCacheAssemblyInfo {
+            Location = assembly.Location,
+            ModuleVersionId = assembly.ManifestModule.ModuleVersionId,
+          });
+        }
 
-				var additionalInputAssemblies = new List<MefControlCacheAssemblyInfo> ();
-				var loadedMap = loadedAssemblies.ToDictionary (x => x.FullName, x => x);
+        var additionalInputAssemblies = new List<MefControlCacheAssemblyInfo> ();
+        var loadedMap = loadedAssemblies.ToDictionary (x => x.FullName, x => x);
 
-				foreach (var asm in catalog.GetInputAssemblies ()) {
-					var assemblyName = asm.ToString ();
-					if (mefAssemblyNames.Contains (assemblyName))
-						continue;
+        foreach (var asm in catalog.GetInputAssemblies ()) {
+          var assemblyName = asm.ToString ();
+          if (mefAssemblyNames.Contains (assemblyName))
+            continue;
 
-					if (!loadedMap.TryGetValue (assemblyName, out var assembly)) {
+          if (!loadedMap.TryGetValue (assemblyName, out var assembly)) {
 #if DD_VS_API_TODO
-						throw new InvalidRuntimeCompositionException (assemblyName);
+            throw new InvalidRuntimeCompositionException (assemblyName);
 #else
-						LoggingService.LogError ("Invalid runtime composition", new InvalidRuntimeCompositionException (assemblyName));
-						continue;
+            LoggingService.LogError ("Invalid runtime composition", new InvalidRuntimeCompositionException (assemblyName));
+            continue;
 #endif
 
-					}
+          }
 
-					additionalInputAssemblies.Add (new MefControlCacheAssemblyInfo {
-						Location = assembly.Location,
-						ModuleVersionId = assembly.ManifestModule.ModuleVersionId,
-					});
-				}
+          additionalInputAssemblies.Add (new MefControlCacheAssemblyInfo {
+            Location = assembly.Location,
+            ModuleVersionId = assembly.ManifestModule.ModuleVersionId,
+          });
+        }
 
-				// Create cache control data.
-				var controlCache = new MefControlCache {
-					MefAssemblyInfos = mefAssemblyInfos,
-					AdditionalInputAssemblyInfos = additionalInputAssemblies,
-				};
+        // Create cache control data.
+        var controlCache = new MefControlCache {
+          MefAssemblyInfos = mefAssemblyInfos,
+          AdditionalInputAssemblyInfos = additionalInputAssemblies,
+        };
 
-				var serializer = new JsonSerializer ();
+        var serializer = new JsonSerializer ();
 
-				using (var fs = File.Open (MefCacheControlFile, FileMode.Create))
-				using (var sw = new StreamWriter (fs)) {
-					serializer.Serialize (sw, controlCache);
-				}
-				timer.Trace ("Composition control file written");
-			}
-		}
+        using (var fs = File.Open (MefCacheControlFile, FileMode.Create))
+        using (var sw = new StreamWriter (fs)) {
+          serializer.Serialize (sw, controlCache);
+        }
+        timer.Trace ("Composition control file written");
+      }
+    }
 
-		internal sealed class InvalidRuntimeCompositionException : Exception
-		{
-			public InvalidRuntimeCompositionException (string assemblyName) : base($"Input assemblies contained {assemblyName}, not found in the '/MonoDevelop/Ide/Composition' extension point")
-			{
-			}
-		}
+    internal sealed class InvalidRuntimeCompositionException : Exception
+    {
+      public InvalidRuntimeCompositionException (string assemblyName) : base($"Input assemblies contained {assemblyName}, not found in the '/MonoDevelop/Ide/Composition' extension point")
+      {
+      }
+    }
 
-		[Serializable]
-		class MefControlCache
-		{
-			[JsonRequired]
-			public List<MefControlCacheAssemblyInfo> MefAssemblyInfos;
+    [Serializable]
+    class MefControlCache
+    {
+      [JsonRequired]
+      public List<MefControlCacheAssemblyInfo> MefAssemblyInfos;
 
-			[JsonRequired]
-			public List<MefControlCacheAssemblyInfo> AdditionalInputAssemblyInfos;
-		}
+      [JsonRequired]
+      public List<MefControlCacheAssemblyInfo> AdditionalInputAssemblyInfos;
+    }
 
-		[Serializable]
-		internal class MefControlCacheAssemblyInfo
-		{
-			[JsonRequired]
-			public string Location;
+    [Serializable]
+    internal class MefControlCacheAssemblyInfo
+    {
+      [JsonRequired]
+      public string Location;
 
-			[JsonRequired]
-			public Guid ModuleVersionId;
-		}
-	}
+      [JsonRequired]
+      public Guid ModuleVersionId;
+    }
+  }
 }

@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class ToggleButtonTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ToggleButton ();
-		}
-	}
+  public class ToggleButtonTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ToggleButton ();
+    }
+  }
 }
 

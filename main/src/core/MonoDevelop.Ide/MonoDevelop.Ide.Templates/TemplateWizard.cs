@@ -35,117 +35,117 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public abstract class TemplateWizard
-	{
-		public abstract string Id { get; }
+  public abstract class TemplateWizard
+  {
+    public abstract string Id { get; }
 
-		public abstract WizardPage GetPage (int pageNumber);
+    public abstract WizardPage GetPage (int pageNumber);
 
-		public virtual void ConfigureWizard ()
-		{
-		}
+    public virtual void ConfigureWizard ()
+    {
+    }
 
-		public virtual int TotalPages {
-			get { return 1; }
-		}
+    public virtual int TotalPages {
+      get { return 1; }
+    }
 
-		public event EventHandler TotalPagesChanged;
+    public event EventHandler TotalPagesChanged;
 
-		protected void OnTotalPagesChanged ()
-		{
-			TotalPagesChanged?.Invoke (this, EventArgs.Empty);
-		}
+    protected void OnTotalPagesChanged ()
+    {
+      TotalPagesChanged?.Invoke (this, EventArgs.Empty);
+    }
 
-		ProjectCreateParameters parameters;
+    ProjectCreateParameters parameters;
 
-		public ProjectCreateParameters Parameters {
-			get {
-				if (parameters == null) {
-					parameters = new ProjectCreateParameters ();
-				}
-				return parameters;
-			}
-			set { parameters = value; }
-		}
+    public ProjectCreateParameters Parameters {
+      get {
+        if (parameters == null) {
+          parameters = new ProjectCreateParameters ();
+        }
+        return parameters;
+      }
+      set { parameters = value; }
+    }
 
-		List<string> supportedParameters;
+    List<string> supportedParameters;
 
-		internal void UpdateParameters (SolutionTemplate template)
-		{
-			Parameters ["TemplateId"] = template.Id;
-			Parameters ["TemplateName"] = template.Name;
-			UpdateSupportedParameters (template.SupportedParameters);
-			UpdateDefaultParameters (template.DefaultParameters);
-		}
+    internal void UpdateParameters (SolutionTemplate template)
+    {
+      Parameters ["TemplateId"] = template.Id;
+      Parameters ["TemplateName"] = template.Name;
+      UpdateSupportedParameters (template.SupportedParameters);
+      UpdateDefaultParameters (template.DefaultParameters);
+    }
 
-		void UpdateSupportedParameters (string parameters)
-		{
-			supportedParameters = new List<string> ();
-			if (!string.IsNullOrEmpty (parameters)) {
-				foreach (string part in parameters.Split (new [] {',', ';'}, StringSplitOptions.RemoveEmptyEntries)) {
-					supportedParameters.Add (part.Trim ());
-				}
-			}
-		}
+    void UpdateSupportedParameters (string parameters)
+    {
+      supportedParameters = new List<string> ();
+      if (!string.IsNullOrEmpty (parameters)) {
+        foreach (string part in parameters.Split (new [] {',', ';'}, StringSplitOptions.RemoveEmptyEntries)) {
+          supportedParameters.Add (part.Trim ());
+        }
+      }
+    }
 
-		public bool IsSupportedParameter (string name)
-		{
-			return supportedParameters.Contains (name);
-		}
+    public bool IsSupportedParameter (string name)
+    {
+      return supportedParameters.Contains (name);
+    }
 
-		void UpdateDefaultParameters (string parameters)
-		{
-			if (String.IsNullOrEmpty (parameters)) {
-				return;
-			}
+    void UpdateDefaultParameters (string parameters)
+    {
+      if (String.IsNullOrEmpty (parameters)) {
+        return;
+      }
 
-			foreach (TemplateParameter parameter in GetValidParameters (parameters)) {
-				Parameters [parameter.Name] = parameter.Value;
-			}
-		}
+      foreach (TemplateParameter parameter in GetValidParameters (parameters)) {
+        Parameters [parameter.Name] = parameter.Value;
+      }
+    }
 
-		static IEnumerable<TemplateParameter> GetValidParameters (string parameters)
-		{
-			return TemplateParameter.CreateParameters (parameters)
-				.Where (parameter => parameter.IsValid);
-		}
+    static IEnumerable<TemplateParameter> GetValidParameters (string parameters)
+    {
+      return TemplateParameter.CreateParameters (parameters)
+        .Where (parameter => parameter.IsValid);
+    }
 
-		public virtual void ItemsCreated (IEnumerable<IWorkspaceFileObject> items)
-		{
-			if (!(items.FirstOrDefault () is Solution solution))
-				return;
+    public virtual void ItemsCreated (IEnumerable<IWorkspaceFileObject> items)
+    {
+      if (!(items.FirstOrDefault () is Solution solution))
+        return;
 
-			CreateMultiProjectStartUp (solution);
-		}
+      CreateMultiProjectStartUp (solution);
+    }
 
-		/// <summary>
-		/// Adds MultiStartupConfiguration when there are 
-		/// more than one project and one of them is a Backend project
-		/// </summary>
-		/// <param name="solution">Solution.</param>
-		void CreateMultiProjectStartUp (Solution solution)
-		{
-			if (Parameters.GetBoolValue ("CreateBackEndProject") != true || Parameters.GetBoolValue ("IncludeBackEndProject") != true)
-				return;
+    /// <summary>
+    /// Adds MultiStartupConfiguration when there are 
+    /// more than one project and one of them is a Backend project
+    /// </summary>
+    /// <param name="solution">Solution.</param>
+    void CreateMultiProjectStartUp (Solution solution)
+    {
+      if (Parameters.GetBoolValue ("CreateBackEndProject") != true || Parameters.GetBoolValue ("IncludeBackEndProject") != true)
+        return;
 
-			var config = new MultiItemSolutionRunConfiguration ("multiprojId", GettextCatalog.GetString ("Multiple Projects"));
-			foreach (var proj in solution.GetAllProjects ()) {
-				if (!proj.SupportsExecute ())
-					continue;
-				var startupItem = new StartupItem (proj, null);
-				config.Items.Add (startupItem);
-			}
+      var config = new MultiItemSolutionRunConfiguration ("multiprojId", GettextCatalog.GetString ("Multiple Projects"));
+      foreach (var proj in solution.GetAllProjects ()) {
+        if (!proj.SupportsExecute ())
+          continue;
+        var startupItem = new StartupItem (proj, null);
+        config.Items.Add (startupItem);
+      }
 
-			solution.MultiStartupRunConfigurations.Add (config);
-			solution.StartupConfiguration = config;
+      solution.MultiStartupRunConfigurations.Add (config);
+      solution.StartupConfiguration = config;
 
-			solution.SaveAsync (new ProgressMonitor ()).Ignore ();
-		}
+      solution.SaveAsync (new ProgressMonitor ()).Ignore ();
+    }
 
-		public virtual IEnumerable<ProjectConfigurationControl> GetFinalPageControls ()
-		{
-			return Enumerable.Empty <ProjectConfigurationControl> ();
-		}
-	}
+    public virtual IEnumerable<ProjectConfigurationControl> GetFinalPageControls ()
+    {
+      return Enumerable.Empty <ProjectConfigurationControl> ();
+    }
+  }
 }
 

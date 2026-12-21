@@ -37,27 +37,27 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.Ide.Codons
 {
-	internal class LanguageActiveCondition : ConditionType
-	{
-		public LanguageActiveCondition ()
-		{
-			IdeApp.ProjectOperations.CurrentProjectChanged += delegate { NotifyChanged (); };
-		}
-		
-		public override bool Evaluate (NodeElement condition)
-		{
-			string lang = condition.GetAttribute ("value");
-			Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
-			
-			if (lang == "*")
-				return (project is DotNetProject);
-			
-			if (project != null)
-				foreach (string suppLang in project.SupportedLanguages)
-					if (suppLang == lang) return true;
-			
-			return false;
-		}
-	}
+  internal class LanguageActiveCondition : ConditionType
+  {
+    public LanguageActiveCondition ()
+    {
+      IdeApp.ProjectOperations.CurrentProjectChanged += delegate { NotifyChanged (); };
+    }
+    
+    public override bool Evaluate (NodeElement condition)
+    {
+      string lang = condition.GetAttribute ("value");
+      Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
+      
+      if (lang == "*")
+        return (project is DotNetProject);
+      
+      if (project != null)
+        foreach (string suppLang in project.SupportedLanguages)
+          if (suppLang == lang) return true;
+      
+      return false;
+    }
+  }
 
 }

@@ -36,103 +36,103 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	[Obsolete ("Old editor")]
-	interface ISyntaxHighlightingDefinitionProvider
-	{
-		string Name { get; }
-		string Scope { get; }
-		IReadOnlyList<string> FileTypes { get; }
+  [Obsolete ("Old editor")]
+  interface ISyntaxHighlightingDefinitionProvider
+  {
+    string Name { get; }
+    string Scope { get; }
+    IReadOnlyList<string> FileTypes { get; }
 
-		SyntaxHighlightingDefinition GetSyntaxHighlightingDefinition ();
-	}
+    SyntaxHighlightingDefinition GetSyntaxHighlightingDefinition ();
+  }
 
-	[Obsolete ("Old editor")]
-	enum SyntaxHighlightingDefinitionFormat
-	{
-		TextMate,
-		TextMateJson,
-		Sublime3
-	}
+  [Obsolete ("Old editor")]
+  enum SyntaxHighlightingDefinitionFormat
+  {
+    TextMate,
+    TextMateJson,
+    Sublime3
+  }
 
-	[Obsolete ("Old editor")]
-	abstract class AbstractSyntaxHighlightingDefinitionProvider : ISyntaxHighlightingDefinitionProvider
-	{
-		readonly Func<IStreamProvider> getStreamProvider;
-		public string Name { get; }
-		public string Scope { get; }
+  [Obsolete ("Old editor")]
+  abstract class AbstractSyntaxHighlightingDefinitionProvider : ISyntaxHighlightingDefinitionProvider
+  {
+    readonly Func<IStreamProvider> getStreamProvider;
+    public string Name { get; }
+    public string Scope { get; }
 
-		public IReadOnlyList<string> FileTypes { get; }
+    public IReadOnlyList<string> FileTypes { get; }
 
-		public AbstractSyntaxHighlightingDefinitionProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider)
-		{
-			this.Name = name;
-			this.Scope = scope;
-			this.FileTypes = fileTypes;
-			this.getStreamProvider = getStreamProvider;
-		}
+    public AbstractSyntaxHighlightingDefinitionProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider)
+    {
+      this.Name = name;
+      this.Scope = scope;
+      this.FileTypes = fileTypes;
+      this.getStreamProvider = getStreamProvider;
+    }
 
-		SyntaxHighlightingDefinition syntaxHighlightingDefinition;
+    SyntaxHighlightingDefinition syntaxHighlightingDefinition;
 
-		public SyntaxHighlightingDefinition GetSyntaxHighlightingDefinition ()
-		{
-			if (syntaxHighlightingDefinition != null)
-				return syntaxHighlightingDefinition;
+    public SyntaxHighlightingDefinition GetSyntaxHighlightingDefinition ()
+    {
+      if (syntaxHighlightingDefinition != null)
+        return syntaxHighlightingDefinition;
 
-			syntaxHighlightingDefinition = LoadSyntaxHighlightingDefinition (getStreamProvider ().Open ());
-			syntaxHighlightingDefinition.PrepareMatches ();
-			return syntaxHighlightingDefinition;
-		}
+      syntaxHighlightingDefinition = LoadSyntaxHighlightingDefinition (getStreamProvider ().Open ());
+      syntaxHighlightingDefinition.PrepareMatches ();
+      return syntaxHighlightingDefinition;
+    }
 
-		protected abstract SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream);
+    protected abstract SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream);
 
-		public static ISyntaxHighlightingDefinitionProvider CreateProvider (SyntaxHighlightingDefinitionFormat format, string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider)
-		{
-			if (name == null)
-				throw new ArgumentNullException (nameof (name));
-			if (fileTypes == null)
-				throw new ArgumentNullException (nameof (fileTypes));
+    public static ISyntaxHighlightingDefinitionProvider CreateProvider (SyntaxHighlightingDefinitionFormat format, string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider)
+    {
+      if (name == null)
+        throw new ArgumentNullException (nameof (name));
+      if (fileTypes == null)
+        throw new ArgumentNullException (nameof (fileTypes));
 
-			switch (format) {
-			case SyntaxHighlightingDefinitionFormat.TextMate:
-				return new TextMateSyntaxProvider (name, scope, fileTypes, getStreamProvider);
-			case SyntaxHighlightingDefinitionFormat.TextMateJson:
-				return new TextMateJSonSyntaxProvider (name, scope, fileTypes, getStreamProvider);
-			case SyntaxHighlightingDefinitionFormat.Sublime3:
-				return new Sublime3SyntaxProvider (name, scope, fileTypes, getStreamProvider);
-			default:
-				throw new InvalidOperationException ("Unknown syntax highlighting definition format " + format);
-			}
-		}
+      switch (format) {
+      case SyntaxHighlightingDefinitionFormat.TextMate:
+        return new TextMateSyntaxProvider (name, scope, fileTypes, getStreamProvider);
+      case SyntaxHighlightingDefinitionFormat.TextMateJson:
+        return new TextMateJSonSyntaxProvider (name, scope, fileTypes, getStreamProvider);
+      case SyntaxHighlightingDefinitionFormat.Sublime3:
+        return new Sublime3SyntaxProvider (name, scope, fileTypes, getStreamProvider);
+      default:
+        throw new InvalidOperationException ("Unknown syntax highlighting definition format " + format);
+      }
+    }
 
-		class TextMateSyntaxProvider : AbstractSyntaxHighlightingDefinitionProvider
-		{
-			public TextMateSyntaxProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider) : base (name, scope, fileTypes, getStreamProvider)
-			{
-			}
+    class TextMateSyntaxProvider : AbstractSyntaxHighlightingDefinitionProvider
+    {
+      public TextMateSyntaxProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider) : base (name, scope, fileTypes, getStreamProvider)
+      {
+      }
 
-			protected override SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream) => TextMateFormat.ReadHighlighting (stream);
-		}
+      protected override SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream) => TextMateFormat.ReadHighlighting (stream);
+    }
 
-		class TextMateJSonSyntaxProvider : AbstractSyntaxHighlightingDefinitionProvider
-		{
-			public TextMateJSonSyntaxProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider) : base (name, scope, fileTypes, getStreamProvider)
-			{
-			}
+    class TextMateJSonSyntaxProvider : AbstractSyntaxHighlightingDefinitionProvider
+    {
+      public TextMateJSonSyntaxProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider) : base (name, scope, fileTypes, getStreamProvider)
+      {
+      }
 
-			protected override SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream) => TextMateFormat.ReadHighlightingFromJson (stream);
-		}
+      protected override SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream) => TextMateFormat.ReadHighlightingFromJson (stream);
+    }
 
-		class Sublime3SyntaxProvider : AbstractSyntaxHighlightingDefinitionProvider
-		{
-			public Sublime3SyntaxProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider) : base (name, scope, fileTypes, getStreamProvider)
-			{
-			}
+    class Sublime3SyntaxProvider : AbstractSyntaxHighlightingDefinitionProvider
+    {
+      public Sublime3SyntaxProvider (string name, string scope, IReadOnlyList<string> fileTypes, Func<IStreamProvider> getStreamProvider) : base (name, scope, fileTypes, getStreamProvider)
+      {
+      }
 
-			protected override SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream)
-			{
-				using (var sr = new StreamReader (stream))
-					return Sublime3Format.ReadHighlighting (sr);
-			}
-		}
-	}
+      protected override SyntaxHighlightingDefinition LoadSyntaxHighlightingDefinition (Stream stream)
+      {
+        using (var sr = new StreamReader (stream))
+          return Sublime3Format.ReadHighlighting (sr);
+      }
+    }
+  }
 }

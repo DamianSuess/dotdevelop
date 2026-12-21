@@ -40,247 +40,247 @@ using System.Threading;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	class VsTestRunAdapter : VsTestAdapter
-	{
-		public VsTestRunAdapter ()
-		{
-		}
+  class VsTestRunAdapter : VsTestAdapter
+  {
+    public VsTestRunAdapter ()
+    {
+    }
 
-		RunOrDebugJob runJobInProgress;
+    RunOrDebugJob runJobInProgress;
 
-		public static VsTestRunAdapter Instance { get; } = new VsTestRunAdapter ();
+    public static VsTestRunAdapter Instance { get; } = new VsTestRunAdapter ();
 
-		class RunOrDebugJob
-		{
-			public TestContext TestContext { get; }
-			public Project Project { get; }
-			public TestResultBuilder TestResultBuilder { get; }
-			public TaskCompletionSource<UnitTestResult> TaskSource { get; }
-			public ProcessAsyncOperation ProcessOperation { get; set; }
+    class RunOrDebugJob
+    {
+      public TestContext TestContext { get; }
+      public Project Project { get; }
+      public TestResultBuilder TestResultBuilder { get; }
+      public TaskCompletionSource<UnitTestResult> TaskSource { get; }
+      public ProcessAsyncOperation ProcessOperation { get; set; }
 
-			public RunOrDebugJob (TestContext testContext, IVsTestTestProvider rootTest)
-			{
-				TestContext = testContext;
-				TestResultBuilder = new TestResultBuilder (testContext, rootTest);
-				Project = rootTest.Project;
-				TaskSource = TestResultBuilder.TaskSource;
-			}
-		}
+      public RunOrDebugJob (TestContext testContext, IVsTestTestProvider rootTest)
+      {
+        TestContext = testContext;
+        TestResultBuilder = new TestResultBuilder (testContext, rootTest);
+        Project = rootTest.Project;
+        TaskSource = TestResultBuilder.TaskSource;
+      }
+    }
 
-		protected override void ProcessMessage (Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.Message message)
-		{
-			switch (message.MessageType) {
-			case MessageType.TestMessage:
-				OnTestMessage (message);
-				break;
-			case MessageType.TestRunStatsChange:
-				OnTestRunChanged (message);
-				break;
-			case MessageType.ExecutionComplete:
-				OnTestRunComplete (message);
-				break;
-			case MessageType.CustomTestHostLaunch:
-				OnCustomTestLaunch (message);
-				break;
-			default:
-				base.ProcessMessage (message);
-				break;
-			}
-		}
+    protected override void ProcessMessage (Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.Message message)
+    {
+      switch (message.MessageType) {
+      case MessageType.TestMessage:
+        OnTestMessage (message);
+        break;
+      case MessageType.TestRunStatsChange:
+        OnTestRunChanged (message);
+        break;
+      case MessageType.ExecutionComplete:
+        OnTestRunComplete (message);
+        break;
+      case MessageType.CustomTestHostLaunch:
+        OnCustomTestLaunch (message);
+        break;
+      default:
+        base.ProcessMessage (message);
+        break;
+      }
+    }
 
-		void RunTests (Project project, IEnumerable<TestCase> testCases)
-		{
-			var message = new TestRunRequestPayload {
-				TestCases = testCases.ToList (),
-				RunSettings = GetRunSettings (project)
-			};
-			communicationManager.SendMessage (MessageType.TestRunSelectedTestCasesDefaultHost, message);
-		}
+    void RunTests (Project project, IEnumerable<TestCase> testCases)
+    {
+      var message = new TestRunRequestPayload {
+        TestCases = testCases.ToList (),
+        RunSettings = GetRunSettings (project)
+      };
+      communicationManager.SendMessage (MessageType.TestRunSelectedTestCasesDefaultHost, message);
+    }
 
-		UnitTestResult ReportRunFailure (TestContext testContext, Exception exception)
-		{
-			testContext.Monitor.ReportRuntimeError (exception.Message, exception);
-			return UnitTestResult.CreateFailure (exception);
-		}
+    UnitTestResult ReportRunFailure (TestContext testContext, Exception exception)
+    {
+      testContext.Monitor.ReportRuntimeError (exception.Message, exception);
+      return UnitTestResult.CreateFailure (exception);
+    }
 
-		UnitTestResult HandleMissingAssemblyOnRun (TestContext testContext, string testAssemblyPath)
-		{
-			var exception = new FileNotFoundException (
-				GettextCatalog.GetString ("Unable to run tests. Assembly not found '{0}'", testAssemblyPath),
-				testAssemblyPath);
+    UnitTestResult HandleMissingAssemblyOnRun (TestContext testContext, string testAssemblyPath)
+    {
+      var exception = new FileNotFoundException (
+        GettextCatalog.GetString ("Unable to run tests. Assembly not found '{0}'", testAssemblyPath),
+        testAssemblyPath);
 
-			return ReportRunFailure (testContext, exception);
-		}
+      return ReportRunFailure (testContext, exception);
+    }
 
-		void RunTests (Project project)
-		{
-			var message = new TestRunRequestPayload {
-				Sources = new List<string> (new [] { GetAssemblyFileName (project) }),
-				RunSettings = GetRunSettings (project)
-			};
-			communicationManager.SendMessage (MessageType.TestRunAllSourcesWithDefaultHost, message);
-		}
+    void RunTests (Project project)
+    {
+      var message = new TestRunRequestPayload {
+        Sources = new List<string> (new [] { GetAssemblyFileName (project) }),
+        RunSettings = GetRunSettings (project)
+      };
+      communicationManager.SendMessage (MessageType.TestRunAllSourcesWithDefaultHost, message);
+    }
 
-		public async Task<UnitTestResult> RunTests (
-			UnitTest test,
-			TestContext testContext,
-			IVsTestTestProvider testProvider)
-		{
-			await Start ();
-			try {
-				runJobInProgress = new RunOrDebugJob (testContext, testProvider);
-				testContext.Monitor.CancellationToken.Register (CancelTestRun);
-				var tests = testProvider.GetTests ();
-				SendExtensionList (GetTestAdapters (runJobInProgress.Project).Split (';'));
-				if (testContext.ExecutionContext.ExecutionHandler != null) {
-					if (tests == null) {
-						GetProcessStartInfo (testProvider.Project);
-					} else {
-						GetProcessStartInfo (testProvider.Project, tests);
-					}
-				} else {
-					if (tests == null) {
-						RunTests (testProvider.Project);
-					} else {
-						RunTests (testProvider.Project, tests);
-					}
-				}
-				return await runJobInProgress.TaskSource.Task;
-			} catch (OperationCanceledException) {
-				return runJobInProgress.TestResultBuilder.TestResult;
-			} catch (Exception ex) {
-				testContext.Monitor.ReportRuntimeError (
-					GettextCatalog.GetString ("Failed to run tests."),
-					ex);
+    public async Task<UnitTestResult> RunTests (
+      UnitTest test,
+      TestContext testContext,
+      IVsTestTestProvider testProvider)
+    {
+      await Start ();
+      try {
+        runJobInProgress = new RunOrDebugJob (testContext, testProvider);
+        testContext.Monitor.CancellationToken.Register (CancelTestRun);
+        var tests = testProvider.GetTests ();
+        SendExtensionList (GetTestAdapters (runJobInProgress.Project).Split (';'));
+        if (testContext.ExecutionContext.ExecutionHandler != null) {
+          if (tests == null) {
+            GetProcessStartInfo (testProvider.Project);
+          } else {
+            GetProcessStartInfo (testProvider.Project, tests);
+          }
+        } else {
+          if (tests == null) {
+            RunTests (testProvider.Project);
+          } else {
+            RunTests (testProvider.Project, tests);
+          }
+        }
+        return await runJobInProgress.TaskSource.Task;
+      } catch (OperationCanceledException) {
+        return runJobInProgress.TestResultBuilder.TestResult;
+      } catch (Exception ex) {
+        testContext.Monitor.ReportRuntimeError (
+          GettextCatalog.GetString ("Failed to run tests."),
+          ex);
 
-				if (runJobInProgress.TestResultBuilder != null)
-					runJobInProgress.TestResultBuilder.CreateFailure (ex);
-				return runJobInProgress.TestResultBuilder.TestResult;
-			}
-		}
+        if (runJobInProgress.TestResultBuilder != null)
+          runJobInProgress.TestResultBuilder.CreateFailure (ex);
+        return runJobInProgress.TestResultBuilder.TestResult;
+      }
+    }
 
-		void OnTestMessage (Message message)
-		{
-			var payload = dataSerializer.DeserializePayload<TestMessagePayload> (message);
-			runJobInProgress.TestContext.Monitor.WriteGlobalLog (payload.Message + Environment.NewLine);
-		}
+    void OnTestMessage (Message message)
+    {
+      var payload = dataSerializer.DeserializePayload<TestMessagePayload> (message);
+      runJobInProgress.TestContext.Monitor.WriteGlobalLog (payload.Message + Environment.NewLine);
+    }
 
-		void OnTestRunComplete (Message message)
-		{
-			var testRunCompletePayload = dataSerializer.DeserializePayload<TestRunCompletePayload> (message);
-			runJobInProgress.TestResultBuilder.OnTestRunComplete (testRunCompletePayload);
-		}
+    void OnTestRunComplete (Message message)
+    {
+      var testRunCompletePayload = dataSerializer.DeserializePayload<TestRunCompletePayload> (message);
+      runJobInProgress.TestResultBuilder.OnTestRunComplete (testRunCompletePayload);
+    }
 
-		void OnTestRunChanged (Message message)
-		{
-			var eventArgs = dataSerializer.DeserializePayload<TestRunChangedEventArgs> (message);
-			runJobInProgress.TestResultBuilder.OnTestRunChanged (eventArgs);
-		}
+    void OnTestRunChanged (Message message)
+    {
+      var eventArgs = dataSerializer.DeserializePayload<TestRunChangedEventArgs> (message);
+      runJobInProgress.TestResultBuilder.OnTestRunChanged (eventArgs);
+    }
 
-		void CancelTestRun ()
-		{
-			runJobInProgress?.TaskSource?.TrySetCanceled ();
+    void CancelTestRun ()
+    {
+      runJobInProgress?.TaskSource?.TrySetCanceled ();
 
-			try {
-				communicationManager.SendMessage (MessageType.CancelTestRun);
-			} catch (Exception ex) {
-				LoggingService.LogError ("CancelTestRun error.", ex);
-			}
+      try {
+        communicationManager.SendMessage (MessageType.CancelTestRun);
+      } catch (Exception ex) {
+        LoggingService.LogError ("CancelTestRun error.", ex);
+      }
 
-			try {
-				if (runJobInProgress?.ProcessOperation != null) {
-					if (!runJobInProgress.ProcessOperation.IsCompleted)
-						runJobInProgress.ProcessOperation.Cancel ();
-					runJobInProgress.ProcessOperation = null;
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("CancelTestRun error.", ex);
-			}
-		}
+      try {
+        if (runJobInProgress?.ProcessOperation != null) {
+          if (!runJobInProgress.ProcessOperation.IsCompleted)
+            runJobInProgress.ProcessOperation.Cancel ();
+          runJobInProgress.ProcessOperation = null;
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("CancelTestRun error.", ex);
+      }
+    }
 
-		void GetProcessStartInfo (Project project, IEnumerable<TestCase> testCases)
-		{
-			var message = new TestRunRequestPayload {
-				TestCases = testCases.ToList (),
-				RunSettings = GetRunSettings (project)
-			};
-			communicationManager.SendMessage (MessageType.GetTestRunnerProcessStartInfoForRunSelected, message);
-		}
+    void GetProcessStartInfo (Project project, IEnumerable<TestCase> testCases)
+    {
+      var message = new TestRunRequestPayload {
+        TestCases = testCases.ToList (),
+        RunSettings = GetRunSettings (project)
+      };
+      communicationManager.SendMessage (MessageType.GetTestRunnerProcessStartInfoForRunSelected, message);
+    }
 
-		void GetProcessStartInfo (Project project)
-		{
-			var message = new TestRunRequestPayload {
-				Sources = new List<string> (new [] { GetAssemblyFileName (project) }),
-				RunSettings = GetRunSettings (project)
-			};
-			communicationManager.SendMessage (MessageType.GetTestRunnerProcessStartInfoForRunAll, message);
-		}
+    void GetProcessStartInfo (Project project)
+    {
+      var message = new TestRunRequestPayload {
+        Sources = new List<string> (new [] { GetAssemblyFileName (project) }),
+        RunSettings = GetRunSettings (project)
+      };
+      communicationManager.SendMessage (MessageType.GetTestRunnerProcessStartInfoForRunAll, message);
+    }
 
-		void OnCustomTestLaunch (Message message)
-		{
-			var launchAckPayload = new CustomHostLaunchAckPayload {
-				HostProcessId = -1
-			};
+    void OnCustomTestLaunch (Message message)
+    {
+      var launchAckPayload = new CustomHostLaunchAckPayload {
+        HostProcessId = -1
+      };
 
-			try {
-				var startInfo = dataSerializer.DeserializePayload<TestProcessStartInfo> (message);
-				launchAckPayload.HostProcessId = StartCustomTestHost (startInfo, runJobInProgress.TestContext);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Unable to start custom test host.", ex);
-				launchAckPayload.ErrorMessage = ex.Message;
-				runJobInProgress.TestContext.Monitor.ReportRuntimeError (GettextCatalog.GetString ("Unable to start test host."), ex);
-			} finally {
-				communicationManager.SendMessage (MessageType.CustomTestHostLaunchCallback, launchAckPayload);
-			}
-		}
+      try {
+        var startInfo = dataSerializer.DeserializePayload<TestProcessStartInfo> (message);
+        launchAckPayload.HostProcessId = StartCustomTestHost (startInfo, runJobInProgress.TestContext);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Unable to start custom test host.", ex);
+        launchAckPayload.ErrorMessage = ex.Message;
+        runJobInProgress.TestContext.Monitor.ReportRuntimeError (GettextCatalog.GetString ("Unable to start test host."), ex);
+      } finally {
+        communicationManager.SendMessage (MessageType.CustomTestHostLaunchCallback, launchAckPayload);
+      }
+    }
 
-		int StartCustomTestHost (TestProcessStartInfo startInfo, TestContext currentTestContext)
-		{
-			OperationConsole console = currentTestContext.ExecutionContext.ConsoleFactory.CreateConsole (
-				OperationConsoleFactory.CreateConsoleOptions.Default.WithTitle (GettextCatalog.GetString ("Unit Tests")));
-			ExecutionCommand command;
+    int StartCustomTestHost (TestProcessStartInfo startInfo, TestContext currentTestContext)
+    {
+      OperationConsole console = currentTestContext.ExecutionContext.ConsoleFactory.CreateConsole (
+        OperationConsoleFactory.CreateConsoleOptions.Default.WithTitle (GettextCatalog.GetString ("Unit Tests")));
+      ExecutionCommand command;
 
-			if (runJobInProgress.Project is DotNetProject dnp) {
-				if (dnp.HasFlavor<DotNetCoreProjectExtension> () && dnp.TargetFramework.IsNetCoreApp ()) {
-					command = new DotNetCoreExecutionCommand (
-						startInfo.WorkingDirectory,
-						startInfo.FileName,
-						startInfo.Arguments
-					) {
-						EnvironmentVariables = startInfo.EnvironmentVariables
-					};
-					((DotNetCoreExecutionCommand)command).Command = startInfo.FileName;
-					((DotNetCoreExecutionCommand)command).Arguments = startInfo.Arguments;
-				} else {
-					var portArgument = startInfo.Arguments.IndexOf (" --port", StringComparison.Ordinal);
+      if (runJobInProgress.Project is DotNetProject dnp) {
+        if (dnp.HasFlavor<DotNetCoreProjectExtension> () && dnp.TargetFramework.IsNetCoreApp ()) {
+          command = new DotNetCoreExecutionCommand (
+            startInfo.WorkingDirectory,
+            startInfo.FileName,
+            startInfo.Arguments
+          ) {
+            EnvironmentVariables = startInfo.EnvironmentVariables
+          };
+          ((DotNetCoreExecutionCommand)command).Command = startInfo.FileName;
+          ((DotNetCoreExecutionCommand)command).Arguments = startInfo.Arguments;
+        } else {
+          var portArgument = startInfo.Arguments.IndexOf (" --port", StringComparison.Ordinal);
                     var assembly = startInfo.Arguments.Remove (portArgument - 1).Trim (new char[] { '"' });
-					var arguments = startInfo.Arguments.Substring (portArgument + 1);
-					command = new DotNetExecutionCommand (
-						assembly,
-						arguments,
-						startInfo.WorkingDirectory,
-						startInfo.EnvironmentVariables
-					);
-				}
-			} else {
-				command = new NativeExecutionCommand (
-						startInfo.WorkingDirectory,
-						startInfo.FileName,
-						startInfo.Arguments,
-						startInfo.EnvironmentVariables);
-			}
+          var arguments = startInfo.Arguments.Substring (portArgument + 1);
+          command = new DotNetExecutionCommand (
+            assembly,
+            arguments,
+            startInfo.WorkingDirectory,
+            startInfo.EnvironmentVariables
+          );
+        }
+      } else {
+        command = new NativeExecutionCommand (
+            startInfo.WorkingDirectory,
+            startInfo.FileName,
+            startInfo.Arguments,
+            startInfo.EnvironmentVariables);
+      }
 
-			runJobInProgress.ProcessOperation = currentTestContext.ExecutionContext.ExecutionHandler.Execute (command, console);
-			var eventProcessSet = new ManualResetEvent(false);
-			runJobInProgress.ProcessOperation.ProcessIdSet += delegate {
-				eventProcessSet.Set();
-			};
-			if (runJobInProgress.ProcessOperation.ProcessId == 0) {
-				if (!eventProcessSet.WaitOne(5000) && runJobInProgress.ProcessOperation.ProcessId == 0) {
-					throw new Exception("Timeout, process id not set.");
-				}
-			}
-			return runJobInProgress.ProcessOperation.ProcessId;
-		}
-	}
+      runJobInProgress.ProcessOperation = currentTestContext.ExecutionContext.ExecutionHandler.Execute (command, console);
+      var eventProcessSet = new ManualResetEvent(false);
+      runJobInProgress.ProcessOperation.ProcessIdSet += delegate {
+        eventProcessSet.Set();
+      };
+      if (runJobInProgress.ProcessOperation.ProcessId == 0) {
+        if (!eventProcessSet.WaitOne(5000) && runJobInProgress.ProcessOperation.ProcessId == 0) {
+          throw new Exception("Timeout, process id not set.");
+        }
+      }
+      return runJobInProgress.ProcessOperation.ProcessId;
+    }
+  }
 }

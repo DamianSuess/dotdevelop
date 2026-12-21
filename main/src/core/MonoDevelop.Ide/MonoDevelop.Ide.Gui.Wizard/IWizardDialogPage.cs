@@ -35,22 +35,22 @@ using Xwt.Drawing;
 namespace MonoDevelop.Ide.Gui.Wizard
 {
 
-	public interface IWizardDialogPage : INotifyPropertyChanged, IDisposable
-	{
-		string PageTitle { get; }
+  public interface IWizardDialogPage : INotifyPropertyChanged, IDisposable
+  {
+    string PageTitle { get; }
 
-		string PageSubtitle { get; }
+    string PageSubtitle { get; }
 
-		Image PageIcon { get; }
+    Image PageIcon { get; }
 
-		string NextButtonLabel { get; }
+    string NextButtonLabel { get; }
 
-		bool CanGoNext { get; }
+    bool CanGoNext { get; }
 
-		bool CanGoBack { get; }
+    bool CanGoBack { get; }
 
-		Control GetControl ();
+    Control GetControl ();
 
-		Control GetRightSideWidget ();
-	}
+    Control GetRightSideWidget ();
+  }
 }

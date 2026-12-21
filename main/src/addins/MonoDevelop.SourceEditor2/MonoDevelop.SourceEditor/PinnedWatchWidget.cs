@@ -32,200 +32,200 @@ using Gtk;
 
 namespace MonoDevelop.SourceEditor
 {
-	class PinnedWatchWidget : EventBox
-	{
-		static bool UseNewTreeView = true;
+  class PinnedWatchWidget : EventBox
+  {
+    static bool UseNewTreeView = true;
 
-		readonly ObjectValueTreeViewController controller;
-		readonly TreeView treeView;
+    readonly ObjectValueTreeViewController controller;
+    readonly TreeView treeView;
 
-		readonly ObjectValueTreeView valueTree;
+    readonly ObjectValueTreeView valueTree;
 
-		ObjectValue objectValue;
-		ScrolledWindow sw;
+    ObjectValue objectValue;
+    ScrolledWindow sw;
 
-		MonoTextEditor Editor {
-			get; set;
-		}
-		
-		public PinnedWatch Watch {
-			get; private set;
-		}
-		
-		public ObjectValue ObjectValue {
-			get {
-				return objectValue;
-			}
-			set {
-				if (objectValue == value)
-					return;
+    MonoTextEditor Editor {
+      get; set;
+    }
+    
+    public PinnedWatch Watch {
+      get; private set;
+    }
+    
+    public ObjectValue ObjectValue {
+      get {
+        return objectValue;
+      }
+      set {
+        if (objectValue == value)
+          return;
 
-				if (UseNewTreeView) {
-					controller.ClearAll ();
+        if (UseNewTreeView) {
+          controller.ClearAll ();
 
-					if (value != null)
-						controller.AddValue (value);
-				} else {
-					if (objectValue != null && value != null) {
-						valueTree.ReplaceValue (objectValue, value);
-					} else {
-						valueTree.ClearValues ();
-						if (value != null)
-							valueTree.AddValue (value);
-					}
-				}
+          if (value != null)
+            controller.AddValue (value);
+        } else {
+          if (objectValue != null && value != null) {
+            valueTree.ReplaceValue (objectValue, value);
+          } else {
+            valueTree.ClearValues ();
+            if (value != null)
+              valueTree.AddValue (value);
+          }
+        }
 
-				objectValue = value;
-			}
-		}
-		
-		public PinnedWatchWidget (MonoTextEditor editor, PinnedWatch watch)
-		{
-			objectValue = watch.Value;
-			Editor = editor;
-			Watch = watch;
+        objectValue = value;
+      }
+    }
+    
+    public PinnedWatchWidget (MonoTextEditor editor, PinnedWatch watch)
+    {
+      objectValue = watch.Value;
+      Editor = editor;
+      Watch = watch;
 
-			if (UseNewTreeView) {
-				controller = new ObjectValueTreeViewController ();
-				controller.AllowEditing = true;
+      if (UseNewTreeView) {
+        controller = new ObjectValueTreeViewController ();
+        controller.AllowEditing = true;
 
-				treeView = (TreeView) controller.GetGtkControl (ObjectValueTreeViewFlags.PinnedWatchFlags);
+        treeView = (TreeView) controller.GetGtkControl (ObjectValueTreeViewFlags.PinnedWatchFlags);
 
-				controller.PinnedWatch = watch;
-				valueTree = null;
+        controller.PinnedWatch = watch;
+        valueTree = null;
 
-				if (objectValue != null)
-					controller.AddValue (objectValue);
-			} else {
-				valueTree = new ObjectValueTreeView ();
-				valueTree.AllowAdding = false;
-				valueTree.AllowEditing = true;
-				valueTree.AllowPinning = true;
-				valueTree.HeadersVisible = false;
-				valueTree.CompactView = true;
-				valueTree.PinnedWatch = watch;
-				if (objectValue != null)
-					valueTree.AddValue (objectValue);
+        if (objectValue != null)
+          controller.AddValue (objectValue);
+      } else {
+        valueTree = new ObjectValueTreeView ();
+        valueTree.AllowAdding = false;
+        valueTree.AllowEditing = true;
+        valueTree.AllowPinning = true;
+        valueTree.HeadersVisible = false;
+        valueTree.CompactView = true;
+        valueTree.PinnedWatch = watch;
+        if (objectValue != null)
+          valueTree.AddValue (objectValue);
 
-				treeView = valueTree;
-				controller = null;
-			}
-			
-			treeView.ButtonPressEvent += HandleValueTreeButtonPressEvent;
-			treeView.ButtonReleaseEvent += HandleValueTreeButtonReleaseEvent;
-			treeView.MotionNotifyEvent += HandleValueTreeMotionNotifyEvent;
-			treeView.SizeAllocated += OnTreeSizeChanged;
+        treeView = valueTree;
+        controller = null;
+      }
+      
+      treeView.ButtonPressEvent += HandleValueTreeButtonPressEvent;
+      treeView.ButtonReleaseEvent += HandleValueTreeButtonReleaseEvent;
+      treeView.MotionNotifyEvent += HandleValueTreeMotionNotifyEvent;
+      treeView.SizeAllocated += OnTreeSizeChanged;
 
-			sw = new ScrolledWindow ();
-			sw.HscrollbarPolicy = PolicyType.Never;
-			sw.VscrollbarPolicy = PolicyType.Never;
-			sw.Add (treeView);
+      sw = new ScrolledWindow ();
+      sw.HscrollbarPolicy = PolicyType.Never;
+      sw.VscrollbarPolicy = PolicyType.Never;
+      sw.Add (treeView);
 
-			var fr = new Frame ();
-			fr.ShadowType = ShadowType.Out;
-			fr.Add (sw);
-			Add (fr);
+      var fr = new Frame ();
+      fr.ShadowType = ShadowType.Out;
+      fr.Add (sw);
+      Add (fr);
 
-			ShowAll ();
-			
-			DebuggingService.PausedEvent += HandleDebuggingServicePausedEvent;
-			DebuggingService.ResumedEvent += HandleDebuggingServiceResumedEvent;
-		}
+      ShowAll ();
+      
+      DebuggingService.PausedEvent += HandleDebuggingServicePausedEvent;
+      DebuggingService.ResumedEvent += HandleDebuggingServiceResumedEvent;
+    }
 
-		void OnTreeSizeChanged (object s, SizeAllocatedArgs a)
-		{
-			const int maxHeight = 240;
-			var treeHeight = treeView.SizeRequest ().Height;
-			if (treeHeight > maxHeight && sw.VscrollbarPolicy == PolicyType.Never) {
-				sw.VscrollbarPolicy = PolicyType.Always;
-				sw.HeightRequest = maxHeight;
-			} else if (maxHeight > treeHeight && sw.VscrollbarPolicy == PolicyType.Always) {
-				sw.VscrollbarPolicy = PolicyType.Never;
-				sw.HeightRequest = -1;
-			}
+    void OnTreeSizeChanged (object s, SizeAllocatedArgs a)
+    {
+      const int maxHeight = 240;
+      var treeHeight = treeView.SizeRequest ().Height;
+      if (treeHeight > maxHeight && sw.VscrollbarPolicy == PolicyType.Never) {
+        sw.VscrollbarPolicy = PolicyType.Always;
+        sw.HeightRequest = maxHeight;
+      } else if (maxHeight > treeHeight && sw.VscrollbarPolicy == PolicyType.Always) {
+        sw.VscrollbarPolicy = PolicyType.Never;
+        sw.HeightRequest = -1;
+      }
 
-			QueueDraw ();
-		}
+      QueueDraw ();
+    }
 
-		void HandleDebuggingServiceResumedEvent (object sender, EventArgs e)
-		{
-			if (UseNewTreeView) {
-				controller.ChangeCheckpoint ();
-				controller.AllowExpanding = false;
-				controller.AllowEditing = false;
-			} else {
-				valueTree.ChangeCheckpoint ();
-				valueTree.AllowEditing = false;
-				valueTree.AllowExpanding = false;
-			}
-		}
+    void HandleDebuggingServiceResumedEvent (object sender, EventArgs e)
+    {
+      if (UseNewTreeView) {
+        controller.ChangeCheckpoint ();
+        controller.AllowExpanding = false;
+        controller.AllowEditing = false;
+      } else {
+        valueTree.ChangeCheckpoint ();
+        valueTree.AllowEditing = false;
+        valueTree.AllowExpanding = false;
+      }
+    }
 
-		void HandleDebuggingServicePausedEvent (object sender, EventArgs e)
-		{
-			if (UseNewTreeView) {
-				controller.AllowExpanding = true;
-				controller.AllowEditing = true;
-			} else {
-				valueTree.AllowExpanding = true;
-				valueTree.AllowEditing = true;
-			}
-		}
-		
-		protected override void OnDestroyed ()
-		{
-			base.OnDestroyed ();
-			DebuggingService.PausedEvent -= HandleDebuggingServicePausedEvent;
-			DebuggingService.ResumedEvent -= HandleDebuggingServiceResumedEvent;
+    void HandleDebuggingServicePausedEvent (object sender, EventArgs e)
+    {
+      if (UseNewTreeView) {
+        controller.AllowExpanding = true;
+        controller.AllowEditing = true;
+      } else {
+        valueTree.AllowExpanding = true;
+        valueTree.AllowEditing = true;
+      }
+    }
+    
+    protected override void OnDestroyed ()
+    {
+      base.OnDestroyed ();
+      DebuggingService.PausedEvent -= HandleDebuggingServicePausedEvent;
+      DebuggingService.ResumedEvent -= HandleDebuggingServiceResumedEvent;
 
-			treeView.ButtonPressEvent -= HandleValueTreeButtonPressEvent;
-			treeView.ButtonReleaseEvent -= HandleValueTreeButtonReleaseEvent;
-			treeView.MotionNotifyEvent -= HandleValueTreeMotionNotifyEvent;
-			treeView.SizeAllocated -= OnTreeSizeChanged;
-		}
+      treeView.ButtonPressEvent -= HandleValueTreeButtonPressEvent;
+      treeView.ButtonReleaseEvent -= HandleValueTreeButtonReleaseEvent;
+      treeView.MotionNotifyEvent -= HandleValueTreeMotionNotifyEvent;
+      treeView.SizeAllocated -= OnTreeSizeChanged;
+    }
 
 
-		#region Moving PinWatchWidget inside TextArea
-		bool mousePressed = false;
-		double originX, originY;
+    #region Moving PinWatchWidget inside TextArea
+    bool mousePressed = false;
+    double originX, originY;
 
-		[GLib.ConnectBefore]
-		void HandleValueTreeButtonPressEvent (object o, ButtonPressEventArgs args)
-		{
-			originX = args.Event.XRoot;
-			originY = args.Event.YRoot;
-			
-			TreePath path;
-			TreeViewColumn col;
-			int cx, cy;
-			treeView.GetPathAtPos ((int)args.Event.X, (int)args.Event.Y, out path, out col, out cx, out cy);
-			//Gdk.Rectangle rect = valueTree.GetCellArea (path, col);
-			if (!mousePressed && treeView.Columns[0] == col) {
-				mousePressed = true;
-				Editor.TextArea.MoveToTop (this);
-			}
-		}
-		
-		[GLib.ConnectBefore]
-		void HandleValueTreeButtonReleaseEvent (object o, ButtonReleaseEventArgs args)
-		{
-			if (mousePressed) {
-				mousePressed = false;
-			}
-		}
-		
+    [GLib.ConnectBefore]
+    void HandleValueTreeButtonPressEvent (object o, ButtonPressEventArgs args)
+    {
+      originX = args.Event.XRoot;
+      originY = args.Event.YRoot;
+      
+      TreePath path;
+      TreeViewColumn col;
+      int cx, cy;
+      treeView.GetPathAtPos ((int)args.Event.X, (int)args.Event.Y, out path, out col, out cx, out cy);
+      //Gdk.Rectangle rect = valueTree.GetCellArea (path, col);
+      if (!mousePressed && treeView.Columns[0] == col) {
+        mousePressed = true;
+        Editor.TextArea.MoveToTop (this);
+      }
+    }
+    
+    [GLib.ConnectBefore]
+    void HandleValueTreeButtonReleaseEvent (object o, ButtonReleaseEventArgs args)
+    {
+      if (mousePressed) {
+        mousePressed = false;
+      }
+    }
+    
 
-		[GLib.ConnectBefore]
-		void HandleValueTreeMotionNotifyEvent (object o, MotionNotifyEventArgs args)
-		{
-			if (mousePressed) {
-				Watch.OffsetX += (int)(args.Event.XRoot - originX);
-				Watch.OffsetY += (int)(args.Event.YRoot - originY);
-				
-				originX = args.Event.XRoot;
-				originY = args.Event.YRoot;
-			}
-			
-		}
-		#endregion
-	}
+    [GLib.ConnectBefore]
+    void HandleValueTreeMotionNotifyEvent (object o, MotionNotifyEventArgs args)
+    {
+      if (mousePressed) {
+        Watch.OffsetX += (int)(args.Event.XRoot - originX);
+        Watch.OffsetY += (int)(args.Event.YRoot - originY);
+        
+        originX = args.Event.XRoot;
+        originY = args.Event.YRoot;
+      }
+      
+    }
+    #endregion
+  }
 }

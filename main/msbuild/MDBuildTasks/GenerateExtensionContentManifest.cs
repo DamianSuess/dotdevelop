@@ -29,69 +29,69 @@ using Microsoft.Build.Utilities;
 
 namespace MDBuildTasks
 {
-	public class GenerateExtensionContentManifest : Task
-	{
-		[Required]
-		public string ManifestFile { get; set; }
+  public class GenerateExtensionContentManifest : Task
+  {
+    [Required]
+    public string ManifestFile { get; set; }
 
-		public ITaskItem[] ExtensionDependencies { get; set; }
+    public ITaskItem[] ExtensionDependencies { get; set; }
 
-		public ITaskItem[] ReferenceCopyLocalPaths { get; set; }
+    public ITaskItem[] ReferenceCopyLocalPaths { get; set; }
 
-		[Required]
-		public ITaskItem[] ExtensionContentWithLinkMetadata { get; set; }
+    [Required]
+    public ITaskItem[] ExtensionContentWithLinkMetadata { get; set; }
 
-		public override bool Execute ()
-		{
-			var runtime = new XElement ("Runtime");
-			var dependencies = new XElement ("Dependencies");
+    public override bool Execute ()
+    {
+      var runtime = new XElement ("Runtime");
+      var dependencies = new XElement ("Dependencies");
 
-			foreach (var a in ExtensionContentWithLinkMetadata) {
-				runtime.Add (new XElement ("Import",
-					new XAttribute ("file", a.GetMetadata ("Link").Replace ('\\', '/'))
-				));
-			}
+      foreach (var a in ExtensionContentWithLinkMetadata) {
+        runtime.Add (new XElement ("Import",
+          new XAttribute ("file", a.GetMetadata ("Link").Replace ('\\', '/'))
+        ));
+      }
 
-			if (ReferenceCopyLocalPaths != null) {
-				foreach (var r in ReferenceCopyLocalPaths) {
-					var p = Path.GetFileName (r.ItemSpec);
-					if (!p.EndsWith (".dll", StringComparison.OrdinalIgnoreCase)) {
-						continue;
-					}
+      if (ReferenceCopyLocalPaths != null) {
+        foreach (var r in ReferenceCopyLocalPaths) {
+          var p = Path.GetFileName (r.ItemSpec);
+          if (!p.EndsWith (".dll", StringComparison.OrdinalIgnoreCase)) {
+            continue;
+          }
 
-					var subdir = r.GetMetadata ("DestinationSubDirectory");
-					if (!string.IsNullOrEmpty (subdir)) {
-						p = Path.Combine (subdir, p).Replace ('\\', '/');
-					}
+          var subdir = r.GetMetadata ("DestinationSubDirectory");
+          if (!string.IsNullOrEmpty (subdir)) {
+            p = Path.Combine (subdir, p).Replace ('\\', '/');
+          }
 
-					runtime.Add (new XElement ("Import",
-						new XAttribute ("assembly", p)
-					));
-				}
-			}
+          runtime.Add (new XElement ("Import",
+            new XAttribute ("assembly", p)
+          ));
+        }
+      }
 
-			if (ExtensionDependencies != null) {
-				foreach (var d in ExtensionDependencies) {
-					dependencies.Add (new XElement ("Addin",
-						new XAttribute ("id", "::" + d.ItemSpec),
-							new XAttribute ("version", d.GetMetadata ("version"))
-						)
-					);
-				}
-			}
+      if (ExtensionDependencies != null) {
+        foreach (var d in ExtensionDependencies) {
+          dependencies.Add (new XElement ("Addin",
+            new XAttribute ("id", "::" + d.ItemSpec),
+              new XAttribute ("version", d.GetMetadata ("version"))
+            )
+          );
+        }
+      }
 
-			var doc = new XDocument (new XElement ("ExtensionModel", runtime, dependencies));
+      var doc = new XDocument (new XElement ("ExtensionModel", runtime, dependencies));
 
-			var settings = new XmlWriterSettings {
-				Encoding = Encoding.UTF8,
-				Indent = true
-			};
+      var settings = new XmlWriterSettings {
+        Encoding = Encoding.UTF8,
+        Indent = true
+      };
 
-			using (var xmlWriter = XmlWriter.Create (ManifestFile, settings)) {
-				doc.Save (xmlWriter);
-			}
+      using (var xmlWriter = XmlWriter.Create (ManifestFile, settings)) {
+        doc.Save (xmlWriter);
+      }
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }

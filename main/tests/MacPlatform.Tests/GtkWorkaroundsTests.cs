@@ -33,53 +33,53 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Components
 {
-	[TestFixture]
-	public class GtkWorkaroundsTests : IdeTestBase
-	{
-		[DllImport (ObjCRuntime.Constants.AppKitLibrary)]
-		static extern void CoreDockGetRect (out CGRect rect);
+  [TestFixture]
+  public class GtkWorkaroundsTests : IdeTestBase
+  {
+    [DllImport (ObjCRuntime.Constants.AppKitLibrary)]
+    static extern void CoreDockGetRect (out CGRect rect);
 
-		[DllImport (ObjCRuntime.Constants.AppKitLibrary)]
-		static extern void CoreDockGetOrientationAndPinning (out int orientation, out int pinning);
+    [DllImport (ObjCRuntime.Constants.AppKitLibrary)]
+    static extern void CoreDockGetOrientationAndPinning (out int orientation, out int pinning);
 
-		const int DockOrientationBottom = 2;
-		const int DockOrientationLeft = 3;
-		const int DockOrientationRight = 4;
+    const int DockOrientationBottom = 2;
+    const int DockOrientationLeft = 3;
+    const int DockOrientationRight = 4;
 
-		[Test]
-		public void TestUsableGeometryMac ()
-		{
-			var rectangle = Gdk.Screen.Default.GetUsableMonitorGeometry (0);
+    [Test]
+    public void TestUsableGeometryMac ()
+    {
+      var rectangle = Gdk.Screen.Default.GetUsableMonitorGeometry (0);
 
-			var macScreen = NSScreen.MainScreen;
+      var macScreen = NSScreen.MainScreen;
 
-			var frame = macScreen.Frame;
+      var frame = macScreen.Frame;
 
-			frame.Y += NSStatusBar.SystemStatusBar.Thickness + 1;
-			frame.Height -= NSStatusBar.SystemStatusBar.Thickness + 1;
+      frame.Y += NSStatusBar.SystemStatusBar.Thickness + 1;
+      frame.Height -= NSStatusBar.SystemStatusBar.Thickness + 1;
 
-			CoreDockGetRect (out CGRect dockRect);
-			CoreDockGetOrientationAndPinning (out int orientation, out _);
+      CoreDockGetRect (out CGRect dockRect);
+      CoreDockGetOrientationAndPinning (out int orientation, out _);
 
-			switch (orientation) {
-			case DockOrientationBottom:
-				frame.Height -= dockRect.Height;
-				break;
-			case DockOrientationLeft:
-				frame.X += dockRect.Width;
-				goto case DockOrientationRight;
-			case DockOrientationRight:
-				frame.Width -= dockRect.Width;
-				break;
-			default:
-				Assert.Fail ("Unknown orientation value {0}", orientation);
-				break;
-			}
+      switch (orientation) {
+      case DockOrientationBottom:
+        frame.Height -= dockRect.Height;
+        break;
+      case DockOrientationLeft:
+        frame.X += dockRect.Width;
+        goto case DockOrientationRight;
+      case DockOrientationRight:
+        frame.Width -= dockRect.Width;
+        break;
+      default:
+        Assert.Fail ("Unknown orientation value {0}", orientation);
+        break;
+      }
 
-			Assert.AreEqual (rectangle.Width, frame.Width);
-			Assert.AreEqual (rectangle.Height, frame.Height);
-			Assert.AreEqual (rectangle.X, frame.X);
-			Assert.AreEqual (rectangle.Y, frame.Y);
-		}
-	}
+      Assert.AreEqual (rectangle.Width, frame.Width);
+      Assert.AreEqual (rectangle.Height, frame.Height);
+      Assert.AreEqual (rectangle.X, frame.X);
+      Assert.AreEqual (rectangle.Y, frame.Y);
+    }
+  }
 }

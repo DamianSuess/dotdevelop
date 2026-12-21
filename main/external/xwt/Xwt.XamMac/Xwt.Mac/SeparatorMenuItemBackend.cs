@@ -29,11 +29,11 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class SeparatorMenuItemBackend: MenuItemBackend, ISeparatorMenuItemBackend
-	{
-		public SeparatorMenuItemBackend (): base (NSMenuItem.SeparatorItem)
-		{
-		}
-	}
+  public class SeparatorMenuItemBackend: MenuItemBackend, ISeparatorMenuItemBackend
+  {
+    public SeparatorMenuItemBackend (): base (NSMenuItem.SeparatorItem)
+    {
+    }
+  }
 }
 

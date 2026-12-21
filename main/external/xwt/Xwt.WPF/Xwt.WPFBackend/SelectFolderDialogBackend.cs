@@ -35,69 +35,69 @@ using WindowsFolderBrowserDialog = System.Windows.Forms.FolderBrowserDialog;
 
 namespace Xwt.WPFBackend
 {
-	public class SelectFolderDialogBackend
-		: Backend, ISelectFolderDialogBackend
-	{
-		public void Initialize (bool multiselect)
-		{
-			if (multiselect)
-				throw new NotSupportedException();
+  public class SelectFolderDialogBackend
+    : Backend, ISelectFolderDialogBackend
+  {
+    public void Initialize (bool multiselect)
+    {
+      if (multiselect)
+        throw new NotSupportedException();
 
-			this.dialog = new WindowsFolderBrowserDialog();
-			
-		}
+      this.dialog = new WindowsFolderBrowserDialog();
+      
+    }
 
-		public string Title
-		{
-			get { return this.dialog.Description; }
-			set { this.dialog.Description = value; }
-		}
+    public string Title
+    {
+      get { return this.dialog.Description; }
+      set { this.dialog.Description = value; }
+    }
 
-		public string Folder
-		{
-			get { return (this.dialog != null) ? this.dialog.SelectedPath : null; }
-		}
+    public string Folder
+    {
+      get { return (this.dialog != null) ? this.dialog.SelectedPath : null; }
+    }
 
-		public string[] Folders
-		{
-			get { return new[] { Folder }; }
-		}
+    public string[] Folders
+    {
+      get { return new[] { Folder }; }
+    }
 
-		public bool CanCreateFolders {
-			get { return dialog != null ? dialog.ShowNewFolderButton : false; }
-			set { 
- 				if (dialog != null)
-					dialog.ShowNewFolderButton = value;
-			}
-		}
+    public bool CanCreateFolders {
+      get { return dialog != null ? dialog.ShowNewFolderButton : false; }
+      set { 
+         if (dialog != null)
+          dialog.ShowNewFolderButton = value;
+      }
+    }
 
-		public string CurrentFolder
-		{
-			get
-			{
-				string current = Folder;
-				if (String.IsNullOrEmpty (current))
-					return null;
+    public string CurrentFolder
+    {
+      get
+      {
+        string current = Folder;
+        if (String.IsNullOrEmpty (current))
+          return null;
 
-				string dir = Path.GetDirectoryName (current);
-				return (String.IsNullOrEmpty (dir) ? current : dir);
-			}
-			set { this.dialog.SelectedPath = value; }
-		}
+        string dir = Path.GetDirectoryName (current);
+        return (String.IsNullOrEmpty (dir) ? current : dir);
+      }
+      set { this.dialog.SelectedPath = value; }
+    }
 
-		public bool Run (IWindowFrameBackend parent)
-		{
-			if (parent != null)
-				return (this.dialog.ShowDialog (new XwtWin32Window (parent)) == DialogResult.OK);
-			else
-				return (this.dialog.ShowDialog () == DialogResult.OK);
-		}
+    public bool Run (IWindowFrameBackend parent)
+    {
+      if (parent != null)
+        return (this.dialog.ShowDialog (new XwtWin32Window (parent)) == DialogResult.OK);
+      else
+        return (this.dialog.ShowDialog () == DialogResult.OK);
+    }
 
-		public void Cleanup ()
-		{
-			this.dialog.Dispose();
-		}
+    public void Cleanup ()
+    {
+      this.dialog.Dispose();
+    }
 
-		private WindowsFolderBrowserDialog dialog;
-	}
+    private WindowsFolderBrowserDialog dialog;
+  }
 }

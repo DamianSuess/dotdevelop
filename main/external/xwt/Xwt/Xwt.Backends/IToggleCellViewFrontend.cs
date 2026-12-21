@@ -27,13 +27,13 @@
 namespace Xwt.Backends
 {
 
-	public interface IToggleCellViewFrontend : ICellViewFrontend
-	{
-		bool Active { get; }
-		bool Editable { get; }
+  public interface IToggleCellViewFrontend : ICellViewFrontend
+  {
+    bool Active { get; }
+    bool Editable { get; }
 
-		bool RaiseToggled ();
+    bool RaiseToggled ();
 
-		IDataField<bool> ActiveField { get; }
-	}
+    IDataField<bool> ActiveField { get; }
+  }
 }

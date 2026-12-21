@@ -31,21 +31,21 @@ using Mono.Addins;
 
 namespace UnitTests
 {
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
-	
-	public class MultiAssemblyTestExtensionPointAttribute: CustomExtensionAttribute
-	{
-		public MultiAssemblyTestExtensionPointAttribute ()
-		{
-		}
-		
-		public MultiAssemblyTestExtensionPointAttribute (string name)
-		{
-			Name = name;
-		}
-		
-		[NodeAttribute ("name")]
-		public string Name { get; set; }
-	}
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
+  
+  public class MultiAssemblyTestExtensionPointAttribute: CustomExtensionAttribute
+  {
+    public MultiAssemblyTestExtensionPointAttribute ()
+    {
+    }
+    
+    public MultiAssemblyTestExtensionPointAttribute (string name)
+    {
+      Name = name;
+    }
+    
+    [NodeAttribute ("name")]
+    public string Name { get; set; }
+  }
 }
 

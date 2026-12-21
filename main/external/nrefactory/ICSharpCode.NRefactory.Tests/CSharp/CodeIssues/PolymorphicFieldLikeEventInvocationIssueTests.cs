@@ -30,13 +30,13 @@ using System;
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
 
-	[TestFixture]
-	public class PolymorphicFieldLikeEventInvocationIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			TestIssue<PolymorphicFieldLikeEventInvocationIssue>(@"
+  [TestFixture]
+  public class PolymorphicFieldLikeEventInvocationIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      TestIssue<PolymorphicFieldLikeEventInvocationIssue>(@"
 using System;
 
 public class Bar
@@ -54,13 +54,13 @@ public class Foo : Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCustomEvent()
-		{
-			// Should be marked as error
-			TestIssue<PolymorphicFieldLikeEventInvocationIssue>(@"
+    [Test]
+    public void TestCustomEvent()
+    {
+      // Should be marked as error
+      TestIssue<PolymorphicFieldLikeEventInvocationIssue>(@"
 using System;
 
 public class Bar
@@ -81,12 +81,12 @@ public class Foo : Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<PolymorphicFieldLikeEventInvocationIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<PolymorphicFieldLikeEventInvocationIssue>(@"
 using System;
 
 public class Bar
@@ -105,8 +105,8 @@ public class Foo : Bar
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

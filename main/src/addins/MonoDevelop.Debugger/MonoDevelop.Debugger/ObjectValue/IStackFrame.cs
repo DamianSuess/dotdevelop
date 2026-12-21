@@ -31,10 +31,10 @@ using Mono.Debugging.Client;
 
 namespace MonoDevelop.Debugger
 {
-	public interface IStackFrame
-	{
-		EvaluationOptions CloneSessionEvaluationOpions ();
-		ObjectValueNode EvaluateExpression (string expression);
-		ObjectValueNode[] EvaluateExpressions (IList<string> expressions);
-	}
+  public interface IStackFrame
+  {
+    EvaluationOptions CloneSessionEvaluationOpions ();
+    ObjectValueNode EvaluateExpression (string expression);
+    ObjectValueNode[] EvaluateExpressions (IList<string> expressions);
+  }
 }

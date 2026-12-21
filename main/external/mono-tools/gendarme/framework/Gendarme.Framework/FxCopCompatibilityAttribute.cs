@@ -2,7 +2,7 @@
 // Gendarme.Framework.FxCopCompatibilityAttribute class
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -30,35 +30,35 @@ using System;
 
 namespace Gendarme.Framework {
 
-	/// <summary>
-	/// Attribute to map Gendarme rules with their (quasi)equivalent in FxCop.
-	/// It's possible for a Gendarme rule to implement several FxCop rules.
-	/// </summary>
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
-	public sealed class FxCopCompatibilityAttribute : Attribute {
+  /// <summary>
+  /// Attribute to map Gendarme rules with their (quasi)equivalent in FxCop.
+  /// It's possible for a Gendarme rule to implement several FxCop rules.
+  /// </summary>
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
+  public sealed class FxCopCompatibilityAttribute : Attribute {
 
-		/// <summary>
-		/// Create an mapping between the Gendarme rule and a FxCop rule
-		/// </summary>
-		/// <param name="category">FxCop rule category</param>
-		/// <param name="checkId">FxCop rule identifier (2 letters, 4 numbers)</param>
-		public FxCopCompatibilityAttribute (string category, string checkId)
-		{
-			Category = category;
-			CheckId = checkId;
-		}
+    /// <summary>
+    /// Create an mapping between the Gendarme rule and a FxCop rule
+    /// </summary>
+    /// <param name="category">FxCop rule category</param>
+    /// <param name="checkId">FxCop rule identifier (2 letters, 4 numbers)</param>
+    public FxCopCompatibilityAttribute (string category, string checkId)
+    {
+      Category = category;
+      CheckId = checkId;
+    }
 
-		/// <summary>
-		/// Rule category.
-		/// e.g. "Microsoft.Usage"
-		/// </summary>
-		public string Category { get; internal set; }
+    /// <summary>
+    /// Rule category.
+    /// e.g. "Microsoft.Usage"
+    /// </summary>
+    public string Category { get; internal set; }
 
-		/// <summary>
-		/// Rule identifier. The identifier is not guaranteed to be unique without it's category.
-		/// e.g. "CA2232:MarkWindowsFormsEntryPointsWithStaThread" (recommanded) or
-		/// or simply "CA2232" (harder to maintain)
-		/// </summary>
-		public string CheckId { get; internal set; }
-	}
+    /// <summary>
+    /// Rule identifier. The identifier is not guaranteed to be unique without it's category.
+    /// e.g. "CA2232:MarkWindowsFormsEntryPointsWithStaThread" (recommanded) or
+    /// or simply "CA2232" (harder to maintain)
+    /// </summary>
+    public string CheckId { get; internal set; }
+  }
 }

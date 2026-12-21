@@ -23,13 +23,13 @@
 
 namespace MonoDevelop.Xml.Editor
 {
-	public enum XmlCommands
-	{	
-		CreateSchema,
-		Validate,
-		AssignStylesheet,
-		OpenStylesheet,
-		RunXslTransform,
-		GoToSchemaDefinition
-	}
+  public enum XmlCommands
+  {  
+    CreateSchema,
+    Validate,
+    AssignStylesheet,
+    OpenStylesheet,
+    RunXslTransform,
+    GoToSchemaDefinition
+  }
 }

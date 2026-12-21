@@ -30,96 +30,96 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Use 'is' operator",
-	                  Description = "'is' operator can be used",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "UseIsOperator")]
-	public class UseIsOperatorIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Use 'is' operator",
+                    Description = "'is' operator can be used",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "UseIsOperator")]
+  public class UseIsOperatorIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<UseIsOperatorIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<UseIsOperatorIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			static readonly Expression pattern1 = new InvocationExpression(
-				new MemberReferenceExpression(new TypeOfExpression(new AnyNode("Type")), "IsAssignableFrom"),
-				new InvocationExpression(
-				new MemberReferenceExpression(new AnyNode("object"), "GetType")
-			)
-			);
-			static readonly Expression pattern2 = new InvocationExpression(
-				new MemberReferenceExpression(new TypeOfExpression(new AnyNode("Type")), "IsInstanceOfType"),
-				new AnyNode("object")
-			);
+      static readonly Expression pattern1 = new InvocationExpression(
+        new MemberReferenceExpression(new TypeOfExpression(new AnyNode("Type")), "IsAssignableFrom"),
+        new InvocationExpression(
+        new MemberReferenceExpression(new AnyNode("object"), "GetType")
+      )
+      );
+      static readonly Expression pattern2 = new InvocationExpression(
+        new MemberReferenceExpression(new TypeOfExpression(new AnyNode("Type")), "IsInstanceOfType"),
+        new AnyNode("object")
+      );
 
 
 
-			void AddIssue(AstNode invocationExpression, Match match, bool negate = false)
-			{
-				AddIssue(new CodeIssue(
-					invocationExpression,
-					ctx.TranslateString("Use 'is' operator"),
-					ctx.TranslateString("Replace with 'is' operator"), 
-					s => {
-						Expression expression = new IsExpression(CSharpUtil.AddParensForUnaryExpressionIfRequired(match.Get<Expression>("object").Single().Clone()), match.Get<AstType>("Type").Single().Clone());
-						if (negate)
-							expression = new UnaryOperatorExpression (UnaryOperatorType.Not, new ParenthesizedExpression(expression));
-						s.Replace(invocationExpression, expression);
-					}
-				));
-			}
+      void AddIssue(AstNode invocationExpression, Match match, bool negate = false)
+      {
+        AddIssue(new CodeIssue(
+          invocationExpression,
+          ctx.TranslateString("Use 'is' operator"),
+          ctx.TranslateString("Replace with 'is' operator"), 
+          s => {
+            Expression expression = new IsExpression(CSharpUtil.AddParensForUnaryExpressionIfRequired(match.Get<Expression>("object").Single().Clone()), match.Get<AstType>("Type").Single().Clone());
+            if (negate)
+              expression = new UnaryOperatorExpression (UnaryOperatorType.Not, new ParenthesizedExpression(expression));
+            s.Replace(invocationExpression, expression);
+          }
+        ));
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
-				var match = pattern1.Match(invocationExpression);
-				if (!match.Success)
-					match = pattern2.Match(invocationExpression);
-				if (match.Success) {
-					AddIssue(invocationExpression, match);
-				}
-			}
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
+        var match = pattern1.Match(invocationExpression);
+        if (!match.Success)
+          match = pattern2.Match(invocationExpression);
+        if (match.Success) {
+          AddIssue(invocationExpression, match);
+        }
+      }
 
-			/* Unfortunately not quite the same :/
-			static readonly AstNode equalityComparePattern =
-				PatternHelper.CommutativeOperator(
-					PatternHelper.OptionalParentheses(new TypeOfExpression(new AnyNode("Type"))),
-					BinaryOperatorType.Equality,
-					PatternHelper.OptionalParentheses(new InvocationExpression(
-						new MemberReferenceExpression(new AnyNode("object"), "GetType")
-					))
-				);
-			static readonly AstNode inEqualityComparePattern =
-				PatternHelper.CommutativeOperator(
-					PatternHelper.OptionalParentheses(new TypeOfExpression(new AnyNode("Type"))),
-					BinaryOperatorType.InEquality,
-					PatternHelper.OptionalParentheses(new InvocationExpression(
-					new MemberReferenceExpression(new AnyNode("object"), "GetType")
-					))
-					);
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
-				var match = equalityComparePattern.Match(binaryOperatorExpression);
-				if (match.Success) {
-					AddIssue(new CodeIssue(binaryOperatorExpression, match);
-					return;
-				}
+      /* Unfortunately not quite the same :/
+      static readonly AstNode equalityComparePattern =
+        PatternHelper.CommutativeOperator(
+          PatternHelper.OptionalParentheses(new TypeOfExpression(new AnyNode("Type"))),
+          BinaryOperatorType.Equality,
+          PatternHelper.OptionalParentheses(new InvocationExpression(
+            new MemberReferenceExpression(new AnyNode("object"), "GetType")
+          ))
+        );
+      static readonly AstNode inEqualityComparePattern =
+        PatternHelper.CommutativeOperator(
+          PatternHelper.OptionalParentheses(new TypeOfExpression(new AnyNode("Type"))),
+          BinaryOperatorType.InEquality,
+          PatternHelper.OptionalParentheses(new InvocationExpression(
+          new MemberReferenceExpression(new AnyNode("object"), "GetType")
+          ))
+          );
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+        var match = equalityComparePattern.Match(binaryOperatorExpression);
+        if (match.Success) {
+          AddIssue(new CodeIssue(binaryOperatorExpression, match);
+          return;
+        }
 
-				match = inEqualityComparePattern.Match(binaryOperatorExpression);
-				if (match.Success) {
-					AddIssue(new CodeIssue(binaryOperatorExpression, match, true);
-					return;
-				}
-			}*/
-		}
-	}
+        match = inEqualityComparePattern.Match(binaryOperatorExpression);
+        if (match.Success) {
+          AddIssue(new CodeIssue(binaryOperatorExpression, match, true);
+          return;
+        }
+      }*/
+    }
+  }
 }
 

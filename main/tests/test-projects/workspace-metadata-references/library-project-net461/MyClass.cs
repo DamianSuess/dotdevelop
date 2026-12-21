@@ -1,10 +1,10 @@
 using System;
 namespace libraryprojectnet461
 {
-	public class MyClass
-	{
-		public MyClass ()
-		{
-		}
-	}
+  public class MyClass
+  {
+    public MyClass ()
+    {
+    }
+  }
 }

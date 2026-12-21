@@ -32,44 +32,44 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class FileConflictResolver : IFileConflictResolver
-	{
-		static AlertButton YesToAllButton = new AlertButton (GettextCatalog.GetString ("Yes to All"));
-		static AlertButton NoToAllButton = new AlertButton (GettextCatalog.GetString ("No to All"));
-		
-		AlertButton[] buttons = new AlertButton[] {
-			AlertButton.Yes,
-			YesToAllButton,
-			AlertButton.No,
-			NoToAllButton
-		};
-		
-		const int YesButtonIndex = 0;
-		const int YesToAllButtonIndex = 1;
-		const int NoButtonIndex = 2;
-		const int NoToAllButtonIndex = 3;
-		
-		public FileConflictAction ResolveFileConflict (string message)
-		{
-			AlertButton result = MessageService.AskQuestion(
-				GettextCatalog.GetString ("File Conflict"),
-				message,
-				NoButtonIndex, // "No" is default accept button.
-				buttons);
-			return MapResultToFileConflictResolution(result);
-		}
-		
-		FileConflictAction MapResultToFileConflictResolution (AlertButton result)
-		{
-			if (result == AlertButton.Yes) {
-				return FileConflictAction.Overwrite;
-			} else if (result == YesToAllButton) {
-				return FileConflictAction.OverwriteAll;
-			} else if (result == NoToAllButton) {
-				return FileConflictAction.IgnoreAll;
-			} else {
-				return FileConflictAction.Ignore;
-			}
-		}
-	}
+  internal class FileConflictResolver : IFileConflictResolver
+  {
+    static AlertButton YesToAllButton = new AlertButton (GettextCatalog.GetString ("Yes to All"));
+    static AlertButton NoToAllButton = new AlertButton (GettextCatalog.GetString ("No to All"));
+    
+    AlertButton[] buttons = new AlertButton[] {
+      AlertButton.Yes,
+      YesToAllButton,
+      AlertButton.No,
+      NoToAllButton
+    };
+    
+    const int YesButtonIndex = 0;
+    const int YesToAllButtonIndex = 1;
+    const int NoButtonIndex = 2;
+    const int NoToAllButtonIndex = 3;
+    
+    public FileConflictAction ResolveFileConflict (string message)
+    {
+      AlertButton result = MessageService.AskQuestion(
+        GettextCatalog.GetString ("File Conflict"),
+        message,
+        NoButtonIndex, // "No" is default accept button.
+        buttons);
+      return MapResultToFileConflictResolution(result);
+    }
+    
+    FileConflictAction MapResultToFileConflictResolution (AlertButton result)
+    {
+      if (result == AlertButton.Yes) {
+        return FileConflictAction.Overwrite;
+      } else if (result == YesToAllButton) {
+        return FileConflictAction.OverwriteAll;
+      } else if (result == NoToAllButton) {
+        return FileConflictAction.IgnoreAll;
+      } else {
+        return FileConflictAction.Ignore;
+      }
+    }
+  }
 }

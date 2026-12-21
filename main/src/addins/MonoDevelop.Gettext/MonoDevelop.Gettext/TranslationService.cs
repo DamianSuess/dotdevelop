@@ -40,11 +40,11 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.Gettext
 {
-	class TranslationService
-	{
-		public static IFileScanner[] GetFileScanners ()
-		{
-			return (IFileScanner[]) AddinManager.GetExtensionObjects ("/MonoDevelop/Gettext/FileScanners", typeof(IFileScanner), true);
-		}
-	}
+  class TranslationService
+  {
+    public static IFileScanner[] GetFileScanners ()
+    {
+      return (IFileScanner[]) AddinManager.GetExtensionObjects ("/MonoDevelop/Gettext/FileScanners", typeof(IFileScanner), true);
+    }
+  }
 }

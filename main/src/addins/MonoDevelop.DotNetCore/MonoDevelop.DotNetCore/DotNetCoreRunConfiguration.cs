@@ -30,88 +30,88 @@ using System.Linq;
 
 namespace MonoDevelop.DotNetCore
 {
-	public class DotNetCoreRunConfiguration : AssemblyRunConfiguration
-	{
-		bool webProject;
+  public class DotNetCoreRunConfiguration : AssemblyRunConfiguration
+  {
+    bool webProject;
 
-		[Obsolete ("Use MonoDevelop.AspNetCore.AspNetCoreRunConfiguration.CurrentProfile property")]
-		public bool LaunchBrowser { get; set; } = true;
+    [Obsolete ("Use MonoDevelop.AspNetCore.AspNetCoreRunConfiguration.CurrentProfile property")]
+    public bool LaunchBrowser { get; set; } = true;
 
-		[Obsolete ("Use MonoDevelop.AspNetCore.AspNetCoreRunConfiguration.CurrentProfile property")]
-		public string LaunchUrl { get; set; } = null;
+    [Obsolete ("Use MonoDevelop.AspNetCore.AspNetCoreRunConfiguration.CurrentProfile property")]
+    public string LaunchUrl { get; set; } = null;
 
-		[Obsolete ("Use MonoDevelop.AspNetCore.AspNetCoreRunConfiguration.CurrentProfile property")]
-		public string ApplicationURL { get; set; } = "http://localhost:5000/";
+    [Obsolete ("Use MonoDevelop.AspNetCore.AspNetCoreRunConfiguration.CurrentProfile property")]
+    public string ApplicationURL { get; set; } = "http://localhost:5000/";
 
-		public DotNetCoreRunConfiguration (string name)
-			: base (name)
-		{
-		}
+    public DotNetCoreRunConfiguration (string name)
+      : base (name)
+    {
+    }
 
-		public DotNetCoreRunConfiguration (string name, bool isWeb)
-			: base (name)
-		{
-			webProject = isWeb;
-		}
+    public DotNetCoreRunConfiguration (string name, bool isWeb)
+      : base (name)
+    {
+      webProject = isWeb;
+    }
 
-		protected override void Read (IPropertySet pset)
-		{
-			base.Read (pset);
-			ExternalConsole = pset.GetValue (nameof (ExternalConsole), !webProject);
-		}
+    protected override void Read (IPropertySet pset)
+    {
+      base.Read (pset);
+      ExternalConsole = pset.GetValue (nameof (ExternalConsole), !webProject);
+    }
 
-		protected override void Write (IPropertySet pset)
-		{
-			base.Write (pset);
-			pset.SetValue (nameof (ExternalConsole), ExternalConsole, !webProject);
-		}
+    protected override void Write (IPropertySet pset)
+    {
+      base.Write (pset);
+      pset.SetValue (nameof (ExternalConsole), ExternalConsole, !webProject);
+    }
 
-		protected override void Initialize (Project project)
-		{
-			webProject = project.GetFlavor<DotNetCoreProjectExtension> ()?.IsWeb ?? false;
-			base.Initialize (project);
-			ExternalConsole = !webProject;
-		}
+    protected override void Initialize (Project project)
+    {
+      webProject = project.GetFlavor<DotNetCoreProjectExtension> ()?.IsWeb ?? false;
+      base.Initialize (project);
+      ExternalConsole = !webProject;
+    }
 
-		[ItemProperty (DefaultValue = null)]
-		public PipeTransportSettings PipeTransport { get; set; }
+    [ItemProperty (DefaultValue = null)]
+    public PipeTransportSettings PipeTransport { get; set; }
 
-		protected override void OnCopyFrom (ProjectRunConfiguration config, bool isRename)
-		{
-			base.OnCopyFrom (config, isRename);
+    protected override void OnCopyFrom (ProjectRunConfiguration config, bool isRename)
+    {
+      base.OnCopyFrom (config, isRename);
 
-			var other = (DotNetCoreRunConfiguration)config;
+      var other = (DotNetCoreRunConfiguration)config;
 
-			if (other.PipeTransport == null)
-				PipeTransport = null;
-			else
-				PipeTransport = new PipeTransportSettings (other.PipeTransport);
-		}
-	}
+      if (other.PipeTransport == null)
+        PipeTransport = null;
+      else
+        PipeTransport = new PipeTransportSettings (other.PipeTransport);
+    }
+  }
 
-	public class PipeTransportSettings
-	{
-		public PipeTransportSettings ()
-		{ }
+  public class PipeTransportSettings
+  {
+    public PipeTransportSettings ()
+    { }
 
-		public PipeTransportSettings (PipeTransportSettings copy)
-		{
-			WorkingDirectory = copy.WorkingDirectory;
-			Program = copy.Program;
-			Arguments = copy.Arguments.ToArray ();//make copy of array
-			DebuggerPath = copy.DebuggerPath;
-			EnvironmentVariables = new EnvironmentVariableCollection (copy.EnvironmentVariables);
-		}
+    public PipeTransportSettings (PipeTransportSettings copy)
+    {
+      WorkingDirectory = copy.WorkingDirectory;
+      Program = copy.Program;
+      Arguments = copy.Arguments.ToArray ();//make copy of array
+      DebuggerPath = copy.DebuggerPath;
+      EnvironmentVariables = new EnvironmentVariableCollection (copy.EnvironmentVariables);
+    }
 
-		[ItemProperty (DefaultValue = null)]
-		public string WorkingDirectory { get; set; }
-		[ItemProperty (DefaultValue = null)]
-		public string Program { get; set; }
-		[ItemProperty (SkipEmpty = true)]
-		public string [] Arguments { get; set; } = new string [0];
-		[ItemProperty (DefaultValue = null)]
-		public string DebuggerPath { get; set; }
-		[ItemProperty (SkipEmpty = true, WrapObject = false)]
-		public EnvironmentVariableCollection EnvironmentVariables { get; private set; } = new EnvironmentVariableCollection ();
-	}
+    [ItemProperty (DefaultValue = null)]
+    public string WorkingDirectory { get; set; }
+    [ItemProperty (DefaultValue = null)]
+    public string Program { get; set; }
+    [ItemProperty (SkipEmpty = true)]
+    public string [] Arguments { get; set; } = new string [0];
+    [ItemProperty (DefaultValue = null)]
+    public string DebuggerPath { get; set; }
+    [ItemProperty (SkipEmpty = true, WrapObject = false)]
+    public EnvironmentVariableCollection EnvironmentVariables { get; private set; } = new EnvironmentVariableCollection ();
+  }
 }

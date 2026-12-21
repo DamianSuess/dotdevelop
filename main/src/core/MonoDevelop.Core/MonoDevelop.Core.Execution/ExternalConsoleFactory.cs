@@ -32,50 +32,50 @@ using System.Threading;
 
 namespace MonoDevelop.Core.Execution
 {
-	public sealed class ExternalConsoleFactory: OperationConsoleFactory
-	{
-		public static ExternalConsoleFactory Instance = new ExternalConsoleFactory ();
-		
-		public ExternalConsole CreateConsole (bool closeOnDispose, CancellationToken cancellationToken = default (CancellationToken))
-		{
-			var c = new ExternalConsole (closeOnDispose, null);
-			if (cancellationToken != default(CancellationToken))
-				c.BindToCancelToken (cancellationToken);
-			return c;
-		}
+  public sealed class ExternalConsoleFactory: OperationConsoleFactory
+  {
+    public static ExternalConsoleFactory Instance = new ExternalConsoleFactory ();
+    
+    public ExternalConsole CreateConsole (bool closeOnDispose, CancellationToken cancellationToken = default (CancellationToken))
+    {
+      var c = new ExternalConsole (closeOnDispose, null);
+      if (cancellationToken != default(CancellationToken))
+        c.BindToCancelToken (cancellationToken);
+      return c;
+    }
 
-		protected override OperationConsole OnCreateConsole (CreateConsoleOptions options)
-		{
-			return new ExternalConsole (!options.PauseWhenFinished, options.Title);
-		}
-	}
-	
-	public sealed class ExternalConsole: OperationConsole
-	{
-		internal ExternalConsole (bool closeOnDispose, string title)
-		{
-			CloseOnDispose = closeOnDispose;
-			Title = title;
-		}
-		
-		public bool CloseOnDispose { get; set; }
+    protected override OperationConsole OnCreateConsole (CreateConsoleOptions options)
+    {
+      return new ExternalConsole (!options.PauseWhenFinished, options.Title);
+    }
+  }
+  
+  public sealed class ExternalConsole: OperationConsole
+  {
+    internal ExternalConsole (bool closeOnDispose, string title)
+    {
+      CloseOnDispose = closeOnDispose;
+      Title = title;
+    }
+    
+    public bool CloseOnDispose { get; set; }
 
-		public string Title { get; set; }
+    public string Title { get; set; }
 
-		public override TextReader In {
-			get { return Console.In; }
-		}
-		
-		public override TextWriter Out {
-			get { return Console.Out; }
-		}
-		
-		public override TextWriter Error {
-			get { return Console.Error; }
-		}
-		
-		public override TextWriter Log {
-			get { return Out; }
-		}
-	}
+    public override TextReader In {
+      get { return Console.In; }
+    }
+    
+    public override TextWriter Out {
+      get { return Console.Out; }
+    }
+    
+    public override TextWriter Error {
+      get { return Console.Error; }
+    }
+    
+    public override TextWriter Log {
+      get { return Out; }
+    }
+  }
 }

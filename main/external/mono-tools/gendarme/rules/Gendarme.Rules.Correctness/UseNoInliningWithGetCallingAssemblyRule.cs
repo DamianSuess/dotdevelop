@@ -2,7 +2,7 @@
 // Gendarme.Rules.Correctness.UseNoInliningWithGetCallingAssemblyRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -38,89 +38,89 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Correctness {
 
-	/// <summary>
-	/// This rule warns when a method call <c>Assembly.GetCallingAssembly()</c> from a 
-	/// method that is not decorated with <c>[MethodImpl(MethodImplOptions.NoInlining)]</c>.
-	/// Without this attribute the method could be inlined by the JIT. In this case the
-	/// calling assembly would be the assembly of the caller (of the inlined method), 
-	/// which could be different than the assembly of the real, source-wise, caller to
-	/// <c>Assembly.GetCallingAssembly</c>.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public void ShowInfo ()
-	/// {
-	///	Console.WriteLine (Assembly.GetCallingAssembly ().Location);
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [MethodImpl (MethodImplOptions.NoInlining)]
-	/// public void ShowInfo ()
-	/// {
-	///	Console.WriteLine (Assembly.GetCallingAssembly ().Location);
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.8</remarks>
-	[Problem ("Assembly.GetCallingAssembly() is called from a method that could be inlined by the JIT")]
-	[Solution ("Decorate method with [MethodImpl(MethodImplOptions.NoInlining)] to ensure it will never be inlined.")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class UseNoInliningWithGetCallingAssemblyRule : Rule, IMethodRule {
+  /// <summary>
+  /// This rule warns when a method call <c>Assembly.GetCallingAssembly()</c> from a 
+  /// method that is not decorated with <c>[MethodImpl(MethodImplOptions.NoInlining)]</c>.
+  /// Without this attribute the method could be inlined by the JIT. In this case the
+  /// calling assembly would be the assembly of the caller (of the inlined method), 
+  /// which could be different than the assembly of the real, source-wise, caller to
+  /// <c>Assembly.GetCallingAssembly</c>.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public void ShowInfo ()
+  /// {
+  ///  Console.WriteLine (Assembly.GetCallingAssembly ().Location);
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [MethodImpl (MethodImplOptions.NoInlining)]
+  /// public void ShowInfo ()
+  /// {
+  ///  Console.WriteLine (Assembly.GetCallingAssembly ().Location);
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.8</remarks>
+  [Problem ("Assembly.GetCallingAssembly() is called from a method that could be inlined by the JIT")]
+  [Solution ("Decorate method with [MethodImpl(MethodImplOptions.NoInlining)] to ensure it will never be inlined.")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class UseNoInliningWithGetCallingAssemblyRule : Rule, IMethodRule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				// if the module does not reference System.Reflection.Assembly.GetCallingAssembly
-				// then there's no point in enabling the rule
-				Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
-					e.CurrentModule.AnyMemberReference ((MemberReference mr) => {
-						return IsGetCallingAssembly (mr);
-					})
-				);
-			};
-		}
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        // if the module does not reference System.Reflection.Assembly.GetCallingAssembly
+        // then there's no point in enabling the rule
+        Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
+          e.CurrentModule.AnyMemberReference ((MemberReference mr) => {
+            return IsGetCallingAssembly (mr);
+          })
+        );
+      };
+    }
 
-		static bool IsGetCallingAssembly (MemberReference method)
-		{
-			return method.IsNamed ("System.Reflection", "Assembly", "GetCallingAssembly");
-		}
+    static bool IsGetCallingAssembly (MemberReference method)
+    {
+      return method.IsNamed ("System.Reflection", "Assembly", "GetCallingAssembly");
+    }
 
-		static bool IsCallToGetCallingAssembly (Instruction instruction)
-		{
-			var code = instruction.OpCode.Code;
-			if (code != Code.Call && code != Code.Callvirt)
-				return false;
+    static bool IsCallToGetCallingAssembly (Instruction instruction)
+    {
+      var code = instruction.OpCode.Code;
+      if (code != Code.Call && code != Code.Callvirt)
+        return false;
 
-			return IsGetCallingAssembly (instruction.GetMethod ());
-		}
+      return IsGetCallingAssembly (instruction.GetMethod ());
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-				return RuleResult.DoesNotApply;
+      if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+        return RuleResult.DoesNotApply;
 
-			// we do not need to check if the method can't be inlined
-			if (method.NoInlining)
-				return RuleResult.Success;
+      // we do not need to check if the method can't be inlined
+      if (method.NoInlining)
+        return RuleResult.Success;
 
-			foreach (Instruction current in method.Body.Instructions) {
-				if (IsCallToGetCallingAssembly (current)) {
-					Runner.Report (method, current, Severity.High, Confidence.Total);
-					break;
-				}
-			}
+      foreach (Instruction current in method.Body.Instructions) {
+        if (IsCallToGetCallingAssembly (current)) {
+          Runner.Report (method, current, Severity.High, Confidence.Total);
+          break;
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }
 

@@ -28,21 +28,21 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public class ListBoxTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ListBox ();
-		}
+  public class ListBoxTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ListBox ();
+    }
 
-		[Test]
-		public void DefaultValues ()
-		{
-			var list = new ListBox ();
-			Assert.AreEqual (ScrollPolicy.Automatic, list.VerticalScrollPolicy);
-			Assert.AreEqual (ScrollPolicy.Automatic, list.HorizontalScrollPolicy);
-		}
+    [Test]
+    public void DefaultValues ()
+    {
+      var list = new ListBox ();
+      Assert.AreEqual (ScrollPolicy.Automatic, list.VerticalScrollPolicy);
+      Assert.AreEqual (ScrollPolicy.Automatic, list.HorizontalScrollPolicy);
+    }
 
-	}
+  }
 }
 

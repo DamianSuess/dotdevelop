@@ -32,39 +32,39 @@ using Microsoft.VisualStudio.LanguageServices.Implementation.Utilities;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	internal abstract class AbstractRadioButtonViewModel : AbstractNotifyPropertyChanged
-	{
-		private readonly AbstractOptionPreviewViewModel _info;
-		internal readonly string Preview;
-		private bool _isChecked;
+  internal abstract class AbstractRadioButtonViewModel : AbstractNotifyPropertyChanged
+  {
+    private readonly AbstractOptionPreviewViewModel _info;
+    internal readonly string Preview;
+    private bool _isChecked;
 
-		public string Description { get; }
-		public string GroupName { get; }
+    public string Description { get; }
+    public string GroupName { get; }
 
-		public bool IsChecked {
-			get {
-				return _isChecked;
-			}
+    public bool IsChecked {
+      get {
+        return _isChecked;
+      }
 
-			set {
-				SetProperty (ref _isChecked, value);
+      set {
+        SetProperty (ref _isChecked, value);
 
-				if (_isChecked) {
-					SetOptionAndUpdatePreview (_info, Preview);
-				}
-			}
-		}
+        if (_isChecked) {
+          SetOptionAndUpdatePreview (_info, Preview);
+        }
+      }
+    }
 
-		public AbstractRadioButtonViewModel (string description, string preview, AbstractOptionPreviewViewModel info, OptionSet options, bool isChecked, string group)
-		{
-			Description = description;
-			this.Preview = preview;
-			_info = info;
-			this.GroupName = group;
+    public AbstractRadioButtonViewModel (string description, string preview, AbstractOptionPreviewViewModel info, OptionSet options, bool isChecked, string group)
+    {
+      Description = description;
+      this.Preview = preview;
+      _info = info;
+      this.GroupName = group;
 
-			SetProperty (ref _isChecked, isChecked);
-		}
+      SetProperty (ref _isChecked, isChecked);
+    }
 
-		internal abstract void SetOptionAndUpdatePreview (AbstractOptionPreviewViewModel info, string preview);
-	}
+    internal abstract void SetOptionAndUpdatePreview (AbstractOptionPreviewViewModel info, string preview);
+  }
 }

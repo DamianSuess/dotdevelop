@@ -30,24 +30,24 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Components.Mac
 {
-	class MDMenuHeaderItem : NSMenuItem, IUpdatableMenuItem
-	{
-		CommandEntry ce;
+  class MDMenuHeaderItem : NSMenuItem, IUpdatableMenuItem
+  {
+    CommandEntry ce;
 
-		public MDMenuHeaderItem (CommandEntry ce)
-		{
-			this.ce = ce;
-			if (!string.IsNullOrEmpty (ce.OverrideLabel))
-				Title = ce.OverrideLabel;
-			Enabled = false;
-			Hidden = false;
-		}
+    public MDMenuHeaderItem (CommandEntry ce)
+    {
+      this.ce = ce;
+      if (!string.IsNullOrEmpty (ce.OverrideLabel))
+        Title = ce.OverrideLabel;
+      Enabled = false;
+      Hidden = false;
+    }
 
-		public void Update (MDMenu parent, ref int index)
-		{
-			if (!string.IsNullOrEmpty (ce.OverrideLabel))
-				Title = ce.OverrideLabel;
-		}
-	}
+    public void Update (MDMenu parent, ref int index)
+    {
+      if (!string.IsNullOrEmpty (ce.OverrideLabel))
+        Title = ce.OverrideLabel;
+    }
+  }
 }
 #endif

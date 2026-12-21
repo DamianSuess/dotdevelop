@@ -30,58 +30,58 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects
 {
-	public class MSBuildLogger
-	{
-		public MSBuildLogger ()
-		{
-		}
+  public class MSBuildLogger
+  {
+    public MSBuildLogger ()
+    {
+    }
 
-		internal void NotifyEvent (LogEvent e)
-		{
-			OnEventRaised (new MSBuildLoggerEventArgs { Event = e.Event, Message = e.Message });
-		}
+    internal void NotifyEvent (LogEvent e)
+    {
+      OnEventRaised (new MSBuildLoggerEventArgs { Event = e.Event, Message = e.Message });
+    }
 
-		internal void NotifyEvent (MSBuildLoggerEventArgs args)
-		{
-			OnEventRaised (args);
-		}
+    internal void NotifyEvent (MSBuildLoggerEventArgs args)
+    {
+      OnEventRaised (args);
+    }
 
-		public MSBuildEvent EnabledEvents { get; set; }
+    public MSBuildEvent EnabledEvents { get; set; }
 
-		protected virtual void OnEventRaised (MSBuildLoggerEventArgs args)
-		{
-			EventRaised?.Invoke (this, args);
-		}
+    protected virtual void OnEventRaised (MSBuildLoggerEventArgs args)
+    {
+      EventRaised?.Invoke (this, args);
+    }
 
-		public event EventHandler<MSBuildLoggerEventArgs> EventRaised;
-	}
+    public event EventHandler<MSBuildLoggerEventArgs> EventRaised;
+  }
 
-	public class MSBuildLoggerEventArgs: EventArgs
-	{
-		public Project Project { get; set; }
-		public MSBuildEvent Event { get; set; }
-		public string Message { get; set; }
-	}
+  public class MSBuildLoggerEventArgs: EventArgs
+  {
+    public Project Project { get; set; }
+    public MSBuildEvent Event { get; set; }
+    public string Message { get; set; }
+  }
 
-	class ProxyLogger: MSBuildLogger
-	{
-		IEnumerable<MSBuildLogger> loggers;
-		Project project;
+  class ProxyLogger: MSBuildLogger
+  {
+    IEnumerable<MSBuildLogger> loggers;
+    Project project;
 
-		public ProxyLogger (Project project, IEnumerable<MSBuildLogger> loggers)
-		{
-			this.project = project;
-			this.loggers = loggers;
-			foreach (var lo in loggers)
-				EnabledEvents |= lo.EnabledEvents;
-		}
+    public ProxyLogger (Project project, IEnumerable<MSBuildLogger> loggers)
+    {
+      this.project = project;
+      this.loggers = loggers;
+      foreach (var lo in loggers)
+        EnabledEvents |= lo.EnabledEvents;
+    }
 
-		protected override void OnEventRaised (MSBuildLoggerEventArgs args)
-		{
-			args.Project = project;
-			foreach (var lo in loggers)
-				if ((lo.EnabledEvents & args.Event) != 0)
-					lo.NotifyEvent (args);
-		}
-	}
+    protected override void OnEventRaised (MSBuildLoggerEventArgs args)
+    {
+      args.Project = project;
+      foreach (var lo in loggers)
+        if ((lo.EnabledEvents & args.Event) != 0)
+          lo.NotifyEvent (args);
+    }
+  }
 }

@@ -31,205 +31,205 @@ using AppKit;
 
 namespace MonoDevelop.Components
 {
-	public class Window : Control
-	{
-		protected Window ()
-		{
-		}
+  public class Window : Control
+  {
+    protected Window ()
+    {
+    }
 
-		internal protected Window (object window) : base (window)
-		{
-		}
+    internal protected Window (object window) : base (window)
+    {
+    }
 
-		/// <summary>
-		/// If the wrapped (native) control is a GTK Window, this method will return
-		/// true, for when that window is realized (which will be true if the window
-		/// is visible, but can also be true even if it isn't). If the native control
-		/// is an NSWindow, this will return the value of the IsVisible property. 
-		/// </summary>
-		public bool IsRealized {
-			get {
-				if (nativeWidget is Gtk.Window)
-					return ((Gtk.Window)nativeWidget).IsRealized;
+    /// <summary>
+    /// If the wrapped (native) control is a GTK Window, this method will return
+    /// true, for when that window is realized (which will be true if the window
+    /// is visible, but can also be true even if it isn't). If the native control
+    /// is an NSWindow, this will return the value of the IsVisible property. 
+    /// </summary>
+    public bool IsRealized {
+      get {
+        if (nativeWidget is Gtk.Window)
+          return ((Gtk.Window)nativeWidget).IsRealized;
 #if MAC
-				if (nativeWidget is AppKit.NSWindow)
-					return ((AppKit.NSWindow)nativeWidget).IsVisible;
+        if (nativeWidget is AppKit.NSWindow)
+          return ((AppKit.NSWindow)nativeWidget).IsVisible;
 #endif
-				return false;
-			}
-		}
+        return false;
+      }
+    }
 
-		public bool IsVisible {
-			get {
-				if (nativeWidget is Gtk.Window)
-					return ((Gtk.Window)nativeWidget).Visible;
+    public bool IsVisible {
+      get {
+        if (nativeWidget is Gtk.Window)
+          return ((Gtk.Window)nativeWidget).Visible;
 #if MAC
-				if (nativeWidget is AppKit.NSWindow)
-					return ((AppKit.NSWindow)nativeWidget).IsVisible;
+        if (nativeWidget is AppKit.NSWindow)
+          return ((AppKit.NSWindow)nativeWidget).IsVisible;
 #endif
-				return false;
-			}
-		}
+        return false;
+      }
+    }
 
-		public override bool HasFocus {
-			get {
-				if (nativeWidget is Gtk.Window gtkWindow)
-					return gtkWindow.Handle != IntPtr.Zero && gtkWindow.HasToplevelFocus;
+    public override bool HasFocus {
+      get {
+        if (nativeWidget is Gtk.Window gtkWindow)
+          return gtkWindow.Handle != IntPtr.Zero && gtkWindow.HasToplevelFocus;
 #if MAC
-				if (nativeWidget is AppKit.NSWindow)
-					return nativeWidget == AppKit.NSApplication.SharedApplication.KeyWindow;
+        if (nativeWidget is AppKit.NSWindow)
+          return nativeWidget == AppKit.NSApplication.SharedApplication.KeyWindow;
 #endif
-				return false;
-			}
-		}
+        return false;
+      }
+    }
 
-		public string Title {
-			get {
-				if (nativeWidget is Gtk.Window gtkWindow)
-					return gtkWindow.Title;
+    public string Title {
+      get {
+        if (nativeWidget is Gtk.Window gtkWindow)
+          return gtkWindow.Title;
 #if MAC
-				if (nativeWidget is AppKit.NSWindow nsWindow)
-					return nsWindow.Title;
+        if (nativeWidget is AppKit.NSWindow nsWindow)
+          return nsWindow.Title;
 #endif
-				return string.Empty;
-			}
-			set {
+        return string.Empty;
+      }
+      set {
 
-				if (value == null)
-					return;
+        if (value == null)
+          return;
 
-				if (nativeWidget is Gtk.Window gtkWindow) {
-					gtkWindow.Title = value;
-					return;
-				}
+        if (nativeWidget is Gtk.Window gtkWindow) {
+          gtkWindow.Title = value;
+          return;
+        }
 #if MAC
-				if (nativeWidget is AppKit.NSWindow nsWindow) {
-					nsWindow.Title = value;
-					return;
-				}
+        if (nativeWidget is AppKit.NSWindow nsWindow) {
+          nsWindow.Title = value;
+          return;
+        }
 #endif
-			}
-		}
+      }
+    }
 
-		public bool HasTopLevelFocus {
-			get {
-				if (nativeWidget is Gtk.Window gtkWindow)
-					return gtkWindow.HasToplevelFocus;
+    public bool HasTopLevelFocus {
+      get {
+        if (nativeWidget is Gtk.Window gtkWindow)
+          return gtkWindow.HasToplevelFocus;
 #if MAC
-				if (nativeWidget is AppKit.NSWindow nsWindow)
-					return AppKit.NSApplication.SharedApplication.KeyWindow == nsWindow;
-#endif
-
-				return false;
-			}
-		}
-
-		public void Present ()
-		{
-			if (nativeWidget is Gtk.Window gtkWindow)
-				gtkWindow.Present ();
-#if MAC
-			if (nativeWidget is AppKit.NSWindow nsWindow)
-				nsWindow.MakeKeyAndOrderFront (nsWindow);
-#endif
-		}
-
-		public static implicit operator Gtk.Window (Window d)
-		{
-			if (d is XwtWindowControl)
-				return (XwtWindowControl)d;
-			return d?.GetNativeWidget<Gtk.Window> ();
-		}
-
-		public static implicit operator Window (Gtk.Window d)
-		{
-			if (d == null)
-				return null;
-
-			var window = GetImplicit<Window, Gtk.Window>(d);
-			if (window == null) {
-				window = new Window (d);
-				d.Destroyed += delegate {
-					GC.SuppressFinalize (window);
-					window.Dispose (true);
-				};
-			}
-			return window;
-		}
-
-#if MAC
-		public static implicit operator AppKit.NSWindow (Window d)
-		{
-			if (d is XwtWindowControl)
-				return (XwtWindowControl)d;
-			if (d?.nativeWidget is Gtk.Window)
-				return Mac.GtkMacInterop.GetNSWindow (d.GetNativeWidget<Gtk.Window> ());
-			
-			return d?.GetNativeWidget<AppKit.NSWindow> ();
-		}
-
-		public static implicit operator Window (AppKit.NSWindow d)
-		{
-			if (d == null)
-				return null;
-			
-			return GetImplicit<Window, AppKit.NSWindow> (d) ?? new Window (d);
-		}
+        if (nativeWidget is AppKit.NSWindow nsWindow)
+          return AppKit.NSApplication.SharedApplication.KeyWindow == nsWindow;
 #endif
 
-		public static implicit operator Window (Xwt.WindowFrame d)
-		{
-			if (d == null)
-				return null;
+        return false;
+      }
+    }
 
-			var window = GetImplicit<Window, Xwt.WindowFrame> (d);
-			if (window == null) {
-				window = new XwtWindowControl (d);
-				d.Disposed += delegate {
-					GC.SuppressFinalize (window);
-					window.Dispose (true);
-				};
-			}
-			return window;
-		}
-
-		public static implicit operator Xwt.WindowFrame (Window d)
-		{
-			if (d == null)
-				return null;
-
-			if (d is XwtWindowControl)
-				return d.GetNativeWidget<Xwt.WindowFrame> ();
-
-			if (d.nativeWidget is Gtk.Window)
-				return Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).WrapWindow ((Gtk.Window)d);
+    public void Present ()
+    {
+      if (nativeWidget is Gtk.Window gtkWindow)
+        gtkWindow.Present ();
 #if MAC
-			if (d.nativeWidget is AppKit.NSWindow)
-				return Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac).WrapWindow ((AppKit.NSWindow)d);
+      if (nativeWidget is AppKit.NSWindow nsWindow)
+        nsWindow.MakeKeyAndOrderFront (nsWindow);
+#endif
+    }
+
+    public static implicit operator Gtk.Window (Window d)
+    {
+      if (d is XwtWindowControl)
+        return (XwtWindowControl)d;
+      return d?.GetNativeWidget<Gtk.Window> ();
+    }
+
+    public static implicit operator Window (Gtk.Window d)
+    {
+      if (d == null)
+        return null;
+
+      var window = GetImplicit<Window, Gtk.Window>(d);
+      if (window == null) {
+        window = new Window (d);
+        d.Destroyed += delegate {
+          GC.SuppressFinalize (window);
+          window.Dispose (true);
+        };
+      }
+      return window;
+    }
+
+#if MAC
+    public static implicit operator AppKit.NSWindow (Window d)
+    {
+      if (d is XwtWindowControl)
+        return (XwtWindowControl)d;
+      if (d?.nativeWidget is Gtk.Window)
+        return Mac.GtkMacInterop.GetNSWindow (d.GetNativeWidget<Gtk.Window> ());
+      
+      return d?.GetNativeWidget<AppKit.NSWindow> ();
+    }
+
+    public static implicit operator Window (AppKit.NSWindow d)
+    {
+      if (d == null)
+        return null;
+      
+      return GetImplicit<Window, AppKit.NSWindow> (d) ?? new Window (d);
+    }
 #endif
 
-			throw new NotSupportedException ();
-		}
-	}
+    public static implicit operator Window (Xwt.WindowFrame d)
+    {
+      if (d == null)
+        return null;
 
-	public static class WindowExt
-	{
-		public static void SetParentToWindow (this Gtk.Window window, MonoDevelop.Components.Window parent)
-		{
-			try {
+      var window = GetImplicit<Window, Xwt.WindowFrame> (d);
+      if (window == null) {
+        window = new XwtWindowControl (d);
+        d.Disposed += delegate {
+          GC.SuppressFinalize (window);
+          window.Dispose (true);
+        };
+      }
+      return window;
+    }
+
+    public static implicit operator Xwt.WindowFrame (Window d)
+    {
+      if (d == null)
+        return null;
+
+      if (d is XwtWindowControl)
+        return d.GetNativeWidget<Xwt.WindowFrame> ();
+
+      if (d.nativeWidget is Gtk.Window)
+        return Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).WrapWindow ((Gtk.Window)d);
 #if MAC
-				if (parent.TryGetNativeWidget<NSWindow> (out var nsWindow)) {
-					var myNSWindow = MonoDevelop.Components.Mac.GtkMacInterop.GetNSWindow (window);
-					myNSWindow.ParentWindow = nsWindow;
-				} else {
-					window.TransientFor = parent;
-				}
+      if (d.nativeWidget is AppKit.NSWindow)
+        return Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac).WrapWindow ((AppKit.NSWindow)d);
+#endif
+
+      throw new NotSupportedException ();
+    }
+  }
+
+  public static class WindowExt
+  {
+    public static void SetParentToWindow (this Gtk.Window window, MonoDevelop.Components.Window parent)
+    {
+      try {
+#if MAC
+        if (parent.TryGetNativeWidget<NSWindow> (out var nsWindow)) {
+          var myNSWindow = MonoDevelop.Components.Mac.GtkMacInterop.GetNSWindow (window);
+          myNSWindow.ParentWindow = nsWindow;
+        } else {
+          window.TransientFor = parent;
+        }
 #else
-				window.TransientFor = parent;
+        window.TransientFor = parent;
 #endif
-			} catch (Exception e) {
-				LoggingService.LogInternalError ("Error while setting parent.", e);
-			}
-		}
-	}
+      } catch (Exception e) {
+        LoggingService.LogInternalError ("Error while setting parent.", e);
+      }
+    }
+  }
 }

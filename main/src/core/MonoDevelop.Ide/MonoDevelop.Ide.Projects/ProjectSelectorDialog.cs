@@ -31,83 +31,83 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Projects
 {
-	public partial class ProjectSelectorDialog : Gtk.Dialog
-	{
-		bool allowEmptySelection;
-		
-		public ProjectSelectorDialog ()
-		{
-			this.Build ();
-			UpdateOk ();
-		}
-		
-		public string Label {
-			get { return labelTitle.Text; }
-			set { labelTitle.Text = value; }
-		}
-		
-		public bool AllowEmptySelection {
-			get {
-				return this.allowEmptySelection;
-			}
-			set {
-				allowEmptySelection = value;
-				UpdateOk ();
-			}
-		}
-		
-		public WorkspaceObject SelectedItem {
-			get { return selector.SelectedItem; }
-			set { selector.SelectedItem = value; }
-		}
-		
-		public IEnumerable<WorkspaceObject> ActiveItems {
-			get { return selector.ActiveItems; }
-			set { selector.ActiveItems = value; }
-		}
-		
-		public bool ShowCheckboxes {
-			get { return selector.ShowCheckboxes; }
-			set { selector.ShowCheckboxes = value; UpdateOk (); }
-		}
-		
-		public bool CascadeCheckboxSelection {
-			get { return selector.CascadeCheckboxSelection; }
-			set { selector.CascadeCheckboxSelection = value; }
-		}
-		
-		public WorkspaceObject RootItem {
-			get { return selector.RootItem; }
-			set { selector.RootItem = value; }
-		}
-		
-		public IEnumerable<Type> SelectableItemTypes {
-			get { return selector.SelectableItemTypes; }
-			set { selector.SelectableItemTypes = value; }
-		}
+  public partial class ProjectSelectorDialog : Gtk.Dialog
+  {
+    bool allowEmptySelection;
+    
+    public ProjectSelectorDialog ()
+    {
+      this.Build ();
+      UpdateOk ();
+    }
+    
+    public string Label {
+      get { return labelTitle.Text; }
+      set { labelTitle.Text = value; }
+    }
+    
+    public bool AllowEmptySelection {
+      get {
+        return this.allowEmptySelection;
+      }
+      set {
+        allowEmptySelection = value;
+        UpdateOk ();
+      }
+    }
+    
+    public WorkspaceObject SelectedItem {
+      get { return selector.SelectedItem; }
+      set { selector.SelectedItem = value; }
+    }
+    
+    public IEnumerable<WorkspaceObject> ActiveItems {
+      get { return selector.ActiveItems; }
+      set { selector.ActiveItems = value; }
+    }
+    
+    public bool ShowCheckboxes {
+      get { return selector.ShowCheckboxes; }
+      set { selector.ShowCheckboxes = value; UpdateOk (); }
+    }
+    
+    public bool CascadeCheckboxSelection {
+      get { return selector.CascadeCheckboxSelection; }
+      set { selector.CascadeCheckboxSelection = value; }
+    }
+    
+    public WorkspaceObject RootItem {
+      get { return selector.RootItem; }
+      set { selector.RootItem = value; }
+    }
+    
+    public IEnumerable<Type> SelectableItemTypes {
+      get { return selector.SelectableItemTypes; }
+      set { selector.SelectableItemTypes = value; }
+    }
 
-		public Func<WorkspaceObject,bool> SelectableFilter {
-			get { return selector.SelectableFilter; }
-			set { selector.SelectableFilter = value; }
-		}
+    public Func<WorkspaceObject,bool> SelectableFilter {
+      get { return selector.SelectableFilter; }
+      set { selector.SelectableFilter = value; }
+    }
 
-		void UpdateOk ()
-		{
-			if (selector.ShowCheckboxes)
-				buttonOk.Sensitive = AllowEmptySelection || selector.ActiveItems.Any ();
-			else
-				buttonOk.Sensitive = AllowEmptySelection || selector.SelectedItem != null;
-		}
+    void UpdateOk ()
+    {
+      if (selector.ShowCheckboxes)
+        buttonOk.Sensitive = AllowEmptySelection || selector.ActiveItems.Any ();
+      else
+        buttonOk.Sensitive = AllowEmptySelection || selector.SelectedItem != null;
+    }
 
-		protected void OnSelectorSelectionChanged (object sender, System.EventArgs e)
-		{
-			UpdateOk ();
-		}
+    protected void OnSelectorSelectionChanged (object sender, System.EventArgs e)
+    {
+      UpdateOk ();
+    }
 
-		protected void OnSelectorActiveChanged (object sender, System.EventArgs e)
-		{
-			UpdateOk ();
-		}
-	}
+    protected void OnSelectorActiveChanged (object sender, System.EventArgs e)
+    {
+      UpdateOk ();
+    }
+  }
 }
 

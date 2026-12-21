@@ -46,7 +46,7 @@
     </ItemGroup>
   </Target>
 
-	<PropertyGroup>
-  		<CoreCompileDependsOn>UpdateGeneratedFiles;$(CoreCompileDependsOn)</CoreCompileDependsOn>
-	</PropertyGroup>
+  <PropertyGroup>
+      <CoreCompileDependsOn>UpdateGeneratedFiles;$(CoreCompileDependsOn)</CoreCompileDependsOn>
+  </PropertyGroup>
 </Project>

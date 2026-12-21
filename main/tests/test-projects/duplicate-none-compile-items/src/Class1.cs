@@ -2,7 +2,7 @@ using System;
 
 namespace DuplicateNoneCompileItems
 {
-	public class Class1
-	{
-	}
+  public class Class1
+  {
+  }
 }

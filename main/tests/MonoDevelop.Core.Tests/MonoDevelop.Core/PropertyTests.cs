@@ -31,96 +31,96 @@ using UnitTests;
 
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class PropertyTests
-	{
-		/// <summary>
-		/// Ensures that a Properties instance used as a property value can be saved
-		/// and re-loaded with the updated values.
-		/// </summary>
-		[Test]
-		public void PropertyIsPropertiesInstance_SaveAndReload ()
-		{
-			var mainProperties = new Properties ();
-			var properties = mainProperties.Get ("PropertyInstance", new Properties ());
-			var propertyDefaultValue = properties.Get<string> ("First");
-			properties.Set ("First", "Test");
+  [TestFixture]
+  public class PropertyTests
+  {
+    /// <summary>
+    /// Ensures that a Properties instance used as a property value can be saved
+    /// and re-loaded with the updated values.
+    /// </summary>
+    [Test]
+    public void PropertyIsPropertiesInstance_SaveAndReload ()
+    {
+      var mainProperties = new Properties ();
+      var properties = mainProperties.Get ("PropertyInstance", new Properties ());
+      var propertyDefaultValue = properties.Get<string> ("First");
+      properties.Set ("First", "Test");
 
-			FilePath directory = Util.CreateTmpDir ("PropertyInstanceTest");
-			var fileName = directory.Combine ("Properties.xml");
-			mainProperties.Save (fileName);
+      FilePath directory = Util.CreateTmpDir ("PropertyInstanceTest");
+      var fileName = directory.Combine ("Properties.xml");
+      mainProperties.Save (fileName);
 
-			mainProperties = Properties.Load (fileName);
-			var savedProperties = mainProperties.Get ("PropertyInstance", new Properties ());
-			var savedFirstValue = savedProperties.Get<string> ("First");
+      mainProperties = Properties.Load (fileName);
+      var savedProperties = mainProperties.Get ("PropertyInstance", new Properties ());
+      var savedFirstValue = savedProperties.Get<string> ("First");
 
-			Assert.IsNull (propertyDefaultValue);
-			Assert.AreEqual ("Test", savedFirstValue);
-		}
+      Assert.IsNull (propertyDefaultValue);
+      Assert.AreEqual ("Test", savedFirstValue);
+    }
 
-		[Test]
-		public void BoolAndStringProperties_SaveAndReload ()
-		{
-			var properties = new Properties ();
-			var stringPropertyDefaultValue = properties.Get<string> ("FirstString");
-			properties.Set ("FirstString", "Test");
-			var defaultBoolValue = properties.Get ("FirstBool", true);
-			properties.Set ("FirstBool", false);
+    [Test]
+    public void BoolAndStringProperties_SaveAndReload ()
+    {
+      var properties = new Properties ();
+      var stringPropertyDefaultValue = properties.Get<string> ("FirstString");
+      properties.Set ("FirstString", "Test");
+      var defaultBoolValue = properties.Get ("FirstBool", true);
+      properties.Set ("FirstBool", false);
 
-			FilePath directory = Util.CreateTmpDir ("StringBoolPropertiesTests");
-			var fileName = directory.Combine ("Properties.xml");
-			properties.Save (fileName);
+      FilePath directory = Util.CreateTmpDir ("StringBoolPropertiesTests");
+      var fileName = directory.Combine ("Properties.xml");
+      properties.Save (fileName);
 
-			properties = Properties.Load (fileName);
-			var savedFirstStringValue = properties.Get<string> ("FirstString");
-			var savedFirstBoolValue = properties.Get ("FirstBool", true);
+      properties = Properties.Load (fileName);
+      var savedFirstStringValue = properties.Get<string> ("FirstString");
+      var savedFirstBoolValue = properties.Get ("FirstBool", true);
 
-			Assert.IsNull (stringPropertyDefaultValue);
-			Assert.AreEqual ("Test", savedFirstStringValue);
-			Assert.IsTrue (defaultBoolValue);
-			Assert.IsFalse (savedFirstBoolValue);
-		}
+      Assert.IsNull (stringPropertyDefaultValue);
+      Assert.AreEqual ("Test", savedFirstStringValue);
+      Assert.IsTrue (defaultBoolValue);
+      Assert.IsFalse (savedFirstBoolValue);
+    }
 
-		[Test]
-		public void PropertiesWithDefaultValues_SavedPropertiesFileDoesNotContainProperty ()
-		{
-			var mainProperties = new Properties ();
-			var properties = mainProperties.Get ("PropertyInstance", new Properties ());
-			var propertyDefaultValue = properties.Get<string> ("FirstProperties", "defaultValue");
-			var stringPropertyDefaultValue = properties.Get<string> ("FirstString", "Test");
-			var defaultBoolValue = properties.Get ("FirstBool", true);
+    [Test]
+    public void PropertiesWithDefaultValues_SavedPropertiesFileDoesNotContainProperty ()
+    {
+      var mainProperties = new Properties ();
+      var properties = mainProperties.Get ("PropertyInstance", new Properties ());
+      var propertyDefaultValue = properties.Get<string> ("FirstProperties", "defaultValue");
+      var stringPropertyDefaultValue = properties.Get<string> ("FirstString", "Test");
+      var defaultBoolValue = properties.Get ("FirstBool", true);
 
-			FilePath directory = Util.CreateTmpDir ("PropertyWithDefaultValues");
-			var fileName = directory.Combine ("Properties.xml");
-			mainProperties.Save (fileName);
+      FilePath directory = Util.CreateTmpDir ("PropertyWithDefaultValues");
+      var fileName = directory.Combine ("Properties.xml");
+      mainProperties.Save (fileName);
 
-			string text = File.ReadAllText (fileName);
+      string text = File.ReadAllText (fileName);
 
-			Assert.IsFalse (text.Contains ("First"), "Default properties should not be saved.");
-		}
+      Assert.IsFalse (text.Contains ("First"), "Default properties should not be saved.");
+    }
 
-		/// <summary>
-		/// Ensures that a List instance used as a property value can be saved
-		/// and re-loaded with the updated values.
-		/// </summary>
-		[Test]
-		public void PropertyIsListOfStrings_SaveAndReload ()
-		{
-			var mainProperties = new Properties ();
-			var list = mainProperties.Get ("ListInstance", new List<string> ());
-			list.Add ("FirstItem");
-			list.Add ("SecondItem");
+    /// <summary>
+    /// Ensures that a List instance used as a property value can be saved
+    /// and re-loaded with the updated values.
+    /// </summary>
+    [Test]
+    public void PropertyIsListOfStrings_SaveAndReload ()
+    {
+      var mainProperties = new Properties ();
+      var list = mainProperties.Get ("ListInstance", new List<string> ());
+      list.Add ("FirstItem");
+      list.Add ("SecondItem");
 
-			FilePath directory = Util.CreateTmpDir ("ListInstance");
-			var fileName = directory.Combine ("Properties.xml");
-			mainProperties.Save (fileName);
+      FilePath directory = Util.CreateTmpDir ("ListInstance");
+      var fileName = directory.Combine ("Properties.xml");
+      mainProperties.Save (fileName);
 
-			mainProperties = Properties.Load (fileName);
-			var savedList = mainProperties.Get ("ListInstance", new List<string> ());
+      mainProperties = Properties.Load (fileName);
+      var savedList = mainProperties.Get ("ListInstance", new List<string> ());
 
-			Assert.AreEqual (2, savedList.Count);
-			Assert.AreEqual ("FirstItem", savedList [0]);
-			Assert.AreEqual ("SecondItem", savedList [1]);
-		}
-	}
+      Assert.AreEqual (2, savedList.Count);
+      Assert.AreEqual ("FirstItem", savedList [0]);
+      Assert.AreEqual ("SecondItem", savedList [1]);
+    }
+  }
 }

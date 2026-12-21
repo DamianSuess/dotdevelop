@@ -32,116 +32,116 @@ using Gtk;
 
 namespace Mono.Addins.Gui
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	class SearchEntry : EventBox
-	{
-		HBox box = new HBox ();
-		Gtk.Entry entry = new Gtk.Entry ();
-		HoverImageButton iconFind;
-		HoverImageButton iconClean;
-		const int notifyDelay = 50;
-		bool notifying;
-		
-		public SearchEntry ()
-		{
-			entry.HasFrame = false;
-			box.PackStart (entry, true, true, 0);
+  [System.ComponentModel.ToolboxItem(true)]
+  class SearchEntry : EventBox
+  {
+    HBox box = new HBox ();
+    Gtk.Entry entry = new Gtk.Entry ();
+    HoverImageButton iconFind;
+    HoverImageButton iconClean;
+    const int notifyDelay = 50;
+    bool notifying;
+    
+    public SearchEntry ()
+    {
+      entry.HasFrame = false;
+      box.PackStart (entry, true, true, 0);
 
-			iconFind = new HoverImageButton (IconSize.Menu, Gtk.Stock.Find);
-			box.PackStart (iconFind, false, false, 0);
-			iconClean = new HoverImageButton (IconSize.Menu, Gtk.Stock.Clear);
-			box.PackStart (iconClean, false, false, 0);
-			box.BorderWidth = 1;
+      iconFind = new HoverImageButton (IconSize.Menu, Gtk.Stock.Find);
+      box.PackStart (iconFind, false, false, 0);
+      iconClean = new HoverImageButton (IconSize.Menu, Gtk.Stock.Clear);
+      box.PackStart (iconClean, false, false, 0);
+      box.BorderWidth = 1;
 
-			
-			HeaderBox hbox = new HeaderBox (1,1,1,1);
-			hbox.Show ();
-			hbox.Add (box);
-			Add (hbox);
+      
+      HeaderBox hbox = new HeaderBox (1,1,1,1);
+      hbox.Show ();
+      hbox.Add (box);
+      Add (hbox);
 
-			UpdateStyle ();
-			entry.StyleSet += UpdateStyle;
-			
-			iconClean.BorderWidth = 1;
-			iconFind.BorderWidth = 1;
+      UpdateStyle ();
+      entry.StyleSet += UpdateStyle;
+      
+      iconClean.BorderWidth = 1;
+      iconFind.BorderWidth = 1;
 
-			iconClean.Clicked += delegate {
-				entry.Text = string.Empty;
-			};
-			
-			iconFind.Clicked += delegate {
-				FireSearch ();
-			};
-			
-			entry.Activated += delegate {
-				FireSearch ();
-			};
-			
-			ShowAll ();
-			UpdateIcon ();
-			
-			entry.Changed += delegate {
-				UpdateIcon ();
-				FireSearch ();
-			};
-		}
-		
-		public event EventHandler TextChanged;
-		
-		public Gtk.Entry Entry {
-			get {
-				return this.entry;
-			}
-			set {
-				if (entry != null)
-					entry.StyleSet -= UpdateStyle;
-				entry = value;
-				entry.StyleSet += UpdateStyle;
-			}
-		}
-		
-		public string Text {
-			get { return entry.Text; }
-		}
-		
-		void UpdateIcon ()
-		{
-			if (entry.Text.Length > 0) {
-				iconFind.Hide ();
-				iconClean.Show ();
-			}
-			else {
-				iconFind.Show ();
-				iconClean.Hide ();
-			}
-		}
-		
-		void FireSearch ()
-		{
-			if (!notifying) {
-				notifying = true;
-				GLib.Timeout.Add (notifyDelay, delegate {
-					notifying = false;
-					if (TextChanged != null)
-						TextChanged (this, EventArgs.Empty);
-					return false;
-				});
-			}
-		}
+      iconClean.Clicked += delegate {
+        entry.Text = string.Empty;
+      };
+      
+      iconFind.Clicked += delegate {
+        FireSearch ();
+      };
+      
+      entry.Activated += delegate {
+        FireSearch ();
+      };
+      
+      ShowAll ();
+      UpdateIcon ();
+      
+      entry.Changed += delegate {
+        UpdateIcon ();
+        FireSearch ();
+      };
+    }
+    
+    public event EventHandler TextChanged;
+    
+    public Gtk.Entry Entry {
+      get {
+        return this.entry;
+      }
+      set {
+        if (entry != null)
+          entry.StyleSet -= UpdateStyle;
+        entry = value;
+        entry.StyleSet += UpdateStyle;
+      }
+    }
+    
+    public string Text {
+      get { return entry.Text; }
+    }
+    
+    void UpdateIcon ()
+    {
+      if (entry.Text.Length > 0) {
+        iconFind.Hide ();
+        iconClean.Show ();
+      }
+      else {
+        iconFind.Show ();
+        iconClean.Hide ();
+      }
+    }
+    
+    void FireSearch ()
+    {
+      if (!notifying) {
+        notifying = true;
+        GLib.Timeout.Add (notifyDelay, delegate {
+          notifying = false;
+          if (TextChanged != null)
+            TextChanged (this, EventArgs.Empty);
+          return false;
+        });
+      }
+    }
 
-		void UpdateStyle (object o = null, StyleSetArgs args = null)
-		{
-			if (entry != null) {
-				ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
-				iconClean.ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
-				iconFind.ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
-			}
-		}
+    void UpdateStyle (object o = null, StyleSetArgs args = null)
+    {
+      if (entry != null) {
+        ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
+        iconClean.ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
+        iconFind.ModifyBg (StateType.Normal, entry.Style.Base (StateType.Normal));
+      }
+    }
 
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
-			UpdateStyle ();
-		}
-	}
+    protected override void OnRealized ()
+    {
+      base.OnRealized ();
+      UpdateStyle ();
+    }
+  }
 }

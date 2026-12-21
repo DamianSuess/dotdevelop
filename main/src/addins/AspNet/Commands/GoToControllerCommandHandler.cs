@@ -37,45 +37,45 @@ using MonoDevelop.Refactoring;
 
 namespace MonoDevelop.AspNet.Commands
 {
-	class GoToControllerCommandHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.Owner == null) {
-				info.Enabled = info.Visible = false;
-				return;
-			}
-			var aspFlavor = doc.Owner.GetService<AspNetAppProjectFlavor> ();
-			if (aspFlavor == null || !aspFlavor.IsAspMvcProject) {
-				info.Enabled = info.Visible = false;
-				return;
-			}
-			var baseDirectory = doc.FileName.ParentDirectory.ParentDirectory;
-			if (!string.Equals (baseDirectory.FileName, "Views"))
-				info.Enabled = info.Visible = false;
-		}
+  class GoToControllerCommandHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.Owner == null) {
+        info.Enabled = info.Visible = false;
+        return;
+      }
+      var aspFlavor = doc.Owner.GetService<AspNetAppProjectFlavor> ();
+      if (aspFlavor == null || !aspFlavor.IsAspMvcProject) {
+        info.Enabled = info.Visible = false;
+        return;
+      }
+      var baseDirectory = doc.FileName.ParentDirectory.ParentDirectory;
+      if (!string.Equals (baseDirectory.FileName, "Views"))
+        info.Enabled = info.Visible = false;
+    }
 
-		protected override async void Run ()
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			var name = doc.FileName.ParentDirectory.FileName;
-			var controller = await FindController ((MonoDevelop.Projects.Project)doc.Owner, name);
+    protected override async void Run ()
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      var name = doc.FileName.ParentDirectory.FileName;
+      var controller = await FindController ((MonoDevelop.Projects.Project)doc.Owner, name);
 
-			if (controller != null)
-				await RefactoringService.RoslynJumpToDeclaration (controller, doc.Owner);
-			else
-				MessageService.ShowError (GettextCatalog.GetString ("Matching controller cannot be found."));
-		}
+      if (controller != null)
+        await RefactoringService.RoslynJumpToDeclaration (controller, doc.Owner);
+      else
+        MessageService.ShowError (GettextCatalog.GetString ("Matching controller cannot be found."));
+    }
 
-		async Task<INamedTypeSymbol> FindController (MonoDevelop.Projects.Project project, string name)
-		{
-			var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (project);
-			if (compilation == null)
-				return null;
+    async Task<INamedTypeSymbol> FindController (MonoDevelop.Projects.Project project, string name)
+    {
+      var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (project);
+      if (compilation == null)
+        return null;
 
-			return compilation.GetAllTypesInMainAssembly ()
-				.FirstOrDefault (symbol => symbol.Name == name + "Controller");
-		}
-	}
+      return compilation.GetAllTypesInMainAssembly ()
+        .FirstOrDefault (symbol => symbol.Name == name + "Controller");
+    }
+  }
 }

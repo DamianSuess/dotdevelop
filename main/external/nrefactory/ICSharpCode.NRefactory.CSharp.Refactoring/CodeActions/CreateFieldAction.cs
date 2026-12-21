@@ -35,64 +35,64 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Create field", Description = "Creates a field for a undefined variable.")]
-	public class CreateFieldAction : CodeActionProvider
-	{
-		internal static bool IsInvocationTarget(AstNode node)
-		{
-			var invoke = node.Parent as InvocationExpression;
-			return invoke != null && invoke.Target == node;
-		}
+  [ContextAction("Create field", Description = "Creates a field for a undefined variable.")]
+  public class CreateFieldAction : CodeActionProvider
+  {
+    internal static bool IsInvocationTarget(AstNode node)
+    {
+      var invoke = node.Parent as InvocationExpression;
+      return invoke != null && invoke.Target == node;
+    }
 
-		internal static Expression GetCreatePropertyOrFieldNode(RefactoringContext context)
-		{
-			return context.GetNode(n => n is IdentifierExpression || n is MemberReferenceExpression || n is NamedExpression) as Expression;
-		}
+    internal static Expression GetCreatePropertyOrFieldNode(RefactoringContext context)
+    {
+      return context.GetNode(n => n is IdentifierExpression || n is MemberReferenceExpression || n is NamedExpression) as Expression;
+    }
 
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var expr = GetCreatePropertyOrFieldNode(context);
-			if (expr == null)
-				yield break;
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var expr = GetCreatePropertyOrFieldNode(context);
+      if (expr == null)
+        yield break;
 
-			if (expr is MemberReferenceExpression && !(((MemberReferenceExpression)expr).Target is ThisReferenceExpression))
-				yield break;
+      if (expr is MemberReferenceExpression && !(((MemberReferenceExpression)expr).Target is ThisReferenceExpression))
+        yield break;
 
-			var propertyName = CreatePropertyAction.GetPropertyName(expr);
-			if (propertyName == null)
-				yield break;
+      var propertyName = CreatePropertyAction.GetPropertyName(expr);
+      if (propertyName == null)
+        yield break;
 
-			if (IsInvocationTarget(expr))
-				yield break;
-			var statement = expr.GetParent<Statement>();
-			if (statement == null)
-				yield break;
-			if (!(context.Resolve(expr).IsError))
-				yield break;
-			var guessedType = TypeGuessing.GuessAstType(context, expr);
-			if (guessedType == null)
-				yield break;
-			var state = context.GetResolverStateBefore(expr);
-			if (state.CurrentMember == null || state.CurrentTypeDefinition == null)
-				yield break;
-			bool isStatic =  !(expr is NamedExpression) && (state.CurrentMember.IsStatic | state.CurrentTypeDefinition.IsStatic);
+      if (IsInvocationTarget(expr))
+        yield break;
+      var statement = expr.GetParent<Statement>();
+      if (statement == null)
+        yield break;
+      if (!(context.Resolve(expr).IsError))
+        yield break;
+      var guessedType = TypeGuessing.GuessAstType(context, expr);
+      if (guessedType == null)
+        yield break;
+      var state = context.GetResolverStateBefore(expr);
+      if (state.CurrentMember == null || state.CurrentTypeDefinition == null)
+        yield break;
+      bool isStatic =  !(expr is NamedExpression) && (state.CurrentMember.IsStatic | state.CurrentTypeDefinition.IsStatic);
 
-//			var service = (NamingConventionService)context.GetService(typeof(NamingConventionService));
-//			if (service != null && !service.IsValidName(identifier.Identifier, AffectedEntity.Field, Modifiers.Private, isStatic)) { 
-//				yield break;
-//			}
+//      var service = (NamingConventionService)context.GetService(typeof(NamingConventionService));
+//      if (service != null && !service.IsValidName(identifier.Identifier, AffectedEntity.Field, Modifiers.Private, isStatic)) { 
+//        yield break;
+//      }
 
-			yield return new CodeAction(context.TranslateString("Create field"), script => {
-				var decl = new FieldDeclaration {
-					ReturnType = guessedType,
-					Variables = { new VariableInitializer(propertyName) }
-				};
-				if (isStatic)
-					decl.Modifiers |= Modifiers.Static;
-				script.InsertWithCursor(context.TranslateString("Create field"), Script.InsertPosition.Before, decl);
-			}, expr.GetNodeAt(context.Location) ?? expr) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
-		}
+      yield return new CodeAction(context.TranslateString("Create field"), script => {
+        var decl = new FieldDeclaration {
+          ReturnType = guessedType,
+          Variables = { new VariableInitializer(propertyName) }
+        };
+        if (isStatic)
+          decl.Modifiers |= Modifiers.Static;
+        script.InsertWithCursor(context.TranslateString("Create field"), Script.InsertPosition.Before, decl);
+      }, expr.GetNodeAt(context.Location) ?? expr) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
+    }
 
-	}
+  }
 }
 

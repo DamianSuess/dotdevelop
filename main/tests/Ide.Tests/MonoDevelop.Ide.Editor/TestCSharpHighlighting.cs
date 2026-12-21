@@ -29,13 +29,13 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	class TestCSharpHighlighting : IdeTestBase
-	{
-		[Test]
-		public void TestComplexHighlighting ()
-		{
-			string highlighting = @"%YAML 1.2
+  [TestFixture]
+  class TestCSharpHighlighting : IdeTestBase
+  {
+    [Test]
+    public void TestComplexHighlighting ()
+    {
+      string highlighting = @"%YAML 1.2
 ---
 # http://www.sublimetext.com/docs/3/syntax.html
 name: ""C#""
@@ -312,7 +312,7 @@ contexts:
     - match: \b(event|delegate|internal|public|protected|private|static|const|new|sealed|abstract|virtual|override|extern|unsafe|readonly|volatile|implicit|explicit|operator|partial)\b
       scope: storage.modifier.source.cs
 ";
-			string test = @"
+      string test = @"
 class X
    ^ storage.modifier
 {
@@ -387,8 +387,8 @@ public class Coo
 }
 ";
 
-			SyntaxHighlightingTest.RunSublimeHighlightingTest (highlighting, test);
-		}
-	}
-	
+      SyntaxHighlightingTest.RunSublimeHighlightingTest (highlighting, test);
+    }
+  }
+  
 }

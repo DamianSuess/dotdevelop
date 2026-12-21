@@ -1,9 +1,9 @@
 using Mono.Addins;
 
 [assembly:Addin ("Xml", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "IDE extensions")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "IDE extensions")]
 
 [assembly:AddinName ("XML Editor")]
 [assembly:AddinDescription ("XML Editor")]

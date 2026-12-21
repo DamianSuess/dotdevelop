@@ -27,41 +27,41 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public interface IGroupingProvider
-	{
-		/// <summary>
-		/// Gets the issue group for the <see cref="IssueGroup"/> specified in <paramref name="issue"/>.
-		/// </summary>
-		/// <returns>The issue group.</returns>
-		/// <param name="parentGroup">The parent group.</param> 
-		/// <param name="issue">The <see cref="IssueSummary"/> to return a group for.</param>
-		IssueGroup GetIssueGroup(IssueGroup parentGroup, IssueSummary issue);
+  public interface IGroupingProvider
+  {
+    /// <summary>
+    /// Gets the issue group for the <see cref="IssueGroup"/> specified in <paramref name="issue"/>.
+    /// </summary>
+    /// <returns>The issue group.</returns>
+    /// <param name="parentGroup">The parent group.</param> 
+    /// <param name="issue">The <see cref="IssueSummary"/> to return a group for.</param>
+    IssueGroup GetIssueGroup(IssueGroup parentGroup, IssueSummary issue);
 
-		/// <summary>
-		/// Removes the set of cached groups.
-		/// </summary>
-		void Reset ();
-		
-		/// <summary>
-		/// The <see cref="IGroupingProvider"/> to be applied after the current instance. Never returns null.
-		/// </summary>
-		/// <value>The next.</value>
-		/// <exception cref="InvalidOperationException">
-		/// Thrown by both accessors if <see cref="SupportsNext"/> is false.
-		/// </exception>
-		IGroupingProvider Next { get; set; }
-		
-		/// <summary>
-		/// Occurs when <see cref="Next"/> changes.
-		/// </summary>
-		event EventHandler<GroupingProviderEventArgs> NextChanged;
-		
-		/// <summary>
-		/// Gets a value indicating whether this <see cref="MonoDevelop.CodeIssues.IGroupingProvider"/>
-		/// supports the usage of <see cref="Next"/> .
-		/// </summary>
-		/// <value>True if <see cref="Next"/> can be used.</value>
-		bool SupportsNext { get; }
-	}
+    /// <summary>
+    /// Removes the set of cached groups.
+    /// </summary>
+    void Reset ();
+    
+    /// <summary>
+    /// The <see cref="IGroupingProvider"/> to be applied after the current instance. Never returns null.
+    /// </summary>
+    /// <value>The next.</value>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown by both accessors if <see cref="SupportsNext"/> is false.
+    /// </exception>
+    IGroupingProvider Next { get; set; }
+    
+    /// <summary>
+    /// Occurs when <see cref="Next"/> changes.
+    /// </summary>
+    event EventHandler<GroupingProviderEventArgs> NextChanged;
+    
+    /// <summary>
+    /// Gets a value indicating whether this <see cref="MonoDevelop.CodeIssues.IGroupingProvider"/>
+    /// supports the usage of <see cref="Next"/> .
+    /// </summary>
+    /// <value>True if <see cref="Next"/> can be used.</value>
+    bool SupportsNext { get; }
+  }
 }
 

@@ -30,28 +30,28 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public abstract class TypeNodeBuilder: NodeBuilder
-	{
-		public abstract Type NodeDataType { get; }
-		
-		public abstract string GetNodeName (ITreeNavigator thisNode, object dataObject);
-		
-		// Optional override that should return the parent object of the given
-		// object.
-		public virtual object GetParentObject (object dataObject)
-		{
-			return null;
-		}
-		
-		public virtual string ContextMenuAddinPath {
-			get { return null; }
-		}
+  public abstract class TypeNodeBuilder: NodeBuilder
+  {
+    public abstract Type NodeDataType { get; }
+    
+    public abstract string GetNodeName (ITreeNavigator thisNode, object dataObject);
+    
+    // Optional override that should return the parent object of the given
+    // object.
+    public virtual object GetParentObject (object dataObject)
+    {
+      return null;
+    }
+    
+    public virtual string ContextMenuAddinPath {
+      get { return null; }
+    }
 
-		/// <summary>
-		/// Gets a value indicating whether reference equality should be used to compare objects of this type
-		/// </summary>
-		public virtual bool UseReferenceEquality {
-			get { return false; }
-		}
-	}
+    /// <summary>
+    /// Gets a value indicating whether reference equality should be used to compare objects of this type
+    /// </summary>
+    public virtual bool UseReferenceEquality {
+      get { return false; }
+    }
+  }
 }

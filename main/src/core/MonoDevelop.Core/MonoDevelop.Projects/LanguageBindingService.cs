@@ -33,50 +33,50 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public static class LanguageBindingService
-	{
-		const string LanguageBindingExtensionPath = "/MonoDevelop/ProjectModel/LanguageBindings";
-		static LanguageBinding[] extensions;
+  public static class LanguageBindingService
+  {
+    const string LanguageBindingExtensionPath = "/MonoDevelop/ProjectModel/LanguageBindings";
+    static LanguageBinding[] extensions;
 
-		static void InitExtensions ()
-		{
-			if (extensions == null) {
-				AddinManager.ExtensionChanged += (sender, args) => {
-					if (args.Path == LanguageBindingExtensionPath)
-						LoadExtensions ();
-				};
-				Runtime.RunInMainThread ((Action)LoadExtensions).Wait ();
-			}
-		}
+    static void InitExtensions ()
+    {
+      if (extensions == null) {
+        AddinManager.ExtensionChanged += (sender, args) => {
+          if (args.Path == LanguageBindingExtensionPath)
+            LoadExtensions ();
+        };
+        Runtime.RunInMainThread ((Action)LoadExtensions).Wait ();
+      }
+    }
 
-		static void LoadExtensions ()
-		{
-			extensions = AddinManager.GetExtensionNodes<LanguageBindingExtensionNode> (LanguageBindingExtensionPath).Select (b => b.LanguageBinding).ToArray ();
-		}
+    static void LoadExtensions ()
+    {
+      extensions = AddinManager.GetExtensionNodes<LanguageBindingExtensionNode> (LanguageBindingExtensionPath).Select (b => b.LanguageBinding).ToArray ();
+    }
 
-		public static IEnumerable<LanguageBinding> LanguageBindings {
-			get {
-				InitExtensions ();
-				return extensions;
-			}
-		}
-		
-		public static LanguageBinding GetBindingPerFileName (string fileName)
-		{
-			if (String.IsNullOrEmpty (fileName)) {
-				MonoDevelop.Core.LoggingService.LogWarning ("Cannot get binding for null filename at {0}", Environment.StackTrace);
-				return null;
-			}
-			return LanguageBindings.FirstOrDefault (binding => binding.IsSourceCodeFile (fileName));
-		}
-		
-		public static LanguageBinding GetBindingPerLanguageName (string language)
-		{
-			if (String.IsNullOrEmpty (language)) {
-				MonoDevelop.Core.LoggingService.LogWarning ("Cannot get binding for null language at {0}", Environment.StackTrace);
-				return null;
-			}
-			return LanguageBindings.FirstOrDefault (binding => binding.Language == language);
-		}
-	}
+    public static IEnumerable<LanguageBinding> LanguageBindings {
+      get {
+        InitExtensions ();
+        return extensions;
+      }
+    }
+    
+    public static LanguageBinding GetBindingPerFileName (string fileName)
+    {
+      if (String.IsNullOrEmpty (fileName)) {
+        MonoDevelop.Core.LoggingService.LogWarning ("Cannot get binding for null filename at {0}", Environment.StackTrace);
+        return null;
+      }
+      return LanguageBindings.FirstOrDefault (binding => binding.IsSourceCodeFile (fileName));
+    }
+    
+    public static LanguageBinding GetBindingPerLanguageName (string language)
+    {
+      if (String.IsNullOrEmpty (language)) {
+        MonoDevelop.Core.LoggingService.LogWarning ("Cannot get binding for null language at {0}", Environment.StackTrace);
+        return null;
+      }
+      return LanguageBindings.FirstOrDefault (binding => binding.Language == language);
+    }
+  }
 }

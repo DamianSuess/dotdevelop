@@ -31,40 +31,40 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.CodeIssues
 {
-	/// <summary>
-	/// Code issue event arguments.
-	/// </summary>
-	public class CodeIssueEventArgs : EventArgs
-	{
+  /// <summary>
+  /// Code issue event arguments.
+  /// </summary>
+  public class CodeIssueEventArgs : EventArgs
+  {
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="CodeIssueEventArgs"/> class.
-		/// </summary>
-		/// <param name="codeIssues">The code issues.</param>
-		public CodeIssueEventArgs (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> codeIssues)
-		{
-			File = file;
-			Provider = provider;
-			CodeIssues = codeIssues as IList<CodeIssue> ?? codeIssues.ToList ();
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CodeIssueEventArgs"/> class.
+    /// </summary>
+    /// <param name="codeIssues">The code issues.</param>
+    public CodeIssueEventArgs (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> codeIssues)
+    {
+      File = file;
+      Provider = provider;
+      CodeIssues = codeIssues as IList<CodeIssue> ?? codeIssues.ToList ();
+    }
 
-		/// <summary>
-		/// Gets the analyzed file.
-		/// </summary>
-		/// <value>The analyzed file.</value>
-		public ProjectFile File { get; private set; }
+    /// <summary>
+    /// Gets the analyzed file.
+    /// </summary>
+    /// <value>The analyzed file.</value>
+    public ProjectFile File { get; private set; }
 
-		/// <summary>
-		/// Gets the provider.
-		/// </summary>
-		/// <value>The code issue provider that provided the issues.</value>
-		public BaseCodeIssueProvider Provider { get; private set; }
+    /// <summary>
+    /// Gets the provider.
+    /// </summary>
+    /// <value>The code issue provider that provided the issues.</value>
+    public BaseCodeIssueProvider Provider { get; private set; }
 
-		/// <summary>
-		/// Gets the code issues.
-		/// </summary>
-		/// <value>The new code issues.</value>
-		public IList<CodeIssue> CodeIssues { get; private set; }
-	}
+    /// <summary>
+    /// Gets the code issues.
+    /// </summary>
+    /// <value>The new code issues.</value>
+    public IList<CodeIssue> CodeIssues { get; private set; }
+  }
 }
 

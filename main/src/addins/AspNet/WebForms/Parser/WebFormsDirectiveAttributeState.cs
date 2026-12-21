@@ -31,17 +31,17 @@ using MonoDevelop.Xml.Parser;
 
 namespace MonoDevelop.AspNet.WebForms.Parser
 {
-	public class WebFormsDirectiveAttributeState : XmlAttributeValueState
-	{
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			// allow < in values
-			if (context.StateTag != '\0' && context.CurrentStateLength > 1 && c == '<') {
-				context.KeywordBuilder.Append (c);
-				return null;
-			}
-			return base.PushChar (c, context, ref rollback);
-		}
-	}
-	
+  public class WebFormsDirectiveAttributeState : XmlAttributeValueState
+  {
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      // allow < in values
+      if (context.StateTag != '\0' && context.CurrentStateLength > 1 && c == '<') {
+        context.KeywordBuilder.Append (c);
+        return null;
+      }
+      return base.PushChar (c, context, ref rollback);
+    }
+  }
+  
 }

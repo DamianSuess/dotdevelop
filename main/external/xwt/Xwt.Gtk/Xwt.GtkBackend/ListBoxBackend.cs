@@ -29,46 +29,46 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class ListBoxBackend: ListViewBackend, IListBoxBackend
-	{
-		Gtk.TreeViewColumn theColumn;
-		
-		public ListBoxBackend ()
-		{
-		}
+  public class ListBoxBackend: ListViewBackend, IListBoxBackend
+  {
+    Gtk.TreeViewColumn theColumn;
+    
+    public ListBoxBackend ()
+    {
+    }
 
-		public new bool GridLinesVisible {
-			get {
-				return (base.GridLinesVisible == Xwt.GridLines.Horizontal || base.GridLinesVisible == Xwt.GridLines.Both);
-			}
-			set {
-				base.GridLinesVisible = value ?  Xwt.GridLines.Horizontal : Xwt.GridLines.None;
-			}
-		}
-		
-		protected new IListBoxEventSink EventSink {
-			get { return (IListBoxEventSink)((WidgetBackend)this).EventSink; }
-		}
-		
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			Widget.HeadersVisible = false;
-			
-			theColumn = new Gtk.TreeViewColumn ();
-			Widget.AppendColumn (theColumn);
-			
-			var cr = new Gtk.CellRendererText ();
-			theColumn.PackStart (cr, false);
-			theColumn.AddAttribute (cr, "text", 0);
-		}
+    public new bool GridLinesVisible {
+      get {
+        return (base.GridLinesVisible == Xwt.GridLines.Horizontal || base.GridLinesVisible == Xwt.GridLines.Both);
+      }
+      set {
+        base.GridLinesVisible = value ?  Xwt.GridLines.Horizontal : Xwt.GridLines.None;
+      }
+    }
+    
+    protected new IListBoxEventSink EventSink {
+      get { return (IListBoxEventSink)((WidgetBackend)this).EventSink; }
+    }
+    
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      Widget.HeadersVisible = false;
+      
+      theColumn = new Gtk.TreeViewColumn ();
+      Widget.AppendColumn (theColumn);
+      
+      var cr = new Gtk.CellRendererText ();
+      theColumn.PackStart (cr, false);
+      theColumn.AddAttribute (cr, "text", 0);
+    }
 
-		public void SetViews (CellViewCollection views)
-		{
-			theColumn.Clear ();
-			foreach (var v in views)
-				CellUtil.CreateCellRenderer (ApplicationContext, Frontend, this, theColumn, v);
-		}
-	}
+    public void SetViews (CellViewCollection views)
+    {
+      theColumn.Clear ();
+      foreach (var v in views)
+        CellUtil.CreateCellRenderer (ApplicationContext, Frontend, this, theColumn, v);
+    }
+  }
 }
 

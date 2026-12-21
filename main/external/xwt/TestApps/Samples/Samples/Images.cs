@@ -30,48 +30,48 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class Images: VBox
-	{
-		public Images ()
-		{
-			ImageView img = new ImageView ();
-			img.Image = Image.FromResource (GetType (), "cow.jpg");
-			PackStart (img);
+  public class Images: VBox
+  {
+    public Images ()
+    {
+      ImageView img = new ImageView ();
+      img.Image = Image.FromResource (GetType (), "cow.jpg");
+      PackStart (img);
 
-			var stockIcons = typeof (StockIcons).GetProperties (BindingFlags.Public | BindingFlags.Static);
-			var perRow = 6;
+      var stockIcons = typeof (StockIcons).GetProperties (BindingFlags.Public | BindingFlags.Static);
+      var perRow = 6;
 
-			HBox row = null;
-			for (var i = 0; i < stockIcons.Length; i++) {
-				if (stockIcons [i].PropertyType != typeof (Image))
-					continue;
+      HBox row = null;
+      for (var i = 0; i < stockIcons.Length; i++) {
+        if (stockIcons [i].PropertyType != typeof (Image))
+          continue;
 
-				if ((i % perRow) == 0) {
-					if (row != null)
-						PackStart (row);
-					row = new HBox ();
-				}
+        if ((i % perRow) == 0) {
+          if (row != null)
+            PackStart (row);
+          row = new HBox ();
+        }
 
-				var vbox = new VBox ();
+        var vbox = new VBox ();
 
-				var stockImage = (Image)stockIcons [i].GetValue (typeof(StockIcons), null);
-				var imageView = new ImageView ();
-				var label = new Label (stockIcons [i].Name);
+        var stockImage = (Image)stockIcons [i].GetValue (typeof(StockIcons), null);
+        var imageView = new ImageView ();
+        var label = new Label (stockIcons [i].Name);
 
-				try {
-					var icon = stockImage.WithSize (IconSize.Medium);
-					if (icon != null)
-						imageView.Image = icon;
-				} catch { }
+        try {
+          var icon = stockImage.WithSize (IconSize.Medium);
+          if (icon != null)
+            imageView.Image = icon;
+        } catch { }
 
-				vbox.PackStart (imageView);
-				vbox.PackEnd (label);
+        vbox.PackStart (imageView);
+        vbox.PackEnd (label);
 
-				row.PackStart (vbox);
-			}
-			if (row != null)
-				PackStart (row);
-		}
-	}
+        row.PackStart (vbox);
+      }
+      if (row != null)
+        PackStart (row);
+    }
+  }
 }
 

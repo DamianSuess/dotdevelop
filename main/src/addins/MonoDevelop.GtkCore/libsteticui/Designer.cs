@@ -29,16 +29,16 @@ using System;
 
 namespace Stetic
 {
-	public abstract class Designer: PluggableWidget
-	{
-		protected Designer (Application app): base (app)
-		{
-		}
-		
-		internal virtual void SetActive ()
-		{
-		}
-		
-		public abstract ProjectItemInfo ProjectItem { get; }
-	}
+  public abstract class Designer: PluggableWidget
+  {
+    protected Designer (Application app): base (app)
+    {
+    }
+    
+    internal virtual void SetActive ()
+    {
+    }
+    
+    public abstract ProjectItemInfo ProjectItem { get; }
+  }
 }

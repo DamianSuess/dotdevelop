@@ -30,16 +30,16 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	[ExportProjectItemType ("WCFMetadata")]
-	public class WCFMetadata: PathBasedProjectItem
-	{
-		WCFMetadata ()
-		{
-		}
+  [ExportProjectItemType ("WCFMetadata")]
+  public class WCFMetadata: PathBasedProjectItem
+  {
+    WCFMetadata ()
+    {
+    }
 
-		public WCFMetadata (FilePath path)
-		{
-			Path = path;
-		}
-	}
+    public WCFMetadata (FilePath path)
+    {
+      Path = path;
+    }
+  }
 }

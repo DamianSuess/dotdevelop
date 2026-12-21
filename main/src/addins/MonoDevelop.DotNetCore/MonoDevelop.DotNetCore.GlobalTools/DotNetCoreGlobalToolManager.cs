@@ -35,73 +35,73 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.DotNetCore.GlobalTools
 {
-	public static class DotNetCoreGlobalToolManager
-	{
-		public static bool IsInstalled (string packageId)
-		{
-			FilePath toolsDirectory = GetToolsDirectory ();
-			if (toolsDirectory.IsNullOrEmpty)
-				return false;
+  public static class DotNetCoreGlobalToolManager
+  {
+    public static bool IsInstalled (string packageId)
+    {
+      FilePath toolsDirectory = GetToolsDirectory ();
+      if (toolsDirectory.IsNullOrEmpty)
+        return false;
 
-			var tool = toolsDirectory.Combine (packageId);
-			return File.Exists (tool);
-		}
+      var tool = toolsDirectory.Combine (packageId);
+      return File.Exists (tool);
+    }
 
-		public static async Task<bool> Install (string packageId, CancellationToken cancellationToken)
-		{
-			if (IsInstalled (packageId)) {
-				LoggingService.LogInfo ($".NET Core global tool {packageId} already installed, skipping installation");
-				return true;
-			}
+    public static async Task<bool> Install (string packageId, CancellationToken cancellationToken)
+    {
+      if (IsInstalled (packageId)) {
+        LoggingService.LogInfo ($".NET Core global tool {packageId} already installed, skipping installation");
+        return true;
+      }
 
-			using (var progressMonitor = CreateProgressMonitor ()) {
-				try {
-					string arguments = $"tool install {packageId} -g";
-					progressMonitor.Log.WriteLine ("{0} {1}", DotNetCoreRuntime.FileName, arguments);
+      using (var progressMonitor = CreateProgressMonitor ()) {
+        try {
+          string arguments = $"tool install {packageId} -g";
+          progressMonitor.Log.WriteLine ("{0} {1}", DotNetCoreRuntime.FileName, arguments);
 
-					var process = Runtime.ProcessService.StartConsoleProcess (
-					   DotNetCoreRuntime.FileName,
-					   arguments,
-					   null,
-					   progressMonitor.Console
-				   );
+          var process = Runtime.ProcessService.StartConsoleProcess (
+             DotNetCoreRuntime.FileName,
+             arguments,
+             null,
+             progressMonitor.Console
+           );
 
-					using (var customCancelToken = cancellationToken.Register (process.Cancel)) {
-						await process.Task;
-						if (process.ExitCode == 0) {
-							return true;
-						} else {
-							progressMonitor.Log.WriteLine (GettextCatalog.GetString ("Install failed. dotnet install returned {0}", process.ExitCode));
-							return false;
-						}
-					}
-				} catch (OperationCanceledException) {
-					throw;
-				} catch (Exception ex) {
-					progressMonitor.Log.WriteLine (ex.Message);
-					LoggingService.LogError ($"Failed to install {packageId}.", ex);
-					return false;
-				}
-			}
-		}
+          using (var customCancelToken = cancellationToken.Register (process.Cancel)) {
+            await process.Task;
+            if (process.ExitCode == 0) {
+              return true;
+            } else {
+              progressMonitor.Log.WriteLine (GettextCatalog.GetString ("Install failed. dotnet install returned {0}", process.ExitCode));
+              return false;
+            }
+          }
+        } catch (OperationCanceledException) {
+          throw;
+        } catch (Exception ex) {
+          progressMonitor.Log.WriteLine (ex.Message);
+          LoggingService.LogError ($"Failed to install {packageId}.", ex);
+          return false;
+        }
+      }
+    }
 
-		static FilePath GetToolsDirectory ()
-		{
-			FilePath homePath = Environment.GetEnvironmentVariable ("HOME");
-			if (homePath.IsNotNull) {
-				homePath = homePath.Combine (".dotnet", "tools");
-			}
-			return homePath;
-		}
+    static FilePath GetToolsDirectory ()
+    {
+      FilePath homePath = Environment.GetEnvironmentVariable ("HOME");
+      if (homePath.IsNotNull) {
+        homePath = homePath.Combine (".dotnet", "tools");
+      }
+      return homePath;
+    }
 
-		static OutputProgressMonitor CreateProgressMonitor ()
-		{
-			return IdeApp.Workbench.ProgressMonitors.GetOutputProgressMonitor (
-				"DotNetCoreGlobalToolConsole",
-				GettextCatalog.GetString (".NET Core Global tool manager"),
-				Stock.Console,
-				false,
-				true);
-		}
-	}
+    static OutputProgressMonitor CreateProgressMonitor ()
+    {
+      return IdeApp.Workbench.ProgressMonitors.GetOutputProgressMonitor (
+        "DotNetCoreGlobalToolConsole",
+        GettextCatalog.GetString (".NET Core Global tool manager"),
+        Stock.Console,
+        false,
+        true);
+    }
+  }
 }

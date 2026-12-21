@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantLambdaSignatureParenthesesIssueTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class RedundantLambdaSignatureParenthesesIssueTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void SimpleCase()
-		{
-			Test<RedundantLambdaSignatureParenthesesIssue>(@"
+    [Test]
+    public void SimpleCase()
+    {
+      Test<RedundantLambdaSignatureParenthesesIssue>(@"
 class Program
 {
 	public delegate int MyDel(int j);
@@ -58,12 +58,12 @@ class Program
 	}
 }
 ", 0);
-		}
+    }
 
-		[Test]
-		public void InvalidCase1()
-		{
-			TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
+    [Test]
+    public void InvalidCase1()
+    {
+      TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
 class Program
 {
 	public delegate int MyDel(int j);
@@ -74,12 +74,12 @@ class Program
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void InvalidCase2()
-		{
-			TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
+    [Test]
+    public void InvalidCase2()
+    {
+      TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
 using System;
 
 class Program
@@ -90,13 +90,13 @@ class Program
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
 class Program
 {
 	public delegate int MyDel(int j);
@@ -107,13 +107,13 @@ class Program
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantLambdaSignatureParenthesesIssue>(@"
 class Program
 {
 	public delegate int MyDel(int j);
@@ -126,8 +126,8 @@ class Program
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

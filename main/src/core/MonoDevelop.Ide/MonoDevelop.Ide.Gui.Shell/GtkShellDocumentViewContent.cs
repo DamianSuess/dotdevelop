@@ -35,157 +35,157 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	class GtkShellDocumentViewContent: GtkShellDocumentViewItem, IShellDocumentViewContent
-	{
-		GtkDocumentToolbar topToolbar;
-		GtkDocumentToolbar bottomToolbar;
-		PathBar pathBar;
-		Func<CancellationToken,Task<Control>> contentLoader;
-		VBox box;
-		IPathedDocument pathDoc;
-		IPathedDocument pathDocPending;
-		Gtk.Widget viewControl;
+  class GtkShellDocumentViewContent: GtkShellDocumentViewItem, IShellDocumentViewContent
+  {
+    GtkDocumentToolbar topToolbar;
+    GtkDocumentToolbar bottomToolbar;
+    PathBar pathBar;
+    Func<CancellationToken,Task<Control>> contentLoader;
+    VBox box;
+    IPathedDocument pathDoc;
+    IPathedDocument pathDocPending;
+    Gtk.Widget viewControl;
 
-		public event EventHandler ContentInserted;
+    public event EventHandler ContentInserted;
 
-		public IShellDocumentToolbar GetToolbar (DocumentToolbarKind kind)
-		{
-			if (kind == DocumentToolbarKind.Top) {
-				if (topToolbar == null) {
-					topToolbar = new GtkDocumentToolbar ();
-					box.PackStart (topToolbar.Container, false, false, 0);
-					box.ReorderChild (topToolbar.Container, 0);
-					topToolbar.Visible = true;
-					HidePathBar ();
-				}
-				return topToolbar;
-			} else {
-				if (bottomToolbar == null) {
-					bottomToolbar = new GtkDocumentToolbar ();
-					box.PackStart (bottomToolbar.Container, false, false, 0);
-					bottomToolbar.Visible = true;
-				}
-				return bottomToolbar;
-			}
-		}
+    public IShellDocumentToolbar GetToolbar (DocumentToolbarKind kind)
+    {
+      if (kind == DocumentToolbarKind.Top) {
+        if (topToolbar == null) {
+          topToolbar = new GtkDocumentToolbar ();
+          box.PackStart (topToolbar.Container, false, false, 0);
+          box.ReorderChild (topToolbar.Container, 0);
+          topToolbar.Visible = true;
+          HidePathBar ();
+        }
+        return topToolbar;
+      } else {
+        if (bottomToolbar == null) {
+          bottomToolbar = new GtkDocumentToolbar ();
+          box.PackStart (bottomToolbar.Container, false, false, 0);
+          bottomToolbar.Visible = true;
+        }
+        return bottomToolbar;
+      }
+    }
 
-		public void SetContentLoader (Func<CancellationToken,Task<Control>> contentLoader)
-		{
-			this.contentLoader = contentLoader;
-		}
+    public void SetContentLoader (Func<CancellationToken,Task<Control>> contentLoader)
+    {
+      this.contentLoader = contentLoader;
+    }
 
-		protected override async Task OnLoad (CancellationToken cancellationToken)
-		{
-			if (box == null) {
-				box = new VBox ();
-				box.Accessible.SetShouldIgnore (true);
-				Add (box);
-				box.Show ();
-			}
-			var control = await contentLoader (cancellationToken);
-			if (cancellationToken.IsCancellationRequested)
-				return;
-			if (viewControl != null) {
-				box.Remove (viewControl);
-				viewControl = null;
-			}
-			if (control != null) {
-				viewControl = control.GetNativeWidget<Gtk.Widget> ();
-				box.PackStart (viewControl, true, true, 0);
-				if (bottomToolbar != null)
-					box.ReorderChild (bottomToolbar.Container, box.Children.Length - 1);
-			}
-			if (pathDocPending != null) {
-				ShowPathBar (pathDocPending);
-				pathDocPending = null;
-			}
-			ContentInserted?.Invoke (this, EventArgs.Empty);
-		}
+    protected override async Task OnLoad (CancellationToken cancellationToken)
+    {
+      if (box == null) {
+        box = new VBox ();
+        box.Accessible.SetShouldIgnore (true);
+        Add (box);
+        box.Show ();
+      }
+      var control = await contentLoader (cancellationToken);
+      if (cancellationToken.IsCancellationRequested)
+        return;
+      if (viewControl != null) {
+        box.Remove (viewControl);
+        viewControl = null;
+      }
+      if (control != null) {
+        viewControl = control.GetNativeWidget<Gtk.Widget> ();
+        box.PackStart (viewControl, true, true, 0);
+        if (bottomToolbar != null)
+          box.ReorderChild (bottomToolbar.Container, box.Children.Length - 1);
+      }
+      if (pathDocPending != null) {
+        ShowPathBar (pathDocPending);
+        pathDocPending = null;
+      }
+      ContentInserted?.Invoke (this, EventArgs.Empty);
+    }
 
-		/*		public void OnDeactivated ()
-				{
-					if (pathBar != null)
-						pathBar.HideMenu ();
-				}
+    /*    public void OnDeactivated ()
+        {
+          if (pathBar != null)
+            pathBar.HideMenu ();
+        }
 
-				public void OnActivated ()
-				{
-					if (subViewToolbar != null)
-						subViewToolbar.Tabs [subViewToolbar.ActiveTab].Activate ();
-				}*/
+        public void OnActivated ()
+        {
+          if (subViewToolbar != null)
+            subViewToolbar.Tabs [subViewToolbar.ActiveTab].Activate ();
+        }*/
 
-		public void ShowPathBar (IPathedDocument pathDoc)
-		{
-			if (box == null) {
-				pathDocPending = pathDoc;
-				return;
-			}
+    public void ShowPathBar (IPathedDocument pathDoc)
+    {
+      if (box == null) {
+        pathDocPending = pathDoc;
+        return;
+      }
 
-			DetachPathedDocument ();
+      DetachPathedDocument ();
 
-			this.pathDoc = pathDoc;
-			pathDoc.PathChanged += HandlePathChange;
+      this.pathDoc = pathDoc;
+      pathDoc.PathChanged += HandlePathChange;
 
-			// If a toolbar is already being shown, we don't show the pathbar yet
-			if (topToolbar != null && topToolbar.Visible)
-				return;
+      // If a toolbar is already being shown, we don't show the pathbar yet
+      if (topToolbar != null && topToolbar.Visible)
+        return;
 
-			if (pathBar == null) {
-				pathBar = new PathBar (pathDoc.CreatePathWidget);
-				box.PackStart (pathBar, false, true, 0);
-				box.ReorderChild (pathBar, 0);
-				pathBar.Show ();
-			}
-			pathBar.SetPath (pathDoc.CurrentPath);
-		}
+      if (pathBar == null) {
+        pathBar = new PathBar (pathDoc.CreatePathWidget);
+        box.PackStart (pathBar, false, true, 0);
+        box.ReorderChild (pathBar, 0);
+        pathBar.Show ();
+      }
+      pathBar.SetPath (pathDoc.CurrentPath);
+    }
 
-		public void HidePathBar ()
-		{
-			DetachPathedDocument ();
+    public void HidePathBar ()
+    {
+      DetachPathedDocument ();
 
-			if (pathBar != null) {
-				pathBar.Destroy ();
-				pathBar = null;
-			}
-		}
+      if (pathBar != null) {
+        pathBar.Destroy ();
+        pathBar = null;
+      }
+    }
 
-		void DetachPathedDocument ()
-		{
-			if (pathDoc != null) {
-				pathDoc.PathChanged -= HandlePathChange;
-				pathDoc = null;
-			}
+    void DetachPathedDocument ()
+    {
+      if (pathDoc != null) {
+        pathDoc.PathChanged -= HandlePathChange;
+        pathDoc = null;
+      }
 
-			pathDocPending = null;
-		}
+      pathDocPending = null;
+    }
 
-		void HandlePathChange (object sender, DocumentPathChangedEventArgs args)
-		{
-			pathBar.SetPath (pathDoc.CurrentPath);
-		}
+    void HandlePathChange (object sender, DocumentPathChangedEventArgs args)
+    {
+      pathBar.SetPath (pathDoc.CurrentPath);
+    }
 
-		public override void DetachFromView ()
-		{
-			if (viewControl != null) {
-				box.Remove (viewControl);
-				viewControl = null;
-			}
-			base.DetachFromView ();
-		}
+    public override void DetachFromView ()
+    {
+      if (viewControl != null) {
+        box.Remove (viewControl);
+        viewControl = null;
+      }
+      base.DetachFromView ();
+    }
 
-		protected override void OnDestroyed ()
-		{
-			DetachPathedDocument ();
-			pathBar = null;
-			box = null;
-			contentLoader = null;
+    protected override void OnDestroyed ()
+    {
+      DetachPathedDocument ();
+      pathBar = null;
+      box = null;
+      contentLoader = null;
 
-			base.OnDestroyed ();
-		}
+      base.OnDestroyed ();
+    }
 
-		public void ReloadContent ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public void ReloadContent ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }

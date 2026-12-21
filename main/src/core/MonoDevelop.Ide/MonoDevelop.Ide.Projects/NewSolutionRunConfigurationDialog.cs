@@ -29,70 +29,70 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Projects
 {
-	public class NewSolutionRunConfigurationDialog : Dialog
-	{
-		readonly TextEntry runConfigNameEntry;
-		readonly DialogButton createButton;
+  public class NewSolutionRunConfigurationDialog : Dialog
+  {
+    readonly TextEntry runConfigNameEntry;
+    readonly DialogButton createButton;
 
-		public NewSolutionRunConfigurationDialog ()
-		{
-			Title = GettextCatalog.GetString ("Create Solution Run Configuration");
-			Resizable = false;
+    public NewSolutionRunConfigurationDialog ()
+    {
+      Title = GettextCatalog.GetString ("Create Solution Run Configuration");
+      Resizable = false;
 
-			var box = new VBox ();
-			Content = box;
+      var box = new VBox ();
+      Content = box;
 
-			var label = new Label (GettextCatalog.GetString ("Solution run configurations let you run multiple projects at once. Please provide a name to\nbe shown in the toolbar for this Solution run configuration.")) {
-				CanGetFocus = false,
-				Wrap = WrapMode.Word
-			};
-			box.PackStart (label, expand: true, marginBottom: 12);
+      var label = new Label (GettextCatalog.GetString ("Solution run configurations let you run multiple projects at once. Please provide a name to\nbe shown in the toolbar for this Solution run configuration.")) {
+        CanGetFocus = false,
+        Wrap = WrapMode.Word
+      };
+      box.PackStart (label, expand: true, marginBottom: 12);
 
-			var hbox = new HBox ();
-			hbox.PackStart (new Label (GettextCatalog.GetString ("Run configuration name:")) {
-				CanGetFocus = false
-			});
+      var hbox = new HBox ();
+      hbox.PackStart (new Label (GettextCatalog.GetString ("Run configuration name:")) {
+        CanGetFocus = false
+      });
 
-			runConfigNameEntry = new TextEntry {
-				Text = GettextCatalog.GetString ("Multiple Projects")
-			};
-			runConfigNameEntry.Changed += OnConfigNameChanged;
-			hbox.PackStart (runConfigNameEntry, true, true);
+      runConfigNameEntry = new TextEntry {
+        Text = GettextCatalog.GetString ("Multiple Projects")
+      };
+      runConfigNameEntry.Changed += OnConfigNameChanged;
+      hbox.PackStart (runConfigNameEntry, true, true);
 
-			box.PackStart (hbox, true, true);
+      box.PackStart (hbox, true, true);
 
-			createButton = new DialogButton (new Command ("create", GettextCatalog.GetString ("Create Run Configuration")));
-			Buttons.Add (Command.Cancel);
-			Buttons.Add (createButton);
-			DefaultCommand = createButton.Command;
-		}
+      createButton = new DialogButton (new Command ("create", GettextCatalog.GetString ("Create Run Configuration")));
+      Buttons.Add (Command.Cancel);
+      Buttons.Add (createButton);
+      DefaultCommand = createButton.Command;
+    }
 
-		public string RunConfigurationName => runConfigNameEntry.Text;
+    public string RunConfigurationName => runConfigNameEntry.Text;
 
-		void OnConfigNameChanged (object sender, EventArgs e)
-		{
-			createButton.Sensitive = !string.IsNullOrEmpty (runConfigNameEntry.Text);
-		}
+    void OnConfigNameChanged (object sender, EventArgs e)
+    {
+      createButton.Sensitive = !string.IsNullOrEmpty (runConfigNameEntry.Text);
+    }
 
-		protected override void OnCommandActivated (Command cmd)
-		{
-			if (cmd.Id == createButton.Command.Id) {
-				Respond (cmd);
-				return;
-			}
-			base.OnCommandActivated (cmd);
-		}
+    protected override void OnCommandActivated (Command cmd)
+    {
+      if (cmd.Id == createButton.Command.Id) {
+        Respond (cmd);
+        return;
+      }
+      base.OnCommandActivated (cmd);
+    }
 
-		protected override void OnShown ()
-		{
-			base.OnShown ();
-			runConfigNameEntry.SetFocus ();
-		}
+    protected override void OnShown ()
+    {
+      base.OnShown ();
+      runConfigNameEntry.SetFocus ();
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			runConfigNameEntry.Changed -= OnConfigNameChanged;
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      runConfigNameEntry.Changed -= OnConfigNameChanged;
+      base.Dispose (disposing);
+    }
+  }
 }

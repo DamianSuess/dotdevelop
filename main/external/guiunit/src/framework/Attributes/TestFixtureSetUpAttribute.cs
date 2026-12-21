@@ -23,14 +23,14 @@
 
 namespace NUnit.Framework
 {
-	using System;
+  using System;
 
-	/// <summary>
-	/// Attribute used to identify a method that is 
-	/// called before any tests in a fixture are run.
-	/// </summary>
-	[AttributeUsage(AttributeTargets.Method, AllowMultiple=false, Inherited=true)]
-	public class TestFixtureSetUpAttribute : NUnitAttribute
-	{
-	}
+  /// <summary>
+  /// Attribute used to identify a method that is 
+  /// called before any tests in a fixture are run.
+  /// </summary>
+  [AttributeUsage(AttributeTargets.Method, AllowMultiple=false, Inherited=true)]
+  public class TestFixtureSetUpAttribute : NUnitAttribute
+  {
+  }
 }

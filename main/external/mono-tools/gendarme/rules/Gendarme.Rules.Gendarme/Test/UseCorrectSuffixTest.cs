@@ -2,7 +2,7 @@
 // Test.Rules.Gendarme.UseCorrectSuffixTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -38,33 +38,33 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Gendarme {
 
-	[TestFixture]
-	public class UseCorrectSuffixTest : TypeRuleTestFixture<UseCorrectSuffixRule> {
+  [TestFixture]
+  public class UseCorrectSuffixTest : TypeRuleTestFixture<UseCorrectSuffixRule> {
 
-		class GoodRule : Rule {
-		}
+    class GoodRule : Rule {
+    }
 
-		class BadRuel : Rule {
-		}
+    class BadRuel : Rule {
+    }
 
-		class BadTypeRule {
-		}
+    class BadTypeRule {
+    }
 
-		class GoodType {
-		}
+    class GoodType {
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodRule> ();
-			AssertRuleSuccess<GoodType> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodRule> ();
+      AssertRuleSuccess<GoodType> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadRuel> ();
-			AssertRuleFailure<BadTypeRule> ();
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadRuel> ();
+      AssertRuleFailure<BadTypeRule> ();
+    }
+  }
 }

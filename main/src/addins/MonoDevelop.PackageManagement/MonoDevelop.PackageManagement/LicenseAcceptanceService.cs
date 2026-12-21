@@ -34,36 +34,36 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class LicenseAcceptanceService : ILicenseAcceptanceService
-	{
-		public Task<bool> AcceptLicenses (IEnumerable<NuGetPackageLicense> licenses)
-		{
-			if (FeatureSwitchService.IsFeatureEnabled ("NuGetLicenseAcceptanceDialog") == false)
-				return Task.FromResult (true);
+  internal class LicenseAcceptanceService : ILicenseAcceptanceService
+  {
+    public Task<bool> AcceptLicenses (IEnumerable<NuGetPackageLicense> licenses)
+    {
+      if (FeatureSwitchService.IsFeatureEnabled ("NuGetLicenseAcceptanceDialog") == false)
+        return Task.FromResult (true);
 
-			if (Runtime.IsMainThread)
-				return ShowLicenseAcceptanceDialog (licenses);
+      if (Runtime.IsMainThread)
+        return ShowLicenseAcceptanceDialog (licenses);
 
-			return Runtime.RunInMainThread (() => ShowLicenseAcceptanceDialog (licenses));
-		}
+      return Runtime.RunInMainThread (() => ShowLicenseAcceptanceDialog (licenses));
+    }
 
-		Task<bool> ShowLicenseAcceptanceDialog (IEnumerable<NuGetPackageLicense> licenses)
-		{
-			var res = new TaskCompletionSource<bool> ();
-			IdeApp.RunWhenIdle (() => {
-				Xwt.Toolkit.NativeEngine.Invoke (delegate {
-					using (LicenseAcceptanceDialog dialog = CreateLicenseAcceptanceDialog (licenses)) {
-						res.SetResult (dialog.Run (MessageService.RootWindow));
-					}
-				});
-			});
-			return res.Task;
-		}
+    Task<bool> ShowLicenseAcceptanceDialog (IEnumerable<NuGetPackageLicense> licenses)
+    {
+      var res = new TaskCompletionSource<bool> ();
+      IdeApp.RunWhenIdle (() => {
+        Xwt.Toolkit.NativeEngine.Invoke (delegate {
+          using (LicenseAcceptanceDialog dialog = CreateLicenseAcceptanceDialog (licenses)) {
+            res.SetResult (dialog.Run (MessageService.RootWindow));
+          }
+        });
+      });
+      return res.Task;
+    }
 
-		LicenseAcceptanceDialog CreateLicenseAcceptanceDialog (IEnumerable<NuGetPackageLicense> licenses)
-		{
-			var viewModel = new LicenseAcceptanceViewModel (licenses);
-			return new LicenseAcceptanceDialog(viewModel);
-		}
-	}
+    LicenseAcceptanceDialog CreateLicenseAcceptanceDialog (IEnumerable<NuGetPackageLicense> licenses)
+    {
+      var viewModel = new LicenseAcceptanceViewModel (licenses);
+      return new LicenseAcceptanceDialog(viewModel);
+    }
+  }
 }

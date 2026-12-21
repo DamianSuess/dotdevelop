@@ -2,7 +2,7 @@
 // ImageToImageSourceConveter.cs
 //  
 // Author:
-//		 Eric Maupin <ermau@xamarin.com>
+//     Eric Maupin <ermau@xamarin.com>
 // 
 // Copyright (c) 2012 Xamarin, Inc.
 // 
@@ -33,28 +33,28 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend.Utilities
 {
-	public class ImageToImageSourceConverter
-		: IValueConverter
-	{
-		ApplicationContext context;
+  public class ImageToImageSourceConverter
+    : IValueConverter
+  {
+    ApplicationContext context;
 
-		public ImageToImageSourceConverter(ApplicationContext context)
-		{
-			this.context = context;
-		}
+    public ImageToImageSourceConverter(ApplicationContext context)
+    {
+      this.context = context;
+    }
 
-		public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			Image image = value as Image;
-			if (image == null)
-				return null;
+    public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      Image image = value as Image;
+      if (image == null)
+        return null;
 
-			return image.ToImageDescription(context);
-		}
+      return image.ToImageDescription(context);
+    }
 
-		public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }

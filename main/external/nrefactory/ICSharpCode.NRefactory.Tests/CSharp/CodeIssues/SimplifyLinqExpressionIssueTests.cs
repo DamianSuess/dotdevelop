@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class SimplifyLinqExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestNotAny ()
-		{
-			Test<SimplifyLinqExpressionIssue>(@"
+  [TestFixture]
+  public class SimplifyLinqExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestNotAny ()
+    {
+      Test<SimplifyLinqExpressionIssue>(@"
 using System;
 using System.Linq;
 
@@ -58,12 +58,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNotAll ()
-		{
-			Test<SimplifyLinqExpressionIssue>(@"
+    [Test]
+    public void TestNotAll ()
+    {
+      Test<SimplifyLinqExpressionIssue>(@"
 using System;
 using System.Linq;
 
@@ -86,12 +86,12 @@ class FooBar
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestLambdaBlockNotAny ()
-		{
-			Test<SimplifyLinqExpressionIssue>(@"
+    }
+  
+    [Test]
+    public void TestLambdaBlockNotAny ()
+    {
+      Test<SimplifyLinqExpressionIssue>(@"
 using System;
 using System.Linq;
 
@@ -118,13 +118,13 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestAnonymousMethodBlockNotAny ()
-		{
-			Test<SimplifyLinqExpressionIssue>(@"
+    [Test]
+    public void TestAnonymousMethodBlockNotAny ()
+    {
+      Test<SimplifyLinqExpressionIssue>(@"
 using System;
 using System.Linq;
 
@@ -151,12 +151,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNoSimplifiction ()
-		{
-			TestWrongContext<SimplifyLinqExpressionIssue>(@"
+    [Test]
+    public void TestNoSimplifiction ()
+    {
+      TestWrongContext<SimplifyLinqExpressionIssue>(@"
 using System;
 using System.Linq;
 
@@ -168,12 +168,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<SimplifyLinqExpressionIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<SimplifyLinqExpressionIssue>(@"
 using System;
 using System.Linq;
 
@@ -186,8 +186,8 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

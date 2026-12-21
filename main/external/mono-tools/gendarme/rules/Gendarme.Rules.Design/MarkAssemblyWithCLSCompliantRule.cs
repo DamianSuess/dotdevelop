@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.MarkAssemblyWithCLSCompliantRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,36 +36,36 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule fires if an assembly does not contain a <c>[CLSCompliant]</c> attribute. 
-	/// CLS compliant assemblies can be reused by any CLS-compliant language. It is a good practice
-	/// to declare your global CLS goal at the assembly level and, if needed, mark some types or
-	/// members that behave differently inside your assembly.
-	/// </summary>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// // by default everything in this assembly is CLS compliant
-	/// [assembly: CLSCompliant (true)]
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.2</remarks>
+  /// <summary>
+  /// This rule fires if an assembly does not contain a <c>[CLSCompliant]</c> attribute. 
+  /// CLS compliant assemblies can be reused by any CLS-compliant language. It is a good practice
+  /// to declare your global CLS goal at the assembly level and, if needed, mark some types or
+  /// members that behave differently inside your assembly.
+  /// </summary>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// // by default everything in this assembly is CLS compliant
+  /// [assembly: CLSCompliant (true)]
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.2</remarks>
 
-	[Problem ("This assembly is not decorated with the [CLSCompliant] attribute.")]
-	[Solution ("Add this attribute to ease the use (or non-use) of your assembly by CLS consumers.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1014:MarkAssembliesWithClsCompliant")]
-	public class MarkAssemblyWithCLSCompliantRule : MarkAssemblyWithAttributeRule {
+  [Problem ("This assembly is not decorated with the [CLSCompliant] attribute.")]
+  [Solution ("Add this attribute to ease the use (or non-use) of your assembly by CLS consumers.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1014:MarkAssembliesWithClsCompliant")]
+  public class MarkAssemblyWithCLSCompliantRule : MarkAssemblyWithAttributeRule {
 
-		protected override string AttributeNamespace {
-			get { return "System"; }
-		}
+    protected override string AttributeNamespace {
+      get { return "System"; }
+    }
 
-		protected override string AttributeName {
-			get { return "CLSCompliantAttribute"; }
-		}
+    protected override string AttributeName {
+      get { return "CLSCompliantAttribute"; }
+    }
 
-		protected override Severity Severity {
-			get { return Severity.High; }
-		}
-	}
+    protected override Severity Severity {
+      get { return Severity.High; }
+    }
+  }
 }

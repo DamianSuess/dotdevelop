@@ -41,110 +41,110 @@ using ICSharpCode.NRefactory6.CSharp;
 namespace MonoDevelop.GtkCore
 {
 
-	public class WidgetParser
-	{
-		Compilation ctx;
+  public class WidgetParser
+  {
+    Compilation ctx;
 
-		public Compilation Ctx {
-			get {
-				return ctx;
-			}
-		}
-		
-		public WidgetParser (Compilation ctx)
-		{
-			this.ctx = ctx;
-		}
-		
-		static bool IsWidget(INamedTypeSymbol type)
-		{
-			if (type.SpecialType == SpecialType.System_Object)
-				return false;
-			if (type.GetFullName () == "Gtk.Widget")
-				return true;
-			
-			return IsWidget (type.BaseType);
-		}
-		
-		public Dictionary<string, INamedTypeSymbol> GetToolboxItems ()
-		{
-			var tb_items = new Dictionary<string, INamedTypeSymbol> ();
+    public Compilation Ctx {
+      get {
+        return ctx;
+      }
+    }
+    
+    public WidgetParser (Compilation ctx)
+    {
+      this.ctx = ctx;
+    }
+    
+    static bool IsWidget(INamedTypeSymbol type)
+    {
+      if (type.SpecialType == SpecialType.System_Object)
+        return false;
+      if (type.GetFullName () == "Gtk.Widget")
+        return true;
+      
+      return IsWidget (type.BaseType);
+    }
+    
+    public Dictionary<string, INamedTypeSymbol> GetToolboxItems ()
+    {
+      var tb_items = new Dictionary<string, INamedTypeSymbol> ();
 
-			foreach (var t in ctx.GetAllTypesInMainAssembly ()) {
-				if (t.IsToolboxItem() && IsWidget(t))
-					tb_items [t.GetFullName ()] = t;
-			}
-			
-			return tb_items;
-		}
+      foreach (var t in ctx.GetAllTypesInMainAssembly ()) {
+        if (t.IsToolboxItem() && IsWidget(t))
+          tb_items [t.GetFullName ()] = t;
+      }
+      
+      return tb_items;
+    }
 
-		public void CollectMembers (ITypeSymbol cls, bool inherited, string topType, ListDictionary properties, ListDictionary events)
-		{
-			if (cls.GetFullName () == topType)
-				return;
+    public void CollectMembers (ITypeSymbol cls, bool inherited, string topType, ListDictionary properties, ListDictionary events)
+    {
+      if (cls.GetFullName () == topType)
+        return;
 
-			foreach (var prop in cls.GetMembers ().OfType<IPropertySymbol> ())
-				if (IsBrowsable (prop))
-					properties [prop.Name] = prop;
+      foreach (var prop in cls.GetMembers ().OfType<IPropertySymbol> ())
+        if (IsBrowsable (prop))
+          properties [prop.Name] = prop;
 
-			foreach (var ev in cls.GetMembers ().OfType<IEventSymbol> ())
-				if (IsBrowsable (ev))
-					events [ev.Name] = ev;
-					
-			if (inherited) {
-				CollectMembers (cls.BaseType, true, topType, properties, events);
-			}
-		}
-		
-		public string GetBaseType (ITypeSymbol cls, Hashtable knownTypes)
-		{
-			if (cls.SpecialType == SpecialType.System_Object)
-				return null;
-			if (knownTypes.Contains (cls.BaseType.GetFullName ()))
-				return cls.BaseType.GetFullName ();
-			return GetBaseType (cls.BaseType, knownTypes);
-		}
-		
-		
-		public INamedTypeSymbol GetClass (string classname)
-		{
-			return ctx.GetTypeByMetadataName (classname);
-		}
+      foreach (var ev in cls.GetMembers ().OfType<IEventSymbol> ())
+        if (IsBrowsable (ev))
+          events [ev.Name] = ev;
+          
+      if (inherited) {
+        CollectMembers (cls.BaseType, true, topType, properties, events);
+      }
+    }
+    
+    public string GetBaseType (ITypeSymbol cls, Hashtable knownTypes)
+    {
+      if (cls.SpecialType == SpecialType.System_Object)
+        return null;
+      if (knownTypes.Contains (cls.BaseType.GetFullName ()))
+        return cls.BaseType.GetFullName ();
+      return GetBaseType (cls.BaseType, knownTypes);
+    }
+    
+    
+    public INamedTypeSymbol GetClass (string classname)
+    {
+      return ctx.GetTypeByMetadataName (classname);
+    }
 
-		public bool IsBrowsable (ISymbol member)
-		{
-			if (member.DeclaredAccessibility != Accessibility.Public)
-				return false;
+    public bool IsBrowsable (ISymbol member)
+    {
+      if (member.DeclaredAccessibility != Accessibility.Public)
+        return false;
 
-			var prop = member as IPropertySymbol;
-			if (prop != null) {
-				if (prop.GetMethod == null || prop.SetMethod == null)
-					return false;
-				if (Array.IndexOf (supported_types, prop.Type.GetFullName ()) == -1)
-					return false;
-			}
+      var prop = member as IPropertySymbol;
+      if (prop != null) {
+        if (prop.GetMethod == null || prop.SetMethod == null)
+          return false;
+        if (Array.IndexOf (supported_types, prop.Type.GetFullName ()) == -1)
+          return false;
+      }
 
-			return member.IsDesignerBrowsable ();
-		}
-		
-		static string[] supported_types = new string[] {
-			"System.Boolean",
-			"System.Char",
-			"System.SByte",
-			"System.Byte",
-			"System.Int16",
-			"System.UInt16",
-			"System.Int32",
-			"System.UInt32",
-			"System.Int64",
-			"System.UInt64",
-			"System.Decimal",
-			"System.Single",
-			"System.Double",
-			"System.DateTime",
-			"System.String",
-			"System.TimeSpan",
-			"Gtk.Adjustment",
-		};
-	}	
+      return member.IsDesignerBrowsable ();
+    }
+    
+    static string[] supported_types = new string[] {
+      "System.Boolean",
+      "System.Char",
+      "System.SByte",
+      "System.Byte",
+      "System.Int16",
+      "System.UInt16",
+      "System.Int32",
+      "System.UInt32",
+      "System.Int64",
+      "System.UInt64",
+      "System.Decimal",
+      "System.Single",
+      "System.Double",
+      "System.DateTime",
+      "System.String",
+      "System.TimeSpan",
+      "Gtk.Adjustment",
+    };
+  }  
 }

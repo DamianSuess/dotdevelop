@@ -2,7 +2,7 @@
 // Unit Tests for AvoidNonpublicFieldsInComVisibleValueTypesRule
 //
 // Authors:
-//	N Lum <nol888@gmail.com>
+//  N Lum <nol888@gmail.com>
 //
 // Copyright (C) 2010 N Lum
 //
@@ -36,69 +36,69 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Interoperability.Com {
 
-	/** Pass */
-	[ComVisible (true)]
-	public struct ComVisibleGood {
-		public int SomeValue;
-	}
+  /** Pass */
+  [ComVisible (true)]
+  public struct ComVisibleGood {
+    public int SomeValue;
+  }
 
-	/** Do not apply */
-	[ComVisible (true)]
-	public struct ComVisibleTypeNoFields {
-	}
+  /** Do not apply */
+  [ComVisible (true)]
+  public struct ComVisibleTypeNoFields {
+  }
 
-	[ComVisible (false)]
-	public struct NonComVisibleType {
-		public int SomeValue;
-	}
+  [ComVisible (false)]
+  public struct NonComVisibleType {
+    public int SomeValue;
+  }
 
-	public struct NoDefinedComVisible {
-		public int SomeValue;
-	}
+  public struct NoDefinedComVisible {
+    public int SomeValue;
+  }
 
-	[ComVisible (true)]
-	public class ComVisibleRefType {
-		public int SomeValue;
-	}
+  [ComVisible (true)]
+  public class ComVisibleRefType {
+    public int SomeValue;
+  }
 
-	/** Fail */
-	[ComVisible (true)]
-	public struct ComVisibleBad {
-		internal int SomeValue;
-	}
+  /** Fail */
+  [ComVisible (true)]
+  public struct ComVisibleBad {
+    internal int SomeValue;
+  }
 
-	[TestFixture]
-	public class AvoidNonPublicFieldsInComVisibleValueTypesTest : TypeRuleTestFixture<AvoidNonPublicFieldsInComVisibleValueTypesRule> {
+  [TestFixture]
+  public class AvoidNonPublicFieldsInComVisibleValueTypesTest : TypeRuleTestFixture<AvoidNonPublicFieldsInComVisibleValueTypesRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// Reference type.
-			AssertRuleDoesNotApply<ComVisibleRefType> ();
+    [Test]
+    public void DoesNotApply ()
+    {
+      // Reference type.
+      AssertRuleDoesNotApply<ComVisibleRefType> ();
 
-			// Type without ComVisible.
-			AssertRuleDoesNotApply<NoDefinedComVisible> ();
+      // Type without ComVisible.
+      AssertRuleDoesNotApply<NoDefinedComVisible> ();
 
-			// Type with no fields.
-			AssertRuleDoesNotApply<ComVisibleTypeNoFields> ();
+      // Type with no fields.
+      AssertRuleDoesNotApply<ComVisibleTypeNoFields> ();
 
-			// Type with ComVisible = false.
-			AssertRuleDoesNotApply<NonComVisibleType> ();
-		}
+      // Type with ComVisible = false.
+      AssertRuleDoesNotApply<NonComVisibleType> ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			// Type with explicit ComVisible and only public fields.
-			AssertRuleSuccess<ComVisibleGood> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      // Type with explicit ComVisible and only public fields.
+      AssertRuleSuccess<ComVisibleGood> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			// Type with explicit ComVisible and an internal field.
-			AssertRuleFailure<ComVisibleBad> (1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      // Type with explicit ComVisible and an internal field.
+      AssertRuleFailure<ComVisibleBad> (1);
+    }
+  }
 }
 

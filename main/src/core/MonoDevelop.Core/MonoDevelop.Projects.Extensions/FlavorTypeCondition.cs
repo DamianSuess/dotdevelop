@@ -28,19 +28,19 @@ using System.Linq;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	public class FlavorTypeCondition: ItemTypeCondition
-	{
-		Project project;
+  public class FlavorTypeCondition: ItemTypeCondition
+  {
+    Project project;
 
-		public FlavorTypeCondition (Project project)
-		{
-			this.project = project;
-		}
+    public FlavorTypeCondition (Project project)
+    {
+      this.project = project;
+    }
 
-		protected override System.Collections.Generic.IEnumerable<Type> GetObjectTypes ()
-		{
-			return project.GetFlavors ().Select (e => e.GetType ());
-		}
-	}
+    protected override System.Collections.Generic.IEnumerable<Type> GetObjectTypes ()
+    {
+      return project.GetFlavors ().Select (e => e.GetType ());
+    }
+  }
 }
 

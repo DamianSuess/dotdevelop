@@ -27,10 +27,10 @@ using System;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	public interface ISearchResultCallback
-	{
-		void ReportResult (SearchResult result);
+  public interface ISearchResultCallback
+  {
+    void ReportResult (SearchResult result);
 
-	}
+  }
 }
 

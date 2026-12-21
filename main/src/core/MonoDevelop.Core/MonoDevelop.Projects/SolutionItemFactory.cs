@@ -28,9 +28,9 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	public abstract class SolutionItemFactory
-	{
-		public abstract Task<SolutionItem> CreateItem (string fileName, string typeGuid);
-	}
+  public abstract class SolutionItemFactory
+  {
+    public abstract Task<SolutionItem> CreateItem (string fileName, string typeGuid);
+  }
 }
 

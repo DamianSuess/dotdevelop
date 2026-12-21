@@ -31,99 +31,99 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class PasswordEntryBackend : ViewBackend<NSView, IPasswordEntryEventSink>, IPasswordEntryBackend
-	{
-		public PasswordEntryBackend ()
-		{
-		}
+  public class PasswordEntryBackend : ViewBackend<NSView, IPasswordEntryEventSink>, IPasswordEntryBackend
+  {
+    public PasswordEntryBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			var view = new CustomSecureTextField (EventSink, ApplicationContext);
-			ViewObject = new CustomAlignedContainer (EventSink, ApplicationContext, (NSView)view) { DrawsBackground = false };
-		}
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      var view = new CustomSecureTextField (EventSink, ApplicationContext);
+      ViewObject = new CustomAlignedContainer (EventSink, ApplicationContext, (NSView)view) { DrawsBackground = false };
+    }
 
-		protected override void OnSizeToFit ()
-		{
-			Container.SizeToFit ();
-		}
+    protected override void OnSizeToFit ()
+    {
+      Container.SizeToFit ();
+    }
 
-		CustomAlignedContainer Container {
-			get { return (CustomAlignedContainer)base.Widget; }
-		}
+    CustomAlignedContainer Container {
+      get { return (CustomAlignedContainer)base.Widget; }
+    }
 
-		public new NSSecureTextField Widget {
-			get { return (NSSecureTextField)Container.Child; }
-		}
+    public new NSSecureTextField Widget {
+      get { return (NSSecureTextField)Container.Child; }
+    }
 
-		protected override Size GetNaturalSize ()
-		{
-			var s = base.GetNaturalSize ();
-			return new Size (EventSink.GetDefaultNaturalSize ().Width, s.Height);
-		}
+    protected override Size GetNaturalSize ()
+    {
+      var s = base.GetNaturalSize ();
+      return new Size (EventSink.GetDefaultNaturalSize ().Width, s.Height);
+    }
 
-		public string Password {
-			get {
-				return Widget.StringValue;
-			}
-			set {
-				Widget.StringValue = value ?? string.Empty;
-			}
-		}
+    public string Password {
+      get {
+        return Widget.StringValue;
+      }
+      set {
+        Widget.StringValue = value ?? string.Empty;
+      }
+    }
 
-		public System.Security.SecureString SecurePassword {
-			get {
-				return null;
-			}
-		}
+    public System.Security.SecureString SecurePassword {
+      get {
+        return null;
+      }
+    }
 
-		public string PlaceholderText {
-			get {
-				return ((NSTextFieldCell)Widget.Cell).PlaceholderString;
-			}
-			set {
-				((NSTextFieldCell)Widget.Cell).PlaceholderString = value ?? string.Empty;
-			}
-		}
+    public string PlaceholderText {
+      get {
+        return ((NSTextFieldCell)Widget.Cell).PlaceholderString;
+      }
+      set {
+        ((NSTextFieldCell)Widget.Cell).PlaceholderString = value ?? string.Empty;
+      }
+    }
 
-		public override Drawing.Color BackgroundColor {
-			get {
-				return Widget.BackgroundColor.ToXwtColor ();
-			}
-			set {
-				Widget.BackgroundColor = value.ToNSColor ();
-				Widget.Cell.DrawsBackground = true;
-				Widget.Cell.BackgroundColor = value.ToNSColor ();
-			}
-		}
-	}
+    public override Drawing.Color BackgroundColor {
+      get {
+        return Widget.BackgroundColor.ToXwtColor ();
+      }
+      set {
+        Widget.BackgroundColor = value.ToNSColor ();
+        Widget.Cell.DrawsBackground = true;
+        Widget.Cell.BackgroundColor = value.ToNSColor ();
+      }
+    }
+  }
 
-	class CustomSecureTextField : NSSecureTextField, IViewObject
-	{
-		IPasswordEntryEventSink eventSink;
-		ApplicationContext context;
+  class CustomSecureTextField : NSSecureTextField, IViewObject
+  {
+    IPasswordEntryEventSink eventSink;
+    ApplicationContext context;
 
-		public CustomSecureTextField (IPasswordEntryEventSink eventSink, ApplicationContext context)
-		{
-			this.context = context;
-			this.eventSink = eventSink;
-			Activated += (sender, e) => context.InvokeUserCode (eventSink.OnActivated);
-		}
+    public CustomSecureTextField (IPasswordEntryEventSink eventSink, ApplicationContext context)
+    {
+      this.context = context;
+      this.eventSink = eventSink;
+      Activated += (sender, e) => context.InvokeUserCode (eventSink.OnActivated);
+    }
 
-		public NSView View {
-			get {
-				return this;
-			}
-		}
+    public NSView View {
+      get {
+        return this;
+      }
+    }
 
-		public ViewBackend Backend { get; set; }
+    public ViewBackend Backend { get; set; }
 
-		public override void DidChange (NSNotification notification)
-		{
-			base.DidChange (notification);
-			context.InvokeUserCode (eventSink.OnChanged);
-		}
-	}
+    public override void DidChange (NSNotification notification)
+    {
+      base.DidChange (notification);
+      context.InvokeUserCode (eventSink.OnChanged);
+    }
+  }
 }
 

@@ -16,14 +16,14 @@
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
     using System;
-	using System.Text;
-	using System.Collections;
+  using System.Text;
+  using System.Collections;
     using System.Collections.Generic;
     using System.Globalization;
         
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexParser
-	{
+  {
         internal RegexNode _stack;
         internal RegexNode _group;
         internal RegexNode _alternation;
@@ -344,12 +344,12 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     case '+':
                     case '?':
                         if (Unit() == null)
-						throw MakeException("");
+            throw MakeException("");
                         MoveLeft();
                         break;
 
                     default:
-					throw MakeException("");
+          throw MakeException("");
                 }
 
                 ScanBlank();
@@ -419,7 +419,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     }
 
                     if (min > max)
-						throw MakeException("");
+            throw MakeException("");
 
                     AddConcatenate(lazy, min, max);
                 }
@@ -432,7 +432,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
             ;
 
             if (!EmptyStack())
-				throw MakeException("");
+        throw MakeException("");
 
             AddGroup();
 
@@ -517,7 +517,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                         case 'd':
                             if (!scanOnly) {
                                 if (inRange)
-								throw MakeException("");
+                throw MakeException("");
                                 cc.AddDigit(UseOptionE(), ch == 'D', _pattern);
                             }
                             continue;
@@ -526,7 +526,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                         case 's':
                             if (!scanOnly) {
                                 if (inRange)
-								throw MakeException("");
+                throw MakeException("");
                                 cc.AddSpace(UseOptionE(), ch == 'S');
                             }
                             continue;
@@ -798,7 +798,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                         // alternation construct (?(...) | )
                  
                         int parenPos = Textpos();
-                        if (CharsRight() > 0)   	
+                        if (CharsRight() > 0)     
                         {
                             ch = RightChar();
     

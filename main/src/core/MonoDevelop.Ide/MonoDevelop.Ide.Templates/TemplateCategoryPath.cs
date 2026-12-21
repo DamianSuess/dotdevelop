@@ -28,30 +28,30 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class TemplateCategoryPath
-	{
-		string categoryPath = string.Empty;
-		string[] parts;
+  class TemplateCategoryPath
+  {
+    string categoryPath = string.Empty;
+    string[] parts;
 
-		public TemplateCategoryPath (string categoryPath)
-		{
-			if (!string.IsNullOrEmpty (categoryPath)) {
-				this.categoryPath = categoryPath;
-			}
-		}
+    public TemplateCategoryPath (string categoryPath)
+    {
+      if (!string.IsNullOrEmpty (categoryPath)) {
+        this.categoryPath = categoryPath;
+      }
+    }
 
-		public IEnumerable<string> GetParts ()
-		{
-			if (parts == null) {
-				parts = categoryPath.Split ('/');
-			}
-			return parts;
-		}
+    public IEnumerable<string> GetParts ()
+    {
+      if (parts == null) {
+        parts = categoryPath.Split ('/');
+      }
+      return parts;
+    }
 
-		public override string ToString ()
-		{
-			return categoryPath;
-		}
-	}
+    public override string ToString ()
+    {
+      return categoryPath;
+    }
+  }
 }
 

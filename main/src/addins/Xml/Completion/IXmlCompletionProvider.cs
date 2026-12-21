@@ -34,17 +34,17 @@ using MonoDevelop.Xml.Editor;
 
 namespace MonoDevelop.Xml.Completion
 {
-	public interface IXmlCompletionProvider
-	{
-		Task<CompletionDataList> GetElementCompletionData (CancellationToken token);
-		Task<CompletionDataList> GetElementCompletionData (string namespacePrefix, CancellationToken token);
-		
-		Task<CompletionDataList> GetChildElementCompletionData (XmlElementPath path, CancellationToken token);
-		Task<CompletionDataList> GetAttributeCompletionData (XmlElementPath path, CancellationToken token);
-		Task<CompletionDataList> GetAttributeValueCompletionData (XmlElementPath path, string name, CancellationToken token);
-		
-		Task<CompletionDataList> GetChildElementCompletionData (string tagName, CancellationToken token);
-		Task<CompletionDataList> GetAttributeCompletionData (string tagName, CancellationToken token);
-		Task<CompletionDataList> GetAttributeValueCompletionData (string tagName, string name, CancellationToken token);
-	}
+  public interface IXmlCompletionProvider
+  {
+    Task<CompletionDataList> GetElementCompletionData (CancellationToken token);
+    Task<CompletionDataList> GetElementCompletionData (string namespacePrefix, CancellationToken token);
+    
+    Task<CompletionDataList> GetChildElementCompletionData (XmlElementPath path, CancellationToken token);
+    Task<CompletionDataList> GetAttributeCompletionData (XmlElementPath path, CancellationToken token);
+    Task<CompletionDataList> GetAttributeValueCompletionData (XmlElementPath path, string name, CancellationToken token);
+    
+    Task<CompletionDataList> GetChildElementCompletionData (string tagName, CancellationToken token);
+    Task<CompletionDataList> GetAttributeCompletionData (string tagName, CancellationToken token);
+    Task<CompletionDataList> GetAttributeValueCompletionData (string tagName, string name, CancellationToken token);
+  }
 }

@@ -31,112 +31,112 @@ using MonoDevelop.Ide.Editor;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture()]
-	class VirtualSpacesTests : TextEditorTestBase
-	{
+  [TestFixture()]
+  class VirtualSpacesTests : TextEditorTestBase
+  {
 
-		/// <summary>
-		/// Bug 615196 - Pasting a chunk of text into the virtual whitespace fracks everything up
-		/// </summary>
-		[Test()]
-		public void TestBug615196 ()
-		{
-			TextEditorData data = new Mono.TextEditor.TextEditorData ();
-			data.IndentationTracker = null;
-			data.Options.IndentStyle = IndentStyle.Auto;
-			data.Document.Text = "\n\nHello World\n";
-			data.Caret.Offset = 1; // 2nd.Line
-			data.Caret.AllowCaretBehindLineEnd = true;
-			data.Caret.Column = DocumentLocation.MinColumn + 4;
-			Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
-			clipboard.Text = "Test";
-			
-			ClipboardActions.Paste (data);
-			
-			Assert.AreEqual ("\n    Test\nHello World\n", data.Document.Text);
-		}
-		
-		/// <summary>
-		/// Bug 613770 - Backspace inconsistently deletes entire lines when using "virtual spaces"
-		/// </summary>
-		[Test()]
-		public void TestBug613770 ()
-		{
-			TextEditorData data = new Mono.TextEditor.TextEditorData ();
-			data.IndentationTracker = null;
-			data.Options.IndentStyle = IndentStyle.Auto;
-			data.Document.Text = "\n\n\n";
-			data.Caret.Offset = 1; // 2nd.Line
-			data.Caret.AllowCaretBehindLineEnd = true;
-			data.Caret.Column = DocumentLocation.MinColumn + 4;
-			DeleteActions.Backspace (data);
-			
-			Assert.AreEqual ("\n   \n\n", data.Document.Text);
-		}
-		
-		[Test()]
-		public void TestReturnKeyBehavior ()
-		{
-			TextEditorData data = new Mono.TextEditor.TextEditorData ();
-			data.IndentationTracker = null;
-			data.Options.IndentStyle = IndentStyle.Auto;
-			data.Document.Text = "\n\n\n";
-			data.Caret.Offset = 1; // 2nd.Line
-			data.Caret.AllowCaretBehindLineEnd = true;
-			data.Caret.Column = DocumentLocation.MinColumn + 4;
-			MiscActions.InsertNewLine (data);
-			
-			Assert.AreEqual ("\n    \n    \n\n", data.Document.Text);
-		}
-		
-		/// <summary>
-		/// Bug 615624 - Pressing DOWN after RETURN moves cursor to beginning of blank lines instead of to the indent
-		/// </summary>
-		[Test()]
-		public void TestBug615624 ()
-		{
-			TextEditorData data = new Mono.TextEditor.TextEditorData ();
-			data.Options.IndentStyle = IndentStyle.Auto;
-			data.Document.Text = "\n \n\n";
-			data.Caret.AllowCaretBehindLineEnd = true;
-			data.Caret.Offset = 2; // 2nd.Line
-			Assert.AreEqual (DocumentLocation.MinColumn + 1, data.Caret.Column);
-			TextDocument.RemoveTrailingWhitespaces (data, data.Document.GetLine (2));
-			Assert.AreEqual ("\n\n\n", data.Document.Text);
-			Assert.AreEqual (DocumentLocation.MinColumn + 1, data.Caret.Column);
-		}
+    /// <summary>
+    /// Bug 615196 - Pasting a chunk of text into the virtual whitespace fracks everything up
+    /// </summary>
+    [Test()]
+    public void TestBug615196 ()
+    {
+      TextEditorData data = new Mono.TextEditor.TextEditorData ();
+      data.IndentationTracker = null;
+      data.Options.IndentStyle = IndentStyle.Auto;
+      data.Document.Text = "\n\nHello World\n";
+      data.Caret.Offset = 1; // 2nd.Line
+      data.Caret.AllowCaretBehindLineEnd = true;
+      data.Caret.Column = DocumentLocation.MinColumn + 4;
+      Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
+      clipboard.Text = "Test";
+      
+      ClipboardActions.Paste (data);
+      
+      Assert.AreEqual ("\n    Test\nHello World\n", data.Document.Text);
+    }
+    
+    /// <summary>
+    /// Bug 613770 - Backspace inconsistently deletes entire lines when using "virtual spaces"
+    /// </summary>
+    [Test()]
+    public void TestBug613770 ()
+    {
+      TextEditorData data = new Mono.TextEditor.TextEditorData ();
+      data.IndentationTracker = null;
+      data.Options.IndentStyle = IndentStyle.Auto;
+      data.Document.Text = "\n\n\n";
+      data.Caret.Offset = 1; // 2nd.Line
+      data.Caret.AllowCaretBehindLineEnd = true;
+      data.Caret.Column = DocumentLocation.MinColumn + 4;
+      DeleteActions.Backspace (data);
+      
+      Assert.AreEqual ("\n   \n\n", data.Document.Text);
+    }
+    
+    [Test()]
+    public void TestReturnKeyBehavior ()
+    {
+      TextEditorData data = new Mono.TextEditor.TextEditorData ();
+      data.IndentationTracker = null;
+      data.Options.IndentStyle = IndentStyle.Auto;
+      data.Document.Text = "\n\n\n";
+      data.Caret.Offset = 1; // 2nd.Line
+      data.Caret.AllowCaretBehindLineEnd = true;
+      data.Caret.Column = DocumentLocation.MinColumn + 4;
+      MiscActions.InsertNewLine (data);
+      
+      Assert.AreEqual ("\n    \n    \n\n", data.Document.Text);
+    }
+    
+    /// <summary>
+    /// Bug 615624 - Pressing DOWN after RETURN moves cursor to beginning of blank lines instead of to the indent
+    /// </summary>
+    [Test()]
+    public void TestBug615624 ()
+    {
+      TextEditorData data = new Mono.TextEditor.TextEditorData ();
+      data.Options.IndentStyle = IndentStyle.Auto;
+      data.Document.Text = "\n \n\n";
+      data.Caret.AllowCaretBehindLineEnd = true;
+      data.Caret.Offset = 2; // 2nd.Line
+      Assert.AreEqual (DocumentLocation.MinColumn + 1, data.Caret.Column);
+      TextDocument.RemoveTrailingWhitespaces (data, data.Document.GetLine (2));
+      Assert.AreEqual ("\n\n\n", data.Document.Text);
+      Assert.AreEqual (DocumentLocation.MinColumn + 1, data.Caret.Column);
+    }
 
-		[Test()]
-		public void TestCaretRightBehavior ()
-		{
-			TextEditorData data = new Mono.TextEditor.TextEditorData ();
-			data.Options.IndentStyle = IndentStyle.Auto;
-			data.Document.Text = "\n\n\n";
-			data.Caret.AllowCaretBehindLineEnd = true;
+    [Test()]
+    public void TestCaretRightBehavior ()
+    {
+      TextEditorData data = new Mono.TextEditor.TextEditorData ();
+      data.Options.IndentStyle = IndentStyle.Auto;
+      data.Document.Text = "\n\n\n";
+      data.Caret.AllowCaretBehindLineEnd = true;
 
-			CaretMoveActions.Right (data);
-			Assert.AreEqual (2, data.Caret.Column);
-			CaretMoveActions.Right (data);
-			Assert.AreEqual (3, data.Caret.Column);
-			Assert.AreEqual ("\n\n\n", data.Document.Text);
-		}
+      CaretMoveActions.Right (data);
+      Assert.AreEqual (2, data.Caret.Column);
+      CaretMoveActions.Right (data);
+      Assert.AreEqual (3, data.Caret.Column);
+      Assert.AreEqual ("\n\n\n", data.Document.Text);
+    }
 
-		[Test()]
-		public void TestCaretLeftBehavior ()
-		{
-			TextEditorData data = new Mono.TextEditor.TextEditorData ();
-			data.Options.IndentStyle = IndentStyle.Auto;
-			data.Document.Text = "\n\n\n";
-			data.Caret.AllowCaretBehindLineEnd = true;
-			data.Caret.Column = 4;
+    [Test()]
+    public void TestCaretLeftBehavior ()
+    {
+      TextEditorData data = new Mono.TextEditor.TextEditorData ();
+      data.Options.IndentStyle = IndentStyle.Auto;
+      data.Document.Text = "\n\n\n";
+      data.Caret.AllowCaretBehindLineEnd = true;
+      data.Caret.Column = 4;
 
-			CaretMoveActions.Left (data);
-			Assert.AreEqual (3, data.Caret.Column);
-			CaretMoveActions.Left (data);
-			Assert.AreEqual (2, data.Caret.Column);
-			Assert.AreEqual ("\n\n\n", data.Document.Text);
-		}
-		
-	}
+      CaretMoveActions.Left (data);
+      Assert.AreEqual (3, data.Caret.Column);
+      CaretMoveActions.Left (data);
+      Assert.AreEqual (2, data.Caret.Column);
+      Assert.AreEqual ("\n\n\n", data.Document.Text);
+    }
+    
+  }
 }
 

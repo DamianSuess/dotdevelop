@@ -34,88 +34,88 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.FileSystem
 {
-	internal class DefaultFileSystemExtension: FileSystemExtension
-	{
-		public override bool CanHandlePath (FilePath path, bool isDirectory)
-		{
-			return true;
-		}
-		
-		public override void CopyFile (FilePath source, FilePath dest, bool overwrite)
-		{
-			File.Copy (source, dest, overwrite);
-		}
-		
-		public override void RenameFile (FilePath file, string newName)
-		{
-			File.Move (file, Path.Combine (file.ParentDirectory, newName));
-		}
-		
-		public override void MoveFile (FilePath source, FilePath dest)
-		{
-			File.Move (source, dest);
-		}
-		
-		public override void DeleteFile (FilePath file)
-		{
-			File.Delete (file);
-		}
-		
-		public override void CreateDirectory (FilePath path)
-		{
-			Directory.CreateDirectory (path);
-		}
-		
-		public override void CopyDirectory (FilePath sourcePath, FilePath destPath)
-		{
-			CopyDirectory (sourcePath, destPath, "");
-		}
-		
-		void CopyDirectory (FilePath src, FilePath dest, FilePath subdir)
-		{
-			string destDir = Path.Combine (dest, subdir);
-	
-			if (!Directory.Exists (destDir))
-				FileService.CreateDirectory (destDir);
-	
-			foreach (string file in Directory.GetFiles (src))
-				FileService.CopyFile (file, Path.Combine (destDir, Path.GetFileName (file)));
-	
-			foreach (string dir in Directory.GetDirectories (src))
-				CopyDirectory (dir, dest, Path.Combine (subdir, Path.GetFileName (dir)));
-		}
-		
-		public override void RenameDirectory (FilePath path, string newName)
-		{
-			Directory.Move (path, newName);
-		}
-		
-		public override FilePath ResolveFullPath (FilePath path)
-		{
-			return Path.GetFullPath (path);
-		}
-		
-		public override void MoveDirectory (FilePath source, FilePath dest)
-		{
-			FileService.SystemDirectoryRename (source, dest);
-		}
-		
-		public override void DeleteDirectory (FilePath path)
-		{
-			Directory.Delete (path, true);
-		}
-		
-		public override void RequestFileEdit (FilePath file)
-		{
-		}
+  internal class DefaultFileSystemExtension: FileSystemExtension
+  {
+    public override bool CanHandlePath (FilePath path, bool isDirectory)
+    {
+      return true;
+    }
+    
+    public override void CopyFile (FilePath source, FilePath dest, bool overwrite)
+    {
+      File.Copy (source, dest, overwrite);
+    }
+    
+    public override void RenameFile (FilePath file, string newName)
+    {
+      File.Move (file, Path.Combine (file.ParentDirectory, newName));
+    }
+    
+    public override void MoveFile (FilePath source, FilePath dest)
+    {
+      File.Move (source, dest);
+    }
+    
+    public override void DeleteFile (FilePath file)
+    {
+      File.Delete (file);
+    }
+    
+    public override void CreateDirectory (FilePath path)
+    {
+      Directory.CreateDirectory (path);
+    }
+    
+    public override void CopyDirectory (FilePath sourcePath, FilePath destPath)
+    {
+      CopyDirectory (sourcePath, destPath, "");
+    }
+    
+    void CopyDirectory (FilePath src, FilePath dest, FilePath subdir)
+    {
+      string destDir = Path.Combine (dest, subdir);
+  
+      if (!Directory.Exists (destDir))
+        FileService.CreateDirectory (destDir);
+  
+      foreach (string file in Directory.GetFiles (src))
+        FileService.CopyFile (file, Path.Combine (destDir, Path.GetFileName (file)));
+  
+      foreach (string dir in Directory.GetDirectories (src))
+        CopyDirectory (dir, dest, Path.Combine (subdir, Path.GetFileName (dir)));
+    }
+    
+    public override void RenameDirectory (FilePath path, string newName)
+    {
+      Directory.Move (path, newName);
+    }
+    
+    public override FilePath ResolveFullPath (FilePath path)
+    {
+      return Path.GetFullPath (path);
+    }
+    
+    public override void MoveDirectory (FilePath source, FilePath dest)
+    {
+      FileService.SystemDirectoryRename (source, dest);
+    }
+    
+    public override void DeleteDirectory (FilePath path)
+    {
+      Directory.Delete (path, true);
+    }
+    
+    public override void RequestFileEdit (FilePath file)
+    {
+    }
 
-		public override FileWriteableState GetWriteableState (FilePath file)
-		{
-			return FileWriteableState.Unknown;
-		}
+    public override FileWriteableState GetWriteableState (FilePath file)
+    {
+      return FileWriteableState.Unknown;
+    }
 
-		public override void NotifyFilesChanged (IEnumerable<FilePath> file)
-		{
-		}
-	}
+    public override void NotifyFilesChanged (IEnumerable<FilePath> file)
+    {
+    }
+  }
 }

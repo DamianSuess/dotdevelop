@@ -32,173 +32,173 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	[BackendType (typeof(IPopoverBackend))]
-	public class Popover : XwtComponent
-	{
-		public enum Position {
-			Top,
-			Bottom,
-			/*Left,
-				Right*/
-		}
+  [BackendType (typeof(IPopoverBackend))]
+  public class Popover : XwtComponent
+  {
+    public enum Position {
+      Top,
+      Bottom,
+      /*Left,
+        Right*/
+    }
 
-		WidgetSpacing padding;
-		Widget content;
-		bool shown;
-		Accessible accessible;
+    WidgetSpacing padding;
+    Widget content;
+    bool shown;
+    Accessible accessible;
 
-		EventHandler closedEvent;
+    EventHandler closedEvent;
 
-		static Popover ()
-		{
-			MapEvent (PopoverEvent.Closed, typeof(Popover), "OnClosed");
-		}
+    static Popover ()
+    {
+      MapEvent (PopoverEvent.Closed, typeof(Popover), "OnClosed");
+    }
 
-		protected class PopoverBackendHost: BackendHost<Popover,IPopoverBackend>, IPopoverEventSink
-		{
-			protected override void OnBackendCreated ()
-			{
-				base.OnBackendCreated ();
-				Backend.Initialize (this);
-			}
+    protected class PopoverBackendHost: BackendHost<Popover,IPopoverBackend>, IPopoverEventSink
+    {
+      protected override void OnBackendCreated ()
+      {
+        base.OnBackendCreated ();
+        Backend.Initialize (this);
+      }
 
-			public void OnClosed ()
-			{
-				((Popover)Parent).OnClosed ();
-			}
-		}
-		
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new PopoverBackendHost ();
-		}
-		
-		IPopoverBackend Backend {
-			get { return ((PopoverBackendHost) BackendHost).Backend; } 
-		}
+      public void OnClosed ()
+      {
+        ((Popover)Parent).OnClosed ();
+      }
+    }
+    
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new PopoverBackendHost ();
+    }
+    
+    IPopoverBackend Backend {
+      get { return ((PopoverBackendHost) BackendHost).Backend; } 
+    }
 
-		public Popover ()
-		{
-		}
+    public Popover ()
+    {
+    }
 
-		public Popover (Widget content)
-		{
-			VerifyConstructorCall (this);
-			Content = content;
-		}
+    public Popover (Widget content)
+    {
+      VerifyConstructorCall (this);
+      Content = content;
+    }
 
-		public Accessible Accessible {
-			get {
-				if (accessible == null) {
-					accessible = new Accessible (this);
-				}
-				return accessible;
-			}
-		}
+    public Accessible Accessible {
+      get {
+        if (accessible == null) {
+          accessible = new Accessible (this);
+        }
+        return accessible;
+      }
+    }
 
-		public Widget Content {
-			get { return content; }
-			set {
-				if (shown)
-					throw new InvalidOperationException ("The content widget can't be changed while the popover is visible");
-				content = value;
-			}
-		}
+    public Widget Content {
+      get { return content; }
+      set {
+        if (shown)
+          throw new InvalidOperationException ("The content widget can't be changed while the popover is visible");
+        content = value;
+      }
+    }
 
-		public WidgetSpacing Padding {
-			get { return padding; }
-			set {
-				padding = value;
-				UpdatePadding ();
-			}
-		}
+    public WidgetSpacing Padding {
+      get { return padding; }
+      set {
+        padding = value;
+        UpdatePadding ();
+      }
+    }
 
-		public double PaddingLeft {
-			get { return padding.Left; }
-			set {
-				padding.Left = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingLeft {
+      get { return padding.Left; }
+      set {
+        padding.Left = value;
+        UpdatePadding (); 
+      }
+    }
 
-		public double PaddingRight {
-			get { return padding.Right; }
-			set {
-				padding.Right = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingRight {
+      get { return padding.Right; }
+      set {
+        padding.Right = value;
+        UpdatePadding (); 
+      }
+    }
 
-		public double PaddingTop {
-			get { return padding.Top; }
-			set {
-				padding.Top = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingTop {
+      get { return padding.Top; }
+      set {
+        padding.Top = value;
+        UpdatePadding (); 
+      }
+    }
 
-		public double PaddingBottom {
-			get { return padding.Bottom; }
-			set {
-				padding.Bottom = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingBottom {
+      get { return padding.Bottom; }
+      set {
+        padding.Bottom = value;
+        UpdatePadding (); 
+      }
+    }
 
-		public Color BackgroundColor {
-			get { return Backend.BackgroundColor; }
-			set { Backend.BackgroundColor = value; }
-		}
+    public Color BackgroundColor {
+      get { return Backend.BackgroundColor; }
+      set { Backend.BackgroundColor = value; }
+    }
 
-		void UpdatePadding ()
-		{
-		}
+    void UpdatePadding ()
+    {
+    }
 
-		public void Show (Position arrowPosition, Widget referenceWidget)
-		{
-			Show (arrowPosition, referenceWidget, Xwt.Rectangle.Zero);
-		}
+    public void Show (Position arrowPosition, Widget referenceWidget)
+    {
+      Show (arrowPosition, referenceWidget, Xwt.Rectangle.Zero);
+    }
 
-		public void Show (Position arrowPosition, Widget referenceWidget, Xwt.Rectangle positionRect)
-		{
-			if (content == null)
-				throw new InvalidOperationException ("A child widget source must be set before running the Popover");
-			Backend.Show (arrowPosition, referenceWidget, positionRect, content);
-			shown = true;
-		}
+    public void Show (Position arrowPosition, Widget referenceWidget, Xwt.Rectangle positionRect)
+    {
+      if (content == null)
+        throw new InvalidOperationException ("A child widget source must be set before running the Popover");
+      Backend.Show (arrowPosition, referenceWidget, positionRect, content);
+      shown = true;
+    }
 
-		public void Hide ()
-		{
-			Backend.Hide ();
-		}
-		
-		protected override void Dispose (bool disposing)
-		{
-			base.Dispose (disposing);
-			
-			// Don't dispose the backend if this object is being finalized
-			// The backend has to handle the finalizing on its own
-			if (disposing && BackendHost.BackendCreated)
-				Backend.Dispose ();
-		}
+    public void Hide ()
+    {
+      Backend.Hide ();
+    }
+    
+    protected override void Dispose (bool disposing)
+    {
+      base.Dispose (disposing);
+      
+      // Don't dispose the backend if this object is being finalized
+      // The backend has to handle the finalizing on its own
+      if (disposing && BackendHost.BackendCreated)
+        Backend.Dispose ();
+    }
 
-		protected virtual void OnClosed ()
-		{
-			shown = false;
-			if (closedEvent != null)
-				closedEvent (this, EventArgs.Empty);
-		}
-		
-		public event EventHandler Closed {
-			add {
-				BackendHost.OnBeforeEventAdd (PopoverEvent.Closed, closedEvent);
-				closedEvent += value;
-			}
-			remove {
-				closedEvent -= value;
-				BackendHost.OnAfterEventRemove (PopoverEvent.Closed, closedEvent);
-			}
-		}
-	}
+    protected virtual void OnClosed ()
+    {
+      shown = false;
+      if (closedEvent != null)
+        closedEvent (this, EventArgs.Empty);
+    }
+    
+    public event EventHandler Closed {
+      add {
+        BackendHost.OnBeforeEventAdd (PopoverEvent.Closed, closedEvent);
+        closedEvent += value;
+      }
+      remove {
+        closedEvent -= value;
+        BackendHost.OnAfterEventRemove (PopoverEvent.Closed, closedEvent);
+      }
+    }
+  }
 }
 

@@ -25,105 +25,105 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Resolver
 {
-	[TestFixture]
-	public class LocalTypeInferenceTests : ResolverTestBase
-	{
-		[Test]
-		public void TypeInferenceTest()
-		{
-			string program = @"class TestClass {
+  [TestFixture]
+  public class LocalTypeInferenceTests : ResolverTestBase
+  {
+    [Test]
+    public void TypeInferenceTest()
+    {
+      string program = @"class TestClass {
 	static void Test() {
 		var a = 3;
 		$a$.ToString();
 	}
 }
 ";
-			var lrr = Resolve<LocalResolveResult>(program);
-			Assert.AreEqual("System.Int32", lrr.Type.FullName);
-		}
-		
-		[Test]
-		public void TypeInferenceCycleTest()
-		{
-			string program = @"class TestClass {
+      var lrr = Resolve<LocalResolveResult>(program);
+      Assert.AreEqual("System.Int32", lrr.Type.FullName);
+    }
+    
+    [Test]
+    public void TypeInferenceCycleTest()
+    {
+      string program = @"class TestClass {
 	static void Test() {
 		var a = a;
 		$a$.ToString();
 	}
 }
 ";
-			var lrr = Resolve<LocalResolveResult>(program);
-			Assert.AreSame(SpecialType.UnknownType, lrr.Type);
-		}
-		
-		[Test]
-		public void InvalidAnonymousTypeDeclaration()
-		{
-			// see SD-1393
-			string program = @"using System;
+      var lrr = Resolve<LocalResolveResult>(program);
+      Assert.AreSame(SpecialType.UnknownType, lrr.Type);
+    }
+    
+    [Test]
+    public void InvalidAnonymousTypeDeclaration()
+    {
+      // see SD-1393
+      string program = @"using System;
 class TestClass {
 	static void Main() {
 		var contact = {id = 54321};
 		$contact$.ToString();
 	} }";
-			var lrr = Resolve<LocalResolveResult>(program);
-			Assert.AreEqual(SpecialType.UnknownType, lrr.Type);
-		}
-		
-		[Test]
-		public void Foreach_InferFromArrayType()
-		{
-			string program = @"using System;
+      var lrr = Resolve<LocalResolveResult>(program);
+      Assert.AreEqual(SpecialType.UnknownType, lrr.Type);
+    }
+    
+    [Test]
+    public void Foreach_InferFromArrayType()
+    {
+      string program = @"using System;
 class TestClass {
 	static void Method(int[] arr) {
 		foreach ($var$ x in arr) {}
 	} }";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
-		}
-		
-		[Test]
-		public void Foreach_InferFromDynamic()
-		{
-			string program = @"using System;
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
+    }
+    
+    [Test]
+    public void Foreach_InferFromDynamic()
+    {
+      string program = @"using System;
 class TestClass {
 	static void Method(dynamic c) {
 		foreach ($var$ x in c) {}
 	} }";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual(TypeKind.Dynamic, rr.Type.Kind);
-		}
-		
-		[Test]
-		public void Foreach_InferFromListOfInt()
-		{
-			string program = @"using System;
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual(TypeKind.Dynamic, rr.Type.Kind);
+    }
+    
+    [Test]
+    public void Foreach_InferFromListOfInt()
+    {
+      string program = @"using System;
 using System.Collections.Generic;
 class TestClass {
 	static void Method(List<int> c) {
 		foreach ($var$ x in c) {}
 	} }";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
-		}
-		
-		[Test]
-		public void Foreach_InferFromICollectionOfInt()
-		{
-			string program = @"using System;
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
+    }
+    
+    [Test]
+    public void Foreach_InferFromICollectionOfInt()
+    {
+      string program = @"using System;
 using System.Collections.Generic;
 class TestClass {
 	static void Method(ICollection<int> c) {
 		foreach ($var$ x in c) {}
 	} }";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
-		}
-		
-		[Test]
-		public void Foreach_InferFromCustomCollection_WithoutIEnumerable()
-		{
-			string program = @"using System;
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
+    }
+    
+    [Test]
+    public void Foreach_InferFromCustomCollection_WithoutIEnumerable()
+    {
+      string program = @"using System;
 using System.Collections.Generic;
 class TestClass {
 	static void Method(CustomCollection c) {
@@ -138,14 +138,14 @@ class CustomCollection {
 	}
 }
 ";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.String", rr.Type.ReflectionName);
-		}
-		
-		[Test]
-		public void Foreach_InferFromCustomCollection_WithIEnumerableAndPublicGetEnumerator()
-		{
-			string program = @"using System;
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.String", rr.Type.ReflectionName);
+    }
+    
+    [Test]
+    public void Foreach_InferFromCustomCollection_WithIEnumerableAndPublicGetEnumerator()
+    {
+      string program = @"using System;
 using System.Collections.Generic;
 class TestClass {
 	static void Method(CustomCollection c) {
@@ -160,14 +160,14 @@ class CustomCollection : IEnumerable<int> {
 	}
 }
 ";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.String", rr.Type.ReflectionName);
-		}
-		
-		[Test]
-		public void Foreach_InferFromCustomCollection_WithIEnumerableAndInternalGetEnumerator()
-		{
-			string program = @"using System;
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.String", rr.Type.ReflectionName);
+    }
+    
+    [Test]
+    public void Foreach_InferFromCustomCollection_WithIEnumerableAndInternalGetEnumerator()
+    {
+      string program = @"using System;
 using System.Collections.Generic;
 class TestClass {
 	static void Method(CustomCollection c) {
@@ -182,14 +182,14 @@ class CustomCollection : IEnumerable<int> {
 	}
 }
 ";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
-		}
-		
-		[Test]
-		public void Foreach_InferFromCustomCollection_WithIEnumerableAndGetEnumeratorExtensionMethod()
-		{
-			string program = @"using System;
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
+    }
+    
+    [Test]
+    public void Foreach_InferFromCustomCollection_WithIEnumerableAndGetEnumeratorExtensionMethod()
+    {
+      string program = @"using System;
 using System.Collections.Generic;
 class TestClass {
 	static void Method(CustomCollection c) {
@@ -207,8 +207,8 @@ static class ExtMethods {
 		throw new NotImplementedException();
 	}
 }";
-			var rr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
-		}
-	}
+      var rr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.Int32", rr.Type.ReflectionName);
+    }
+  }
 }

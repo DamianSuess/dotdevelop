@@ -38,99 +38,99 @@ using Foundation;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	public class D152AccessibilityPanel : OptionsPanel
-	{
-		D152AccessibilityPanelWidget widget;
+  public class D152AccessibilityPanel : OptionsPanel
+  {
+    D152AccessibilityPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new D152AccessibilityPanelWidget ();
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new D152AccessibilityPanelWidget ();
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.Save ();
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      widget.Save ();
+    }
+  }
 
-	class D152AccessibilityPanelWidget : VBox
-	{
-		bool originalSetting;
-		CheckButton enabled;
+  class D152AccessibilityPanelWidget : VBox
+  {
+    bool originalSetting;
+    CheckButton enabled;
 
-		HSeparator separatorRestart;
-		Table tableRestart;
-		Button btnRestart;
-		ImageView imageRestart;
-		Label labelRestart;
+    HSeparator separatorRestart;
+    Table tableRestart;
+    Button btnRestart;
+    ImageView imageRestart;
+    Label labelRestart;
 
-		static string EnabledKey = "com.monodevelop.AccessibilityEnabled";
+    static string EnabledKey = "com.monodevelop.AccessibilityEnabled";
 
-		public D152AccessibilityPanelWidget () : base (false, 6)
-		{
-			NSUserDefaults defaults = NSUserDefaults.StandardUserDefaults;
+    public D152AccessibilityPanelWidget () : base (false, 6)
+    {
+      NSUserDefaults defaults = NSUserDefaults.StandardUserDefaults;
 
-			enabled = new CheckButton (GettextCatalog.GetString ("Enable Accessibility"));
-			enabled.Active = originalSetting = defaults.BoolForKey (EnabledKey);
-			enabled.Visible = true;
+      enabled = new CheckButton (GettextCatalog.GetString ("Enable Accessibility"));
+      enabled.Active = originalSetting = defaults.BoolForKey (EnabledKey);
+      enabled.Visible = true;
 
-			enabled.Toggled += ShowQuitOption;
-			PackStart (enabled, false, false, 0);
+      enabled.Toggled += ShowQuitOption;
+      PackStart (enabled, false, false, 0);
 
-			separatorRestart = new HSeparator ();
-			PackStart (this.separatorRestart, false, false, 0);
+      separatorRestart = new HSeparator ();
+      PackStart (this.separatorRestart, false, false, 0);
 
-			tableRestart = new Table (2, 3, false);
-			tableRestart.RowSpacing = 6;
-			tableRestart.ColumnSpacing = 6;
+      tableRestart = new Table (2, 3, false);
+      tableRestart.RowSpacing = 6;
+      tableRestart.ColumnSpacing = 6;
 
-			btnRestart = new Button ();
-			btnRestart.CanFocus = true;
-			btnRestart.UseUnderline = true;
-			btnRestart.Clicked += RestartClicked;
+      btnRestart = new Button ();
+      btnRestart.CanFocus = true;
+      btnRestart.UseUnderline = true;
+      btnRestart.Clicked += RestartClicked;
 
-			tableRestart.Attach (btnRestart, 1, 2, 1, 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+      tableRestart.Attach (btnRestart, 1, 2, 1, 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
 
-			imageRestart = new global::MonoDevelop.Components.ImageView ();
-			imageRestart.IconId = "md-information";
-			imageRestart.IconSize = ((global::Gtk.IconSize)(1));
+      imageRestart = new global::MonoDevelop.Components.ImageView ();
+      imageRestart.IconId = "md-information";
+      imageRestart.IconSize = ((global::Gtk.IconSize)(1));
 
-			tableRestart.Attach (imageRestart, 0, 1, 0, 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
-			labelRestart = new global::Gtk.Label ();
-			tableRestart.Attach (labelRestart, 1, 3, 0, 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+      tableRestart.Attach (imageRestart, 0, 1, 0, 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+      labelRestart = new global::Gtk.Label ();
+      tableRestart.Attach (labelRestart, 1, 3, 0, 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
 
-			PackStart (tableRestart, false, false, 0);
+      PackStart (tableRestart, false, false, 0);
 
-			labelRestart.LabelProp = GettextCatalog.GetString ("These preferences will take effect next time you start {0}", BrandingService.ApplicationName);
-			btnRestart.Label = GettextCatalog.GetString ("Restart {0}", BrandingService.ApplicationName);
+      labelRestart.LabelProp = GettextCatalog.GetString ("These preferences will take effect next time you start {0}", BrandingService.ApplicationName);
+      btnRestart.Label = GettextCatalog.GetString ("Restart {0}", BrandingService.ApplicationName);
 
-			Visible = true;
-		}
+      Visible = true;
+    }
 
-		public void Save ()
-		{
-			NSUserDefaults defaults = NSUserDefaults.StandardUserDefaults;
-			defaults.SetBool (enabled.Active, EnabledKey);
-			defaults.Synchronize ();
-		}
+    public void Save ()
+    {
+      NSUserDefaults defaults = NSUserDefaults.StandardUserDefaults;
+      defaults.SetBool (enabled.Active, EnabledKey);
+      defaults.Synchronize ();
+    }
 
-		void ShowQuitOption (object sender, EventArgs args)
-		{
-			if (enabled.Active != originalSetting) {
-				tableRestart.ShowAll ();
-				separatorRestart.Show ();
-			} else {
-				tableRestart.Hide ();
-				separatorRestart.Hide ();
-			}
-		}
+    void ShowQuitOption (object sender, EventArgs args)
+    {
+      if (enabled.Active != originalSetting) {
+        tableRestart.ShowAll ();
+        separatorRestart.Show ();
+      } else {
+        tableRestart.Hide ();
+        separatorRestart.Hide ();
+      }
+    }
 
-		void RestartClicked (object sender, System.EventArgs e)
-		{
-			Save ();
-			IdeApp.Restart (true).Ignore ();
-		}
-	}
+    void RestartClicked (object sender, System.EventArgs e)
+    {
+      Save ();
+      IdeApp.Restart (true).Ignore ();
+    }
+  }
 }
 
 #endif

@@ -31,83 +31,83 @@ using System.Xml;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	public interface IStreamProvider
-	{
-		string Name { get; }
-		Stream Open ();
-	}
+  public interface IStreamProvider
+  {
+    string Name { get; }
+    Stream Open ();
+  }
 
-	class ResourceStreamProvider : IStreamProvider
-	{
-		Assembly assembly;
-		string manifestResourceName;
+  class ResourceStreamProvider : IStreamProvider
+  {
+    Assembly assembly;
+    string manifestResourceName;
 
-		public string Name {
-			get {
-				return manifestResourceName;
-			}
-		}
+    public string Name {
+      get {
+        return manifestResourceName;
+      }
+    }
 
-		public Assembly Assembly {
-			get {
-				return assembly;
-			}
-		}
+    public Assembly Assembly {
+      get {
+        return assembly;
+      }
+    }
 
-		public ResourceStreamProvider (Assembly assembly, string manifestResourceName)
-		{
-			this.assembly = assembly;
-			this.manifestResourceName = manifestResourceName;
-		}
+    public ResourceStreamProvider (Assembly assembly, string manifestResourceName)
+    {
+      this.assembly = assembly;
+      this.manifestResourceName = manifestResourceName;
+    }
 
-		public Stream Open ()
-		{
-			return assembly.GetManifestResourceStream (this.Name);
-		}
-	}
+    public Stream Open ()
+    {
+      return assembly.GetManifestResourceStream (this.Name);
+    }
+  }
 
-	class UrlStreamProvider : IStreamProvider
-	{
-		string  url;
-		
-		public string Name {
-			get {
-				return url;
-			}
-		}
-		
-		public UrlStreamProvider (string url)
-		{
-			this.url = url;
-		}
-		
-		public Stream Open ()
-		{
-			return File.OpenRead (url);
-		}
-	}
+  class UrlStreamProvider : IStreamProvider
+  {
+    string  url;
+    
+    public string Name {
+      get {
+        return url;
+      }
+    }
+    
+    public UrlStreamProvider (string url)
+    {
+      this.url = url;
+    }
+    
+    public Stream Open ()
+    {
+      return File.OpenRead (url);
+    }
+  }
 
-	class MemoryStreamProvider : IStreamProvider
-	{
-		byte [] data;
-		string name;
+  class MemoryStreamProvider : IStreamProvider
+  {
+    byte [] data;
+    string name;
 
-		public string Name {
-			get {
-				return name;
-			}
-		}
+    public string Name {
+      get {
+        return name;
+      }
+    }
 
-		public MemoryStreamProvider (byte [] data, string name)
-		{
-			this.data = data;
-			this.name = name;
-		}
+    public MemoryStreamProvider (byte [] data, string name)
+    {
+      this.data = data;
+      this.name = name;
+    }
 
-		public Stream Open ()
-		{
-			return new MemoryStream (data);
-		}
-	}
+    public Stream Open ()
+    {
+      return new MemoryStream (data);
+    }
+  }
 
 }

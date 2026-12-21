@@ -37,43 +37,43 @@ using NuGet.ProjectModel;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class MonoDevelopDependencyGraphRestoreUtility
-	{
-		/// <summary>
-		/// Ten PackageReference projects is about when it starts to take the same time to run the
-		/// GenerateRestoreGraphFile MSBuild target ten times, using the MSBuild host, as it does to use the
-		/// MSBuildUtility to run MSBuild out of process. The assumption is that if there are a lot of projects
-		/// then a complicated dependency graph is likely (such as with OrchardCore) and it is faster to use
-		/// MSBuildUtility to get the package dependency graph for the entire solution instead of for each project
-		/// with the MSBuild host.
-		/// </summary>
-		static readonly int MaxSupportedProjectsForMSBuildHost = 10;
+  static class MonoDevelopDependencyGraphRestoreUtility
+  {
+    /// <summary>
+    /// Ten PackageReference projects is about when it starts to take the same time to run the
+    /// GenerateRestoreGraphFile MSBuild target ten times, using the MSBuild host, as it does to use the
+    /// MSBuildUtility to run MSBuild out of process. The assumption is that if there are a lot of projects
+    /// then a complicated dependency graph is likely (such as with OrchardCore) and it is faster to use
+    /// MSBuildUtility to get the package dependency graph for the entire solution instead of for each project
+    /// with the MSBuild host.
+    /// </summary>
+    static readonly int MaxSupportedProjectsForMSBuildHost = 10;
 
-		public static Task<DependencyGraphSpec> GetSolutionRestoreSpec (
-			IMonoDevelopSolutionManager solutionManager,
-			IEnumerable<BuildIntegratedNuGetProject> projects,
-			DependencyGraphCacheContext context,
-			CancellationToken cancellationToken)
-		{
-			if (projects.Count () > MaxSupportedProjectsForMSBuildHost) {
-				return MSBuildUtility.GetSolutionRestoreSpec (solutionManager.Solution, projects, solutionManager.Configuration, context.Logger, cancellationToken);
-			}
+    public static Task<DependencyGraphSpec> GetSolutionRestoreSpec (
+      IMonoDevelopSolutionManager solutionManager,
+      IEnumerable<BuildIntegratedNuGetProject> projects,
+      DependencyGraphCacheContext context,
+      CancellationToken cancellationToken)
+    {
+      if (projects.Count () > MaxSupportedProjectsForMSBuildHost) {
+        return MSBuildUtility.GetSolutionRestoreSpec (solutionManager.Solution, projects, solutionManager.Configuration, context.Logger, cancellationToken);
+      }
 
-			return DependencyGraphRestoreUtility.GetSolutionRestoreSpec (solutionManager, context);
-		}
+      return DependencyGraphRestoreUtility.GetSolutionRestoreSpec (solutionManager, context);
+    }
 
-		public static async Task<DependencyGraphSpec> GetSolutionRestoreSpec (
-			IMonoDevelopSolutionManager solutionManager,
-			BuildIntegratedNuGetProject project,
-			DependencyGraphCacheContext context,
-			CancellationToken cancellationToken)
-		{
-			// NuGet when restoring a single project will request the DependencyGraphSpec from every project in the
-			// solution so we obtain this up front so it can be cached and avoid getting the package spec
-			// individually for each project. To do this we need all the BuildIntegratedNuGetProjects in the solution.
-			var projects = await solutionManager.GetNuGetProjectsAsync ();
-			var buildIntegratedProjects = projects.OfType<BuildIntegratedNuGetProject> ().ToList ();
-			return await GetSolutionRestoreSpec (solutionManager, buildIntegratedProjects, context, cancellationToken);
-		}
-	}
+    public static async Task<DependencyGraphSpec> GetSolutionRestoreSpec (
+      IMonoDevelopSolutionManager solutionManager,
+      BuildIntegratedNuGetProject project,
+      DependencyGraphCacheContext context,
+      CancellationToken cancellationToken)
+    {
+      // NuGet when restoring a single project will request the DependencyGraphSpec from every project in the
+      // solution so we obtain this up front so it can be cached and avoid getting the package spec
+      // individually for each project. To do this we need all the BuildIntegratedNuGetProjects in the solution.
+      var projects = await solutionManager.GetNuGetProjectsAsync ();
+      var buildIntegratedProjects = projects.OfType<BuildIntegratedNuGetProject> ().ToList ();
+      return await GetSolutionRestoreSpec (solutionManager, buildIntegratedProjects, context, cancellationToken);
+    }
+  }
 }

@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantNameQualifierIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"using System;
+  [TestFixture]
+  public class RedundantNameQualifierIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -46,10 +46,10 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantNameQualifierIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantNameQualifierIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -57,12 +57,12 @@ class Foo
 		Console.WriteLine ();
 	}
 }");
-		}
-		
-		[Test]
-		public void TestInspectorCase2 ()
-		{
-			var input = @"using System.Text;
+    }
+    
+    [Test]
+    public void TestInspectorCase2 ()
+    {
+      var input = @"using System.Text;
 class Foo
 {
 	void Bar (System.Text.StringBuilder b)
@@ -70,27 +70,27 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantNameQualifierIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"using System.Text;
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantNameQualifierIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"using System.Text;
 class Foo
 {
 	void Bar (StringBuilder b)
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void UsingAlias()
-		{
-			var input = @"using IEnumerable = System.Collections.IEnumerable;";
+    }
+    
+    [Test]
+    public void UsingAlias()
+    {
+      var input = @"using IEnumerable = System.Collections.IEnumerable;";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantNameQualifierIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantNameQualifierIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
         [Test]
         public void TestDisable()
@@ -110,5 +110,5 @@ class Foo
             var issues = GetIssues(new RedundantNameQualifierIssue(), input, out context);
             Assert.AreEqual(0, issues.Count);
         }
-	}
+  }
 }

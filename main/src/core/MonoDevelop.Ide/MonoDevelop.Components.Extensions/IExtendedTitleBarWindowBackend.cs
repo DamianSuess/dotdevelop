@@ -29,38 +29,38 @@ using Xwt.GtkBackend;
 
 namespace MonoDevelop.Components.Extensions
 {
-	public interface IExtendedTitleBarWindowBackend: IWindowBackend
-	{
-		void SetHeaderContent (IWidgetBackend backend);
-	}
+  public interface IExtendedTitleBarWindowBackend: IWindowBackend
+  {
+    void SetHeaderContent (IWidgetBackend backend);
+  }
 
-	class GtkExtendedTitleBarWindowBackend: ThemedGtkWindowBackend, IExtendedTitleBarWindowBackend
-	{
-		HeaderBox toolbar;
+  class GtkExtendedTitleBarWindowBackend: ThemedGtkWindowBackend, IExtendedTitleBarWindowBackend
+  {
+    HeaderBox toolbar;
 
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			toolbar = new HeaderBox ();
-			toolbar.GradientBackground = true;
-			toolbar.SetMargins (0, 1, 0, 0);
-			MainBox.PackStart (toolbar, false, false, 0);
-			((Gtk.Box.BoxChild)MainBox [toolbar]).Position = 0;
-		}
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      toolbar = new HeaderBox ();
+      toolbar.GradientBackground = true;
+      toolbar.SetMargins (0, 1, 0, 0);
+      MainBox.PackStart (toolbar, false, false, 0);
+      ((Gtk.Box.BoxChild)MainBox [toolbar]).Position = 0;
+    }
 
-		public void SetHeaderContent (IWidgetBackend backend)
-		{
-			if (toolbar.Child != null) {
-				WidgetBackend.RemoveChildPlacement (toolbar.Child);
-				toolbar.Remove (toolbar.Child);
-			}
-			if (backend != null) {
-				toolbar.Child = WidgetBackend.GetWidgetWithPlacement (backend);
-				toolbar.Show ();
-			} else {
-				toolbar.Hide ();
-			}
-		}
-	}
+    public void SetHeaderContent (IWidgetBackend backend)
+    {
+      if (toolbar.Child != null) {
+        WidgetBackend.RemoveChildPlacement (toolbar.Child);
+        toolbar.Remove (toolbar.Child);
+      }
+      if (backend != null) {
+        toolbar.Child = WidgetBackend.GetWidgetWithPlacement (backend);
+        toolbar.Show ();
+      } else {
+        toolbar.Hide ();
+      }
+    }
+  }
 }
 

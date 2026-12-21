@@ -33,69 +33,69 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("Use of NotNullAttribute in non-nullable type is redundant.",
-//		Description = "Detects unnecessary usages of the NotNullAttribute.",
-//		Category = IssueCategories.RedundanciesInDeclarations,
-//		Severity = Severity.Warning)]
-	public class RedundantNotNullAttributeInNonNullableTypeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+//  [IssueDescription("Use of NotNullAttribute in non-nullable type is redundant.",
+//    Description = "Detects unnecessary usages of the NotNullAttribute.",
+//    Category = IssueCategories.RedundanciesInDeclarations,
+//    Severity = Severity.Warning)]
+  public class RedundantNotNullAttributeInNonNullableTypeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantNotNullAttributeInNonNullableTypeIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base(context)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantNotNullAttributeInNonNullableTypeIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base(context)
+      {
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// This is just here to prevent the visitor from unnecessarily visiting the children.
-			}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // This is just here to prevent the visitor from unnecessarily visiting the children.
+      }
 
-			public override void VisitAttribute(Attribute attribute)
-			{
-				var attributeType = ctx.Resolve(attribute).Type;
-				if (attributeType.FullName == AnnotationNames.NotNullAttribute) {
-					if (IsAttributeRedundant(attribute)) {
-						AddIssue(new CodeIssue(attribute,
-							ctx.TranslateString("NotNullAttribute is not needed for non-nullable types"),
-							ctx.TranslateString("Remove redundant NotNullAttribute"),
-							script => script.RemoveAttribute(attribute)));
-					}
-				}
-			}
+      public override void VisitAttribute(Attribute attribute)
+      {
+        var attributeType = ctx.Resolve(attribute).Type;
+        if (attributeType.FullName == AnnotationNames.NotNullAttribute) {
+          if (IsAttributeRedundant(attribute)) {
+            AddIssue(new CodeIssue(attribute,
+              ctx.TranslateString("NotNullAttribute is not needed for non-nullable types"),
+              ctx.TranslateString("Remove redundant NotNullAttribute"),
+              script => script.RemoveAttribute(attribute)));
+          }
+        }
+      }
 
-			bool IsAttributeRedundant(Attribute attribute)
-			{
-				var section = attribute.GetParent<AttributeSection>();
-				var targetDeclaration = section.Parent;
+      bool IsAttributeRedundant(Attribute attribute)
+      {
+        var section = attribute.GetParent<AttributeSection>();
+        var targetDeclaration = section.Parent;
 
-				if (targetDeclaration is FixedFieldDeclaration) {
-					//Fixed fields are never null
-					return true;
-				}
+        if (targetDeclaration is FixedFieldDeclaration) {
+          //Fixed fields are never null
+          return true;
+        }
 
-				var fieldDeclaration = targetDeclaration as FieldDeclaration;
-				if (fieldDeclaration != null) {
-					return fieldDeclaration.Variables.All(variable => NullableType.IsNonNullableValueType(ctx.Resolve(variable).Type));
-				}
+        var fieldDeclaration = targetDeclaration as FieldDeclaration;
+        if (fieldDeclaration != null) {
+          return fieldDeclaration.Variables.All(variable => NullableType.IsNonNullableValueType(ctx.Resolve(variable).Type));
+        }
 
-				var resolveResult = ctx.Resolve(targetDeclaration);
-				var memberResolveResult = resolveResult as MemberResolveResult;
-				if (memberResolveResult != null) {
-					return NullableType.IsNonNullableValueType(memberResolveResult.Member.ReturnType);
-				}
-				var localResolveResult = resolveResult as LocalResolveResult;
-				if (localResolveResult != null) {
-					return NullableType.IsNonNullableValueType(localResolveResult.Type);
-				}
+        var resolveResult = ctx.Resolve(targetDeclaration);
+        var memberResolveResult = resolveResult as MemberResolveResult;
+        if (memberResolveResult != null) {
+          return NullableType.IsNonNullableValueType(memberResolveResult.Member.ReturnType);
+        }
+        var localResolveResult = resolveResult as LocalResolveResult;
+        if (localResolveResult != null) {
+          return NullableType.IsNonNullableValueType(localResolveResult.Type);
+        }
 
-				return false;
-			}
-		}
-	}
+        return false;
+      }
+    }
+  }
 }
 

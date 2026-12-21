@@ -36,166 +36,166 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class ReinstallNuGetPackageActionTests
-	{
-		TestableReinstallNuGetPackageAction action;
-		FakeSolutionManager solutionManager;
-		FakeDotNetProject project;
-		FakeNuGetProject nugetProject;
-		List<SourceRepository> primaryRepositories;
-		IPackageManagementEvents packageManagementEvents;
-		FakeFileRemover fileRemover;
-		FakeNuGetPackageManager uninstallPackageManager;
-		FakeNuGetPackageManager installPackageManager;
+  [TestFixture]
+  public class ReinstallNuGetPackageActionTests
+  {
+    TestableReinstallNuGetPackageAction action;
+    FakeSolutionManager solutionManager;
+    FakeDotNetProject project;
+    FakeNuGetProject nugetProject;
+    List<SourceRepository> primaryRepositories;
+    IPackageManagementEvents packageManagementEvents;
+    FakeFileRemover fileRemover;
+    FakeNuGetPackageManager uninstallPackageManager;
+    FakeNuGetPackageManager installPackageManager;
 
-		void CreateAction (
-			string packageId = "Test",
-			string version = "2.1")
-		{
-			project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
-			solutionManager = new FakeSolutionManager ();
-			nugetProject = new FakeNuGetProject (project);
-			solutionManager.NuGetProjects[project] = nugetProject;
+    void CreateAction (
+      string packageId = "Test",
+      string version = "2.1")
+    {
+      project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
+      solutionManager = new FakeSolutionManager ();
+      nugetProject = new FakeNuGetProject (project);
+      solutionManager.NuGetProjects[project] = nugetProject;
 
-			var repositoryProvider = solutionManager.SourceRepositoryProvider;
-			var source = new PackageSource ("http://test.com");
-			repositoryProvider.AddRepository (source);
-			primaryRepositories = repositoryProvider.Repositories;
+      var repositoryProvider = solutionManager.SourceRepositoryProvider;
+      var source = new PackageSource ("http://test.com");
+      repositoryProvider.AddRepository (source);
+      primaryRepositories = repositoryProvider.Repositories;
 
-			action = new TestableReinstallNuGetPackageAction (
-				project,
-				solutionManager);
+      action = new TestableReinstallNuGetPackageAction (
+        project,
+        solutionManager);
 
-			packageManagementEvents = action.PackageManagementEvents;
-			fileRemover = action.FileRemover;
+      packageManagementEvents = action.PackageManagementEvents;
+      fileRemover = action.FileRemover;
 
-			action.PackageId = packageId;
-			action.Version = new NuGetVersion (version);
+      action.PackageId = packageId;
+      action.Version = new NuGetVersion (version);
 
-			uninstallPackageManager = action.UninstallAction.PackageManager;
-			installPackageManager = action.InstallAction.PackageManager;
-		}
+      uninstallPackageManager = action.UninstallAction.PackageManager;
+      installPackageManager = action.InstallAction.PackageManager;
+    }
 
-		void AddInstallPackageIntoProjectAction (string packageId, string version)
-		{
-			var projectAction = new FakeNuGetProjectAction (packageId, version, NuGetProjectActionType.Install);
-			action.InstallAction.PackageManager.InstallActions.Add (projectAction);
-		}
+    void AddInstallPackageIntoProjectAction (string packageId, string version)
+    {
+      var projectAction = new FakeNuGetProjectAction (packageId, version, NuGetProjectActionType.Install);
+      action.InstallAction.PackageManager.InstallActions.Add (projectAction);
+    }
 
-		void AddUninstallPackageIntoProjectAction (string packageId, string version)
-		{
-			var projectAction = new FakeNuGetProjectAction (packageId, version, NuGetProjectActionType.Uninstall);
-			action.UninstallAction.PackageManager.UninstallActions.Add (projectAction);
-		}
+    void AddUninstallPackageIntoProjectAction (string packageId, string version)
+    {
+      var projectAction = new FakeNuGetProjectAction (packageId, version, NuGetProjectActionType.Uninstall);
+      action.UninstallAction.PackageManager.UninstallActions.Add (projectAction);
+    }
 
-		[Test]
-		public void Execute_PackageExists_PackageIsForcefullyUninstalled ()
-		{
-			CreateAction ("MyPackage", "1.2.3.4");
-			AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
+    [Test]
+    public void Execute_PackageExists_PackageIsForcefullyUninstalled ()
+    {
+      CreateAction ("MyPackage", "1.2.3.4");
+      AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
 
-			action.Execute ();
+      action.Execute ();
 
-			var executedAction = uninstallPackageManager.ExecutedActions.Single ();
-			Assert.AreEqual ("MyPackage", executedAction.PackageIdentity.Id);
-			Assert.AreEqual ("1.2.3.4", executedAction.PackageIdentity.Version.ToString ());
-			Assert.AreEqual ("MyPackage", action.UninstallAction.PackageId);
-			Assert.IsTrue (action.UninstallAction.ForceRemove);
-		}
+      var executedAction = uninstallPackageManager.ExecutedActions.Single ();
+      Assert.AreEqual ("MyPackage", executedAction.PackageIdentity.Id);
+      Assert.AreEqual ("1.2.3.4", executedAction.PackageIdentity.Version.ToString ());
+      Assert.AreEqual ("MyPackage", action.UninstallAction.PackageId);
+      Assert.IsTrue (action.UninstallAction.ForceRemove);
+    }
 
-		[Test]
-		public void Execute_PackageExists_PackageIsInstalled ()
-		{
-			CreateAction ("MyPackage", "1.2.3.4");
-			AddInstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
+    [Test]
+    public void Execute_PackageExists_PackageIsInstalled ()
+    {
+      CreateAction ("MyPackage", "1.2.3.4");
+      AddInstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
 
-			action.Execute ();
+      action.Execute ();
 
-			var executedAction = installPackageManager.ExecutedActions.Single ();
-			Assert.AreEqual ("MyPackage", executedAction.PackageIdentity.Id);
-			Assert.AreEqual ("1.2.3.4", executedAction.PackageIdentity.Version.ToString ());
-			Assert.AreEqual ("MyPackage", action.InstallAction.PackageId);
-			Assert.AreEqual ("1.2.3.4", action.InstallAction.Version.ToString ());
-			Assert.IsFalse (action.InstallAction.LicensesMustBeAccepted);
-			Assert.IsFalse (action.InstallAction.PreserveLocalCopyReferences);
-			Assert.AreEqual (primaryRepositories, installPackageManager.PreviewInstallPrimarySources);
-		}
+      var executedAction = installPackageManager.ExecutedActions.Single ();
+      Assert.AreEqual ("MyPackage", executedAction.PackageIdentity.Id);
+      Assert.AreEqual ("1.2.3.4", executedAction.PackageIdentity.Version.ToString ());
+      Assert.AreEqual ("MyPackage", action.InstallAction.PackageId);
+      Assert.AreEqual ("1.2.3.4", action.InstallAction.Version.ToString ());
+      Assert.IsFalse (action.InstallAction.LicensesMustBeAccepted);
+      Assert.IsFalse (action.InstallAction.PreserveLocalCopyReferences);
+      Assert.AreEqual (primaryRepositories, installPackageManager.PreviewInstallPrimarySources);
+    }
 
-		[Test]
-		public void Execute_ReferenceHasLocalCopyFalseWhenUninstalled_ReferenceHasLocalCopyFalseAfterBeingReinstalled ()
-		{
-			CreateAction ("MyPackage", "1.2.3.4");
-			AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
-			AddInstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
-			var firstReferenceBeingAdded = ProjectReference.CreateCustomReference (ReferenceType.Assembly, "NewAssembly");
-			var secondReferenceBeingAdded = ProjectReference.CreateCustomReference (ReferenceType.Assembly, "NUnit.Framework");
-			uninstallPackageManager.BeforeExecuteAction = () => {
-				var referenceBeingRemoved = ProjectReference.CreateCustomReference (ReferenceType.Assembly, "NUnit.Framework");
-				referenceBeingRemoved.LocalCopy = false;
-				packageManagementEvents.OnReferenceRemoving (referenceBeingRemoved);
-			};
-			bool installActionMaintainsLocalCopyReferences = false;
-			installPackageManager.BeforeExecuteAction = () => {
-				installActionMaintainsLocalCopyReferences = action.InstallAction.PreserveLocalCopyReferences;
-				packageManagementEvents.OnReferenceAdding (firstReferenceBeingAdded);
-				packageManagementEvents.OnReferenceAdding (secondReferenceBeingAdded);
-			};
+    [Test]
+    public void Execute_ReferenceHasLocalCopyFalseWhenUninstalled_ReferenceHasLocalCopyFalseAfterBeingReinstalled ()
+    {
+      CreateAction ("MyPackage", "1.2.3.4");
+      AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
+      AddInstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
+      var firstReferenceBeingAdded = ProjectReference.CreateCustomReference (ReferenceType.Assembly, "NewAssembly");
+      var secondReferenceBeingAdded = ProjectReference.CreateCustomReference (ReferenceType.Assembly, "NUnit.Framework");
+      uninstallPackageManager.BeforeExecuteAction = () => {
+        var referenceBeingRemoved = ProjectReference.CreateCustomReference (ReferenceType.Assembly, "NUnit.Framework");
+        referenceBeingRemoved.LocalCopy = false;
+        packageManagementEvents.OnReferenceRemoving (referenceBeingRemoved);
+      };
+      bool installActionMaintainsLocalCopyReferences = false;
+      installPackageManager.BeforeExecuteAction = () => {
+        installActionMaintainsLocalCopyReferences = action.InstallAction.PreserveLocalCopyReferences;
+        packageManagementEvents.OnReferenceAdding (firstReferenceBeingAdded);
+        packageManagementEvents.OnReferenceAdding (secondReferenceBeingAdded);
+      };
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.IsTrue (firstReferenceBeingAdded.LocalCopy);
-			Assert.IsFalse (secondReferenceBeingAdded.LocalCopy);
-			Assert.IsFalse (installActionMaintainsLocalCopyReferences, "Should be false since the reinstall action will maintain the local copies");
-		}
+      Assert.IsTrue (firstReferenceBeingAdded.LocalCopy);
+      Assert.IsFalse (secondReferenceBeingAdded.LocalCopy);
+      Assert.IsFalse (installActionMaintainsLocalCopyReferences, "Should be false since the reinstall action will maintain the local copies");
+    }
 
-		[Test]
-		public void Execute_PackagesConfigFileDeletedDuringUninstall_FileServicePackagesConfigFileDeletionIsCancelled ()
-		{
-			CreateAction ("MyPackage", "1.2.3.4");
-			AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
-			string expectedFileName = @"d:\projects\MyProject\packages.config".ToNativePath ();
-			bool? fileRemovedResult = null;
-			uninstallPackageManager.BeforeExecuteAction = () => {
-				fileRemovedResult = packageManagementEvents.OnFileRemoving (expectedFileName);
-			};
+    [Test]
+    public void Execute_PackagesConfigFileDeletedDuringUninstall_FileServicePackagesConfigFileDeletionIsCancelled ()
+    {
+      CreateAction ("MyPackage", "1.2.3.4");
+      AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
+      string expectedFileName = @"d:\projects\MyProject\packages.config".ToNativePath ();
+      bool? fileRemovedResult = null;
+      uninstallPackageManager.BeforeExecuteAction = () => {
+        fileRemovedResult = packageManagementEvents.OnFileRemoving (expectedFileName);
+      };
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (expectedFileName, fileRemover.FileRemoved);
-			Assert.IsFalse (fileRemovedResult.Value);
-		}
+      Assert.AreEqual (expectedFileName, fileRemover.FileRemoved);
+      Assert.IsFalse (fileRemovedResult.Value);
+    }
 
-		[Test]
-		public void Execute_ScriptFileDeletedDuringUninstall_FileDeletionIsNotCancelled ()
-		{
-			CreateAction ("MyPackage", "1.2.3.4");
-			AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
-			string fileName = @"d:\projects\MyProject\scripts\myscript.js".ToNativePath ();
-			bool? fileRemovedResult = null;
-			uninstallPackageManager.BeforeExecuteAction = () => {
-				fileRemovedResult = packageManagementEvents.OnFileRemoving (fileName);
-			};
+    [Test]
+    public void Execute_ScriptFileDeletedDuringUninstall_FileDeletionIsNotCancelled ()
+    {
+      CreateAction ("MyPackage", "1.2.3.4");
+      AddUninstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
+      string fileName = @"d:\projects\MyProject\scripts\myscript.js".ToNativePath ();
+      bool? fileRemovedResult = null;
+      uninstallPackageManager.BeforeExecuteAction = () => {
+        fileRemovedResult = packageManagementEvents.OnFileRemoving (fileName);
+      };
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.IsTrue (fileRemovedResult.Value);
-			Assert.IsNull (fileRemover.FileRemoved);
-		}
+      Assert.IsTrue (fileRemovedResult.Value);
+      Assert.IsNull (fileRemover.FileRemoved);
+    }
 
-		[Test]
-		public void Execute_PackageExists_PackageIsInstalledWithoutReOpeningReadmeFile ()
-		{
-			CreateAction ("MyPackage", "1.2.3.4");
-			AddInstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
+    [Test]
+    public void Execute_PackageExists_PackageIsInstalledWithoutReOpeningReadmeFile ()
+    {
+      CreateAction ("MyPackage", "1.2.3.4");
+      AddInstallPackageIntoProjectAction ("MyPackage", "1.2.3.4");
 
-			action.Execute ();
+      action.Execute ();
 
-			var executedAction = installPackageManager.ExecutedActions.Single ();
-			Assert.AreEqual ("MyPackage", executedAction.PackageIdentity.Id);
-			Assert.AreEqual ("MyPackage", action.InstallAction.PackageId);
-			Assert.IsFalse (action.InstallAction.OpenReadmeFile);
-		}
-	}
+      var executedAction = installPackageManager.ExecutedActions.Single ();
+      Assert.AreEqual ("MyPackage", executedAction.PackageIdentity.Id);
+      Assert.AreEqual ("MyPackage", action.InstallAction.PackageId);
+      Assert.IsFalse (action.InstallAction.OpenReadmeFile);
+    }
+  }
 }
 

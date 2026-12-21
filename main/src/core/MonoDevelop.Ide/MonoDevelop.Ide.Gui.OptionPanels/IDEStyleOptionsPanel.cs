@@ -41,188 +41,188 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	class IDEStyleOptionsPanel : OptionsPanel
-	{
-		IDEStyleOptionsPanelWidget widget;
+  class IDEStyleOptionsPanel : OptionsPanel
+  {
+    IDEStyleOptionsPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new IDEStyleOptionsPanelWidget ();
-		}
-		
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
-	
-	partial class IDEStyleOptionsPanelWidget : Gtk.Bin
-	{
-		string currentTheme;
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new IDEStyleOptionsPanelWidget ();
+    }
+    
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
+  
+  partial class IDEStyleOptionsPanelWidget : Gtk.Bin
+  {
+    string currentTheme;
 
-		static Lazy<Dictionary<string, string>> themes = new Lazy<Dictionary<string, string>> (() => {
-			var searchDirs = new List<string> ();
+    static Lazy<Dictionary<string, string>> themes = new Lazy<Dictionary<string, string>> (() => {
+      var searchDirs = new List<string> ();
 
-			string prefix = Environment.GetEnvironmentVariable ("MONO_INSTALL_PREFIX");
-			FilePath homeDir = Environment.GetFolderPath (Environment.SpecialFolder.Personal);
+      string prefix = Environment.GetEnvironmentVariable ("MONO_INSTALL_PREFIX");
+      FilePath homeDir = Environment.GetFolderPath (Environment.SpecialFolder.Personal);
 
-			searchDirs.Add (homeDir.Combine (".themes"));
-			searchDirs.Add (Gtk.Rc.ThemeDir);
-			if (!string.IsNullOrEmpty (prefix))
-				searchDirs.Add (new FilePath (prefix).Combine ("share").Combine ("themes"));
-			
-			var themes = FindThemes (searchDirs);
-			return themes;
-		});
+      searchDirs.Add (homeDir.Combine (".themes"));
+      searchDirs.Add (Gtk.Rc.ThemeDir);
+      if (!string.IsNullOrEmpty (prefix))
+        searchDirs.Add (new FilePath (prefix).Combine ("share").Combine ("themes"));
+      
+      var themes = FindThemes (searchDirs);
+      return themes;
+    });
 
-		public static IList<string> InstalledThemes {
-			get {
-				return themes.Value.Keys.ToList ();
-			}
-		}
-		
+    public static IList<string> InstalledThemes {
+      get {
+        return themes.Value.Keys.ToList ();
+      }
+    }
+    
 
-		public IDEStyleOptionsPanelWidget ()
-		{
-			this.Build();
-			Load ();
+    public IDEStyleOptionsPanelWidget ()
+    {
+      this.Build();
+      Load ();
 
-			comboTheme.SetCommonAccessibilityAttributes ("IDEStyleOptionsPanel.Theme", labelTheme,
-			                                             GettextCatalog.GetString ("Select the user interface theme"));
+      comboTheme.SetCommonAccessibilityAttributes ("IDEStyleOptionsPanel.Theme", labelTheme,
+                                                   GettextCatalog.GetString ("Select the user interface theme"));
 
-			comboLanguage.SetCommonAccessibilityAttributes ("IDEStyleOptionsPanel.Language", label2,
-			                                                GettextCatalog.GetString ("Select the user interface language"));
+      comboLanguage.SetCommonAccessibilityAttributes ("IDEStyleOptionsPanel.Language", label2,
+                                                      GettextCatalog.GetString ("Select the user interface language"));
 
-			imageRestart.SetCommonAccessibilityAttributes ("IDEStyleOptionsPanel.RestartImage", labelRestart,
-			                                               GettextCatalog.GetString ("A restart is required before these changes take effect"));
-		}
+      imageRestart.SetCommonAccessibilityAttributes ("IDEStyleOptionsPanel.RestartImage", labelRestart,
+                                                     GettextCatalog.GetString ("A restart is required before these changes take effect"));
+    }
 
-		void Load ()
-		{
-			currentTheme = IdeApp.Preferences.UserInterfaceThemeName;
+    void Load ()
+    {
+      currentTheme = IdeApp.Preferences.UserInterfaceThemeName;
 
-			foreach (var localeSet in LocalizationService.CurrentLocaleSet)
-				comboLanguage.AppendText (localeSet.DisplayName);
+      foreach (var localeSet in LocalizationService.CurrentLocaleSet)
+        comboLanguage.AppendText (localeSet.DisplayName);
 
-			int i = LocalizationService.CurrentLocaleSet.FindIndex (ls => ls.Culture == IdeApp.Preferences.UserInterfaceLanguage);
-			if (i == -1) i = 0;
-			comboLanguage.Active = i;
+      int i = LocalizationService.CurrentLocaleSet.FindIndex (ls => ls.Culture == IdeApp.Preferences.UserInterfaceLanguage);
+      if (i == -1) i = 0;
+      comboLanguage.Active = i;
 
-			if (Platform.IsLinux)
-				comboTheme.AppendText (GettextCatalog.GetString ("(Default)"));
+      if (Platform.IsLinux)
+        comboTheme.AppendText (GettextCatalog.GetString ("(Default)"));
 
-			foreach (string t in InstalledThemes)
-				comboTheme.AppendText (t);
+      foreach (string t in InstalledThemes)
+        comboTheme.AppendText (t);
 
-			var sel = themes.Value.Values.IndexOf (IdeApp.Preferences.UserInterfaceThemeName);
-			if (sel == -1)
-				sel = 0;
-			else if (Platform.IsLinux)
-				sel++;
-			
-			comboTheme.Active = sel;
-			comboTheme.Changed += ComboThemeChanged;
-			tableRestart.Visible = separatorRestart.Visible = false;
+      var sel = themes.Value.Values.IndexOf (IdeApp.Preferences.UserInterfaceThemeName);
+      if (sel == -1)
+        sel = 0;
+      else if (Platform.IsLinux)
+        sel++;
+      
+      comboTheme.Active = sel;
+      comboTheme.Changed += ComboThemeChanged;
+      tableRestart.Visible = separatorRestart.Visible = false;
 
-			labelRestart.LabelProp = GettextCatalog.GetString ("These preferences will take effect next time you start {0}", BrandingService.ApplicationName);
-			btnRestart.Label = GettextCatalog.GetString ("Restart {0}", BrandingService.ApplicationName);
+      labelRestart.LabelProp = GettextCatalog.GetString ("These preferences will take effect next time you start {0}", BrandingService.ApplicationName);
+      btnRestart.Label = GettextCatalog.GetString ("Restart {0}", BrandingService.ApplicationName);
 
-			comboLanguage.Changed += (sender, e) => UpdateRestartMessage();
-			comboTheme.Changed += (sender, e) => UpdateRestartMessage ();
-			UpdateRestartMessage ();
-		}
+      comboLanguage.Changed += (sender, e) => UpdateRestartMessage();
+      comboTheme.Changed += (sender, e) => UpdateRestartMessage ();
+      UpdateRestartMessage ();
+    }
 
-		void RestartClicked (object sender, System.EventArgs e)
-		{
-			Store ();
-			IdeApp.Restart (true).Ignore();
-			(Toplevel as Gtk.Dialog)?.Respond (Gtk.ResponseType.Ok);
-		}
+    void RestartClicked (object sender, System.EventArgs e)
+    {
+      Store ();
+      IdeApp.Restart (true).Ignore();
+      (Toplevel as Gtk.Dialog)?.Respond (Gtk.ResponseType.Ok);
+    }
 
-		void UpdateRestartMessage ()
-		{
-			bool restartRequired = false;
+    void UpdateRestartMessage ()
+    {
+      bool restartRequired = false;
 
-			if (currentTheme != IdeApp.Preferences.UserInterfaceThemeName.Value ||
-			    ((Platform.IsLinux && Gtk.Settings.Default.ThemeName != IdeApp.Preferences.UserInterfaceThemeName.Value) ||
-			     IdeTheme.UserInterfaceTheme != (IdeApp.Preferences.UserInterfaceThemeName == "Dark" ? Theme.Dark : Theme.Light)))
-				restartRequired = true;
-			
-			if (GettextCatalog.UILocale != IdeApp.Preferences.UserInterfaceLanguage ||
-				LocalizationService.CurrentLocaleSet [comboLanguage.Active].Culture != IdeApp.Preferences.UserInterfaceLanguage)
-				restartRequired = true;
-			
-			if (restartRequired) {
-				tableRestart.Visible = separatorRestart.Visible = true;
-			} else
-				tableRestart.Visible = separatorRestart.Visible = false;
-		}
+      if (currentTheme != IdeApp.Preferences.UserInterfaceThemeName.Value ||
+          ((Platform.IsLinux && Gtk.Settings.Default.ThemeName != IdeApp.Preferences.UserInterfaceThemeName.Value) ||
+           IdeTheme.UserInterfaceTheme != (IdeApp.Preferences.UserInterfaceThemeName == "Dark" ? Theme.Dark : Theme.Light)))
+        restartRequired = true;
+      
+      if (GettextCatalog.UILocale != IdeApp.Preferences.UserInterfaceLanguage ||
+        LocalizationService.CurrentLocaleSet [comboLanguage.Active].Culture != IdeApp.Preferences.UserInterfaceLanguage)
+        restartRequired = true;
+      
+      if (restartRequired) {
+        tableRestart.Visible = separatorRestart.Visible = true;
+      } else
+        tableRestart.Visible = separatorRestart.Visible = false;
+    }
 
-		void ComboThemeChanged (object sender, EventArgs e)
-		{
-			SetTheme ();
-		}
+    void ComboThemeChanged (object sender, EventArgs e)
+    {
+      SetTheme ();
+    }
 
-		void SetTheme ()
-		{
-			string theme;
-			if (comboTheme.Active == 0 && Platform.IsLinux)
-				theme = "";
-			else
-				theme = themes.Value [comboTheme.ActiveText];
-			SetTheme (theme);
-		}
+    void SetTheme ()
+    {
+      string theme;
+      if (comboTheme.Active == 0 && Platform.IsLinux)
+        theme = "";
+      else
+        theme = themes.Value [comboTheme.ActiveText];
+      SetTheme (theme);
+    }
 
-		void SetTheme (string theme)
-		{
-			if (theme.Length == 0 && Platform.IsLinux) {
-				currentTheme = "";
-			} else {
-				currentTheme = theme;
-			}
-		}
+    void SetTheme (string theme)
+    {
+      if (theme.Length == 0 && Platform.IsLinux) {
+        currentTheme = "";
+      } else {
+        currentTheme = theme;
+      }
+    }
 
-		// Code for getting the list of themes based on f-spot
-		static Dictionary<string, string> FindThemes (IEnumerable<string> themeDirs)
-		{
-			var themes = new Dictionary<string, string> ();
-			if (Platform.IsLinux) {
-				string gtkrc = System.IO.Path.Combine ("gtk-2.0", "gtkrc");
-				foreach (string themeDir in themeDirs) {
-					if (string.IsNullOrEmpty (themeDir) || !System.IO.Directory.Exists (themeDir))
-						continue;
-					foreach (FilePath dir in System.IO.Directory.GetDirectories (themeDir)) {
-						if (System.IO.File.Exists (dir.Combine (gtkrc))) {
-							var themeName = dir.FileName;
-							if (!IsBadGtkTheme (themeName))
-								themes.Add (themeName, themeName);
-						}
-					}
-				}
-			} else {
-				themes.Add (GettextCatalog.GetString ("Light"), "Light");
-				themes.Add (GettextCatalog.GetString ("Dark"), "Dark");
-			}
-			return themes;
-		}
+    // Code for getting the list of themes based on f-spot
+    static Dictionary<string, string> FindThemes (IEnumerable<string> themeDirs)
+    {
+      var themes = new Dictionary<string, string> ();
+      if (Platform.IsLinux) {
+        string gtkrc = System.IO.Path.Combine ("gtk-2.0", "gtkrc");
+        foreach (string themeDir in themeDirs) {
+          if (string.IsNullOrEmpty (themeDir) || !System.IO.Directory.Exists (themeDir))
+            continue;
+          foreach (FilePath dir in System.IO.Directory.GetDirectories (themeDir)) {
+            if (System.IO.File.Exists (dir.Combine (gtkrc))) {
+              var themeName = dir.FileName;
+              if (!IsBadGtkTheme (themeName))
+                themes.Add (themeName, themeName);
+            }
+          }
+        }
+      } else {
+        themes.Add (GettextCatalog.GetString ("Light"), "Light");
+        themes.Add (GettextCatalog.GetString ("Dark"), "Dark");
+      }
+      return themes;
+    }
 
-		internal static bool IsBadGtkTheme (string theme)
-		{
-			if (string.Equals ("QtCurve", theme, StringComparison.OrdinalIgnoreCase))
-				return true;
-			if (string.Equals ("oxygen-gtk", theme, StringComparison.OrdinalIgnoreCase))
-				return Environment.GetEnvironmentVariable ("OXYGEN_DISABLE_INNER_SHADOWS_HACK") != "1";
-			return false;
-		}
-		
-		public void Store()
-		{
-			string lc = LocalizationService.CurrentLocaleSet [comboLanguage.Active].Culture;
-			if (lc != IdeApp.Preferences.UserInterfaceLanguage)
-				IdeApp.Preferences.UserInterfaceLanguage.Value = lc;
+    internal static bool IsBadGtkTheme (string theme)
+    {
+      if (string.Equals ("QtCurve", theme, StringComparison.OrdinalIgnoreCase))
+        return true;
+      if (string.Equals ("oxygen-gtk", theme, StringComparison.OrdinalIgnoreCase))
+        return Environment.GetEnvironmentVariable ("OXYGEN_DISABLE_INNER_SHADOWS_HACK") != "1";
+      return false;
+    }
+    
+    public void Store()
+    {
+      string lc = LocalizationService.CurrentLocaleSet [comboLanguage.Active].Culture;
+      if (lc != IdeApp.Preferences.UserInterfaceLanguage)
+        IdeApp.Preferences.UserInterfaceLanguage.Value = lc;
 
-			if (currentTheme != IdeApp.Preferences.UserInterfaceThemeName.Value)
-				IdeApp.Preferences.UserInterfaceThemeName.Value = currentTheme;
-		}
-	}
+      if (currentTheme != IdeApp.Preferences.UserInterfaceThemeName.Value)
+        IdeApp.Preferences.UserInterfaceThemeName.Value = currentTheme;
+    }
+  }
 }

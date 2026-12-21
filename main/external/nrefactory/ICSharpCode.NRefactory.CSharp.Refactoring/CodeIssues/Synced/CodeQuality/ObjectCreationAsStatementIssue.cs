@@ -30,33 +30,33 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Possible unassigned object created by 'new'",
-		Description = "Possible unassigned object created by 'new'",
-		Category = IssueCategories.CodeQualityIssues,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "ObjectCreationAsStatement")]
-	public class ObjectCreationAsStatementIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Possible unassigned object created by 'new'",
+    Description = "Possible unassigned object created by 'new'",
+    Category = IssueCategories.CodeQualityIssues,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "ObjectCreationAsStatement")]
+  public class ObjectCreationAsStatementIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		sealed class GatherVisitor : GatherVisitorBase<ObjectCreationAsStatementIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
-			{
-			}
+    sealed class GatherVisitor : GatherVisitorBase<ObjectCreationAsStatementIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
+      {
+      }
 
-			public override void VisitObjectCreateExpression(ObjectCreateExpression objectCreateExpression)
-			{
-				base.VisitObjectCreateExpression(objectCreateExpression);
-				if (!(objectCreateExpression.Parent is ExpressionStatement))
-					return;
-				AddIssue(new CodeIssue(objectCreateExpression.NewToken,
-					ctx.TranslateString("Possible unassigned object created by 'new' expression")));
-			}
-		}
-	}
+      public override void VisitObjectCreateExpression(ObjectCreateExpression objectCreateExpression)
+      {
+        base.VisitObjectCreateExpression(objectCreateExpression);
+        if (!(objectCreateExpression.Parent is ExpressionStatement))
+          return;
+        AddIssue(new CodeIssue(objectCreateExpression.NewToken,
+          ctx.TranslateString("Possible unassigned object created by 'new' expression")));
+      }
+    }
+  }
 }
 

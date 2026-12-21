@@ -31,148 +31,148 @@ using UnitTests;
 
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class RuntimeTests : TestBase
-	{
-		/// <summary>
-		/// This test works with the existing Task RunInMainThread (Func&lt;Task> func).
-		/// The func throws the exception so it is properly handled.
-		/// </summary>
-		[Test]
-		public async Task RunInMainThreadWithFuncTask ()
-		{
-			await Task.Run (() => {
-				var expectedException = new ApplicationException ("Error");
+  [TestFixture]
+  public class RuntimeTests : TestBase
+  {
+    /// <summary>
+    /// This test works with the existing Task RunInMainThread (Func&lt;Task> func).
+    /// The func throws the exception so it is properly handled.
+    /// </summary>
+    [Test]
+    public async Task RunInMainThreadWithFuncTask ()
+    {
+      await Task.Run (() => {
+        var expectedException = new ApplicationException ("Error");
 
-				Task task = Runtime.RunInMainThread (() => ThrowException (expectedException));
-				ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
+        Task task = Runtime.RunInMainThread (() => ThrowException (expectedException));
+        ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
 
-				Assert.IsTrue (task.IsFaulted);
-				Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
-				Assert.AreEqual (expectedException, ex);
-			});
-		}
+        Assert.IsTrue (task.IsFaulted);
+        Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
+        Assert.AreEqual (expectedException, ex);
+      });
+    }
 
-		Task ThrowException (Exception ex)
-		{
-			throw ex;
-		}
+    Task ThrowException (Exception ex)
+    {
+      throw ex;
+    }
 
-		/// <summary>
-		/// This test was failing since using an await returns a faulted Task and the
-		/// func does not directly throw an exception. The Task returned from the RunInMainThread
-		/// method would never be faulted.
-		/// 
-		/// This test fails on the Mac with an InvalidProgramException: Invalid IL code in 
-		/// MonoDevelop.Core.RuntimeTests/&lt;RunInMainThreadWithAsyncFuncTask>
-		/// </summary>
-		[Test]
-		[Ignore ("This test fails on Mac but works on Windows.")]
-		public async Task RunInMainThreadWithAsyncFuncTask ()
-		{
-			await Task.Run (() => {
-				var expectedException = new ApplicationException ("Error");
+    /// <summary>
+    /// This test was failing since using an await returns a faulted Task and the
+    /// func does not directly throw an exception. The Task returned from the RunInMainThread
+    /// method would never be faulted.
+    /// 
+    /// This test fails on the Mac with an InvalidProgramException: Invalid IL code in 
+    /// MonoDevelop.Core.RuntimeTests/&lt;RunInMainThreadWithAsyncFuncTask>
+    /// </summary>
+    [Test]
+    [Ignore ("This test fails on Mac but works on Windows.")]
+    public async Task RunInMainThreadWithAsyncFuncTask ()
+    {
+      await Task.Run (() => {
+        var expectedException = new ApplicationException ("Error");
 
-				Task task = Runtime.RunInMainThread (async () => await ThrowExceptionAsync (expectedException));
-				ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
+        Task task = Runtime.RunInMainThread (async () => await ThrowExceptionAsync (expectedException));
+        ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
 
-				Assert.IsTrue (task.IsFaulted);
-				Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
-				Assert.AreEqual (expectedException, ex);
-			});
-		}
+        Assert.IsTrue (task.IsFaulted);
+        Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
+        Assert.AreEqual (expectedException, ex);
+      });
+    }
 
-		Task ThrowExceptionAsync (Exception ex)
-		{
-			throw ex;
-		}
+    Task ThrowExceptionAsync (Exception ex)
+    {
+      throw ex;
+    }
 
-		/// <summary>
-		/// This test was failing since using an await returns a faulted Task and the
-		/// func does not directly throw an exception. The Task returned from the RunInMainThread
-		/// method would never be faulted.
-		/// </summary>
-		[Test]
-		public async Task RunInMainThreadWithFuncTaskWithAwaitInsideMethod ()
-		{
-			await Task.Run (() => {
-				var expectedException = new ApplicationException ("Error");
+    /// <summary>
+    /// This test was failing since using an await returns a faulted Task and the
+    /// func does not directly throw an exception. The Task returned from the RunInMainThread
+    /// method would never be faulted.
+    /// </summary>
+    [Test]
+    public async Task RunInMainThreadWithFuncTaskWithAwaitInsideMethod ()
+    {
+      await Task.Run (() => {
+        var expectedException = new ApplicationException ("Error");
 
-				Task task = Runtime.RunInMainThread (() => ThrowExceptionWithAwait (expectedException));
-				ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
+        Task task = Runtime.RunInMainThread (() => ThrowExceptionWithAwait (expectedException));
+        ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
 
-				Assert.IsTrue (task.IsFaulted);
-				Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
-				Assert.AreEqual (expectedException, ex);
-			});
-		}
+        Assert.IsTrue (task.IsFaulted);
+        Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
+        Assert.AreEqual (expectedException, ex);
+      });
+    }
 
-		async Task ThrowExceptionWithAwait (Exception ex)
-		{
-			await Task.Delay (1);
-			throw ex;
-		}
+    async Task ThrowExceptionWithAwait (Exception ex)
+    {
+      await Task.Delay (1);
+      throw ex;
+    }
 
-		/// <summary>
-		/// This test works with the existing Task RunInMainThread (Func&lt;Task&lt;T>> func).
-		/// The func throws the exception so it is properly handled.
-		/// </summary>
-		[Test]
-		public async Task RunInMainThreadWithFuncTaskOfT ()
-		{
-			await Task.Run (() => {
-				var expectedException = new ApplicationException ("Error");
+    /// <summary>
+    /// This test works with the existing Task RunInMainThread (Func&lt;Task&lt;T>> func).
+    /// The func throws the exception so it is properly handled.
+    /// </summary>
+    [Test]
+    public async Task RunInMainThreadWithFuncTaskOfT ()
+    {
+      await Task.Run (() => {
+        var expectedException = new ApplicationException ("Error");
 
-				Task<bool> task = Runtime.RunInMainThread (() => TaskOfT_ThrowExceptionAsync (expectedException));
-				ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
+        Task<bool> task = Runtime.RunInMainThread (() => TaskOfT_ThrowExceptionAsync (expectedException));
+        ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
 
-				Assert.IsTrue (task.IsFaulted);
-				Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
-				Assert.AreEqual (expectedException, ex);
-			});
-		}
+        Assert.IsTrue (task.IsFaulted);
+        Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
+        Assert.AreEqual (expectedException, ex);
+      });
+    }
 
-		Task<bool> TaskOfT_ThrowExceptionAsync (Exception ex)
-		{
-			throw ex;
-		}
+    Task<bool> TaskOfT_ThrowExceptionAsync (Exception ex)
+    {
+      throw ex;
+    }
 
-		/// <summary>
-		/// This test was failing since using an await returns a faulted Task and the
-		/// func does not directly throw an exception. The Task&lt;T> returned from the RunInMainThread
-		/// method would never be faulted.
-		/// </summary>
-		[Test]
-		public async Task RunInMainThreadWithFuncTaskOfTWithAwaitInsideMethod ()
-		{
-			await Task.Run (() => {
-				var expectedException = new ApplicationException ("Error");
+    /// <summary>
+    /// This test was failing since using an await returns a faulted Task and the
+    /// func does not directly throw an exception. The Task&lt;T> returned from the RunInMainThread
+    /// method would never be faulted.
+    /// </summary>
+    [Test]
+    public async Task RunInMainThreadWithFuncTaskOfTWithAwaitInsideMethod ()
+    {
+      await Task.Run (() => {
+        var expectedException = new ApplicationException ("Error");
 
-				Task<bool> task = Runtime.RunInMainThread (() => TaskOfT_ThrowExceptionWithAwait (expectedException));
-				ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
+        Task<bool> task = Runtime.RunInMainThread (() => TaskOfT_ThrowExceptionWithAwait (expectedException));
+        ApplicationException ex = Assert.Throws<ApplicationException> (async () => await task);
 
-				Assert.IsTrue (task.IsFaulted);
-				Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
-				Assert.AreEqual (expectedException, ex);
-			});
-		}
+        Assert.IsTrue (task.IsFaulted);
+        Assert.AreEqual (expectedException, task.Exception.GetBaseException ());
+        Assert.AreEqual (expectedException, ex);
+      });
+    }
 
-		async Task<bool> TaskOfT_ThrowExceptionWithAwait (Exception ex)
-		{
-			await Task.Delay (1);
-			throw ex;
-		}
+    async Task<bool> TaskOfT_ThrowExceptionWithAwait (Exception ex)
+    {
+      await Task.Delay (1);
+      throw ex;
+    }
 
-		[Test]
-		public async Task RunInMainThreadWithFuncTaskOfTWhichDoesNotFail ()
-		{
-			await Task.Run (async () => {
-				Task<int> task = Runtime.RunInMainThread (() => Task.FromResult (10));
-				int result = await task;
+    [Test]
+    public async Task RunInMainThreadWithFuncTaskOfTWhichDoesNotFail ()
+    {
+      await Task.Run (async () => {
+        Task<int> task = Runtime.RunInMainThread (() => Task.FromResult (10));
+        int result = await task;
 
-				Assert.AreEqual (10, result);
-			});
-		}
-	}
+        Assert.AreEqual (10, result);
+      });
+    }
+  }
 }
 

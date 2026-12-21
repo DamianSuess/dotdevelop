@@ -31,54 +31,54 @@ using System.Collections;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public interface ITreeNavigator
-	{
-		object DataItem { get; }
-		string NodeName { get; }
+  public interface ITreeNavigator
+  {
+    object DataItem { get; }
+    string NodeName { get; }
 
-		object GetParentDataItem (Type type, bool includeCurrent);
-		T GetParentDataItem<T> (bool includeCurrent);
-		bool Selected { get; set; }
-		bool Expanded { get; set; }
-		void ExpandToNode ();
-		ITreeOptions Options { get; }
-		TypeNodeBuilder  TypeNodeBuilder  { get; }
-		
-		NodeState SaveState ();
-		void RestoreState (NodeState state);
+    object GetParentDataItem (Type type, bool includeCurrent);
+    T GetParentDataItem<T> (bool includeCurrent);
+    bool Selected { get; set; }
+    bool Expanded { get; set; }
+    void ExpandToNode ();
+    ITreeOptions Options { get; }
+    TypeNodeBuilder  TypeNodeBuilder  { get; }
+    
+    NodeState SaveState ();
+    void RestoreState (NodeState state);
 
-		NodePosition CurrentPosition { get; }
-		bool MoveToPosition (NodePosition position);
-		
-		bool MoveToParent ();
-		bool MoveToParent (Type type);
-		bool MoveToRoot ();
-		bool MoveToFirstChild ();
-		bool MoveToChild (string name, Type dataType);
-		bool HasChild (string name, Type dataType);
-		bool HasChildren ();
-		bool MoveNext ();
-		
-		// The following methods only look through nodes already created
-		// (the tree is lazily created)
-		bool MoveToObject (object dataObject);
-		bool MoveToNextObject ();
-		bool FindChild (object dataObject);
-		bool FindChild (object dataObject, bool recursive);
-		
-		// True if the node has been filled with child data.
-		bool Filled { get; }
+    NodePosition CurrentPosition { get; }
+    bool MoveToPosition (NodePosition position);
+    
+    bool MoveToParent ();
+    bool MoveToParent (Type type);
+    bool MoveToRoot ();
+    bool MoveToFirstChild ();
+    bool MoveToChild (string name, Type dataType);
+    bool HasChild (string name, Type dataType);
+    bool HasChildren ();
+    bool MoveNext ();
+    
+    // The following methods only look through nodes already created
+    // (the tree is lazily created)
+    bool MoveToObject (object dataObject);
+    bool MoveToNextObject ();
+    bool FindChild (object dataObject);
+    bool FindChild (object dataObject, bool recursive);
+    
+    // True if the node has been filled with child data.
+    bool Filled { get; }
 
-		/// <summary>
-		/// Scrolls the tree to this node.
-		/// </summary>
-		void ScrollToNode ();
+    /// <summary>
+    /// Scrolls the tree to this node.
+    /// </summary>
+    void ScrollToNode ();
 
-		ITreeNavigator Clone ();
-	}
-	
-	public struct NodePosition {
-		internal Gtk.TreeIter _iter;
-		internal object _node;
-	}
+    ITreeNavigator Clone ();
+  }
+  
+  public struct NodePosition {
+    internal Gtk.TreeIter _iter;
+    internal object _node;
+  }
 }

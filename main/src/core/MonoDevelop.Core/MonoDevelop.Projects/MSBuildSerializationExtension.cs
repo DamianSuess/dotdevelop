@@ -30,34 +30,34 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	class MSBuildSerializationExtension: WorkspaceObjectReader
-	{
-		public override bool CanRead (FilePath file, Type expectedType)
-		{
-			foreach (var f in MSBuildFileFormat.GetSupportedFormats ()) {
-				if (f.CanReadFile (file, expectedType))
-					return true;
-			}
-			return false;
-		}
+  class MSBuildSerializationExtension: WorkspaceObjectReader
+  {
+    public override bool CanRead (FilePath file, Type expectedType)
+    {
+      foreach (var f in MSBuildFileFormat.GetSupportedFormats ()) {
+        if (f.CanReadFile (file, expectedType))
+          return true;
+      }
+      return false;
+    }
 
-		public override async Task<SolutionItem> LoadSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName, MSBuildFileFormat expectedFormat, string typeGuid, string itemGuid)
-		{
-			foreach (var f in MSBuildFileFormat.GetSupportedFormats ()) {
-				if (f.CanReadFile (fileName, typeof(SolutionItem)))
-					return await MSBuildProjectService.LoadItem (monitor, fileName, f, typeGuid, itemGuid, ctx).ConfigureAwait (false);
-			}
-			throw new NotSupportedException ();
-		}
+    public override async Task<SolutionItem> LoadSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName, MSBuildFileFormat expectedFormat, string typeGuid, string itemGuid)
+    {
+      foreach (var f in MSBuildFileFormat.GetSupportedFormats ()) {
+        if (f.CanReadFile (fileName, typeof(SolutionItem)))
+          return await MSBuildProjectService.LoadItem (monitor, fileName, f, typeGuid, itemGuid, ctx).ConfigureAwait (false);
+      }
+      throw new NotSupportedException ();
+    }
 
-		public override async Task<WorkspaceItem> LoadWorkspaceItem (ProgressMonitor monitor, string fileName)
-		{
-			foreach (var f in MSBuildFileFormat.GetSupportedFormats ()) {
-				if (f.CanReadFile (fileName, typeof (WorkspaceItem)))
-					return (WorkspaceItem)await f.ReadFile (fileName, typeof (WorkspaceItem), monitor).ConfigureAwait (false);
-			}
-			throw new NotSupportedException ();
-		}
-	}
+    public override async Task<WorkspaceItem> LoadWorkspaceItem (ProgressMonitor monitor, string fileName)
+    {
+      foreach (var f in MSBuildFileFormat.GetSupportedFormats ()) {
+        if (f.CanReadFile (fileName, typeof (WorkspaceItem)))
+          return (WorkspaceItem)await f.ReadFile (fileName, typeof (WorkspaceItem), monitor).ConfigureAwait (false);
+      }
+      throw new NotSupportedException ();
+    }
+  }
 }
 

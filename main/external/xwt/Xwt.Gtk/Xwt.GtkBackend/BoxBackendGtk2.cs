@@ -28,20 +28,20 @@ using System.Linq;
 
 namespace Xwt.GtkBackend
 {
-	partial class CustomContainer
-	{
-		public void QueueResizeIfRequired()
-		{
-			if (!IsReallocating)
-				QueueResize ();
-		}
+  partial class CustomContainer
+  {
+    public void QueueResizeIfRequired()
+    {
+      if (!IsReallocating)
+        QueueResize ();
+    }
 
-		protected override void OnSizeRequested (ref Gtk.Requisition requisition)
-		{
-			base.OnSizeRequested (ref requisition);
-			foreach (var c in children.Keys.ToArray ())
-				c.SizeRequest ();
-		}
-	}
+    protected override void OnSizeRequested (ref Gtk.Requisition requisition)
+    {
+      base.OnSizeRequested (ref requisition);
+      foreach (var c in children.Keys.ToArray ())
+        c.SizeRequest ();
+    }
+  }
 }
 

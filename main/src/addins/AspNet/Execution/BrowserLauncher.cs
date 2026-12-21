@@ -32,18 +32,18 @@ using MonoDevelop.Core.Execution;
 using MonoDevelop.Ide;
 
 namespace MonoDevelop.AspNet.Execution
-{	
-	static class BrowserLauncher
-	{
-		public static ProcessAsyncOperation LaunchDefaultBrowser (string url)
-		{
-			try {
-				IdeServices.DesktopService.ShowUrl (url);
-				return NullProcessAsyncOperation.Success;
-			} catch (Exception ex) {
-				MessageService.ShowError (GettextCatalog.GetString ("Error launching web browser"), ex.ToString ());
-				return NullProcessAsyncOperation.Failure;
-			}
-		}
-	}
+{  
+  static class BrowserLauncher
+  {
+    public static ProcessAsyncOperation LaunchDefaultBrowser (string url)
+    {
+      try {
+        IdeServices.DesktopService.ShowUrl (url);
+        return NullProcessAsyncOperation.Success;
+      } catch (Exception ex) {
+        MessageService.ShowError (GettextCatalog.GetString ("Error launching web browser"), ex.ToString ());
+        return NullProcessAsyncOperation.Failure;
+      }
+    }
+  }
 }

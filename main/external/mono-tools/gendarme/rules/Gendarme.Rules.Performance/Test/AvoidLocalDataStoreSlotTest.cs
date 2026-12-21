@@ -2,7 +2,7 @@
 // Unit tests for AvoidLocalDataStoreSlotRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -38,220 +38,220 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class AvoidLocalDataStoreSlotTest : MethodRuleTestFixture<AvoidLocalDataStoreSlotRule> {
+  [TestFixture]
+  public class AvoidLocalDataStoreSlotTest : MethodRuleTestFixture<AvoidLocalDataStoreSlotRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no body
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no calls to other methods
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no body
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no calls to other methods
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		class BadThreadLocalStorage {
+    class BadThreadLocalStorage {
 
-			LocalDataStoreSlot lds;
+      LocalDataStoreSlot lds;
 
-			public BadThreadLocalStorage ()
-			{
-				lds = Thread.AllocateDataSlot ();
-			}
+      public BadThreadLocalStorage ()
+      {
+        lds = Thread.AllocateDataSlot ();
+      }
 
-			private byte [] Key {
-				get {
-					return (byte []) Thread.GetData (lds);
-				}
-				set {
-					Thread.SetData (lds, value);
-				}
-			}
+      private byte [] Key {
+        get {
+          return (byte []) Thread.GetData (lds);
+        }
+        set {
+          Thread.SetData (lds, value);
+        }
+      }
 
-			private byte [] GetKeyCopy ()
-			{
-				return (byte []) (Thread.GetData (lds) as byte []).Clone ();
-			}
-		}
+      private byte [] GetKeyCopy ()
+      {
+        return (byte []) (Thread.GetData (lds) as byte []).Clone ();
+      }
+    }
 
-		class BadNamedThreadLocalStorage {
+    class BadNamedThreadLocalStorage {
 
-			public BadNamedThreadLocalStorage ()
-			{
-				Thread.AllocateNamedDataSlot ("bad");
-			}
+      public BadNamedThreadLocalStorage ()
+      {
+        Thread.AllocateNamedDataSlot ("bad");
+      }
 
-			~BadNamedThreadLocalStorage ()
-			{
-				Thread.FreeNamedDataSlot ("bad");
-			}
+      ~BadNamedThreadLocalStorage ()
+      {
+        Thread.FreeNamedDataSlot ("bad");
+      }
 
-			LocalDataStoreSlot GetLocalDataStoreSlot ()
-			{
-				return Thread.GetNamedDataSlot ("bad");
-			}
+      LocalDataStoreSlot GetLocalDataStoreSlot ()
+      {
+        return Thread.GetNamedDataSlot ("bad");
+      }
 
-			private byte [] Key {
-				get {
-					return (byte []) Thread.GetData (GetLocalDataStoreSlot ());
-				}
-				set {
-					Thread.SetData (GetLocalDataStoreSlot (), value);
-				}
-			}
+      private byte [] Key {
+        get {
+          return (byte []) Thread.GetData (GetLocalDataStoreSlot ());
+        }
+        set {
+          Thread.SetData (GetLocalDataStoreSlot (), value);
+        }
+      }
 
-			private byte [] GetKeyCopy ()
-			{
-				return (byte []) (Thread.GetData (GetLocalDataStoreSlot ()) as byte []).Clone ();
-			}
-		}
+      private byte [] GetKeyCopy ()
+      {
+        return (byte []) (Thread.GetData (GetLocalDataStoreSlot ()) as byte []).Clone ();
+      }
+    }
 
-		class GoodThreadLocalStorage {
+    class GoodThreadLocalStorage {
 
-			[ThreadStatic]
-			static byte[] key;
+      [ThreadStatic]
+      static byte[] key;
 
-			private byte [] Key {
-				get { return key; }
-				set { key = (byte[]) value.Clone (); }
-			}
+      private byte [] Key {
+        get { return key; }
+        set { key = (byte[]) value.Clone (); }
+      }
 
-			private byte [] GetKeyCopy ()
-			{
-				return (byte[]) key.Clone ();
-			}
-		}
+      private byte [] GetKeyCopy ()
+      {
+        return (byte[]) key.Clone ();
+      }
+    }
 
-		[Test]
-		public void ThreadLocalStorage ()
-		{
-			AssertRuleFailure<BadThreadLocalStorage> (".ctor");
-			AssertRuleFailure<BadThreadLocalStorage> ("get_Key");
-			AssertRuleFailure<BadThreadLocalStorage> ("set_Key");
-			AssertRuleFailure<BadThreadLocalStorage> ("GetKeyCopy");
+    [Test]
+    public void ThreadLocalStorage ()
+    {
+      AssertRuleFailure<BadThreadLocalStorage> (".ctor");
+      AssertRuleFailure<BadThreadLocalStorage> ("get_Key");
+      AssertRuleFailure<BadThreadLocalStorage> ("set_Key");
+      AssertRuleFailure<BadThreadLocalStorage> ("GetKeyCopy");
 
-			AssertRuleFailure<BadNamedThreadLocalStorage> (".ctor");
-			AssertRuleFailure<BadNamedThreadLocalStorage> ("Finalize");
-			AssertRuleFailure<BadNamedThreadLocalStorage> ("GetLocalDataStoreSlot");
-			AssertRuleFailure<BadNamedThreadLocalStorage> ("get_Key");
-			AssertRuleFailure<BadNamedThreadLocalStorage> ("set_Key");
-			AssertRuleFailure<BadNamedThreadLocalStorage> ("GetKeyCopy");
+      AssertRuleFailure<BadNamedThreadLocalStorage> (".ctor");
+      AssertRuleFailure<BadNamedThreadLocalStorage> ("Finalize");
+      AssertRuleFailure<BadNamedThreadLocalStorage> ("GetLocalDataStoreSlot");
+      AssertRuleFailure<BadNamedThreadLocalStorage> ("get_Key");
+      AssertRuleFailure<BadNamedThreadLocalStorage> ("set_Key");
+      AssertRuleFailure<BadNamedThreadLocalStorage> ("GetKeyCopy");
 
-			// no call
-			AssertRuleDoesNotApply<GoodThreadLocalStorage> ("get_Key");
-			AssertRuleSuccess<GoodThreadLocalStorage> ("set_Key");
-			AssertRuleSuccess<GoodThreadLocalStorage> ("GetKeyCopy");
-		}
+      // no call
+      AssertRuleDoesNotApply<GoodThreadLocalStorage> ("get_Key");
+      AssertRuleSuccess<GoodThreadLocalStorage> ("set_Key");
+      AssertRuleSuccess<GoodThreadLocalStorage> ("GetKeyCopy");
+    }
 
-		class BadContextLocalStorage {
+    class BadContextLocalStorage {
 
-			LocalDataStoreSlot lds;
+      LocalDataStoreSlot lds;
 
-			public BadContextLocalStorage ()
-			{
-				lds = Context.AllocateDataSlot ();
-			}
+      public BadContextLocalStorage ()
+      {
+        lds = Context.AllocateDataSlot ();
+      }
 
-			private byte [] Key {
-				get { 
-					return (byte[]) Context.GetData (lds);
-				}
-				set {
-					Context.SetData (lds, value);
-				}
-			}
+      private byte [] Key {
+        get { 
+          return (byte[]) Context.GetData (lds);
+        }
+        set {
+          Context.SetData (lds, value);
+        }
+      }
 
-			private byte [] GetKeyCopy ()
-			{
-				return (byte []) (Context.GetData (lds) as byte []).Clone ();
-			}
-		}
+      private byte [] GetKeyCopy ()
+      {
+        return (byte []) (Context.GetData (lds) as byte []).Clone ();
+      }
+    }
 
-		class BadNamedContextLocalStorage {
+    class BadNamedContextLocalStorage {
 
-			public BadNamedContextLocalStorage ()
-			{
-				Context.AllocateNamedDataSlot ("bad");
-			}
+      public BadNamedContextLocalStorage ()
+      {
+        Context.AllocateNamedDataSlot ("bad");
+      }
 
-			~BadNamedContextLocalStorage ()
-			{
-				Context.FreeNamedDataSlot ("bad");
-			}
+      ~BadNamedContextLocalStorage ()
+      {
+        Context.FreeNamedDataSlot ("bad");
+      }
 
-			LocalDataStoreSlot GetLocalDataStoreSlot ()
-			{
-				return Context.GetNamedDataSlot ("bad");
-			}
+      LocalDataStoreSlot GetLocalDataStoreSlot ()
+      {
+        return Context.GetNamedDataSlot ("bad");
+      }
 
-			private byte [] Key {
-				get { 
-					return (byte[]) Context.GetData (GetLocalDataStoreSlot ());
-				}
-				set {
-					Context.SetData (GetLocalDataStoreSlot (), value);
-				}
-			}
+      private byte [] Key {
+        get { 
+          return (byte[]) Context.GetData (GetLocalDataStoreSlot ());
+        }
+        set {
+          Context.SetData (GetLocalDataStoreSlot (), value);
+        }
+      }
 
-			private byte [] GetKeyCopy ()
-			{
-				return (byte []) (Context.GetData (GetLocalDataStoreSlot ()) as byte []).Clone ();
-			}
-		}
+      private byte [] GetKeyCopy ()
+      {
+        return (byte []) (Context.GetData (GetLocalDataStoreSlot ()) as byte []).Clone ();
+      }
+    }
 
-		class GoodContextLocalStorage {
+    class GoodContextLocalStorage {
 
-			[ContextStatic]
-			static byte [] key;
+      [ContextStatic]
+      static byte [] key;
 
-			private byte [] Key {
-				get { return key; }
-				set { key = (byte[]) value.Clone (); }
-			}
+      private byte [] Key {
+        get { return key; }
+        set { key = (byte[]) value.Clone (); }
+      }
 
-			private byte [] GetKeyCopy ()
-			{
-				return (byte []) key.Clone ();
-			}
-		}
+      private byte [] GetKeyCopy ()
+      {
+        return (byte []) key.Clone ();
+      }
+    }
 
-		[Test]
-		public void ContextLocalStorage ()
-		{
-			AssertRuleFailure<BadContextLocalStorage> (".ctor");
-			AssertRuleFailure<BadContextLocalStorage> ("get_Key");
-			AssertRuleFailure<BadContextLocalStorage> ("set_Key");
-			AssertRuleFailure<BadContextLocalStorage> ("GetKeyCopy");
+    [Test]
+    public void ContextLocalStorage ()
+    {
+      AssertRuleFailure<BadContextLocalStorage> (".ctor");
+      AssertRuleFailure<BadContextLocalStorage> ("get_Key");
+      AssertRuleFailure<BadContextLocalStorage> ("set_Key");
+      AssertRuleFailure<BadContextLocalStorage> ("GetKeyCopy");
 
-			AssertRuleFailure<BadNamedContextLocalStorage> (".ctor");
-			AssertRuleFailure<BadNamedContextLocalStorage> ("Finalize");
-			AssertRuleFailure<BadNamedContextLocalStorage> ("GetLocalDataStoreSlot");
-			AssertRuleFailure<BadNamedContextLocalStorage> ("get_Key");
-			AssertRuleFailure<BadNamedContextLocalStorage> ("set_Key");
-			AssertRuleFailure<BadNamedContextLocalStorage> ("GetKeyCopy");
+      AssertRuleFailure<BadNamedContextLocalStorage> (".ctor");
+      AssertRuleFailure<BadNamedContextLocalStorage> ("Finalize");
+      AssertRuleFailure<BadNamedContextLocalStorage> ("GetLocalDataStoreSlot");
+      AssertRuleFailure<BadNamedContextLocalStorage> ("get_Key");
+      AssertRuleFailure<BadNamedContextLocalStorage> ("set_Key");
+      AssertRuleFailure<BadNamedContextLocalStorage> ("GetKeyCopy");
 
-			// no call
-			AssertRuleDoesNotApply<GoodContextLocalStorage> ("get_Key");
-			AssertRuleSuccess<GoodContextLocalStorage> ("set_Key");
-			AssertRuleSuccess<GoodContextLocalStorage> ("GetKeyCopy");
-		}
+      // no call
+      AssertRuleDoesNotApply<GoodContextLocalStorage> ("get_Key");
+      AssertRuleSuccess<GoodContextLocalStorage> ("set_Key");
+      AssertRuleSuccess<GoodContextLocalStorage> ("GetKeyCopy");
+    }
 
-		void UsingThread ()
-		{
-			Console.WriteLine (Thread.GetDomainID ());
-		}
+    void UsingThread ()
+    {
+      Console.WriteLine (Thread.GetDomainID ());
+    }
 
-		void UsingContext ()
-		{
-			Console.WriteLine (Context.DefaultContext.ContextID);
-		}
+    void UsingContext ()
+    {
+      Console.WriteLine (Context.DefaultContext.ContextID);
+    }
 
-		[Test]
-		public void OtherUsage ()
-		{
-			AssertRuleSuccess<AvoidLocalDataStoreSlotTest> ("UsingThread");
-			AssertRuleSuccess<AvoidLocalDataStoreSlotTest> ("UsingContext");
-		}
-	}
+    [Test]
+    public void OtherUsage ()
+    {
+      AssertRuleSuccess<AvoidLocalDataStoreSlotTest> ("UsingThread");
+      AssertRuleSuccess<AvoidLocalDataStoreSlotTest> ("UsingContext");
+    }
+  }
 }
 

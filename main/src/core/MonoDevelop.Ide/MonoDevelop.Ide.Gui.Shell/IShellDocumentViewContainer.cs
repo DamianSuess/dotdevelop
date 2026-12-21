@@ -29,19 +29,19 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	internal interface IShellDocumentViewContainer : IShellDocumentViewItem
-	{
-		void InsertView (int position, IShellDocumentViewItem view);
-		void ReplaceView (int position, IShellDocumentViewItem view);
-		void RemoveView (int tabPos);
-		void ReorderView (int currentIndex, int newIndex);
-		DocumentViewContainerMode CurrentMode { get; set; }
-		void SetSupportedModes (DocumentViewContainerMode supportedModes);
-		void RemoveAllViews ();
-		double [] GetRelativeSplitSizes ();
-		void SetRelativeSplitSizes (double [] sizes);
-		IShellDocumentViewItem ActiveView { get; set; }
-		event EventHandler ActiveViewChanged;
-		event EventHandler CurrentModeChanged;
-	}
+  internal interface IShellDocumentViewContainer : IShellDocumentViewItem
+  {
+    void InsertView (int position, IShellDocumentViewItem view);
+    void ReplaceView (int position, IShellDocumentViewItem view);
+    void RemoveView (int tabPos);
+    void ReorderView (int currentIndex, int newIndex);
+    DocumentViewContainerMode CurrentMode { get; set; }
+    void SetSupportedModes (DocumentViewContainerMode supportedModes);
+    void RemoveAllViews ();
+    double [] GetRelativeSplitSizes ();
+    void SetRelativeSplitSizes (double [] sizes);
+    IShellDocumentViewItem ActiveView { get; set; }
+    event EventHandler ActiveViewChanged;
+    event EventHandler CurrentModeChanged;
+  }
 }

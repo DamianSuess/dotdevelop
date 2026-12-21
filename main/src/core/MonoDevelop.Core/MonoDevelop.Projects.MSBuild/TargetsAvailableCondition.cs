@@ -34,27 +34,27 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class TargetsAvailableCondition : ConditionType
-	{
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			var target = conditionNode.GetAttribute ("target");
-			
-			if (string.IsNullOrEmpty (target))
-				return false;
-			
-			string msbuild = Runtime.SystemAssemblyService.CurrentRuntime.GetMSBuildExtensionsPath ();
-			Dictionary<string, string> variables = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase) {
-				{ "MSBuildExtensionsPath64", msbuild },
-				{ "MSBuildExtensionsPath32", msbuild },
-				{ "MSBuildExtensionsPath",   msbuild }
-			};
-			
-			string path = StringParserService.Parse (target, variables);
-			if (Path.DirectorySeparatorChar != '\\')
-				path = path.Replace ('\\', Path.DirectorySeparatorChar);
-			
-			return File.Exists (path);
-		}
-	}
+  public class TargetsAvailableCondition : ConditionType
+  {
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      var target = conditionNode.GetAttribute ("target");
+      
+      if (string.IsNullOrEmpty (target))
+        return false;
+      
+      string msbuild = Runtime.SystemAssemblyService.CurrentRuntime.GetMSBuildExtensionsPath ();
+      Dictionary<string, string> variables = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase) {
+        { "MSBuildExtensionsPath64", msbuild },
+        { "MSBuildExtensionsPath32", msbuild },
+        { "MSBuildExtensionsPath",   msbuild }
+      };
+      
+      string path = StringParserService.Parse (target, variables);
+      if (Path.DirectorySeparatorChar != '\\')
+        path = path.Replace ('\\', Path.DirectorySeparatorChar);
+      
+      return File.Exists (path);
+    }
+  }
 }

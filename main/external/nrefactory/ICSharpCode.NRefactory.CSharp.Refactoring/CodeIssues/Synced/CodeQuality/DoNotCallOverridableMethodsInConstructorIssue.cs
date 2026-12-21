@@ -30,134 +30,134 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Virtual member call in constructor",
-	                  Description = "Warns about calls to virtual member functions occuring in the constructor.",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "DoNotCallOverridableMethodsInConstructor")]
-	public class DoNotCallOverridableMethodsInConstructorIssue : CodeIssueProvider
-	{
-		public override IEnumerable<CodeIssue> GetIssues(BaseRefactoringContext context, string subIssue)
-		{
-			var gv = new GatherVisitor(context);
-			context.RootNode.AcceptVisitor(gv);
-			return gv.CallFinder.FoundIssues;
-		}
-		
-		class GatherVisitor : GatherVisitorBase<DoNotCallOverridableMethodsInConstructorIssue>
-		{
-			internal readonly VirtualCallFinderVisitor CallFinder;
+  [IssueDescription("Virtual member call in constructor",
+                    Description = "Warns about calls to virtual member functions occuring in the constructor.",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "DoNotCallOverridableMethodsInConstructor")]
+  public class DoNotCallOverridableMethodsInConstructorIssue : CodeIssueProvider
+  {
+    public override IEnumerable<CodeIssue> GetIssues(BaseRefactoringContext context, string subIssue)
+    {
+      var gv = new GatherVisitor(context);
+      context.RootNode.AcceptVisitor(gv);
+      return gv.CallFinder.FoundIssues;
+    }
+    
+    class GatherVisitor : GatherVisitorBase<DoNotCallOverridableMethodsInConstructorIssue>
+    {
+      internal readonly VirtualCallFinderVisitor CallFinder;
 
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-				CallFinder = new VirtualCallFinderVisitor(context);
-			}
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+        CallFinder = new VirtualCallFinderVisitor(context);
+      }
 
-			bool isSealedType;
+      bool isSealedType;
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				if (typeDeclaration.ClassType != ClassType.Class && typeDeclaration.ClassType != ClassType.Struct)
-					return;
-				bool oldIsSealedType = isSealedType;
-				isSealedType = typeDeclaration.Modifiers.HasFlag(Modifiers.Sealed);
-				CallFinder.CurrentType = typeDeclaration;
-				base.VisitTypeDeclaration(typeDeclaration);
-				isSealedType = oldIsSealedType;
-			}
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        if (typeDeclaration.ClassType != ClassType.Class && typeDeclaration.ClassType != ClassType.Struct)
+          return;
+        bool oldIsSealedType = isSealedType;
+        isSealedType = typeDeclaration.Modifiers.HasFlag(Modifiers.Sealed);
+        CallFinder.CurrentType = typeDeclaration;
+        base.VisitTypeDeclaration(typeDeclaration);
+        isSealedType = oldIsSealedType;
+      }
 
-			public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				if (isSealedType)
-					return;
-				var body = constructorDeclaration.Body;
-				if (body == null || body.IsNull)
-					return;
-				body.AcceptVisitor(CallFinder);
-			}
+      public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
+      {
+        if (isSealedType)
+          return;
+        var body = constructorDeclaration.Body;
+        if (body == null || body.IsNull)
+          return;
+        body.AcceptVisitor(CallFinder);
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				// nothing
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        // nothing
+      }
 
-			public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
-			{
-				// nothing
-			}
+      public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
+      {
+        // nothing
+      }
 
-			public override void VisitIndexerExpression(IndexerExpression indexerExpression)
-			{
-				// nothing
-			}
+      public override void VisitIndexerExpression(IndexerExpression indexerExpression)
+      {
+        // nothing
+      }
 
-			public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
-			{
-				// nothing
-			}
+      public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
+      {
+        // nothing
+      }
 
-			public override void VisitEventDeclaration(EventDeclaration eventDeclaration)
-			{
-				// nothing
-			}
+      public override void VisitEventDeclaration(EventDeclaration eventDeclaration)
+      {
+        // nothing
+      }
 
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-				// nothing
-			}
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+        // nothing
+      }
 
-			public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
-			{
-				// nothing
-			}
-		}
+      public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
+      {
+        // nothing
+      }
+    }
 
-		class VirtualCallFinderVisitor: GatherVisitorBase<DoNotCallOverridableMethodsInConstructorIssue>
-		{
-			readonly BaseRefactoringContext context;
-			public TypeDeclaration CurrentType;
-			public VirtualCallFinderVisitor(BaseRefactoringContext context) : base(context)
-			{
-				this.context = context;
-			}
+    class VirtualCallFinderVisitor: GatherVisitorBase<DoNotCallOverridableMethodsInConstructorIssue>
+    {
+      readonly BaseRefactoringContext context;
+      public TypeDeclaration CurrentType;
+      public VirtualCallFinderVisitor(BaseRefactoringContext context) : base(context)
+      {
+        this.context = context;
+      }
 
-			public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
-			{
-				base.VisitMemberReferenceExpression(memberReferenceExpression);
-				var targetMember = context.Resolve(memberReferenceExpression) as MemberResolveResult;
-				if (targetMember != null && targetMember.IsVirtualCall && targetMember.TargetResult is ThisResolveResult) {
-					CreateIssue(memberReferenceExpression);
-				}
-			}
+      public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
+      {
+        base.VisitMemberReferenceExpression(memberReferenceExpression);
+        var targetMember = context.Resolve(memberReferenceExpression) as MemberResolveResult;
+        if (targetMember != null && targetMember.IsVirtualCall && targetMember.TargetResult is ThisResolveResult) {
+          CreateIssue(memberReferenceExpression);
+        }
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
-				var targetMethod = context.Resolve(invocationExpression) as InvocationResolveResult;
-				if (targetMethod != null && targetMethod.IsVirtualCall && targetMethod.TargetResult is ThisResolveResult) {
-					CreateIssue(invocationExpression);
-				}
-			}
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
+        var targetMethod = context.Resolve(invocationExpression) as InvocationResolveResult;
+        if (targetMethod != null && targetMethod.IsVirtualCall && targetMethod.TargetResult is ThisResolveResult) {
+          CreateIssue(invocationExpression);
+        }
+      }
 
-			void CreateIssue(AstNode node)
-			{
-				AddIssue(new CodeIssue(
-					node,
-					context.TranslateString("Virtual member call in constructor"),
-					new CodeAction(string.Format(context.TranslateString("Make class '{0}' sealed"), CurrentType.Name),
-					               script => script.ChangeModifier(CurrentType, CurrentType.Modifiers | Modifiers.Sealed),
-					               node)));
-			}
-			
-			public override void VisitLambdaExpression(LambdaExpression lambdaExpression)
-			{
-				// ignore lambdas
-			}
-			
-			public override void VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
-			{
-				// ignore anonymous methods
-			}
-		}
-	}
+      void CreateIssue(AstNode node)
+      {
+        AddIssue(new CodeIssue(
+          node,
+          context.TranslateString("Virtual member call in constructor"),
+          new CodeAction(string.Format(context.TranslateString("Make class '{0}' sealed"), CurrentType.Name),
+                         script => script.ChangeModifier(CurrentType, CurrentType.Modifiers | Modifiers.Sealed),
+                         node)));
+      }
+      
+      public override void VisitLambdaExpression(LambdaExpression lambdaExpression)
+      {
+        // ignore lambdas
+      }
+      
+      public override void VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
+      {
+        // ignore anonymous methods
+      }
+    }
+  }
 }

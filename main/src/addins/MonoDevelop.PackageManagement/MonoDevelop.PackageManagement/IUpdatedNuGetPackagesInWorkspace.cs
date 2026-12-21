@@ -28,14 +28,14 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IUpdatedNuGetPackagesInWorkspace
-	{
-		void Clear ();
-		void Clear (ISolution solution);
-		void CheckForUpdates (ISolution solution);
-		void CheckForUpdates (ISolution solution, ISourceRepositoryProvider sourceRepositoryProvider);
-		UpdatedNuGetPackagesInProject GetUpdatedPackages (IDotNetProject project);
-		bool AnyUpdates ();
-	}
+  internal interface IUpdatedNuGetPackagesInWorkspace
+  {
+    void Clear ();
+    void Clear (ISolution solution);
+    void CheckForUpdates (ISolution solution);
+    void CheckForUpdates (ISolution solution, ISourceRepositoryProvider sourceRepositoryProvider);
+    UpdatedNuGetPackagesInProject GetUpdatedPackages (IDotNetProject project);
+    bool AnyUpdates ();
+  }
 }
 

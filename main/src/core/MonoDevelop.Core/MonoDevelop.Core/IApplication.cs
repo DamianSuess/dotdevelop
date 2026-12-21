@@ -28,14 +28,14 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core
 {
-	public interface IApplication
-	{
-		Task<int> Run (string[] arguments);
-	}
-	
-	public class ApplicationExtensionAttribute: CustomExtensionAttribute
-	{
-		[NodeAttribute ("description")]
-		public string Description { get; set; }
-	}
+  public interface IApplication
+  {
+    Task<int> Run (string[] arguments);
+  }
+  
+  public class ApplicationExtensionAttribute: CustomExtensionAttribute
+  {
+    [NodeAttribute ("description")]
+    public string Description { get; set; }
+  }
 }

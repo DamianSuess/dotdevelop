@@ -29,29 +29,29 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	[ExtensionNode (Description = "A link to the error's documentation to be used in the error pad.")]
-	class ErrorDocumentationProvider : TypeExtensionNode
-	{
-		[NodeAttribute ("regex", true, "Regex to get the error code.")]
-		string regex = null;
+  [ExtensionNode (Description = "A link to the error's documentation to be used in the error pad.")]
+  class ErrorDocumentationProvider : TypeExtensionNode
+  {
+    [NodeAttribute ("regex", true, "Regex to get the error code.")]
+    string regex = null;
 
-		[NodeAttribute ("url", true, "URL to the error's documentation with a placeholder for the error code.")]
-		string url = null;
+    [NodeAttribute ("url", true, "URL to the error's documentation with a placeholder for the error code.")]
+    string url = null;
 
-		/// <summary>
-		/// Provides a link to the documentation using the extension's regex and url template.
-		/// </summary>
-		/// <returns>The documentation link or null.</returns>
-		/// <param name="errorDescription">The error message with the error code to parse.</param>
-		public string GetDocumentationLink (string errorDescription) {
-			string address = null;
-			if (!string.IsNullOrEmpty (errorDescription) && !string.IsNullOrEmpty (regex)) {
-				var mtError = System.Text.RegularExpressions.Regex.Match (errorDescription, regex);
-				if (!string.IsNullOrEmpty (mtError.Value) && !string.IsNullOrEmpty (url))
-					address = string.Format (url, mtError.Value);
-			}
-			return address;
-		}
-	}
+    /// <summary>
+    /// Provides a link to the documentation using the extension's regex and url template.
+    /// </summary>
+    /// <returns>The documentation link or null.</returns>
+    /// <param name="errorDescription">The error message with the error code to parse.</param>
+    public string GetDocumentationLink (string errorDescription) {
+      string address = null;
+      if (!string.IsNullOrEmpty (errorDescription) && !string.IsNullOrEmpty (regex)) {
+        var mtError = System.Text.RegularExpressions.Regex.Match (errorDescription, regex);
+        if (!string.IsNullOrEmpty (mtError.Value) && !string.IsNullOrEmpty (url))
+          address = string.Format (url, mtError.Value);
+      }
+      return address;
+    }
+  }
 }
 

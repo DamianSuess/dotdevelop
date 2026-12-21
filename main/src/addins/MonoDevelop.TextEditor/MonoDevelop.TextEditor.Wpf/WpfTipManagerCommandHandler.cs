@@ -28,42 +28,42 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.TextEditor
 {
-	[Name (nameof (WpfTipManagerCommandHandler))]
-	[ContentType ("text")]
-	[TextViewRole (PredefinedTextViewRoles.Interactive)]
-	[Export (typeof (ICommandHandler))]
-	[Order (Before = PredefinedCompletionNames.CompletionCommandHandler)]
-	sealed class WpfTipManagerCommandHandler :
-		ICommandHandler<EscapeKeyCommandArgs>
-		//FIXME: this is currently internal
-		//IDynamicCommandHandler<EscapeKeyCommandArgs>
-	{
-		#pragma warning disable 649 //field not assigned
+  [Name (nameof (WpfTipManagerCommandHandler))]
+  [ContentType ("text")]
+  [TextViewRole (PredefinedTextViewRoles.Interactive)]
+  [Export (typeof (ICommandHandler))]
+  [Order (Before = PredefinedCompletionNames.CompletionCommandHandler)]
+  sealed class WpfTipManagerCommandHandler :
+    ICommandHandler<EscapeKeyCommandArgs>
+    //FIXME: this is currently internal
+    //IDynamicCommandHandler<EscapeKeyCommandArgs>
+  {
+    #pragma warning disable 649 //field not assigned
 
-		[Import]
-		IObscuringTipManager obscuringTipManager;
+    [Import]
+    IObscuringTipManager obscuringTipManager;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		WpfObscuringTipManager cocoaTipManager;
-		WpfObscuringTipManager TipManager {
-			get {
-				if (cocoaTipManager == null) {
-					cocoaTipManager = (WpfObscuringTipManager)obscuringTipManager;
-				}
-				return cocoaTipManager;
-			}
-		}
+    WpfObscuringTipManager cocoaTipManager;
+    WpfObscuringTipManager TipManager {
+      get {
+        if (cocoaTipManager == null) {
+          cocoaTipManager = (WpfObscuringTipManager)obscuringTipManager;
+        }
+        return cocoaTipManager;
+      }
+    }
 
-		string INamed.DisplayName => nameof (WpfTipManagerCommandHandler);
+    string INamed.DisplayName => nameof (WpfTipManagerCommandHandler);
 
-		CommandState ICommandHandler<EscapeKeyCommandArgs>.GetCommandState (EscapeKeyCommandArgs args)
-			=> TipManager.HasStack (args.TextView) ? CommandState.Available : CommandState.Unspecified;
+    CommandState ICommandHandler<EscapeKeyCommandArgs>.GetCommandState (EscapeKeyCommandArgs args)
+      => TipManager.HasStack (args.TextView) ? CommandState.Available : CommandState.Unspecified;
 
-		//bool IDynamicCommandHandler<EscapeKeyCommandArgs>.CanExecuteCommand (EscapeKeyCommandArgs args)
-		//	=> TipManager.HasStack (args.TextView);
+    //bool IDynamicCommandHandler<EscapeKeyCommandArgs>.CanExecuteCommand (EscapeKeyCommandArgs args)
+    //  => TipManager.HasStack (args.TextView);
 
-		bool ICommandHandler<EscapeKeyCommandArgs>.ExecuteCommand (EscapeKeyCommandArgs args, CommandExecutionContext executionContext)
-			=> TipManager.DismissTopOfStack (args.TextView);
-	}
+    bool ICommandHandler<EscapeKeyCommandArgs>.ExecuteCommand (EscapeKeyCommandArgs args, CommandExecutionContext executionContext)
+      => TipManager.DismissTopOfStack (args.TextView);
+  }
 }

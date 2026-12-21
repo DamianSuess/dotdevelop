@@ -29,15 +29,15 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class ProjectTemplateCreateInformation : ProjectCreateInformation
-	{
-		public ProjectTemplateCreateInformation (ProjectCreateInformation projectCreateInformation, string userDefinedProjectName)
-			: base (projectCreateInformation)
-		{
-			UserDefinedProjectName = userDefinedProjectName;
-		}
+  class ProjectTemplateCreateInformation : ProjectCreateInformation
+  {
+    public ProjectTemplateCreateInformation (ProjectCreateInformation projectCreateInformation, string userDefinedProjectName)
+      : base (projectCreateInformation)
+    {
+      UserDefinedProjectName = userDefinedProjectName;
+    }
 
-		public string UserDefinedProjectName { get; set; }
-	}
+    public string UserDefinedProjectName { get; set; }
+  }
 }
 

@@ -30,20 +30,20 @@ using MonoDevelop.Debugger.VsCodeDebugProtocol;
 
 namespace MonoDevelop.Debugger.Tests
 {
-	[TestFixture]
-	public class VsCodeStackFrameTests
-	{
-		[Test]
-		public void TestHexDecode ()
-		{
-			var result = VsCodeStackFrame.HexToByteArray ("fFaAbB0012a1");
+  [TestFixture]
+  public class VsCodeStackFrameTests
+  {
+    [Test]
+    public void TestHexDecode ()
+    {
+      var result = VsCodeStackFrame.HexToByteArray ("fFaAbB0012a1");
 
-			Assert.AreEqual ((byte) 0xff, result[0], "result[0]");
-			Assert.AreEqual ((byte) 0xaa, result[1], "result[1]");
-			Assert.AreEqual ((byte) 0xbb, result[2], "result[2]");
-			Assert.AreEqual ((byte) 0x00, result[3], "result[3]");
-			Assert.AreEqual ((byte) 0x12, result[4], "result[4]");
-			Assert.AreEqual ((byte) 0xa1, result[5], "result[5]");
-		}
-	}
+      Assert.AreEqual ((byte) 0xff, result[0], "result[0]");
+      Assert.AreEqual ((byte) 0xaa, result[1], "result[1]");
+      Assert.AreEqual ((byte) 0xbb, result[2], "result[2]");
+      Assert.AreEqual ((byte) 0x00, result[3], "result[3]");
+      Assert.AreEqual ((byte) 0x12, result[4], "result[4]");
+      Assert.AreEqual ((byte) 0xa1, result[5], "result[5]");
+    }
+  }
 }

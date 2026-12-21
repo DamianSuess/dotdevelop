@@ -29,24 +29,24 @@ using Xwt.Drawing;
 
 namespace Xwt.Backends
 {
-	public interface ILabelBackend: IWidgetBackend
-	{
-		string Text { get; set; }
-		bool Selectable { get; set; }
-		Color TextColor { get; set; }
-		Alignment TextAlignment { get; set; }
-		EllipsizeMode Ellipsize { get; set; }
-		WrapMode Wrap { get; set; }
-		void SetFormattedText (FormattedText text);
-	}
-	
-	public interface ILabelEventSink : IWidgetEventSink
-	{
-		void OnLinkClicked (Uri target);
-	}
+  public interface ILabelBackend: IWidgetBackend
+  {
+    string Text { get; set; }
+    bool Selectable { get; set; }
+    Color TextColor { get; set; }
+    Alignment TextAlignment { get; set; }
+    EllipsizeMode Ellipsize { get; set; }
+    WrapMode Wrap { get; set; }
+    void SetFormattedText (FormattedText text);
+  }
+  
+  public interface ILabelEventSink : IWidgetEventSink
+  {
+    void OnLinkClicked (Uri target);
+  }
 
-	public enum LabelEvent
-	{
-		LinkClicked = 1
-	}
+  public enum LabelEvent
+  {
+    LinkClicked = 1
+  }
 }

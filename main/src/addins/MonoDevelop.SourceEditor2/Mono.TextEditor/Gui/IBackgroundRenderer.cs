@@ -29,8 +29,8 @@ using System.Collections.Generic;
 using Mono.TextEditor.Highlighting;
 namespace Mono.TextEditor
 {
-	interface IBackgroundRenderer
-	{
-		void Draw (Cairo.Context cr, Cairo.Rectangle area);
-	}
+  interface IBackgroundRenderer
+  {
+    void Draw (Cairo.Context cr, Cairo.Rectangle area);
+  }
 }

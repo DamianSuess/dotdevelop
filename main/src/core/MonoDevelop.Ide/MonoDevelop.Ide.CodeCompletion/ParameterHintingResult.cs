@@ -29,79 +29,79 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public class ParameterHintingResult : IReadOnlyList<ParameterHintingData>
-	{
-		public static readonly ParameterHintingResult Empty = new ParameterHintingResult (new List<ParameterHintingData> ());
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  public class ParameterHintingResult : IReadOnlyList<ParameterHintingData>
+  {
+    public static readonly ParameterHintingResult Empty = new ParameterHintingResult (new List<ParameterHintingData> ());
 
-		protected readonly List<ParameterHintingData> data;
+    protected readonly List<ParameterHintingData> data;
 
-		public int? SelectedItemIndex { get; set; }
+    public int? SelectedItemIndex { get; set; }
 
-		public TextSpan ApplicableSpan { get; set; }
+    public TextSpan ApplicableSpan { get; set; }
 
-		/// <summary>Used for positioning the parameter list tooltip</summary>
-		public int ParameterListStart { get; set; }
+    /// <summary>Used for positioning the parameter list tooltip</summary>
+    public int ParameterListStart { get; set; }
 
-		[Obsolete("Use ParameterHintingResult (List<ParameterHintingData> data). startOffset got replaced with ApplicableSpan.")]
-		public ParameterHintingResult (List<ParameterHintingData> data, int startOffset)
-		{
-			this.data = data;
-			ParameterListStart = startOffset;
-			ApplicableSpan = new TextSpan (startOffset, 0);
-		}
+    [Obsolete("Use ParameterHintingResult (List<ParameterHintingData> data). startOffset got replaced with ApplicableSpan.")]
+    public ParameterHintingResult (List<ParameterHintingData> data, int startOffset)
+    {
+      this.data = data;
+      ParameterListStart = startOffset;
+      ApplicableSpan = new TextSpan (startOffset, 0);
+    }
 
-		public ParameterHintingResult (List<ParameterHintingData> data)
-		{
-			this.data = data;
-		}
+    public ParameterHintingResult (List<ParameterHintingData> data)
+    {
+      this.data = data;
+    }
 
-		public override int GetHashCode ()
-		{
-			return ApplicableSpan.GetHashCode () ^ data.GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      return ApplicableSpan.GetHashCode () ^ data.GetHashCode ();
+    }
 
-		public override bool Equals (object obj)
-		{
-			return ReferenceEquals (this, obj);
-		}
+    public override bool Equals (object obj)
+    {
+      return ReferenceEquals (this, obj);
+    }
 
-		#region IEnumerable implementation
-		public IEnumerator<ParameterHintingData> GetEnumerator ()
-		{
-			return data.GetEnumerator ();
-		}
-		#endregion
+    #region IEnumerable implementation
+    public IEnumerator<ParameterHintingData> GetEnumerator ()
+    {
+      return data.GetEnumerator ();
+    }
+    #endregion
 
-		#region IEnumerable implementation
-		System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator ()
-		{
-			return data.GetEnumerator ();
-		}
-		#endregion
+    #region IEnumerable implementation
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator ()
+    {
+      return data.GetEnumerator ();
+    }
+    #endregion
 
-		#region IReadOnlyList implementation
-		public ParameterHintingData this [int index] {
-			get {
-				if (index < 0)
-					throw new ArgumentOutOfRangeException (nameof (index), "index < 0");
-				if (index >= data.Count)
-					throw new ArgumentOutOfRangeException (nameof (index), "index was >= " + data.Count + " was " + index);
-				return data [index];
-			}
-		}
-		#endregion
+    #region IReadOnlyList implementation
+    public ParameterHintingData this [int index] {
+      get {
+        if (index < 0)
+          throw new ArgumentOutOfRangeException (nameof (index), "index < 0");
+        if (index >= data.Count)
+          throw new ArgumentOutOfRangeException (nameof (index), "index was >= " + data.Count + " was " + index);
+        return data [index];
+      }
+    }
+    #endregion
 
-		#region IReadOnlyCollection implementation
-		public int Count {
-			get {
-				return data.Count;
-			}
-		}
+    #region IReadOnlyCollection implementation
+    public int Count {
+      get {
+        return data.Count;
+      }
+    }
 
 
-		#endregion
-	}
+    #endregion
+  }
 
 }
 

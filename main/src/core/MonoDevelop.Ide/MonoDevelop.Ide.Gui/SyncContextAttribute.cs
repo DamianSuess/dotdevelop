@@ -36,182 +36,182 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class SyncContextAttribute: ContextAttribute, IContributeObjectSink
-	{
-		Type contextType;
-		SyncContext syncContext;
-		
-		public SyncContextAttribute (Type contextType): base ("syncContextProperty")
-		{
-			this.contextType = contextType;
-		}
-		
-		public override bool IsContextOK (Context ctx, IConstructionCallMessage msg)
-		{
-			SyncContext sctx = SyncContext.GetContext ();
-			if (sctx == null || (sctx.GetType() != contextType)) {
-				syncContext = (SyncContext) Activator.CreateInstance (contextType);
-				return false;
-			}
-			else {
-				syncContext = sctx;
-				return true;
-			}
-		}
-		
-		public IMessageSink GetObjectSink (MarshalByRefObject ob, IMessageSink nextSink)
-		{
-			return new SyncContextDispatchSink (nextSink, syncContext, ob);
-		}
-		
-		public Type ConextType
-		{
-			get { return contextType; }
-		}
-	}
-	
-	internal class SyncContextDispatchSink: IMessageSink
-	{
-		IMessageSink nextSink;
-		SyncContext syncContext;
-		MarshalByRefObject target;
-		static bool isMono;
-		
-		static SyncContextDispatchSink ()
-		{
-			isMono = Type.GetType ("Mono.Runtime") != null;
-		}
-		
-		class MsgData
-		{
-			public IMessage InMessage;
-			public IMessage OutMessage;
-			public IMessageSink ReplySink;
-		}
+  public class SyncContextAttribute: ContextAttribute, IContributeObjectSink
+  {
+    Type contextType;
+    SyncContext syncContext;
+    
+    public SyncContextAttribute (Type contextType): base ("syncContextProperty")
+    {
+      this.contextType = contextType;
+    }
+    
+    public override bool IsContextOK (Context ctx, IConstructionCallMessage msg)
+    {
+      SyncContext sctx = SyncContext.GetContext ();
+      if (sctx == null || (sctx.GetType() != contextType)) {
+        syncContext = (SyncContext) Activator.CreateInstance (contextType);
+        return false;
+      }
+      else {
+        syncContext = sctx;
+        return true;
+      }
+    }
+    
+    public IMessageSink GetObjectSink (MarshalByRefObject ob, IMessageSink nextSink)
+    {
+      return new SyncContextDispatchSink (nextSink, syncContext, ob);
+    }
+    
+    public Type ConextType
+    {
+      get { return contextType; }
+    }
+  }
+  
+  internal class SyncContextDispatchSink: IMessageSink
+  {
+    IMessageSink nextSink;
+    SyncContext syncContext;
+    MarshalByRefObject target;
+    static bool isMono;
+    
+    static SyncContextDispatchSink ()
+    {
+      isMono = Type.GetType ("Mono.Runtime") != null;
+    }
+    
+    class MsgData
+    {
+      public IMessage InMessage;
+      public IMessage OutMessage;
+      public IMessageSink ReplySink;
+    }
 
-		public SyncContextDispatchSink (IMessageSink nextSink, SyncContext syncContext, MarshalByRefObject ob)
-		{
-			this.nextSink = nextSink;
-			this.syncContext = syncContext;
-			target = ob;
-		}
-		
+    public SyncContextDispatchSink (IMessageSink nextSink, SyncContext syncContext, MarshalByRefObject ob)
+    {
+      this.nextSink = nextSink;
+      this.syncContext = syncContext;
+      target = ob;
+    }
+    
         public IMessage SyncProcessMessage (IMessage msg)
-		{
-			if (syncContext == null) return nextSink.SyncProcessMessage (msg);
-			
-			IMethodMessage mm = (IMethodMessage)msg;
-			
-			if ((mm.MethodBase.Name == "FieldGetter" || mm.MethodBase.Name == "FieldSetter") && mm.MethodBase.DeclaringType == typeof(object)) {
-				return nextSink.SyncProcessMessage (msg);
-			}
+    {
+      if (syncContext == null) return nextSink.SyncProcessMessage (msg);
+      
+      IMethodMessage mm = (IMethodMessage)msg;
+      
+      if ((mm.MethodBase.Name == "FieldGetter" || mm.MethodBase.Name == "FieldSetter") && mm.MethodBase.DeclaringType == typeof(object)) {
+        return nextSink.SyncProcessMessage (msg);
+      }
 
-			MethodBase mb = GetRealMethod (mm);
-			
-			if (mb.IsDefined (typeof(FreeDispatchAttribute), true)) {
-				return nextSink.SyncProcessMessage (msg);
-			}
+      MethodBase mb = GetRealMethod (mm);
+      
+      if (mb.IsDefined (typeof(FreeDispatchAttribute), true)) {
+        return nextSink.SyncProcessMessage (msg);
+      }
 
-			if (mb.IsDefined (typeof(AsyncDispatchAttribute), true)) {
-				AsyncProcessMessage (msg, DummySink.Instance);
-				return new ReturnMessage (null, null, 0, null, (IMethodCallMessage)mm);
-			}
+      if (mb.IsDefined (typeof(AsyncDispatchAttribute), true)) {
+        AsyncProcessMessage (msg, DummySink.Instance);
+        return new ReturnMessage (null, null, 0, null, (IMethodCallMessage)mm);
+      }
 
-			MsgData md = new MsgData ();
-			md.InMessage = msg;
-			SyncContext oldCtx = SyncContext.GetContext ();
-			try {
-				SyncContext.SetContext (syncContext);
-				syncContext.Dispatch (new StatefulMessageHandler (DispatchMessage), md);
-			} finally {
-				SyncContext.SetContext (oldCtx);
-			}
-			
-			return md.OutMessage;
-		}
+      MsgData md = new MsgData ();
+      md.InMessage = msg;
+      SyncContext oldCtx = SyncContext.GetContext ();
+      try {
+        SyncContext.SetContext (syncContext);
+        syncContext.Dispatch (new StatefulMessageHandler (DispatchMessage), md);
+      } finally {
+        SyncContext.SetContext (oldCtx);
+      }
+      
+      return md.OutMessage;
+    }
 
-		MethodBase GetRealMethod (IMethodMessage mm)
-		{
-			if (Platform.IsWindows) {
-				// HACK: When running on .NET, mm.MethodBase returns the method for the type of the proxy
-				// instead of the target type. There is no legal way of getting the target type, so we have
-				// to use reflection here.
-				FieldInfo fi = mm.GetType ().GetField ("_ID", BindingFlags.NonPublic | BindingFlags.Instance);
-				if (fi != null) {
-					object id = fi.GetValue (mm);
-					PropertyInfo pi = id.GetType ().GetProperty ("ServerType", BindingFlags.NonPublic | BindingFlags.Instance);
-					if (pi != null) {
-						Type t = (Type) pi.GetValue (id, null);
-						MethodBase met = t.GetMethod (mm.MethodName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, (Type[])mm.MethodSignature, null);
-						if (met != null)
-							return met;
-					}
-				}
-			}
-			return mm.MethodBase;
-		}
-		
-		void DispatchMessage (object data)
-		{
-			MsgData md = (MsgData)data;
-			md.OutMessage = nextSink.SyncProcessMessage (md.InMessage);
-		}
-		
+    MethodBase GetRealMethod (IMethodMessage mm)
+    {
+      if (Platform.IsWindows) {
+        // HACK: When running on .NET, mm.MethodBase returns the method for the type of the proxy
+        // instead of the target type. There is no legal way of getting the target type, so we have
+        // to use reflection here.
+        FieldInfo fi = mm.GetType ().GetField ("_ID", BindingFlags.NonPublic | BindingFlags.Instance);
+        if (fi != null) {
+          object id = fi.GetValue (mm);
+          PropertyInfo pi = id.GetType ().GetProperty ("ServerType", BindingFlags.NonPublic | BindingFlags.Instance);
+          if (pi != null) {
+            Type t = (Type) pi.GetValue (id, null);
+            MethodBase met = t.GetMethod (mm.MethodName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, (Type[])mm.MethodSignature, null);
+            if (met != null)
+              return met;
+          }
+        }
+      }
+      return mm.MethodBase;
+    }
+    
+    void DispatchMessage (object data)
+    {
+      MsgData md = (MsgData)data;
+      md.OutMessage = nextSink.SyncProcessMessage (md.InMessage);
+    }
+    
         public IMessageCtrl AsyncProcessMessage (IMessage msg, IMessageSink replySink)
-		{
-			if (syncContext == null) return nextSink.AsyncProcessMessage (msg, replySink);
+    {
+      if (syncContext == null) return nextSink.AsyncProcessMessage (msg, replySink);
 
-			// Make a copy of the message since MS.NET seems to free the original message
-			// once it has been dispatched.
-			if (!isMono)
-				msg = new MethodCall (msg);
+      // Make a copy of the message since MS.NET seems to free the original message
+      // once it has been dispatched.
+      if (!isMono)
+        msg = new MethodCall (msg);
 
-			MsgData md = new MsgData ();
-			md.InMessage = msg;
-			md.ReplySink = replySink;
-			syncContext.AsyncDispatch (new StatefulMessageHandler (AsyncDispatchMessage), md);
-			return null;
-		}
-		
-		void AsyncDispatchMessage (object data)
-		{
-			MsgData md = (MsgData)data;
-			if (isMono) {
-				md.ReplySink.SyncProcessMessage (nextSink.SyncProcessMessage (md.InMessage));
-			} else {
-				// In MS.NET, async calls have to be dispatched using ExecuteMessage,
-				// but this doesn't work in mono because mono will route the message
-				// through the remoting context sink again causing an infinite loop.
-				IMethodCallMessage msg = (IMethodCallMessage) md.InMessage;
-				msg.MethodBase.Invoke (target, msg.Args);
-			}
-		}
-		
+      MsgData md = new MsgData ();
+      md.InMessage = msg;
+      md.ReplySink = replySink;
+      syncContext.AsyncDispatch (new StatefulMessageHandler (AsyncDispatchMessage), md);
+      return null;
+    }
+    
+    void AsyncDispatchMessage (object data)
+    {
+      MsgData md = (MsgData)data;
+      if (isMono) {
+        md.ReplySink.SyncProcessMessage (nextSink.SyncProcessMessage (md.InMessage));
+      } else {
+        // In MS.NET, async calls have to be dispatched using ExecuteMessage,
+        // but this doesn't work in mono because mono will route the message
+        // through the remoting context sink again causing an infinite loop.
+        IMethodCallMessage msg = (IMethodCallMessage) md.InMessage;
+        msg.MethodBase.Invoke (target, msg.Args);
+      }
+    }
+    
         public IMessageSink NextSink
-		{
-			get { return nextSink; }
-		}
-	}
-	
-	internal class DummySink: IMessageSink
-	{
-		public static DummySink Instance = new DummySink();
-		
+    {
+      get { return nextSink; }
+    }
+  }
+  
+  internal class DummySink: IMessageSink
+  {
+    public static DummySink Instance = new DummySink();
+    
         public IMessage SyncProcessMessage (IMessage msg)
-		{
-			// Ignore
-			return null;
-		}
-		
+    {
+      // Ignore
+      return null;
+    }
+    
         public IMessageCtrl AsyncProcessMessage (IMessage msg, IMessageSink replySink)
-		{
-			// Ignore
-			return null;
-		}
-		
+    {
+      // Ignore
+      return null;
+    }
+    
         public IMessageSink NextSink
-		{
-			get { return null; }
-		}
-	}
+    {
+      get { return null; }
+    }
+  }
 }

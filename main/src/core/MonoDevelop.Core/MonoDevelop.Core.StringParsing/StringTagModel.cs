@@ -29,80 +29,80 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.StringParsing
 {
-	public class StringTagModel: IStringTagModel
-	{
-		Dictionary<string,StringTagDescription> tags = new Dictionary<string, StringTagDescription> (StringComparer.InvariantCultureIgnoreCase);
-		List<object> objects = new List<object> ();
-		bool initialized;
-		
-		public void Add (object obj)
-		{
-			objects.Add (obj);
-			initialized = false;
-		}
-		
-		public void Add (StringTagModel source)
-		{
-			objects.Add (source);
-			initialized = false;
-		}
-		
-		public void Remove (object obj)
-		{
-			objects.Remove (obj);
-			initialized = false;
-		}
-		
-		void Initialize ()
-		{
-			initialized = true;
-			tags.Clear ();
-			foreach (IStringTagProvider provider in StringParserService.GetProviders ()) {
-				foreach (object obj in objects) {
-					if (obj is StringTagModel)
-						continue;
-					foreach (StringTagDescription tag in provider.GetTags (obj.GetType ())) {
-						if (!tags.ContainsKey (tag.Name)) {
-							tag.SetSource (provider, obj);
-							tags.Add (tag.Name, tag);
-						}
-					}
-				}
-				foreach (StringTagDescription tag in provider.GetTags (null)) {
-					if (!tags.ContainsKey (tag.Name)) {
-						tag.SetSource (provider, null);
-						tags.Add (tag.Name, tag);
-					}
-				}
-			}
-			foreach (object obj in objects) {
-				StringTagModel source = obj as StringTagModel;
-				if (source == null)
-					continue;
-				foreach (var tag in source.Tags.Values) {
-					if (!tags.ContainsKey (tag.Name)) {
-						tags.Add (tag.Name, tag);
-					}
-				}
-			}
-		}
-		
-		Dictionary<string,StringTagDescription> Tags {
-			get {
-				if (!initialized)
-					Initialize ();
-				return tags;
-			}
-		}
-		
-		public object GetValue (string name)
-		{
-			StringTagDescription td;
-			if (Tags.TryGetValue (name, out td))
-				return td.GetValue ();
-			else
-				return null;
-		}
-	}
+  public class StringTagModel: IStringTagModel
+  {
+    Dictionary<string,StringTagDescription> tags = new Dictionary<string, StringTagDescription> (StringComparer.InvariantCultureIgnoreCase);
+    List<object> objects = new List<object> ();
+    bool initialized;
+    
+    public void Add (object obj)
+    {
+      objects.Add (obj);
+      initialized = false;
+    }
+    
+    public void Add (StringTagModel source)
+    {
+      objects.Add (source);
+      initialized = false;
+    }
+    
+    public void Remove (object obj)
+    {
+      objects.Remove (obj);
+      initialized = false;
+    }
+    
+    void Initialize ()
+    {
+      initialized = true;
+      tags.Clear ();
+      foreach (IStringTagProvider provider in StringParserService.GetProviders ()) {
+        foreach (object obj in objects) {
+          if (obj is StringTagModel)
+            continue;
+          foreach (StringTagDescription tag in provider.GetTags (obj.GetType ())) {
+            if (!tags.ContainsKey (tag.Name)) {
+              tag.SetSource (provider, obj);
+              tags.Add (tag.Name, tag);
+            }
+          }
+        }
+        foreach (StringTagDescription tag in provider.GetTags (null)) {
+          if (!tags.ContainsKey (tag.Name)) {
+            tag.SetSource (provider, null);
+            tags.Add (tag.Name, tag);
+          }
+        }
+      }
+      foreach (object obj in objects) {
+        StringTagModel source = obj as StringTagModel;
+        if (source == null)
+          continue;
+        foreach (var tag in source.Tags.Values) {
+          if (!tags.ContainsKey (tag.Name)) {
+            tags.Add (tag.Name, tag);
+          }
+        }
+      }
+    }
+    
+    Dictionary<string,StringTagDescription> Tags {
+      get {
+        if (!initialized)
+          Initialize ();
+        return tags;
+      }
+    }
+    
+    public object GetValue (string name)
+    {
+      StringTagDescription td;
+      if (Tags.TryGetValue (name, out td))
+        return td.GetValue ();
+      else
+        return null;
+    }
+  }
 }
 

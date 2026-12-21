@@ -30,16 +30,16 @@ using System;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class Error
-	{
-		public string Message {
-			get;
-			private set;
-		}
-		
-		public Error (string msg)
-		{
-			this.Message = msg;
-		}
-	}
+  class Error
+  {
+    public string Message {
+      get;
+      private set;
+    }
+    
+    public Error (string msg)
+    {
+      this.Message = msg;
+    }
+  }
 }

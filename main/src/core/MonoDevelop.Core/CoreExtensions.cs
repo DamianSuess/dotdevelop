@@ -28,24 +28,24 @@ using MonoDevelop.Core;
 
 namespace System
 {
-	public static partial class CoreExtensions
-	{
-		public static Exception FlattenAggregate (this Exception ex)
-		{
-			return (ex as AggregateException)?.Flatten () ?? ex;
-		}
+  public static partial class CoreExtensions
+  {
+    public static Exception FlattenAggregate (this Exception ex)
+    {
+      return (ex as AggregateException)?.Flatten () ?? ex;
+    }
 
-		/// <summary>
-		/// Use this method to explicitly indicate that you don't care
-		/// about the result of an async call
-		/// </summary>
-		/// <param name="task">The task to forget</param>
-		public static void Ignore (this Task task)
-		{
-			_ = task.ContinueWith (t => {
-				LoggingService.LogError ("Async operation failed", t.Exception);
-			}, default, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Current);
-		}
-	}
+    /// <summary>
+    /// Use this method to explicitly indicate that you don't care
+    /// about the result of an async call
+    /// </summary>
+    /// <param name="task">The task to forget</param>
+    public static void Ignore (this Task task)
+    {
+      _ = task.ContinueWith (t => {
+        LoggingService.LogError ("Async operation failed", t.Exception);
+      }, default, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Current);
+    }
+  }
 }
 

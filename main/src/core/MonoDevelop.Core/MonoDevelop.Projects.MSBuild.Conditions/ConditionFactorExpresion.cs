@@ -32,79 +32,79 @@ using System.Globalization;
 using System.Xml;
 
 namespace MonoDevelop.Projects.MSBuild.Conditions {
-	internal sealed class ConditionFactorExpression : ConditionExpression {
+  internal sealed class ConditionFactorExpression : ConditionExpression {
 
-		static Hashtable trueValues;
-		static Hashtable falseValues;
-		
-		static ConditionFactorExpression ()
-		{
-			string[] trueValuesArray = new string[] {"true", "on", "yes"};
-			string[] falseValuesArray = new string[] {"false", "off", "no"};
-			
+    static Hashtable trueValues;
+    static Hashtable falseValues;
+    
+    static ConditionFactorExpression ()
+    {
+      string[] trueValuesArray = new string[] {"true", "on", "yes"};
+      string[] falseValuesArray = new string[] {"false", "off", "no"};
+      
 
-			trueValues = CollectionsUtil.CreateCaseInsensitiveHashtable ();
-			falseValues = CollectionsUtil.CreateCaseInsensitiveHashtable ();
-			
-			foreach (string s in trueValuesArray) {
-				trueValues.Add (s, s);
-			}
-			
-			foreach (string s in falseValuesArray) {
-				falseValues.Add (s, s);
-			}
-		}
+      trueValues = CollectionsUtil.CreateCaseInsensitiveHashtable ();
+      falseValues = CollectionsUtil.CreateCaseInsensitiveHashtable ();
+      
+      foreach (string s in trueValuesArray) {
+        trueValues.Add (s, s);
+      }
+      
+      foreach (string s in falseValuesArray) {
+        falseValues.Add (s, s);
+      }
+    }
 
-		readonly Token token;
-		public ConditionFactorExpression (in Token token)
-		{
-			this.token = token;
-		}
+    readonly Token token;
+    public ConditionFactorExpression (in Token token)
+    {
+      this.token = token;
+    }
 
-		public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
-		{
-			result = false;
-			if (token.Type != TokenType.String) {
-				return false;
-			}
+    public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
+    {
+      result = false;
+      if (token.Type != TokenType.String) {
+        return false;
+      }
 
-			bool canEvaluate = TryEvaluateToString (context, out string evaluatedToken);
-			if (!canEvaluate)
-				return false;
+      bool canEvaluate = TryEvaluateToString (context, out string evaluatedToken);
+      if (!canEvaluate)
+        return false;
 
-			if (trueValues [evaluatedToken] != null)
-				result = true;
-			else if (falseValues [evaluatedToken] != null)
-				result = false;
-			else
-				return false;
-			return true;
-		}
-		
-		public override bool TryEvaluateToNumber (IExpressionContext context, out float result)
-		{
-			result = 0;
-			if (token.Type != TokenType.Number && token.Type != TokenType.String)
-				return false;
+      if (trueValues [evaluatedToken] != null)
+        result = true;
+      else if (falseValues [evaluatedToken] != null)
+        result = false;
+      else
+        return false;
+      return true;
+    }
+    
+    public override bool TryEvaluateToNumber (IExpressionContext context, out float result)
+    {
+      result = 0;
+      if (token.Type != TokenType.Number && token.Type != TokenType.String)
+        return false;
 
-			// Use same styles used by Single.TryParse by default when culture not specified.
-			const NumberStyles styles = NumberStyles.Float | NumberStyles.AllowThousands;
-			return TryEvaluateToString (context, out string evaluatedString) &&
-				Single.TryParse (evaluatedString, styles, CultureInfo.InvariantCulture, out result);
-		}
-		
-		public override bool TryEvaluateToString (IExpressionContext context, out string result)
-		{
-			result = context.EvaluateString (token.Value);
-			return true;
-		}
+      // Use same styles used by Single.TryParse by default when culture not specified.
+      const NumberStyles styles = NumberStyles.Float | NumberStyles.AllowThousands;
+      return TryEvaluateToString (context, out string evaluatedString) &&
+        Single.TryParse (evaluatedString, styles, CultureInfo.InvariantCulture, out result);
+    }
+    
+    public override bool TryEvaluateToString (IExpressionContext context, out string result)
+    {
+      result = context.EvaluateString (token.Value);
+      return true;
+    }
 
-		public override bool TryEvaluateToVersion (IExpressionContext context, out Version result)
-		{
-			result = null;
-			return TryEvaluateToString (context, out string text) && Version.TryParse (text, out result);
-		}
+    public override bool TryEvaluateToVersion (IExpressionContext context, out Version result)
+    {
+      result = null;
+      return TryEvaluateToString (context, out string text) && Version.TryParse (text, out result);
+    }
 
-		internal Token Token => token;
-	}
+    internal Token Token => token;
+  }
 }

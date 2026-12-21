@@ -27,11 +27,11 @@ using System;
 
 namespace UserInterfaceTests
 {
-	public class TemplateSelectionException : Exception
-	{
-		public TemplateSelectionException (string message) : base (message)
-		{
-		}
-	}
+  public class TemplateSelectionException : Exception
+  {
+    public TemplateSelectionException (string message) : base (message)
+    {
+    }
+  }
 }
 

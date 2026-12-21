@@ -29,9 +29,9 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public interface ICustomDataItemHandler
-	{
-		DataCollection Serialize (object obj, ITypeSerializer handler);
-		void Deserialize (object obj, ITypeSerializer handler, DataCollection data);
-	}
+  public interface ICustomDataItemHandler
+  {
+    DataCollection Serialize (object obj, ITypeSerializer handler);
+    void Deserialize (object obj, ITypeSerializer handler, DataCollection data);
+  }
 }

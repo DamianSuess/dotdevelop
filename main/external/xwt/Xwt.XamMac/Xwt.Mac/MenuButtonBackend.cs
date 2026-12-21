@@ -34,106 +34,106 @@ using Xwt.Drawing;
 
 namespace Xwt.Mac
 {
-	public class MenuButtonBackend: ButtonBackend, IMenuButtonBackend
-	{
-		public MenuButtonBackend ()
-		{
-		}
+  public class MenuButtonBackend: ButtonBackend, IMenuButtonBackend
+  {
+    public MenuButtonBackend ()
+    {
+    }
 
-		new IMenuButtonEventSink EventSink {
-			get { return (IMenuButtonEventSink)base.EventSink; }
-		}
+    new IMenuButtonEventSink EventSink {
+      get { return (IMenuButtonEventSink)base.EventSink; }
+    }
 
-		public override void Initialize ()
-		{
-			ViewObject = new MacMenuButton (EventSink, ApplicationContext);
-		}
+    public override void Initialize ()
+    {
+      ViewObject = new MacMenuButton (EventSink, ApplicationContext);
+    }
 
-		public override Color BackgroundColor {
-			get { return ((MacMenuButton)Widget).BackgroundColor; }
-			set { ((MacMenuButton)Widget).BackgroundColor = value; }
-		}
-	}
+    public override Color BackgroundColor {
+      get { return ((MacMenuButton)Widget).BackgroundColor; }
+      set { ((MacMenuButton)Widget).BackgroundColor = value; }
+    }
+  }
 
-	class MacMenuButton: NSPopUpButton, IViewObject
-	{
-		ApplicationContext context;
-		IMenuButtonEventSink eventSink;
+  class MacMenuButton: NSPopUpButton, IViewObject
+  {
+    ApplicationContext context;
+    IMenuButtonEventSink eventSink;
 
-		public MacMenuButton (IntPtr p): base (p)
-		{
-		}
-		
-		public MacMenuButton (IMenuButtonEventSink eventSink, ApplicationContext context)
-		{
-			this.eventSink = eventSink;
-			this.context = context;
+    public MacMenuButton (IntPtr p): base (p)
+    {
+    }
+    
+    public MacMenuButton (IMenuButtonEventSink eventSink, ApplicationContext context)
+    {
+      this.eventSink = eventSink;
+      this.context = context;
 
-			Cell = new ColoredPopUpButtonCell ();
+      Cell = new ColoredPopUpButtonCell ();
 
-			PullsDown = true;
-			Activated += delegate {
-				context.InvokeUserCode (eventSink.OnClicked);
-			};
+      PullsDown = true;
+      Activated += delegate {
+        context.InvokeUserCode (eventSink.OnClicked);
+      };
 
-			NSNotificationCenter.DefaultCenter.AddObserver ((NSString)"NSPopUpButtonWillPopUpNotification", CreateMenu, this);
-			AddItem ("");
-		}
+      NSNotificationCenter.DefaultCenter.AddObserver ((NSString)"NSPopUpButtonWillPopUpNotification", CreateMenu, this);
+      AddItem ("");
+    }
 
-		void CreateMenu (NSNotification notif)
-		{
-			MenuBackend m = null;
-			context.InvokeUserCode (delegate {
-				m = (MenuBackend) eventSink.OnCreateMenu ();
-			});
-			if (m != null) {
-				// FIXME: mutating the Menu feels nasty, but NSPopUpButton doesn't give us much choice.. :/
-				// see http://www.cocoabuilder.com/archive/cocoa/115220-nspopupbutton-and-actions.html
-				if (m.ItemAt (0).Title != Title)
-					m.InsertItem (new NSMenuItem (Title), 0);
-				Menu = m;
-			}
-		}
-		
-		public ViewBackend Backend { get; set; }
-		
-		public NSView View {
-			get { return this; }
-		}
-		
-		public void EnableEvent (Xwt.Backends.ButtonEvent ev)
-		{
-		}
-		
-		public void DisableEvent (Xwt.Backends.ButtonEvent ev)
-		{
-		}
+    void CreateMenu (NSNotification notif)
+    {
+      MenuBackend m = null;
+      context.InvokeUserCode (delegate {
+        m = (MenuBackend) eventSink.OnCreateMenu ();
+      });
+      if (m != null) {
+        // FIXME: mutating the Menu feels nasty, but NSPopUpButton doesn't give us much choice.. :/
+        // see http://www.cocoabuilder.com/archive/cocoa/115220-nspopupbutton-and-actions.html
+        if (m.ItemAt (0).Title != Title)
+          m.InsertItem (new NSMenuItem (Title), 0);
+        Menu = m;
+      }
+    }
+    
+    public ViewBackend Backend { get; set; }
+    
+    public NSView View {
+      get { return this; }
+    }
+    
+    public void EnableEvent (Xwt.Backends.ButtonEvent ev)
+    {
+    }
+    
+    public void DisableEvent (Xwt.Backends.ButtonEvent ev)
+    {
+    }
 
-		public Color BackgroundColor {
-			get {
-				return ((ColoredPopUpButtonCell)Cell).Color.GetValueOrDefault();
-			}
-			set {
-				((ColoredPopUpButtonCell)Cell).Color = value;
-			}
-		}
+    public Color BackgroundColor {
+      get {
+        return ((ColoredPopUpButtonCell)Cell).Color.GetValueOrDefault();
+      }
+      set {
+        ((ColoredPopUpButtonCell)Cell).Color = value;
+      }
+    }
 
-		class ColoredPopUpButtonCell : NSPopUpButtonCell
-		{
-			public Color? Color { get; set; }
+    class ColoredPopUpButtonCell : NSPopUpButtonCell
+    {
+      public Color? Color { get; set; }
 
-			public override void DrawBezelWithFrame (CGRect frame, NSView controlView)
-			{
-				controlView.DrawWithColorTransform(Color, delegate { base.DrawBezelWithFrame (frame, controlView); });
-			}
-		}
+      public override void DrawBezelWithFrame (CGRect frame, NSView controlView)
+      {
+        controlView.DrawWithColorTransform(Color, delegate { base.DrawBezelWithFrame (frame, controlView); });
+      }
+    }
 
 
-		protected override void Dispose (bool disposing)
-		{
-			NSNotificationCenter.DefaultCenter.RemoveObserver (this);
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      NSNotificationCenter.DefaultCenter.RemoveObserver (this);
+      base.Dispose (disposing);
+    }
+  }
 }
 

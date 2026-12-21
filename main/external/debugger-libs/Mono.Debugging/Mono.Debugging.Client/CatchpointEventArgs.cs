@@ -29,15 +29,15 @@ using System;
 
 namespace Mono.Debugging.Client
 {
-	public class CatchpointEventArgs : EventArgs
-	{
-		public CatchpointEventArgs (Catchpoint cp)
-		{
-			Catchpoint = cp;
-		}
-		
-		public Catchpoint Catchpoint {
-			get; private set;
-		}
-	}
+  public class CatchpointEventArgs : EventArgs
+  {
+    public CatchpointEventArgs (Catchpoint cp)
+    {
+      Catchpoint = cp;
+    }
+    
+    public Catchpoint Catchpoint {
+      get; private set;
+    }
+  }
 }

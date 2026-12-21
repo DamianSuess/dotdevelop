@@ -8,51 +8,51 @@ using Foundation;
 
 namespace macdoc
 {
-	[Register ("BookmarkPopover")]
-	partial class BookmarkPopover
-	{
-		[Outlet]
-		AppKit.NSButton doneButton { get; set; }
+  [Register ("BookmarkPopover")]
+  partial class BookmarkPopover
+  {
+    [Outlet]
+    AppKit.NSButton doneButton { get; set; }
 
-		[Outlet]
-		AppKit.NSButton deleteButton { get; set; }
+    [Outlet]
+    AppKit.NSButton deleteButton { get; set; }
 
-		[Outlet]
-		AppKit.NSFormCell nameField { get; set; }
+    [Outlet]
+    AppKit.NSFormCell nameField { get; set; }
 
-		[Outlet]
-		AppKit.NSFormCell notesField { get; set; }
-		
-		void ReleaseDesignerOutlets ()
-		{
-			if (doneButton != null) {
-				doneButton.Dispose ();
-				doneButton = null;
-			}
+    [Outlet]
+    AppKit.NSFormCell notesField { get; set; }
+    
+    void ReleaseDesignerOutlets ()
+    {
+      if (doneButton != null) {
+        doneButton.Dispose ();
+        doneButton = null;
+      }
 
-			if (deleteButton != null) {
-				deleteButton.Dispose ();
-				deleteButton = null;
-			}
+      if (deleteButton != null) {
+        deleteButton.Dispose ();
+        deleteButton = null;
+      }
 
-			if (nameField != null) {
-				nameField.Dispose ();
-				nameField = null;
-			}
+      if (nameField != null) {
+        nameField.Dispose ();
+        nameField = null;
+      }
 
-			if (notesField != null) {
-				notesField.Dispose ();
-				notesField = null;
-			}
-		}
-	}
+      if (notesField != null) {
+        notesField.Dispose ();
+        notesField = null;
+      }
+    }
+  }
 
-	[Register ("BookmarkPopoverController")]
-	partial class BookmarkPopoverController
-	{
-		
-		void ReleaseDesignerOutlets ()
-		{
-		}
-	}
+  [Register ("BookmarkPopoverController")]
+  partial class BookmarkPopoverController
+  {
+    
+    void ReleaseDesignerOutlets ()
+    {
+    }
+  }
 }

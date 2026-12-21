@@ -30,16 +30,16 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	[Flags]
-	public enum DragOperation {
-		None = 0,
-		Copy = 1,
-		Move = 2
-	}
-	
-	public enum DropPosition {
-		Into = 0,
-		Before = 1,
-		After = 2
-	}
+  [Flags]
+  public enum DragOperation {
+    None = 0,
+    Copy = 1,
+    Move = 2
+  }
+  
+  public enum DropPosition {
+    Into = 0,
+    Before = 1,
+    After = 2
+  }
 }

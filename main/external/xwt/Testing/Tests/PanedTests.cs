@@ -27,19 +27,19 @@ using System;
 
 namespace Xwt
 {
-	public abstract class PanedTests: ContainerTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return CreatePaned ();
-		}
-		
-		protected override void AddChild (Widget parent, Widget child)
-		{
-			((Paned)parent).Panel1.Content = child;
-		}
+  public abstract class PanedTests: ContainerTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return CreatePaned ();
+    }
+    
+    protected override void AddChild (Widget parent, Widget child)
+    {
+      ((Paned)parent).Panel1.Content = child;
+    }
 
-		public abstract Paned CreatePaned ();
-	}
+    public abstract Paned CreatePaned ();
+  }
 }
 

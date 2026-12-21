@@ -30,37 +30,37 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Parser
 {
-	public class XmlProcessingInstructionState : XmlParserState
-	{
-		const int NOMATCH = 0;
-		const int QUESTION = 1;
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				context.Nodes.Push (new XProcessingInstruction (context.LocationMinus ("<?".Length)));
-			}
-			
-			if (c == '?') {
-				if (context.StateTag == NOMATCH) {
-					context.StateTag = QUESTION;
-					return null;
-				}
-			} else if (c == '>' && context.StateTag == QUESTION) {
-				// if the '?' is followed by a '>', the state has ended
-				// so attach a node to the DOM and end the state
-				var xpi = (XProcessingInstruction) context.Nodes.Pop ();
-				
-				if (context.BuildTree) {
-					xpi.End (context.Location);
-					((XContainer) context.Nodes.Peek ()).AddChildNode (xpi); 
-				}
-				return Parent;
-			} else {
-				context.StateTag = NOMATCH;
-			}
-			
-			return null;
-		}
-	}
+  public class XmlProcessingInstructionState : XmlParserState
+  {
+    const int NOMATCH = 0;
+    const int QUESTION = 1;
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        context.Nodes.Push (new XProcessingInstruction (context.LocationMinus ("<?".Length)));
+      }
+      
+      if (c == '?') {
+        if (context.StateTag == NOMATCH) {
+          context.StateTag = QUESTION;
+          return null;
+        }
+      } else if (c == '>' && context.StateTag == QUESTION) {
+        // if the '?' is followed by a '>', the state has ended
+        // so attach a node to the DOM and end the state
+        var xpi = (XProcessingInstruction) context.Nodes.Pop ();
+        
+        if (context.BuildTree) {
+          xpi.End (context.Location);
+          ((XContainer) context.Nodes.Peek ()).AddChildNode (xpi); 
+        }
+        return Parent;
+      } else {
+        context.StateTag = NOMATCH;
+      }
+      
+      return null;
+    }
+  }
 }

@@ -31,35 +31,35 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	class NuGetSystemInformation : ISystemInformationProvider
-	{
-		public string Title {
-			get { return "NuGet"; }
-		}
+  class NuGetSystemInformation : ISystemInformationProvider
+  {
+    public string Title {
+      get { return "NuGet"; }
+    }
 
-		public string Description {
-			get {
-				return GetDescription ();
-			}
-		}
+    public string Description {
+      get {
+        return GetDescription ();
+      }
+    }
 
-		public string Version => GetNuGetVersion ();
+    public string Version => GetNuGetVersion ();
 
-		static string GetDescription ()
-		{
-			return GettextCatalog.GetString ("Version: {0}", GetNuGetVersion ());
-		}
+    static string GetDescription ()
+    {
+      return GettextCatalog.GetString ("Version: {0}", GetNuGetVersion ());
+    }
 
-		static string GetNuGetVersion ()
-		{
-			var assembly = typeof(NuGetProject).Assembly;
-			try {
-				var fileVersionInfo = FileVersionInfo.GetVersionInfo (assembly.Location);
-				return fileVersionInfo.FileVersion;
-			} catch {
-				return assembly.GetName ().Version.ToString ();
-			}
-		}
-	}
+    static string GetNuGetVersion ()
+    {
+      var assembly = typeof(NuGetProject).Assembly;
+      try {
+        var fileVersionInfo = FileVersionInfo.GetVersionInfo (assembly.Location);
+        return fileVersionInfo.FileVersion;
+      } catch {
+        return assembly.GetName ().Version.ToString ();
+      }
+    }
+  }
 }
 

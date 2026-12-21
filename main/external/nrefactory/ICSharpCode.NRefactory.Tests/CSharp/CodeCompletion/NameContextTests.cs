@@ -29,185 +29,185 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class NameContextTests : TestBase
-	{
-		[Test]
-		public void TestNamespaceName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$namespace n$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		[Test]
-		public void TestNamespaceNameCase2 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$namespace $");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
+  [TestFixture]
+  public class NameContextTests : TestBase
+  {
+    [Test]
+    public void TestNamespaceName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$namespace n$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    [Test]
+    public void TestNamespaceNameCase2 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$namespace $");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
 
-		[Test]
-		public void TestNamespaceNameCase3 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$namespace Foo.b$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
+    [Test]
+    public void TestNamespaceNameCase3 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$namespace Foo.b$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
 
-		[Test]
-		public void TestNamespaceNameCase4 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$namespace Foo.$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
+    [Test]
+    public void TestNamespaceNameCase4 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$namespace Foo.$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
 
-		[Test]
-		public void TestClassName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$class n$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestStructName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$struct n$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestInterfaceName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$interface n$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestEnumName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$enum n$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestDelegateName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$delegate void n$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestClassTypeParameter ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$class MyClass<T$");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestFieldName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+    [Test]
+    public void TestClassName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$class n$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestStructName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$struct n$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestInterfaceName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$interface n$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestEnumName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$enum n$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestDelegateName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$delegate void n$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestClassTypeParameter ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$class MyClass<T$");
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestFieldName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	$int f$
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestParameterName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestParameterName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	$void SomeMethod(int f$
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestLocalVariableName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestLocalVariableName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	void Test() 
 	{
 		$int f$
 	}
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test]
-		public void TestForeachLocalVariableName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test]
+    public void TestForeachLocalVariableName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	void Test() 
 	{
 		$foreach (int f$
 	}
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
 
-		[Test]
-		public void TestForLoopLocalVariableName ()
-		{
+    [Test]
+    public void TestForLoopLocalVariableName ()
+    {
 
-			var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+      var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	void Test() 
 	{
 		$for (int f$
 	}
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
 
-		[Test]
-		public void TestCatchExceptionName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+    [Test]
+    public void TestCatchExceptionName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	void Test() 
 	{
 		$try {
 		} catch (Exception e$
 	}
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-			/// <summary>
-		/// Bug 2198 - Typing generic argument to a class/method pops up type completion window
-		/// </summary>
-		[Test]
-		public void TestBug2198 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"$class Klass <T$", provider => {
-				Assert.AreEqual (0, provider.Count, "provider needs to be empty");
-			});
-		}
-		
-		[Test]
-		public void TestBug2198Case2 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"$class Klass { void Test<T$", provider => {
-				Assert.AreEqual (0, provider.Count, "provider needs to be empty");
-			});
-		}
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+      /// <summary>
+    /// Bug 2198 - Typing generic argument to a class/method pops up type completion window
+    /// </summary>
+    [Test]
+    public void TestBug2198 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"$class Klass <T$", provider => {
+        Assert.AreEqual (0, provider.Count, "provider needs to be empty");
+      });
+    }
+    
+    [Test]
+    public void TestBug2198Case2 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"$class Klass { void Test<T$", provider => {
+        Assert.AreEqual (0, provider.Count, "provider needs to be empty");
+      });
+    }
 
-		[Test]
-		public void TestIndexerParameterName ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+    [Test]
+    public void TestIndexerParameterName ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	$public int this [int f$
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-			provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+      provider = CodeCompletionBugTests.CreateProvider (@"class MyClass {
 	$public int this [int f, string x$
 }");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
 
-		/// <summary>
-		/// Bug 11609 - Completion engine offers namespaces when user types anonymous method parameter name
-		/// </summary>
-		[Test]
-		public void TestBug11609 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"using System;
+    /// <summary>
+    /// Bug 11609 - Completion engine offers namespaces when user types anonymous method parameter name
+    /// </summary>
+    [Test]
+    public void TestBug11609 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"using System;
 
 namespace MyApplication
 {
@@ -223,15 +223,15 @@ namespace MyApplication
     }
 }
 ", provider => Assert.AreEqual(0, provider.Count, "provider needs to be empty"));
-		}
+    }
 
-		/// <summary>
-		/// Bug 13365 - Suggestion context lost after ( in lambda args
-		/// </summary>
-		[Test]
-		public void TestBug13365 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"using System;
+    /// <summary>
+    /// Bug 13365 - Suggestion context lost after ( in lambda args
+    /// </summary>
+    [Test]
+    public void TestBug13365 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"using System;
 using System.Threading.Tasks;
 
 namespace MyApplication
@@ -246,14 +246,14 @@ namespace MyApplication
 }
 ", provider => {
 
-				Assert.IsFalse (provider.AutoSelect);
-			});
-		}
+        Assert.IsFalse (provider.AutoSelect);
+      });
+    }
 
-		[Test]
-		public void TestLambda ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"using System;
+    [Test]
+    public void TestLambda ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"using System;
 using System.IO;
 
 class Foo
@@ -266,15 +266,15 @@ class Foo
 	}
 }
 ", provider => Assert.AreEqual(0, provider.Count, "provider needs to be empty"));
-		}
+    }
 
-		/// <summary>
-		/// Bug 16491 - Wrong completion on multiple parameter lambdas
-		/// </summary>
-		[Test]
-		public void TestBug16491 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+    /// <summary>
+    /// Bug 16491 - Wrong completion on multiple parameter lambdas
+    /// </summary>
+    [Test]
+    public void TestBug16491 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 using System.IO;
 
@@ -287,12 +287,12 @@ class Foo
 }
 ", provider => Assert.AreEqual(0, provider.Count, "provider needs to be empty"));
 
-		}
+    }
 
-		[Test]
-		public void TestBug16491Case2 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+    [Test]
+    public void TestBug16491Case2 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 using System.IO;
 
@@ -305,9 +305,9 @@ class Foo
 }
 ", provider => Assert.AreEqual(0, provider.Count, "provider needs to be empty"));
 
-		}
+    }
 
 
-	}
+  }
 }
 

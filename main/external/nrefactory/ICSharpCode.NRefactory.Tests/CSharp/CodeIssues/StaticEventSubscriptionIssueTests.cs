@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class StaticEventSubscriptionIssueTests: InspectionActionTestBase
-	{
-		[Test]
-		public void TestAnonymousMethodSubscription()
-		{
-			TestIssue<StaticEventSubscriptionIssue>(@"
+  [TestFixture]
+  public class StaticEventSubscriptionIssueTests: InspectionActionTestBase
+  {
+    [Test]
+    public void TestAnonymousMethodSubscription()
+    {
+      TestIssue<StaticEventSubscriptionIssue>(@"
 using System;
 
 class Foo
@@ -51,12 +51,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAnonymousMethodSubscription_ValidCase()
-		{
-			TestWrongContext<StaticEventSubscriptionIssue>(@"
+    [Test]
+    public void TestAnonymousMethodSubscription_ValidCase()
+    {
+      TestWrongContext<StaticEventSubscriptionIssue>(@"
 using System;
 
 class Foo
@@ -71,13 +71,13 @@ class Foo
 	}
 }
 ");
-		}
-	
-	
-		[Test]
-		public void TestIssue()
-		{
-			TestIssue<StaticEventSubscriptionIssue>(@"
+    }
+  
+  
+    [Test]
+    public void TestIssue()
+    {
+      TestIssue<StaticEventSubscriptionIssue>(@"
 using System;
 
 class Foo
@@ -93,12 +93,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNoIssue()
-		{
-			TestWrongContext<StaticEventSubscriptionIssue>(@"
+    [Test]
+    public void TestNoIssue()
+    {
+      TestWrongContext<StaticEventSubscriptionIssue>(@"
 using System;
 
 class Foo
@@ -119,12 +119,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNonStatic()
-		{
-			TestWrongContext<StaticEventSubscriptionIssue>(@"
+    [Test]
+    public void TestNonStatic()
+    {
+      TestWrongContext<StaticEventSubscriptionIssue>(@"
 using System;
 
 class Foo
@@ -141,12 +141,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNullAssignment()
-		{
-			TestWrongContext<StaticEventSubscriptionIssue>(@"
+    [Test]
+    public void TestNullAssignment()
+    {
+      TestWrongContext<StaticEventSubscriptionIssue>(@"
 using System;
 
 class Foo
@@ -167,7 +167,7 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

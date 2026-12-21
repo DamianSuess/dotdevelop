@@ -28,10 +28,10 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PerformanceTesting
 {
-	public sealed class BenchmarkCategory : CategoryAttribute
-	{
-		public BenchmarkCategory () : base ("Performance")
-		{
-		}
-	}
+  public sealed class BenchmarkCategory : CategoryAttribute
+  {
+    public BenchmarkCategory () : base ("Performance")
+    {
+    }
+  }
 }

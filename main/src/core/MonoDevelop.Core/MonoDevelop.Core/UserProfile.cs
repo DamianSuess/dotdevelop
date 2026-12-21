@@ -29,297 +29,297 @@ using System.Linq;
 
 namespace MonoDevelop.Core
 {
-	public class UserProfile
-	{
-		const string PROFILE_ENV_VAR = "MONODEVELOP_PROFILE";
+  public class UserProfile
+  {
+    const string PROFILE_ENV_VAR = "MONODEVELOP_PROFILE";
 
-		//These are the known profile versions that can be migrated.
-		//MUST BE SORTED, low to high.
-		//The last is the current profile version.
-		//Should be increased only for major MD versions. Cannot contain '+' or '-'.
-		internal static string[] ProfileVersions = new[] {
-			"2.4",
-			"2.6",
-			"2.7",
-			"2.8",
-			"3.0",
-			"4.0",
-			"5.0",
-			"6.0",
-			"7.0",
-			"8.0"
-		};
+    //These are the known profile versions that can be migrated.
+    //MUST BE SORTED, low to high.
+    //The last is the current profile version.
+    //Should be increased only for major MD versions. Cannot contain '+' or '-'.
+    internal static string[] ProfileVersions = new[] {
+      "2.4",
+      "2.6",
+      "2.7",
+      "2.8",
+      "3.0",
+      "4.0",
+      "5.0",
+      "6.0",
+      "7.0",
+      "8.0"
+    };
 
-		bool createFolders = false;
+    bool createFolders = false;
 
-		static UserProfile ()
-		{
-			Current = GetProfile (ProfileVersions[ProfileVersions.Length-1]);
-		}
-		
-		public static UserProfile Current { get; private set; }
+    static UserProfile ()
+    {
+      Current = GetProfile (ProfileVersions[ProfileVersions.Length-1]);
+    }
+    
+    public static UserProfile Current { get; private set; }
 
-		FilePath cacheDir;
-		/// <summary>Location for cached data that can be regenerated.</summary>
-		public FilePath CacheDir {
-			get => cacheDir;
-			private set {
-				cacheDir = value;
-				EnsureDirectoryExistsIfNeeded (value);
-			}
-		}
+    FilePath cacheDir;
+    /// <summary>Location for cached data that can be regenerated.</summary>
+    public FilePath CacheDir {
+      get => cacheDir;
+      private set {
+        cacheDir = value;
+        EnsureDirectoryExistsIfNeeded (value);
+      }
+    }
 
-		FilePath configDir;
-		/// <summary>Location for current preferences/settings.</summary>
-		public FilePath ConfigDir {
-			get => configDir;
-			private set {
-				configDir = value;
-				EnsureDirectoryExistsIfNeeded (value);
-			}
-		}
+    FilePath configDir;
+    /// <summary>Location for current preferences/settings.</summary>
+    public FilePath ConfigDir {
+      get => configDir;
+      private set {
+        configDir = value;
+        EnsureDirectoryExistsIfNeeded (value);
+      }
+    }
 
-		FilePath localConfigDir;
-		/// <summary>Preferences/settings specific to the local machine.</summary>
-		public FilePath LocalConfigDir {
-			get => localConfigDir;
-			private set {
-				localConfigDir = value;
-				EnsureDirectoryExistsIfNeeded (value);
-			}
-		}
+    FilePath localConfigDir;
+    /// <summary>Preferences/settings specific to the local machine.</summary>
+    public FilePath LocalConfigDir {
+      get => localConfigDir;
+      private set {
+        localConfigDir = value;
+        EnsureDirectoryExistsIfNeeded (value);
+      }
+    }
 
-		FilePath userDataRoot;
-		/// <summary>User-visible root location for user-created data files such as templates, snippets and color schemes.</summary>
-		public FilePath UserDataRoot {
-			get => userDataRoot;
-			private set {
-				userDataRoot = value;
-				EnsureDirectoryExistsIfNeeded (value);
-			}
-		}
+    FilePath userDataRoot;
+    /// <summary>User-visible root location for user-created data files such as templates, snippets and color schemes.</summary>
+    public FilePath UserDataRoot {
+      get => userDataRoot;
+      private set {
+        userDataRoot = value;
+        EnsureDirectoryExistsIfNeeded (value);
+      }
+    }
 
-		FilePath logDir;
-		/// <summary>Location for log files.</summary>
-		public FilePath LogDir {
-			get => logDir;
-			private set {
-				logDir = value;
-				EnsureDirectoryExistsIfNeeded (value);
-			}
-		}
+    FilePath logDir;
+    /// <summary>Location for log files.</summary>
+    public FilePath LogDir {
+      get => logDir;
+      private set {
+        logDir = value;
+        EnsureDirectoryExistsIfNeeded (value);
+      }
+    }
 
-		FilePath localInstallPath;
-		/// <summary>Location for files installed from external sources.</summary>
-		public FilePath LocalInstallDir {
-			get => localInstallPath;
-			private set {
-				localInstallPath = value;
-				EnsureDirectoryExistsIfNeeded (value);
-			}
-		}
+    FilePath localInstallPath;
+    /// <summary>Location for files installed from external sources.</summary>
+    public FilePath LocalInstallDir {
+      get => localInstallPath;
+      private set {
+        localInstallPath = value;
+        EnsureDirectoryExistsIfNeeded (value);
+      }
+    }
 
-		FilePath tempDir;
-		//TODO: clear out temp files at startup
-		/// <summary>Location for temporary files.</summary>
-		public FilePath TempDir {
-			get => tempDir;
-			private set {
-				tempDir = value;
-				EnsureDirectoryExistsIfNeeded (value);
-			}
-		}
-		
-		/// <summary>Gets a location by its ID.</summary>
-		internal FilePath GetLocation (UserDataKind kind)
-		{
-			switch (kind) {
-			case UserDataKind.LocalInstall:
-				return LocalInstallDir;
-			case UserDataKind.Cache:
-				return CacheDir;
-			case UserDataKind.UserData:
-				return UserDataRoot;
-			case UserDataKind.Logs:
-				return LogDir;
-			case UserDataKind.Config:
-				return ConfigDir;
-			case UserDataKind.LocalConfig:
-				return LocalConfigDir;
-			case UserDataKind.Temp:
-				return TempDir;
-			default:
-				throw new ArgumentException ("Unknown UserDataLocation:" + kind.ToString ());
-			}
-		}
-		
-		internal static UserProfile GetProfile (string profileVersion, bool ensureCreated = true)
-		{
-			var brandedEnvVar = BrandingService.BrandEnvironmentVariable (PROFILE_ENV_VAR);
+    FilePath tempDir;
+    //TODO: clear out temp files at startup
+    /// <summary>Location for temporary files.</summary>
+    public FilePath TempDir {
+      get => tempDir;
+      private set {
+        tempDir = value;
+        EnsureDirectoryExistsIfNeeded (value);
+      }
+    }
+    
+    /// <summary>Gets a location by its ID.</summary>
+    internal FilePath GetLocation (UserDataKind kind)
+    {
+      switch (kind) {
+      case UserDataKind.LocalInstall:
+        return LocalInstallDir;
+      case UserDataKind.Cache:
+        return CacheDir;
+      case UserDataKind.UserData:
+        return UserDataRoot;
+      case UserDataKind.Logs:
+        return LogDir;
+      case UserDataKind.Config:
+        return ConfigDir;
+      case UserDataKind.LocalConfig:
+        return LocalConfigDir;
+      case UserDataKind.Temp:
+        return TempDir;
+      default:
+        throw new ArgumentException ("Unknown UserDataLocation:" + kind.ToString ());
+      }
+    }
+    
+    internal static UserProfile GetProfile (string profileVersion, bool ensureCreated = true)
+    {
+      var brandedEnvVar = BrandingService.BrandEnvironmentVariable (PROFILE_ENV_VAR);
 
-			FilePath testProfileRoot = Environment.GetEnvironmentVariable (brandedEnvVar);
-			if (!testProfileRoot.IsNullOrEmpty)
-				return UserProfile.ForTest (profileVersion, testProfileRoot, ensureCreated);
-			
-			if (Platform.IsWindows)
-				return UserProfile.ForWindows (profileVersion, ensureCreated);
-			else if (Platform.IsMac)
-				return UserProfile.ForMac (profileVersion, ensureCreated);
-			else
-				return UserProfile.ForUnix (profileVersion, ensureCreated);
-		}
+      FilePath testProfileRoot = Environment.GetEnvironmentVariable (brandedEnvVar);
+      if (!testProfileRoot.IsNullOrEmpty)
+        return UserProfile.ForTest (profileVersion, testProfileRoot, ensureCreated);
+      
+      if (Platform.IsWindows)
+        return UserProfile.ForWindows (profileVersion, ensureCreated);
+      else if (Platform.IsMac)
+        return UserProfile.ForMac (profileVersion, ensureCreated);
+      else
+        return UserProfile.ForUnix (profileVersion, ensureCreated);
+    }
 
-		static string GetAppId (string version)
-		{
-			if (Version.Parse (version).Major < 7) {
-				return BrandingService.ProfileDirectoryName + "-" + version; ;
-			}
-			return System.IO.Path.Combine (BrandingService.ProfileDirectoryName, version);
-		}
-		
-		/// <summary>
-		/// Creates locations in a specific folder, for testing.
-		/// </summary>
-		internal static UserProfile ForTest (string version, FilePath profileLocation, bool ensureCreated = true)
-		{
-			string appId = GetAppId (version);
-			return new UserProfile () {
-				createFolders = ensureCreated,
-				CacheDir = profileLocation.Combine (appId, "Cache"),
-				UserDataRoot = profileLocation.Combine (appId, "UserData"),
-				ConfigDir = profileLocation.Combine (appId, "Config"),
-				LocalConfigDir = profileLocation.Combine (appId, "LocalConfig"),
-				LogDir = profileLocation.Combine (appId, "Logs"),
-				LocalInstallDir = profileLocation.Combine (appId, "LocalInstall"),
-				TempDir = profileLocation.Combine (appId, "Temp"),
-			};
-		}
+    static string GetAppId (string version)
+    {
+      if (Version.Parse (version).Major < 7) {
+        return BrandingService.ProfileDirectoryName + "-" + version; ;
+      }
+      return System.IO.Path.Combine (BrandingService.ProfileDirectoryName, version);
+    }
+    
+    /// <summary>
+    /// Creates locations in a specific folder, for testing.
+    /// </summary>
+    internal static UserProfile ForTest (string version, FilePath profileLocation, bool ensureCreated = true)
+    {
+      string appId = GetAppId (version);
+      return new UserProfile () {
+        createFolders = ensureCreated,
+        CacheDir = profileLocation.Combine (appId, "Cache"),
+        UserDataRoot = profileLocation.Combine (appId, "UserData"),
+        ConfigDir = profileLocation.Combine (appId, "Config"),
+        LocalConfigDir = profileLocation.Combine (appId, "LocalConfig"),
+        LogDir = profileLocation.Combine (appId, "Logs"),
+        LocalInstallDir = profileLocation.Combine (appId, "LocalInstall"),
+        TempDir = profileLocation.Combine (appId, "Temp"),
+      };
+    }
 
-		internal static UserProfile ForWindows (string version, bool ensureCreated = true)
-		{
-			string appId = GetAppId (version);
-			FilePath local = Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData);
-			FilePath roaming = Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData);
-			//FilePath localLow = GetKnownFolderPath (new Guid ("A520A1A4-1780-4FF6-BD18-167343C5AF16"));
-			
-			local = local.Combine (appId);
-			roaming = roaming.Combine (appId);
+    internal static UserProfile ForWindows (string version, bool ensureCreated = true)
+    {
+      string appId = GetAppId (version);
+      FilePath local = Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData);
+      FilePath roaming = Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData);
+      //FilePath localLow = GetKnownFolderPath (new Guid ("A520A1A4-1780-4FF6-BD18-167343C5AF16"));
+      
+      local = local.Combine (appId);
+      roaming = roaming.Combine (appId);
 
-			return new UserProfile () {
-				createFolders = ensureCreated,
-				UserDataRoot = roaming,
-				ConfigDir = roaming.Combine ("Config"),
-				LocalConfigDir = local.Combine ("Config"),
-				LocalInstallDir = local.Combine ("LocalInstall"),
-				LogDir = local.Combine ("Logs"),
-				CacheDir = local.Combine ("Cache"),
-				TempDir = local.Combine ("Temp"),
-			};
-		}
-		
-		internal static UserProfile ForMac (string version, bool ensureCreated = true)
-		{
-			string appId = GetAppId (version);
-			FilePath home = Environment.GetFolderPath (Environment.SpecialFolder.Personal);
-			FilePath library = home.Combine ("Library");
-			
-			FilePath data = library.Combine (appId);
-			FilePath preferences = library.Combine ("Preferences", appId);
-			FilePath cache = library.Combine ("Caches", appId);
-			FilePath logs = library.Combine ("Logs", appId);
-			FilePath appSupport = library.Combine ("Application Support", appId);
-			
-			return new UserProfile () {
-				createFolders = ensureCreated,
-				CacheDir = cache,
-				UserDataRoot = data,
-				ConfigDir = preferences,
-				LocalConfigDir = preferences,
-				LogDir = logs,
-				LocalInstallDir = appSupport.Combine ("LocalInstall"),
-				TempDir = cache.Combine ("Temp"),
-			};
-		}
-		
-		internal static UserProfile ForUnix (string version, bool ensureCreated = true)
-		{
-			FilePath home = Environment.GetFolderPath (Environment.SpecialFolder.Personal);
-			FilePath xdgDataHome = Environment.GetEnvironmentVariable ("XDG_DATA_HOME");
-			if (xdgDataHome.IsNullOrEmpty)
-				xdgDataHome = home.Combine (".local", "share");
-			FilePath xdgConfigHome = Environment.GetEnvironmentVariable ("XDG_CONFIG_HOME");
-			if (xdgConfigHome.IsNullOrEmpty)
-				xdgConfigHome = home.Combine (".config");
-			FilePath xdgCacheHome = Environment.GetEnvironmentVariable ("XDG_CACHE_HOME");
-			if (xdgCacheHome.IsNullOrEmpty)
-				xdgCacheHome = home.Combine (".cache");
-			
-			string appId = GetAppId (version);
-			FilePath data = xdgDataHome.Combine (appId);
-			FilePath config = xdgConfigHome.Combine (appId);
-			FilePath cache = xdgCacheHome.Combine (appId);
-			
-			return new UserProfile () {
-				createFolders = ensureCreated,
-				UserDataRoot = data,
-				LocalInstallDir = data.Combine ("LocalInstall"),
-				ConfigDir = config,
-				LocalConfigDir = config,
-				CacheDir = cache,
-				TempDir = cache.Combine ("Temp"),
-				LogDir = cache.Combine ("Logs"),
-			};
-		}
+      return new UserProfile () {
+        createFolders = ensureCreated,
+        UserDataRoot = roaming,
+        ConfigDir = roaming.Combine ("Config"),
+        LocalConfigDir = local.Combine ("Config"),
+        LocalInstallDir = local.Combine ("LocalInstall"),
+        LogDir = local.Combine ("Logs"),
+        CacheDir = local.Combine ("Cache"),
+        TempDir = local.Combine ("Temp"),
+      };
+    }
+    
+    internal static UserProfile ForMac (string version, bool ensureCreated = true)
+    {
+      string appId = GetAppId (version);
+      FilePath home = Environment.GetFolderPath (Environment.SpecialFolder.Personal);
+      FilePath library = home.Combine ("Library");
+      
+      FilePath data = library.Combine (appId);
+      FilePath preferences = library.Combine ("Preferences", appId);
+      FilePath cache = library.Combine ("Caches", appId);
+      FilePath logs = library.Combine ("Logs", appId);
+      FilePath appSupport = library.Combine ("Application Support", appId);
+      
+      return new UserProfile () {
+        createFolders = ensureCreated,
+        CacheDir = cache,
+        UserDataRoot = data,
+        ConfigDir = preferences,
+        LocalConfigDir = preferences,
+        LogDir = logs,
+        LocalInstallDir = appSupport.Combine ("LocalInstall"),
+        TempDir = cache.Combine ("Temp"),
+      };
+    }
+    
+    internal static UserProfile ForUnix (string version, bool ensureCreated = true)
+    {
+      FilePath home = Environment.GetFolderPath (Environment.SpecialFolder.Personal);
+      FilePath xdgDataHome = Environment.GetEnvironmentVariable ("XDG_DATA_HOME");
+      if (xdgDataHome.IsNullOrEmpty)
+        xdgDataHome = home.Combine (".local", "share");
+      FilePath xdgConfigHome = Environment.GetEnvironmentVariable ("XDG_CONFIG_HOME");
+      if (xdgConfigHome.IsNullOrEmpty)
+        xdgConfigHome = home.Combine (".config");
+      FilePath xdgCacheHome = Environment.GetEnvironmentVariable ("XDG_CACHE_HOME");
+      if (xdgCacheHome.IsNullOrEmpty)
+        xdgCacheHome = home.Combine (".cache");
+      
+      string appId = GetAppId (version);
+      FilePath data = xdgDataHome.Combine (appId);
+      FilePath config = xdgConfigHome.Combine (appId);
+      FilePath cache = xdgCacheHome.Combine (appId);
+      
+      return new UserProfile () {
+        createFolders = ensureCreated,
+        UserDataRoot = data,
+        LocalInstallDir = data.Combine ("LocalInstall"),
+        ConfigDir = config,
+        LocalConfigDir = config,
+        CacheDir = cache,
+        TempDir = cache.Combine ("Temp"),
+        LogDir = cache.Combine ("Logs"),
+      };
+    }
 
-		internal static UserProfile ForMD24 ()
-		{
-			FilePath appdata = Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData);
-			var mdConfig = appdata.Combine ("MonoDevelop");
-			return new UserProfile () {
-				UserDataRoot = mdConfig,
-				ConfigDir = mdConfig,
-				LocalConfigDir = mdConfig,
-				LocalInstallDir = mdConfig.Combine ("addins"),
-				LogDir = mdConfig,
-				CacheDir = mdConfig,
-				//temp is not migratable
-			};
-		}
-		/*
-		static string GetKnownFolderPath (Guid knownFolderId)
-		{
-			var pathHandle = IntPtr.Zero;
-			try {
-				int hresult = SHGetKnownFolderPath (knownFolderId, 0, IntPtr.Zero, out pathHandle);
-				if (hresult >= 0)
-					return Marshal.PtrToStringAuto (pathHandle);
-				throw Marshal.GetExceptionForHR (hresult);
-			} finally {
-				if (pathHandle != IntPtr.Zero)
-					Marshal.FreeCoTaskMem (pathHandle);
-			}
-		}
-		
-		[DllImport ("shell32.dll")]
-		static extern int SHGetKnownFolderPath ([MarshalAs (UnmanagedType.LPStruct)] Guid rfid,
-			uint dwFlags, IntPtr hToken, out IntPtr pszPath);
-		*/
+    internal static UserProfile ForMD24 ()
+    {
+      FilePath appdata = Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData);
+      var mdConfig = appdata.Combine ("MonoDevelop");
+      return new UserProfile () {
+        UserDataRoot = mdConfig,
+        ConfigDir = mdConfig,
+        LocalConfigDir = mdConfig,
+        LocalInstallDir = mdConfig.Combine ("addins"),
+        LogDir = mdConfig,
+        CacheDir = mdConfig,
+        //temp is not migratable
+      };
+    }
+    /*
+    static string GetKnownFolderPath (Guid knownFolderId)
+    {
+      var pathHandle = IntPtr.Zero;
+      try {
+        int hresult = SHGetKnownFolderPath (knownFolderId, 0, IntPtr.Zero, out pathHandle);
+        if (hresult >= 0)
+          return Marshal.PtrToStringAuto (pathHandle);
+        throw Marshal.GetExceptionForHR (hresult);
+      } finally {
+        if (pathHandle != IntPtr.Zero)
+          Marshal.FreeCoTaskMem (pathHandle);
+      }
+    }
+    
+    [DllImport ("shell32.dll")]
+    static extern int SHGetKnownFolderPath ([MarshalAs (UnmanagedType.LPStruct)] Guid rfid,
+      uint dwFlags, IntPtr hToken, out IntPtr pszPath);
+    */
 
-		void EnsureDirectoryExistsIfNeeded (string dir) 
-		{
-			if(createFolders)
-				Directory.CreateDirectory (dir);
-		}
-	}
-	
-	enum UserDataKind
-	{
-		Cache,
-		Config,
-		LocalConfig,
-		UserData,
-		Logs,
-		LocalInstall,
-		Temp,
-	}
+    void EnsureDirectoryExistsIfNeeded (string dir) 
+    {
+      if(createFolders)
+        Directory.CreateDirectory (dir);
+    }
+  }
+  
+  enum UserDataKind
+  {
+    Cache,
+    Config,
+    LocalConfig,
+    UserData,
+    Logs,
+    LocalInstall,
+    Temp,
+  }
 }

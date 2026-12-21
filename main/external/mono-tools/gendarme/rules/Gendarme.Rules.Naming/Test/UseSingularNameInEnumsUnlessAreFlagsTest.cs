@@ -2,9 +2,9 @@
 // Unit Test for UseSingularNameInEnumsUnlessAreFlags Rule.
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2007 Néstor Salceda
+//   (C) 2007 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -39,68 +39,68 @@ using NUnit.Framework;
 using Test.Rules.Helpers;
 
 namespace Test.Rules.Naming {
-	
-	public enum DayOfWeek {
-		Sunday,
-		Monday,
-		Tuesday,
-		Wednesday,
-		Thursday,
-		Friday,
-		Saturday
-	}
-	
-	public enum DateTimeKinds {
-		Local, 
-		Unspecified,
-		Utc
-	}
-	
-	[Flags]
-	public enum StringSplitOptions {
-		None,
-		RemoveEmptyEntries
-	}
-	
-	[TestFixture]
-	public class UseSingularNameInEnumsUnlessAreFlagsTest {
-		
-		private ITypeRule rule;
-		private AssemblyDefinition assembly;
-		private TypeDefinition type;
-		private TestRunner runner;
+  
+  public enum DayOfWeek {
+    Sunday,
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday
+  }
+  
+  public enum DateTimeKinds {
+    Local, 
+    Unspecified,
+    Utc
+  }
+  
+  [Flags]
+  public enum StringSplitOptions {
+    None,
+    RemoveEmptyEntries
+  }
+  
+  [TestFixture]
+  public class UseSingularNameInEnumsUnlessAreFlagsTest {
+    
+    private ITypeRule rule;
+    private AssemblyDefinition assembly;
+    private TypeDefinition type;
+    private TestRunner runner;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			rule = new UseSingularNameInEnumsUnlessAreFlagsRule ();
-			runner = new TestRunner (rule);
-		}
-		
-		[Test]
-		public void TestEnumHasSingularName () 
-		{
-			type = assembly.MainModule.GetType ("Test.Rules.Naming.DayOfWeek");
-			Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (0, runner.Defects.Count, "Count");
-		}
-		
-		[Test]
-		public void TestEnumHasPluralName () 
-		{
-			type = assembly.MainModule.GetType ("Test.Rules.Naming.DateTimeKinds");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (1, runner.Defects.Count, "Count");
-		}
-		
-		[Test]
-		public void TestFlagsAllowedToHavePluralNames () 
-		{
-			type = assembly.MainModule.GetType ("Test.Rules.Naming.StringSplitOptions");
-			Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (0, runner.Defects.Count, "Count");
-		}
-	}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      rule = new UseSingularNameInEnumsUnlessAreFlagsRule ();
+      runner = new TestRunner (rule);
+    }
+    
+    [Test]
+    public void TestEnumHasSingularName () 
+    {
+      type = assembly.MainModule.GetType ("Test.Rules.Naming.DayOfWeek");
+      Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (0, runner.Defects.Count, "Count");
+    }
+    
+    [Test]
+    public void TestEnumHasPluralName () 
+    {
+      type = assembly.MainModule.GetType ("Test.Rules.Naming.DateTimeKinds");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (1, runner.Defects.Count, "Count");
+    }
+    
+    [Test]
+    public void TestFlagsAllowedToHavePluralNames () 
+    {
+      type = assembly.MainModule.GetType ("Test.Rules.Naming.StringSplitOptions");
+      Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (0, runner.Defects.Count, "Count");
+    }
+  }
 }

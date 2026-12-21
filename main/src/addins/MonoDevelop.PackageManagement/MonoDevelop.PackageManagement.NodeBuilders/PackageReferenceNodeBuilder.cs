@@ -33,40 +33,40 @@ using MonoDevelop.PackageManagement.Commands;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class PackageReferenceNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(PackageReferenceNode); }
-		}
+  internal class PackageReferenceNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(PackageReferenceNode); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var packageReferenceNode = (PackageReferenceNode)dataObject;
-			return packageReferenceNode.Name;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var packageReferenceNode = (PackageReferenceNode)dataObject;
+      return packageReferenceNode.Name;
+    }
 
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/PackageManagement/ContextMenu/ProjectPad/PackageReference"; }
-		}
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/PackageManagement/ContextMenu/ProjectPad/PackageReference"; }
+    }
 
-		public override Type CommandHandlerType {
-			get { return typeof(PackageReferenceNodeCommandHandler); }
-		}
+    public override Type CommandHandlerType {
+      get { return typeof(PackageReferenceNodeCommandHandler); }
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var packageReferenceNode = (PackageReferenceNode)dataObject;
-			nodeInfo.Label = packageReferenceNode.GetLabel ();
-			nodeInfo.SecondaryLabel = packageReferenceNode.GetSecondaryLabel ();
-			nodeInfo.Icon = Context.GetIcon (packageReferenceNode.GetIconId ());
-			nodeInfo.StatusSeverity = packageReferenceNode.GetStatusSeverity ();
-			nodeInfo.StatusMessage = packageReferenceNode.GetStatusMessage ();
-			nodeInfo.DisabledStyle = packageReferenceNode.IsDisabled ();
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var packageReferenceNode = (PackageReferenceNode)dataObject;
+      nodeInfo.Label = packageReferenceNode.GetLabel ();
+      nodeInfo.SecondaryLabel = packageReferenceNode.GetSecondaryLabel ();
+      nodeInfo.Icon = Context.GetIcon (packageReferenceNode.GetIconId ());
+      nodeInfo.StatusSeverity = packageReferenceNode.GetStatusSeverity ();
+      nodeInfo.StatusMessage = packageReferenceNode.GetStatusMessage ();
+      nodeInfo.DisabledStyle = packageReferenceNode.IsDisabled ();
 
-			IconId statusIconId = packageReferenceNode.GetStatusIconId ();
-			if (statusIconId != IconId.Null)
-				nodeInfo.StatusIcon = Context.GetIcon (statusIconId);
-		}
-	}
+      IconId statusIconId = packageReferenceNode.GetStatusIconId ();
+      if (statusIconId != IconId.Null)
+        nodeInfo.StatusIcon = Context.GetIcon (statusIconId);
+    }
+  }
 }
 

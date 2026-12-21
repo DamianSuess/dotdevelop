@@ -39,42 +39,42 @@ using Roslyn.Utilities;
 
 namespace MonoDevelop.Refactoring.PackageInstaller
 {
-	[ExportWorkspaceService (typeof (ISymbolSearchService), ServiceLayer.Host), Shared]
-	class SymbolSearchService : ISymbolSearchService
-	{
+  [ExportWorkspaceService (typeof (ISymbolSearchService), ServiceLayer.Host), Shared]
+  class SymbolSearchService : ISymbolSearchService
+  {
 
-		async Task<IList<PackageWithAssemblyResult>> ISymbolSearchService.FindPackagesWithAssemblyAsync (string source, string assemblyName, CancellationToken cancellationToken)
-		{
-			if (PackageInstallerServiceFactory.PackageServices == null)
-				return ImmutableArray<PackageWithAssemblyResult>.Empty;
-			var result = new List<PackageWithAssemblyResult> ();
-			foreach (var tuple in await PackageInstallerServiceFactory.PackageServices.FindPackagesWithAssemblyAsync (source, assemblyName, cancellationToken)) {
-				result.Add (new PackageWithAssemblyResult (tuple.PackageName, tuple.Version, tuple.Rank));
-			}
-			return result.ToImmutableArray ();
-		}
+    async Task<IList<PackageWithAssemblyResult>> ISymbolSearchService.FindPackagesWithAssemblyAsync (string source, string assemblyName, CancellationToken cancellationToken)
+    {
+      if (PackageInstallerServiceFactory.PackageServices == null)
+        return ImmutableArray<PackageWithAssemblyResult>.Empty;
+      var result = new List<PackageWithAssemblyResult> ();
+      foreach (var tuple in await PackageInstallerServiceFactory.PackageServices.FindPackagesWithAssemblyAsync (source, assemblyName, cancellationToken)) {
+        result.Add (new PackageWithAssemblyResult (tuple.PackageName, tuple.Version, tuple.Rank));
+      }
+      return result.ToImmutableArray ();
+    }
 
-		async Task<IList<PackageWithTypeResult>> ISymbolSearchService.FindPackagesWithTypeAsync (string source, string name, int arity, CancellationToken cancellationToken)
-		{
-			if (PackageInstallerServiceFactory.PackageServices == null)
-				return ImmutableArray<PackageWithTypeResult>.Empty;
+    async Task<IList<PackageWithTypeResult>> ISymbolSearchService.FindPackagesWithTypeAsync (string source, string name, int arity, CancellationToken cancellationToken)
+    {
+      if (PackageInstallerServiceFactory.PackageServices == null)
+        return ImmutableArray<PackageWithTypeResult>.Empty;
 
-			var result = new List<PackageWithTypeResult> ();
-			foreach (var tuple in await PackageInstallerServiceFactory.PackageServices.FindPackagesWithTypeAsync (source, name, arity, cancellationToken)) {
-				result.Add (new PackageWithTypeResult (tuple.PackageName, tuple.TypeName, tuple.Version, tuple.Rank, tuple.ContainingNamespaceNames));
-			}
-			return result.ToImmutableArray ();
-		}
+      var result = new List<PackageWithTypeResult> ();
+      foreach (var tuple in await PackageInstallerServiceFactory.PackageServices.FindPackagesWithTypeAsync (source, name, arity, cancellationToken)) {
+        result.Add (new PackageWithTypeResult (tuple.PackageName, tuple.TypeName, tuple.Version, tuple.Rank, tuple.ContainingNamespaceNames));
+      }
+      return result.ToImmutableArray ();
+    }
 
-		async Task<IList<ReferenceAssemblyWithTypeResult>> ISymbolSearchService.FindReferenceAssembliesWithTypeAsync (string name, int arity, CancellationToken cancellationToken)
-		{
-			if (PackageInstallerServiceFactory.PackageServices == null)
-				return ImmutableArray<ReferenceAssemblyWithTypeResult>.Empty;
-			var result = new List<ReferenceAssemblyWithTypeResult> ();
-			foreach (var tuple in await PackageInstallerServiceFactory.PackageServices.FindReferenceAssembliesWithTypeAsync (name, arity, cancellationToken)) {
-				result.Add (new ReferenceAssemblyWithTypeResult (tuple.AssemblyName, tuple.TypeName, tuple.ContainingNamespaceNames));
-			}
-			return result.ToImmutableArray ();
-		}
-	}
+    async Task<IList<ReferenceAssemblyWithTypeResult>> ISymbolSearchService.FindReferenceAssembliesWithTypeAsync (string name, int arity, CancellationToken cancellationToken)
+    {
+      if (PackageInstallerServiceFactory.PackageServices == null)
+        return ImmutableArray<ReferenceAssemblyWithTypeResult>.Empty;
+      var result = new List<ReferenceAssemblyWithTypeResult> ();
+      foreach (var tuple in await PackageInstallerServiceFactory.PackageServices.FindReferenceAssembliesWithTypeAsync (name, arity, cancellationToken)) {
+        result.Add (new ReferenceAssemblyWithTypeResult (tuple.AssemblyName, tuple.TypeName, tuple.ContainingNamespaceNames));
+      }
+      return result.ToImmutableArray ();
+    }
+  }
 }

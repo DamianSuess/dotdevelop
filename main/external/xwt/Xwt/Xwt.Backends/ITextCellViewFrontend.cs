@@ -27,16 +27,16 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ITextCellViewFrontend: ICellViewFrontend
-	{
-		string Markup { get; }
-		string Text { get; }
-		bool Editable { get; }
-		EllipsizeMode Ellipsize { get; }
-		
-		bool RaiseTextChanged (string newText);
+  public interface ITextCellViewFrontend: ICellViewFrontend
+  {
+    string Markup { get; }
+    string Text { get; }
+    bool Editable { get; }
+    EllipsizeMode Ellipsize { get; }
+    
+    bool RaiseTextChanged (string newText);
 
-		IDataField TextField { get; set; }
-	}
+    IDataField TextField { get; set; }
+  }
 }
 

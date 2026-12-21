@@ -34,27 +34,27 @@ using MonoDevelop.Projects.Text;
 namespace MonoDevelop.Ide.TextEditing
 {
 
-	public abstract class FileExtension: IDisposable
-	{
-		internal TextEditorService TextEditorService { get; set; }
+  public abstract class FileExtension: IDisposable
+  {
+    internal TextEditorService TextEditorService { get; set; }
 
-		public FilePath File { get; set; }
+    public FilePath File { get; set; }
 
-		public void Refresh ()
-		{
-			TextEditorService?.Refresh (this);
-		}
+    public void Refresh ()
+    {
+      TextEditorService?.Refresh (this);
+    }
 
-		public void Dispose ()
-		{
-			Dispose (true);
-		}
+    public void Dispose ()
+    {
+      Dispose (true);
+    }
 
-		protected virtual void Dispose (bool disposing)
-		{
-			if (disposing)
-				TextEditorService?.UnregisterExtension (this);
-		}
-	}
-	
+    protected virtual void Dispose (bool disposing)
+    {
+      if (disposing)
+        TextEditorService?.UnregisterExtension (this);
+    }
+  }
+  
 }

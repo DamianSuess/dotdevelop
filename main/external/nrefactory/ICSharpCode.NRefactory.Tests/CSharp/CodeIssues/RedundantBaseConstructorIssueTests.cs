@@ -31,13 +31,13 @@ using NUnit.Framework;
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
 
-	[TestFixture]
-	public class RedundantBaseConstructorIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantBaseConstructorIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class BaseClass
 {
     public BaseClass()
@@ -49,7 +49,7 @@ class TestClass : BaseClass
     public TestClass(int data) : base() { }
 }
 ";
-			var output = @"
+      var output = @"
 class BaseClass
 {
     public BaseClass()
@@ -62,8 +62,8 @@ class TestClass : BaseClass
 	{ }
 }
 ";
-			Test<RedundantBaseConstructorCallIssue> (input, 1, output);
-		}
+      Test<RedundantBaseConstructorCallIssue> (input, 1, output);
+    }
 
         [Test]
         public void TestDisable()
@@ -83,5 +83,5 @@ class TestClass : BaseClass
 ";
             TestWrongContext<RedundantBaseConstructorCallIssue>(input);
         }
-	}
+  }
 }

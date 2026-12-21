@@ -34,53 +34,53 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui.DocumentModels
 {
-	public abstract class DocumentModelTestsBase: TestBase
-	{
-		public abstract DocumentModel CreateModel ();
-		public abstract Task LinkModel (DocumentModel model);
+  public abstract class DocumentModelTestsBase: TestBase
+  {
+    public abstract DocumentModel CreateModel ();
+    public abstract Task LinkModel (DocumentModel model);
 
-		[Test]
-		public void AccessingUnitialized ()
-		{
-			try {
-				var file = CreateModel ();
-				var r = file.IsNew;
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
-			try {
-				var file = CreateModel ();
-				var r = file.HasUnsavedChanges;
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
-		}
+    [Test]
+    public void AccessingUnitialized ()
+    {
+      try {
+        var file = CreateModel ();
+        var r = file.IsNew;
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
+      try {
+        var file = CreateModel ();
+        var r = file.HasUnsavedChanges;
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
+    }
 
-		[Test]
-		public async Task InvalidInitializationOrder ()
-		{
-			try {
-				var file = CreateModel ();
-				await file.Load ();
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
+    [Test]
+    public async Task InvalidInitializationOrder ()
+    {
+      try {
+        var file = CreateModel ();
+        await file.Load ();
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
 
-			try {
-				var file = CreateModel ();
-				await LinkModel (file);
-				file.CreateNew ();
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
+      try {
+        var file = CreateModel ();
+        await LinkModel (file);
+        file.CreateNew ();
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
 
-			string fileName = Path.GetTempFileName ();
-			try {
-				var file = CreateModel ();
-				await LinkModel (file);
-				await file.Load ();
-				file.CreateNew ();
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) {
-			} finally {
-				File.Delete (fileName);
-			}
-		}
-	}
+      string fileName = Path.GetTempFileName ();
+      try {
+        var file = CreateModel ();
+        await LinkModel (file);
+        await file.Load ();
+        file.CreateNew ();
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) {
+      } finally {
+        File.Delete (fileName);
+      }
+    }
+  }
 }

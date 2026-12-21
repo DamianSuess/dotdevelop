@@ -2,7 +2,7 @@
 // Unit tests for FlagsShouldNotDefineAZeroValueTest
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,63 +34,63 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[Flags]
-	enum PrivateFlagsWithZeroValue {
-		Zero = 0,
-		One  = 1,
-		Two  = 2
-	}
+  [Flags]
+  enum PrivateFlagsWithZeroValue {
+    Zero = 0,
+    One  = 1,
+    Two  = 2
+  }
 
-	[Flags]
-	internal enum InternalFlagsWithoutZeroValue {
-		Zero = 1,
-		One  = 2,
-		Two  = 4
-	}
+  [Flags]
+  internal enum InternalFlagsWithoutZeroValue {
+    Zero = 1,
+    One  = 2,
+    Two  = 4
+  }
 
-	[TestFixture]
-	public class FlagsShouldNotDefineAZeroValueTest : TypeRuleTestFixture<FlagsShouldNotDefineAZeroValueRule> {
+  [TestFixture]
+  public class FlagsShouldNotDefineAZeroValueTest : TypeRuleTestFixture<FlagsShouldNotDefineAZeroValueRule> {
 
-		public enum NestedPublicEnumWithZeroValue {
-			Zero
-		}
+    public enum NestedPublicEnumWithZeroValue {
+      Zero
+    }
 
-		private enum NestedPrivateEnumWithoutZeroValue {
-			FirstBit = 1,
-			SecondBit = 2,
-			ThirdBit = 4
-		}
+    private enum NestedPrivateEnumWithoutZeroValue {
+      FirstBit = 1,
+      SecondBit = 2,
+      ThirdBit = 4
+    }
 
-		[Flags]
-		private enum NestedInternalFlagsWithZeroValue {
-			GhostBit = 0,
-			FirstBit,
-		}
+    [Flags]
+    private enum NestedInternalFlagsWithZeroValue {
+      GhostBit = 0,
+      FirstBit,
+    }
 
-		[Test]
-		public void NotAFlag ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
+    [Test]
+    public void NotAFlag ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
 
-			AssertRuleDoesNotApply<FlagsShouldNotDefineAZeroValueTest.NestedPublicEnumWithZeroValue> ();
-			AssertRuleDoesNotApply<FlagsShouldNotDefineAZeroValueTest.NestedPrivateEnumWithoutZeroValue> ();
-		}
+      AssertRuleDoesNotApply<FlagsShouldNotDefineAZeroValueTest.NestedPublicEnumWithZeroValue> ();
+      AssertRuleDoesNotApply<FlagsShouldNotDefineAZeroValueTest.NestedPrivateEnumWithoutZeroValue> ();
+    }
 
-		[Test]
-		public void FlagsWithoutZeroValue ()
-		{
-			AssertRuleSuccess<InternalFlagsWithoutZeroValue> ();
-		}
+    [Test]
+    public void FlagsWithoutZeroValue ()
+    {
+      AssertRuleSuccess<InternalFlagsWithoutZeroValue> ();
+    }
 
-		[Test]
-		public void FlagsWithZeroValue ()
-		{
-			AssertRuleFailure<PrivateFlagsWithZeroValue> (1);
-			AssertRuleFailure<FlagsShouldNotDefineAZeroValueTest.NestedInternalFlagsWithZeroValue> (1);
-		}
-	}
+    [Test]
+    public void FlagsWithZeroValue ()
+    {
+      AssertRuleFailure<PrivateFlagsWithZeroValue> (1);
+      AssertRuleFailure<FlagsShouldNotDefineAZeroValueTest.NestedInternalFlagsWithZeroValue> (1);
+    }
+  }
 }

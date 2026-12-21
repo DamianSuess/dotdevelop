@@ -31,85 +31,85 @@ using MonoDevelop.AspNet.Html.Parser;
 
 namespace MonoDevelop.AspNet.WebForms.Parser
 {
-	public class WebFormsRootState : XmlRootState
-	{
-		protected const int BRACKET_PERCENT = MAXCONST + 1;
-		
-		readonly WebFormsExpressionState expressionState;
-		readonly WebFormsDirectiveState directiveState;
-		readonly WebFormsServerCommentState serverCommentState;
-		
-		public WebFormsRootState () : this (
-			new HtmlTagState (new XmlAttributeState (new XmlNameState (), new WebFormsAttributeValueState ())),
-			new HtmlClosingTagState (true),
-			new XmlCommentState (),
-			new XmlCDataState (),
-			new XmlDocTypeState (),
-		    new XmlProcessingInstructionState (),
-			new WebFormsExpressionState (),
-			new WebFormsDirectiveState (),
-			new WebFormsServerCommentState ()
-		) { }
-		
-		public WebFormsRootState (
-			HtmlTagState tagState,
-			HtmlClosingTagState closingTagState,
-			XmlCommentState commentState,
-			XmlCDataState cDataState,
-			XmlDocTypeState docTypeState,
-		        XmlProcessingInstructionState processingInstructionState,
-			WebFormsExpressionState expressionState,
-			WebFormsDirectiveState directiveState,
-			WebFormsServerCommentState serverCommentState
-			)
-			: base (tagState, closingTagState, commentState, cDataState, docTypeState, processingInstructionState)
-		{
-			this.expressionState = expressionState;
-			this.directiveState = directiveState;
-			this.serverCommentState = serverCommentState;
-			
-			Adopt (this.ExpressionState);
-			Adopt (this.DirectiveState);
-			Adopt (this.ServerCommentState);
-		}
-		
-		protected WebFormsExpressionState ExpressionState {
-			get { return expressionState; }
-		} 
-		
-		protected WebFormsDirectiveState DirectiveState {
-			get { return directiveState; }
-		}
-		
-		protected WebFormsServerCommentState ServerCommentState {
-			get { return serverCommentState; }
-		}
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (c == '%' && context.StateTag == BRACKET) {
-				context.StateTag = BRACKET_PERCENT;
-				return null;
-			}
-			else if (context.StateTag == BRACKET_PERCENT) {
-				switch (c) {
-				case '@': //DIRECTIVE <%@
-					return DirectiveState;
-				
-				case '-': // SERVER COMMENT: <%--
-					return ServerCommentState;
-				
-				case '=': //RENDER EXPRESSION <%=
-				case '#': //DATABINDING EXPRESSION <%#
-				case '$': //RESOURCE EXPRESSION <%$
-				default:  // RENDER BLOCK
-					rollback = "";
-					return ExpressionState;
-				}
-			}
-			
-			return base.PushChar (c, context, ref rollback);
-			
-		}
-	}
+  public class WebFormsRootState : XmlRootState
+  {
+    protected const int BRACKET_PERCENT = MAXCONST + 1;
+    
+    readonly WebFormsExpressionState expressionState;
+    readonly WebFormsDirectiveState directiveState;
+    readonly WebFormsServerCommentState serverCommentState;
+    
+    public WebFormsRootState () : this (
+      new HtmlTagState (new XmlAttributeState (new XmlNameState (), new WebFormsAttributeValueState ())),
+      new HtmlClosingTagState (true),
+      new XmlCommentState (),
+      new XmlCDataState (),
+      new XmlDocTypeState (),
+        new XmlProcessingInstructionState (),
+      new WebFormsExpressionState (),
+      new WebFormsDirectiveState (),
+      new WebFormsServerCommentState ()
+    ) { }
+    
+    public WebFormsRootState (
+      HtmlTagState tagState,
+      HtmlClosingTagState closingTagState,
+      XmlCommentState commentState,
+      XmlCDataState cDataState,
+      XmlDocTypeState docTypeState,
+            XmlProcessingInstructionState processingInstructionState,
+      WebFormsExpressionState expressionState,
+      WebFormsDirectiveState directiveState,
+      WebFormsServerCommentState serverCommentState
+      )
+      : base (tagState, closingTagState, commentState, cDataState, docTypeState, processingInstructionState)
+    {
+      this.expressionState = expressionState;
+      this.directiveState = directiveState;
+      this.serverCommentState = serverCommentState;
+      
+      Adopt (this.ExpressionState);
+      Adopt (this.DirectiveState);
+      Adopt (this.ServerCommentState);
+    }
+    
+    protected WebFormsExpressionState ExpressionState {
+      get { return expressionState; }
+    } 
+    
+    protected WebFormsDirectiveState DirectiveState {
+      get { return directiveState; }
+    }
+    
+    protected WebFormsServerCommentState ServerCommentState {
+      get { return serverCommentState; }
+    }
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (c == '%' && context.StateTag == BRACKET) {
+        context.StateTag = BRACKET_PERCENT;
+        return null;
+      }
+      else if (context.StateTag == BRACKET_PERCENT) {
+        switch (c) {
+        case '@': //DIRECTIVE <%@
+          return DirectiveState;
+        
+        case '-': // SERVER COMMENT: <%--
+          return ServerCommentState;
+        
+        case '=': //RENDER EXPRESSION <%=
+        case '#': //DATABINDING EXPRESSION <%#
+        case '$': //RESOURCE EXPRESSION <%$
+        default:  // RENDER BLOCK
+          rollback = "";
+          return ExpressionState;
+        }
+      }
+      
+      return base.PushChar (c, context, ref rollback);
+      
+    }
+  }
 }

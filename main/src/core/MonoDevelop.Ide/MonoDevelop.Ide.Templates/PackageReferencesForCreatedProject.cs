@@ -30,21 +30,21 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class PackageReferencesForCreatedProject
-	{
-		List<ProjectTemplatePackageReference> packageReferences;
+  public class PackageReferencesForCreatedProject
+  {
+    List<ProjectTemplatePackageReference> packageReferences;
 
-		public PackageReferencesForCreatedProject (string projectName, IEnumerable<ProjectTemplatePackageReference> packageReferences)
-		{
-			ProjectName = projectName;
-			this.packageReferences = packageReferences.ToList ();
-		}
+    public PackageReferencesForCreatedProject (string projectName, IEnumerable<ProjectTemplatePackageReference> packageReferences)
+    {
+      ProjectName = projectName;
+      this.packageReferences = packageReferences.ToList ();
+    }
 
-		public string ProjectName { get; private set; }
+    public string ProjectName { get; private set; }
 
-		public IList<ProjectTemplatePackageReference> PackageReferences {
-			get { return packageReferences; }
-		}
-	}
+    public IList<ProjectTemplatePackageReference> PackageReferences {
+      get { return packageReferences; }
+    }
+  }
 }
 

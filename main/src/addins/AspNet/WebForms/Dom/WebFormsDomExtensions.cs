@@ -32,41 +32,41 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.AspNet.WebForms.Dom
 {
-	public static class WebFormsDomExtensions
-	{
-		static XName scriptName = new XName ("script");
-		static XName runatName = new XName ("runat");
-		static XName idName = new XName ("id");
+  public static class WebFormsDomExtensions
+  {
+    static XName scriptName = new XName ("script");
+    static XName runatName = new XName ("runat");
+    static XName idName = new XName ("id");
 
-		public static bool IsRunatServer (this XElement el)
-		{
-			var val = el.Attributes.GetValue (runatName, true);
-			return string.Equals (val, "server", StringComparison.OrdinalIgnoreCase);
-		}
+    public static bool IsRunatServer (this XElement el)
+    {
+      var val = el.Attributes.GetValue (runatName, true);
+      return string.Equals (val, "server", StringComparison.OrdinalIgnoreCase);
+    }
 
-		public static string GetId (this IAttributedXObject el)
-		{
-			return el.Attributes.GetValue (idName, true);
-		}
+    public static string GetId (this IAttributedXObject el)
+    {
+      return el.Attributes.GetValue (idName, true);
+    }
 
-		public static bool IsServerScriptTag (this XElement el)
-		{
-			return XName.Equals (el.Name, scriptName, true) && IsRunatServer (el);
-		}
+    public static bool IsServerScriptTag (this XElement el)
+    {
+      return XName.Equals (el.Name, scriptName, true) && IsRunatServer (el);
+    }
 
-		public static IEnumerable<T> WithName<T> (this IEnumerable<XNode> nodes, XName name, bool ignoreCase)
-			where T : XNode, INamedXObject
-		{
-			return nodes.OfType<T> ().Where (el => XName.Equals (el.Name, name, ignoreCase));
-		}
+    public static IEnumerable<T> WithName<T> (this IEnumerable<XNode> nodes, XName name, bool ignoreCase)
+      where T : XNode, INamedXObject
+    {
+      return nodes.OfType<T> ().Where (el => XName.Equals (el.Name, name, ignoreCase));
+    }
 
-		public static IEnumerable<string> GetAllPlaceholderIds (this XDocument doc)
-		{
-			return doc.AllDescendentNodes
-				.WithName<XElement> (new XName ("asp", "ContentPlaceHolder"), true)
-				.Where (IsRunatServer)
-				.Select (GetId)
-				.Where (id => !string.IsNullOrEmpty (id));
-		}
-	}
+    public static IEnumerable<string> GetAllPlaceholderIds (this XDocument doc)
+    {
+      return doc.AllDescendentNodes
+        .WithName<XElement> (new XName ("asp", "ContentPlaceHolder"), true)
+        .Where (IsRunatServer)
+        .Select (GetId)
+        .Where (id => !string.IsNullOrEmpty (id));
+    }
+  }
 }

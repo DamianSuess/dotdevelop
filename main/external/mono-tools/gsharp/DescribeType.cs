@@ -27,26 +27,26 @@ using System;
 
 namespace Mono.CSharp.Gui
 {
-	
-	
-	public partial class DescribeType : Gtk.Dialog
-	{
-		
-		public string TypeName {
-			get {
-				return entry1.Text;
-			}
-		}
-		
-		protected virtual void OnEntry1Activated (object sender, System.EventArgs e)
-		{
-			Respond (Gtk.ResponseType.Ok);
-		}
+  
+  
+  public partial class DescribeType : Gtk.Dialog
+  {
+    
+    public string TypeName {
+      get {
+        return entry1.Text;
+      }
+    }
+    
+    protected virtual void OnEntry1Activated (object sender, System.EventArgs e)
+    {
+      Respond (Gtk.ResponseType.Ok);
+    }
 
-		
-		public DescribeType()
-		{
-			this.Build();
-		}
-	}
+    
+    public DescribeType()
+    {
+      this.Build();
+    }
+  }
 }

@@ -29,21 +29,21 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.StringParsing
 {
-	[Mono.Addins.TypeExtensionPoint(Name="String providers")]
-	public interface IStringTagProvider
-	{
-		/// <summary>
-		/// Returns a list of tags that this provider can extract from objects
-		/// of the provided type. If the provided type can be null, in which
-		/// case it must return global tags (that is, tags which are not attached
-		/// to a particular object).
-		/// </summary>
-		IEnumerable<StringTagDescription> GetTags (Type type);
-		
-		/// <summary>
-		/// Returns the value of a tag. The instance is an object of a type supported
-		/// by the provider, that is, the GetTags method returned tags for the object type.
-		/// </summary>
-		object GetTagValue (object instance, string tag);
-	}
+  [Mono.Addins.TypeExtensionPoint(Name="String providers")]
+  public interface IStringTagProvider
+  {
+    /// <summary>
+    /// Returns a list of tags that this provider can extract from objects
+    /// of the provided type. If the provided type can be null, in which
+    /// case it must return global tags (that is, tags which are not attached
+    /// to a particular object).
+    /// </summary>
+    IEnumerable<StringTagDescription> GetTags (Type type);
+    
+    /// <summary>
+    /// Returns the value of a tag. The instance is an object of a type supported
+    /// by the provider, that is, the GetTags method returned tags for the object type.
+    /// </summary>
+    object GetTagValue (object instance, string tag);
+  }
 }

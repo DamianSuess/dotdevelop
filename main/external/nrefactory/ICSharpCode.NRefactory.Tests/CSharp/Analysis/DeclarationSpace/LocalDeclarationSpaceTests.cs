@@ -31,43 +31,43 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Analysis
 {
-	[TestFixture]
-	public class LocalDeclarationSpaceTests
-	{
-		LocalDeclarationSpace parent;
+  [TestFixture]
+  public class LocalDeclarationSpaceTests
+  {
+    LocalDeclarationSpace parent;
 
-		LocalDeclarationSpace child;
+    LocalDeclarationSpace child;
 
-		[SetUp]
-		public void SetUp()
-		{
-			parent = new LocalDeclarationSpace();
-			child = new LocalDeclarationSpace();
-		}
+    [SetUp]
+    public void SetUp()
+    {
+      parent = new LocalDeclarationSpace();
+      child = new LocalDeclarationSpace();
+    }
 
-		[Test]
-		public void AddChildSpace()
-		{
-			parent.AddChildSpace(child);
-			Assert.AreEqual(child.Parent, parent, "The parent was not set.");
-			Assert.That(parent.Children.Contains(child), "The child was not added to the parents children.");
-		}
+    [Test]
+    public void AddChildSpace()
+    {
+      parent.AddChildSpace(child);
+      Assert.AreEqual(child.Parent, parent, "The parent was not set.");
+      Assert.That(parent.Children.Contains(child), "The child was not added to the parents children.");
+    }
 
-		[Test]
-		public void AddChildThrowsOnDuplicateChild ()
-		{
-			parent.AddChildSpace(child);
-			Assert.Throws<InvalidOperationException>(delegate {
-				parent.AddChildSpace(child);
-			});
-		}
+    [Test]
+    public void AddChildThrowsOnDuplicateChild ()
+    {
+      parent.AddChildSpace(child);
+      Assert.Throws<InvalidOperationException>(delegate {
+        parent.AddChildSpace(child);
+      });
+    }
 
-		[Test]
-		public void ContainsNameSimpleVariableDeclaration()
-		{
-			parent.AddChildSpace(child);
+    [Test]
+    public void ContainsNameSimpleVariableDeclaration()
+    {
+      parent.AddChildSpace(child);
 
-			var input = @"
+      var input = @"
 class Foo
 {
 	void Bar()
@@ -75,20 +75,20 @@ class Foo
 		int $i;
 	}
 }";
-			var context = TestRefactoringContext.Create(input);
-			child.AddDeclaration("i", context.GetNode<VariableInitializer>());
-			
-			Assert.That(child.ContainsName("i", false), "The declaration was not added to child correctly.");
-			Assert.That(!parent.ContainsName("i", false), "parent incorrectly contained the declaration.");
-			Assert.That(parent.ContainsName("i", true), "parent did not contain the declaration, event though it should have.");
-		}
+      var context = TestRefactoringContext.Create(input);
+      child.AddDeclaration("i", context.GetNode<VariableInitializer>());
+      
+      Assert.That(child.ContainsName("i", false), "The declaration was not added to child correctly.");
+      Assert.That(!parent.ContainsName("i", false), "parent incorrectly contained the declaration.");
+      Assert.That(parent.ContainsName("i", true), "parent did not contain the declaration, event though it should have.");
+    }
 
-		[Test]
-		public void IsNameTakenSimpleVariableDeclarationInParent()
-		{
-			parent.AddChildSpace(child);
+    [Test]
+    public void IsNameTakenSimpleVariableDeclarationInParent()
+    {
+      parent.AddChildSpace(child);
 
-			var input = @"
+      var input = @"
 class Foo
 {
 	void Bar()
@@ -96,24 +96,24 @@ class Foo
 		int $i;
 	}
 }";
-			var context = TestRefactoringContext.Create(input);
-			parent.AddDeclaration("i", context.GetNode<VariableInitializer>());
+      var context = TestRefactoringContext.Create(input);
+      parent.AddDeclaration("i", context.GetNode<VariableInitializer>());
 
-			Assert.That(parent.IsNameUsed("i"), "The declaration was not added to parent correctly.");
-			Assert.That(child.IsNameUsed("i"), "child did not contain the declaration, event though it should have.");
+      Assert.That(parent.IsNameUsed("i"), "The declaration was not added to parent correctly.");
+      Assert.That(child.IsNameUsed("i"), "child did not contain the declaration, event though it should have.");
 
-			Assert.That(!parent.IsNameUsed("j"), "parent contained a non-existent declaration.");
-			Assert.That(!child.IsNameUsed("j"), "parent contained a non-existent declaration.");
-		}
+      Assert.That(!parent.IsNameUsed("j"), "parent contained a non-existent declaration.");
+      Assert.That(!child.IsNameUsed("j"), "parent contained a non-existent declaration.");
+    }
 
-		[Test]
-		public void IsNameTakenMultipleChildSpaces()
-		{
-			parent.AddChildSpace(child);
-			var child2 = new LocalDeclarationSpace();
-			parent.AddChildSpace(child2);
+    [Test]
+    public void IsNameTakenMultipleChildSpaces()
+    {
+      parent.AddChildSpace(child);
+      var child2 = new LocalDeclarationSpace();
+      parent.AddChildSpace(child2);
 
-			var input = @"
+      var input = @"
 class Foo
 {
 	void Bar()
@@ -123,48 +123,48 @@ class Foo
 		}
 	}
 }";
-			var context = TestRefactoringContext.Create(input);
-			child2.AddDeclaration("i", context.GetNode<VariableInitializer>());
+      var context = TestRefactoringContext.Create(input);
+      child2.AddDeclaration("i", context.GetNode<VariableInitializer>());
 
-			Assert.That(parent.IsNameUsed("i"), "The declaration was not added to parent correctly.");
-			Assert.That(!child.IsNameUsed("i"), "child contained the declaration, event though it shouldn't.");
-			Assert.That(child2.IsNameUsed("i"), "child2 did not contain the declaration, event though it should have.");
+      Assert.That(parent.IsNameUsed("i"), "The declaration was not added to parent correctly.");
+      Assert.That(!child.IsNameUsed("i"), "child contained the declaration, event though it shouldn't.");
+      Assert.That(child2.IsNameUsed("i"), "child2 did not contain the declaration, event though it should have.");
 
-			Assert.That(!parent.IsNameUsed("j"), "parent contained a non-existent declaration.");
-			Assert.That(!child.IsNameUsed("j"), "parent contained a non-existent declaration.");
-			Assert.That(!child2.IsNameUsed("j"), "parent contained a non-existent declaration.");
-		}
+      Assert.That(!parent.IsNameUsed("j"), "parent contained a non-existent declaration.");
+      Assert.That(!child.IsNameUsed("j"), "parent contained a non-existent declaration.");
+      Assert.That(!child2.IsNameUsed("j"), "parent contained a non-existent declaration.");
+    }
 
-		[Test]
-		public void GetNameDeclarationsNoDeclarations()
-		{
-			var node = new IdentifierExpression();
-			child.AddDeclaration("blah", node);
+    [Test]
+    public void GetNameDeclarationsNoDeclarations()
+    {
+      var node = new IdentifierExpression();
+      child.AddDeclaration("blah", node);
 
-			var declarations = child.GetNameDeclarations("notBlah");
-			Assert.NotNull(declarations, "declarations");
-			Assert.AreEqual(0, declarations.Count(), "Wrong declaration count");
-		}
+      var declarations = child.GetNameDeclarations("notBlah");
+      Assert.NotNull(declarations, "declarations");
+      Assert.AreEqual(0, declarations.Count(), "Wrong declaration count");
+    }
 
-		[Test]
-		public void GetNameDeclarationsInChildSpace()
-		{
-			var child2 = new LocalDeclarationSpace();
-			parent.AddChildSpace(child);
-			parent.AddChildSpace(child2);
+    [Test]
+    public void GetNameDeclarationsInChildSpace()
+    {
+      var child2 = new LocalDeclarationSpace();
+      parent.AddChildSpace(child);
+      parent.AddChildSpace(child2);
 
-			var node1 = new IdentifierExpression();
-			child.AddDeclaration("blah", node1);
+      var node1 = new IdentifierExpression();
+      child.AddDeclaration("blah", node1);
 
-			var node2 = new IdentifierExpression();
-			child.AddDeclaration("blah", node2);
+      var node2 = new IdentifierExpression();
+      child.AddDeclaration("blah", node2);
 
-			var declarations = parent.GetNameDeclarations("blah").ToList();
-			Assert.NotNull(declarations, "declarations");
-			Assert.AreEqual(2, declarations.Count, "Wrong declaration count");
-			Assert.That(declarations.Contains(node1), "node1 was not one of the declarations");
-			Assert.That(declarations.Contains(node2), "node2 was not one of the declarations");
-		}
-	}
+      var declarations = parent.GetNameDeclarations("blah").ToList();
+      Assert.NotNull(declarations, "declarations");
+      Assert.AreEqual(2, declarations.Count, "Wrong declaration count");
+      Assert.That(declarations.Contains(node1), "node1 was not one of the declarations");
+      Assert.That(declarations.Contains(node2), "node2 was not one of the declarations");
+    }
+  }
 }
 

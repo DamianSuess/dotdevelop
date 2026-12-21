@@ -28,22 +28,22 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ITableViewBackend: IWidgetBackend, IColumnContainerBackend, IScrollableWidgetBackend
-	{
-		void SetSelectionMode (SelectionMode mode);
-		void SelectAll ();
-		void UnselectAll ();
-	}
-	
-	public interface ITableViewEventSink: IWidgetEventSink
-	{
-		void OnSelectionChanged ();
-	}
-	
-	public enum TableViewEvent
-	{
-		SelectionChanged
-	}
-	
+  public interface ITableViewBackend: IWidgetBackend, IColumnContainerBackend, IScrollableWidgetBackend
+  {
+    void SetSelectionMode (SelectionMode mode);
+    void SelectAll ();
+    void UnselectAll ();
+  }
+  
+  public interface ITableViewEventSink: IWidgetEventSink
+  {
+    void OnSelectionChanged ();
+  }
+  
+  public enum TableViewEvent
+  {
+    SelectionChanged
+  }
+  
 }
 

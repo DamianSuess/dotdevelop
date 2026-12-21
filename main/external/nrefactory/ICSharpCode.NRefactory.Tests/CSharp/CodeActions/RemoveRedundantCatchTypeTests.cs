@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
 
-	[TestFixture]
-	public class RemoveRedundantCatchTypeTests : ContextActionTestBase
-	{
-		[Test]
-		public void RemovesSimpleExceptionMatch()
-		{
-			Test<RemoveRedundantCatchTypeAction>(@"
+  [TestFixture]
+  public class RemoveRedundantCatchTypeTests : ContextActionTestBase
+  {
+    [Test]
+    public void RemovesSimpleExceptionMatch()
+    {
+      Test<RemoveRedundantCatchTypeAction>(@"
 class TestClass
 {
 	public void F()
@@ -56,12 +56,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void PreservesBody()
-		{
-			Test<RemoveRedundantCatchTypeAction>(@"
+    [Test]
+    public void PreservesBody()
+    {
+      Test<RemoveRedundantCatchTypeAction>(@"
 class TestClass
 {
 	public void F()
@@ -83,13 +83,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		[Ignore("Needs whitespace ast nodes")]
-		public void PreservesWhitespaceInBody()
-		{
-			Test<RemoveRedundantCatchTypeAction>(@"
+    [Test]
+    [Ignore("Needs whitespace ast nodes")]
+    public void PreservesWhitespaceInBody()
+    {
+      Test<RemoveRedundantCatchTypeAction>(@"
 class TestClass
 {
 	public void F()
@@ -112,12 +112,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresReferencedExceptionMatch()
-		{
-			TestWrongContext<RemoveRedundantCatchTypeAction>(@"
+    [Test]
+    public void IgnoresReferencedExceptionMatch()
+    {
+      TestWrongContext<RemoveRedundantCatchTypeAction>(@"
 class TestClass
 {
 	public void F()
@@ -129,7 +129,7 @@ class TestClass
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

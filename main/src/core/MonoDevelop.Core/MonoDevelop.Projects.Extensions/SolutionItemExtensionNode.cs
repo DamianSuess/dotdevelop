@@ -29,90 +29,90 @@ using System.Linq;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	[ExtensionNode (ExtensionAttributeType = typeof(ExportProjectFlavorAttribute))]
-	public class SolutionItemExtensionNode: ProjectModelExtensionNode
-	{
-		[NodeAttribute (Description = "GUID of the extension. The extension will be loaded if the project has this GUID in the project type GUID list. " +
-			"If no guid and no projectCapability is specified, the extension will be applied to all projects.")]
-		string guid;
+  [ExtensionNode (ExtensionAttributeType = typeof(ExportProjectFlavorAttribute))]
+  public class SolutionItemExtensionNode: ProjectModelExtensionNode
+  {
+    [NodeAttribute (Description = "GUID of the extension. The extension will be loaded if the project has this GUID in the project type GUID list. " +
+      "If no guid and no projectCapability is specified, the extension will be applied to all projects.")]
+    string guid;
 
-		public string Guid {
-			get { return guid; }
-			set { guid = value; }
-		}
+    public string Guid {
+      get { return guid; }
+      set { guid = value; }
+    }
 
-		[NodeAttribute ("projectCapability", "Capabilities that the project must have in order for this extension to be loaded. " +
-			"It can be a single capability name or an expression like \"(VisualC | CSharp) & (MSTest | NUnit).")]
-		public string ProjectCapability { get; set; }
+    [NodeAttribute ("projectCapability", "Capabilities that the project must have in order for this extension to be loaded. " +
+      "It can be a single capability name or an expression like \"(VisualC | CSharp) & (MSTest | NUnit).")]
+    public string ProjectCapability { get; set; }
 
-		[NodeAttribute]
-		bool migrationRequired = true;
+    [NodeAttribute]
+    bool migrationRequired = true;
 
-		[NodeAttribute]
+    [NodeAttribute]
 #pragma warning disable CS0649
-		string migrationHandler;
+    string migrationHandler;
 #pragma warning restore CS0649
 
-		[NodeAttribute ("msbuildSupport"), Obsolete]
-		public MSBuildSupport MSBuildSupport { get; set; } = MSBuildSupport.Supported;
+    [NodeAttribute ("msbuildSupport"), Obsolete]
+    public MSBuildSupport MSBuildSupport { get; set; } = MSBuildSupport.Supported;
 
-		ProjectMigrationHandler handler;
+    ProjectMigrationHandler handler;
 
-		[NodeAttribute ("alias", Description = "Friendly id of the extension")]
-		public string TypeAlias { get; set; }
+    [NodeAttribute ("alias", Description = "Friendly id of the extension")]
+    public string TypeAlias { get; set; }
 
-		[NodeAttribute ("language", Description = "Language name of the extension (C#/F# etc.)")]
- 		public string LanguageName { get; set; }
+    [NodeAttribute ("language", Description = "Language name of the extension (C#/F# etc.)")]
+     public string LanguageName { get; set; }
 
 
-		public bool IsMigrationRequired {
-			get { return migrationRequired; }
-			set { migrationRequired = value; }
-		}
+    public bool IsMigrationRequired {
+      get { return migrationRequired; }
+      set { migrationRequired = value; }
+    }
 
-		public bool SupportsMigration {
-			get { return !string.IsNullOrEmpty (migrationHandler) || handler != null; }
-		}
+    public bool SupportsMigration {
+      get { return !string.IsNullOrEmpty (migrationHandler) || handler != null; }
+    }
 
-		public ProjectMigrationHandler MigrationHandler {
-			get {
-				if (handler == null)
-					handler = (ProjectMigrationHandler) Addin.CreateInstance (migrationHandler); 
-				return handler;
-			}
-			set {
-				handler = value;
-			}
-		}
+    public ProjectMigrationHandler MigrationHandler {
+      get {
+        if (handler == null)
+          handler = (ProjectMigrationHandler) Addin.CreateInstance (migrationHandler); 
+        return handler;
+      }
+      set {
+        handler = value;
+      }
+    }
 
-		public override bool CanHandleObject (object ob)
-		{
-			SolutionItem p = ob as SolutionItem;
-			if (p == null)
-				return false;
+    public override bool CanHandleObject (object ob)
+    {
+      SolutionItem p = ob as SolutionItem;
+      if (p == null)
+        return false;
 
-			var pr = ob as Project;
+      var pr = ob as Project;
 
-			if (pr != null && ProjectCapability != null) {
-				if (!pr.IsCapabilityMatch (ProjectCapability))
-					return false;
-			}
-			if (guid != null) {
-				var typeGuids = p.GetItemTypeGuids ();
-				if (!typeGuids.Any (g => string.Equals (g, guid, StringComparison.InvariantCultureIgnoreCase)))
-					return false;
-			}
-			return true;
-		}
+      if (pr != null && ProjectCapability != null) {
+        if (!pr.IsCapabilityMatch (ProjectCapability))
+          return false;
+      }
+      if (guid != null) {
+        var typeGuids = p.GetItemTypeGuids ();
+        if (!typeGuids.Any (g => string.Equals (g, guid, StringComparison.InvariantCultureIgnoreCase)))
+          return false;
+      }
+      return true;
+    }
 
-		public override WorkspaceObjectExtension CreateExtension ()
-		{
-			var ext = (SolutionItemExtension) CreateInstance (typeof(SolutionItemExtension));
-			ext.FlavorGuid = Guid;
-			ext.TypeAlias = TypeAlias;
-			ext.LanguageName = LanguageName;
-			return ext;
-		}
-	}
+    public override WorkspaceObjectExtension CreateExtension ()
+    {
+      var ext = (SolutionItemExtension) CreateInstance (typeof(SolutionItemExtension));
+      ext.FlavorGuid = Guid;
+      ext.TypeAlias = TypeAlias;
+      ext.LanguageName = LanguageName;
+      return ext;
+    }
+  }
 }
 

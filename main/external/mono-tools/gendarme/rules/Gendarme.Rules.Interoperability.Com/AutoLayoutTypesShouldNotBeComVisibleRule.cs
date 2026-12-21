@@ -2,7 +2,7 @@
 // AutoLayoutTypesShouldNotBeComVisibleRule.cs
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,63 +36,63 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Interoperability.Com {
 
-	/// <summary>
-	/// This rule checks for <c>[System.Runtime.InteropServices.ComVisible]</c> decorated value 
-	/// types which have <c>[System.Runtime.InteropServices.StructLayout]</c> attribute set to 
-	/// <c>System.Runtime.InteropServices.LayoutKind</c>.<c>Auto</c> because auto layout can 
-	/// change between Mono and .NET or even between releases of the .NET/Mono frameworks.
-	/// Note that this does not affect <c>System.Enum</c>-based types.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// [assembly: ComVisible (false)]
-	/// namespace InteropLibrary {
-	///	[ComVisible (true)]
-	///	[StructLayout (LayoutKind.Auto)]
-	///	public struct Good {
-	///		ushort a;
-	///		ushort b;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example
-	/// <code>
-	/// [assembly: ComVisible (false)]
-	/// namespace InteropLibrary {
-	///	[ComVisible (true)]
-	///	[StructLayout (LayoutKind.Sequential)]
-	///	public struct Good {
-	///		ushort a;
-	///		ushort b;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>
-	/// Rule applies only when the containing assembly has ComVisible attribute explicitly set to false 
-	/// and the type has ComVisible attribute explicitly set to true.
-	/// </remarks>
-	[Problem ("Value types with StructLayout attribute set to LayoutKind.Auto should not be COM visible")]
-	[Solution ("Change StructLayout attribute for this type or make it invisible for COM")]
-	[FxCopCompatibility ("Microsoft.Interoperability", "CA1403:AutoLayoutTypesShouldNotBeComVisible")]
-	public class AutoLayoutTypesShouldNotBeComVisibleRule : Rule, ITypeRule {
+  /// <summary>
+  /// This rule checks for <c>[System.Runtime.InteropServices.ComVisible]</c> decorated value 
+  /// types which have <c>[System.Runtime.InteropServices.StructLayout]</c> attribute set to 
+  /// <c>System.Runtime.InteropServices.LayoutKind</c>.<c>Auto</c> because auto layout can 
+  /// change between Mono and .NET or even between releases of the .NET/Mono frameworks.
+  /// Note that this does not affect <c>System.Enum</c>-based types.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// [assembly: ComVisible (false)]
+  /// namespace InteropLibrary {
+  ///  [ComVisible (true)]
+  ///  [StructLayout (LayoutKind.Auto)]
+  ///  public struct Good {
+  ///    ushort a;
+  ///    ushort b;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example
+  /// <code>
+  /// [assembly: ComVisible (false)]
+  /// namespace InteropLibrary {
+  ///  [ComVisible (true)]
+  ///  [StructLayout (LayoutKind.Sequential)]
+  ///  public struct Good {
+  ///    ushort a;
+  ///    ushort b;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>
+  /// Rule applies only when the containing assembly has ComVisible attribute explicitly set to false 
+  /// and the type has ComVisible attribute explicitly set to true.
+  /// </remarks>
+  [Problem ("Value types with StructLayout attribute set to LayoutKind.Auto should not be COM visible")]
+  [Solution ("Change StructLayout attribute for this type or make it invisible for COM")]
+  [FxCopCompatibility ("Microsoft.Interoperability", "CA1403:AutoLayoutTypesShouldNotBeComVisible")]
+  public class AutoLayoutTypesShouldNotBeComVisibleRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (type.IsEnum || !type.IsValueType || !type.HasCustomAttributes || 
-				(!type.IsPublic && !type.IsNestedPublic) || type.HasGenericParameters)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (type.IsEnum || !type.IsValueType || !type.HasCustomAttributes || 
+        (!type.IsPublic && !type.IsNestedPublic) || type.HasGenericParameters)
+        return RuleResult.DoesNotApply;
 
-			if (!type.IsTypeComVisible ())
-				return RuleResult.DoesNotApply;
-				
-			if (type.IsAutoLayout) 
-				Runner.Report (type, Severity.High, Confidence.High);
+      if (!type.IsTypeComVisible ())
+        return RuleResult.DoesNotApply;
+        
+      if (type.IsAutoLayout) 
+        Runner.Report (type, Severity.High, Confidence.High);
 
-			return Runner.CurrentRuleResult;	
-		}
-	}
+      return Runner.CurrentRuleResult;  
+    }
+  }
 }

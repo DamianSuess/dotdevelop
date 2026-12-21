@@ -28,16 +28,16 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[Ignore]
-	[TestFixture]
-	public class DuplicateBodyMethodIssueTests : InspectionActionTestBase
-	{
-		
-		[Test]
-		public void Test()
-		{
-			Test<DuplicateBodyMethodIssue>(
-				@"class TestClass {
+  [Ignore]
+  [TestFixture]
+  public class DuplicateBodyMethodIssueTests : InspectionActionTestBase
+  {
+    
+    [Test]
+    public void Test()
+    {
+      Test<DuplicateBodyMethodIssue>(
+        @"class TestClass {
 	void Test ()
 	{
 		int a = 2;
@@ -47,7 +47,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		int a = 2;
 	}
 }",
-				@"class TestClass {
+        @"class TestClass {
 	void Test ()
 	{
 		int a = 2;
@@ -58,14 +58,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }
 "
-			);
-		}
+      );
+    }
 
-		[Test]
+    [Test]
         public void TestNonVoid()
-		{
-			Test<DuplicateBodyMethodIssue>(
-				@"class TestClass {
+    {
+      Test<DuplicateBodyMethodIssue>(
+        @"class TestClass {
 	int Test ()
 	{
 		int a = 2;
@@ -77,7 +77,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return a;
 	}
 }",
-				@"class TestClass {
+        @"class TestClass {
 	int Test ()
 	{
 		int a = 2;
@@ -89,7 +89,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }
 "
-			);
-		}
-	}
+      );
+    }
+  }
 }

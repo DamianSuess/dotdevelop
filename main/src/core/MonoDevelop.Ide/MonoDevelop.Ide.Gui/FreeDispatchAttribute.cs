@@ -29,7 +29,7 @@ using System;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class FreeDispatchAttribute: Attribute
-	{
-	}
+  public class FreeDispatchAttribute: Attribute
+  {
+  }
 }

@@ -129,7 +129,7 @@
             var vbox = new Xwt.VBox ();
             foreach (var view in contentViewElements)
             {
-				vbox.PackStart (view, margin: 4);
+        vbox.PackStart (view, margin: 4);
             }
             this.popup.Content = vbox;
         }

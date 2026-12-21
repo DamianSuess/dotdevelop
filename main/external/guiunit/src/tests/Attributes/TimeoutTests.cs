@@ -40,7 +40,7 @@ namespace NUnit.Framework.Attributes
         [TestFixtureSetUp]
         public void GetParentThreadInfo()
         {
-			this.parentThread = Thread.CurrentThread;
+      this.parentThread = Thread.CurrentThread;
         }
 
         [SetUp]

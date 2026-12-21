@@ -35,57 +35,57 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	
-	public class PartialTypeFileTemplateCondition : FileTemplateCondition
-	{
-		PartialTypeRequirement filter = PartialTypeRequirement.None;
+  
+  public class PartialTypeFileTemplateCondition : FileTemplateCondition
+  {
+    PartialTypeRequirement filter = PartialTypeRequirement.None;
 
-		public override void Load (XmlElement element)
-		{
-			filter = PartialTypeRequirement.None;
-			try {
-				filter = (PartialTypeRequirement) Enum.Parse (typeof (PartialTypeRequirement), element.GetAttribute ("Requirement"), true);
-			} catch (ArgumentException) {
-				throw new InvalidOperationException ("Invalid value for PartialTypeRequirement condition in template.");
-			}
-		}
-		
-		public override bool ShouldEnableFor (Project proj, string creationPath, string language)
-		{
-			if (proj == null)
-				//FIXME: check the language's capabilities
-				return false;
-			
-			DotNetProject dnp = proj as DotNetProject;
-			if (dnp == null)
-				return false;
+    public override void Load (XmlElement element)
+    {
+      filter = PartialTypeRequirement.None;
+      try {
+        filter = (PartialTypeRequirement) Enum.Parse (typeof (PartialTypeRequirement), element.GetAttribute ("Requirement"), true);
+      } catch (ArgumentException) {
+        throw new InvalidOperationException ("Invalid value for PartialTypeRequirement condition in template.");
+      }
+    }
+    
+    public override bool ShouldEnableFor (Project proj, string creationPath, string language)
+    {
+      if (proj == null)
+        //FIXME: check the language's capabilities
+        return false;
+      
+      DotNetProject dnp = proj as DotNetProject;
+      if (dnp == null)
+        return false;
 
-			bool supported = dnp.SupportsPartialTypes;
-			bool enabled = dnp.UsePartialTypes;
-			
-			switch (filter) {
-			case PartialTypeRequirement.None:
-				return true;
-			case PartialTypeRequirement.Unsupported:
-				return (supported == false);
-			case PartialTypeRequirement.Supported:
-				return (supported == true);
-			case PartialTypeRequirement.Disabled:
-				return (enabled == false);	
-			case PartialTypeRequirement.Enabled:
-				return (enabled == true);
-			}
-			
-			return true;
-		}
-		
-		enum PartialTypeRequirement
-		{
-			None = 0,
-			Unsupported = 1,
-			Supported = 2,
-			Disabled = 3,
-			Enabled = 4,
-		}
-	}
+      bool supported = dnp.SupportsPartialTypes;
+      bool enabled = dnp.UsePartialTypes;
+      
+      switch (filter) {
+      case PartialTypeRequirement.None:
+        return true;
+      case PartialTypeRequirement.Unsupported:
+        return (supported == false);
+      case PartialTypeRequirement.Supported:
+        return (supported == true);
+      case PartialTypeRequirement.Disabled:
+        return (enabled == false);  
+      case PartialTypeRequirement.Enabled:
+        return (enabled == true);
+      }
+      
+      return true;
+    }
+    
+    enum PartialTypeRequirement
+    {
+      None = 0,
+      Unsupported = 1,
+      Supported = 2,
+      Disabled = 3,
+      Enabled = 4,
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // Gendarme.Framework.Helpers.NamespaceDefinition
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008, 2010 Novell, Inc (http://www.novell.com)
 //
@@ -33,84 +33,84 @@ using Mono.Cecil.Metadata;
 
 namespace Gendarme.Framework.Helpers {
 
-	/// <summary>
-	/// Namespaces do not really exists in the CLR, at least not like other first level citizens.
-	/// Since we want to report defects against them we need something to fill this void.
-	/// </summary>
-	public class NamespaceDefinition : IMetadataTokenProvider {
+  /// <summary>
+  /// Namespaces do not really exists in the CLR, at least not like other first level citizens.
+  /// Since we want to report defects against them we need something to fill this void.
+  /// </summary>
+  public class NamespaceDefinition : IMetadataTokenProvider {
 
-		internal const TokenType NamespaceTokenType = (TokenType) 0xFF000000;
+    internal const TokenType NamespaceTokenType = (TokenType) 0xFF000000;
 
-		private string ns;
+    private string ns;
 
-		private NamespaceDefinition (string name)
-		{
-			ns = name;
-			MetadataToken = new MetadataToken (NamespaceTokenType, (uint) name.GetHashCode ());
-		}
+    private NamespaceDefinition (string name)
+    {
+      ns = name;
+      MetadataToken = new MetadataToken (NamespaceTokenType, (uint) name.GetHashCode ());
+    }
 
-		public string Name {
-			get { return ns; }
-		}
+    public string Name {
+      get { return ns; }
+    }
 
-		/// <summary>
-		/// This is not a true, CLR-wise, metadata object but it 
-		/// returns a fake token so other API, like rocks, can use it
-		/// like any real <c>IMetadataTokenProvider</c>
-		/// </summary>
-		public MetadataToken MetadataToken {
-			get; set;
-		}
+    /// <summary>
+    /// This is not a true, CLR-wise, metadata object but it 
+    /// returns a fake token so other API, like rocks, can use it
+    /// like any real <c>IMetadataTokenProvider</c>
+    /// </summary>
+    public MetadataToken MetadataToken {
+      get; set;
+    }
 
-		public override string ToString ()
-		{
-			return ns;
-		}
+    public override string ToString ()
+    {
+      return ns;
+    }
 
 
-		static string [] Specializations = { 
-			".Design", 
-			".Interop", 
-			".Permissions"
-		};
+    static string [] Specializations = { 
+      ".Design", 
+      ".Interop", 
+      ".Permissions"
+    };
 
-		/// <summary>
-		/// Check if the specified namespace is a 'specialized' namespace, i.e. a 
-		/// namespace that the framework suggest you to use.
-		/// </summary>
-		/// <param name="name">Namespace to be verified.</param>
-		/// <returns>True if the namespace is a specialized namespace.</returns>
-		static public bool IsSpecialized (string name)
-		{
-			if (name == null)
-				throw new ArgumentNullException ("name");
+    /// <summary>
+    /// Check if the specified namespace is a 'specialized' namespace, i.e. a 
+    /// namespace that the framework suggest you to use.
+    /// </summary>
+    /// <param name="name">Namespace to be verified.</param>
+    /// <returns>True if the namespace is a specialized namespace.</returns>
+    static public bool IsSpecialized (string name)
+    {
+      if (name == null)
+        throw new ArgumentNullException ("name");
 
-			foreach (string s in Specializations) {
-				if (name.EndsWith (s, StringComparison.Ordinal))
-					return true;
-			}
-			return false;
-		}
+      foreach (string s in Specializations) {
+        if (name.EndsWith (s, StringComparison.Ordinal))
+          return true;
+      }
+      return false;
+    }
 
-		static Dictionary<string, NamespaceDefinition> cache = new Dictionary<string, NamespaceDefinition> ();
+    static Dictionary<string, NamespaceDefinition> cache = new Dictionary<string, NamespaceDefinition> ();
 
-		/// <summary>
-		/// Get the NamespaceDefinition that correspond to the specified namespace.
-		/// </summary>
-		/// <param name="name">Name of the namespace</param>
-		/// <returns>A global NamespaceDefinition corresponding to the specified namespace</returns>
-		static public NamespaceDefinition GetDefinition (string name)
-		{
-			if (name == null)
-				throw new ArgumentNullException ("name");
-			// note: "" (empty) is a valid namespace
-			
-			NamespaceDefinition nd;
-			if (!cache.TryGetValue (name, out nd)) {
-				nd = new NamespaceDefinition (name);
-				cache.Add (name, nd);
-			}
-			return nd;
-		}
-	}
+    /// <summary>
+    /// Get the NamespaceDefinition that correspond to the specified namespace.
+    /// </summary>
+    /// <param name="name">Name of the namespace</param>
+    /// <returns>A global NamespaceDefinition corresponding to the specified namespace</returns>
+    static public NamespaceDefinition GetDefinition (string name)
+    {
+      if (name == null)
+        throw new ArgumentNullException ("name");
+      // note: "" (empty) is a valid namespace
+      
+      NamespaceDefinition nd;
+      if (!cache.TryGetValue (name, out nd)) {
+        nd = new NamespaceDefinition (name);
+        cache.Add (name, nd);
+      }
+      return nd;
+    }
+  }
 }

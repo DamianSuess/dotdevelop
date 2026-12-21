@@ -28,13 +28,13 @@ using System;
 
 namespace MonoDevelop.AspNet.Projects
 {
-	
-	
-	public class AspMvcProjectConfiguration : AspNetAppProjectConfiguration
-	{
-		
-		public AspMvcProjectConfiguration (string name) : base (name)
-		{
-		}
-	}
+  
+  
+  public class AspMvcProjectConfiguration : AspNetAppProjectConfiguration
+  {
+    
+    public AspMvcProjectConfiguration (string name) : base (name)
+    {
+    }
+  }
 }

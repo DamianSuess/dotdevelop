@@ -39,53 +39,53 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class ProjectTemplatingProvider : IProjectTemplatingProvider
-	{
-		public IEnumerable<SolutionTemplate> GetTemplates ()
-		{
-			return ProjectTemplate.ProjectTemplates
-				.Select (template => new DefaultSolutionTemplate (template))
-				.ToList ();
-		}
+  class ProjectTemplatingProvider : IProjectTemplatingProvider
+  {
+    public IEnumerable<SolutionTemplate> GetTemplates ()
+    {
+      return ProjectTemplate.ProjectTemplates
+        .Select (template => new DefaultSolutionTemplate (template))
+        .ToList ();
+    }
 
-		public bool CanProcessTemplate (SolutionTemplate template)
-		{
-			return template is DefaultSolutionTemplate;
-		}
+    public bool CanProcessTemplate (SolutionTemplate template)
+    {
+      return template is DefaultSolutionTemplate;
+    }
 
-		public Task<ProcessedTemplateResult> ProcessTemplate (SolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder)
-		{
-			return ProcessTemplate ((DefaultSolutionTemplate)template, config, parentFolder);
-		}
+    public Task<ProcessedTemplateResult> ProcessTemplate (SolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder)
+    {
+      return ProcessTemplate ((DefaultSolutionTemplate)template, config, parentFolder);
+    }
 
-		async Task<ProcessedTemplateResult> ProcessTemplate (DefaultSolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder)
-		{
-			IEnumerable<IWorkspaceFileObject> newItems = null;
-			ProjectCreateInformation cinfo = CreateProjectCreateInformation (config, parentFolder);
+    async Task<ProcessedTemplateResult> ProcessTemplate (DefaultSolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder)
+    {
+      IEnumerable<IWorkspaceFileObject> newItems = null;
+      ProjectCreateInformation cinfo = CreateProjectCreateInformation (config, parentFolder);
 
-			if (parentFolder == null) {
-				IWorkspaceFileObject newItem = await template.Template.CreateWorkspaceItem (cinfo);
-				if (newItem != null) {
-					newItems = new [] { newItem };
-				}
-			} else {
-				newItems = template.Template.CreateProjects (parentFolder, cinfo);
-			}
-			return new DefaultProcessedTemplateResult (template.Template, newItems, cinfo.ProjectBasePath);
-		}
+      if (parentFolder == null) {
+        IWorkspaceFileObject newItem = await template.Template.CreateWorkspaceItem (cinfo);
+        if (newItem != null) {
+          newItems = new [] { newItem };
+        }
+      } else {
+        newItems = template.Template.CreateProjects (parentFolder, cinfo);
+      }
+      return new DefaultProcessedTemplateResult (template.Template, newItems, cinfo.ProjectBasePath);
+    }
 
-		ProjectCreateInformation CreateProjectCreateInformation (NewProjectConfiguration config, SolutionFolder parentFolder)
-		{
-			ProjectCreateInformation cinfo = new ProjectCreateInformation ();
-			cinfo.SolutionPath = new FilePath (config.SolutionLocation).ResolveLinks ();
-			cinfo.ProjectBasePath = new FilePath (config.ProjectLocation).ResolveLinks ();
-			cinfo.ProjectName = config.ProjectName;
-			cinfo.SolutionName = config.SolutionName;
-			cinfo.ParentFolder = parentFolder;
-			cinfo.ActiveConfiguration = IdeApp.Workspace?.ActiveConfiguration ?? ConfigurationSelector.Default;
-			cinfo.Parameters = config.Parameters;
-			return cinfo;
-		}
-	}
+    ProjectCreateInformation CreateProjectCreateInformation (NewProjectConfiguration config, SolutionFolder parentFolder)
+    {
+      ProjectCreateInformation cinfo = new ProjectCreateInformation ();
+      cinfo.SolutionPath = new FilePath (config.SolutionLocation).ResolveLinks ();
+      cinfo.ProjectBasePath = new FilePath (config.ProjectLocation).ResolveLinks ();
+      cinfo.ProjectName = config.ProjectName;
+      cinfo.SolutionName = config.SolutionName;
+      cinfo.ParentFolder = parentFolder;
+      cinfo.ActiveConfiguration = IdeApp.Workspace?.ActiveConfiguration ?? ConfigurationSelector.Default;
+      cinfo.Parameters = config.Parameters;
+      return cinfo;
+    }
+  }
 }
 

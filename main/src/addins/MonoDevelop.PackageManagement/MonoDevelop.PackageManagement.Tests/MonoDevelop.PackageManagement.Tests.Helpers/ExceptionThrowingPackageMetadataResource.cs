@@ -33,19 +33,19 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class ExceptionThrowingPackageMetadataResource : FakePackageMetadataResource
-	{
-		Exception ex;
+  public class ExceptionThrowingPackageMetadataResource : FakePackageMetadataResource
+  {
+    Exception ex;
 
-		public ExceptionThrowingPackageMetadataResource (Exception ex)
-		{
-			this.ex = ex;
-		}
+    public ExceptionThrowingPackageMetadataResource (Exception ex)
+    {
+      this.ex = ex;
+    }
 
-		public override Task<IEnumerable<IPackageSearchMetadata>> GetMetadataAsync (string packageId, bool includePrerelease, bool includeUnlisted, SourceCacheContext sourceCacheContext, ILogger log, CancellationToken token)
-		{
-			throw ex;
-		}
-	}
+    public override Task<IEnumerable<IPackageSearchMetadata>> GetMetadataAsync (string packageId, bool includePrerelease, bool includeUnlisted, SourceCacheContext sourceCacheContext, ILogger log, CancellationToken token)
+    {
+      throw ex;
+    }
+  }
 }
 

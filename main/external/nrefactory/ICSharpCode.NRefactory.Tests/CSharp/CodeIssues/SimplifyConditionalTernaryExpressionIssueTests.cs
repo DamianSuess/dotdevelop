@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class SimplifyConditionalTernaryExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestFalseTrueCase ()
-		{
-			Test<SimplifyConditionalTernaryExpressionIssue>(@"
+  [TestFixture]
+  public class SimplifyConditionalTernaryExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestFalseTrueCase ()
+    {
+      Test<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -52,12 +52,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestFalseTrueCase2 ()
-		{
-			Test<SimplifyConditionalTernaryExpressionIssue>(@"
+    [Test]
+    public void TestFalseTrueCase2 ()
+    {
+      Test<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -74,12 +74,12 @@ class Foo
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestFalseExprCase ()
-		{
-			Test<SimplifyConditionalTernaryExpressionIssue>(@"
+    }
+  
+    [Test]
+    public void TestFalseExprCase ()
+    {
+      Test<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void FooBar (int a, int b, bool c)
@@ -96,12 +96,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestTrueExprCase ()
-		{
-			Test<SimplifyConditionalTernaryExpressionIssue>(@"
+    [Test]
+    public void TestTrueExprCase ()
+    {
+      Test<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void FooBar (int a, int b, bool c)
@@ -118,12 +118,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestExprFalseCase ()
-		{
-			Test<SimplifyConditionalTernaryExpressionIssue>(@"
+    [Test]
+    public void TestExprFalseCase ()
+    {
+      Test<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void FooBar (int a, int b, bool c)
@@ -140,12 +140,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestExprTrueCase ()
-		{
-			Test<SimplifyConditionalTernaryExpressionIssue>(@"
+    [Test]
+    public void TestExprTrueCase ()
+    {
+      Test<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void FooBar (int a, int b, bool c)
@@ -162,12 +162,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase ()
-		{
-			TestWrongContext<SimplifyConditionalTernaryExpressionIssue>(@"
+    [Test]
+    public void TestInvalidCase ()
+    {
+      TestWrongContext<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void FooBar (int a, int b, bool c, boold d)
@@ -175,13 +175,13 @@ class Foo
 		Console.WriteLine (a < b ? c : d);
 	}
 }");
-		}
-	
+    }
+  
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<SimplifyConditionalTernaryExpressionIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -191,13 +191,13 @@ class Foo
 	}
 }
 ");
-		}
-	
+    }
+  
 
-		[Test]
-		public void TestSkipRedundantCase ()
-		{
-			TestWrongContext<SimplifyConditionalTernaryExpressionIssue>(@"
+    [Test]
+    public void TestSkipRedundantCase ()
+    {
+      TestWrongContext<SimplifyConditionalTernaryExpressionIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -206,8 +206,8 @@ class Foo
 	}
 }
 ");
-		}
-	
-	}
+    }
+  
+  }
 }
 

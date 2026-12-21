@@ -9,30 +9,30 @@ using System.Net.Http;
 
 namespace MonoDevelop.Core.Web
 {
-	public class DefaultHttpMessageHandlerProvider : HttpMessageHandlerProvider
-	{
-		public override HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings)
-		{
-			var proxy = WebRequestHelper.ProxyCache.GetProxy (uri);
-			var clientHandler = new DefaultHttpClientHandler (proxy, settings);
+  public class DefaultHttpMessageHandlerProvider : HttpMessageHandlerProvider
+  {
+    public override HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings)
+    {
+      var proxy = WebRequestHelper.ProxyCache.GetProxy (uri);
+      var clientHandler = new DefaultHttpClientHandler (proxy, settings);
 
-			HttpMessageHandler messageHandler = clientHandler;
+      HttpMessageHandler messageHandler = clientHandler;
 
-			if (proxy != null) {
-				messageHandler = new ProxyAuthenticationHandler (clientHandler, HttpClientProvider.CredentialService, WebRequestHelper.ProxyCache) {
-					NonInteractive = settings.NonInteractive
-				};
-			}
+      if (proxy != null) {
+        messageHandler = new ProxyAuthenticationHandler (clientHandler, HttpClientProvider.CredentialService, WebRequestHelper.ProxyCache) {
+          NonInteractive = settings.NonInteractive
+        };
+      }
 
-			if (settings.SourceAuthenticationRequired) {
-				var innerHandler = messageHandler;
+      if (settings.SourceAuthenticationRequired) {
+        var innerHandler = messageHandler;
 
-				messageHandler = new HttpSourceAuthenticationHandler (uri, clientHandler, HttpClientProvider.CredentialService) {
-					InnerHandler = innerHandler
-				};
-			}
+        messageHandler = new HttpSourceAuthenticationHandler (uri, clientHandler, HttpClientProvider.CredentialService) {
+          InnerHandler = innerHandler
+        };
+      }
 
-			return messageHandler;
-		}
-	}
+      return messageHandler;
+    }
+  }
 }

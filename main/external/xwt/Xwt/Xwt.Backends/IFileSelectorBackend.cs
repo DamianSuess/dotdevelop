@@ -26,52 +26,52 @@
 using System;
 namespace Xwt.Backends
 {
-	public interface IFileSelectorBackend: IWidgetBackend
-	{
-		/// <summary>
-		/// Gets or sets the current folder.
-		/// </summary>
-		/// <value>The current folder.</value>
-		string CurrentFolder { get; set; }
+  public interface IFileSelectorBackend: IWidgetBackend
+  {
+    /// <summary>
+    /// Gets or sets the current folder.
+    /// </summary>
+    /// <value>The current folder.</value>
+    string CurrentFolder { get; set; }
 
-		/// <summary>
-		/// Filters that allow the user to chose the kinds of files the dialog displays.
-		/// </summary>
-		FileDialogFilterCollection Filters { get; }
+    /// <summary>
+    /// Filters that allow the user to chose the kinds of files the dialog displays.
+    /// </summary>
+    FileDialogFilterCollection Filters { get; }
 
-		/// <summary>
-		/// Gets or sets the active filter.
-		/// </summary>
-		/// <value>The active filter.</value>
-		FileDialogFilter ActiveFilter { get; set; }
+    /// <summary>
+    /// Gets or sets the active filter.
+    /// </summary>
+    /// <value>The active filter.</value>
+    FileDialogFilter ActiveFilter { get; set; }
 
-		/// <summary>
-		/// Gets or sets the path to the file
-		/// </summary>
-		/// <value>The name of the file.</value>
-		string FileName { get; set; }
+    /// <summary>
+    /// Gets or sets the path to the file
+    /// </summary>
+    /// <value>The name of the file.</value>
+    string FileName { get; set; }
 
-		/// <summary>
-		/// Gets or sets the file selection mode.
-		/// </summary>
-		/// <value>The file selection mode.</value>
-		FileSelectionMode FileSelectionMode { get; set; }
+    /// <summary>
+    /// Gets or sets the file selection mode.
+    /// </summary>
+    /// <value>The file selection mode.</value>
+    FileSelectionMode FileSelectionMode { get; set; }
 
-		/// <summary>
-		/// Gets or sets the title of the file selection dialog
-		/// </summary>
-		/// <value>The title.</value>
-		string Title { get; set; }
-	}
+    /// <summary>
+    /// Gets or sets the title of the file selection dialog
+    /// </summary>
+    /// <value>The title.</value>
+    string Title { get; set; }
+  }
 
-	public interface IFileSelectorEventSink : IWidgetEventSink
-	{
-		void OnFileChanged ();
-	}
+  public interface IFileSelectorEventSink : IWidgetEventSink
+  {
+    void OnFileChanged ();
+  }
 
-	public enum FileSelectorEvent
-	{
-		FileChanged
-	}
+  public enum FileSelectorEvent
+  {
+    FileChanged
+  }
 }
 

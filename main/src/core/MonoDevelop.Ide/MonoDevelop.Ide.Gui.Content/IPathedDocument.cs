@@ -31,25 +31,25 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	public interface IPathedDocument
-	{
-		PathEntry[] CurrentPath { get; }
-		
-		Control CreatePathWidget (int index);
-		
-		event EventHandler<DocumentPathChangedEventArgs> PathChanged;
-	}
-	
-	public class DocumentPathChangedEventArgs : EventArgs
-	{
-		public DocumentPathChangedEventArgs (PathEntry[] previousPath)
-		{
-			this.PreviousPath = previousPath;
-		}
-		
-		public PathEntry[] PreviousPath {
-			get;
-			private set;
-		}
-	}
+  public interface IPathedDocument
+  {
+    PathEntry[] CurrentPath { get; }
+    
+    Control CreatePathWidget (int index);
+    
+    event EventHandler<DocumentPathChangedEventArgs> PathChanged;
+  }
+  
+  public class DocumentPathChangedEventArgs : EventArgs
+  {
+    public DocumentPathChangedEventArgs (PathEntry[] previousPath)
+    {
+      this.PreviousPath = previousPath;
+    }
+    
+    public PathEntry[] PreviousPath {
+      get;
+      private set;
+    }
+  }
 }

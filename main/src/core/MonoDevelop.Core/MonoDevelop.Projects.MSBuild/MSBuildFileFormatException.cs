@@ -26,15 +26,15 @@
 using System;
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildFileFormatException: Exception
-	{
-		public MSBuildFileFormatException (string message): base (message)
-		{
-		}
+  public class MSBuildFileFormatException: Exception
+  {
+    public MSBuildFileFormatException (string message): base (message)
+    {
+    }
 
-		public MSBuildFileFormatException (string message, Exception innerException): base (message, innerException)
-		{
-		}
-	}
+    public MSBuildFileFormatException (string message, Exception innerException): base (message, innerException)
+    {
+    }
+  }
 }
 

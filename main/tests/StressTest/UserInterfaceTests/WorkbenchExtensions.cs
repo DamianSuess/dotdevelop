@@ -33,58 +33,58 @@ using MonoDevelop.Ide.Commands;
 
 namespace UserInterfaceTests
 {
-	public static class WorkbenchExtensions
-	{
-		static AutoTestClientSession Session {
-			get { return TestService.Session; }
-		}
+  public static class WorkbenchExtensions
+  {
+    static AutoTestClientSession Session {
+      get { return TestService.Session; }
+    }
 
-		public static void CloseAllOpenFiles ()
-		{
-			Session.ExecuteCommand (FileCommands.CloseAllFiles);
-		}
+    public static void CloseAllOpenFiles ()
+    {
+      Session.ExecuteCommand (FileCommands.CloseAllFiles);
+    }
 
-		public static void OpenFile (FilePath file)
-		{
-			Session.RunAndWaitForTimer (() => {
-				Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.OpenDocument", file, true);
-			}, "Ide.Shell.DocumentOpened");
-		}
+    public static void OpenFile (FilePath file)
+    {
+      Session.RunAndWaitForTimer (() => {
+        Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.OpenDocument", file, true);
+      }, "Ide.Shell.DocumentOpened");
+    }
 
-		public static void OpenFiles (IEnumerable<FilePath> files)
-		{
-			foreach (FilePath file in files) {
-				Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.OpenDocument", file, true);
-			}
-		}
+    public static void OpenFiles (IEnumerable<FilePath> files)
+    {
+      foreach (FilePath file in files) {
+        Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.OpenDocument", file, true);
+      }
+    }
 
-		public static void SaveFile ()
-		{
-			Session.ExecuteCommand (FileCommands.Save);
-		}
+    public static void SaveFile ()
+    {
+      Session.ExecuteCommand (FileCommands.Save);
+    }
 
-		public static bool RebuildSolution (bool isPass = true, int timeoutInSecs = 360)
-		{
-			Session.RunAndWaitForTimer (() => Session.ExecuteCommand (ProjectCommands.RebuildSolution), "Ide.Shell.ProjectBuilt", timeoutInSecs * 1000);
-			return isPass == Workbench.IsBuildSuccessful (timeoutInSecs);
-		}
+    public static bool RebuildSolution (bool isPass = true, int timeoutInSecs = 360)
+    {
+      Session.RunAndWaitForTimer (() => Session.ExecuteCommand (ProjectCommands.RebuildSolution), "Ide.Shell.ProjectBuilt", timeoutInSecs * 1000);
+      return isPass == Workbench.IsBuildSuccessful (timeoutInSecs);
+    }
 
-		public static bool Debug (int timeoutSeconds = 20, int pollStepSecs = 1)
-		{
-			Session.ExecuteCommand ("MonoDevelop.Debugger.DebugCommands.Debug");
-			try {
-				Ide.WaitUntil (
-					() => !Session.Query (c => IdeQuery.RunButton (c).Property ("Icon", "Stop")).Any (),
-					timeout: timeoutSeconds * 1000, pollStep: pollStepSecs * 1000);
-				return false;
-			} catch (TimeoutException) {
-				return true;
-			}
-		}
+    public static bool Debug (int timeoutSeconds = 20, int pollStepSecs = 1)
+    {
+      Session.ExecuteCommand ("MonoDevelop.Debugger.DebugCommands.Debug");
+      try {
+        Ide.WaitUntil (
+          () => !Session.Query (c => IdeQuery.RunButton (c).Property ("Icon", "Stop")).Any (),
+          timeout: timeoutSeconds * 1000, pollStep: pollStepSecs * 1000);
+        return false;
+      } catch (TimeoutException) {
+        return true;
+      }
+    }
 
-		public static void GrabDesktopFocus ()
-		{
-			Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.GrabDesktopFocus");
-		}
-	}
+    public static void GrabDesktopFocus ()
+    {
+      Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.GrabDesktopFocus");
+    }
+  }
 }

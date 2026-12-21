@@ -5,33 +5,33 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.GettingStarted
 {
-	public abstract class GettingStartedProvider
-	{
-		public abstract bool SupportsProject (Project project);
+  public abstract class GettingStartedProvider
+  {
+    public abstract bool SupportsProject (Project project);
 
-		public abstract Control GetGettingStartedWidget (Project project);
+    public abstract Control GetGettingStartedWidget (Project project);
 
-		public virtual void ShowGettingStarted (Project project, string pageHint = null)
-		{
-			GettingStartedViewContent view;
-			foreach (var doc in IdeApp.Workbench.Documents) {
-				view = doc.GetContent<GettingStartedViewContent> ();
-				if (view != null && view.Owner == project) {
-					doc.Select ();
-					return;
-				}
-			}
+    public virtual void ShowGettingStarted (Project project, string pageHint = null)
+    {
+      GettingStartedViewContent view;
+      foreach (var doc in IdeApp.Workbench.Documents) {
+        view = doc.GetContent<GettingStartedViewContent> ();
+        if (view != null && view.Owner == project) {
+          doc.Select ();
+          return;
+        }
+      }
 
-			var provider = project.GetGettingStartedProvider ();
-			if (provider != null) {
-				var vc = new GettingStartedViewContent (project, provider);
-				IdeApp.Workbench.OpenDocument (vc, true);
-			}
-		}
+      var provider = project.GetGettingStartedProvider ();
+      if (provider != null) {
+        var vc = new GettingStartedViewContent (project, provider);
+        IdeApp.Workbench.OpenDocument (vc, true);
+      }
+    }
 
-		public virtual void SupportedProjectCreated (ProcessedTemplateResult templateResult)
-		{
-		}
-	}
+    public virtual void SupportedProjectCreated (ProcessedTemplateResult templateResult)
+    {
+    }
+  }
 }
 

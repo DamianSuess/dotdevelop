@@ -31,30 +31,30 @@ using System.ComponentModel;
 
 namespace MonoDevelop.Components
 {
-	[Category ("MonoDevelop.Components")]
-	[ToolboxItem (true)]
-	public class FolderEntry : BaseFileEntry
-	{
-		public FolderEntry () : base ("")
-		{
-		}
+  [Category ("MonoDevelop.Components")]
+  [ToolboxItem (true)]
+  public class FolderEntry : BaseFileEntry
+  {
+    public FolderEntry () : base ("")
+    {
+    }
 
-		public FolderEntry (string name) : base (name)
-		{
-		}
+    public FolderEntry (string name) : base (name)
+    {
+    }
 
-		protected override string ShowBrowseDialog (string name, string startIn)
-		{
-			var fd = new SelectFolderDialog (name);
-			if (startIn != null)
-				fd.CurrentFolder = startIn;
+    protected override string ShowBrowseDialog (string name, string startIn)
+    {
+      var fd = new SelectFolderDialog (name);
+      if (startIn != null)
+        fd.CurrentFolder = startIn;
 
-			fd.SetFilters (FileFilters);
-			fd.TransientFor = GetTransientFor ();
-			
-			if (fd.Run ())
-				return fd.SelectedFile;
-			return null;
-		}
-	}
+      fd.SetFilters (FileFilters);
+      fd.TransientFor = GetTransientFor ();
+      
+      if (fd.Run ())
+        return fd.SelectedFile;
+      return null;
+    }
+  }
 }

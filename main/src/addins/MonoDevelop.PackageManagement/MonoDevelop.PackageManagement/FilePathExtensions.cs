@@ -30,45 +30,45 @@ using NuGet.Common;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class FilePathExtensions
-	{
-		public static bool IsPackagesConfigFileName (this FilePath filePath)
-		{
-			if (filePath == null) {
-				return false;
-			}
+  internal static class FilePathExtensions
+  {
+    public static bool IsPackagesConfigFileName (this FilePath filePath)
+    {
+      if (filePath == null) {
+        return false;
+      }
 
-			return IsValidPackagesConfigFileName (filePath.FileName);
-		}
+      return IsValidPackagesConfigFileName (filePath.FileName);
+    }
 
-		static bool IsValidPackagesConfigFileName (string fileName)
-		{
-			return fileName.StartsWith ("packages.", StringComparison.OrdinalIgnoreCase) &&
-			 fileName.EndsWith (".config", StringComparison.OrdinalIgnoreCase);
-		}
+    static bool IsValidPackagesConfigFileName (string fileName)
+    {
+      return fileName.StartsWith ("packages.", StringComparison.OrdinalIgnoreCase) &&
+       fileName.EndsWith (".config", StringComparison.OrdinalIgnoreCase);
+    }
 
-		public static bool IsProjectJsonFileName (this FilePath filePath)
-		{
-			if (filePath == null) {
-				return false;
-			}
+    public static bool IsProjectJsonFileName (this FilePath filePath)
+    {
+      if (filePath == null) {
+        return false;
+      }
 
-			return ProjectJsonPathUtilities.IsProjectConfig (filePath);
-		}
+      return ProjectJsonPathUtilities.IsProjectConfig (filePath);
+    }
 
-		public static bool IsPackagesConfigOrProjectJsonFileName (this FilePath filePath)
-		{
-			if (filePath == null) {
-				return false;
-			}
+    public static bool IsPackagesConfigOrProjectJsonFileName (this FilePath filePath)
+    {
+      if (filePath == null) {
+        return false;
+      }
 
-			return IsPackagesConfigFileName (filePath) || IsProjectJsonFileName (filePath);
-		}
+      return IsPackagesConfigFileName (filePath) || IsProjectJsonFileName (filePath);
+    }
 
-		public static bool HasSupportedDotNetCoreProjectFileExtension (this FilePath file)
-		{
-			return file.HasExtension (".csproj") || file.HasExtension (".fsproj") || file.HasExtension (".vbproj");
-		}
-	}
+    public static bool HasSupportedDotNetCoreProjectFileExtension (this FilePath file)
+    {
+      return file.HasExtension (".csproj") || file.HasExtension (".fsproj") || file.HasExtension (".vbproj");
+    }
+  }
 }
 

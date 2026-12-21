@@ -33,42 +33,42 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Refactoring.Tests
 {
-	public class CodeActionData
-	{
-		public string Message;
-	}
+  public class CodeActionData
+  {
+    public string Message;
+  }
 
-	public class ExpectedCodeFixes
-	{
-		public CodeActionData [] CodeFixData;
-		public CodeActionData [] CodeRefactoringData;
-	}
+  public class ExpectedCodeFixes
+  {
+    public CodeActionData [] CodeFixData;
+    public CodeActionData [] CodeRefactoringData;
+  }
 
-	public abstract class CodeActionEditorExtensionTestBase : ResultsEditorExtensionTestBase
-	{
-		protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
-		{
-			foreach (var ext in base.GetEditorExtensions ())
-				yield return ext;
-			yield return new CodeActionEditorExtension ();
-		}
+  public abstract class CodeActionEditorExtensionTestBase : ResultsEditorExtensionTestBase
+  {
+    protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
+    {
+      foreach (var ext in base.GetEditorExtensions ())
+        yield return ext;
+      yield return new CodeActionEditorExtension ();
+    }
 
-		protected static async Task AssertExpectedCodeFixes (ExpectedCodeFixes expected, Ide.Gui.Document doc)
-		{
-			var fixes = await doc.GetContent<CodeActionEditorExtension> ().GetCurrentFixesAsync (CancellationToken.None);
-			var fixActions = fixes.CodeFixActions.SelectMany (x => x.Fixes).OrderBy(f => f.Action.Message).ToArray ();
+    protected static async Task AssertExpectedCodeFixes (ExpectedCodeFixes expected, Ide.Gui.Document doc)
+    {
+      var fixes = await doc.GetContent<CodeActionEditorExtension> ().GetCurrentFixesAsync (CancellationToken.None);
+      var fixActions = fixes.CodeFixActions.SelectMany (x => x.Fixes).OrderBy(f => f.Action.Message).ToArray ();
 
-			Assert.AreEqual (expected.CodeFixData.Length, fixActions.Length);
-			for (int j = 0; j < expected.CodeFixData.Length; ++j) {
-				Assert.AreEqual (expected.CodeFixData [j].Message, fixActions [j].Action.Message);
-			}
+      Assert.AreEqual (expected.CodeFixData.Length, fixActions.Length);
+      for (int j = 0; j < expected.CodeFixData.Length; ++j) {
+        Assert.AreEqual (expected.CodeFixData [j].Message, fixActions [j].Action.Message);
+      }
 
-			var fixRefactorings = fixes.CodeRefactoringActions.SelectMany (x => x.CodeActions).OrderBy(f => f.action.Message).ToArray ();
+      var fixRefactorings = fixes.CodeRefactoringActions.SelectMany (x => x.CodeActions).OrderBy(f => f.action.Message).ToArray ();
 
-			Assert.AreEqual (expected.CodeRefactoringData.Length, fixRefactorings.Length);
-			for (int j = 0; j < expected.CodeRefactoringData.Length; ++j) {
-				Assert.AreEqual (expected.CodeRefactoringData [j].Message, fixRefactorings [j].action.Message);
-			}
-		}
-	}
+      Assert.AreEqual (expected.CodeRefactoringData.Length, fixRefactorings.Length);
+      for (int j = 0; j < expected.CodeRefactoringData.Length; ++j) {
+        Assert.AreEqual (expected.CodeRefactoringData [j].Message, fixRefactorings [j].action.Message);
+      }
+    }
+  }
 }

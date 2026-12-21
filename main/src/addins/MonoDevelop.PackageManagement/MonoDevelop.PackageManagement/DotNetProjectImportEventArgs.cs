@@ -28,16 +28,16 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class DotNetProjectImportEventArgs : EventArgs
-	{
-		public DotNetProjectImportEventArgs (IDotNetProject project, string import)
-		{
-			Project = project;
-			Import = import;
-		}
+  internal class DotNetProjectImportEventArgs : EventArgs
+  {
+    public DotNetProjectImportEventArgs (IDotNetProject project, string import)
+    {
+      Project = project;
+      Import = import;
+    }
 
-		public IDotNetProject Project { get; private set; }
-		public string Import { get; private set; }
-	}
+    public IDotNetProject Project { get; private set; }
+    public string Import { get; private set; }
+  }
 }
 

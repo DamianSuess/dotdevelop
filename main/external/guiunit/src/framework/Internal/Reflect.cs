@@ -30,23 +30,23 @@ using System.Reflection;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// Helper methods for inspecting a type by reflection. 
-	/// 
-	/// Many of these methods take ICustomAttributeProvider as an 
-	/// argument to avoid duplication, even though certain attributes can 
-	/// only appear on specific types of members, like MethodInfo or Type.
-	/// 
-	/// In the case where a type is being examined for the presence of
-	/// an attribute, interface or named member, the Reflect methods
-	/// operate with the full name of the member being sought. This
-	/// removes the necessity of the caller having a reference to the
-	/// assembly that defines the item being sought and allows the
-	/// NUnit core to inspect assemblies that reference an older
-	/// version of the NUnit framework.
-	/// </summary>
-	public class Reflect
-	{
+  /// <summary>
+  /// Helper methods for inspecting a type by reflection. 
+  /// 
+  /// Many of these methods take ICustomAttributeProvider as an 
+  /// argument to avoid duplication, even though certain attributes can 
+  /// only appear on specific types of members, like MethodInfo or Type.
+  /// 
+  /// In the case where a type is being examined for the presence of
+  /// an attribute, interface or named member, the Reflect methods
+  /// operate with the full name of the member being sought. This
+  /// removes the necessity of the caller having a reference to the
+  /// assembly that defines the item being sought and allows the
+  /// NUnit core to inspect assemblies that reference an older
+  /// version of the NUnit framework.
+  /// </summary>
+  public class Reflect
+  {
         private static readonly BindingFlags AllMembers = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.FlattenHierarchy;
 
         // A zero-length Type array - not provided by System.Type for all CLR versions we support.
@@ -190,88 +190,88 @@ namespace NUnit.Framework.Internal
         #region Invoke Methods
 
         /// <summary>
-		/// Invoke a parameterless method returning void on an object.
-		/// </summary>
-		/// <param name="method">A MethodInfo for the method to be invoked</param>
-		/// <param name="fixture">The object on which to invoke the method</param>
-		public static object InvokeMethod( MethodInfo method, object fixture ) 
-		{
-			return InvokeMethod( method, fixture, null );
-		}
+    /// Invoke a parameterless method returning void on an object.
+    /// </summary>
+    /// <param name="method">A MethodInfo for the method to be invoked</param>
+    /// <param name="fixture">The object on which to invoke the method</param>
+    public static object InvokeMethod( MethodInfo method, object fixture ) 
+    {
+      return InvokeMethod( method, fixture, null );
+    }
 
-		/// <summary>
-		/// Invoke a method, converting any TargetInvocationException to an NUnitException.
-		/// </summary>
-		/// <param name="method">A MethodInfo for the method to be invoked</param>
-		/// <param name="fixture">The object on which to invoke the method</param>
+    /// <summary>
+    /// Invoke a method, converting any TargetInvocationException to an NUnitException.
+    /// </summary>
+    /// <param name="method">A MethodInfo for the method to be invoked</param>
+    /// <param name="fixture">The object on which to invoke the method</param>
         /// <param name="args">The argument list for the method</param>
         /// <returns>The return value from the invoked method</returns>
-		public static object InvokeMethod( MethodInfo method, object fixture, params object[] args )
-		{
-			if(method != null)
-			{
+    public static object InvokeMethod( MethodInfo method, object fixture, params object[] args )
+    {
+      if(method != null)
+      {
                 if (fixture == null && !method.IsStatic)
                     Console.WriteLine("Trying to call {0} without an instance", method.Name);
-				try
-				{
-					if (LocationProperty != null)
-						Environment.CurrentDirectory = System.IO.Path.GetDirectoryName ((string)LocationProperty.GetValue (method.DeclaringType.Assembly, null));
+        try
+        {
+          if (LocationProperty != null)
+            Environment.CurrentDirectory = System.IO.Path.GetDirectoryName ((string)LocationProperty.GetValue (method.DeclaringType.Assembly, null));
 
-					object result = null;
-					if (GuiUnit.TestRunner.MainLoop == null) {
-						result = method.Invoke (fixture, args);
-					} else {
-						var invokeHelper = new GuiUnit.InvokerHelper {
-							Context = TestExecutionContext.CurrentContext,
-							Func = () => method.Invoke( fixture, args )
-						};
+          object result = null;
+          if (GuiUnit.TestRunner.MainLoop == null) {
+            result = method.Invoke (fixture, args);
+          } else {
+            var invokeHelper = new GuiUnit.InvokerHelper {
+              Context = TestExecutionContext.CurrentContext,
+              Func = () => method.Invoke( fixture, args )
+            };
 
-						GuiUnit.TestRunner.MainLoop.InvokeOnMainLoop (invokeHelper);
-						invokeHelper.Waiter.WaitOne ();
-						if (invokeHelper.ex != null)
-							Rethrow (invokeHelper.ex);
-						result = invokeHelper.Result;
-					}
+            GuiUnit.TestRunner.MainLoop.InvokeOnMainLoop (invokeHelper);
+            invokeHelper.Waiter.WaitOne ();
+            if (invokeHelper.ex != null)
+              Rethrow (invokeHelper.ex);
+            result = invokeHelper.Result;
+          }
 
-					if (result is System.Threading.Tasks.Task)
-						((System.Threading.Tasks.Task) result).Wait ();
-					return result;
-				}
-				catch(Exception e)
-				{
-					Rethrow (e);
+          if (result is System.Threading.Tasks.Task)
+            ((System.Threading.Tasks.Task) result).Wait ();
+          return result;
+        }
+        catch(Exception e)
+        {
+          Rethrow (e);
                 }
-			}
+      }
 
-		    return null;
-		}
+        return null;
+    }
 
-		private static readonly PropertyInfo LocationProperty;
+    private static readonly PropertyInfo LocationProperty;
 
-		static Reflect()
-		{
-			Type assemblyType = typeof (Assembly);
-			LocationProperty = assemblyType.GetProperty ("Location");
-		}
+    static Reflect()
+    {
+      Type assemblyType = typeof (Assembly);
+      LocationProperty = assemblyType.GetProperty ("Location");
+    }
 
-		static void Rethrow (Exception e)
-		{
-			string Rethrown = "Rethrown";
-			if (e is NUnitException && e.Message == Rethrown)
-				throw e;
+    static void Rethrow (Exception e)
+    {
+      string Rethrown = "Rethrown";
+      if (e is NUnitException && e.Message == Rethrown)
+        throw e;
 
-			if (e is TargetInvocationException || e is AggregateException)
-				throw new NUnitException(Rethrown, e.InnerException);
-			else
-				throw new NUnitException(Rethrown, e);
-		}
-		#endregion
+      if (e is TargetInvocationException || e is AggregateException)
+        throw new NUnitException(Rethrown, e.InnerException);
+      else
+        throw new NUnitException(Rethrown, e);
+    }
+    #endregion
 
         #region Private Constructor for static-only class
 
         private Reflect() { }
 
-		#endregion
+    #endregion
 
 #if CLR_2_0 || CLR_4_0
         class MethodInfoList : List<MethodInfo> { }
@@ -284,5 +284,5 @@ namespace NUnit.Framework.Internal
             }
         }
 #endif
-	}
+  }
 }

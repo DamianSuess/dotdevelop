@@ -34,90 +34,90 @@ using System.Threading;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	sealed class GitNodeBuilderExtension: NodeBuilderExtension
-	{
-		readonly Dictionary<FilePath,WorkspaceObject> repos = new Dictionary<FilePath, WorkspaceObject> ();
+  sealed class GitNodeBuilderExtension: NodeBuilderExtension
+  {
+    readonly Dictionary<FilePath,WorkspaceObject> repos = new Dictionary<FilePath, WorkspaceObject> ();
 
-		protected override void Initialize ()
-		{
-			base.Initialize ();
-			IdeApp.FocusIn += HandleApplicationFocusIn;
-			GitRepository.BranchSelectionChanged += HandleBranchSelectionChanged;
-		}
+    protected override void Initialize ()
+    {
+      base.Initialize ();
+      IdeApp.FocusIn += HandleApplicationFocusIn;
+      GitRepository.BranchSelectionChanged += HandleBranchSelectionChanged;
+    }
 
-		public override void Dispose ()
-		{
-			IdeApp.FocusIn -= HandleApplicationFocusIn;
-			GitRepository.BranchSelectionChanged -= HandleBranchSelectionChanged;
-			base.Dispose ();
-		}
+    public override void Dispose ()
+    {
+      IdeApp.FocusIn -= HandleApplicationFocusIn;
+      GitRepository.BranchSelectionChanged -= HandleBranchSelectionChanged;
+      base.Dispose ();
+    }
 
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(WorkspaceObject).IsAssignableFrom (dataType);
-		}
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(WorkspaceObject).IsAssignableFrom (dataType);
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var ob = (WorkspaceObject) dataObject;
-			var rep = VersionControlService.GetRepository (ob) as GitRepository;
-			if (rep != null) {
-				WorkspaceObject rob;
-				if (repos.TryGetValue (rep.RootPath, out rob)) {
-					if (ob == rob) {
-						string branch = rep.CachedCurrentBranch;
-						//FIXME: we need to find a better way to get this sync
-						using (var cts = new CancellationTokenSource ()) {
-							var getBranch = rep.GetCurrentBranchAsync (cts.Token);
-							if (!getBranch.Wait (250)) {
-								cts.Cancel ();
-								LoggingService.LogError ("Getting current Git branch timed out");
-							} else if (!getBranch.IsFaulted)
-								branch = getBranch.Result;
-						}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var ob = (WorkspaceObject) dataObject;
+      var rep = VersionControlService.GetRepository (ob) as GitRepository;
+      if (rep != null) {
+        WorkspaceObject rob;
+        if (repos.TryGetValue (rep.RootPath, out rob)) {
+          if (ob == rob) {
+            string branch = rep.CachedCurrentBranch;
+            //FIXME: we need to find a better way to get this sync
+            using (var cts = new CancellationTokenSource ()) {
+              var getBranch = rep.GetCurrentBranchAsync (cts.Token);
+              if (!getBranch.Wait (250)) {
+                cts.Cancel ();
+                LoggingService.LogError ("Getting current Git branch timed out");
+              } else if (!getBranch.IsFaulted)
+                branch = getBranch.Result;
+            }
 
-						if (branch == GitRepository.DefaultNoBranchName) {
-							using (var RootRepository = new LibGit2Sharp.Repository (rep.RootPath))
-								branch = RootRepository.ObjectDatabase.ShortenObjectId (RootRepository.Head.Tip);
-						}
-						nodeInfo.Label += " (" + branch + ")";
-					}
-				}
-			}
-		}
+            if (branch == GitRepository.DefaultNoBranchName) {
+              using (var RootRepository = new LibGit2Sharp.Repository (rep.RootPath))
+                branch = RootRepository.ObjectDatabase.ShortenObjectId (RootRepository.Head.Tip);
+            }
+            nodeInfo.Label += " (" + branch + ")";
+          }
+        }
+      }
+    }
 
-		public override void OnNodeAdded (object dataObject)
-		{
-			var ob = (WorkspaceObject) dataObject;
-			var rep = VersionControlService.GetRepository (ob) as GitRepository;
-			if (rep != null && !repos.ContainsKey (rep.RootPath)) {
-				repos [rep.RootPath] = ob;
-			}
-		}
+    public override void OnNodeAdded (object dataObject)
+    {
+      var ob = (WorkspaceObject) dataObject;
+      var rep = VersionControlService.GetRepository (ob) as GitRepository;
+      if (rep != null && !repos.ContainsKey (rep.RootPath)) {
+        repos [rep.RootPath] = ob;
+      }
+    }
 
-		public override void OnNodeRemoved (object dataObject)
-		{
-			var ob = (WorkspaceObject) dataObject;
-			var rep = VersionControlService.GetRepository (ob) as GitRepository;
-			WorkspaceObject rob;
-			if (rep != null && repos.TryGetValue (rep.RootPath, out rob)) {
-				if (ob == rob)
-					repos.Remove (rep.RootPath);
-			}
-		}
+    public override void OnNodeRemoved (object dataObject)
+    {
+      var ob = (WorkspaceObject) dataObject;
+      var rep = VersionControlService.GetRepository (ob) as GitRepository;
+      WorkspaceObject rob;
+      if (rep != null && repos.TryGetValue (rep.RootPath, out rob)) {
+        if (ob == rob)
+          repos.Remove (rep.RootPath);
+      }
+    }
 
-		void HandleApplicationFocusIn (object sender, EventArgs e)
-		{
-			foreach (object ob in repos.Values) {
-				ITreeBuilder tb = Context.GetTreeBuilder (ob);
-				if (tb != null)
-					tb.Update ();
-			}
-		}
+    void HandleApplicationFocusIn (object sender, EventArgs e)
+    {
+      foreach (object ob in repos.Values) {
+        ITreeBuilder tb = Context.GetTreeBuilder (ob);
+        if (tb != null)
+          tb.Update ();
+      }
+    }
 
-		void HandleBranchSelectionChanged (object sender, EventArgs e)
-		{
-			HandleApplicationFocusIn (null, null);
-		}
-	}
+    void HandleBranchSelectionChanged (object sender, EventArgs e)
+    {
+      HandleApplicationFocusIn (null, null);
+    }
+  }
 }

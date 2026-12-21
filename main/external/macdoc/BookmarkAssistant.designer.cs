@@ -8,38 +8,38 @@ using Foundation;
 
 namespace macdoc
 {
-	[Register ("BookmarkAssistant")]
-	partial class BookmarkAssistant
-	{
-		[Outlet]
-		AppKit.NSTableView bookmarkTableView { get; set; }
+  [Register ("BookmarkAssistant")]
+  partial class BookmarkAssistant
+  {
+    [Outlet]
+    AppKit.NSTableView bookmarkTableView { get; set; }
 
-		[Outlet]
-		AppKit.NSButton deleteButton { get; set; }
+    [Outlet]
+    AppKit.NSButton deleteButton { get; set; }
 
-		[Action ("DeleteButtonClicked:")]
-		partial void DeleteButtonClicked (AppKit.NSButton sender);
-		
-		void ReleaseDesignerOutlets ()
-		{
-			if (bookmarkTableView != null) {
-				bookmarkTableView.Dispose ();
-				bookmarkTableView = null;
-			}
+    [Action ("DeleteButtonClicked:")]
+    partial void DeleteButtonClicked (AppKit.NSButton sender);
+    
+    void ReleaseDesignerOutlets ()
+    {
+      if (bookmarkTableView != null) {
+        bookmarkTableView.Dispose ();
+        bookmarkTableView = null;
+      }
 
-			if (deleteButton != null) {
-				deleteButton.Dispose ();
-				deleteButton = null;
-			}
-		}
-	}
+      if (deleteButton != null) {
+        deleteButton.Dispose ();
+        deleteButton = null;
+      }
+    }
+  }
 
-	[Register ("BookmarkAssistantController")]
-	partial class BookmarkAssistantController
-	{
-		
-		void ReleaseDesignerOutlets ()
-		{
-		}
-	}
+  [Register ("BookmarkAssistantController")]
+  partial class BookmarkAssistantController
+  {
+    
+    void ReleaseDesignerOutlets ()
+    {
+    }
+  }
 }

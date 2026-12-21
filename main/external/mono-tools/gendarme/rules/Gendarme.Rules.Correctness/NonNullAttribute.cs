@@ -17,11 +17,11 @@ using System;
 
 namespace Gendarme.Rules.Correctness {
 
-	[AttributeUsage (AttributeTargets.Method | AttributeTargets.Field | AttributeTargets.Property | AttributeTargets.Parameter)]
-	public sealed class NonNullAttribute : Attribute {
+  [AttributeUsage (AttributeTargets.Method | AttributeTargets.Field | AttributeTargets.Property | AttributeTargets.Parameter)]
+  public sealed class NonNullAttribute : Attribute {
 
-		public NonNullAttribute ()
-		{
-		}
-	}
+    public NonNullAttribute ()
+    {
+    }
+  }
 }

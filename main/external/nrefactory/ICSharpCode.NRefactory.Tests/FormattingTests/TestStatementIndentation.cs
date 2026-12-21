@@ -30,38 +30,38 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture()]
-	public class TestStatements : TestBase
-	{
-		[Test]
-		public void TestInvocationIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy,
-			     @"class Test {
+  [TestFixture()]
+  public class TestStatements : TestBase
+  {
+    [Test]
+    public void TestInvocationIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy,
+           @"class Test {
 	Test TestMethod ()
 	{
 this.TestMethod ();
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		this.TestMethod ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIndentBlocks()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.IndentBlocks = true;
-			
-			var adapter = Test(policy,
-			                   @"class Test {
+    [Test]
+    public void TestIndentBlocks()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.IndentBlocks = true;
+      
+      var adapter = Test(policy,
+                         @"class Test {
 	Test TestMethod ()
 	{
 {
@@ -69,7 +69,7 @@ this.TestMethod ();
 }
 	}
 }",
-			                   @"class Test
+                         @"class Test
 {
 	Test TestMethod ()
 	{
@@ -78,8 +78,8 @@ this.TestMethod ();
 		}
 	}
 }");
-			policy.IndentBlocks = false;
-			Continue(policy, adapter, @"class Test
+      policy.IndentBlocks = false;
+      Continue(policy, adapter, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -88,16 +88,16 @@ this.TestMethod ();
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIndentBlocksCase2()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.IndentBlocks = true;
-			
-			var adapter = Test(policy,
-			                   @"class Test {
+    [Test]
+    public void TestIndentBlocksCase2()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.IndentBlocks = true;
+      
+      var adapter = Test(policy,
+                         @"class Test {
 	Test TestMethod ()
 	{
 		if (true) {
@@ -105,7 +105,7 @@ this.TestMethod ();
 		}
 	}
 }",
-			                   @"class Test
+                         @"class Test
 {
 	Test TestMethod ()
 	{
@@ -114,8 +114,8 @@ this.TestMethod ();
 		}
 	}
 }");
-			policy.IndentBlocks = false;
-			Continue(policy, adapter, @"class Test
+      policy.IndentBlocks = false;
+      Continue(policy, adapter, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -124,59 +124,59 @@ this.TestMethod ();
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBreakIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, 
-			     @"class Test {
+    [Test]
+    public void TestBreakIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, 
+           @"class Test {
 	Test TestMethod ()
 	{
                               break;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		break;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBreakSemicolon()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+    [Test]
+    public void TestBreakSemicolon()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, 
-			     @"class Test
+      Test(policy, 
+           @"class Test
 {
 	Test TestMethod ()
 	{
 		break     ;
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
 		break;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCheckedIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestCheckedIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 checked {
@@ -189,15 +189,15 @@ checked {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBaseIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestBaseIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
                               base.FooBar();
@@ -208,77 +208,77 @@ checked {
 		base.FooBar ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUncheckedIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestUncheckedIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 unchecked {
 }
 	}
 }", 
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		unchecked {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestContinueIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestContinueIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 continue;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		continue;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestContinueSemicolon()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			Test(policy, @"class Test
+    [Test]
+    public void TestContinueSemicolon()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		continue ;
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
 		continue;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEmptyStatementIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestEmptyStatementIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 ;
@@ -289,37 +289,37 @@ continue;
 		;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFixedStatementIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestFixedStatementIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 fixed (object* obj = &obj)
 ;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		fixed (object* obj = &obj)
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestForeachIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestForeachIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -334,16 +334,16 @@ foreach (var obj in col) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestForIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestForIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 for (;;) {
@@ -356,13 +356,13 @@ for (;;) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestForInitializerIteratorConditionFormatting ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Test]
+    public void TestForInitializerIteratorConditionFormatting ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	void Init ()
@@ -379,35 +379,35 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestGotoIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestGotoIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 goto label;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		goto label;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestGotoSemicolon()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			Test(policy, @"class Test
+    [Test]
+    public void TestGotoSemicolon()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -415,149 +415,149 @@ goto label;
 ;
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
 		goto label;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestReturnIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestReturnIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 		return;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestReturnSemicolon()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			Test(policy, @"class Test
+    [Test]
+    public void TestReturnSemicolon()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		return ;
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
 		return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLockIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestLockIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 lock (this) {
 }
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		lock (this) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestThrowIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestThrowIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 throw new NotSupportedException ();
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		throw new NotSupportedException ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestThrowSemicolon()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			Test(policy, @"class Test
+    [Test]
+    public void TestThrowSemicolon()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		throw new NotSupportedException () 	 ;
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
 		throw new NotSupportedException ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUnsafeIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestUnsafeIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 unsafe {
 }
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		unsafe {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUsingIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestUsingIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 using (var o = new MyObj ()) {
@@ -570,16 +570,16 @@ using (var o = new MyObj ()) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUsingAlignment()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignEmbeddedStatements = true;
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			var adapter = Test(policy, @"class Test {
+    [Test]
+    public void TestUsingAlignment()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignEmbeddedStatements = true;
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      var adapter = Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 using (var p = new MyObj ())
@@ -587,7 +587,7 @@ using (var o = new MyObj ()) {
 }
 	}
 }",
-			                   @"class Test {
+                         @"class Test {
 	Test TestMethod ()
 	{
 		using (var p = new MyObj ())
@@ -595,8 +595,8 @@ using (var o = new MyObj ()) {
 		}
 	}
 }");
-			policy.AlignEmbeddedStatements = false;
-			Continue(policy, adapter, @"class Test {
+      policy.AlignEmbeddedStatements = false;
+      Continue(policy, adapter, @"class Test {
 	Test TestMethod ()
 	{
 		using (var p = new MyObj ())
@@ -604,13 +604,13 @@ using (var o = new MyObj ()) {
 			}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUsingExpressionFormatting ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Test]
+    public void TestUsingExpressionFormatting ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	void Init ()
@@ -627,188 +627,188 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestVariableDeclarationIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestVariableDeclarationIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 Test a;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		Test a;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConstantVariableDeclarationIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestConstantVariableDeclarationIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 const int a = 5;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		const int a = 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestYieldReturnIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			Test(policy, @"class Test {
+    [Test]
+    public void TestYieldReturnIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 yield return null;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		yield return null;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestYieldReturnSemicolon()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			Test(policy, @"class Test {
+    [Test]
+    public void TestYieldReturnSemicolon()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 		yield return null     ;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		yield return null;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestYieldBreakIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			Test(policy, @"class Test {
+    [Test]
+    public void TestYieldBreakIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 yield break;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		yield break;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestYieldBreakSemicolon()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			Test(policy, @"class Test {
+    [Test]
+    public void TestYieldBreakSemicolon()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 		yield break      ;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		yield break;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWhileIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test {
+    [Test]
+    public void TestWhileIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 while (true)
 ;
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		while (true)
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDoWhileIndentation()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			Test(policy, @"class Test {
+    [Test]
+    public void TestDoWhileIndentation()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 do {
 } while (true);
 	}
 }",
-			     @"class Test {
+           @"class Test {
 	Test TestMethod ()
 	{
 		do {
 		} while (true);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDoWhileWithoutBrackets()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+    [Test]
+    public void TestDoWhileWithoutBrackets()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 do FooBar(); while (true);
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -817,22 +817,22 @@ do FooBar(); while (true);
 		while (true);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestForeachBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			Test(policy, @"class Test
+    [Test]
+    public void TestForeachBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		foreach (var obj in col) {}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -840,22 +840,22 @@ do FooBar(); while (true);
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestForeachBracketPlacement2()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.NextLineShifted2;
-			Test(policy, @"class Test
+    [Test]
+    public void TestForeachBracketPlacement2()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.NextLineShifted2;
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		foreach (var obj in col) {;}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -865,23 +865,23 @@ do FooBar(); while (true);
 			}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestIfBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		if (true) {}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -889,16 +889,16 @@ do FooBar(); while (true);
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAllowIfBlockInline()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			policy.AllowIfBlockInline = true;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestAllowIfBlockInline()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      policy.AllowIfBlockInline = true;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -911,9 +911,9 @@ do FooBar(); while (true);
 		if (true) {}
 	}
 }");
-			
-			
-			Test(policy, @"class Test
+      
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -926,7 +926,7 @@ do FooBar(); while (true);
 		if (true) { Foo (); }
 	}
 }");
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -934,7 +934,7 @@ do FooBar(); while (true);
 			Foo ();
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -942,23 +942,23 @@ do FooBar(); while (true);
 			Foo ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfElseBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestIfElseBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		if (true) {} else {}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -967,16 +967,16 @@ do FooBar(); while (true);
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfAlignment()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignEmbeddedStatements = true;
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
-			
-			var adapter = Test(policy, @"class Test {
+    [Test]
+    public void TestIfAlignment()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignEmbeddedStatements = true;
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
+      
+      var adapter = Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 if (a)
@@ -984,7 +984,7 @@ if (b) {
 }
 	}
 }",
-			                   @"class Test {
+                         @"class Test {
 	Test TestMethod ()
 	{
 		if (a)
@@ -992,8 +992,8 @@ if (b) {
 		}
 	}
 }");
-			policy.AlignEmbeddedStatements = false;
-			Continue(policy, adapter, @"class Test {
+      policy.AlignEmbeddedStatements = false;
+      Continue(policy, adapter, @"class Test {
 	Test TestMethod ()
 	{
 		if (a)
@@ -1001,16 +1001,16 @@ if (b) {
 			}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLockAlignment()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignEmbeddedStatements = true;
-			policy.ClassBraceStyle = BraceStyle.EndOfLine;
+    [Test]
+    public void TestLockAlignment()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignEmbeddedStatements = true;
+      policy.ClassBraceStyle = BraceStyle.EndOfLine;
 
-			var adapter = Test(policy, @"class Test {
+      var adapter = Test(policy, @"class Test {
 	Test TestMethod ()
 	{
 lock (a)
@@ -1018,7 +1018,7 @@ lock (b) {
 }
 	}
 }",
-				@"class Test {
+        @"class Test {
 	Test TestMethod ()
 	{
 		lock (a)
@@ -1026,8 +1026,8 @@ lock (b) {
 		}
 	}
 }");
-			policy.AlignEmbeddedStatements = false;
-			Continue(policy, adapter, @"class Test {
+      policy.AlignEmbeddedStatements = false;
+      Continue(policy, adapter, @"class Test {
 	Test TestMethod ()
 	{
 		lock (a)
@@ -1035,13 +1035,13 @@ lock (b) {
 			}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestElseWithPreprocessorDirective()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			Test(policy, @"class Test
+    [Test]
+    public void TestElseWithPreprocessorDirective()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      Test(policy, @"class Test
 {
 	void TestMethod ()
 	{
@@ -1053,7 +1053,7 @@ lock (b) {
 				#endif
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMethod ()
 	{
@@ -1065,15 +1065,15 @@ lock (b) {
 		#endif
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestElseOnNewLine()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ElseNewLinePlacement = NewLinePlacement.NewLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestElseOnNewLine()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ElseNewLinePlacement = NewLinePlacement.NewLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1084,7 +1084,7 @@ lock (b) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1096,15 +1096,15 @@ lock (b) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestElseIfOnNewLine()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ElseIfNewLinePlacement = NewLinePlacement.NewLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestElseIfOnNewLine()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ElseIfNewLinePlacement = NewLinePlacement.NewLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1115,7 +1115,7 @@ lock (b) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1127,15 +1127,15 @@ lock (b) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestElseOnNewLineOff()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ElseNewLinePlacement = NewLinePlacement.SameLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestElseOnNewLineOff()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ElseNewLinePlacement = NewLinePlacement.SameLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1147,7 +1147,7 @@ lock (b) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1158,24 +1158,24 @@ lock (b) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSimpleIfElseComment()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			policy.ElseIfNewLinePlacement = NewLinePlacement.SameLine; // for simple statements it must be new line.
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestSimpleIfElseComment()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      policy.ElseIfNewLinePlacement = NewLinePlacement.SameLine; // for simple statements it must be new line.
+      
+      Test(policy, @"class Test
 {
 	void TestMethod ()
 	{
 		if (true) Call (); else Call ();
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMethod ()
 	{
@@ -1185,14 +1185,14 @@ lock (b) {
 			Call ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfElseIfCorrection()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateKRStyle();
+    [Test]
+    public void TestIfElseIfCorrection()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateKRStyle();
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMethod()
 	{
@@ -1221,14 +1221,14 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfElseNewLine()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateKRStyle();
-			policy.ElseIfNewLinePlacement = NewLinePlacement.NewLine;
-			Test(policy, @"class Test
+    [Test]
+    public void TestIfElseNewLine()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateKRStyle();
+      policy.ElseIfNewLinePlacement = NewLinePlacement.NewLine;
+      Test(policy, @"class Test
 {
 	void TestMethod()
 	{
@@ -1260,14 +1260,14 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfElseDoNotCare()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateKRStyle();
-			policy.ElseIfNewLinePlacement = NewLinePlacement.DoNotCare;
-			Test(policy, @"class Test
+    [Test]
+    public void TestIfElseDoNotCare()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateKRStyle();
+      policy.ElseIfNewLinePlacement = NewLinePlacement.DoNotCare;
+      Test(policy, @"class Test
 {
 	void TestMethod()
 	{
@@ -1298,16 +1298,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFixedBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.NextLineShifted;
+    [Test]
+    public void TestFixedBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.NextLineShifted;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1316,7 +1316,7 @@ if (i == 2) {
 ;}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1327,22 +1327,22 @@ if (i == 2) {
 			}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestForBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLineWithoutSpace;
-			Test(policy, @"class Test
+    [Test]
+    public void TestForBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLineWithoutSpace;
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		for (;;) {;}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1351,23 +1351,23 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCheckedBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLineWithoutSpace;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestCheckedBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLineWithoutSpace;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		checked {;}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1376,23 +1376,23 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUncheckedBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLineWithoutSpace;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestUncheckedBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLineWithoutSpace;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		unchecked {;}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1401,16 +1401,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLockBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestLockBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1420,7 +1420,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1429,16 +1429,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUnsafeBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestUnsafeBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1448,7 +1448,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1457,16 +1457,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUsingBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestUsingBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1476,7 +1476,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1485,16 +1485,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWhileBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestWhileBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1504,7 +1504,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1513,16 +1513,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDoWhileBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestDoWhileBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1532,7 +1532,7 @@ if (i == 2) {
 		} while (true);
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1541,25 +1541,25 @@ if (i == 2) {
 		} while (true);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSwitchFormatting1()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.IndentSwitchBody = true;
-			policy.IndentCaseBody = true;
-			policy.IndentBreakStatements = true;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestSwitchFormatting1()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.IndentSwitchBody = true;
+      policy.IndentCaseBody = true;
+      policy.IndentBreakStatements = true;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		switch (a) { case 1: case 2: DoSomething(); break; default: Foo (); break;}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1574,25 +1574,25 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSwitchFormatting2()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.IndentSwitchBody = false;
-			policy.IndentCaseBody = false;
-			policy.IndentBreakStatements = false;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestSwitchFormatting2()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.IndentSwitchBody = false;
+      policy.IndentCaseBody = false;
+      policy.IndentBreakStatements = false;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		switch (a) { case 1: case 2: DoSomething(); break; default: Foo (); break;}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1607,17 +1607,17 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSwitchIndentBreak()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.IndentSwitchBody = true;
-			policy.IndentBreakStatements = true;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestSwitchIndentBreak()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.IndentSwitchBody = true;
+      policy.IndentBreakStatements = true;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1632,7 +1632,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1647,10 +1647,10 @@ if (i == 2) {
 		}
 	}
 }");
-			policy.IndentSwitchBody = true;
-			policy.IndentBreakStatements = false;
-			
-			Test(policy, @"class Test
+      policy.IndentSwitchBody = true;
+      policy.IndentBreakStatements = false;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1665,7 +1665,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1680,23 +1680,23 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTryCatchBracketPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.StatementBraceStyle = BraceStyle.EndOfLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestTryCatchBracketPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.StatementBraceStyle = BraceStyle.EndOfLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
 		try { ; } catch (Exception e) { } finally { }
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1707,16 +1707,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPlaceCatchOnNewLine()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.CatchNewLinePlacement = NewLinePlacement.NewLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestPlaceCatchOnNewLine()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.CatchNewLinePlacement = NewLinePlacement.NewLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1727,7 +1727,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1739,15 +1739,15 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPlaceFinallyOnNewLine()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.FinallyNewLinePlacement = NewLinePlacement.NewLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestPlaceFinallyOnNewLine()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.FinallyNewLinePlacement = NewLinePlacement.NewLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1758,7 +1758,7 @@ if (i == 2) {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1770,16 +1770,16 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPlaceWhileOnNewLine()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			
-			policy.WhileNewLinePlacement = NewLinePlacement.NewLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestPlaceWhileOnNewLine()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      
+      policy.WhileNewLinePlacement = NewLinePlacement.NewLine;
+      
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1788,7 +1788,7 @@ if (i == 2) {
 		} while (true);
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1798,14 +1798,14 @@ if (i == 2) {
 		while (true);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBlockStatementWithComments()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+    [Test]
+    public void TestBlockStatementWithComments()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1826,14 +1826,14 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBlockStatementWithPreProcessorDirective()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+    [Test]
+    public void TestBlockStatementWithPreProcessorDirective()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -1854,15 +1854,15 @@ if (i == 2) {
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUsingInsideNamespace()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.UsingPlacement = UsingPlacement.InsideNamespace;
+    [Test]
+    public void TestUsingInsideNamespace()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.UsingPlacement = UsingPlacement.InsideNamespace;
 
-			Test(policy, @"namespace TestNamespace
+      Test(policy, @"namespace TestNamespace
 {
 using System;
 
@@ -1877,15 +1877,15 @@ using System;
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEmbeddedStatementPlacement()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.EmbeddedStatementPlacement = NewLinePlacement.SameLine;
+    [Test]
+    public void TestEmbeddedStatementPlacement()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.EmbeddedStatementPlacement = NewLinePlacement.SameLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void MyTest ()
 	{
@@ -1899,7 +1899,7 @@ using System;
 	}
 }");
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void MyTest ()
 	{
@@ -1913,8 +1913,8 @@ using System;
 		if (true) ;
 	}
 }");
-			policy.EmbeddedStatementPlacement = NewLinePlacement.NewLine;
-			Test(policy, @"class Test
+      policy.EmbeddedStatementPlacement = NewLinePlacement.NewLine;
+      Test(policy, @"class Test
 {
 	void MyTest ()
 	{
@@ -1928,14 +1928,14 @@ using System;
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void AlignmentTest_DoWhile()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
+    [Test]
+    public void AlignmentTest_DoWhile()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, @"
+      Test(policy, @"
 class Test
 {
 	void Foo ()
@@ -1956,14 +1956,14 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void AlignmentTest_IfElse()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
+    [Test]
+    public void AlignmentTest_IfElse()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, @"
+      Test(policy, @"
 class Test
 {
 	void Foo ()
@@ -1984,14 +1984,14 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void AlignmentTest_While()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
+    [Test]
+    public void AlignmentTest_While()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, @"
+      Test(policy, @"
 class Test
 {
 	void Foo()
@@ -2012,15 +2012,15 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Ignore("fixme")]
-		[Test]
-		public void AlignmentTest_StackedIfElse_ElseIf()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
+    [Ignore("fixme")]
+    [Test]
+    public void AlignmentTest_StackedIfElse_ElseIf()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy, @"
+      Test(policy, @"
 class Foo
 {
 	void Test ()
@@ -2045,14 +2045,14 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestSpaceBeforeSemicolon()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.SpaceBeforeSemicolon = true;
-			Test(policy, @"using System;
+    [Test]
+    public void TestSpaceBeforeSemicolon()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.SpaceBeforeSemicolon = true;
+      Test(policy, @"using System;
 
 class Test
 {
@@ -2097,6 +2097,6 @@ class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }

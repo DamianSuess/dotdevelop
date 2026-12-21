@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantCastIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSameType ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantCastIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSameType ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -44,7 +44,7 @@ class TestClass
 		var i2 = ((int)i);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -53,13 +53,13 @@ class TestClass
 		var i2 = i;
 	}
 }";
-			Test<RedundantCastIssue> (input, 1, output);
-		}
+      Test<RedundantCastIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestInvocation ()
-		{
-			var input = @"
+    [Test]
+    public void TestInvocation ()
+    {
+      var input = @"
 class TestClass
 {
 	void Test (object obj)
@@ -70,7 +70,7 @@ class TestClass
 		Test ((int)obj);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void Test (object obj)
@@ -81,13 +81,13 @@ class TestClass
 		Test (obj);
 	}
 }";
-			Test<RedundantCastIssue> (input, 1, output);
-		}
+      Test<RedundantCastIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLambdaInvocation ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambdaInvocation ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (object obj)
@@ -96,7 +96,7 @@ class TestClass
 		a ((int)obj);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (object obj)
@@ -105,13 +105,13 @@ class TestClass
 		a (obj);
 	}
 }";
-			Test<RedundantCastIssue> (input, 1, output);
-		}
+      Test<RedundantCastIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestMember ()
-		{
-			var input = @"
+    [Test]
+    public void TestMember ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (object obj)
@@ -119,7 +119,7 @@ class TestClass
 		var str = (obj as TestClass).ToString ();
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (object obj)
@@ -127,13 +127,13 @@ class TestClass
 		var str = obj.ToString ();
 	}
 }";
-			Test<RedundantCastIssue> (input, 1, output);
-		}
+      Test<RedundantCastIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	void Test (int k) { }
@@ -144,16 +144,16 @@ class TestClass
 		(obj as TestClass).Test (0);
 	}
 }";
-			Test<RedundantCastIssue> (input, 0);
-		}
+      Test<RedundantCastIssue> (input, 0);
+    }
 
-		/// <summary>
-		/// Bug 7065 - "remove redundant type cast" false positive for explicit interface implementation
-		/// </summary>
-		[Test]
-		public void TestBug7065 ()
-		{
-			var input = @"
+    /// <summary>
+    /// Bug 7065 - "remove redundant type cast" false positive for explicit interface implementation
+    /// </summary>
+    [Test]
+    public void TestBug7065 ()
+    {
+      var input = @"
 using System;
 public class TestClass : IDisposable
 {
@@ -167,17 +167,17 @@ public class TestClass : IDisposable
 	}
 }
 ";
-			Test<RedundantCastIssue> (input, 0);
-		}
+      Test<RedundantCastIssue> (input, 0);
+    }
 
-		
-		/// <summary>
-		/// Bug 14081 - Incorrect redundant cast analysis with explicitly implemented interface member
-		/// </summary>
-		[Test]
-		public void TestBug14081 ()
-		{
-			var input = @"
+    
+    /// <summary>
+    /// Bug 14081 - Incorrect redundant cast analysis with explicitly implemented interface member
+    /// </summary>
+    [Test]
+    public void TestBug14081 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 public class TestClass
@@ -188,14 +188,14 @@ public class TestClass
 	}
 }
 ";
-			Test<RedundantCastIssue> (input, 0);
-		}
+      Test<RedundantCastIssue> (input, 0);
+    }
 
 
-		[Test]
-		public void TestConditionalOperator ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
+    [Test]
+    public void TestConditionalOperator ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
 class TestClass
 {
 	void TestMethod (object obj)
@@ -203,12 +203,12 @@ class TestClass
 		var a = obj != null ? (A)new A () : new B ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantConditionalOperator ()
-		{
-			Test<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
+    [Test]
+    public void TestRedundantConditionalOperator ()
+    {
+      Test<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
 class TestClass
 {
 	void TestMethod (object obj)
@@ -223,12 +223,12 @@ class TestClass
 		var a = obj != null ? new A () : new A ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullCoalesingOperator ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
+    [Test]
+    public void TestNullCoalesingOperator ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
 class TestClass
 {
 	void TestMethod (A obj)
@@ -236,12 +236,12 @@ class TestClass
 		var a = (A)obj ?? new B ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantNullCoalesingOperatior ()
-		{
-			Test<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
+    [Test]
+    public void TestRedundantNullCoalesingOperatior ()
+    {
+      Test<RedundantCastIssue> (@"class A {} class B : A {} class C : A {}
 class TestClass
 {
 	void TestMethod (A obj)
@@ -256,13 +256,13 @@ class TestClass
 		var a = obj ?? new A ();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestNonRedundantDoubleCast ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"
+    [Test]
+    public void TestNonRedundantDoubleCast ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"
 class Foo
 {
 	void Bar ()
@@ -272,12 +272,12 @@ class Foo
 		int i = d + (int)f;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNonRedundantFloatCast ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"
+    [Test]
+    public void TestNonRedundantFloatCast ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"
 class Foo
 {
 	void Bar ()
@@ -286,12 +286,12 @@ class Foo
 		Console.WriteLine (""foo "" + (int)f);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNonRedundantFloatCastCase2 ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"
+    [Test]
+    public void TestNonRedundantFloatCastCase2 ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"
 using System;
 
 class Foo
@@ -302,12 +302,12 @@ class Foo
 		Console.WriteLine (""foo {0}"", (int)f);
 	}
 }");
-		}
-		
-		[Test, Ignore("https://github.com/icsharpcode/NRefactory/issues/118")]
-		public void TestNonRedundantCastDueToOverloading ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"
+    }
+    
+    [Test, Ignore("https://github.com/icsharpcode/NRefactory/issues/118")]
+    public void TestNonRedundantCastDueToOverloading ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"
 class Foo
 {
 	void F(string a) {}
@@ -318,15 +318,15 @@ class Foo
 		F((object)string.Empty);
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 17945 - Bad 'unnecessary cast' warning
-		/// </summary>
-		[Test]
-		public void TestBug17945 ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"
+    /// <summary>
+    /// Bug 17945 - Bad 'unnecessary cast' warning
+    /// </summary>
+    [Test]
+    public void TestBug17945 ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"
 namespace Bug
 {
     public class C
@@ -342,12 +342,12 @@ namespace Bug
     }
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestOverloadSelector ()
-		{
-			TestWrongContext<RedundantCastIssue> (@"
+    [Test]
+    public void TestOverloadSelector ()
+    {
+      TestWrongContext<RedundantCastIssue> (@"
 public class Foo
 {
 	public void Bar (object o)
@@ -362,6 +362,6 @@ public class Foo
 }
 
 ");
-		}
-	}
+    }
+  }
 }

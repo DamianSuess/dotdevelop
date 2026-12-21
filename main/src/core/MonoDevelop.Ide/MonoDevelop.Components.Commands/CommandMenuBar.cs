@@ -30,29 +30,29 @@ using Gtk;
 
 namespace MonoDevelop.Components.Commands
 {
-	class CommandMenuBar: Gtk.MenuBar
-	{
-		CommandManager manager;
+  class CommandMenuBar: Gtk.MenuBar
+  {
+    CommandManager manager;
 
-		public CommandMenuBar (CommandManager manager)
-		{
-			this.manager = manager;
-		}
-		
-		internal CommandManager CommandManager {
-			get { return manager; }
-		}
+    public CommandMenuBar (CommandManager manager)
+    {
+      this.manager = manager;
+    }
+    
+    internal CommandManager CommandManager {
+      get { return manager; }
+    }
 
-//		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-//		{
-//			using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
-//				context.SetSourceColor (Style.Light (StateType.Normal).ToCairoColor ());
-//				context.Paint ();
-//			}
+//    protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+//    {
+//      using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
+//        context.SetSourceColor (Style.Light (StateType.Normal).ToCairoColor ());
+//        context.Paint ();
+//      }
 //
-//			foreach (Gtk.Widget child in Children)
-//				(this as Gtk.Container).PropagateExpose (child, evnt);
-//			return false;
-//		}
-	}
+//      foreach (Gtk.Widget child in Children)
+//        (this as Gtk.Container).PropagateExpose (child, evnt);
+//      return false;
+//    }
+  }
 }

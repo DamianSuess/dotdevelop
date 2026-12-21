@@ -31,55 +31,55 @@ using Mono.Addins;
 
 namespace MonoDevelop.Gettext.ExtensionNodes
 {
-	[ExtensionNode ("Include", Description="Specifies a regular expression to use to extract translatable strings.")]
-	class IncludeExtensionNode: ExtensionNode
-	{
-		[NodeAttribute ("regex", Required=true, Description="Regular expression")]
-		string regexValue = null;
-		
-		[NodeAttribute ("group", Description="Index of the group that matches the string to be translated")]
-		int group = 1;
-		
-		[NodeAttribute ("pluralGroup", Description="Index of the group that matches the plural number to be translated (valid only for plural regexes)")]
-		int pluralGroup = 2;
-		
-		[NodeAttribute ("plural", Description="Set to 'true' if this regex includes a plural group.")]
-		bool plural = false;
-		
-		[NodeAttribute ("regexOptions", Description="RegexOptions flags separated by '|'")]
-		string regexOptions = null;
-		
-		[NodeAttribute ("escapeMode", Description="If the string is escaped, this can be used to unescape it using a mode defined in MonoDevelop.Gettext.StringEscaping.EscapeMode. If more flexibility is needed, define a Transform regex instead.")]
-		StringEscaping.EscapeMode escapeMode = StringEscaping.EscapeMode.None;
-		
-		public string RegexValue {
-			get {
-				return regexValue;
-			}
-		}
+  [ExtensionNode ("Include", Description="Specifies a regular expression to use to extract translatable strings.")]
+  class IncludeExtensionNode: ExtensionNode
+  {
+    [NodeAttribute ("regex", Required=true, Description="Regular expression")]
+    string regexValue = null;
+    
+    [NodeAttribute ("group", Description="Index of the group that matches the string to be translated")]
+    int group = 1;
+    
+    [NodeAttribute ("pluralGroup", Description="Index of the group that matches the plural number to be translated (valid only for plural regexes)")]
+    int pluralGroup = 2;
+    
+    [NodeAttribute ("plural", Description="Set to 'true' if this regex includes a plural group.")]
+    bool plural = false;
+    
+    [NodeAttribute ("regexOptions", Description="RegexOptions flags separated by '|'")]
+    string regexOptions = null;
+    
+    [NodeAttribute ("escapeMode", Description="If the string is escaped, this can be used to unescape it using a mode defined in MonoDevelop.Gettext.StringEscaping.EscapeMode. If more flexibility is needed, define a Transform regex instead.")]
+    StringEscaping.EscapeMode escapeMode = StringEscaping.EscapeMode.None;
+    
+    public string RegexValue {
+      get {
+        return regexValue;
+      }
+    }
 
-		public int Group {
-			get {
-				return group;
-			}
-		}
+    public int Group {
+      get {
+        return group;
+      }
+    }
 
-		public int PluralGroup {
-			get {
-				return plural ? pluralGroup : -1;
-			}
-		}
-		
-		public string RegexOptions {
-			get {
-				return regexOptions;
-			}
-		}
-		
-		public StringEscaping.EscapeMode EscapeMode {
-			get {
-				return escapeMode;
-			}
-		}
-	}
+    public int PluralGroup {
+      get {
+        return plural ? pluralGroup : -1;
+      }
+    }
+    
+    public string RegexOptions {
+      get {
+        return regexOptions;
+      }
+    }
+    
+    public StringEscaping.EscapeMode EscapeMode {
+      get {
+        return escapeMode;
+      }
+    }
+  }
 }

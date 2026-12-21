@@ -27,16 +27,16 @@ using System;
 
 namespace Mono.TextEditor
 {
-	class TextMarkerEvent : LineEventArgs
-	{
-		public TextLineMarker TextMarker {
-			get;
-			private set;
-		}
-		
-		public TextMarkerEvent (DocumentLine line, TextLineMarker textMarker) : base (line)
-		{
-			this.TextMarker = textMarker;
-		}
-	}
+  class TextMarkerEvent : LineEventArgs
+  {
+    public TextLineMarker TextMarker {
+      get;
+      private set;
+    }
+    
+    public TextMarkerEvent (DocumentLine line, TextLineMarker textMarker) : base (line)
+    {
+      this.TextMarker = textMarker;
+    }
+  }
 }

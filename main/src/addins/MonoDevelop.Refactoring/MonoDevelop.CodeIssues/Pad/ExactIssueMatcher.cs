@@ -29,24 +29,24 @@ using System.Linq;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class ExactIssueMatcher: IActionMatcher
-	{
-		#region IIssueMatcher implementation
+  public class ExactIssueMatcher: IActionMatcher
+  {
+    #region IIssueMatcher implementation
 
-		public IEnumerable<IssueMatch> Match (IList<ActionSummary> summaries, IList<CodeAction> realActions)
-		{
-			var summaryLookup = summaries.ToLookup (summary => summary.Region);
-			foreach (var action in realActions) {
-				if (summaryLookup.Contains (action.DocumentRegion)) {
-					yield return new IssueMatch {
-						Action = action,
-						Summary = summaryLookup[action.DocumentRegion].First ()
-					};
-				}
-			}
-		}
+    public IEnumerable<IssueMatch> Match (IList<ActionSummary> summaries, IList<CodeAction> realActions)
+    {
+      var summaryLookup = summaries.ToLookup (summary => summary.Region);
+      foreach (var action in realActions) {
+        if (summaryLookup.Contains (action.DocumentRegion)) {
+          yield return new IssueMatch {
+            Action = action,
+            Summary = summaryLookup[action.DocumentRegion].First ()
+          };
+        }
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

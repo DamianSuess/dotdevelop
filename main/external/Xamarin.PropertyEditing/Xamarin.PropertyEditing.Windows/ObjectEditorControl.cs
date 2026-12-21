@@ -5,38 +5,38 @@ using Xamarin.PropertyEditing.ViewModels;
 namespace Xamarin.PropertyEditing.Windows
 {
     internal class ObjectEditorControl
-		: PropertyEditorControl
+    : PropertyEditorControl
     {
-		static ObjectEditorControl()
-		{
-			DefaultStyleKeyProperty.OverrideMetadata (typeof(ObjectEditorControl), new FrameworkPropertyMetadata (typeof(ObjectEditorControl)));
-		}
+    static ObjectEditorControl()
+    {
+      DefaultStyleKeyProperty.OverrideMetadata (typeof(ObjectEditorControl), new FrameworkPropertyMetadata (typeof(ObjectEditorControl)));
+    }
 
-		public ObjectEditorControl()
-		{
-			DataContextChanged += OnDataContextChanged;
-		}
+    public ObjectEditorControl()
+    {
+      DataContextChanged += OnDataContextChanged;
+    }
 
-		private ObjectPropertyViewModel vm;
+    private ObjectPropertyViewModel vm;
 
-		private void OnDataContextChanged (object sender, DependencyPropertyChangedEventArgs e)
-		{
-			if (this.vm != null)
-				this.vm.TypeRequested -= OnTypeRequested;
+    private void OnDataContextChanged (object sender, DependencyPropertyChangedEventArgs e)
+    {
+      if (this.vm != null)
+        this.vm.TypeRequested -= OnTypeRequested;
 
-			this.vm = e.NewValue as ObjectPropertyViewModel;
-			if (this.vm != null)
-				this.vm.TypeRequested += OnTypeRequested;
-		}
+      this.vm = e.NewValue as ObjectPropertyViewModel;
+      if (this.vm != null)
+        this.vm.TypeRequested += OnTypeRequested;
+    }
 
-		private void OnTypeRequested (object sender, TypeRequestedEventArgs e)
-		{
-			var vsender = (ObjectPropertyViewModel)sender;
+    private void OnTypeRequested (object sender, TypeRequestedEventArgs e)
+    {
+      var vsender = (ObjectPropertyViewModel)sender;
 
-			var panel = this.FindPropertiesHost ();
+      var panel = this.FindPropertiesHost ();
 
-			ITypeInfo type = TypeSelectorWindow.RequestType (panel, vsender.AssignableTypes);
-			e.SelectedType = Task.FromResult (type);
-		}
-	}
+      ITypeInfo type = TypeSelectorWindow.RequestType (panel, vsender.AssignableTypes);
+      e.SelectedType = Task.FromResult (type);
+    }
+  }
 }

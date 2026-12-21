@@ -32,99 +32,99 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class SolutionProxy : ISolution
-	{
-		Solution solution;
-		EventHandler<DotNetProjectEventArgs> projectAdded;
-		EventHandler<DotNetProjectEventArgs> projectRemoved;
+  internal class SolutionProxy : ISolution
+  {
+    Solution solution;
+    EventHandler<DotNetProjectEventArgs> projectAdded;
+    EventHandler<DotNetProjectEventArgs> projectRemoved;
 
-		public SolutionProxy (Solution solution)
-		{
-			this.solution = solution;
-		}
+    public SolutionProxy (Solution solution)
+    {
+      this.solution = solution;
+    }
 
-		public Solution Solution {
-			get { return solution; }
-		}
+    public Solution Solution {
+      get { return solution; }
+    }
 
-		public FilePath BaseDirectory {
-			get { return solution.BaseDirectory; }
-		}
+    public FilePath BaseDirectory {
+      get { return solution.BaseDirectory; }
+    }
 
-		public FilePath FileName {
-			get { return solution.FileName; }
-		}
+    public FilePath FileName {
+      get { return solution.FileName; }
+    }
 
-		public IEnumerable<IDotNetProject> GetAllProjects ()
-		{
-			return solution
-				.GetAllProjects ()
-				.OfType<DotNetProject> ()
-				.Select (project => new DotNetProjectProxy (project));
-		}
+    public IEnumerable<IDotNetProject> GetAllProjects ()
+    {
+      return solution
+        .GetAllProjects ()
+        .OfType<DotNetProject> ()
+        .Select (project => new DotNetProjectProxy (project));
+    }
 
-		public event EventHandler<DotNetProjectEventArgs> ProjectAdded {
-			add {
-				if (projectAdded == null) {
-					solution.SolutionItemAdded += SolutionItemAdded;
-				}
-				projectAdded += value;
-			}
-			remove {
-				projectAdded -= value;
-				if (projectAdded == null) {
-					solution.SolutionItemAdded -= SolutionItemAdded;
-				}
-			}
-		}
+    public event EventHandler<DotNetProjectEventArgs> ProjectAdded {
+      add {
+        if (projectAdded == null) {
+          solution.SolutionItemAdded += SolutionItemAdded;
+        }
+        projectAdded += value;
+      }
+      remove {
+        projectAdded -= value;
+        if (projectAdded == null) {
+          solution.SolutionItemAdded -= SolutionItemAdded;
+        }
+      }
+    }
 
-		void SolutionItemAdded (object sender, SolutionItemChangeEventArgs e)
-		{
-			var project = e.SolutionItem as DotNetProject;
-			if (project != null) {
-				projectAdded (this, new DotNetProjectEventArgs (project));
-			}
-		}
+    void SolutionItemAdded (object sender, SolutionItemChangeEventArgs e)
+    {
+      var project = e.SolutionItem as DotNetProject;
+      if (project != null) {
+        projectAdded (this, new DotNetProjectEventArgs (project));
+      }
+    }
 
-		public event EventHandler<DotNetProjectEventArgs> ProjectRemoved {
-			add {
-				if (projectRemoved == null) {
-					solution.SolutionItemRemoved += SolutionItemRemoved;
-				}
-				projectRemoved += value;
-			}
-			remove {
-				projectRemoved -= value;
-				if (projectRemoved == null) {
-					solution.SolutionItemRemoved -= SolutionItemRemoved;
-				}
-			}
-		}
+    public event EventHandler<DotNetProjectEventArgs> ProjectRemoved {
+      add {
+        if (projectRemoved == null) {
+          solution.SolutionItemRemoved += SolutionItemRemoved;
+        }
+        projectRemoved += value;
+      }
+      remove {
+        projectRemoved -= value;
+        if (projectRemoved == null) {
+          solution.SolutionItemRemoved -= SolutionItemRemoved;
+        }
+      }
+    }
 
-		void SolutionItemRemoved (object sender, SolutionItemChangeEventArgs e)
-		{
-			var project = e.SolutionItem as DotNetProject;
-			if (project != null) {
-				projectRemoved (this, new DotNetProjectEventArgs (project));
-			}
-		}
+    void SolutionItemRemoved (object sender, SolutionItemChangeEventArgs e)
+    {
+      var project = e.SolutionItem as DotNetProject;
+      if (project != null) {
+        projectRemoved (this, new DotNetProjectEventArgs (project));
+      }
+    }
 
-		public bool Equals (ISolution solution)
-		{
-			if (solution == null)
-				return false;
+    public bool Equals (ISolution solution)
+    {
+      if (solution == null)
+        return false;
 
-			return Solution == solution.Solution;
-		}
+      return Solution == solution.Solution;
+    }
 
-		public IDotNetProject ResolveProject (ProjectReference projectReference)
-		{
-			var project = projectReference.ResolveProject (solution) as DotNetProject;
-			if (project != null)
-				return new DotNetProjectProxy (project);
+    public IDotNetProject ResolveProject (ProjectReference projectReference)
+    {
+      var project = projectReference.ResolveProject (solution) as DotNetProject;
+      if (project != null)
+        return new DotNetProjectProxy (project);
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }
 

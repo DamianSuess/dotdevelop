@@ -35,166 +35,166 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Debugger.Visualizer
 {
-	public class TextVisualizer: ValueVisualizer
-	{
-		const int CHUNK_SIZE = 1024;
+  public class TextVisualizer: ValueVisualizer
+  {
+    const int CHUNK_SIZE = 1024;
 
-		RawValueString rawString;
-		RawValueArray rawArray;
-		TextView textView;
-		uint idle_id;
-		int length;
-		int offset;
-		
-		public TextVisualizer ()
-		{
-		}
-		
-		public override string Name {
-			get { return GettextCatalog.GetString ("Text"); }
-		}
-		
-		public override bool CanVisualize (ObjectValue val)
-		{
-			switch (val.TypeName) {
-			case "char[]": return true;
-			case "string": return true;
-			default: return false;
-			}
-		}
+    RawValueString rawString;
+    RawValueArray rawArray;
+    TextView textView;
+    uint idle_id;
+    int length;
+    int offset;
+    
+    public TextVisualizer ()
+    {
+    }
+    
+    public override string Name {
+      get { return GettextCatalog.GetString ("Text"); }
+    }
+    
+    public override bool CanVisualize (ObjectValue val)
+    {
+      switch (val.TypeName) {
+      case "char[]": return true;
+      case "string": return true;
+      default: return false;
+      }
+    }
 
-		public override bool IsDefaultVisualizer (ObjectValue val)
-		{
-			return true;
-		}
+    public override bool IsDefaultVisualizer (ObjectValue val)
+    {
+      return true;
+    }
 
-		bool GetNextCharArrayChunk ()
-		{
-			int amount = Math.Min (length - offset, CHUNK_SIZE);
-			var chunk = rawArray.GetValues (offset, amount) as char[];
-			var iter = textView.Buffer.EndIter;
+    bool GetNextCharArrayChunk ()
+    {
+      int amount = Math.Min (length - offset, CHUNK_SIZE);
+      var chunk = rawArray.GetValues (offset, amount) as char[];
+      var iter = textView.Buffer.EndIter;
 
-			textView.Buffer.Insert (ref iter, new string (chunk));
-			offset += amount;
+      textView.Buffer.Insert (ref iter, new string (chunk));
+      offset += amount;
 
-			if (offset < length)
-				return true;
+      if (offset < length)
+        return true;
 
-			idle_id = 0;
+      idle_id = 0;
 
-			// Remove this idle callback
-			return false;
-		}
-		
-		bool GetNextStringChunk ()
-		{
-			int amount = Math.Min (length - offset, CHUNK_SIZE);
-			string chunk = rawString.Substring (offset, amount);
-			TextIter iter = textView.Buffer.EndIter;
-			
-			textView.Buffer.Insert (ref iter, chunk);
-			offset += amount;
-			
-			if (offset < length)
-				return true;
-			
-			idle_id = 0;
-			
-			// Remove this idle callback
-			return false;
-		}
+      // Remove this idle callback
+      return false;
+    }
+    
+    bool GetNextStringChunk ()
+    {
+      int amount = Math.Min (length - offset, CHUNK_SIZE);
+      string chunk = rawString.Substring (offset, amount);
+      TextIter iter = textView.Buffer.EndIter;
+      
+      textView.Buffer.Insert (ref iter, chunk);
+      offset += amount;
+      
+      if (offset < length)
+        return true;
+      
+      idle_id = 0;
+      
+      // Remove this idle callback
+      return false;
+    }
 
-		void PopulateTextView (ObjectValue value)
-		{
-			var options = DebuggingService.DebuggerSession.EvaluationOptions.Clone ();
-			options.AllowTargetInvoke = true;
-			options.ChunkRawStrings = true;
+    void PopulateTextView (ObjectValue value)
+    {
+      var options = DebuggingService.DebuggerSession.EvaluationOptions.Clone ();
+      options.AllowTargetInvoke = true;
+      options.ChunkRawStrings = true;
 
-			if (value.TypeName == "string") {
-				rawString = value.GetRawValue (options) as RawValueString;
-				length = rawString?.Length ?? 0;
-				offset = 0;
+      if (value.TypeName == "string") {
+        rawString = value.GetRawValue (options) as RawValueString;
+        length = rawString?.Length ?? 0;
+        offset = 0;
 
-				if (length > 0) {
-					idle_id = GLib.Idle.Add (GetNextStringChunk);
-					textView.Destroyed += delegate {
-						if (idle_id != 0) {
-							GLib.Source.Remove (idle_id);
-							idle_id = 0;
-						}
-					};
-				}
-			} else if (value.TypeName == "char[]") {
-				rawArray = value.GetRawValue (options) as RawValueArray;
-				length = rawArray.Length;
-				offset = 0;
+        if (length > 0) {
+          idle_id = GLib.Idle.Add (GetNextStringChunk);
+          textView.Destroyed += delegate {
+            if (idle_id != 0) {
+              GLib.Source.Remove (idle_id);
+              idle_id = 0;
+            }
+          };
+        }
+      } else if (value.TypeName == "char[]") {
+        rawArray = value.GetRawValue (options) as RawValueArray;
+        length = rawArray.Length;
+        offset = 0;
 
-				if (length > 0) {
-					idle_id = GLib.Idle.Add (GetNextCharArrayChunk);
-					textView.Destroyed += delegate {
-						if (idle_id != 0) {
-							GLib.Source.Remove (idle_id);
-							idle_id = 0;
-						}
-					};
-				}
-			}
-		}
+        if (length > 0) {
+          idle_id = GLib.Idle.Add (GetNextCharArrayChunk);
+          textView.Destroyed += delegate {
+            if (idle_id != 0) {
+              GLib.Source.Remove (idle_id);
+              idle_id = 0;
+            }
+          };
+        }
+      }
+    }
 
-		public override Widget GetVisualizerWidget (ObjectValue val)
-		{
-			textView = new TextView () { WrapMode = WrapMode.Char };
+    public override Widget GetVisualizerWidget (ObjectValue val)
+    {
+      textView = new TextView () { WrapMode = WrapMode.Char };
 
-			var scrolled = new ScrolledWindow () {
-				HscrollbarPolicy = PolicyType.Automatic,
-				VscrollbarPolicy = PolicyType.Automatic,
-				ShadowType = ShadowType.In
-			};
-			scrolled.Add (textView);
+      var scrolled = new ScrolledWindow () {
+        HscrollbarPolicy = PolicyType.Automatic,
+        VscrollbarPolicy = PolicyType.Automatic,
+        ShadowType = ShadowType.In
+      };
+      scrolled.Add (textView);
 
-			var check = new CheckButton (GettextCatalog.GetString ("Wrap text"));
-			check.Active = true;
-			check.Toggled += delegate {
-				if (check.Active)
-					textView.WrapMode = WrapMode.WordChar;
-				else
-					textView.WrapMode = WrapMode.None;
-			};
+      var check = new CheckButton (GettextCatalog.GetString ("Wrap text"));
+      check.Active = true;
+      check.Toggled += delegate {
+        if (check.Active)
+          textView.WrapMode = WrapMode.WordChar;
+        else
+          textView.WrapMode = WrapMode.None;
+      };
 
-			var box = new VBox (false, 6);
-			box.PackStart (scrolled, true, true, 0);
-			box.PackStart (check, false, false, 0);
-			box.ShowAll ();
+      var box = new VBox (false, 6);
+      box.PackStart (scrolled, true, true, 0);
+      box.PackStart (check, false, false, 0);
+      box.ShowAll ();
 
-			PopulateTextView (val);
-			
-			return box;
-		}
-		
-		public override bool StoreValue (ObjectValue val)
-		{
-			var options = DebuggingService.DebuggerSession.EvaluationOptions.Clone ();
-			options.AllowTargetInvoke = true;
+      PopulateTextView (val);
+      
+      return box;
+    }
+    
+    public override bool StoreValue (ObjectValue val)
+    {
+      var options = DebuggingService.DebuggerSession.EvaluationOptions.Clone ();
+      options.AllowTargetInvoke = true;
 
-			switch (val.TypeName) {
-			case "char[]":
-				val.SetRawValue (textView.Buffer.Text.ToCharArray (), options);
-				return true;
-			case "string":
-				val.SetRawValue (textView.Buffer.Text, options);
-				return true;
-			default:
-				return false;
-			}
-		}
-		
-		public override bool CanEdit (ObjectValue val)
-		{
-			switch (val.TypeName) {
-			case "char[]": return true;
-			case "string": return true;
-			default: return false;
-			}
-		}
-	}
+      switch (val.TypeName) {
+      case "char[]":
+        val.SetRawValue (textView.Buffer.Text.ToCharArray (), options);
+        return true;
+      case "string":
+        val.SetRawValue (textView.Buffer.Text, options);
+        return true;
+      default:
+        return false;
+      }
+    }
+    
+    public override bool CanEdit (ObjectValue val)
+    {
+      switch (val.TypeName) {
+      case "char[]": return true;
+      case "string": return true;
+      default: return false;
+      }
+    }
+  }
 }

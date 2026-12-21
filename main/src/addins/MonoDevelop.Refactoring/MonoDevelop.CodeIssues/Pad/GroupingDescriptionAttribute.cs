@@ -27,14 +27,14 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class GroupingDescriptionAttribute: Attribute
-	{
-		public string Title { get; private set; }
+  public class GroupingDescriptionAttribute: Attribute
+  {
+    public string Title { get; private set; }
 
-		public GroupingDescriptionAttribute (string title)
-		{
-			this.Title = title;
-		}
-	}
+    public GroupingDescriptionAttribute (string title)
+    {
+      this.Title = title;
+    }
+  }
 }
 

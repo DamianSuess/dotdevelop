@@ -723,7 +723,7 @@ namespace MonoDevelop.SourceEditor
 
             internal XwtThemedPopup _popup = new NoTopmostPopup();
 #else
-			internal XwtThemedPopup _popup = new XwtThemedPopup();
+      internal XwtThemedPopup _popup = new XwtThemedPopup();
 #endif
 
             // WPF popup doesn't detach its child from the visual tree when the popup is not open, 

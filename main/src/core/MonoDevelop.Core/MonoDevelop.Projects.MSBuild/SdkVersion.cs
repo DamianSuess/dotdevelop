@@ -29,192 +29,192 @@ using System;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	/// <summary>
-	/// The representation of a version, with the format: major.minor.patch-releaseLabel+buildLabel
-	/// </summary>
-	public class SdkVersion : IEquatable<SdkVersion>, IComparable<SdkVersion>
-	{
-		SdkVersion (string originalString, Version version, string releaseLabel, string buildLabel)
-		{
-			this.originalString = originalString;
-			Version = version;
-			ReleaseLabel = releaseLabel;
-			BuildLabel = buildLabel;
-		}
+  /// <summary>
+  /// The representation of a version, with the format: major.minor.patch-releaseLabel+buildLabel
+  /// </summary>
+  public class SdkVersion : IEquatable<SdkVersion>, IComparable<SdkVersion>
+  {
+    SdkVersion (string originalString, Version version, string releaseLabel, string buildLabel)
+    {
+      this.originalString = originalString;
+      Version = version;
+      ReleaseLabel = releaseLabel;
+      BuildLabel = buildLabel;
+    }
 
-		readonly string originalString;
+    readonly string originalString;
 
-		/// <summary>
-		/// Gets the major, minor and patch components as a System.Version instance
-		/// </summary>
-		/// <value>The version.</value>
-		public Version Version { get; private set; }
+    /// <summary>
+    /// Gets the major, minor and patch components as a System.Version instance
+    /// </summary>
+    /// <value>The version.</value>
+    public Version Version { get; private set; }
 
-		/// <summary>
-		/// Gets the major component of the version
-		/// </summary>
-		/// <value>The major.</value>
-		public int Major => Version.Major;
+    /// <summary>
+    /// Gets the major component of the version
+    /// </summary>
+    /// <value>The major.</value>
+    public int Major => Version.Major;
 
-		/// <summary>
-		/// Gets the minor component of the version
-		/// </summary>
-		/// <value>The minor.</value>
-		public int Minor => Version.Minor;
+    /// <summary>
+    /// Gets the minor component of the version
+    /// </summary>
+    /// <value>The minor.</value>
+    public int Minor => Version.Minor;
 
-		/// <summary>
-		/// Gets the patch component of the version
-		/// </summary>
-		/// <value>The patch.</value>
-		public int Patch => Version.Build;
+    /// <summary>
+    /// Gets the patch component of the version
+    /// </summary>
+    /// <value>The patch.</value>
+    public int Patch => Version.Build;
 
-		/// <summary>
-		/// Gets a value indicating whether this <see cref="T:MonoDevelop.Projects.MSBuild.SdkVersion"/> is a pre-release version.
-		/// </summary>
-		/// <value><c>true</c> if is prerelease; otherwise, <c>false</c>.</value>
-		public bool IsPrerelease => ReleaseLabel.Length > 0;
+    /// <summary>
+    /// Gets a value indicating whether this <see cref="T:MonoDevelop.Projects.MSBuild.SdkVersion"/> is a pre-release version.
+    /// </summary>
+    /// <value><c>true</c> if is prerelease; otherwise, <c>false</c>.</value>
+    public bool IsPrerelease => ReleaseLabel.Length > 0;
 
-		/// <summary>
-		/// Gets the release label.
-		/// </summary>
-		/// <value>The release label.</value>
-		public string ReleaseLabel { get; private set; }
+    /// <summary>
+    /// Gets the release label.
+    /// </summary>
+    /// <value>The release label.</value>
+    public string ReleaseLabel { get; private set; }
 
-		/// <summary>
-		/// Gets the build label.
-		/// </summary>
-		/// <value>The build label.</value>
-		public string BuildLabel { get; private set; }
+    /// <summary>
+    /// Gets the build label.
+    /// </summary>
+    /// <value>The build label.</value>
+    public string BuildLabel { get; private set; }
 
-		public override string ToString () => originalString;
+    public override string ToString () => originalString;
 
-		/// <summary>
-		/// Parses a version from a string
-		/// </summary>
-		public static SdkVersion Parse (string input)
-		{
-			if (string.IsNullOrEmpty (input))
-				throw new ArgumentException ("Version cannot be null or an empty string.", nameof (input));
+    /// <summary>
+    /// Parses a version from a string
+    /// </summary>
+    public static SdkVersion Parse (string input)
+    {
+      if (string.IsNullOrEmpty (input))
+        throw new ArgumentException ("Version cannot be null or an empty string.", nameof (input));
 
-			SdkVersion version = null;
+      SdkVersion version = null;
 
-			if (TryParse (input, out version))
-				return version;
+      if (TryParse (input, out version))
+        return version;
 
-			throw new FormatException (string.Format ("Invalid version: '{0}'", input));
-		}
+      throw new FormatException (string.Format ("Invalid version: '{0}'", input));
+    }
 
-		/// <summary>
-		/// Tries to parse a version from a string
-		/// </summary>
-		/// <returns><c>true</c>, if version could be parsed, <c>false</c> otherwise.</returns>
-		/// <param name="input">Input string</param>
-		/// <param name="result">Parsed version</param>
-		public static bool TryParse (string input, out SdkVersion result)
-		{
-			result = null;
+    /// <summary>
+    /// Tries to parse a version from a string
+    /// </summary>
+    /// <returns><c>true</c>, if version could be parsed, <c>false</c> otherwise.</returns>
+    /// <param name="input">Input string</param>
+    /// <param name="result">Parsed version</param>
+    public static bool TryParse (string input, out SdkVersion result)
+    {
+      result = null;
 
-			if (string.IsNullOrEmpty (input))
-				return false;
+      if (string.IsNullOrEmpty (input))
+        return false;
 
-			string versionString = input;
-			string releaseLabel = string.Empty;
-			string buildLabel = string.Empty;
+      string versionString = input;
+      string releaseLabel = string.Empty;
+      string buildLabel = string.Empty;
 
-			int prereleaseLabelStart = input.IndexOf ('-');
-			if (prereleaseLabelStart >= 0) {
-				versionString = input.Substring (0, prereleaseLabelStart++);
-				int buildLabelStart = input.IndexOf ('+', prereleaseLabelStart);
-				if (buildLabelStart >= 0) {
-					releaseLabel = input.Substring (prereleaseLabelStart, buildLabelStart - prereleaseLabelStart);
-					buildLabel = input.Substring (buildLabelStart + 1);
-				} else
-					releaseLabel = input.Substring (prereleaseLabelStart);
-			}
+      int prereleaseLabelStart = input.IndexOf ('-');
+      if (prereleaseLabelStart >= 0) {
+        versionString = input.Substring (0, prereleaseLabelStart++);
+        int buildLabelStart = input.IndexOf ('+', prereleaseLabelStart);
+        if (buildLabelStart >= 0) {
+          releaseLabel = input.Substring (prereleaseLabelStart, buildLabelStart - prereleaseLabelStart);
+          buildLabel = input.Substring (buildLabelStart + 1);
+        } else
+          releaseLabel = input.Substring (prereleaseLabelStart);
+      }
 
-			Version version = null;
-			if (!Version.TryParse (versionString, out version))
-				return false;
+      Version version = null;
+      if (!Version.TryParse (versionString, out version))
+        return false;
 
-			result = new SdkVersion (input, version, releaseLabel, buildLabel);
-			return true;
-		}
+      result = new SdkVersion (input, version, releaseLabel, buildLabel);
+      return true;
+    }
 
-		public override int GetHashCode ()
-		{
-			return originalString.GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      return originalString.GetHashCode ();
+    }
 
-		public override bool Equals (object obj)
-		{
-			return Equals (obj as SdkVersion);
-		}
+    public override bool Equals (object obj)
+    {
+      return Equals (obj as SdkVersion);
+    }
 
-		public bool Equals (SdkVersion other)
-		{
-			return CompareTo (other) == 0;
-		}
+    public bool Equals (SdkVersion other)
+    {
+      return CompareTo (other) == 0;
+    }
 
-		public int CompareTo (SdkVersion other)
-		{
-			if ((object)other == null)
-				return 1;
+    public int CompareTo (SdkVersion other)
+    {
+      if ((object)other == null)
+        return 1;
 
-			int result = Version.CompareTo (other.Version);
-			if (result != 0)
-				return result;
+      int result = Version.CompareTo (other.Version);
+      if (result != 0)
+        return result;
 
-			if (!IsPrerelease && !other.IsPrerelease)
-				return result;
+      if (!IsPrerelease && !other.IsPrerelease)
+        return result;
 
-			// Pre-release versions are lower than stable versions.
-			if (IsPrerelease && !other.IsPrerelease)
-				return -1;
+      // Pre-release versions are lower than stable versions.
+      if (IsPrerelease && !other.IsPrerelease)
+        return -1;
 
-			if (!IsPrerelease && other.IsPrerelease)
-				return 1;
+      if (!IsPrerelease && other.IsPrerelease)
+        return 1;
 
-			result = StringComparer.OrdinalIgnoreCase.Compare (ReleaseLabel, other.ReleaseLabel);
-			if (result != 0)
-				return result;
+      result = StringComparer.OrdinalIgnoreCase.Compare (ReleaseLabel, other.ReleaseLabel);
+      if (result != 0)
+        return result;
 
-			return StringComparer.OrdinalIgnoreCase.Compare (BuildLabel, other.BuildLabel);
-		}
+      return StringComparer.OrdinalIgnoreCase.Compare (BuildLabel, other.BuildLabel);
+    }
 
-		public static bool operator > (SdkVersion a, SdkVersion b)
-		{
-			if ((object)a == null)
-				throw new ArgumentNullException (nameof (a));
-			if ((object)b == null)
-				throw new ArgumentNullException (nameof (b));
-			return a.CompareTo (b) > 0;
-		}
+    public static bool operator > (SdkVersion a, SdkVersion b)
+    {
+      if ((object)a == null)
+        throw new ArgumentNullException (nameof (a));
+      if ((object)b == null)
+        throw new ArgumentNullException (nameof (b));
+      return a.CompareTo (b) > 0;
+    }
 
-		public static bool operator < (SdkVersion a, SdkVersion b)
-		{
-			if ((object)a == null)
-				throw new ArgumentNullException (nameof (a));
-			if ((object)b == null)
-				throw new ArgumentNullException (nameof (b));
-			return a.CompareTo (b) < 0;
-		}
+    public static bool operator < (SdkVersion a, SdkVersion b)
+    {
+      if ((object)a == null)
+        throw new ArgumentNullException (nameof (a));
+      if ((object)b == null)
+        throw new ArgumentNullException (nameof (b));
+      return a.CompareTo (b) < 0;
+    }
 
-		public static bool operator == (SdkVersion a, SdkVersion b)
-		{
-			if ((object)a == null && (object)b == null)
-				return true;
-			if ((object)a == null || (object)b == null)
-				return false;
-			return a.CompareTo(b) == 0;
-		}
+    public static bool operator == (SdkVersion a, SdkVersion b)
+    {
+      if ((object)a == null && (object)b == null)
+        return true;
+      if ((object)a == null || (object)b == null)
+        return false;
+      return a.CompareTo(b) == 0;
+    }
 
-		public static bool operator != (SdkVersion a, SdkVersion b)
-		{
-			if ((object)a == null && (object)b == null)
-				return false;
-			if ((object)a == null || (object)b == null)
-				return true;
-			return a.CompareTo (b) != 0;
-		}
-	}
+    public static bool operator != (SdkVersion a, SdkVersion b)
+    {
+      if ((object)a == null && (object)b == null)
+        return false;
+      if ((object)a == null || (object)b == null)
+        return true;
+      return a.CompareTo (b) != 0;
+    }
+  }
 }

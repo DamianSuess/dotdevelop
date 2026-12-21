@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertBitwiseFlagComparisonToHasFlagsActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestComparisonWithNullInEqual ()
-		{
-			Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
+  [TestFixture]
+  public class ConvertBitwiseFlagComparisonToHasFlagsActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestComparisonWithNullInEqual ()
+    {
+      Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
 [Flags]
 enum Foo
 {
@@ -63,12 +63,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestComparisonWithNullEqual ()
-		{
-			Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
+    [Test]
+    public void TestComparisonWithNullEqual ()
+    {
+      Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
 [Flags]
 enum Foo
 {
@@ -97,12 +97,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestComparisonWithFlagInEqual ()
-		{
-			Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
+    [Test]
+    public void TestComparisonWithFlagInEqual ()
+    {
+      Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
 [Flags]
 enum Foo
 {
@@ -131,12 +131,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestComparisonWithFlagEqual ()
-		{
-			Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
+    [Test]
+    public void TestComparisonWithFlagEqual ()
+    {
+      Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
 [Flags]
 enum Foo
 {
@@ -165,12 +165,12 @@ class FooBar
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestMultipleFlags ()
-		{
-			Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
+    }
+  
+    [Test]
+    public void TestMultipleFlags ()
+    {
+      Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
 [Flags]
 enum Foo
 {
@@ -199,12 +199,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMultipleFlagsCase2 ()
-		{
-			Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
+    [Test]
+    public void TestMultipleFlagsCase2 ()
+    {
+      Test<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
 [Flags]
 enum Foo
 {
@@ -233,12 +233,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalid ()
-		{
-			TestWrongContext<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
+    [Test]
+    public void TestInvalid ()
+    {
+      TestWrongContext<ConvertBitwiseFlagComparisonToHasFlagsAction>(@"
 [Flags]
 enum Foo
 {
@@ -253,7 +253,7 @@ class FooBar
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

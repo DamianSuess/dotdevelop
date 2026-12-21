@@ -30,7 +30,7 @@ namespace NUnit.Framework.Constraints.Tests
     [TestFixture]
     public class BinarySerializableTest : ConstraintTestBaseWithArgumentException
     {
-		[SetUp]
+    [SetUp]
         public void SetUp()
         {
             theConstraint = new BinarySerializableConstraint();

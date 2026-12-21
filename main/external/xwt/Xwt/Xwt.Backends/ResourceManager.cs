@@ -28,85 +28,85 @@ using System.Collections.Generic;
 
 namespace Xwt.Backends
 {
-	static class ResourceManager
-	{
-		static bool finalized;
-		static Dictionary<object,Action<object>> resources = new Dictionary<object,Action<object>> (ReferenceEqualsEqualityComparer<object>.Instance);
-		static Dictionary<object,Action<object>> freedResources = new Dictionary<object,Action<object>> (ReferenceEqualsEqualityComparer<object>.Instance);
+  static class ResourceManager
+  {
+    static bool finalized;
+    static Dictionary<object,Action<object>> resources = new Dictionary<object,Action<object>> (ReferenceEqualsEqualityComparer<object>.Instance);
+    static Dictionary<object,Action<object>> freedResources = new Dictionary<object,Action<object>> (ReferenceEqualsEqualityComparer<object>.Instance);
 
-		public static void RegisterResource (object res, Action<object> disposeCallback = null)
-		{
-			if (finalized)
-				return;
-			lock (resources)
-				resources [res] = disposeCallback;
-		}
+    public static void RegisterResource (object res, Action<object> disposeCallback = null)
+    {
+      if (finalized)
+        return;
+      lock (resources)
+        resources [res] = disposeCallback;
+    }
 
-		public static bool FreeResource (object res)
-		{
-			if (finalized || res == null)
-				return true;
+    public static bool FreeResource (object res)
+    {
+      if (finalized || res == null)
+        return true;
 
-			lock (resources) {
-				Action<object> disposer;
-				if (!resources.TryGetValue (res, out disposer))
-					return false;
+      lock (resources) {
+        Action<object> disposer;
+        if (!resources.TryGetValue (res, out disposer))
+          return false;
 
-				resources.Remove (res);
+        resources.Remove (res);
 
-				if (System.Threading.Thread.CurrentThread == Application.UIThread) {
-					DisposeResource (res, disposer);
-				} else {
-					lock (freedResources) {
-						if (freedResources.Count == 0)
-							Application.Invoke (DisposeResources);
-						freedResources [res] = disposer;
-					}
-				}
-				return true;
-			}
-		}
+        if (System.Threading.Thread.CurrentThread == Application.UIThread) {
+          DisposeResource (res, disposer);
+        } else {
+          lock (freedResources) {
+            if (freedResources.Count == 0)
+              Application.Invoke (DisposeResources);
+            freedResources [res] = disposer;
+          }
+        }
+        return true;
+      }
+    }
 
-		static void DisposeResource (object res, Action<object> disposer)
-		{
-			try {
-				if (disposer != null)
-					disposer (res);
-				else if (res is IDisposable)
-					((IDisposable)res).Dispose ();
-			} catch (Exception ex) {
-				Application.NotifyException (ex);
-			}
-		}
+    static void DisposeResource (object res, Action<object> disposer)
+    {
+      try {
+        if (disposer != null)
+          disposer (res);
+        else if (res is IDisposable)
+          ((IDisposable)res).Dispose ();
+      } catch (Exception ex) {
+        Application.NotifyException (ex);
+      }
+    }
 
-		internal static void DisposeResources ()
-		{
-			lock (freedResources) {
-				if (finalized)
-					return;
-				foreach (var r in freedResources) {
-					DisposeResource (r.Key, r.Value);
-				}
-				freedResources.Clear ();
-			}
-		}
+    internal static void DisposeResources ()
+    {
+      lock (freedResources) {
+        if (finalized)
+          return;
+        foreach (var r in freedResources) {
+          DisposeResource (r.Key, r.Value);
+        }
+        freedResources.Clear ();
+      }
+    }
 
-		internal static void Dispose ()
-		{
-			lock (freedResources) {
-				DisposeResources ();
-				finalized = true;
-			}
-		}
+    internal static void Dispose ()
+    {
+      lock (freedResources) {
+        DisposeResources ();
+        finalized = true;
+      }
+    }
 
-		class ReferenceEqualsEqualityComparer<T> : IEqualityComparer<T> where T : class
-		{
-			public static ReferenceEqualsEqualityComparer<T> Instance = new ReferenceEqualsEqualityComparer<T>();
+    class ReferenceEqualsEqualityComparer<T> : IEqualityComparer<T> where T : class
+    {
+      public static ReferenceEqualsEqualityComparer<T> Instance = new ReferenceEqualsEqualityComparer<T>();
 
-			public bool Equals(T x, T y) => ReferenceEquals(x, y);
+      public bool Equals(T x, T y) => ReferenceEquals(x, y);
 
-			public int GetHashCode(T obj) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(obj);
-		}
-	}
+      public int GetHashCode(T obj) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(obj);
+    }
+  }
 }
 

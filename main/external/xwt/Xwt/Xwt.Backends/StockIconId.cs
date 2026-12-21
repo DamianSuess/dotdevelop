@@ -27,20 +27,20 @@ using System;
 
 namespace Xwt.Backends
 {
-	public class StockIconId
-	{
-		public const string Error = "Error";
-		public const string Warning = "Warning";
-		public const string Information = "Information";
-		public const string Question = "Question";
-		public const string OrientationPortrait = "Portrait";
-		public const string OrientationLandscape = "Landscape";
-		public const string ZoomIn = "ZoomIn";
-		public const string ZoomOut = "ZoomOut";
-		public const string ZoomFit = "ZoomFit";
-		public const string Zoom100 = "Zoom100";
-		public const string Add = "Add";
-		public const string Remove = "Remove";
-	}
+  public class StockIconId
+  {
+    public const string Error = "Error";
+    public const string Warning = "Warning";
+    public const string Information = "Information";
+    public const string Question = "Question";
+    public const string OrientationPortrait = "Portrait";
+    public const string OrientationLandscape = "Landscape";
+    public const string ZoomIn = "ZoomIn";
+    public const string ZoomOut = "ZoomOut";
+    public const string ZoomFit = "ZoomFit";
+    public const string Zoom100 = "Zoom100";
+    public const string Add = "Add";
+    public const string Remove = "Remove";
+  }
 }
 

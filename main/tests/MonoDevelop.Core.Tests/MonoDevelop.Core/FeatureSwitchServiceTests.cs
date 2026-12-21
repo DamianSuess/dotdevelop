@@ -33,93 +33,93 @@ using UnitTests;
 
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class FeatureSwitchServiceTests : TestBase
-	{
-		[Test]
-		public void IgnoresUnknownFeatures ()
-		{
-			Assert.IsNull (FeatureSwitchService.IsFeatureEnabled ("FakeFeature"));
-		}
+  [TestFixture]
+  public class FeatureSwitchServiceTests : TestBase
+  {
+    [Test]
+    public void IgnoresUnknownFeatures ()
+    {
+      Assert.IsNull (FeatureSwitchService.IsFeatureEnabled ("FakeFeature"));
+    }
 
-		[Test]
-		public void CanEnableWithEnvVar ()
-		{
-			Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", "MonoDevelop.Core.FeatureSwitchTests");
-			Assert.True (FeatureSwitchService.IsFeatureEnabled ("MonoDevelop.Core.FeatureSwitchTests") ?? false);
-		}
+    [Test]
+    public void CanEnableWithEnvVar ()
+    {
+      Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", "MonoDevelop.Core.FeatureSwitchTests");
+      Assert.True (FeatureSwitchService.IsFeatureEnabled ("MonoDevelop.Core.FeatureSwitchTests") ?? false);
+    }
 
-		[Test]
-		public void CanEnableMultipleWithEnvVar ()
-		{
-			Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", "Feature1;Feature2;Feature3;Feature4");
-			Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature1") ?? false);
-			Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature2") ?? false);
-			Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature3") ?? false);
-			Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature4") ?? false);
-		}
+    [Test]
+    public void CanEnableMultipleWithEnvVar ()
+    {
+      Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", "Feature1;Feature2;Feature3;Feature4");
+      Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature1") ?? false);
+      Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature2") ?? false);
+      Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature3") ?? false);
+      Assert.True (FeatureSwitchService.IsFeatureEnabled ("Feature4") ?? false);
+    }
 
-		[Test]
-		public void CanDisableWithEnvVar ()
-		{
-			Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", "MonoDevelop.Core.FeatureSwitchTests");
-			Assert.False (FeatureSwitchService.IsFeatureEnabled ("MonoDevelop.Core.FeatureSwitchTests") ?? true);
-		}
+    [Test]
+    public void CanDisableWithEnvVar ()
+    {
+      Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", "MonoDevelop.Core.FeatureSwitchTests");
+      Assert.False (FeatureSwitchService.IsFeatureEnabled ("MonoDevelop.Core.FeatureSwitchTests") ?? true);
+    }
 
-		[Test]
-		public void CanDisableMultipleWithEnvVar ()
-		{
-			Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", "Feature1;Feature2;Feature3;Feature4");
-			Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature1") ?? true);
-			Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature2") ?? true);
-			Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature3") ?? true);
-			Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature4") ?? true);
-		}
+    [Test]
+    public void CanDisableMultipleWithEnvVar ()
+    {
+      Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", "Feature1;Feature2;Feature3;Feature4");
+      Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature1") ?? true);
+      Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature2") ?? true);
+      Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature3") ?? true);
+      Assert.False (FeatureSwitchService.IsFeatureEnabled ("Feature4") ?? true);
+    }
 
-		[Test]
-		public void CanChangeWhileRunning ()
-		{
-			string featureName = nameof (CanChangeWhileRunning);
+    [Test]
+    public void CanChangeWhileRunning ()
+    {
+      string featureName = nameof (CanChangeWhileRunning);
 
-			Assert.IsNull (FeatureSwitchService.IsFeatureEnabled (featureName));
-			FeatureSwitchService.SetFeatureSwitchValue (featureName, true);
-			Assert.True (FeatureSwitchService.IsFeatureEnabled (featureName) ?? false);
+      Assert.IsNull (FeatureSwitchService.IsFeatureEnabled (featureName));
+      FeatureSwitchService.SetFeatureSwitchValue (featureName, true);
+      Assert.True (FeatureSwitchService.IsFeatureEnabled (featureName) ?? false);
 
-			FeatureSwitchService.SetFeatureSwitchValue (featureName, false);
-			Assert.False (FeatureSwitchService.IsFeatureEnabled (featureName) ?? true);
-		}
+      FeatureSwitchService.SetFeatureSwitchValue (featureName, false);
+      Assert.False (FeatureSwitchService.IsFeatureEnabled (featureName) ?? true);
+    }
 
-		[Test]
-		public void CanRegisterAndUnregisterFeatureSwitches ()
-		{
-			string featureName = nameof (CanRegisterAndUnregisterFeatureSwitches);
+    [Test]
+    public void CanRegisterAndUnregisterFeatureSwitches ()
+    {
+      string featureName = nameof (CanRegisterAndUnregisterFeatureSwitches);
 
-			for (int i = 1; i <= 10; i++) {
-				FeatureSwitchService.RegisterFeatureSwitch ($"{featureName}{i}", "Test feature", i % 2 == 0);
+      for (int i = 1; i <= 10; i++) {
+        FeatureSwitchService.RegisterFeatureSwitch ($"{featureName}{i}", "Test feature", i % 2 == 0);
 
-				var switches = FeatureSwitchService.DescribeFeatures ()
-					.Where (x => x.Name.StartsWith (featureName, StringComparison.OrdinalIgnoreCase))
-					.ToList ();
+        var switches = FeatureSwitchService.DescribeFeatures ()
+          .Where (x => x.Name.StartsWith (featureName, StringComparison.OrdinalIgnoreCase))
+          .ToList ();
 
-				foreach (var feature in switches) {
-					Assert.That (FeatureSwitchService.IsFeatureEnabled (feature.Name).GetValueOrDefault (), Is.EqualTo (feature.DefaultValue));
-					Assert.That (switches.Count (x => x.Name == feature.Name), Is.EqualTo (1));
+        foreach (var feature in switches) {
+          Assert.That (FeatureSwitchService.IsFeatureEnabled (feature.Name).GetValueOrDefault (), Is.EqualTo (feature.DefaultValue));
+          Assert.That (switches.Count (x => x.Name == feature.Name), Is.EqualTo (1));
 
-					// Check we can bypass the controller with the environment variables
-					if (feature.DefaultValue) {
-						Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", feature.Name);
-						Assert.False (FeatureSwitchService.IsFeatureEnabled (feature.Name).GetValueOrDefault (true));
-					} else {
-						Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", feature.Name);
-						Assert.True (FeatureSwitchService.IsFeatureEnabled (feature.Name).GetValueOrDefault (false));
-					}
+          // Check we can bypass the controller with the environment variables
+          if (feature.DefaultValue) {
+            Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", feature.Name);
+            Assert.False (FeatureSwitchService.IsFeatureEnabled (feature.Name).GetValueOrDefault (true));
+          } else {
+            Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", feature.Name);
+            Assert.True (FeatureSwitchService.IsFeatureEnabled (feature.Name).GetValueOrDefault (false));
+          }
 
-					Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", null);
-					Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", null);
-				}
+          Environment.SetEnvironmentVariable ("MD_FEATURES_ENABLED", null);
+          Environment.SetEnvironmentVariable ("MD_FEATURES_DISABLED", null);
+        }
 
-				FeatureSwitchService.UnregisterFeatureSwitch ($"{featureName}{i}");
-			}
-		}
-	}
+        FeatureSwitchService.UnregisterFeatureSwitch ($"{featureName}{i}");
+      }
+    }
+  }
 }

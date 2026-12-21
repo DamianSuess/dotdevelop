@@ -1,27 +1,27 @@
 <?xml version="1.0"?>
 <Template
-	Originator="Michael Hutchinson"
-	Created="2007/12/13"
-	LastModified="2007/12/13">
+  Originator="Michael Hutchinson"
+  Created="2007/12/13"
+  LastModified="2007/12/13">
 
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>Assembly Information</_Name>
-		<_Category>Misc</_Category>
-		<Icon>md-file-information</Icon>
-		<LanguageName>C#</LanguageName>
-		<DefaultFilename IsFixed="True">AssemblyInfo.cs</DefaultFilename>
-		<_Description>A file defining assembly information attributes.</_Description>
-	</TemplateConfiguration>
-	
-	<Conditions>
-		<ParentProject PermittedCreationPaths="" ExcludedFiles="AssemblyInfo.cs" RequireProject="True"/>
-	</Conditions>
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>Assembly Information</_Name>
+    <_Category>Misc</_Category>
+    <Icon>md-file-information</Icon>
+    <LanguageName>C#</LanguageName>
+    <DefaultFilename IsFixed="True">AssemblyInfo.cs</DefaultFilename>
+    <_Description>A file defining assembly information attributes.</_Description>
+  </TemplateConfiguration>
+  
+  <Conditions>
+    <ParentProject PermittedCreationPaths="" ExcludedFiles="AssemblyInfo.cs" RequireProject="True"/>
+  </Conditions>
 
-	<!-- Template Content -->
-	<TemplateFiles>
+  <!-- Template Content -->
+  <TemplateFiles>
         <File name="Properties/AssemblyInfo.cs" AddStandardHeader="True">
-			<![CDATA[using System.Reflection;
+      <![CDATA[using System.Reflection;
 using System.Runtime.CompilerServices;
 
 // Information about this assembly is defined by the following attributes. 
@@ -49,5 +49,5 @@ $endif$
 //[assembly: AssemblyDelaySign(false)]
 //[assembly: AssemblyKeyFile("")]
 ]]></File>
-	</TemplateFiles>
+  </TemplateFiles>
 </Template>

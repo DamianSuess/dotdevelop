@@ -27,42 +27,42 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IRadioButtonBackend: IWidgetBackend
-	{
-		void SetContent (IWidgetBackend widget);
-		void SetContent (string label);
+  public interface IRadioButtonBackend: IWidgetBackend
+  {
+    void SetContent (IWidgetBackend widget);
+    void SetContent (string label);
 
-		/// <summary>
-		/// Gets or sets the group of the radio button
-		/// </summary>
-		/// <value>The group.</value>
-		/// <remarks>
-		/// If the radio button has not been explicitly assigned to a group the getter
-		/// should return a group which contains this radio as only member.
-		/// If a group has previously been set using the setter, the getter must return that group.
-		/// The setter will be invoked using a value obtained from the getter of this or any other
-		/// radio button. It will never be null.
-		/// </remarks>
-		object Group { get; set; }
+    /// <summary>
+    /// Gets or sets the group of the radio button
+    /// </summary>
+    /// <value>The group.</value>
+    /// <remarks>
+    /// If the radio button has not been explicitly assigned to a group the getter
+    /// should return a group which contains this radio as only member.
+    /// If a group has previously been set using the setter, the getter must return that group.
+    /// The setter will be invoked using a value obtained from the getter of this or any other
+    /// radio button. It will never be null.
+    /// </remarks>
+    object Group { get; set; }
 
-		/// <summary>
-		/// Gets or sets whether the radiobutton is checked. If set to 'true', this radio button is checked,
-		/// and any other button in the same group has to be unchecked. If set to 'false', this radio buttton
-		/// is unchecked, and no other button is checked.
-		/// </summary>
-		bool Active { get; set; }
-	}
-	
-	public interface IRadioButtonEventSink: IWidgetEventSink
-	{
-		void OnClicked ();
-		void OnToggled ();
-	}
-	
-	public enum RadioButtonEvent
-	{
-		Clicked = 1,
-		ActiveChanged = 2
-	}
+    /// <summary>
+    /// Gets or sets whether the radiobutton is checked. If set to 'true', this radio button is checked,
+    /// and any other button in the same group has to be unchecked. If set to 'false', this radio buttton
+    /// is unchecked, and no other button is checked.
+    /// </summary>
+    bool Active { get; set; }
+  }
+  
+  public interface IRadioButtonEventSink: IWidgetEventSink
+  {
+    void OnClicked ();
+    void OnToggled ();
+  }
+  
+  public enum RadioButtonEvent
+  {
+    Clicked = 1,
+    ActiveChanged = 2
+  }
 }
 

@@ -2,7 +2,7 @@
 // RazorParsingTests.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,23 +30,23 @@ using MonoDevelop.Xml.Tests.Parser;
 
 namespace MonoDevelop.AspNet.Tests.Razor.Dom
 {
-	[TestFixture]
-	public abstract class RazorParsingTests
-	{
-		protected TestXmlParser parser;
+  [TestFixture]
+  public abstract class RazorParsingTests
+  {
+    protected TestXmlParser parser;
 
-		[SetUp]
-		public void Init ()
-		{
-			parser = new TestXmlParser (new RazorTestFreeState ());
-		}
-	}
+    [SetUp]
+    public void Init ()
+    {
+      parser = new TestXmlParser (new RazorTestFreeState ());
+    }
+  }
 
-	class RazorTestFreeState : RazorRootState
-	{
-		public RazorTestFreeState ()
-		{
-			UseSimplifiedBracketTracker = true;
-		}
-	}
+  class RazorTestFreeState : RazorRootState
+  {
+    public RazorTestFreeState ()
+    {
+      UseSimplifiedBracketTracker = true;
+    }
+  }
 }

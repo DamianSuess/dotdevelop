@@ -29,128 +29,128 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateFieldTests : ContextActionTestBase
-	{
-	[Test()]
-		public void TestWrongContext2 ()
-		{
-			TestWrongContext<CreateFieldAction> (
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		Console.WriteLine ($Foo());" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-		}
+  [TestFixture]
+  public class CreateFieldTests : ContextActionTestBase
+  {
+  [Test()]
+    public void TestWrongContext2 ()
+    {
+      TestWrongContext<CreateFieldAction> (
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		Console.WriteLine ($Foo());" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+    }
 
-		[Test()]
-		public void TestWrongContext3 ()
-		{
-			// May be syntactically possible, but very unlikely.
-			TestWrongContext<CreateFieldAction> (
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$foo();" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-		}
+    [Test()]
+    public void TestWrongContext3 ()
+    {
+      // May be syntactically possible, but very unlikely.
+      TestWrongContext<CreateFieldAction> (
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$foo();" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+    }
 
-		[Test()]
-		public void TestSimpleMethodCall ()
-		{
-			string result = RunContextAction (
-				new CreateFieldAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		Console.WriteLine ($foo);" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			Console.WriteLine (result);
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	object foo;" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		Console.WriteLine (foo);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+    [Test()]
+    public void TestSimpleMethodCall ()
+    {
+      string result = RunContextAction (
+        new CreateFieldAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		Console.WriteLine ($foo);" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      Console.WriteLine (result);
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	object foo;" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		Console.WriteLine (foo);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestAssignment ()
-		{
-			string result = RunContextAction (
-				new CreateFieldAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$foo = 0x10;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
+    [Test()]
+    public void TestAssignment ()
+    {
+      string result = RunContextAction (
+        new CreateFieldAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$foo = 0x10;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
 
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int foo;" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		foo = 0x10;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int foo;" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		foo = 0x10;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestOutParamCall ()
-		{
-			string result = RunContextAction (
-				new CreateFieldAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void FooBar(out string par) {}" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		FooBar(out $foo);" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void FooBar(out string par) {}" + Environment.NewLine +
-				"	string foo;" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		FooBar(out foo);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+    [Test()]
+    public void TestOutParamCall ()
+    {
+      string result = RunContextAction (
+        new CreateFieldAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void FooBar(out string par) {}" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		FooBar(out $foo);" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void FooBar(out string par) {}" + Environment.NewLine +
+        "	string foo;" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		FooBar(out foo);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestStaticClassField ()
-		{
-			// Not 100% correct input code, but should work in that case as well.
-			Test<CreateFieldAction> (@"static class TestClass
+    [Test()]
+    public void TestStaticClassField ()
+    {
+      // Not 100% correct input code, but should work in that case as well.
+      Test<CreateFieldAction> (@"static class TestClass
 {
 	public TestClass ()
 	{
@@ -164,12 +164,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		foo = 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEnumCase()
-		{
-			TestWrongContext<CreateFieldAction>(@"
+    [Test]
+    public void TestEnumCase()
+    {
+      TestWrongContext<CreateFieldAction>(@"
 enum AEnum { A }
 class Foo
 {
@@ -180,40 +180,40 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestThisMemberReferenceCreation ()
-		{
-			string result = RunContextAction (
-				new CreateFieldAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		this.$foo = 0x10;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
+    [Test()]
+    public void TestThisMemberReferenceCreation ()
+    {
+      string result = RunContextAction (
+        new CreateFieldAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		this.$foo = 0x10;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
 
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int foo;" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		this.foo = 0x10;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int foo;" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		this.foo = 0x10;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestObjectInitializer ()
-		{
-			// Not 100% correct input code, but should work in that case as well.
-			Test<CreateFieldAction> (@"class TestClass
+    [Test()]
+    public void TestObjectInitializer ()
+    {
+      // Not 100% correct input code, but should work in that case as well.
+      Test<CreateFieldAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -231,13 +231,13 @@ class Foo
 		};
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestObjectInitializerInStaticMethod ()
-		{
-			// Not 100% correct input code, but should work in that case as well.
-			Test<CreateFieldAction> (@"class TestClass
+    [Test()]
+    public void TestObjectInitializerInStaticMethod ()
+    {
+      // Not 100% correct input code, but should work in that case as well.
+      Test<CreateFieldAction> (@"class TestClass
 {
 	static void TestMethod ()
 	{
@@ -255,12 +255,12 @@ class Foo
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIf ()
-		{
-			Test<CreateFieldAction> (@"class TestClass
+    [Test]
+    public void TestIf ()
+    {
+      Test<CreateFieldAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -276,12 +276,12 @@ class Foo
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWhile ()
-		{
-			Test<CreateFieldAction> (@"class TestClass
+    [Test]
+    public void TestWhile ()
+    {
+      Test<CreateFieldAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -297,12 +297,12 @@ class Foo
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDoWhile ()
-		{
-			Test<CreateFieldAction> (@"class TestClass
+    [Test]
+    public void TestDoWhile ()
+    {
+      Test<CreateFieldAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -318,12 +318,12 @@ class Foo
 		while (NonExistantProperty);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestForCondition ()
-		{
-			Test<CreateFieldAction> (@"class TestClass
+    [Test]
+    public void TestForCondition ()
+    {
+      Test<CreateFieldAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -337,12 +337,12 @@ class Foo
 		for (;NonExistantProperty;){}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConditionalOperator ()
-		{
-			Test<CreateFieldAction> (@"class TestClass
+    [Test]
+    public void TestConditionalOperator ()
+    {
+      Test<CreateFieldAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -356,7 +356,7 @@ class Foo
 		var b = NonExistantProperty ? 1 : 0;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

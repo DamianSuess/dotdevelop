@@ -30,42 +30,42 @@ using MonoDevelop.Core.Text;
 
 namespace Mono.TextEditor
 {
-	class SearchResult
-	{
-		public ISegment Segment { get; set; }
-		public bool SearchWrapped { get; set; }
-		
-		public int Offset {
-			get {
-				return Segment.Offset;
-			}
-		}
+  class SearchResult
+  {
+    public ISegment Segment { get; set; }
+    public bool SearchWrapped { get; set; }
+    
+    public int Offset {
+      get {
+        return Segment.Offset;
+      }
+    }
 
-		public int Length {
-			get {
-				return Segment.Length;
-			}
-		}
+    public int Length {
+      get {
+        return Segment.Length;
+      }
+    }
 
-		public int EndOffset {
-			get {
-				return Segment.EndOffset;
-			}
-		}
+    public int EndOffset {
+      get {
+        return Segment.EndOffset;
+      }
+    }
 
-		public SearchResult (ISegment segment, bool searchWrapped)
-		{
-			this.Segment = segment;
-			this.SearchWrapped = searchWrapped;
-		}
+    public SearchResult (ISegment segment, bool searchWrapped)
+    {
+      this.Segment = segment;
+      this.SearchWrapped = searchWrapped;
+    }
 
-		public SearchResult (int offset, int length, bool searchWrapped) : this (new TextSegment (offset, length), searchWrapped)
-		{
-		}
+    public SearchResult (int offset, int length, bool searchWrapped) : this (new TextSegment (offset, length), searchWrapped)
+    {
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[SearchResult: Offset={0}, Length={1}, SearchWrapped={2}]", this.Offset, this.Length, this.SearchWrapped);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("[SearchResult: Offset={0}, Length={1}, SearchWrapped={2}]", this.Offset, this.Length, this.SearchWrapped);
+    }
+  }
 }

@@ -29,147 +29,147 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreatePropertyTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleMethodCall ()
-		{
-			string result = RunContextAction (
-				new CreatePropertyAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		Console.WriteLine ($Foo);" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	object Foo {" + Environment.NewLine +
-				"		get;" + Environment.NewLine +
-				"		set;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		Console.WriteLine (Foo);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class CreatePropertyTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleMethodCall ()
+    {
+      string result = RunContextAction (
+        new CreatePropertyAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		Console.WriteLine ($Foo);" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	object Foo {" + Environment.NewLine +
+        "		get;" + Environment.NewLine +
+        "		set;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		Console.WriteLine (Foo);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestAssignment ()
-		{
-			string result = RunContextAction (
-				new CreatePropertyAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$Foo = 0x10;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
+    [Test()]
+    public void TestAssignment ()
+    {
+      string result = RunContextAction (
+        new CreatePropertyAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$Foo = 0x10;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
 
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int Foo {" + Environment.NewLine +
-				"		get;" + Environment.NewLine +
-				"		set;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		Foo = 0x10;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int Foo {" + Environment.NewLine +
+        "		get;" + Environment.NewLine +
+        "		set;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		Foo = 0x10;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestOutParamCall ()
-		{
-			string result = RunContextAction (
-				new CreatePropertyAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void FooBar(out string par) {}" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		FooBar(out $Foo);" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void FooBar(out string par) {}" + Environment.NewLine +
-				"	string Foo {" + Environment.NewLine +
-				"		get;" + Environment.NewLine +
-				"		set;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		FooBar(out Foo);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+    [Test()]
+    public void TestOutParamCall ()
+    {
+      string result = RunContextAction (
+        new CreatePropertyAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void FooBar(out string par) {}" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		FooBar(out $Foo);" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void FooBar(out string par) {}" + Environment.NewLine +
+        "	string Foo {" + Environment.NewLine +
+        "		get;" + Environment.NewLine +
+        "		set;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		FooBar(out Foo);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestStaticProperty ()
-		{
-			string result = RunContextAction (
-				new CreatePropertyAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	static void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$Foo = 0x10;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
+    [Test()]
+    public void TestStaticProperty ()
+    {
+      string result = RunContextAction (
+        new CreatePropertyAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	static void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$Foo = 0x10;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
 
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	static int Foo {" + Environment.NewLine +
-				"		get;" + Environment.NewLine +
-				"		set;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"	static void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		Foo = 0x10;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	static int Foo {" + Environment.NewLine +
+        "		get;" + Environment.NewLine +
+        "		set;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "	static void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		Foo = 0x10;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		public void TestCreateProperty (string input, string output)
-		{
-			string result = RunContextAction (new CreatePropertyAction (), CreateMethodDeclarationTests.HomogenizeEol (input));
-			bool passed = result == output;
-			if (!passed) {
-				Console.WriteLine ("-----------Expected:");
-				Console.WriteLine (output);
-				Console.WriteLine ("-----------Got:");
-				Console.WriteLine (result);
-			}
-			Assert.AreEqual (CreateMethodDeclarationTests.HomogenizeEol (output), result);
-		}
+    public void TestCreateProperty (string input, string output)
+    {
+      string result = RunContextAction (new CreatePropertyAction (), CreateMethodDeclarationTests.HomogenizeEol (input));
+      bool passed = result == output;
+      if (!passed) {
+        Console.WriteLine ("-----------Expected:");
+        Console.WriteLine (output);
+        Console.WriteLine ("-----------Got:");
+        Console.WriteLine (result);
+      }
+      Assert.AreEqual (CreateMethodDeclarationTests.HomogenizeEol (output), result);
+    }
 
-		[Test()]
-		public void TestExternProperty ()
-		{
-			TestCreateProperty (
+    [Test()]
+    public void TestExternProperty ()
+    {
+      TestCreateProperty (
 @"
 interface FooBar
 {
@@ -201,29 +201,29 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestWrongContext1 ()
-		{
-			// May be syntactically possible, but very unlikely.
-			TestWrongContext<CreatePropertyAction> (
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$Foo();" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-		}
+    [Test()]
+    public void TestWrongContext1 ()
+    {
+      // May be syntactically possible, but very unlikely.
+      TestWrongContext<CreatePropertyAction> (
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$Foo();" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+    }
 
-		[Test()]
-		public void TestStaticClassProperty ()
-		{
-			// Not 100% correct input code, but should work in that case as well.
-			Test<CreatePropertyAction> (@"static class TestClass
+    [Test()]
+    public void TestStaticClassProperty ()
+    {
+      // Not 100% correct input code, but should work in that case as well.
+      Test<CreatePropertyAction> (@"static class TestClass
 {
 	public TestClass ()
 	{
@@ -240,12 +240,12 @@ class TestClass
 		Foo = 5;
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void CreateStaticPropertyInCurrentType()
-		{
-			Test<CreatePropertyAction> (@"class TestClass
+    [Test()]
+    public void CreateStaticPropertyInCurrentType()
+    {
+      Test<CreatePropertyAction> (@"class TestClass
 {
 	public TestClass ()
 	{
@@ -262,12 +262,12 @@ class TestClass
 		TestClass.Foo = 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEnumCase()
-		{
-			TestWrongContext<CreatePropertyAction>(@"
+    [Test]
+    public void TestEnumCase()
+    {
+      TestWrongContext<CreatePropertyAction>(@"
 enum AEnum { A }
 class Foo
 {
@@ -277,13 +277,13 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestPropertyFromObjectInitializer ()
-		{
-			TestCreateProperty (
-				@"class TestClass
+    [Test()]
+    public void TestPropertyFromObjectInitializer ()
+    {
+      TestCreateProperty (
+        @"class TestClass
 {
 	void TestMethod ()
 	{
@@ -306,13 +306,13 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestPropertyFromObjectInitializerInStaticMember ()
-		{
-			TestCreateProperty (
-				@"class TestClass
+    [Test()]
+    public void TestPropertyFromObjectInitializerInStaticMember ()
+    {
+      TestCreateProperty (
+        @"class TestClass
 {
 	static void TestMethod ()
 	{
@@ -335,12 +335,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestNonStaticPropertyInStaticMethod ()
-		{
-			TestCreateProperty (@"class TestClass
+    [Test()]
+    public void TestNonStaticPropertyInStaticMethod ()
+    {
+      TestCreateProperty (@"class TestClass
 {
 	static void Foo ()
 	{
@@ -357,6 +357,6 @@ class Foo
 		new TestClass ().NonExistantProperty = 5;
 	}
 }");
-		}
-	}
+    }
+  }
 }

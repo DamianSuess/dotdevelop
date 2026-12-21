@@ -1,8 +1,8 @@
 ﻿namespace MonoDevelop.Debugger
 {
-	public enum GlyphCommandType
-	{
-		SingleClick,
-		RightClick
-	}
+  public enum GlyphCommandType
+  {
+    SingleClick,
+    RightClick
+  }
 }

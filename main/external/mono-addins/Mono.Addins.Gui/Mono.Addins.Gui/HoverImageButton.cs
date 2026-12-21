@@ -87,8 +87,8 @@ namespace Mono.Addins.Gui
             }
 
             changing_style = true;
-			if (normal_pixbuf == null)
-	            LoadPixbufs();
+      if (normal_pixbuf == null)
+              LoadPixbufs();
             changing_style = false;
         }
 
@@ -195,16 +195,16 @@ namespace Mono.Addins.Gui
 
             UpdateImage();
         }
-		
-		public Gdk.Pixbuf Pixbuf {
-			get { return this.normal_pixbuf; }
-			set { 
-				this.normal_pixbuf = value; 
-				active_pixbuf = ColorShiftPixbuf(normal_pixbuf, 30); 
-				UpdateImage();
-			}
-		}
-		
+    
+    public Gdk.Pixbuf Pixbuf {
+      get { return this.normal_pixbuf; }
+      set { 
+        this.normal_pixbuf = value; 
+        active_pixbuf = ColorShiftPixbuf(normal_pixbuf, 30); 
+        UpdateImage();
+      }
+    }
+    
 
         private static byte PixelClamp(int val)
         {

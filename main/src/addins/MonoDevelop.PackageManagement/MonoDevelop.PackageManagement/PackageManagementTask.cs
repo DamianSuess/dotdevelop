@@ -32,61 +32,61 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementTask<TResult> : ITask<TResult>
-	{
-		Task<TResult> task;
-		Action<ITask<TResult>> continueWith;
-		CancellationTokenSource cancellationTokenSource;
-			
-		public PackageManagementTask(
-			Func<TResult> function,
-			Action<ITask<TResult>> continueWith)
-		{
-			this.continueWith = continueWith;			
-			CreateTask(function);
-		}
+  internal class PackageManagementTask<TResult> : ITask<TResult>
+  {
+    Task<TResult> task;
+    Action<ITask<TResult>> continueWith;
+    CancellationTokenSource cancellationTokenSource;
+      
+    public PackageManagementTask(
+      Func<TResult> function,
+      Action<ITask<TResult>> continueWith)
+    {
+      this.continueWith = continueWith;      
+      CreateTask(function);
+    }
 
-		void CreateTask(Func<TResult> function)
-		{
-			TaskScheduler scheduler = TaskScheduler.FromCurrentSynchronizationContext();
-			cancellationTokenSource = new CancellationTokenSource();
-			task = new Task<TResult>(function, cancellationTokenSource.Token);
-			task.ContinueWith(result => OnContinueWith(result), scheduler);
-		}
-		
-		void OnContinueWith(Task<TResult> task)
-		{
-			continueWith(this);
-		}
-		
-		public void Start()
-		{
-			task.Start();
-		}
-		
-		public TResult Result {
-			get { return task.Result; }
-		}
-		
-		public void Cancel()
-		{
-			cancellationTokenSource.Cancel();
-		}
-		
-		public bool IsCancelled {
-			get { return task.IsCanceled; }
-		}
-		
-		public bool IsFaulted {
-			get { return task.IsFaulted; }
-		}
-		
-		public AggregateException Exception {
-			get { return task.Exception; }
-		}
+    void CreateTask(Func<TResult> function)
+    {
+      TaskScheduler scheduler = TaskScheduler.FromCurrentSynchronizationContext();
+      cancellationTokenSource = new CancellationTokenSource();
+      task = new Task<TResult>(function, cancellationTokenSource.Token);
+      task.ContinueWith(result => OnContinueWith(result), scheduler);
+    }
+    
+    void OnContinueWith(Task<TResult> task)
+    {
+      continueWith(this);
+    }
+    
+    public void Start()
+    {
+      task.Start();
+    }
+    
+    public TResult Result {
+      get { return task.Result; }
+    }
+    
+    public void Cancel()
+    {
+      cancellationTokenSource.Cancel();
+    }
+    
+    public bool IsCancelled {
+      get { return task.IsCanceled; }
+    }
+    
+    public bool IsFaulted {
+      get { return task.IsFaulted; }
+    }
+    
+    public AggregateException Exception {
+      get { return task.Exception; }
+    }
 
-		public bool IsCompleted {
-			get { return task.IsCompleted; }
-		}
-	}
+    public bool IsCompleted {
+      get { return task.IsCompleted; }
+    }
+  }
 }

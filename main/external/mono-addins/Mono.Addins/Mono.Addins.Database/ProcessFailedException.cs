@@ -41,29 +41,29 @@ using Mono.Addins.Serialization;
 
 namespace Mono.Addins.Database
 {
-	class ProcessFailedException : Exception
-	{
-		StringCollection progessLog;
+  class ProcessFailedException : Exception
+  {
+    StringCollection progessLog;
 
-		public ProcessFailedException(StringCollection progessLog) : this(progessLog, null)
-		{
-		}
+    public ProcessFailedException(StringCollection progessLog) : this(progessLog, null)
+    {
+    }
 
-		public ProcessFailedException(StringCollection progessLog, Exception ex) : base("Setup process failed.", ex)
-		{
-			this.progessLog = progessLog;
-		}
+    public ProcessFailedException(StringCollection progessLog, Exception ex) : base("Setup process failed.", ex)
+    {
+      this.progessLog = progessLog;
+    }
 
-		public StringCollection ProgessLog
-		{
-			get { return progessLog; }
-		}
+    public StringCollection ProgessLog
+    {
+      get { return progessLog; }
+    }
 
-		public string LastLog
-		{
-			get { return progessLog.Count > 0 ? progessLog[progessLog.Count - 1] : ""; }
-		}
-	}
+    public string LastLog
+    {
+      get { return progessLog.Count > 0 ? progessLog[progessLog.Count - 1] : ""; }
+    }
+  }
 }
 
 

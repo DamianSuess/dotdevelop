@@ -33,73 +33,73 @@ using ICSharpCode.NRefactory.CSharp.CodeCompletion;
 
 namespace ICSharpCode.NRefactory.Analysis
 {
-	[TestFixture]
-	public class AbiComparerTests
-	{
-		AbiCompatibility Check (string before, string after)
-		{
-			IProjectContent oldPctx, newPctx;
-			SyntaxTree tree;
-			ICSharpCode.NRefactory.CSharp.TypeSystem.CSharpUnresolvedFile file;
-			CodeCompletionBugTests.CreateCompilation (before, out oldPctx, out tree, out file, false);
-			CodeCompletionBugTests.CreateCompilation (after, out newPctx, out tree, out file, false);
-			return new AbiComparer ().Check (oldPctx.CreateCompilation (), newPctx.CreateCompilation ());
-		}
+  [TestFixture]
+  public class AbiComparerTests
+  {
+    AbiCompatibility Check (string before, string after)
+    {
+      IProjectContent oldPctx, newPctx;
+      SyntaxTree tree;
+      ICSharpCode.NRefactory.CSharp.TypeSystem.CSharpUnresolvedFile file;
+      CodeCompletionBugTests.CreateCompilation (before, out oldPctx, out tree, out file, false);
+      CodeCompletionBugTests.CreateCompilation (after, out newPctx, out tree, out file, false);
+      return new AbiComparer ().Check (oldPctx.CreateCompilation (), newPctx.CreateCompilation ());
+    }
 
-		[Test]
-		public void CheckEquality()
-		{
-			string a1 = @"namespace Foo { public class Bar { public void FooBar () {} public int Bar2 { get; set;} int removed; } class Removed {} }";
-			string a2 = @"namespace Foo { public class Bar { public void FooBar () {} public int Bar2 { get {} set{}} void Added () {} } class Added {} } namespace Added { class Test { } }";
-			Assert.AreEqual (AbiCompatibility.Equal, Check (a1, a2));
-		}
+    [Test]
+    public void CheckEquality()
+    {
+      string a1 = @"namespace Foo { public class Bar { public void FooBar () {} public int Bar2 { get; set;} int removed; } class Removed {} }";
+      string a2 = @"namespace Foo { public class Bar { public void FooBar () {} public int Bar2 { get {} set{}} void Added () {} } class Added {} } namespace Added { class Test { } }";
+      Assert.AreEqual (AbiCompatibility.Equal, Check (a1, a2));
+    }
 
-		[Test]
-		public void CheckBigger()
-		{
-			string a1 = @"namespace Foo { public class Bar { public void FooBar () {} } }";
-			string a2 = @"namespace Foo { public class Bar { public void FooBar () {} public void BarFoo () {} } }";
-			Assert.AreEqual (AbiCompatibility.Bigger, Check (a1, a2));
-		}
+    [Test]
+    public void CheckBigger()
+    {
+      string a1 = @"namespace Foo { public class Bar { public void FooBar () {} } }";
+      string a2 = @"namespace Foo { public class Bar { public void FooBar () {} public void BarFoo () {} } }";
+      Assert.AreEqual (AbiCompatibility.Bigger, Check (a1, a2));
+    }
 
-		[Test]
-		public void CheckIncompatible()
-		{
-			string a1 = @"namespace Foo { public class Bar { public void FooBar () {} } }";
-			string a2 = @"namespace Foo { public class Bar { public void FooBar (int bar) {} } }";
-			Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
-		}
+    [Test]
+    public void CheckIncompatible()
+    {
+      string a1 = @"namespace Foo { public class Bar { public void FooBar () {} } }";
+      string a2 = @"namespace Foo { public class Bar { public void FooBar (int bar) {} } }";
+      Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
+    }
 
-		[Test]
-		public void CheckIncompatibleInterfaceChange()
-		{
-			string a1 = @"public interface IFoo {}";
-			string a2 = @"public interface IFoo { void Bar (); }";
-			Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
-		}
+    [Test]
+    public void CheckIncompatibleInterfaceChange()
+    {
+      string a1 = @"public interface IFoo {}";
+      string a2 = @"public interface IFoo { void Bar (); }";
+      Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
+    }
 
-		[Test]
-		public void CheckTypeConstraintChange()
-		{
-			string a1 = @"public class IFoo<T> {}";
-			string a2 = @"public class IFoo<T> where T : System.IDisposable {}";
-			Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
-		}
+    [Test]
+    public void CheckTypeConstraintChange()
+    {
+      string a1 = @"public class IFoo<T> {}";
+      string a2 = @"public class IFoo<T> where T : System.IDisposable {}";
+      Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
+    }
 
-		[Test]
-		public void CheckTypeConstraintChangeCase2()
-		{
-			string a1 = @"public class IFoo<T> {}";
-			string a2 = @"public class IFoo<T> where T : class {}";
-			Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
-		}
+    [Test]
+    public void CheckTypeConstraintChangeCase2()
+    {
+      string a1 = @"public class IFoo<T> {}";
+      string a2 = @"public class IFoo<T> where T : class {}";
+      Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
+    }
 
-		[Test]
-		public void CheckMethodConstraintChange()
-		{
-			string a1 = @"public class IFoo { public void Bar<T> () {} }";
-			string a2 = @"public class IFoo { public void Bar<T> () where T : System.IDisposable {} }";
-			Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
-		}
-	}
+    [Test]
+    public void CheckMethodConstraintChange()
+    {
+      string a1 = @"public class IFoo { public void Bar<T> () {} }";
+      string a2 = @"public class IFoo { public void Bar<T> () where T : System.IDisposable {} }";
+      Assert.AreEqual (AbiCompatibility.Incompatible, Check (a1, a2));
+    }
+  }
 }

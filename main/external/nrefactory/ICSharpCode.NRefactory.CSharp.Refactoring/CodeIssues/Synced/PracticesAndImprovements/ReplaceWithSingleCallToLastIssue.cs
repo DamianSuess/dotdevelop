@@ -28,16 +28,16 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Replace with single call to Last(...)",
+  [IssueDescription("Replace with single call to Last(...)",
         Description = "Replace with single call to Last(...)",
         Category = IssueCategories.PracticesAndImprovements,
         Severity = Severity.Suggestion,
         AnalysisDisableKeyword = "ReplaceWithSingleCallToLast")]
-	public class ReplaceWithSingleCallToLastIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new ReplaceWithSingleCallToAnyIssue.GatherVisitor<ReplaceWithSingleCallToLastIssue>(context, "Last");
-		}
-	}
+  public class ReplaceWithSingleCallToLastIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new ReplaceWithSingleCallToAnyIssue.GatherVisitor<ReplaceWithSingleCallToLastIssue>(context, "Last");
+    }
+  }
 }

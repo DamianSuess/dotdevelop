@@ -34,87 +34,87 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementProjectService : IPackageManagementProjectService
-	{
-		public PackageManagementProjectService ()
-		{
-			Runtime.ServiceProvider.WhenServiceInitialized<RootWorkspace> (s => {
-				s.SolutionLoaded += (sender, e) => OnSolutionLoaded (e.Solution);
-				s.SolutionUnloaded += (sender, e) => OnSolutionUnloaded (e.Solution);
-			});
-		}
+  internal class PackageManagementProjectService : IPackageManagementProjectService
+  {
+    public PackageManagementProjectService ()
+    {
+      Runtime.ServiceProvider.WhenServiceInitialized<RootWorkspace> (s => {
+        s.SolutionLoaded += (sender, e) => OnSolutionLoaded (e.Solution);
+        s.SolutionUnloaded += (sender, e) => OnSolutionUnloaded (e.Solution);
+      });
+    }
 
-		public event EventHandler SolutionLoaded;
+    public event EventHandler SolutionLoaded;
 
-		void OnSolutionLoaded (Solution solution)
-		{
-			solution.SolutionItemAdded += SolutionItemAdded;
+    void OnSolutionLoaded (Solution solution)
+    {
+      solution.SolutionItemAdded += SolutionItemAdded;
 
-			OpenSolution = new SolutionProxy (solution);
+      OpenSolution = new SolutionProxy (solution);
 
-			EventHandler handler = SolutionLoaded;
-			if (handler != null) {
-				handler (this, new DotNetSolutionEventArgs (OpenSolution));
-			}
-		}
+      EventHandler handler = SolutionLoaded;
+      if (handler != null) {
+        handler (this, new DotNetSolutionEventArgs (OpenSolution));
+      }
+    }
 
-		public event EventHandler SolutionUnloaded;
+    public event EventHandler SolutionUnloaded;
 
-		void OnSolutionUnloaded (Solution solution)
-		{
-			solution.SolutionItemAdded -= SolutionItemAdded;
-			OpenSolution = null;
+    void OnSolutionUnloaded (Solution solution)
+    {
+      solution.SolutionItemAdded -= SolutionItemAdded;
+      OpenSolution = null;
 
-			var handler = SolutionUnloaded;
-			if (handler != null) {
-				var proxy = new SolutionProxy (solution);
-				handler (this, new DotNetSolutionEventArgs (proxy));
-			}
-		}
+      var handler = SolutionUnloaded;
+      if (handler != null) {
+        var proxy = new SolutionProxy (solution);
+        handler (this, new DotNetSolutionEventArgs (proxy));
+      }
+    }
 
-		public IProject CurrentProject {
-			get {
-				Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
-				if (project != null) {
-					if (project is DotNetProject) {
-						return new DotNetProjectProxy ((DotNetProject)project);
-					}
-					return new ProjectProxy (project);
-				}
-				return null;
-			}
-		}
+    public IProject CurrentProject {
+      get {
+        Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
+        if (project != null) {
+          if (project is DotNetProject) {
+            return new DotNetProjectProxy ((DotNetProject)project);
+          }
+          return new ProjectProxy (project);
+        }
+        return null;
+      }
+    }
 
-		public ISolution OpenSolution { get; private set; }
+    public ISolution OpenSolution { get; private set; }
 
-		public IEnumerable<IDotNetProject> GetOpenProjects ()
-		{
-			if (OpenSolution != null) {
-				return OpenSolution.GetAllProjects ();
-			}
-			return new IDotNetProject [0];
-		}
-		
-		public string GetDefaultCustomToolForFileName(ProjectFile projectItem)
-		{
-			return String.Empty;
-			//return CustomToolsService.GetCompatibleCustomToolNames(projectItem).FirstOrDefault();
-		}
+    public IEnumerable<IDotNetProject> GetOpenProjects ()
+    {
+      if (OpenSolution != null) {
+        return OpenSolution.GetAllProjects ();
+      }
+      return new IDotNetProject [0];
+    }
+    
+    public string GetDefaultCustomToolForFileName(ProjectFile projectItem)
+    {
+      return String.Empty;
+      //return CustomToolsService.GetCompatibleCustomToolNames(projectItem).FirstOrDefault();
+    }
 
-		public event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
+    public event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
 
-		void SolutionItemAdded (object sender, SolutionItemChangeEventArgs e)
-		{
-			if (!e.Reloading)
-				return;
+    void SolutionItemAdded (object sender, SolutionItemChangeEventArgs e)
+    {
+      if (!e.Reloading)
+        return;
 
-			var handler = ProjectReloaded;
-			if (handler != null) {
-				ProjectReloadedEventArgs reloadedEventArgs = ProjectReloadedEventArgs.Create (e);
-				if (reloadedEventArgs != null) {
-					handler (this, reloadedEventArgs);
-				}
-			}
-		}
-	}
+      var handler = ProjectReloaded;
+      if (handler != null) {
+        ProjectReloadedEventArgs reloadedEventArgs = ProjectReloadedEventArgs.Create (e);
+        if (reloadedEventArgs != null) {
+          handler (this, reloadedEventArgs);
+        }
+      }
+    }
+  }
 }

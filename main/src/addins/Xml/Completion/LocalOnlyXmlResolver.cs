@@ -28,14 +28,14 @@ using System.Xml;
 
 namespace MonoDevelop.Xml.Completion
 {
-	public class LocalOnlyXmlResolver : XmlUrlResolver
-	{
-		public override Uri ResolveUri (Uri baseUri, string relativeUri)
-		{
-			var absoluteUri = base.ResolveUri (baseUri, relativeUri);
-			if (absoluteUri.IsFile && absoluteUri.LocalPath.EndsWith (".xsd", StringComparison.OrdinalIgnoreCase))
-				return absoluteUri;
-			throw new NotSupportedException ($"URI '{absoluteUri}' not supported");
-		}
-	}
+  public class LocalOnlyXmlResolver : XmlUrlResolver
+  {
+    public override Uri ResolveUri (Uri baseUri, string relativeUri)
+    {
+      var absoluteUri = base.ResolveUri (baseUri, relativeUri);
+      if (absoluteUri.IsFile && absoluteUri.LocalPath.EndsWith (".xsd", StringComparison.OrdinalIgnoreCase))
+        return absoluteUri;
+      throw new NotSupportedException ($"URI '{absoluteUri}' not supported");
+    }
+  }
 }

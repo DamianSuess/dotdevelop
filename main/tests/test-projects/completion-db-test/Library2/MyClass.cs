@@ -29,34 +29,34 @@ using System;
 
 namespace Library2
 {
-	public class CWidget
-	{
-	}
+  public class CWidget
+  {
+  }
 
-	public class CContainer: CWidget
-	{
-	}
+  public class CContainer: CWidget
+  {
+  }
 
-	public class SomeContainer
-	{
-		public class CInnerWidget: CWidget
-		{
-		}
-		
-		public class CExtraInnerWidget: CExtraContainer
-		{
-		}
-	}
+  public class SomeContainer
+  {
+    public class CInnerWidget: CWidget
+    {
+    }
+    
+    public class CExtraInnerWidget: CExtraContainer
+    {
+    }
+  }
 
-	public class CExtraContainer: CContainer, IObject
-	{
-		private void Foo ()
-		{
-			Lib3Class cls = new Lib3Class ();
-		}
-	}
+  public class CExtraContainer: CContainer, IObject
+  {
+    private void Foo ()
+    {
+      Lib3Class cls = new Lib3Class ();
+    }
+  }
 
-	public interface IObject
-	{
-	}
+  public interface IObject
+  {
+  }
 }

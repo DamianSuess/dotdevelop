@@ -28,30 +28,30 @@ using Xwt.CairoBackend;
 
 namespace Xwt.GtkBackend
 {
-	partial class CustomCanvas
-	{
-		protected override void OnSizeRequested (ref Gtk.Requisition requisition)
-		{
-			base.OnSizeRequested (ref requisition);
-			foreach (var cr in children.ToArray ())
-				cr.Key.SizeRequest ();
-		}
+  partial class CustomCanvas
+  {
+    protected override void OnSizeRequested (ref Gtk.Requisition requisition)
+    {
+      base.OnSizeRequested (ref requisition);
+      foreach (var cr in children.ToArray ())
+        cr.Key.SizeRequest ();
+    }
 
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-		{
-			var a = evnt.Area;
-			using (var ctx = CreateContext ()) {
-				// Set context Origin from initial Cairo CTM (to ensure new Xwt CTM is Identity Matrix)
-				ctx.Origin.X = ctx.Context.Matrix.X0;
-				ctx.Origin.Y = ctx.Context.Matrix.Y0;
-				// Gdk Expose event supplies the area to be redrawn - but need to adjust X,Y for context Origin 
-				Rectangle dirtyRect = new Rectangle (a.X-ctx.Origin.X, a.Y-ctx.Origin.Y, a.Width, a.Height);
-				ctx.Context.Rectangle (dirtyRect.X, dirtyRect.Y, dirtyRect.Width, dirtyRect.Height);
-				ctx.Context.Clip ();
-				OnDraw (dirtyRect, ctx);
-			}
-			return base.OnExposeEvent (evnt);
-		}
-	}
+    protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+    {
+      var a = evnt.Area;
+      using (var ctx = CreateContext ()) {
+        // Set context Origin from initial Cairo CTM (to ensure new Xwt CTM is Identity Matrix)
+        ctx.Origin.X = ctx.Context.Matrix.X0;
+        ctx.Origin.Y = ctx.Context.Matrix.Y0;
+        // Gdk Expose event supplies the area to be redrawn - but need to adjust X,Y for context Origin 
+        Rectangle dirtyRect = new Rectangle (a.X-ctx.Origin.X, a.Y-ctx.Origin.Y, a.Width, a.Height);
+        ctx.Context.Rectangle (dirtyRect.X, dirtyRect.Y, dirtyRect.Width, dirtyRect.Height);
+        ctx.Context.Clip ();
+        OnDraw (dirtyRect, ctx);
+      }
+      return base.OnExposeEvent (evnt);
+    }
+  }
 }
 

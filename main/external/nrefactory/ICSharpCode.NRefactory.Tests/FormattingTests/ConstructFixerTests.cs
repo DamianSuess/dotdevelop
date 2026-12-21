@@ -30,42 +30,42 @@ using ICSharpCode.NRefactory.Editor;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture]
-	public class ConstructFixerTests
-	{
-		static void Test (string input, string expectedOutput)
-		{
-			input = input.Replace("\r\n", "\n");
-			expectedOutput = expectedOutput.Replace("\r\n", "\n");
-			int caretPositon = input.IndexOf('$');
-			if (caretPositon > 0)
-				input = input.Substring(0, caretPositon) + input.Substring(caretPositon + 1);
+  [TestFixture]
+  public class ConstructFixerTests
+  {
+    static void Test (string input, string expectedOutput)
+    {
+      input = input.Replace("\r\n", "\n");
+      expectedOutput = expectedOutput.Replace("\r\n", "\n");
+      int caretPositon = input.IndexOf('$');
+      if (caretPositon > 0)
+        input = input.Substring(0, caretPositon) + input.Substring(caretPositon + 1);
 
-			var document1 = new StringBuilderDocument(input);
+      var document1 = new StringBuilderDocument(input);
 
-			int expectedCaretPosition = expectedOutput.IndexOf('$');
-			if (expectedCaretPosition > 0)
-				expectedOutput = expectedOutput.Substring(0, expectedCaretPosition) + expectedOutput.Substring(expectedCaretPosition + 1);
+      int expectedCaretPosition = expectedOutput.IndexOf('$');
+      if (expectedCaretPosition > 0)
+        expectedOutput = expectedOutput.Substring(0, expectedCaretPosition) + expectedOutput.Substring(expectedCaretPosition + 1);
 
-			var fixer = new ConstructFixer(FormattingOptionsFactory.CreateMono (), new TextEditorOptions { EolMarker = "\n" });
-			int newCaretPosition;
-			Assert.IsTrue(fixer.TryFix(document1, caretPositon, out newCaretPosition));   
-			var isEqual = expectedOutput == document1.Text.Replace("\r\n", "\n");
-			if (!isEqual) {
-				System.Console.WriteLine("expected:");
-				System.Console.WriteLine(expectedOutput);
-				System.Console.WriteLine("was:");
-				System.Console.WriteLine(document1.Text);
-			}
-			Assert.IsTrue(isEqual); 
-			Assert.AreEqual(expectedCaretPosition, newCaretPosition); 
-		}
+      var fixer = new ConstructFixer(FormattingOptionsFactory.CreateMono (), new TextEditorOptions { EolMarker = "\n" });
+      int newCaretPosition;
+      Assert.IsTrue(fixer.TryFix(document1, caretPositon, out newCaretPosition));   
+      var isEqual = expectedOutput == document1.Text.Replace("\r\n", "\n");
+      if (!isEqual) {
+        System.Console.WriteLine("expected:");
+        System.Console.WriteLine(expectedOutput);
+        System.Console.WriteLine("was:");
+        System.Console.WriteLine(document1.Text);
+      }
+      Assert.IsTrue(isEqual); 
+      Assert.AreEqual(expectedCaretPosition, newCaretPosition); 
+    }
 
-		[Test]
-		public void TestMethodCallCase1()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestMethodCallCase1()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar (int i)
@@ -80,13 +80,13 @@ class Foo
 		Bar (42);$
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodCallCase2()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestMethodCallCase2()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -101,13 +101,13 @@ class Foo
 		Bar ();$
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodCallCase3()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestMethodCallCase3()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -122,22 +122,22 @@ class Foo
 		Bar ();$
 	}
 }");
-		}
-	
-		[Test]
-		public void TestClassDeclaration()
-		{
-			Test(@"class Foo$", @"class Foo
+    }
+  
+    [Test]
+    public void TestClassDeclaration()
+    {
+      Test(@"class Foo$", @"class Foo
 {
 	$
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestClassDeclaration_TestErrorRecovery()
-		{
-			Test(@"class Foo$
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestClassDeclaration_TestErrorRecovery()
+    {
+      Test(@"class Foo$
 // Foo
 ", @"class Foo
 {
@@ -145,24 +145,24 @@ class Foo
 }
 
 // Foo");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestDelegateDeclaration()
-		{
-			Test(
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestDelegateDeclaration()
+    {
+      Test(
 @"delegate void FooHandler (object foo$", 
 @"delegate void FooHandler (object foo);
 $");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestMethodDeclaration()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestMethodDeclaration()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar (int i$
@@ -175,14 +175,14 @@ class Foo
 		$
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestFieldDeclaration()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestFieldDeclaration()
+    {
+      Test(
+        @"
 class Foo
 {
 	int f$
@@ -191,14 +191,14 @@ class Foo
 {
 	inf f;
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestIfStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestIfStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar (int i)
@@ -215,14 +215,14 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestFixedStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestFixedStatement()
+    {
+      Test(
+        @"
 unsafe class Foo
 {
 	void Bar (int i)
@@ -239,14 +239,14 @@ unsafe class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestUsingStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestUsingStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -263,13 +263,13 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLockStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestLockStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -286,14 +286,14 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestForeachStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestForeachStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar (string s)
@@ -310,13 +310,13 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWhileStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestWhileStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -333,14 +333,14 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestSwitch()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestSwitch()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar (int i)
@@ -359,14 +359,14 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestCase()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestCase()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar (int i)
@@ -387,15 +387,15 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestBreakStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestBreakStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -410,14 +410,14 @@ class Foo
 		break;
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestGotoStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestGotoStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -432,13 +432,13 @@ class Foo
 		goto foo;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestReturnStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestReturnStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	int Bar ()
@@ -453,14 +453,14 @@ class Foo
 		return 5;$
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestYieldBreakStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestYieldBreakStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	int Bar ()
@@ -475,13 +475,13 @@ class Foo
 		yield break;$
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestYieldReturnStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestYieldReturnStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	int Bar ()
@@ -496,13 +496,13 @@ class Foo
 		yield return 5;$
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestThrowStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestThrowStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	int Bar ()
@@ -517,14 +517,14 @@ class Foo
 		throw new Exception();$
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestCheckedStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestCheckedStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -541,13 +541,13 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUncheckedStatement()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestUncheckedStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -564,14 +564,14 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestUnsafeStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestUnsafeStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -588,15 +588,15 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestContinueStatement()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestContinueStatement()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -611,14 +611,14 @@ class Foo
 		continue;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestDoWhile()
-		{
-			Test(
-				@"
+    [Test]
+    public void TestDoWhile()
+    {
+      Test(
+        @"
 class Foo
 {
 	void Bar ()
@@ -635,14 +635,14 @@ class Foo
 		} while (true);$
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme - parser error")]
-		[Test]
-		public void TestComplexCase()
-		{
-			Test(
-				@"
+    [Ignore("Fixme - parser error")]
+    [Test]
+    public void TestComplexCase()
+    {
+      Test(
+        @"
 class Foo
 {
 	bool Bar (int i)
@@ -659,7 +659,7 @@ class Foo
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

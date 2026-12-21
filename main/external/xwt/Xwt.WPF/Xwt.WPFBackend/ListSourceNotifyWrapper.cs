@@ -30,47 +30,47 @@ using System.Collections.Specialized;
 
 namespace Xwt.WPFBackend
 {
-	internal class ListSourceNotifyWrapper
-		: IEnumerable, INotifyCollectionChanged
-	{
-		public ListSourceNotifyWrapper (IListDataSource source)
-		{
-			if (source == null)
-				throw new ArgumentNullException ("source");
+  internal class ListSourceNotifyWrapper
+    : IEnumerable, INotifyCollectionChanged
+  {
+    public ListSourceNotifyWrapper (IListDataSource source)
+    {
+      if (source == null)
+        throw new ArgumentNullException ("source");
 
-			this.source = source;
-			this.source.RowInserted += OnRowsUpdated;
-			this.source.RowChanged += OnRowsUpdated;
-			this.source.RowsReordered += OnRowsUpdated;
-			this.source.RowDeleted += OnRowsUpdated;
-		}
+      this.source = source;
+      this.source.RowInserted += OnRowsUpdated;
+      this.source.RowChanged += OnRowsUpdated;
+      this.source.RowsReordered += OnRowsUpdated;
+      this.source.RowDeleted += OnRowsUpdated;
+    }
 
-		public event NotifyCollectionChangedEventHandler CollectionChanged;
+    public event NotifyCollectionChangedEventHandler CollectionChanged;
 
-		public IEnumerator GetEnumerator ()
-		{
-			int cols = this.source.ColumnTypes.Length;
-			for (int i = 0; i < this.source.RowCount; ++i) {
-				object[] row = new object[cols];
-				for (int c = 0; c < row.Length; ++c)
-					row [c] = this.source.GetValue (i, c);
+    public IEnumerator GetEnumerator ()
+    {
+      int cols = this.source.ColumnTypes.Length;
+      for (int i = 0; i < this.source.RowCount; ++i) {
+        object[] row = new object[cols];
+        for (int c = 0; c < row.Length; ++c)
+          row [c] = this.source.GetValue (i, c);
 
-				yield return row;
-			}
-		}
+        yield return row;
+      }
+    }
 
-		private readonly IListDataSource source;
-		
-		private void OnRowsUpdated (object sender, ListRowEventArgs e)
-		{
-			OnCollectionChanged (new NotifyCollectionChangedEventArgs (NotifyCollectionChangedAction.Reset));
-		}
+    private readonly IListDataSource source;
+    
+    private void OnRowsUpdated (object sender, ListRowEventArgs e)
+    {
+      OnCollectionChanged (new NotifyCollectionChangedEventArgs (NotifyCollectionChangedAction.Reset));
+    }
 
-		private void OnCollectionChanged (NotifyCollectionChangedEventArgs e)
-		{
-			var changed = this.CollectionChanged;
-			if (changed != null)
-				changed (this, e);
-		}
-	}
+    private void OnCollectionChanged (NotifyCollectionChangedEventArgs e)
+    {
+      var changed = this.CollectionChanged;
+      if (changed != null)
+        changed (this, e);
+    }
+  }
 }

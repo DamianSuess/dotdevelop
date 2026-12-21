@@ -37,13 +37,13 @@ namespace NUnit.Framework.Internal
     /// <summary>
     /// TestSuite represents a composite test, which contains other tests.
     /// </summary>
-	public class TestSuite : Test
-	{
-		#region Fields
+  public class TestSuite : Test
+  {
+    #region Fields
 
-		/// <summary>
-		/// Our collection of child tests
-		/// </summary>
+    /// <summary>
+    /// Our collection of child tests
+    /// </summary>
 #if CLR_2_0 || CLR_4_0
         private List<ITest> tests = new List<ITest>();
 #else
@@ -62,22 +62,22 @@ namespace NUnit.Framework.Internal
 
         #endregion
 
-		#region Constructors
+    #region Constructors
 
         /// <summary>
         /// Initializes a new instance of the <see cref="TestSuite"/> class.
         /// </summary>
         /// <param name="name">The name of the suite.</param>
-		public TestSuite( string name ) 
-			: base( name ) { }
+    public TestSuite( string name ) 
+      : base( name ) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="TestSuite"/> class.
         /// </summary>
         /// <param name="parentSuiteName">Name of the parent suite.</param>
         /// <param name="name">The name of the suite.</param>
-		public TestSuite( string parentSuiteName, string name ) 
-			: base( parentSuiteName, name ) { }
+    public TestSuite( string parentSuiteName, string name ) 
+      : base( parentSuiteName, name ) { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="TestSuite"/> class.
@@ -106,13 +106,13 @@ namespace NUnit.Framework.Internal
 
         #endregion
 
-		#region Public Methods
+    #region Public Methods
 
         /// <summary>
         /// Sorts tests under this suite.
         /// </summary>
-		public void Sort()
-		{
+    public void Sort()
+    {
             if (!maintainTestOrder)
             {
                 this.tests.Sort();
@@ -124,7 +124,7 @@ namespace NUnit.Framework.Internal
                         suite.Sort();
                 }
             }
-		}
+    }
 
 #if false
         /// <summary>
@@ -133,43 +133,43 @@ namespace NUnit.Framework.Internal
         /// <param name="comparer">The comparer.</param>
         public void Sort(IComparer comparer)
         {
-			this.tests.Sort(comparer);
+      this.tests.Sort(comparer);
 
-			foreach( Test test in Tests )
-			{
-				TestSuite suite = test as TestSuite;
-				if ( suite != null )
-					suite.Sort(comparer);
-			}
-		}
+      foreach( Test test in Tests )
+      {
+        TestSuite suite = test as TestSuite;
+        if ( suite != null )
+          suite.Sort(comparer);
+      }
+    }
 #endif
 
         /// <summary>
         /// Adds a test to the suite.
         /// </summary>
         /// <param name="test">The test.</param>
-		public void Add( Test test ) 
-		{
-//			if( test.RunState == RunState.Runnable )
-//			{
-//				test.RunState = this.RunState;
-//				test.IgnoreReason = this.IgnoreReason;
-//			}
-			test.Parent = this;
-			tests.Add(test);
-		}
+    public void Add( Test test ) 
+    {
+//      if( test.RunState == RunState.Runnable )
+//      {
+//        test.RunState = this.RunState;
+//        test.IgnoreReason = this.IgnoreReason;
+//      }
+      test.Parent = this;
+      tests.Add(test);
+    }
 
 #if !NUNITLITE
         /// <summary>
         /// Adds a pre-constructed test fixture to the suite.
         /// </summary>
         /// <param name="fixture">The fixture.</param>
-		public void Add( object fixture )
-		{
-			Test test = TestFixtureBuilder.BuildFrom( fixture );
-			if ( test != null )
-				Add( test );
-		}
+    public void Add( object fixture )
+    {
+      Test test = TestFixtureBuilder.BuildFrom( fixture );
+      if ( test != null )
+        Add( test );
+    }
 #endif
 
         /// <summary>
@@ -203,9 +203,9 @@ namespace NUnit.Framework.Internal
             return command;
         }
 
-		#endregion
+    #endregion
 
-		#region Properties
+    #region Properties
 
         /// <summary>
         /// Gets this test's child tests
@@ -216,32 +216,32 @@ namespace NUnit.Framework.Internal
 #else
         public override IList Tests
 #endif
-		{
-			get { return tests; }
-		}
+    {
+      get { return tests; }
+    }
 
         /// <summary>
         /// Gets a count of test cases represented by
         /// or contained under this test.
         /// </summary>
         /// <value></value>
-		public override int TestCaseCount
-		{
-			get
-			{
-				int count = 0;
+    public override int TestCaseCount
+    {
+      get
+      {
+        int count = 0;
 
-				foreach(Test test in Tests)
-				{
-					count += test.TestCaseCount;
-				}
-				return count;
-			}
-		}
+        foreach(Test test in Tests)
+        {
+          count += test.TestCaseCount;
+        }
+        return count;
+      }
+    }
 
         #endregion
 
-		#region Test Overrides
+    #region Test Overrides
 
         /// <summary>
         /// Overridden to return a TestSuiteResult.

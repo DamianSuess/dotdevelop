@@ -4,12 +4,12 @@ using NetFrameworkProject.Logging.LogProviders;
 
 namespace NetFrameworkProject
 {
-	public class MyClass
-	{
-		LibLogException exception;
+  public class MyClass
+  {
+    LibLogException exception;
 
-		public MyClass ()
-		{
-		}
-	}
+    public MyClass ()
+    {
+    }
+  }
 }

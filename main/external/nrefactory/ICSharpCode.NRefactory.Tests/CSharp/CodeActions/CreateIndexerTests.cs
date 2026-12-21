@@ -29,27 +29,27 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateIndexerTests : ContextActionTestBase
-	{
-		public void TestCreateIndexer (string input, string output)
-		{
-			string result = RunContextAction (new CreateIndexerAction (), CreateMethodDeclarationTests.HomogenizeEol (input));
-			bool passed = result == output;
-			if (!passed) {
-				Console.WriteLine ("-----------Expected:");
-				Console.WriteLine (output);
-				Console.WriteLine ("-----------Got:");
-				Console.WriteLine (result);
-			}
-			Assert.AreEqual (CreateMethodDeclarationTests.HomogenizeEol (output), result);
-		}	
-	
+  [TestFixture]
+  public class CreateIndexerTests : ContextActionTestBase
+  {
+    public void TestCreateIndexer (string input, string output)
+    {
+      string result = RunContextAction (new CreateIndexerAction (), CreateMethodDeclarationTests.HomogenizeEol (input));
+      bool passed = result == output;
+      if (!passed) {
+        Console.WriteLine ("-----------Expected:");
+        Console.WriteLine (output);
+        Console.WriteLine ("-----------Got:");
+        Console.WriteLine (result);
+      }
+      Assert.AreEqual (CreateMethodDeclarationTests.HomogenizeEol (output), result);
+    }  
+  
 
-		[Test()]
-		public void TestIndexer ()
-		{
-			TestCreateIndexer (
+    [Test()]
+    public void TestIndexer ()
+    {
+      TestCreateIndexer (
 @"
 class TestClass
 {
@@ -75,11 +75,11 @@ class TestClass
 	}
 }
 ");
-		}
-		[Test()]
-		public void TestInterfaceIndexer ()
-		{
-			TestCreateIndexer (
+    }
+    [Test()]
+    public void TestInterfaceIndexer ()
+    {
+      TestCreateIndexer (
 @"
 interface FooBar
 {
@@ -111,12 +111,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestExternIndexer ()
-		{
-			TestCreateIndexer (
+    [Test()]
+    public void TestExternIndexer ()
+    {
+      TestCreateIndexer (
 @"
 class FooBar
 {
@@ -152,12 +152,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestindexerInFrameworkClass ()
-		{
-			TestWrongContext<CreateIndexerAction> (
+    [Test()]
+    public void TestindexerInFrameworkClass ()
+    {
+      TestWrongContext<CreateIndexerAction> (
 @"class TestClass
 {
 	void TestMethod ()
@@ -166,12 +166,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestEnumCase()
-		{
-			TestWrongContext<CreateIndexerAction>(@"
+    [Test]
+    public void TestEnumCase()
+    {
+      TestWrongContext<CreateIndexerAction>(@"
 enum AEnum { A }
 class Foo
 {
@@ -182,7 +182,7 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

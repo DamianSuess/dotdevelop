@@ -40,7 +40,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
 #if !SILVERLIGHT
     [ Serializable() ] 
 #endif
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     class Regex 
 #if !SILVERLIGHT
     : ISerializable 
@@ -81,9 +81,9 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
         #endif
         public static readonly TimeSpan InfiniteMatchTimeout =
 #if BOOTSTRAP_BASIC
-		new TimeSpan (0, 0, 0, 0, Timeout.Infinite);	
+    new TimeSpan (0, 0, 0, 0, Timeout.Infinite);  
 #else
-		Timeout.InfiniteTimeSpan;
+    Timeout.InfiniteTimeSpan;
 #endif
         #else
         internal static readonly TimeSpan InfiniteMatchTimeout = new TimeSpan(0, 0, 0, 0, Timeout.Infinite);
@@ -754,7 +754,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
             if (input == null)
                 throw new ArgumentNullException(nameof(input));
 
-			return (null == Run(true, -1, input, 0, input.Length, startat, internalMatchTimeout));
+      return (null == Run(true, -1, input, 0, input.Length, startat, internalMatchTimeout));
         }
 
         /*
@@ -766,7 +766,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
         ///             supplied in the pattern parameter.
         ///       </para>
         ///    </devdoc>
-		public static Match Match (string input, String pattern) {
+    public static Match Match (string input, String pattern) {
             return Match(input, pattern, RegexOptions.None, DefaultMatchTimeout);
         }
 
@@ -827,25 +827,25 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
             return Run(false, -1, input, 0, input.Length, startat, internalMatchTimeout);
         }
 
-		/*
+    /*
          * Finds the first match, restricting the search to the specified interval of
          * the char array.
          */
-		/// <devdoc>
-		///    <para>
-		///       Matches a
-		///       regular expression with a string and returns the precise result as a
-		///       RegexMatch object.
-		///    </para>
-		/// </devdoc>
-		public Match Match (string input, int beginning, int length) => Match (input, beginning, length, internalMatchTimeout);
+    /// <devdoc>
+    ///    <para>
+    ///       Matches a
+    ///       regular expression with a string and returns the precise result as a
+    ///       RegexMatch object.
+    ///    </para>
+    /// </devdoc>
+    public Match Match (string input, int beginning, int length) => Match (input, beginning, length, internalMatchTimeout);
 
-		public Match Match (string input, int beginning, int length, TimeSpan matchTimeout)
-		{
-			if (input == null)
-				throw new ArgumentNullException (nameof (input));
-			return Run (false, -1, input, 0, input.Length, UseOptionR () ? beginning + length : beginning, matchTimeout);
-		}
+    public Match Match (string input, int beginning, int length, TimeSpan matchTimeout)
+    {
+      if (input == null)
+        throw new ArgumentNullException (nameof (input));
+      return Run (false, -1, input, 0, input.Length, UseOptionR () ? beginning + length : beginning, matchTimeout);
+    }
 
         /*
          * Static version of simple Matches call
@@ -956,17 +956,17 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
             return new Regex(pattern, options, matchTimeout, true).Replace(input, replacement);
         }
 
-		/*
+    /*
          * Does the replacement
          */
-		/// <devdoc>
-		///    <para>
-		///       Replaces all occurrences of 
-		///          the <paramref name="input "/> with the <paramref name="replacement"/> pattern, starting at the
-		///          first character in the input string, using the previous patten. 
-		///       </para>
-		///    </devdoc>
-		public String Replace(string input, String replacement) {
+    /// <devdoc>
+    ///    <para>
+    ///       Replaces all occurrences of 
+    ///          the <paramref name="input "/> with the <paramref name="replacement"/> pattern, starting at the
+    ///          first character in the input string, using the previous patten. 
+    ///       </para>
+    ///    </devdoc>
+    public String Replace(string input, String replacement) {
 
             if (input == null)
                 throw new ArgumentNullException(nameof(input));
@@ -974,16 +974,16 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
             return Replace(input, replacement, -1, UseOptionR() ? input.Length : 0);
         }
 
-		/*
+    /*
          * Does the replacement
          */
-		/// <devdoc>
-		///    <para>
-		///    Replaces all occurrences of the (previously defined) <paramref name="input "/>with the 
-		///    <paramref name="replacement"/> pattern, starting at the first character in the input string. 
-		/// </para>
-		/// </devdoc>
-		public String Replace(string input, String replacement, int count) {
+    /// <devdoc>
+    ///    <para>
+    ///    Replaces all occurrences of the (previously defined) <paramref name="input "/>with the 
+    ///    <paramref name="replacement"/> pattern, starting at the first character in the input string. 
+    /// </para>
+    /// </devdoc>
+    public String Replace(string input, String replacement, int count) {
 
             if (input == null)
                 throw new ArgumentNullException(nameof(input));
@@ -991,17 +991,17 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
             return Replace(input, replacement, count, UseOptionR() ? input.Length : 0);
         }
 
-		/*
+    /*
          * Does the replacement
          */
-		/// <devdoc>
-		///    <para>
-		///    Replaces all occurrences of the <paramref name="input "/>with the recent 
-		///    <paramref name="replacement"/> pattern, starting at the character position 
-		///    <paramref name="startat"/>
-		/// </para>
-		/// </devdoc>
-		public String Replace(string input, String replacement, int count, int startat) {
+    /// <devdoc>
+    ///    <para>
+    ///    Replaces all occurrences of the <paramref name="input "/>with the recent 
+    ///    <paramref name="replacement"/> pattern, starting at the character position 
+    ///    <paramref name="startat"/>
+    /// </para>
+    /// </devdoc>
+    public String Replace(string input, String replacement, int count, int startat) {
 
             if (input == null)
                 throw new ArgumentNullException(nameof(input));
@@ -1209,15 +1209,15 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
         /*
          * Internal worker called by all the public APIs
          */
-		internal Match Run(bool quick, int prevlen, string input, int beginning, int length, int startat, TimeSpan matchTimeout) {
+    internal Match Run(bool quick, int prevlen, string input, int beginning, int length, int startat, TimeSpan matchTimeout) {
             Match match;
             RegexRunner runner = null;
 
             if (startat < 0 || startat > input.Length)
-				throw new ArgumentOutOfRangeException("start");
+        throw new ArgumentOutOfRangeException("start");
 
             if (length < 0 || length > input.Length)
-				throw new ArgumentOutOfRangeException("length");
+        throw new ArgumentOutOfRangeException("length");
 
             // There may be a cached runner; grab ownership of it if we can.
 
@@ -1303,7 +1303,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
         /// <devdoc>
         /// </devdoc>
         protected bool UseOptionC() {
-			return false;
+      return false;
         }
 #endif
 
@@ -1347,16 +1347,16 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
 #if !SILVERLIGHT
     [ Serializable() ] 
 #endif
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     delegate String MatchEvaluator(Match match);
 
 
     /*
      * Used to cache byte codes or compiled factories
      */
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class CachedCodeEntry
-	{
+  {
         internal string _key;
         internal RegexCode _code;
 #if SILVERLIGHT
@@ -1402,9 +1402,9 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
     /*
      * Used to cache one exclusive runner reference
      */
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class ExclusiveReference
-	{
+  {
         RegexRunner _ref;
         Object _obj;
         int _locked;
@@ -1486,9 +1486,9 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
     /*
      * Used to cache a weak reference in a threadsafe way
      */
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class SharedReference
-	{
+  {
         WeakReference _ref = new WeakReference(null);
         int _locked;
 

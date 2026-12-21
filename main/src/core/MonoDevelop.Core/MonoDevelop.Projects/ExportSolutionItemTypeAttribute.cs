@@ -31,32 +31,32 @@ using MonoDevelop.Core.ProgressMonitoring;
 
 namespace MonoDevelop.Projects
 {
-	public class ExportSolutionItemTypeAttribute: CustomExtensionAttribute
-	{
-		[NodeAttribute ("guid", Required=true)]
-		public string Guid { get; set; }
+  public class ExportSolutionItemTypeAttribute: CustomExtensionAttribute
+  {
+    [NodeAttribute ("guid", Required=true)]
+    public string Guid { get; set; }
 
-		[NodeAttribute ("extension")]
-		public string Extension { get; set; }
+    [NodeAttribute ("extension")]
+    public string Extension { get; set; }
 
-		[NodeAttribute ("import")]
-		public string Import { get; set; }
+    [NodeAttribute ("import")]
+    public string Import { get; set; }
 
-		[NodeAttribute ("alias")]
-		public string Alias { get; set; }
+    [NodeAttribute ("alias")]
+    public string Alias { get; set; }
 
-		public string TypeName {
-			get { return ((TypeExtensionNode)ExtensionNode).TypeName; }
-		}
+    public string TypeName {
+      get { return ((TypeExtensionNode)ExtensionNode).TypeName; }
+    }
 
-		protected ExportSolutionItemTypeAttribute ()
-		{
-		}
+    protected ExportSolutionItemTypeAttribute ()
+    {
+    }
 
-		public ExportSolutionItemTypeAttribute ([NodeAttribute ("guid")] string guid)
-		{
-			Guid = guid;
-		}
-	}
+    public ExportSolutionItemTypeAttribute ([NodeAttribute ("guid")] string guid)
+    {
+      Guid = guid;
+    }
+  }
 }
 

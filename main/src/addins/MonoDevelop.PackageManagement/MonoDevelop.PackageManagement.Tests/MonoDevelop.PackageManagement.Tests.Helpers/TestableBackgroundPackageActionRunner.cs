@@ -31,79 +31,79 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableBackgroundPackageActionRunner : BackgroundPackageActionRunner
-	{
-		public Queue<Action> BackgroundActionsQueued = new Queue<Action> ();
+  class TestableBackgroundPackageActionRunner : BackgroundPackageActionRunner
+  {
+    public Queue<Action> BackgroundActionsQueued = new Queue<Action> ();
 
-		public TestableBackgroundPackageActionRunner (
-			IPackageManagementProgressMonitorFactory progressMonitorFactory,
-			IPackageManagementEvents packageManagementEvents,
-			PackageManagementInstrumentationService instrumentationService)
-			: base (
-				progressMonitorFactory,
-				packageManagementEvents,
-				instrumentationService)
-		{
-			Init ();
-		}
+    public TestableBackgroundPackageActionRunner (
+      IPackageManagementProgressMonitorFactory progressMonitorFactory,
+      IPackageManagementEvents packageManagementEvents,
+      PackageManagementInstrumentationService instrumentationService)
+      : base (
+        progressMonitorFactory,
+        packageManagementEvents,
+        instrumentationService)
+    {
+      Init ();
+    }
 
-		void Init ()
-		{
-			CreateEventMonitorAction = (monitor, packageManagementEvents, completionSource) => {
-				EventsMonitor = new TestablePackageManagementEventsMonitor (monitor, packageManagementEvents, completionSource);
-				return EventsMonitor;
-			};
-		}
+    void Init ()
+    {
+      CreateEventMonitorAction = (monitor, packageManagementEvents, completionSource) => {
+        EventsMonitor = new TestablePackageManagementEventsMonitor (monitor, packageManagementEvents, completionSource);
+        return EventsMonitor;
+      };
+    }
 
-		public void ExecuteSingleBackgroundDispatch ()
-		{
-			var action = BackgroundActionsQueued.Dequeue ();
-			action.Invoke ();
-		}
+    public void ExecuteSingleBackgroundDispatch ()
+    {
+      var action = BackgroundActionsQueued.Dequeue ();
+      action.Invoke ();
+    }
 
-		public void ExecuteBackgroundDispatch ()
-		{
-			while (BackgroundActionsQueued.Count > 0) {
-				ExecuteSingleBackgroundDispatch ();
-			}
-		}
+    public void ExecuteBackgroundDispatch ()
+    {
+      while (BackgroundActionsQueued.Count > 0) {
+        ExecuteSingleBackgroundDispatch ();
+      }
+    }
 
-		protected override void BackgroundDispatch (Action action)
-		{
-			BackgroundActionsQueued.Enqueue (action);
-		}
+    protected override void BackgroundDispatch (Action action)
+    {
+      BackgroundActionsQueued.Enqueue (action);
+    }
 
-		protected override void GuiDispatch (Action action)
-		{
-			action ();
-		}
+    protected override void GuiDispatch (Action action)
+    {
+      action ();
+    }
 
-		protected override void ClearDispatcher ()
-		{
-			BackgroundActionsQueued.Clear ();
-		}
+    protected override void ClearDispatcher ()
+    {
+      BackgroundActionsQueued.Clear ();
+    }
 
-		public bool DispatcherIsDispatchingReturns;
+    public bool DispatcherIsDispatchingReturns;
 
-		protected override bool DispatcherIsDispatching ()
-		{
-			return DispatcherIsDispatchingReturns;
-		}
+    protected override bool DispatcherIsDispatching ()
+    {
+      return DispatcherIsDispatchingReturns;
+    }
 
-		public Func<ProgressMonitor,
-			IPackageManagementEvents,
-			TaskCompletionSource<bool>,
-			PackageManagementEventsMonitor> CreateEventMonitorAction;
+    public Func<ProgressMonitor,
+      IPackageManagementEvents,
+      TaskCompletionSource<bool>,
+      PackageManagementEventsMonitor> CreateEventMonitorAction;
 
-		protected override PackageManagementEventsMonitor CreateEventMonitor (
-			ProgressMonitor monitor,
-			IPackageManagementEvents packageManagementEvents,
-			TaskCompletionSource<bool> taskCompletionSource)
-		{
-			return CreateEventMonitorAction (monitor, packageManagementEvents, taskCompletionSource);
-		}
+    protected override PackageManagementEventsMonitor CreateEventMonitor (
+      ProgressMonitor monitor,
+      IPackageManagementEvents packageManagementEvents,
+      TaskCompletionSource<bool> taskCompletionSource)
+    {
+      return CreateEventMonitorAction (monitor, packageManagementEvents, taskCompletionSource);
+    }
 
-		public TestablePackageManagementEventsMonitor EventsMonitor;
-	}
+    public TestablePackageManagementEventsMonitor EventsMonitor;
+  }
 }
 

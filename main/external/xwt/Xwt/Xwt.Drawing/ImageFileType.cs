@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt.Drawing
 {
-	public enum ImageFileType
-	{
-		Jpeg,
-		Png,
-		Bmp
-	}
+  public enum ImageFileType
+  {
+    Jpeg,
+    Png,
+    Bmp
+  }
 }
 

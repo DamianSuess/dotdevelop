@@ -30,12 +30,12 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	public interface IProcessHost
-	{
-		void LoadAddins (string[] addinIds);
-		IDisposable CreateInstance (Type type);
-		IDisposable CreateInstance (string fullTypeName);
-		IDisposable CreateInstance (string assemblyPath, string typeName);
-		void DisposeObject (IDisposable obj);
-	}
+  public interface IProcessHost
+  {
+    void LoadAddins (string[] addinIds);
+    IDisposable CreateInstance (Type type);
+    IDisposable CreateInstance (string fullTypeName);
+    IDisposable CreateInstance (string assemblyPath, string typeName);
+    void DisposeObject (IDisposable obj);
+  }
 }

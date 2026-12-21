@@ -29,28 +29,28 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Projects
 {
-	class DummyNewProjectDialogBackend : INewProjectDialogBackend
-	{
-		public bool CanMoveToNextPage { get; set; }
+  class DummyNewProjectDialogBackend : INewProjectDialogBackend
+  {
+    public bool CanMoveToNextPage { get; set; }
 
-		public void CloseDialog ()
-		{
-		}
+    public void CloseDialog ()
+    {
+    }
 
-		public void RegisterController (INewProjectDialogController controller)
-		{
-		}
+    public void RegisterController (INewProjectDialogController controller)
+    {
+    }
 
-		public Action OnShowDialogCalled = () => { };
+    public Action OnShowDialogCalled = () => { };
 
-		public void ShowDialog ()
-		{
-			OnShowDialogCalled ();
-		}
+    public void ShowDialog ()
+    {
+      OnShowDialogCalled ();
+    }
 
-		public Task MoveToNextPage ()
-		{
-			return Task.Delay (0);
-		}
-	}
+    public Task MoveToNextPage ()
+    {
+      return Task.Delay (0);
+    }
+  }
 }

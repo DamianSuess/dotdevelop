@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class HPanedTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new HPaned ();
-		}
-	}
+  public class HPanedTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new HPaned ();
+    }
+  }
 }
 

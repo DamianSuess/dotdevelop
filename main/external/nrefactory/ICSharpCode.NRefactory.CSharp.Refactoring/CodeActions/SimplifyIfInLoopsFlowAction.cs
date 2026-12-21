@@ -27,58 +27,58 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Simplify if flow in loops", Description = "Inverts if and reduces branching ")]
-	public class SimplifyIfInLoopsFlowAction : CodeActionProvider
-	{
-		readonly InsertParenthesesVisitor _insertParenthesesVisitor = new InsertParenthesesVisitor();
+  [ContextAction("Simplify if flow in loops", Description = "Inverts if and reduces branching ")]
+  public class SimplifyIfInLoopsFlowAction : CodeActionProvider
+  {
+    readonly InsertParenthesesVisitor _insertParenthesesVisitor = new InsertParenthesesVisitor();
 
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var ifStatement = GetIfElseStatement(context);
-			if (ifStatement == null)
-				yield break;
-			yield return new CodeAction(context.TranslateString("Simplify if in loops"), script => {
-				GenerateNewScript(script, ifStatement);
-			}, ifStatement);
-		}
-		
-		void GenerateNewScript(Script script, IfElseStatement ifStatement)
-		{
-			var mergedIfStatement = new IfElseStatement {
-				Condition = CSharpUtil.InvertCondition(ifStatement.Condition),
-				TrueStatement = new ContinueStatement()
-			};
-			mergedIfStatement.Condition.AcceptVisitor(_insertParenthesesVisitor);
-			
-			script.Replace(ifStatement, mergedIfStatement);
-			
-			SimplifyIfFlowAction.InsertBody(script, ifStatement);
-		}
-		
-		static IfElseStatement GetIfElseStatement(RefactoringContext context)
-		{
-			var result = context.GetNode<IfElseStatement>();
-			if (result == null)
-				return null;
-			if (!(result.IfToken.Contains(context.Location)
-				&& !result.TrueStatement.IsNull
-				&& result.FalseStatement.IsNull))
-				return null;
-			if (!(result.Parent is BlockStatement))
-				return null;
-			var condition = (result.Parent.Parent is WhileStatement) 
-				|| (result.Parent.Parent is ForeachStatement) 
-				|| (result.Parent.Parent is ForStatement);
-			if (!condition)
-				return null;
-			
-			var nextSibling = result.GetNextSibling(n => n is Statement);
-			if (nextSibling == null)
-				return result;
-			nextSibling = nextSibling.GetNextSibling (n => n is Statement);
-			if (nextSibling != null)
-				return null;
-			return result;
-		}
-	}
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var ifStatement = GetIfElseStatement(context);
+      if (ifStatement == null)
+        yield break;
+      yield return new CodeAction(context.TranslateString("Simplify if in loops"), script => {
+        GenerateNewScript(script, ifStatement);
+      }, ifStatement);
+    }
+    
+    void GenerateNewScript(Script script, IfElseStatement ifStatement)
+    {
+      var mergedIfStatement = new IfElseStatement {
+        Condition = CSharpUtil.InvertCondition(ifStatement.Condition),
+        TrueStatement = new ContinueStatement()
+      };
+      mergedIfStatement.Condition.AcceptVisitor(_insertParenthesesVisitor);
+      
+      script.Replace(ifStatement, mergedIfStatement);
+      
+      SimplifyIfFlowAction.InsertBody(script, ifStatement);
+    }
+    
+    static IfElseStatement GetIfElseStatement(RefactoringContext context)
+    {
+      var result = context.GetNode<IfElseStatement>();
+      if (result == null)
+        return null;
+      if (!(result.IfToken.Contains(context.Location)
+        && !result.TrueStatement.IsNull
+        && result.FalseStatement.IsNull))
+        return null;
+      if (!(result.Parent is BlockStatement))
+        return null;
+      var condition = (result.Parent.Parent is WhileStatement) 
+        || (result.Parent.Parent is ForeachStatement) 
+        || (result.Parent.Parent is ForStatement);
+      if (!condition)
+        return null;
+      
+      var nextSibling = result.GetNextSibling(n => n is Statement);
+      if (nextSibling == null)
+        return result;
+      nextSibling = nextSibling.GetNextSibling (n => n is Statement);
+      if (nextSibling != null)
+        return null;
+      return result;
+    }
+  }
 }

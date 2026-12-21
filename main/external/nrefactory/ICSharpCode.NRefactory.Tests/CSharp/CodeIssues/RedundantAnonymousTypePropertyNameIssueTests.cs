@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantAnonymousTypePropertyNameIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<RedundantAnonymousTypePropertyNameIssue>(@"
+  [TestFixture]
+  public class RedundantAnonymousTypePropertyNameIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<RedundantAnonymousTypePropertyNameIssue>(@"
 class FooBar
 {
 	public int Foo;
@@ -59,12 +59,12 @@ class TestClass
 		var n = new { f.Foo, b = 12 };
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantAnonymousTypePropertyNameIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantAnonymousTypePropertyNameIssue>(@"
 class FooBar
 {
 	public int Foo;
@@ -78,9 +78,9 @@ class TestClass
 		var n = new { Foo = f.Foo, b = 12 };
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }
 

@@ -33,101 +33,101 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.DotNetCore.Templating
 {
-	class DotNetCoreProjectTemplateWizardPage : WizardPage
-	{
-		readonly DotNetCoreProjectTemplateWizard wizard;
-		GtkDotNetCoreProjectTemplateWizardPageWidget view;
-		List<TargetFramework> targetFrameworks;
-		IEnumerable<string> parameters;
+  class DotNetCoreProjectTemplateWizardPage : WizardPage
+  {
+    readonly DotNetCoreProjectTemplateWizard wizard;
+    GtkDotNetCoreProjectTemplateWizardPageWidget view;
+    List<TargetFramework> targetFrameworks;
+    IEnumerable<string> parameters;
 
-		public DotNetCoreProjectTemplateWizardPage (
-			DotNetCoreProjectTemplateWizard wizard,
-			List<TargetFramework> targetFrameworks,
-			IReadOnlyList<AuthenticationParameter> supportedAuthentications)
-		{
-			this.wizard = wizard;
-			this.targetFrameworks = targetFrameworks;
-			parameters = CreateTargetFrameworksParameters ();
+    public DotNetCoreProjectTemplateWizardPage (
+      DotNetCoreProjectTemplateWizard wizard,
+      List<TargetFramework> targetFrameworks,
+      IReadOnlyList<AuthenticationParameter> supportedAuthentications)
+    {
+      this.wizard = wizard;
+      this.targetFrameworks = targetFrameworks;
+      parameters = CreateTargetFrameworksParameters ();
 
-			SupportedAuthentications = supportedAuthentications;
+      SupportedAuthentications = supportedAuthentications;
 
-			if (targetFrameworks.Any ())
-				SelectedTargetFrameworkIndex = 0;
-			else
-				CanMoveToNextPage = false;
-		}
+      if (targetFrameworks.Any ())
+        SelectedTargetFrameworkIndex = 0;
+      else
+        CanMoveToNextPage = false;
+    }
 
-		IEnumerable<string> CreateTargetFrameworksParameters ()
-		{
-			for (var i = 0; i < targetFrameworks.Count; i++) {
-				var parameter = targetFrameworks [i].GetParameterName ();
-				if (!string.IsNullOrEmpty (parameter))
-					yield return parameter;
-			}
-		}
+    IEnumerable<string> CreateTargetFrameworksParameters ()
+    {
+      for (var i = 0; i < targetFrameworks.Count; i++) {
+        var parameter = targetFrameworks [i].GetParameterName ();
+        if (!string.IsNullOrEmpty (parameter))
+          yield return parameter;
+      }
+    }
 
-		public override string Title {
-			get {
-				string templateName = wizard.Parameters ["TemplateName"];
-				return GettextCatalog.GetString ("Configure your new {0}", templateName);
-			}
-		}
+    public override string Title {
+      get {
+        string templateName = wizard.Parameters ["TemplateName"];
+        return GettextCatalog.GetString ("Configure your new {0}", templateName);
+      }
+    }
 
-		protected override object CreateNativeWidget<T> ()
-		{
-			if (view == null)
-				view = new GtkDotNetCoreProjectTemplateWizardPageWidget (this);
+    protected override object CreateNativeWidget<T> ()
+    {
+      if (view == null)
+        view = new GtkDotNetCoreProjectTemplateWizardPageWidget (this);
 
-			return view;
-		}
+      return view;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (view != null) {
-				view.Dispose ();
-				view = null;
-			}
-		}
+    protected override void Dispose (bool disposing)
+    {
+      if (view != null) {
+        view.Dispose ();
+        view = null;
+      }
+    }
 
-		public bool ShowMultiplatformLibraryImage { get; private set; }
+    public bool ShowMultiplatformLibraryImage { get; private set; }
 
-		public IList<TargetFramework> TargetFrameworks => targetFrameworks;
+    public IList<TargetFramework> TargetFrameworks => targetFrameworks;
 
-		int selectedTargetFrameworkIndex;
+    int selectedTargetFrameworkIndex;
 
-		public int SelectedTargetFrameworkIndex {
-			get { return selectedTargetFrameworkIndex; }
-			set {
-				selectedTargetFrameworkIndex = value;
-				UpdateTargetFrameworkParameters ();
-			}
-		}
-			
-		void UpdateTargetFrameworkParameters ()
-		{
-			var framework = targetFrameworks [selectedTargetFrameworkIndex];
+    public int SelectedTargetFrameworkIndex {
+      get { return selectedTargetFrameworkIndex; }
+      set {
+        selectedTargetFrameworkIndex = value;
+        UpdateTargetFrameworkParameters ();
+      }
+    }
+      
+    void UpdateTargetFrameworkParameters ()
+    {
+      var framework = targetFrameworks [selectedTargetFrameworkIndex];
 
-			wizard.Parameters ["Framework"] = framework.Id.ShortName;
+      wizard.Parameters ["Framework"] = framework.Id.ShortName;
 
-			foreach (var param in parameters) {
-				wizard.Parameters [param] = "false";
-			}
+      foreach (var param in parameters) {
+        wizard.Parameters [param] = "false";
+      }
 
-			var parameter = framework.GetParameterName ();
-			if (!string.IsNullOrEmpty (parameter))
-				wizard.Parameters [parameter] = "true";
-		}
+      var parameter = framework.GetParameterName ();
+      if (!string.IsNullOrEmpty (parameter))
+        wizard.Parameters [parameter] = "true";
+    }
 
-		public IReadOnlyList<AuthenticationParameter> SupportedAuthentications { get; }
+    public IReadOnlyList<AuthenticationParameter> SupportedAuthentications { get; }
 
-		int selectedAuthenticationIndex;
+    int selectedAuthenticationIndex;
 
-		public int SelectedAuthenticationIndex {
-			get { return selectedAuthenticationIndex; }
-			set {
-				selectedAuthenticationIndex = value;
-				wizard.Parameters [AuthenticationParameter.ParameterName] = SupportedAuthentications [selectedAuthenticationIndex].Name;
-			}
-		}
-	}
+    public int SelectedAuthenticationIndex {
+      get { return selectedAuthenticationIndex; }
+      set {
+        selectedAuthenticationIndex = value;
+        wizard.Parameters [AuthenticationParameter.ParameterName] = SupportedAuthentications [selectedAuthenticationIndex].Name;
+      }
+    }
+  }
 }

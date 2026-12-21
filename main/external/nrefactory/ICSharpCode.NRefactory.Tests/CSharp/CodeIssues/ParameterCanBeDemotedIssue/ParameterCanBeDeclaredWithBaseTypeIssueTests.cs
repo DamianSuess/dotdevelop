@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ParameterCanBeDeclaredWithBaseTypeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void BasicTest()
-		{
-			var input = @"
+  [TestFixture]
+  public class ParameterCanBeDeclaredWithBaseTypeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void BasicTest()
+    {
+      var input = @"
 class A
 {
 	public virtual void Foo() {}
@@ -52,13 +52,13 @@ class C
 		b.Foo();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues [0];
-			Assert.AreEqual(1, issue.Actions.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues [0];
+      Assert.AreEqual(1, issue.Actions.Count);
 
-			CheckFix(context, issues [0], @"
+      CheckFix(context, issues [0], @"
 class A
 {
 	public virtual void Foo() {}
@@ -74,27 +74,27 @@ class C
 		b.Foo();
 	}
 }");
-		}
-		
-		[Test]
-		public void IgnoresUnusedParameters()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void IgnoresUnusedParameters()
+    {
+      var input = @"
 class A
 {
 	void F(A a1)
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresDirectionalParameters()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresDirectionalParameters()
+    {
+      var input = @"
 interface IA
 {
 }
@@ -105,15 +105,15 @@ class A : IA
 		object.Equals(a1, null);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void IgnoresOverrides()
-		{
-			var input = @"
+    [Test]
+    public void IgnoresOverrides()
+    {
+      var input = @"
 interface IA
 {
 	void Foo();
@@ -137,15 +137,15 @@ class TestClass : TestBase
 		b.Foo();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresOverridables()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresOverridables()
+    {
+      var input = @"
 interface IA
 {
 	void Foo();
@@ -162,15 +162,15 @@ class TestClass
 		b.Foo();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void HandlesNeededProperties()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void HandlesNeededProperties()
+    {
+      var input = @"
 interface IA
 {
 	void Foo(string s);
@@ -187,15 +187,15 @@ class TestClass
 		b.Foo(b.Property);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void InterfaceTest()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void InterfaceTest()
+    {
+      var input = @"
 interface IA
 {
 	void Foo();
@@ -212,13 +212,13 @@ class C
 		b.Foo();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues [0];
-			Assert.AreEqual(1, issue.Actions.Count);
-			
-			CheckFix(context, issues [0], @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues [0];
+      Assert.AreEqual(1, issue.Actions.Count);
+      
+      CheckFix(context, issues [0], @"
 interface IA
 {
 	void Foo();
@@ -235,12 +235,12 @@ class C
 		b.Foo();
 	}
 }");
-		}
-		
-		[Test]
-		public void RespectsExpectedTypeInIfStatement()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void RespectsExpectedTypeInIfStatement()
+    {
+      var input = @"
 class C
 {
 	void F (bool b, bool c)
@@ -249,15 +249,15 @@ class C
 			return;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void MultipleInterfaceTest()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void MultipleInterfaceTest()
+    {
+      var input = @"
 interface IA1
 {
 	void Foo();
@@ -280,13 +280,13 @@ class Test
 		c.Bar();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues [0];
-			Assert.AreEqual(1, issue.Actions.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues [0];
+      Assert.AreEqual(1, issue.Actions.Count);
 
-			CheckFix(context, issues [0], @"
+      CheckFix(context, issues [0], @"
 interface IA1
 {
 	void Foo();
@@ -309,9 +309,9 @@ class Test
 		c.Bar();
 	}
 }");
-		}
+    }
 
-		string baseInput = @"
+    string baseInput = @"
 interface IA
 {
 	void Foo();
@@ -335,12 +335,12 @@ class E : D, IC
 	public void Baz() {}
 	void IC.Foo() {}
 }";
-		
-		[Ignore]
-		[Test]
-		public void FindsTopInterface()
-		{
-			var input = baseInput + @"
+    
+    [Ignore]
+    [Test]
+    public void FindsTopInterface()
+    {
+      var input = baseInput + @"
 class Test
 {
 	void F(E e)
@@ -348,13 +348,13 @@ class Test
 		e.Foo();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues [0];
-			Assert.AreEqual(4, issue.Actions.Count);
-			
-			CheckFix(context, issues [0], baseInput + @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues [0];
+      Assert.AreEqual(4, issue.Actions.Count);
+      
+      CheckFix(context, issues [0], baseInput + @"
 class Test
 {
 	void F(IA e)
@@ -362,12 +362,12 @@ class Test
 		e.Foo();
 	}
 }");
-		}
-		
-		[Test]
-		public void DoesNotChangeOverload()
-		{
-			var input = baseInput + @"
+    }
+    
+    [Test]
+    public void DoesNotChangeOverload()
+    {
+      var input = baseInput + @"
 class Test
 {
 	void F(IB b)
@@ -383,15 +383,15 @@ class Test
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void AssignmentToExplicitlyTypedVariable()
-		{
-			var input = baseInput + @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void AssignmentToExplicitlyTypedVariable()
+    {
+      var input = baseInput + @"
 class Test
 {
 	void F(IB b)
@@ -401,15 +401,15 @@ class Test
 		object.Equals(b, b2);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void GenericMethod()
-		{
-			var input = baseInput + @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void GenericMethod()
+    {
+      var input = baseInput + @"
 class Test
 {
 	void F(IB b)
@@ -421,15 +421,15 @@ class Test
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void VariableDeclarationWithTypeInference()
-		{
-			var input = baseInput + @"
+    [Test]
+    public void VariableDeclarationWithTypeInference()
+    {
+      var input = baseInput + @"
 class Test
 {
 	void Foo (IB b)
@@ -442,15 +442,15 @@ class Test
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void RespectsOutgoingCallsTypeRestrictions()
-		{
-			var input = baseInput + @"
+    [Test]
+    public void RespectsOutgoingCallsTypeRestrictions()
+    {
+      var input = baseInput + @"
 class Test
 {
 	void F(E e)
@@ -463,13 +463,13 @@ class Test
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues [0];
-			Assert.AreEqual(1, issue.Actions.Count);
-			
-			CheckFix(context, issues [0], baseInput + @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues [0];
+      Assert.AreEqual(1, issue.Actions.Count);
+      
+      CheckFix(context, issues [0], baseInput + @"
 class Test
 {
 	void F(D e)
@@ -482,12 +482,12 @@ class Test
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void AccountsForNonInvocationMethodGroupUsageInMethodCall()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void AccountsForNonInvocationMethodGroupUsageInMethodCall()
+    {
+      var input = @"
 delegate void FooDelegate (string s);
 interface IBase
 {
@@ -509,15 +509,15 @@ class TestClass
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void AccountsForNonInvocationMethodGroupUsageInVariableDeclaration()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void AccountsForNonInvocationMethodGroupUsageInVariableDeclaration()
+    {
+      var input = @"
 delegate void FooDelegate (string s);
 interface IBase
 {
@@ -535,15 +535,15 @@ class TestClass
 		FooDelegate d = derived.Foo;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void AccountsForNonInvocationMethodGroupUsageInAssignmentExpression()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void AccountsForNonInvocationMethodGroupUsageInAssignmentExpression()
+    {
+      var input = @"
 delegate void FooDelegate (string s);
 interface IBase
 {
@@ -562,16 +562,16 @@ class TestClass
 		d = derived.Foo;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Ignore]
-		[Test]
-		public void AccountsForIndexers()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Ignore]
+    [Test]
+    public void AccountsForIndexers()
+    {
+      var input = @"
 class TestClass
 {
 	void Write(string[] s)
@@ -580,14 +580,14 @@ class TestClass
 		var element = s[1];
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues[0];
-			// Suggested types: IList<T> and IReadOnlyList<T>
-			Assert.AreEqual(2, issue.Actions.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues[0];
+      // Suggested types: IList<T> and IReadOnlyList<T>
+      Assert.AreEqual(2, issue.Actions.Count);
 
-			CheckFix(context, issues [0], @"
+      CheckFix(context, issues [0], @"
 class TestClass
 {
 	void Write(System.Collections.Generic.IList<string> s)
@@ -596,12 +596,12 @@ class TestClass
 		var element = s[1];
 	}
 }");
-		}
-		
-		[Test]
-		public void AccountsForArrays()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void AccountsForArrays()
+    {
+      var input = @"
 class TestClass
 {
 	void Write(string[] s)
@@ -614,15 +614,15 @@ class TestClass
 	{
 	} 
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void LimitsParamsParametersToArrays()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void LimitsParamsParametersToArrays()
+    {
+      var input = @"
 class TestClass
 {
 	void Write(params string[] s)
@@ -630,15 +630,15 @@ class TestClass
 		System.Console.WriteLine (s);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void DoesNotSuggestProgramEntryPointChanges()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void DoesNotSuggestProgramEntryPointChanges()
+    {
+      var input = @"
 class TestClass
 {
 	public static void Main (string[] args)
@@ -647,15 +647,15 @@ class TestClass
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresImplicitInterfaceImplementations()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresImplicitInterfaceImplementations()
+    {
+      var input = @"
 interface IHasFoo
 {
 	void Foo (string s);
@@ -667,15 +667,15 @@ class TestClass : IHasFoo
 		object o = s;
 	} 
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void IgnoresEnumParameters()
-		{
-			var input = @"
+    [Test]
+    public void IgnoresEnumParameters()
+    {
+      var input = @"
 enum ApplicableValues
 {
 	None,
@@ -688,15 +688,15 @@ class TestClass
 		object o = av;
 	} 
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void CallToOverriddenMember()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void CallToOverriddenMember()
+    {
+      var input = @"
 class TestBase
 {
 	public virtual void Foo()
@@ -714,13 +714,13 @@ class Test : TestBase
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues[0];
-			Assert.AreEqual(1, issue.Actions.Count);
-			
-			CheckFix(context, issue, @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues[0];
+      Assert.AreEqual(1, issue.Actions.Count);
+      
+      CheckFix(context, issue, @"
 class TestBase
 {
 	public virtual void Foo()
@@ -738,12 +738,12 @@ class Test : TestBase
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void CallToShadowingMember()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void CallToShadowingMember()
+    {
+      var input = @"
 class TestBase
 {
 	public virtual void Foo()
@@ -761,15 +761,15 @@ class Test : TestBase
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void CallToShadowingMember2()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void CallToShadowingMember2()
+    {
+      var input = @"
 class TestBaseBase
 {
 	public virtual void Foo()
@@ -793,13 +793,13 @@ class Test : TestBase
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues[0];
-			Assert.AreEqual(1, issue.Actions.Count);
-			
-			CheckFix(context, issue, @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues[0];
+      Assert.AreEqual(1, issue.Actions.Count);
+      
+      CheckFix(context, issue, @"
 class TestBaseBase
 {
 	public virtual void Foo()
@@ -823,12 +823,12 @@ class Test : TestBase
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void CallToShadowingMemberWithBaseInterface()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void CallToShadowingMemberWithBaseInterface()
+    {
+      var input = @"
 interface IFoo
 {
 	void Foo();
@@ -856,13 +856,13 @@ class Test : TestBase
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues[0];
-			Assert.AreEqual(1, issue.Actions.Count);
-			
-			CheckFix(context, issue, @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(false), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues[0];
+      Assert.AreEqual(1, issue.Actions.Count);
+      
+      CheckFix(context, issue, @"
 interface IFoo
 {
 	void Foo();
@@ -890,15 +890,15 @@ class Test : TestBase
 	{
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 9617 - Incorrect "parameter can be demoted to base class" warning for arrays
-		/// </summary>
-		[Test]
-		public void TestBug9617()
-		{
-			Test<ParameterCanBeDeclaredWithBaseTypeIssue>(@"class Test
+    /// <summary>
+    /// Bug 9617 - Incorrect "parameter can be demoted to base class" warning for arrays
+    /// </summary>
+    [Test]
+    public void TestBug9617()
+    {
+      Test<ParameterCanBeDeclaredWithBaseTypeIssue>(@"class Test
 {
 	object Foo (object[] arr)
 	{
@@ -911,12 +911,12 @@ class Test : TestBase
 	    return arr [0];
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBug9617Case2()
-		{
-			Test<ParameterCanBeDeclaredWithBaseTypeIssue>(@"class Test
+    [Test]
+    public void TestBug9617Case2()
+    {
+      Test<ParameterCanBeDeclaredWithBaseTypeIssue>(@"class Test
 {
 	int Foo (int[] arr)
 	{
@@ -929,12 +929,12 @@ class Test : TestBase
 	    return arr [0];
 	}
 }");
-		}
-		
-		[Test]
-		public void DoNotDemoteStringComparisonToReferenceComparison_WithinLambda()
-		{
-			Test<ParameterCanBeDeclaredWithBaseTypeIssue>(@"using System; using System.Linq; using System.Collections.Generic;
+    }
+    
+    [Test]
+    public void DoNotDemoteStringComparisonToReferenceComparison_WithinLambda()
+    {
+      Test<ParameterCanBeDeclaredWithBaseTypeIssue>(@"using System; using System.Linq; using System.Collections.Generic;
 class Test
 {
 	IEnumerable<User> users;
@@ -947,12 +947,12 @@ class User {
 	public string Name;
 }
 ", 0);
-		}
+    }
 
-		[Test]
-		public void TestMicrosoftSuppressMessage()
-		{
-			var input = @"
+    [Test]
+    public void TestMicrosoftSuppressMessage()
+    {
+      var input = @"
 class A
 {
 	public virtual void Foo() {}
@@ -969,15 +969,15 @@ class C
 		b.Foo();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestDisableAll()
-		{
-			var input = @"// ReSharper disable All
+    [Test]
+    public void TestDisableAll()
+    {
+      var input = @"// ReSharper disable All
 
 class A
 {
@@ -994,19 +994,19 @@ class C
 		b.Foo();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
 
-		/// <summary>
-		/// Bug 14099 - Do not suggest demoting Exception to _Exception
-		/// </summary>
-		[Test]
-		public void TestBug14099()
-		{
-			var input = @"
+    /// <summary>
+    /// Bug 14099 - Do not suggest demoting Exception to _Exception
+    /// </summary>
+    [Test]
+    public void TestBug14099()
+    {
+      var input = @"
 using System;
 
 public class Test
@@ -1017,16 +1017,16 @@ public class Test
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeDeclaredWithBaseTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
 
-		[Test]
-		public void TestPreferGenerics()
-		{
-			TestWrongContext<ParameterCanBeDeclaredWithBaseTypeIssue>(@"using System.Collections.Generic;
+    [Test]
+    public void TestPreferGenerics()
+    {
+      TestWrongContext<ParameterCanBeDeclaredWithBaseTypeIssue>(@"using System.Collections.Generic;
 
 class Test
 {
@@ -1035,9 +1035,9 @@ class Test
 		return arr.Count;
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }
 

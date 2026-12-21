@@ -29,34 +29,34 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	[BackendType (typeof(ICheckBoxMenuItemBackend))]
-	public class CheckBoxMenuItem: MenuItem
-	{
-		public CheckBoxMenuItem ()
-		{
-		}
-		
-		public CheckBoxMenuItem (Command command): base (command)
-		{
-			VerifyConstructorCall (this);
-			LoadCommandProperties (command);
-		}
-		
-		public CheckBoxMenuItem (string label)
-		{
-			VerifyConstructorCall (this);
-			Label = label;
-		}
-		
-		ICheckBoxMenuItemBackend Backend {
-			get { return (ICheckBoxMenuItemBackend) this.BackendHost.Backend; }
-		}
-		
-		[DefaultValue (true)]
-		public bool Checked {
-			get { return Backend.Checked; }
-			set { Backend.Checked = value; }
-		}
-	}
+  [BackendType (typeof(ICheckBoxMenuItemBackend))]
+  public class CheckBoxMenuItem: MenuItem
+  {
+    public CheckBoxMenuItem ()
+    {
+    }
+    
+    public CheckBoxMenuItem (Command command): base (command)
+    {
+      VerifyConstructorCall (this);
+      LoadCommandProperties (command);
+    }
+    
+    public CheckBoxMenuItem (string label)
+    {
+      VerifyConstructorCall (this);
+      Label = label;
+    }
+    
+    ICheckBoxMenuItemBackend Backend {
+      get { return (ICheckBoxMenuItemBackend) this.BackendHost.Backend; }
+    }
+    
+    [DefaultValue (true)]
+    public bool Checked {
+      get { return Backend.Checked; }
+      set { Backend.Checked = value; }
+    }
+  }
 }
 

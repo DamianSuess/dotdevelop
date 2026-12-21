@@ -29,10 +29,10 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.PerfTests.Soft
 {
-	public class SdbSteppingTests : SteppingTests
-	{
-		public SdbSteppingTests () : base ("Mono.Debugger.Soft")
-		{
-		}
-	}
+  public class SdbSteppingTests : SteppingTests
+  {
+    public SdbSteppingTests () : base ("Mono.Debugger.Soft")
+    {
+    }
+  }
 }

@@ -22,23 +22,23 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class LabelStatementTests
-	{
-		[Test]
-		public void LabelStatementTest()
-		{
-			BlockStatement block = ParseUtilCSharp.ParseStatement<BlockStatement>("{ myLabel: ; }");
-			LabelStatement labelStmt = (LabelStatement)block.Statements.First();
-			Assert.AreEqual("myLabel", labelStmt.Label);
-		}
-		
-		[Test]
-		public void Label2StatementTest()
-		{
-			BlockStatement block = ParseUtilCSharp.ParseStatement<BlockStatement>("{ yield: ; }");
-			LabelStatement labelStmt = (LabelStatement)block.Statements.First();
-			Assert.AreEqual("yield", labelStmt.Label);
-		}
-	}
+  [TestFixture]
+  public class LabelStatementTests
+  {
+    [Test]
+    public void LabelStatementTest()
+    {
+      BlockStatement block = ParseUtilCSharp.ParseStatement<BlockStatement>("{ myLabel: ; }");
+      LabelStatement labelStmt = (LabelStatement)block.Statements.First();
+      Assert.AreEqual("myLabel", labelStmt.Label);
+    }
+    
+    [Test]
+    public void Label2StatementTest()
+    {
+      BlockStatement block = ParseUtilCSharp.ParseStatement<BlockStatement>("{ yield: ; }");
+      LabelStatement labelStmt = (LabelStatement)block.Statements.First();
+      Assert.AreEqual("yield", labelStmt.Label);
+    }
+  }
 }

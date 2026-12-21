@@ -30,53 +30,53 @@ using Microsoft.Extensions.ObjectPool;
 
 namespace MonoDevelop.Core
 {
-	/// <summary>
-	/// This is a pool for storing StringBuilder objects.
-	/// </summary>
-	public static class StringBuilderCache
-	{
-		static readonly ObjectPool<StringBuilder> pool = new DefaultObjectPoolProvider ().Create (new StringBuilderClearingPooledObjectPolicy ());
+  /// <summary>
+  /// This is a pool for storing StringBuilder objects.
+  /// </summary>
+  public static class StringBuilderCache
+  {
+    static readonly ObjectPool<StringBuilder> pool = new DefaultObjectPoolProvider ().Create (new StringBuilderClearingPooledObjectPolicy ());
 
-		public static StringBuilder Allocate () => pool.Get ();
-		public static void Free (StringBuilder sb) => pool.Return (sb);
+    public static StringBuilder Allocate () => pool.Get ();
+    public static void Free (StringBuilder sb) => pool.Return (sb);
 
-		public static StringBuilder Allocate (string text)
-		{
-			return Allocate ().Append (text);
-		}
+    public static StringBuilder Allocate (string text)
+    {
+      return Allocate ().Append (text);
+    }
 
-		public static string ReturnAndFree (StringBuilder sb)
-		{
-			var result = sb.ToString ();
-			Free (sb);
-			return result;
-		}
+    public static string ReturnAndFree (StringBuilder sb)
+    {
+      var result = sb.ToString ();
+      Free (sb);
+      return result;
+    }
 
-		class StringBuilderClearingPooledObjectPolicy : PooledObjectPolicy<StringBuilder>
-		{
-			// A lot of StringBuilders will usually just end up with a small number of appends, so keep initial capacity at 20.
-			const int InitialCapacity = 20;
+    class StringBuilderClearingPooledObjectPolicy : PooledObjectPolicy<StringBuilder>
+    {
+      // A lot of StringBuilders will usually just end up with a small number of appends, so keep initial capacity at 20.
+      const int InitialCapacity = 20;
 
-			// Prevent retaining too much memory via stringbuilders with big internal buffer capacity, by trimming them to 4k.
-			const int MaximumRetainedCapacity = 4 * 1024;
+      // Prevent retaining too much memory via stringbuilders with big internal buffer capacity, by trimming them to 4k.
+      const int MaximumRetainedCapacity = 4 * 1024;
 
-			public override StringBuilder Create () => new StringBuilder (InitialCapacity);
+      public override StringBuilder Create () => new StringBuilder (InitialCapacity);
 
-			public override bool Return (StringBuilder obj)
-			{
-				if (obj.Capacity > MaximumRetainedCapacity) {
-					// PERF: Benchmark showed that first trimming to the capacity, then setting the capacity, then clearing the stringbuilder
-					// improves clearing times quite a bit.
-					// Benchmark code: https://gist.github.com/Therzok/8ca14d02e14ef4c4bff613b2ecca7f7f
-					obj.Length = Math.Min (obj.Length, MaximumRetainedCapacity);
+      public override bool Return (StringBuilder obj)
+      {
+        if (obj.Capacity > MaximumRetainedCapacity) {
+          // PERF: Benchmark showed that first trimming to the capacity, then setting the capacity, then clearing the stringbuilder
+          // improves clearing times quite a bit.
+          // Benchmark code: https://gist.github.com/Therzok/8ca14d02e14ef4c4bff613b2ecca7f7f
+          obj.Length = Math.Min (obj.Length, MaximumRetainedCapacity);
 
-					// Trim the capacity so we don't retain too much memory.
-					obj.Capacity = MaximumRetainedCapacity;
-				}
-				obj.Clear ();
+          // Trim the capacity so we don't retain too much memory.
+          obj.Capacity = MaximumRetainedCapacity;
+        }
+        obj.Clear ();
 
-				return true;
-			}
-		}
-	}
+        return true;
+      }
+    }
+  }
 }

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class PutInsideUsingTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<PutInsideUsingAction> (@"
+  [TestFixture]
+  public class PutInsideUsingTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<PutInsideUsingAction> (@"
 interface ITest : System.IDisposable
 {
 	void Test ();
@@ -69,12 +69,12 @@ class TestClass
 		a = 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIDisposable ()
-		{
-			Test<PutInsideUsingAction> (@"
+    [Test]
+    public void TestIDisposable ()
+    {
+      Test<PutInsideUsingAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -92,13 +92,13 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void TestTypeParameter ()
-		{
+    }
+    
+    [Test]
+    public void TestTypeParameter ()
+    {
 
-			Test<PutInsideUsingAction> (@"
+      Test<PutInsideUsingAction> (@"
 class TestClass
 {
 	void TestMethod<T> ()
@@ -118,12 +118,12 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void TestMultipleVariablesDeclaration ()
-		{
-			Test<PutInsideUsingAction> (@"
+    }
+    
+    [Test]
+    public void TestMultipleVariablesDeclaration ()
+    {
+      Test<PutInsideUsingAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -142,12 +142,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullInitializer ()
-		{
-			TestWrongContext<PutInsideUsingAction> (@"
+    [Test]
+    public void TestNullInitializer ()
+    {
+      TestWrongContext<PutInsideUsingAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -156,12 +156,12 @@ class TestClass
 		obj.Method ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMoveVariableDeclaration ()
-		{
-			Test<PutInsideUsingAction> (@"
+    [Test]
+    public void TestMoveVariableDeclaration ()
+    {
+      Test<PutInsideUsingAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -186,12 +186,12 @@ class TestClass
 		a++;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveDisposeInvocation ()
-		{
-			Test<PutInsideUsingAction> (@"
+    [Test]
+    public void TestRemoveDisposeInvocation ()
+    {
+      Test<PutInsideUsingAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -210,7 +210,7 @@ class TestClass
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 
 }

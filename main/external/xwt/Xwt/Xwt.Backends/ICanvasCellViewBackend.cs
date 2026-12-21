@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICanvasCellViewBackend: ICellViewBackend
-	{
-		void QueueDraw ();
-		void QueueResize ();
-		bool IsHighlighted { get; }
-	}
+  public interface ICanvasCellViewBackend: ICellViewBackend
+  {
+    void QueueDraw ();
+    void QueueResize ();
+    bool IsHighlighted { get; }
+  }
 }
 

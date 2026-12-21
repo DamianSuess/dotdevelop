@@ -30,30 +30,30 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomeWindowShowOptions
-	{
-		public WelcomeWindowShowOptions (bool closeSolution, bool userInitated = false)
-		{
-			CloseSolution = closeSolution;
-			UserInitiated = userInitated;
-		}
+  public class WelcomeWindowShowOptions
+  {
+    public WelcomeWindowShowOptions (bool closeSolution, bool userInitated = false)
+    {
+      CloseSolution = closeSolution;
+      UserInitiated = userInitated;
+    }
 
-		public bool CloseSolution { get; set; }
+    public bool CloseSolution { get; set; }
 
-		/// <summary>
-		/// Gets or sets a value indicating whether the user initiated the
-		/// operation (i.e. Window->Start Window menu)
-		/// </summary>
-		/// <value><c>true</c> if user initiated; otherwise, <c>false</c>.</value>
-		public bool UserInitiated { get; set; }
-	}
+    /// <summary>
+    /// Gets or sets a value indicating whether the user initiated the
+    /// operation (i.e. Window->Start Window menu)
+    /// </summary>
+    /// <value><c>true</c> if user initiated; otherwise, <c>false</c>.</value>
+    public bool UserInitiated { get; set; }
+  }
 
-	[TypeExtensionPoint]
-	public interface IWelcomeWindowProvider
-	{
-		Task ShowWindow (WelcomeWindowShowOptions options);
-		Task HideWindow ();
-		bool IsWindowVisible { get; }
-		Window WindowInstance { get; }
-	}
+  [TypeExtensionPoint]
+  public interface IWelcomeWindowProvider
+  {
+    Task ShowWindow (WelcomeWindowShowOptions options);
+    Task HideWindow ();
+    bool IsWindowVisible { get; }
+    Window WindowInstance { get; }
+  }
 }

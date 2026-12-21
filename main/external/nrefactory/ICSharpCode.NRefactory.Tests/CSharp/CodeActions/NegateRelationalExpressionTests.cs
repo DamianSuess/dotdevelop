@@ -29,12 +29,12 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class NegateRelationalExpressionTests : ContextActionTestBase
-	{
-		public void Test(string op, string negatedOp)
-		{
-			Test<NegateRelationalExpressionAction> (@"
+  [TestFixture]
+  public class NegateRelationalExpressionTests : ContextActionTestBase
+  {
+    public void Test(string op, string negatedOp)
+    {
+      Test<NegateRelationalExpressionAction> (@"
 class TestClass
 {
 	void Test ()
@@ -49,49 +49,49 @@ class TestClass
 		var b = 1 " + negatedOp + @" 2;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEquality ()
-		{
-			Test ("==", "!=");
-		}
+    [Test]
+    public void TestEquality ()
+    {
+      Test ("==", "!=");
+    }
 
-		[Test]
-		public void TestInEquality ()
-		{
-			Test ("!=", "==");
-		}
+    [Test]
+    public void TestInEquality ()
+    {
+      Test ("!=", "==");
+    }
 
-		[Test]
-		public void TestGreaterThan ()
-		{
-			Test (">", "<=");
-		}
+    [Test]
+    public void TestGreaterThan ()
+    {
+      Test (">", "<=");
+    }
 
-		[Test]
-		public void TestGreaterThanOrEqual ()
-		{
-			Test (">=", "<");
-		}
+    [Test]
+    public void TestGreaterThanOrEqual ()
+    {
+      Test (">=", "<");
+    }
 
-		[Test]
-		public void TestLessThan ()
-		{
-			Test ("<", ">=");
-		}
+    [Test]
+    public void TestLessThan ()
+    {
+      Test ("<", ">=");
+    }
 
-		[Test]
-		public void TestLessThanOrEqual ()
-		{
-			Test ("<=", ">");
-		}
+    [Test]
+    public void TestLessThanOrEqual ()
+    {
+      Test ("<=", ">");
+    }
 
-		[Test]
-		public void TestUnaryOperator ()
-		{
-			Test<NegateRelationalExpressionAction> (
-				@"
+    [Test]
+    public void TestUnaryOperator ()
+    {
+      Test<NegateRelationalExpressionAction> (
+        @"
 class Foo 
 {
 	void Bar ()
@@ -109,6 +109,6 @@ class Foo
 }
 ");
 
-		}
-	}
+    }
+  }
 }

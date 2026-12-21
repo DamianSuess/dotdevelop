@@ -28,48 +28,48 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	[TestFixture]
-	public class AppResultTests
-	{
-		[Test]
-		public void TestDisposeCount()
-		{
-			var a = new MockResult ("a");
-			var b = (MockResult)(a.FirstChild = new MockResult("b"));
-			var c = (MockResult)(a.FirstChild.FirstChild = new MockResult ("b"));
-			var d = (MockResult)(a.FirstChild.NextSibling = new MockResult ("c"));
+  [TestFixture]
+  public class AppResultTests
+  {
+    [Test]
+    public void TestDisposeCount()
+    {
+      var a = new MockResult ("a");
+      var b = (MockResult)(a.FirstChild = new MockResult("b"));
+      var c = (MockResult)(a.FirstChild.FirstChild = new MockResult ("b"));
+      var d = (MockResult)(a.FirstChild.NextSibling = new MockResult ("c"));
 
-			var aProperties = a.Properties ();
-			var dProperties = d.Properties ();
+      var aProperties = a.Properties ();
+      var dProperties = d.Properties ();
 
-			var prop = aProperties ["ToString"];
-			Assert.AreEqual ("a", prop.ToString ());
+      var prop = aProperties ["ToString"];
+      Assert.AreEqual ("a", prop.ToString ());
 
-			a.Dispose ();
+      a.Dispose ();
 
-			Assert.AreEqual (1, a.DisposeCount);
-			Assert.AreEqual (1, b.DisposeCount);
-			Assert.AreEqual (1, c.DisposeCount);
-			Assert.AreEqual (1, d.DisposeCount);
-			Assert.AreEqual ("null", prop.ToString ());
+      Assert.AreEqual (1, a.DisposeCount);
+      Assert.AreEqual (1, b.DisposeCount);
+      Assert.AreEqual (1, c.DisposeCount);
+      Assert.AreEqual (1, d.DisposeCount);
+      Assert.AreEqual ("null", prop.ToString ());
 
-			Assert.Throws<NullReferenceException> (() => _ = aProperties ["ToString"]);
-			Assert.Throws<NullReferenceException> (() => _ = dProperties ["ToString"]);
-		}
+      Assert.Throws<NullReferenceException> (() => _ = aProperties ["ToString"]);
+      Assert.Throws<NullReferenceException> (() => _ = dProperties ["ToString"]);
+    }
 
-		class MockResult : Results.ObjectResult
-		{
-			public int DisposeCount;
+    class MockResult : Results.ObjectResult
+    {
+      public int DisposeCount;
 
-			public MockResult (object value) : base (value)
-			{
-			}
+      public MockResult (object value) : base (value)
+      {
+      }
 
-			protected override void Dispose (bool disposing)
-			{
-				DisposeCount++;
-				base.Dispose (disposing);
-			}
-		}
-	}
+      protected override void Dispose (bool disposing)
+      {
+        DisposeCount++;
+        base.Dispose (disposing);
+      }
+    }
+  }
 }

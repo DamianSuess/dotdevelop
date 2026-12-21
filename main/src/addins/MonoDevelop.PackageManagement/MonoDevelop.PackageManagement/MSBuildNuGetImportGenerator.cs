@@ -33,35 +33,35 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class MSBuildNuGetImportGenerator
-	{
-		public static void CreateImports (DotNetProject project, string prop, string target)
-		{
-			string repositoryRoot = GetPackagesRootDirectory (project);
-			prop = Path.Combine (repositoryRoot, prop);
-			target = Path.Combine (repositoryRoot, target);
+  internal static class MSBuildNuGetImportGenerator
+  {
+    public static void CreateImports (DotNetProject project, string prop, string target)
+    {
+      string repositoryRoot = GetPackagesRootDirectory (project);
+      prop = Path.Combine (repositoryRoot, prop);
+      target = Path.Combine (repositoryRoot, target);
 
-			var restoreResult = new MSBuildRestoreResult (
-				project.Name,
-				project.BaseDirectory,
-				repositoryRoot,
-				new [] { prop },
-				new [] { target });
+      var restoreResult = new MSBuildRestoreResult (
+        project.Name,
+        project.BaseDirectory,
+        repositoryRoot,
+        new [] { prop },
+        new [] { target });
 
-			restoreResult.Commit (NullLogger.Instance);
-		}
+      restoreResult.Commit (NullLogger.Instance);
+    }
 
-		static string GetPackagesRootDirectory (DotNetProject project)
-		{
-			return GetPackagesRootDirectory (project.ParentSolution);
-		}
+    static string GetPackagesRootDirectory (DotNetProject project)
+    {
+      return GetPackagesRootDirectory (project.ParentSolution);
+    }
 
-		public static string GetPackagesRootDirectory (Solution solution)
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (solution);
-			string globalPackagesPath = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings);
+    public static string GetPackagesRootDirectory (Solution solution)
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (solution);
+      string globalPackagesPath = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings);
 
-			return new FilePath (globalPackagesPath).FullPath;
-		}
-	}
+      return new FilePath (globalPackagesPath).FullPath;
+    }
+  }
 }

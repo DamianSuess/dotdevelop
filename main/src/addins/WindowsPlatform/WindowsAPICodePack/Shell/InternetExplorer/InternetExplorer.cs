@@ -28,50 +28,50 @@ using System.IO;
 
 namespace Microsoft.WindowsAPICodePack.InternetExplorer
 {
-	/// <summary>Internet Explorer Emulation Modes</summary>
-	/// <remarks>https://msdn.microsoft.com/de-de/library/ee330730.aspx#browser_emulation</remarks>
-	public enum IEEmulationMode
-	{
-		IE7 = 0x00001b58,
-		IE8 = 0x00001f40,
-		IE8Force = 0x000022b8,
-		IE9 = 0x00002328,
-		IE9Force = 0x0000270f,
-		IE10 = 0x00002710,
-		IE10Force = 0x00002711,
-		IE11 = 0x00002af8,
-		IE11Force = 0x00002af9,
-		Default = IE7,
-	}
+  /// <summary>Internet Explorer Emulation Modes</summary>
+  /// <remarks>https://msdn.microsoft.com/de-de/library/ee330730.aspx#browser_emulation</remarks>
+  public enum IEEmulationMode
+  {
+    IE7 = 0x00001b58,
+    IE8 = 0x00001f40,
+    IE8Force = 0x000022b8,
+    IE9 = 0x00002328,
+    IE9Force = 0x0000270f,
+    IE10 = 0x00002710,
+    IE10Force = 0x00002711,
+    IE11 = 0x00002af8,
+    IE11Force = 0x00002af9,
+    Default = IE7,
+  }
 
-	public static class InternetExplorer
-	{
-		static readonly string browserEmulationKeyPath = @"Software\\Microsoft\\Internet Explorer\\Main\\FeatureControl\\FEATURE_BROWSER_EMULATION";
+  public static class InternetExplorer
+  {
+    static readonly string browserEmulationKeyPath = @"Software\\Microsoft\\Internet Explorer\\Main\\FeatureControl\\FEATURE_BROWSER_EMULATION";
 
-		/// <summary>
-		/// Gets or sets the embedded IE emulation mode.
-		/// </summary>
-		/// <value>The emulation mode.</value>
-		public static IEEmulationMode EmulationMode {
-			get {
-				var regKey = Registry.CurrentUser.OpenSubKey (browserEmulationKeyPath, false);
-				if (regKey == null)
-					return IEEmulationMode.Default;
+    /// <summary>
+    /// Gets or sets the embedded IE emulation mode.
+    /// </summary>
+    /// <value>The emulation mode.</value>
+    public static IEEmulationMode EmulationMode {
+      get {
+        var regKey = Registry.CurrentUser.OpenSubKey (browserEmulationKeyPath, false);
+        if (regKey == null)
+          return IEEmulationMode.Default;
 
-				var myProgramName = Path.GetFileName (System.Reflection.Assembly.GetEntryAssembly ().Location);
-				var currentValue = regKey.GetValue (myProgramName);
-				return currentValue is int ? (IEEmulationMode)currentValue : IEEmulationMode.Default;
-			}
-			set {
-				if (EmulationMode == value) // load current value and update it only if necessary
-					return;
-				var regKey = Registry.CurrentUser.CreateSubKey (browserEmulationKeyPath, RegistryKeyPermissionCheck.ReadWriteSubTree);
+        var myProgramName = Path.GetFileName (System.Reflection.Assembly.GetEntryAssembly ().Location);
+        var currentValue = regKey.GetValue (myProgramName);
+        return currentValue is int ? (IEEmulationMode)currentValue : IEEmulationMode.Default;
+      }
+      set {
+        if (EmulationMode == value) // load current value and update it only if necessary
+          return;
+        var regKey = Registry.CurrentUser.CreateSubKey (browserEmulationKeyPath, RegistryKeyPermissionCheck.ReadWriteSubTree);
 
-				var executableName = Path.GetFileName (System.Reflection.Assembly.GetEntryAssembly ().Location);
-				var currentValue = regKey.GetValue (executableName);
-				if (currentValue == null || !(currentValue is int) || (int)currentValue != (int)value)
-					regKey.SetValue (executableName, (int)value, RegistryValueKind.DWord);
-			}
-		}
-	}
+        var executableName = Path.GetFileName (System.Reflection.Assembly.GetEntryAssembly ().Location);
+        var currentValue = regKey.GetValue (executableName);
+        if (currentValue == null || !(currentValue is int) || (int)currentValue != (int)value)
+          regKey.SetValue (executableName, (int)value, RegistryValueKind.DWord);
+      }
+    }
+  }
 }

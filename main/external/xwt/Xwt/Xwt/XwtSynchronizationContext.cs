@@ -29,80 +29,80 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public class XwtSynchronizationContext : SynchronizationContext, IDisposable
-	{
-		Toolkit toolkit;
+  public class XwtSynchronizationContext : SynchronizationContext, IDisposable
+  {
+    Toolkit toolkit;
 
-		static SynchronizationContext previous_context;
+    static SynchronizationContext previous_context;
 
-		static XwtSynchronizationContext ()
-		{
-			AutoInstall = true;
-			previous_context = SynchronizationContext.Current;
-		}
+    static XwtSynchronizationContext ()
+    {
+      AutoInstall = true;
+      previous_context = SynchronizationContext.Current;
+    }
 
-		public static bool AutoInstall {
-			get;
-			set;
-		}
+    public static bool AutoInstall {
+      get;
+      set;
+    }
 
-		public XwtSynchronizationContext ()
-		{
-		}
+    public XwtSynchronizationContext ()
+    {
+    }
 
-		internal XwtSynchronizationContext (Toolkit toolkit)
-		{
-			this.toolkit = toolkit;
-		}
+    internal XwtSynchronizationContext (Toolkit toolkit)
+    {
+      this.toolkit = toolkit;
+    }
 
-		internal Toolkit TargetToolkit {
-			get { return toolkit; }
-		}
+    internal Toolkit TargetToolkit {
+      get { return toolkit; }
+    }
 
-		public override void Post (SendOrPostCallback d, object state)
-		{
-			Application.Invoke (() => d.Invoke (state), toolkit);
-		}
+    public override void Post (SendOrPostCallback d, object state)
+    {
+      Application.Invoke (() => d.Invoke (state), toolkit);
+    }
 
-		public override void Send (SendOrPostCallback d, object state)
-		{
-			if (Application.UIThread != null && Application.UIThread.ManagedThreadId != Thread.CurrentThread.ManagedThreadId) {
-				var evt = new ManualResetEventSlim (false);
-				Exception exception = null;
-				Application.Invoke (() => {
-					try {
-						d.Invoke (state);
-					} catch (Exception ex) {
-						exception = ex;
-					} finally {
-						Thread.MemoryBarrier ();
-						evt.Set ();
-					}
-				}, toolkit);
-				evt.Wait ();
-				if (exception != null)
-					throw exception;
-			} else {
-				d.Invoke (state);
-			}
-		}
+    public override void Send (SendOrPostCallback d, object state)
+    {
+      if (Application.UIThread != null && Application.UIThread.ManagedThreadId != Thread.CurrentThread.ManagedThreadId) {
+        var evt = new ManualResetEventSlim (false);
+        Exception exception = null;
+        Application.Invoke (() => {
+          try {
+            d.Invoke (state);
+          } catch (Exception ex) {
+            exception = ex;
+          } finally {
+            Thread.MemoryBarrier ();
+            evt.Set ();
+          }
+        }, toolkit);
+        evt.Wait ();
+        if (exception != null)
+          throw exception;
+      } else {
+        d.Invoke (state);
+      }
+    }
 
-		public static void Uninstall ()
-		{
-			if (previous_context == null)
-				previous_context = new SynchronizationContext ();
+    public static void Uninstall ()
+    {
+      if (previous_context == null)
+        previous_context = new SynchronizationContext ();
 
-			SynchronizationContext.SetSynchronizationContext (previous_context);
-		}
+      SynchronizationContext.SetSynchronizationContext (previous_context);
+    }
 
-		public void Dispose ()
-		{
-		}
+    public void Dispose ()
+    {
+    }
 
-		public override SynchronizationContext CreateCopy ()
-		{
-			return new XwtSynchronizationContext (toolkit);
-		}
-	}
+    public override SynchronizationContext CreateCopy ()
+    {
+      return new XwtSynchronizationContext (toolkit);
+    }
+  }
 }
 

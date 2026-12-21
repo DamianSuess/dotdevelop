@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class PossibleAssignmentToReadonlyFieldIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestTypeParameter()
-		{
-			TestIssue<PossibleAssignmentToReadonlyFieldIssue>(@"
+  [TestFixture]
+  public class PossibleAssignmentToReadonlyFieldIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestTypeParameter()
+    {
+      TestIssue<PossibleAssignmentToReadonlyFieldIssue>(@"
 interface IFoo
 {
 	int Property { get; set; }
@@ -50,12 +50,12 @@ class FooBar<T> where T : IFoo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestClassTypeParameter()
-		{
-			TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
+    [Test]
+    public void TestClassTypeParameter()
+    {
+      TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
 interface IFoo
 {
 	int Property { get; set; }
@@ -71,12 +71,12 @@ class FooBar<T> where T : class, IFoo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestValueType()
-		{
-			TestIssue<PossibleAssignmentToReadonlyFieldIssue>(@"
+    [Test]
+    public void TestValueType()
+    {
+      TestIssue<PossibleAssignmentToReadonlyFieldIssue>(@"
 struct Bar
 {
 	public int P;
@@ -93,12 +93,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestConstructor ()
-		{
-			TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
+    [Test]
+    public void TestConstructor ()
+    {
+      TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
 interface IFoo
 {
 	int Property { get; set; }
@@ -115,15 +115,15 @@ class FooBar<T> where T : IFoo
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 15038 - readonly member property is incorrectly underlined in the .ctor when initialized 
-		/// </summary>
-		[Test]
-		public void TestBug15038 ()
-		{
-			TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
+    /// <summary>
+    /// Bug 15038 - readonly member property is incorrectly underlined in the .ctor when initialized 
+    /// </summary>
+    [Test]
+    public void TestBug15038 ()
+    {
+      TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
 using System;
 using System.Collections.Generic;
 
@@ -137,12 +137,12 @@ public class Multipart
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
 interface IFoo
 {
 	int Property { get; set; }
@@ -165,15 +165,15 @@ class FooBar<T> where T : IFoo
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 15109 - Incorrect "Readonly field cannot be used as assignment target" error
-		/// </summary>
-		[Test]
-		public void TestBug15109()
-		{
-			TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
+    /// <summary>
+    /// Bug 15109 - Incorrect "Readonly field cannot be used as assignment target" error
+    /// </summary>
+    [Test]
+    public void TestBug15109()
+    {
+      TestWrongContext<PossibleAssignmentToReadonlyFieldIssue>(@"
 namespace TestProject 
 {
 	class FileInfo {
@@ -190,8 +190,8 @@ namespace TestProject
 	}
 }
 ");
-		}
-	}
+    }
+  }
 
 }
 

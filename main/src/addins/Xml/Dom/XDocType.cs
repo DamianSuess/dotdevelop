@@ -28,48 +28,48 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public class XDocType : XNode, INamedXObject
-	{
-		public XDocType (DocumentLocation start) : base (start) {}
-		public XDocType (DocumentRegion region) : base (region) {}
+  public class XDocType : XNode, INamedXObject
+  {
+    public XDocType (DocumentLocation start) : base (start) {}
+    public XDocType (DocumentRegion region) : base (region) {}
 
-		protected XDocType () {}
-		protected override XObject NewInstance () { return new XDocType (); }
+    protected XDocType () {}
+    protected override XObject NewInstance () { return new XDocType (); }
 
-		public XName RootElement { get; set; }
-		public string PublicFpi { get; set; }
-		public bool IsPublic { get { return PublicFpi != null; } }
-		public DocumentRegion InternalDeclarationRegion { get; set; }
-		public string Uri { get; set; }
+    public XName RootElement { get; set; }
+    public string PublicFpi { get; set; }
+    public bool IsPublic { get { return PublicFpi != null; } }
+    public DocumentRegion InternalDeclarationRegion { get; set; }
+    public string Uri { get; set; }
 
-		public override string FriendlyPathRepresentation {
-			get { return "<!DOCTYPE>"; }
-		}
+    public override string FriendlyPathRepresentation {
+      get { return "<!DOCTYPE>"; }
+    }
 
-		protected override void ShallowCopyFrom (XObject copyFrom)
-		{
-			base.ShallowCopyFrom (copyFrom);
-			XDocType copyFromDT = (XDocType) copyFrom;
-			//immutable types
-			RootElement = copyFromDT.RootElement;
-			PublicFpi = copyFromDT.PublicFpi;
-			InternalDeclarationRegion = copyFromDT.InternalDeclarationRegion;
-			Uri = copyFromDT.Uri;
-		}
+    protected override void ShallowCopyFrom (XObject copyFrom)
+    {
+      base.ShallowCopyFrom (copyFrom);
+      XDocType copyFromDT = (XDocType) copyFrom;
+      //immutable types
+      RootElement = copyFromDT.RootElement;
+      PublicFpi = copyFromDT.PublicFpi;
+      InternalDeclarationRegion = copyFromDT.InternalDeclarationRegion;
+      Uri = copyFromDT.Uri;
+    }
 
-		XName INamedXObject.Name {
-			get { return RootElement; }
-			set { RootElement = value; }
-		}
+    XName INamedXObject.Name {
+      get { return RootElement; }
+      set { RootElement = value; }
+    }
 
-		bool INamedXObject.IsNamed {
-			get { return RootElement.IsValid; }
-		}
+    bool INamedXObject.IsNamed {
+      get { return RootElement.IsValid; }
+    }
 
-		public override string ToString ()
-		{
-			return string.Format("[DocType: RootElement='{0}', PublicFpi='{1}',  InternalDeclarationRegion='{2}', Uri='{3}']",
-			                     RootElement.FullName, PublicFpi, InternalDeclarationRegion, Uri);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format("[DocType: RootElement='{0}', PublicFpi='{1}',  InternalDeclarationRegion='{2}', Uri='{3}']",
+                           RootElement.FullName, PublicFpi, InternalDeclarationRegion, Uri);
+    }
+  }
 }

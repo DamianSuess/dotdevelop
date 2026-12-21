@@ -30,13 +30,13 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageOperationExceptionEventArgs : EventArgs
-	{
-		public PackageOperationExceptionEventArgs(Exception ex)
-		{
-			Exception = ex;
-		}
-		
-		public Exception Exception { get; private set; }
-	}
+  internal class PackageOperationExceptionEventArgs : EventArgs
+  {
+    public PackageOperationExceptionEventArgs(Exception ex)
+    {
+      Exception = ex;
+    }
+    
+    public Exception Exception { get; private set; }
+  }
 }

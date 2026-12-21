@@ -29,14 +29,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[Ignore]
-	[TestFixture]
-	public class PartOfBodyCanBeConvertedToQueryIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestWhere()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+  [Ignore]
+  [TestFixture]
+  public class PartOfBodyCanBeConvertedToQueryIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestWhere()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -64,12 +64,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestOfType()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestOfType()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -97,12 +97,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestOfTypeTakeWhile()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestOfTypeTakeWhile()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -132,8 +132,8 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

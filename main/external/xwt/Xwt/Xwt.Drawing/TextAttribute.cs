@@ -31,30 +31,30 @@ using System.Collections.Generic;
 
 namespace Xwt.Drawing
 {
-	public abstract class TextAttribute
-	{
-		public int StartIndex { get; set; }
-		public int Count { get; set; }
+  public abstract class TextAttribute
+  {
+    public int StartIndex { get; set; }
+    public int Count { get; set; }
 
-		internal TextAttribute ()
-		{
-		}
+    internal TextAttribute ()
+    {
+    }
 
-		public TextAttribute Clone ()
-		{
-			return (TextAttribute)MemberwiseClone ();
-		}
+    public TextAttribute Clone ()
+    {
+      return (TextAttribute)MemberwiseClone ();
+    }
 
-		public override bool Equals (object ob)
-		{
-			var t = ob as TextAttribute;
-			return t != null && t.GetType () == GetType () && t.StartIndex == StartIndex && t.Count == Count;
-		}
+    public override bool Equals (object ob)
+    {
+      var t = ob as TextAttribute;
+      return t != null && t.GetType () == GetType () && t.StartIndex == StartIndex && t.Count == Count;
+    }
 
-		public override int GetHashCode ()
-		{
-			return GetType().GetHashCode () ^ StartIndex ^ Count;
-		}
-	}
-	
+    public override int GetHashCode ()
+    {
+      return GetType().GetHashCode () ^ StartIndex ^ Count;
+    }
+  }
+  
 }

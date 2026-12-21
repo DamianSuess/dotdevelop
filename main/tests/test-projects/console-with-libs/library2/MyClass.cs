@@ -31,11 +31,11 @@ namespace library2
 {
 
 
-	public class MyClass
-	{
+  public class MyClass
+  {
 
-		public MyClass()
-		{
-		}
-	}
+    public MyClass()
+    {
+    }
+  }
 }

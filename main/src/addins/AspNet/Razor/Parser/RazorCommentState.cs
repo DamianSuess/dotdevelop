@@ -2,7 +2,7 @@
 // RazorCommentState.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,34 +29,34 @@ using MonoDevelop.AspNet.Razor.Dom;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public class RazorCommentState : XmlCommentState
-	{
-		protected const int NOMATCH = 0;
-		protected const int STAR = 1;
+  public class RazorCommentState : XmlCommentState
+  {
+    protected const int NOMATCH = 0;
+    protected const int STAR = 1;
 
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				context.Nodes.Push (new RazorComment (context.LocationMinus (2)));
-				return null;
-			}
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        context.Nodes.Push (new RazorComment (context.LocationMinus (2)));
+        return null;
+      }
 
-			switch (context.StateTag) {
-			case NOMATCH:
-				if (c == '*')
-					context.StateTag = STAR;
-				break;
+      switch (context.StateTag) {
+      case NOMATCH:
+        if (c == '*')
+          context.StateTag = STAR;
+        break;
 
-			case STAR:
-				if (c == '@') {
-					StateEngineService.EndCodeFragment<RazorComment> (context);
-					return Parent;
-				} else
-					context.StateTag = NOMATCH;
-				break;
-			}
+      case STAR:
+        if (c == '@') {
+          StateEngineService.EndCodeFragment<RazorComment> (context);
+          return Parent;
+        } else
+          context.StateTag = NOMATCH;
+        break;
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

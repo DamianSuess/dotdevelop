@@ -31,86 +31,86 @@ using System.Globalization;
 namespace MonoDevelop.Projects.MSBuild
 {
 
-	public abstract class MSBuildPropertyCore: MSBuildElement
-	{
-		internal override string GetElementName ()
-		{
-			return GetName ();
-		}
+  public abstract class MSBuildPropertyCore: MSBuildElement
+  {
+    internal override string GetElementName ()
+    {
+      return GetName ();
+    }
 
-		public string Name {
-			get { return GetName (); }
-		}
+    public string Name {
+      get { return GetName (); }
+    }
 
-		public string Value {
-			get { return GetPropertyValue (); }
-		}
+    public string Value {
+      get { return GetPropertyValue (); }
+    }
 
-		public T GetValue<T> ()
-		{
-			return (T)GetValue (typeof(T));
-		}
+    public T GetValue<T> ()
+    {
+      return (T)GetValue (typeof(T));
+    }
 
-		public object GetValue (Type t)
-		{
-			var val = GetPropertyValue ();
-			if (t == typeof(bool))
-				return (object) val.Equals ("true", StringComparison.InvariantCultureIgnoreCase);
-			if (t.IsEnum)
-				return Enum.Parse (t, val, true);
-			if (t.IsGenericType && t.GetGenericTypeDefinition () == typeof(Nullable<>)) {
-				var at = t.GetGenericArguments () [0];
-				if (string.IsNullOrEmpty (Value))
-					return null;
-				return Convert.ChangeType (Value, at, CultureInfo.InvariantCulture);
-			}
-			return Convert.ChangeType (Value, t, CultureInfo.InvariantCulture);
-		}
+    public object GetValue (Type t)
+    {
+      var val = GetPropertyValue ();
+      if (t == typeof(bool))
+        return (object) val.Equals ("true", StringComparison.InvariantCultureIgnoreCase);
+      if (t.IsEnum)
+        return Enum.Parse (t, val, true);
+      if (t.IsGenericType && t.GetGenericTypeDefinition () == typeof(Nullable<>)) {
+        var at = t.GetGenericArguments () [0];
+        if (string.IsNullOrEmpty (Value))
+          return null;
+        return Convert.ChangeType (Value, at, CultureInfo.InvariantCulture);
+      }
+      return Convert.ChangeType (Value, t, CultureInfo.InvariantCulture);
+    }
 
-		public FilePath GetPathValue (bool relativeToProject = true, FilePath relativeToPath = default(FilePath))
-		{
-			FilePath path;
-			TryGetPathValue (out path, relativeToProject, relativeToPath);
-			return path;
-		}
+    public FilePath GetPathValue (bool relativeToProject = true, FilePath relativeToPath = default(FilePath))
+    {
+      FilePath path;
+      TryGetPathValue (out path, relativeToProject, relativeToPath);
+      return path;
+    }
 
-		public bool TryGetPathValue (out FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath))
-		{
-			var val = GetPropertyValue ();
-			string baseDir = null;
+    public bool TryGetPathValue (out FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath))
+    {
+      var val = GetPropertyValue ();
+      string baseDir = null;
 
-			if (relativeToPath != null) {
-				baseDir = relativeToPath;
-			} else if (relativeToProject) {
-				if (ParentProject == null) {
-					// The path can't yet be resolved, return the raw value
-					value = val;
-					return true;
-				}
+      if (relativeToPath != null) {
+        baseDir = relativeToPath;
+      } else if (relativeToProject) {
+        if (ParentProject == null) {
+          // The path can't yet be resolved, return the raw value
+          value = val;
+          return true;
+        }
 
-				baseDir = ParentProject.BaseDirectory;
-			}
-			string path;
-			var res = MSBuildProjectService.FromMSBuildPath (baseDir, val, out path);
+        baseDir = ParentProject.BaseDirectory;
+      }
+      string path;
+      var res = MSBuildProjectService.FromMSBuildPath (baseDir, val, out path);
 
-			// Remove the trailing slash
-			if (path != null && path.Length > 0 && path[path.Length - 1] == System.IO.Path.DirectorySeparatorChar && path != "." + System.IO.Path.DirectorySeparatorChar)
-				path = path.TrimEnd (System.IO.Path.DirectorySeparatorChar);
-			
-			value = path;
-			return res;
-		}
+      // Remove the trailing slash
+      if (path != null && path.Length > 0 && path[path.Length - 1] == System.IO.Path.DirectorySeparatorChar && path != "." + System.IO.Path.DirectorySeparatorChar)
+        path = path.TrimEnd (System.IO.Path.DirectorySeparatorChar);
+      
+      value = path;
+      return res;
+    }
 
-		public abstract string UnevaluatedValue { get; }
+    public abstract string UnevaluatedValue { get; }
 
-		internal abstract string GetPropertyValue ();
+    internal abstract string GetPropertyValue ();
 
-		internal abstract string GetName ();
+    internal abstract string GetName ();
 
-		public override string ToString ()
-		{
-			return "[" + Name + " = " + Value + "]";
-		}
-	}
-	
+    public override string ToString ()
+    {
+      return "[" + Name + " = " + Value + "]";
+    }
+  }
+  
 }

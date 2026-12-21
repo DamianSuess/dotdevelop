@@ -34,29 +34,29 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageCompatibilityNuGetProject : IPackageCompatibilityNuGetProject
-	{
-		MSBuildNuGetProject nugetProject;
+  class PackageCompatibilityNuGetProject : IPackageCompatibilityNuGetProject
+  {
+    MSBuildNuGetProject nugetProject;
 
-		public PackageCompatibilityNuGetProject (MSBuildNuGetProject nugetProject)
-		{
-			this.nugetProject = nugetProject;
-		}
+    public PackageCompatibilityNuGetProject (MSBuildNuGetProject nugetProject)
+    {
+      this.nugetProject = nugetProject;
+    }
 
-		public NuGetFramework TargetFramework {
-			get {
-				return nugetProject.GetMetadata<NuGetFramework> (NuGetProjectMetadataKeys.TargetFramework);
-			}
-		}
+    public NuGetFramework TargetFramework {
+      get {
+        return nugetProject.GetMetadata<NuGetFramework> (NuGetProjectMetadataKeys.TargetFramework);
+      }
+    }
 
-		public string GetInstalledPackageFilePath (PackageIdentity packageIdentity)
-		{
-			return nugetProject.FolderNuGetProject.GetInstalledPackageFilePath (packageIdentity);
-		}
+    public string GetInstalledPackageFilePath (PackageIdentity packageIdentity)
+    {
+      return nugetProject.FolderNuGetProject.GetInstalledPackageFilePath (packageIdentity);
+    }
 
-		public Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
-		{
-			return nugetProject.GetInstalledPackagesAsync (token);
-		}
-	}
+    public Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
+    {
+      return nugetProject.GetInstalledPackagesAsync (token);
+    }
+  }
 }

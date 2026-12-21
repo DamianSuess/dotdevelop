@@ -29,29 +29,29 @@ using SWC = System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	class TextCellViewBackend : CellViewBackend
-	{
-		public override void OnInitialize (CellView cellView, FrameworkElementFactory factory)
-		{
-			factory.AddHandler (SWC.Primitives.TextBoxBase.TextChangedEvent, new SWC.TextChangedEventHandler (OnTextChanged));
-			base.OnInitialize (cellView, factory);
-		}
+  class TextCellViewBackend : CellViewBackend
+  {
+    public override void OnInitialize (CellView cellView, FrameworkElementFactory factory)
+    {
+      factory.AddHandler (SWC.Primitives.TextBoxBase.TextChangedEvent, new SWC.TextChangedEventHandler (OnTextChanged));
+      base.OnInitialize (cellView, factory);
+    }
 
-		void OnTextChanged (object sender, SWC.TextChangedEventArgs routedEventArgs)
-		{
-			var view = (ITextCellViewFrontend)CellView;
-			var cell = sender as SWC.TextBox;
-			Load (cell);
-			SetCurrentEventRow ();
-			routedEventArgs.Handled = view.RaiseTextChanged (cell.Text);
-			if (routedEventArgs.Handled) {
-				var cursorPos = cell.SelectionStart;
-				cell.Text = view.Text;
-				cell.SelectionStart = cursorPos;
-			} else {
-				var e = cell.GetBindingExpression (SWC.TextBox.TextProperty);
-				e?.UpdateSource();
-			}
-		}
-	}
+    void OnTextChanged (object sender, SWC.TextChangedEventArgs routedEventArgs)
+    {
+      var view = (ITextCellViewFrontend)CellView;
+      var cell = sender as SWC.TextBox;
+      Load (cell);
+      SetCurrentEventRow ();
+      routedEventArgs.Handled = view.RaiseTextChanged (cell.Text);
+      if (routedEventArgs.Handled) {
+        var cursorPos = cell.SelectionStart;
+        cell.Text = view.Text;
+        cell.SelectionStart = cursorPos;
+      } else {
+        var e = cell.GetBindingExpression (SWC.TextBox.TextProperty);
+        e?.UpdateSource();
+      }
+    }
+  }
 }

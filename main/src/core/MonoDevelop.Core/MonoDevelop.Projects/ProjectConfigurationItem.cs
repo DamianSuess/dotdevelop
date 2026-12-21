@@ -26,19 +26,19 @@
 
 namespace MonoDevelop.Projects
 {
-	// <ItemGroup Label="ProjectConfigurations">
-	//   <ProjectConfiguration Include="Debug|AnyCPU">
-	//     <Configuration>Debug</Configuration>
-	//     <Platform>AnyCPU</Platform>
-	//   </ProjectConfiguration>
-	//   <ProjectConfiguration Include="Release|AnyCPU">
-	//     <Configuration>Release</Configuration>
-	//     <Platform>AnyCPU</Platform>
-	//   </ProjectConfiguration>
-	// </ItemGroup>
+  // <ItemGroup Label="ProjectConfigurations">
+  //   <ProjectConfiguration Include="Debug|AnyCPU">
+  //     <Configuration>Debug</Configuration>
+  //     <Platform>AnyCPU</Platform>
+  //   </ProjectConfiguration>
+  //   <ProjectConfiguration Include="Release|AnyCPU">
+  //     <Configuration>Release</Configuration>
+  //     <Platform>AnyCPU</Platform>
+  //   </ProjectConfiguration>
+  // </ItemGroup>
 
-	[ExportProjectItemType ("ProjectConfiguration")]
-	class ProjectConfigurationItem : ProjectItem
-	{
-	}
+  [ExportProjectItemType ("ProjectConfiguration")]
+  class ProjectConfigurationItem : ProjectItem
+  {
+  }
 }

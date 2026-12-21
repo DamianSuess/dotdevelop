@@ -30,80 +30,80 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class TemplateCategory
-	{
-		List<TemplateCategory> categories = new List<TemplateCategory> ();
-		List<SolutionTemplate> templates = new List<SolutionTemplate> ();
+  public class TemplateCategory
+  {
+    List<TemplateCategory> categories = new List<TemplateCategory> ();
+    List<SolutionTemplate> templates = new List<SolutionTemplate> ();
 
-		public TemplateCategory (string id, string name, string iconId, bool isDefault = false)
-		{
-			Id = id;
-			Name = name;
-			IconId = iconId;
-			IsDefault = isDefault;
-		}
+    public TemplateCategory (string id, string name, string iconId, bool isDefault = false)
+    {
+      Id = id;
+      Name = name;
+      IconId = iconId;
+      IsDefault = isDefault;
+    }
 
-		public string Id { get; private set; }
-		public string Name { get; private set; }
-		public string IconId { get; private set; }
-		public bool IsDefault { get; set; }
-		public bool IsTopLevel { get; set; }
-		public string MappedCategories { get; set; }
+    public string Id { get; private set; }
+    public string Name { get; private set; }
+    public string IconId { get; private set; }
+    public bool IsDefault { get; set; }
+    public bool IsTopLevel { get; set; }
+    public string MappedCategories { get; set; }
 
-		public void AddCategory (TemplateCategory category)
-		{
-			categories.Add (category);
-		}
+    public void AddCategory (TemplateCategory category)
+    {
+      categories.Add (category);
+    }
 
-		public IEnumerable<TemplateCategory> Categories {
-			get { return categories; }
-		}
+    public IEnumerable<TemplateCategory> Categories {
+      get { return categories; }
+    }
 
-		public IEnumerable<SolutionTemplate> Templates {
-			get { return templates; }
-		}
+    public IEnumerable<SolutionTemplate> Templates {
+      get { return templates; }
+    }
 
-		public void AddTemplate (SolutionTemplate template)
-		{
-			SolutionTemplate groupTemplate = templates.Find (t => t.IsGroupMatch (template));
-			if (groupTemplate != null) {
-				groupTemplate.AddGroupTemplate (template);
-			} else {
-				templates.Add (template);
-			}
-		}
+    public void AddTemplate (SolutionTemplate template)
+    {
+      SolutionTemplate groupTemplate = templates.Find (t => t.IsGroupMatch (template));
+      if (groupTemplate != null) {
+        groupTemplate.AddGroupTemplate (template);
+      } else {
+        templates.Add (template);
+      }
+    }
 
-		public TemplateCategory Clone ()
-		{
-			var clone = new TemplateCategory (Id, Name, IconId) {
-				IsDefault = IsDefault,
-				IsTopLevel = IsTopLevel,
-				MappedCategories = MappedCategories
-			};
-			foreach (TemplateCategory child in categories) {
-				clone.AddCategory (child.Clone ());
-			}
-			return clone;
-		}
+    public TemplateCategory Clone ()
+    {
+      var clone = new TemplateCategory (Id, Name, IconId) {
+        IsDefault = IsDefault,
+        IsTopLevel = IsTopLevel,
+        MappedCategories = MappedCategories
+      };
+      foreach (TemplateCategory child in categories) {
+        clone.AddCategory (child.Clone ());
+      }
+      return clone;
+    }
 
-		public bool IsMatch (string category)
-		{
-			return Id == category;
-		}
+    public bool IsMatch (string category)
+    {
+      return Id == category;
+    }
 
-		public void RemoveEmptyCategories ()
-		{
-			foreach (TemplateCategory child in categories) {
-				child.RemoveEmptyCategories ();
-			}
+    public void RemoveEmptyCategories ()
+    {
+      foreach (TemplateCategory child in categories) {
+        child.RemoveEmptyCategories ();
+      }
 
-			categories.RemoveAll (category => !category.HasChildren ());
-		}
+      categories.RemoveAll (category => !category.HasChildren ());
+    }
 
-		public bool HasChildren ()
-		{
-			return templates.Any () || categories.Any ();
-		}
-	}
+    public bool HasChildren ()
+    {
+      return templates.Any () || categories.Any ();
+    }
+  }
 }
 

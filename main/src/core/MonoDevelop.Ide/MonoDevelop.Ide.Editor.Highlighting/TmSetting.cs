@@ -35,63 +35,63 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	sealed class TmSetting
-	{
-		public readonly string Name = ""; // not defined in vs.net
+  sealed class TmSetting
+  {
+    public readonly string Name = ""; // not defined in vs.net
 
-		IReadOnlyList<StackMatchExpression> scopes;
-		public IReadOnlyList<StackMatchExpression> Scopes { get { return scopes; } }
+    IReadOnlyList<StackMatchExpression> scopes;
+    public IReadOnlyList<StackMatchExpression> Scopes { get { return scopes; } }
 
-		IReadOnlyDictionary<string, PObject> settings;
+    IReadOnlyDictionary<string, PObject> settings;
 
-		internal IReadOnlyDictionary<string, PObject> Settings {
-			get {
-				return settings;
-			}
-		}
+    internal IReadOnlyDictionary<string, PObject> Settings {
+      get {
+        return settings;
+      }
+    }
 
-		internal TmSetting (string name, IReadOnlyList<StackMatchExpression> scopes, IReadOnlyDictionary<string, PObject> settings)
-		{
-			Name = name;
-			this.scopes = scopes ?? new List<StackMatchExpression> ();
-			this.settings = settings ?? new Dictionary<string, PObject> ();
-		}
+    internal TmSetting (string name, IReadOnlyList<StackMatchExpression> scopes, IReadOnlyDictionary<string, PObject> settings)
+    {
+      Name = name;
+      this.scopes = scopes ?? new List<StackMatchExpression> ();
+      this.settings = settings ?? new Dictionary<string, PObject> ();
+    }
 
-		public bool TryGetSetting (string key, out PObject value)
-		{
-			return settings.TryGetValue (key, out value);
-		}
+    public bool TryGetSetting (string key, out PObject value)
+    {
+      return settings.TryGetValue (key, out value);
+    }
 
-		public bool TryGetColor (string key, out HslColor color)
-		{
-			PObject value;
-			if (!settings.TryGetValue (key, out value)) {
-				color = new HslColor (0, 0, 0);
-				return false;
-			}
-			try {
-				color = HslColor.Parse (((PString)value).Value);
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while parsing color " + key, e);
-				color = new HslColor (0, 0, 0);
-				return false;
-			}
-			return true;
-		}
+    public bool TryGetColor (string key, out HslColor color)
+    {
+      PObject value;
+      if (!settings.TryGetValue (key, out value)) {
+        color = new HslColor (0, 0, 0);
+        return false;
+      }
+      try {
+        color = HslColor.Parse (((PString)value).Value);
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while parsing color " + key, e);
+        color = new HslColor (0, 0, 0);
+        return false;
+      }
+      return true;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[ThemeSetting: Name={0}]", Name);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[ThemeSetting: Name={0}]", Name);
+    }
 
-		internal static bool IsSettingMatch (ScopeStack scopes, StackMatchExpression expr)
-		{
-			string cs = null;
-			int d = 0;
-			if (EditorTheme.IsCompatibleScope (expr, scopes, ref cs, ref d)) {
-				return true;
-			}
-			return false;
-		}
-	}
+    internal static bool IsSettingMatch (ScopeStack scopes, StackMatchExpression expr)
+    {
+      string cs = null;
+      int d = 0;
+      if (EditorTheme.IsCompatibleScope (expr, scopes, ref cs, ref d)) {
+        return true;
+      }
+      return false;
+    }
+  }
 }

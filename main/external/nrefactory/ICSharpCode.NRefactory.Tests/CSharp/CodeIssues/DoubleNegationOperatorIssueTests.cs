@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class DoubleNegationOperatorIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class DoubleNegationOperatorIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	bool GetBool () { }
@@ -46,7 +46,7 @@ class TestClass
 		x = !(!(GetBool ()));
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	bool GetBool () { }
@@ -57,7 +57,7 @@ class TestClass
 		x = GetBool ();
 	}
 }";
-			Test<DoubleNegationOperatorIssue> (input, 2, output);
-		}
-	}
+      Test<DoubleNegationOperatorIssue> (input, 2, output);
+    }
+  }
 }

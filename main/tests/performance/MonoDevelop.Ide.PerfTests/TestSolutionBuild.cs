@@ -34,34 +34,34 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Ide.PerfTests
 {
-	[TestFixture ()]
-	[BenchmarkCategory]
-	public class TestSolutionBuild : UITestBase
-	{
-		public override void SetUp ()
-		{
-			InstrumentationService.Enabled = true;
-			PreStart ();
-		}
+  [TestFixture ()]
+  [BenchmarkCategory]
+  public class TestSolutionBuild : UITestBase
+  {
+    public override void SetUp ()
+    {
+      InstrumentationService.Enabled = true;
+      PreStart ();
+    }
 
-		[Test ()]
-		[Benchmark (Tolerance = 0.30)]
-		public void TestBuild ()
-		{
-			OpenApplicationAndWait ();
+    [Test ()]
+    [Benchmark (Tolerance = 0.30)]
+    public void TestBuild ()
+    {
+      OpenApplicationAndWait ();
 
-			OpenExampleSolutionAndWait (out var waitForPackages);
+      OpenExampleSolutionAndWait (out var waitForPackages);
 
-			//if (waitForPackages) {
-			//	// The package system emits signals on the Solution object, but we don't have access to that,
-			//	// so we watch the statusbar for notification that packages are updated.
-			//	UserInterfaceTesting.Ide.WaitForStatusMessage (new [] {"Packages successfully restored."});
-			//}
-			Session.RunAndWaitForTimer (() => Session.ExecuteCommand (Commands.ProjectCommands.BuildSolution), "Ide.Shell.ProjectBuilt", 60000);
+      //if (waitForPackages) {
+      //  // The package system emits signals on the Solution object, but we don't have access to that,
+      //  // so we watch the statusbar for notification that packages are updated.
+      //  UserInterfaceTesting.Ide.WaitForStatusMessage (new [] {"Packages successfully restored."});
+      //}
+      Session.RunAndWaitForTimer (() => Session.ExecuteCommand (Commands.ProjectCommands.BuildSolution), "Ide.Shell.ProjectBuilt", 60000);
 
-			var t = Session.GetTimerDuration ("Ide.Shell.ProjectBuilt");
+      var t = Session.GetTimerDuration ("Ide.Shell.ProjectBuilt");
 
-			Benchmark.SetTime (t.TotalSeconds);
-		}
-	}
+      Benchmark.SetTime (t.TotalSeconds);
+    }
+  }
 }

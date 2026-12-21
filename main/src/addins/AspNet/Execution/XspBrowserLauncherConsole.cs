@@ -30,55 +30,55 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.AspNet.Execution
 {
-	class XspBrowserLauncherConsole : OperationConsole
-	{
-		readonly OperationConsole real;
-		LineInterceptingTextWriter outWriter;
-		Action <string> launchBrowser;
-		IDisposable cancelReg;
-		
-		const int MAX_WATCHED_LINES = 30;
-		
-		public XspBrowserLauncherConsole (OperationConsole real, Action <string> launchBrowser)
-		{
-			this.real = real;
-			this.launchBrowser = launchBrowser;
-			cancelReg = real.CancellationToken.Register (CancellationSource.Cancel);
-		}
-		
-		public override void Dispose ()
-		{
-			cancelReg.Dispose ();
-			real.Dispose ();
-		}
+  class XspBrowserLauncherConsole : OperationConsole
+  {
+    readonly OperationConsole real;
+    LineInterceptingTextWriter outWriter;
+    Action <string> launchBrowser;
+    IDisposable cancelReg;
+    
+    const int MAX_WATCHED_LINES = 30;
+    
+    public XspBrowserLauncherConsole (OperationConsole real, Action <string> launchBrowser)
+    {
+      this.real = real;
+      this.launchBrowser = launchBrowser;
+      cancelReg = real.CancellationToken.Register (CancellationSource.Cancel);
+    }
+    
+    public override void Dispose ()
+    {
+      cancelReg.Dispose ();
+      real.Dispose ();
+    }
 
-		public override TextReader In {
-			get { return real.In; }
-		}
-		
-		public override TextWriter Out {
-			get {
-				if (outWriter == null)
-					outWriter = new LineInterceptingTextWriter (real.Out, delegate {
-						string line = outWriter.GetLine();
-						if (line.Contains ("Listening on port: ")) {
-							string port = System.Text.RegularExpressions.Regex.Match (line, "(?<=port: )[0-9]*(?= )").Value;
-							launchBrowser (port);
-							outWriter.FinishedIntercepting = true;
-						} else if (outWriter.LineCount > MAX_WATCHED_LINES) {
-							outWriter.FinishedIntercepting = true;
-						}
-					});
-				return outWriter;
-			}
-		}
-		
-		public override TextWriter Error {
-			get { return real.Error; }
-		}
-		
-		public override TextWriter Log {
-			get { return real.Log; }
-		}
-	}
+    public override TextReader In {
+      get { return real.In; }
+    }
+    
+    public override TextWriter Out {
+      get {
+        if (outWriter == null)
+          outWriter = new LineInterceptingTextWriter (real.Out, delegate {
+            string line = outWriter.GetLine();
+            if (line.Contains ("Listening on port: ")) {
+              string port = System.Text.RegularExpressions.Regex.Match (line, "(?<=port: )[0-9]*(?= )").Value;
+              launchBrowser (port);
+              outWriter.FinishedIntercepting = true;
+            } else if (outWriter.LineCount > MAX_WATCHED_LINES) {
+              outWriter.FinishedIntercepting = true;
+            }
+          });
+        return outWriter;
+      }
+    }
+    
+    public override TextWriter Error {
+      get { return real.Error; }
+    }
+    
+    public override TextWriter Log {
+      get { return real.Log; }
+    }
+  }
 }

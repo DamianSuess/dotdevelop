@@ -37,33 +37,33 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public abstract class ParameterHintingData
-	{
-		public abstract int ParameterCount {
-			get;
-		}
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  public abstract class ParameterHintingData
+  {
+    public abstract int ParameterCount {
+      get;
+    }
 
-		public abstract bool IsParameterListAllowed {
-			get;
-		}
+    public abstract bool IsParameterListAllowed {
+      get;
+    }
 
-		public ParameterHintingData ()
-		{
+    public ParameterHintingData ()
+    {
 
-		}
+    }
 
-		[Obsolete("Obsolete use parameterless constructor.")]
-		public ParameterHintingData (ISymbol symbol)
-		{
+    [Obsolete("Obsolete use parameterless constructor.")]
+    public ParameterHintingData (ISymbol symbol)
+    {
 
-		}
+    }
 
-		public abstract string GetParameterName (int parameter);
+    public abstract string GetParameterName (int parameter);
 
-		public virtual Task<TooltipInformation> CreateTooltipInformation (TextEditor editor, DocumentContext ctx, int currentParameter, bool smartWrap, CancellationToken cancelToken)
-		{
-			return Task.FromResult (new TooltipInformation ());
-		}
-	}
+    public virtual Task<TooltipInformation> CreateTooltipInformation (TextEditor editor, DocumentContext ctx, int currentParameter, bool smartWrap, CancellationToken cancelToken)
+    {
+      return Task.FromResult (new TooltipInformation ());
+    }
+  }
 }

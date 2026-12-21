@@ -5,14 +5,14 @@
 
 namespace MonoDevelop.Core.Web
 {
-	/// <summary>
-	/// Result of an attempt to acquire credentials.
-	/// Keep in sync with NuGet.VisualStudio.VsCredentialStatus
-	/// </summary>
-	enum CredentialStatus
-	{
-		Success,
-		ProviderNotApplicable,
-		UserCanceled
-	}
+  /// <summary>
+  /// Result of an attempt to acquire credentials.
+  /// Keep in sync with NuGet.VisualStudio.VsCredentialStatus
+  /// </summary>
+  enum CredentialStatus
+  {
+    Success,
+    ProviderNotApplicable,
+    UserCanceled
+  }
 }

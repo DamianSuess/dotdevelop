@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class OptionalParameterHierarchyMismatchIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+  [TestFixture]
+  public class OptionalParameterHierarchyMismatchIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 class Base
 {
 	public virtual void TestMethod(int value = 1) {}
@@ -53,12 +53,12 @@ class Derived : Base
 {
 	public override void TestMethod(int value = 1) {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullCase ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestNullCase ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 class Base
 {
 	public virtual void TestMethod(object value = null) {}
@@ -67,12 +67,12 @@ class Derived : Base
 {
 	public override void TestMethod(object value = null) {}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestInterface ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestInterface ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 interface IBase
 {
 	void TestMethod(int value = 1);
@@ -89,12 +89,12 @@ class Derived : IBase
 {
 	public void TestMethod(int value = 1) {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIndexer ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestIndexer ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 interface IBase
 {
 	int this[int x = 1]
@@ -123,12 +123,12 @@ class Derived : IBase
 		get;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForCorrect ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestDisabledForCorrect ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 interface IBase
 {
 	void TestMethod(int value = 1);
@@ -137,12 +137,12 @@ class Derived : IBase
 {
 	public void TestMethod(int value = 1) {}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestAddOptional ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestAddOptional ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 class Base
 {
 	public virtual void TestMethod(int value) {}
@@ -159,12 +159,12 @@ class Derived : Base
 {
 	public override void TestMethod(int value) {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveOptional ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestRemoveOptional ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 class Base
 {
 	public virtual void TestMethod(int value = 1) {}
@@ -181,12 +181,12 @@ class Derived : Base
 {
 	public override void TestMethod(int value = 1) {}
 }");
-		}
-	
-		[Test]
-		public void TestTakeDeclarationValue()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    }
+  
+    [Test]
+    public void TestTakeDeclarationValue()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 class A
 {
 	public virtual void Foo(int a = 1)
@@ -234,12 +234,12 @@ class C : B
 	}
 }", 1);
 
-		}
+    }
 
-		[Test]
-		public void TestDisableForInterfaceMismatch ()
-		{
-			TestWrongContext<OptionalParameterHierarchyMismatchIssue>(@"class A
+    [Test]
+    public void TestDisableForInterfaceMismatch ()
+    {
+      TestWrongContext<OptionalParameterHierarchyMismatchIssue>(@"class A
 {
     public virtual void Foo(int a = 1)
     {
@@ -260,13 +260,13 @@ class B : A, IA
 
     }
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<OptionalParameterHierarchyMismatchIssue>(@"
 class Base
 {
 	public virtual void TestMethod(int value = 1) {}
@@ -276,12 +276,12 @@ class Derived : Base
 	// ReSharper disable once OptionalParameterHierarchyMismatch
 	public override void TestMethod(int value = 2) {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEnumValue ()
-		{
-			Test<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestEnumValue ()
+    {
+      Test<OptionalParameterHierarchyMismatchIssue>(@"
 enum FooBar { Foo, Bar }
 class Base
 {
@@ -300,12 +300,12 @@ class Derived : Base
 {
 	public override void TestMethod(FooBar value = FooBar.Foo) {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisableForExplicitInterfaceImplementation ()
-		{
-			TestWrongContext<OptionalParameterHierarchyMismatchIssue>(@"
+    [Test]
+    public void TestDisableForExplicitInterfaceImplementation ()
+    {
+      TestWrongContext<OptionalParameterHierarchyMismatchIssue>(@"
 interface IA
 {
     void Foo(int a = 1);
@@ -318,6 +318,6 @@ class B : IA
     {
     }
 }");
-		}
-	}
+    }
+  }
 }

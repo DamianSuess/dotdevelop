@@ -31,131 +31,131 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	class ContentCallbackRegistry
-	{
-		List<ContentCallback> contentCallbacks;
-		Func<Type,object> contentGetter;
+  class ContentCallbackRegistry
+  {
+    List<ContentCallback> contentCallbacks;
+    Func<Type,object> contentGetter;
 
-		class ContentCallback : IDisposable
-		{
-			public bool IsAddCallback;
-			public ContentCallbackRegistry Owner;
-			public Type ContentType;
-			public Delegate Callback;
-			public object Content;
+    class ContentCallback : IDisposable
+    {
+      public bool IsAddCallback;
+      public ContentCallbackRegistry Owner;
+      public Type ContentType;
+      public Delegate Callback;
+      public object Content;
 
-			public void Dispose ()
-			{
-				Owner.contentCallbacks.Remove (this);
-			}
-		}
+      public void Dispose ()
+      {
+        Owner.contentCallbacks.Remove (this);
+      }
+    }
 
-		class ContentAddedOrRemovedCallback : IDisposable
-		{
-			public IDisposable ContentAddedRegistration;
-			public IDisposable ContentRemovedRegistration;
+    class ContentAddedOrRemovedCallback : IDisposable
+    {
+      public IDisposable ContentAddedRegistration;
+      public IDisposable ContentRemovedRegistration;
 
-			public void Dispose ()
-			{
-				ContentAddedRegistration.Dispose ();
-				ContentRemovedRegistration.Dispose ();
-			}
-		}
+      public void Dispose ()
+      {
+        ContentAddedRegistration.Dispose ();
+        ContentRemovedRegistration.Dispose ();
+      }
+    }
 
-		public ContentCallbackRegistry (Func<Type,object> contentGetter)
-		{
-			this.contentGetter = contentGetter;
-		}
+    public ContentCallbackRegistry (Func<Type,object> contentGetter)
+    {
+      this.contentGetter = contentGetter;
+    }
 
-		public IDisposable RunWhenContentAdded<T> (Action<T> contentCallback)
-		{
-			if (contentCallbacks == null)
-				contentCallbacks = new List<ContentCallback> ();
-			var registration = new ContentCallback {
-				IsAddCallback = true,
-				Owner = this,
-				ContentType = typeof (T),
-				Callback = contentCallback
-			};
-			contentCallbacks.Add (registration);
-			var content = contentGetter (typeof(T));
-			if (content != null)
-				InvokeCallback (content, registration);
-			return registration;
-		}
+    public IDisposable RunWhenContentAdded<T> (Action<T> contentCallback)
+    {
+      if (contentCallbacks == null)
+        contentCallbacks = new List<ContentCallback> ();
+      var registration = new ContentCallback {
+        IsAddCallback = true,
+        Owner = this,
+        ContentType = typeof (T),
+        Callback = contentCallback
+      };
+      contentCallbacks.Add (registration);
+      var content = contentGetter (typeof(T));
+      if (content != null)
+        InvokeCallback (content, registration);
+      return registration;
+    }
 
-		public IDisposable RunWhenContentRemoved<T> (Action<T> contentCallback)
-		{
-			if (contentCallbacks == null)
-				contentCallbacks = new List<ContentCallback> ();
-			var registration = new ContentCallback {
-				IsAddCallback = false,
-				Owner = this,
-				ContentType = typeof (T),
-				Content = contentGetter (typeof (T)),
-				Callback = contentCallback
-			};
-			contentCallbacks.Add (registration);
-			return registration;
-		}
+    public IDisposable RunWhenContentRemoved<T> (Action<T> contentCallback)
+    {
+      if (contentCallbacks == null)
+        contentCallbacks = new List<ContentCallback> ();
+      var registration = new ContentCallback {
+        IsAddCallback = false,
+        Owner = this,
+        ContentType = typeof (T),
+        Content = contentGetter (typeof (T)),
+        Callback = contentCallback
+      };
+      contentCallbacks.Add (registration);
+      return registration;
+    }
 
-		public IDisposable RunWhenContentAddedOrRemoved<T> (Action<T> addedCallback, Action<T> removedCallback)
-		{
-			return new ContentAddedOrRemovedCallback {
-				ContentAddedRegistration = RunWhenContentAdded (addedCallback),
-				ContentRemovedRegistration = RunWhenContentRemoved (removedCallback)
-			};
-		}
+    public IDisposable RunWhenContentAddedOrRemoved<T> (Action<T> addedCallback, Action<T> removedCallback)
+    {
+      return new ContentAddedOrRemovedCallback {
+        ContentAddedRegistration = RunWhenContentAdded (addedCallback),
+        ContentRemovedRegistration = RunWhenContentRemoved (removedCallback)
+      };
+    }
 
-		public void InvokeContentChangeCallbacks ()
-		{
-			if (contentCallbacks == null)
-				return;
+    public void InvokeContentChangeCallbacks ()
+    {
+      if (contentCallbacks == null)
+        return;
 
-			// Get the list of callbacks, grouped by content type
+      // Get the list of callbacks, grouped by content type
 
-			foreach (var callbackSet in contentCallbacks.GroupBy (c => c.ContentType).ToList ()) {
-				var content = contentGetter (callbackSet.Key);
-				foreach (var callback in callbackSet)
-					InvokeCallback (content, callback);
-			}
-		}
+      foreach (var callbackSet in contentCallbacks.GroupBy (c => c.ContentType).ToList ()) {
+        var content = contentGetter (callbackSet.Key);
+        foreach (var callback in callbackSet)
+          InvokeCallback (content, callback);
+      }
+    }
 
-		void InvokeCallback (object content, ContentCallback callback)
-		{
-			bool invoke = false;
-			object contentArg = content;
-			if (callback.IsAddCallback) {
-				if (content != null && content != callback.Content)
-					invoke = true;
-				callback.Content = content;
-			} else {
-				if (content == null) {
-					if (callback.Content != null) {
-						invoke = true;
-						contentArg = callback.Content;
-						callback.Content = null;
-					}
-				} else {
-					// Content is available
-					if (callback.Content == null)
-						// Store the content, it will be used as argument when invoking this callback if the content is removed
-						callback.Content = content;
-					else if (callback.Content != content) {
-						// Content for this callback was stored, but the instance has changed. The callback has to be invoked for the old content
-						invoke = true;
-						contentArg = callback.Content;
-						callback.Content = content;
-					}
-				}
-			}
-			if (invoke) {
-				try {
-					callback.Callback.DynamicInvoke (contentArg);
-				} catch (Exception ex) {
-					LoggingService.LogInternalError ("Content callback invocation failed", ex);
-				}
-			}
-		}
-	}
+    void InvokeCallback (object content, ContentCallback callback)
+    {
+      bool invoke = false;
+      object contentArg = content;
+      if (callback.IsAddCallback) {
+        if (content != null && content != callback.Content)
+          invoke = true;
+        callback.Content = content;
+      } else {
+        if (content == null) {
+          if (callback.Content != null) {
+            invoke = true;
+            contentArg = callback.Content;
+            callback.Content = null;
+          }
+        } else {
+          // Content is available
+          if (callback.Content == null)
+            // Store the content, it will be used as argument when invoking this callback if the content is removed
+            callback.Content = content;
+          else if (callback.Content != content) {
+            // Content for this callback was stored, but the instance has changed. The callback has to be invoked for the old content
+            invoke = true;
+            contentArg = callback.Content;
+            callback.Content = content;
+          }
+        }
+      }
+      if (invoke) {
+        try {
+          callback.Callback.DynamicInvoke (contentArg);
+        } catch (Exception ex) {
+          LoggingService.LogInternalError ("Content callback invocation failed", ex);
+        }
+      }
+    }
+  }
 }

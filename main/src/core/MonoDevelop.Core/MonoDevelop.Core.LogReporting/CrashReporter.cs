@@ -30,10 +30,10 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.LogReporting
 {
-	[TypeExtensionPoint]
-	public abstract class CrashReporter
-	{
-		public abstract void ReportCrash (Exception ex, bool willShutDown, IEnumerable<string> tags);
-	}
+  [TypeExtensionPoint]
+  public abstract class CrashReporter
+  {
+    public abstract void ReportCrash (Exception ex, bool willShutDown, IEnumerable<string> tags);
+  }
 }
 

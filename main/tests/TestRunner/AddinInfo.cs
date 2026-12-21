@@ -6,7 +6,7 @@ using Mono.Addins.Description;
 [assembly:Addin ("TestRunner", 
     Namespace = "MonoDevelop",
     Version = MonoDevelop.BuildInfo.Version,
-	Category = "MonoDevelop Core")]
+  Category = "MonoDevelop Core")]
 
 [assembly:AddinName ("Test Runner")]
 [assembly:AddinDescription ("Test runner for the MonoDevelop unit tests")]

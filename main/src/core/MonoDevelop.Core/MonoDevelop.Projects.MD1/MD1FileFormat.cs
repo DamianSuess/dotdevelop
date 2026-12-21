@@ -37,122 +37,122 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects.MD1
 {
-	class MD1FileFormat
-	{
-		public static readonly MD1FileFormat Instance = new MD1FileFormat ();
+  class MD1FileFormat
+  {
+    public static readonly MD1FileFormat Instance = new MD1FileFormat ();
 
-		public FilePath GetValidFormatName (object obj, FilePath fileName)
-		{
-			if (obj is WorkspaceItem && !(obj is Solution))
-				return Path.ChangeExtension (fileName, ".mdw");
-			throw new InvalidOperationException ();
-		}
+    public FilePath GetValidFormatName (object obj, FilePath fileName)
+    {
+      if (obj is WorkspaceItem && !(obj is Solution))
+        return Path.ChangeExtension (fileName, ".mdw");
+      throw new InvalidOperationException ();
+    }
 
-		public bool CanReadFile (FilePath file, Type expectedType)
-		{
-			string ext = Path.GetExtension (file);
-			return string.Equals (ext, ".mdw", StringComparison.OrdinalIgnoreCase) && expectedType.IsAssignableFrom (typeof(WorkspaceItem));
-		}
-		
-		public bool CanWriteFile (object obj)
-		{
-			return (obj is WorkspaceItem && !(obj is Solution));
-		}
+    public bool CanReadFile (FilePath file, Type expectedType)
+    {
+      string ext = Path.GetExtension (file);
+      return string.Equals (ext, ".mdw", StringComparison.OrdinalIgnoreCase) && expectedType.IsAssignableFrom (typeof(WorkspaceItem));
+    }
+    
+    public bool CanWriteFile (object obj)
+    {
+      return (obj is WorkspaceItem && !(obj is Solution));
+    }
 
-		async public Task WriteFile (FilePath file, object node, ProgressMonitor monitor)
-		{
-			string tmpfilename = null;
-			try {
-				try {
-					if (File.Exists (file))
-						tmpfilename = Path.GetTempFileName ();
-				} catch (IOException) {
-				}
+    async public Task WriteFile (FilePath file, object node, ProgressMonitor monitor)
+    {
+      string tmpfilename = null;
+      try {
+        try {
+          if (File.Exists (file))
+            tmpfilename = Path.GetTempFileName ();
+        } catch (IOException) {
+        }
 
-				if (tmpfilename == null) {
-					await WriteFileInternal (file, file, node, monitor);
-				} else {
-					await WriteFileInternal (file, tmpfilename, node, monitor);
-					File.Delete (file);
-					File.Move (tmpfilename, file);
-				}
-			} catch {
-				if (tmpfilename != String.Empty && File.Exists (tmpfilename))
-					File.Delete (tmpfilename);
-				throw;
-			}
-		}
+        if (tmpfilename == null) {
+          await WriteFileInternal (file, file, node, monitor);
+        } else {
+          await WriteFileInternal (file, tmpfilename, node, monitor);
+          File.Delete (file);
+          File.Move (tmpfilename, file);
+        }
+      } catch {
+        if (tmpfilename != String.Empty && File.Exists (tmpfilename))
+          File.Delete (tmpfilename);
+        throw;
+      }
+    }
 
-		Task WriteFileInternal (FilePath actualFile, FilePath outFile, object node, ProgressMonitor monitor)
-		{
-			return WriteWorkspaceItem (actualFile, outFile, (WorkspaceItem) node, monitor);
-		}
+    Task WriteFileInternal (FilePath actualFile, FilePath outFile, object node, ProgressMonitor monitor)
+    {
+      return WriteWorkspaceItem (actualFile, outFile, (WorkspaceItem) node, monitor);
+    }
 
-		async Task WriteWorkspaceItem (FilePath actualFile, FilePath outFile, WorkspaceItem item, ProgressMonitor monitor)
-		{
-			Workspace ws = item as Workspace;
-			if (ws != null) {
-				monitor.BeginTask (null, ws.Items.Count);
-				try {
-					foreach (WorkspaceItem it in ws.Items) {
-						await it.SaveAsync (monitor);
-						monitor.Step (1);
-					}
-				} finally {
-					monitor.EndTask ();
-				}
-			}
+    async Task WriteWorkspaceItem (FilePath actualFile, FilePath outFile, WorkspaceItem item, ProgressMonitor monitor)
+    {
+      Workspace ws = item as Workspace;
+      if (ws != null) {
+        monitor.BeginTask (null, ws.Items.Count);
+        try {
+          foreach (WorkspaceItem it in ws.Items) {
+            await it.SaveAsync (monitor);
+            monitor.Step (1);
+          }
+        } finally {
+          monitor.EndTask ();
+        }
+      }
 
-			await Task.Run (delegate {
-				StreamWriter sw = new StreamWriter (outFile);
-				try {
-					monitor.BeginTask (GettextCatalog.GetString ("Saving item: {0}", actualFile), 1);
-					XmlTextWriter tw = new XmlTextWriter (sw);
-					tw.Formatting = Formatting.Indented;
-					XmlDataSerializer ser = new XmlDataSerializer (MD1ProjectService.DataContext);
-					ser.SerializationContext.BaseFile = actualFile;
-					ser.SerializationContext.ProgressMonitor = monitor;
-					ser.Serialize (sw, item, typeof(WorkspaceItem));
-				} catch (Exception ex) {
-					monitor.ReportError (GettextCatalog.GetString ("Could not save item: {0}", actualFile), ex);
-					throw;
-				} finally {
-					monitor.EndTask ();
-					sw.Close ();
-				}
-			});
-		}
+      await Task.Run (delegate {
+        StreamWriter sw = new StreamWriter (outFile);
+        try {
+          monitor.BeginTask (GettextCatalog.GetString ("Saving item: {0}", actualFile), 1);
+          XmlTextWriter tw = new XmlTextWriter (sw);
+          tw.Formatting = Formatting.Indented;
+          XmlDataSerializer ser = new XmlDataSerializer (MD1ProjectService.DataContext);
+          ser.SerializationContext.BaseFile = actualFile;
+          ser.SerializationContext.ProgressMonitor = monitor;
+          ser.Serialize (sw, item, typeof(WorkspaceItem));
+        } catch (Exception ex) {
+          monitor.ReportError (GettextCatalog.GetString ("Could not save item: {0}", actualFile), ex);
+          throw;
+        } finally {
+          monitor.EndTask ();
+          sw.Close ();
+        }
+      });
+    }
 
-		public async Task<object> ReadFile (FilePath fileName, Type expectedType, ProgressMonitor monitor)
-		{
-			string ext = Path.GetExtension (fileName);
-			if (!string.Equals (ext, ".mdw", StringComparison.OrdinalIgnoreCase))
-				throw new ArgumentException ();
+    public async Task<object> ReadFile (FilePath fileName, Type expectedType, ProgressMonitor monitor)
+    {
+      string ext = Path.GetExtension (fileName);
+      if (!string.Equals (ext, ".mdw", StringComparison.OrdinalIgnoreCase))
+        throw new ArgumentException ();
 
-			return await ReadWorkspaceItemFile (fileName, monitor);
-		}
+      return await ReadWorkspaceItemFile (fileName, monitor);
+    }
 
-		Task<object> ReadWorkspaceItemFile (FilePath fileName, ProgressMonitor monitor)
-		{
-			return Task<object>.Factory.StartNew (delegate {
-				XmlTextReader reader = new XmlTextReader (new StreamReader (fileName));
-				try {
-					monitor.BeginTask (string.Format (GettextCatalog.GetString ("Loading workspace item: {0}"), fileName), 1);
-					reader.MoveToContent ();
-					XmlDataSerializer ser = new XmlDataSerializer (MD1ProjectService.DataContext);
-					ser.SerializationContext.BaseFile = fileName;
-					ser.SerializationContext.ProgressMonitor = monitor;
-					WorkspaceItem entry = (WorkspaceItem)ser.Deserialize (reader, typeof(WorkspaceItem));
-					entry.FileName = fileName;
-					return entry;
-				} catch (Exception ex) {
-					monitor.ReportError (string.Format (GettextCatalog.GetString ("Could not load solution item: {0}"), fileName), ex);
-					throw;
-				} finally {
-					monitor.EndTask ();
-					reader.Close ();
-				}
-			});
-		}
-	}
+    Task<object> ReadWorkspaceItemFile (FilePath fileName, ProgressMonitor monitor)
+    {
+      return Task<object>.Factory.StartNew (delegate {
+        XmlTextReader reader = new XmlTextReader (new StreamReader (fileName));
+        try {
+          monitor.BeginTask (string.Format (GettextCatalog.GetString ("Loading workspace item: {0}"), fileName), 1);
+          reader.MoveToContent ();
+          XmlDataSerializer ser = new XmlDataSerializer (MD1ProjectService.DataContext);
+          ser.SerializationContext.BaseFile = fileName;
+          ser.SerializationContext.ProgressMonitor = monitor;
+          WorkspaceItem entry = (WorkspaceItem)ser.Deserialize (reader, typeof(WorkspaceItem));
+          entry.FileName = fileName;
+          return entry;
+        } catch (Exception ex) {
+          monitor.ReportError (string.Format (GettextCatalog.GetString ("Could not load solution item: {0}"), fileName), ex);
+          throw;
+        } finally {
+          monitor.EndTask ();
+          reader.Close ();
+        }
+      });
+    }
+  }
 }

@@ -38,55 +38,55 @@ using Mono.TextEditor.Highlighting;
 
 namespace Mono.TextEditor
 {
-	static class BookmarkActions
-	{
-		static int GetNextOffset (TextDocument document, int lineNumber)
-		{
-			int startLineNumber = lineNumber + 1;
-			if (startLineNumber > document.Length) 
-				startLineNumber = 0;
-			var line = document.GetLinesStartingAt (startLineNumber).FirstOrDefault (l => document.IsBookmarked (l));
-			return line != null ? line.Offset : -1;
-		}
-		
-		public static void GotoNext (TextEditorData data)
-		{
-			int offset = GetNextOffset (data.Document, data.Caret.Line);
-			if (offset < 0)
-				offset = GetNextOffset (data.Document, -1);
-			if (offset >= 0)
-				data.Caret.Offset = offset;
-		}
-		
-		static int GetPrevOffset (TextDocument document, int lineNumber)
-		{
-			int startLineNumber = lineNumber - 1;
-			if (startLineNumber < 0) 
-				startLineNumber =  document.Length - 1;
-			var line = document.GetLinesReverseStartingAt (startLineNumber - 1).FirstOrDefault (l => document.IsBookmarked (l));
-			return line != null ? line.Offset : -1;
-		}
-		
-		public static void GotoPrevious (TextEditorData data)
-		{
-			int offset = GetPrevOffset (data.Document, data.Caret.Line);
-			if (offset < 0)
-				offset = GetPrevOffset (data.Document, data.Document.LineCount);
-			if (offset >= 0)
-				data.Caret.Offset = offset;
-		}
-		
-		public static void ClearAll (TextEditorData data)
-		{
-			bool redraw = false;
-			foreach (DocumentLine line in data.Document.Lines) {
-				redraw |= data.Document.IsBookmarked (line);
-				data.Document.SetIsBookmarked (line, false);
-			}
-			if (redraw) {
-				data.Document.RequestUpdate (new UpdateAll ());
-				data.Document.CommitDocumentUpdate ();
-			}
-		}
-	}
+  static class BookmarkActions
+  {
+    static int GetNextOffset (TextDocument document, int lineNumber)
+    {
+      int startLineNumber = lineNumber + 1;
+      if (startLineNumber > document.Length) 
+        startLineNumber = 0;
+      var line = document.GetLinesStartingAt (startLineNumber).FirstOrDefault (l => document.IsBookmarked (l));
+      return line != null ? line.Offset : -1;
+    }
+    
+    public static void GotoNext (TextEditorData data)
+    {
+      int offset = GetNextOffset (data.Document, data.Caret.Line);
+      if (offset < 0)
+        offset = GetNextOffset (data.Document, -1);
+      if (offset >= 0)
+        data.Caret.Offset = offset;
+    }
+    
+    static int GetPrevOffset (TextDocument document, int lineNumber)
+    {
+      int startLineNumber = lineNumber - 1;
+      if (startLineNumber < 0) 
+        startLineNumber =  document.Length - 1;
+      var line = document.GetLinesReverseStartingAt (startLineNumber - 1).FirstOrDefault (l => document.IsBookmarked (l));
+      return line != null ? line.Offset : -1;
+    }
+    
+    public static void GotoPrevious (TextEditorData data)
+    {
+      int offset = GetPrevOffset (data.Document, data.Caret.Line);
+      if (offset < 0)
+        offset = GetPrevOffset (data.Document, data.Document.LineCount);
+      if (offset >= 0)
+        data.Caret.Offset = offset;
+    }
+    
+    public static void ClearAll (TextEditorData data)
+    {
+      bool redraw = false;
+      foreach (DocumentLine line in data.Document.Lines) {
+        redraw |= data.Document.IsBookmarked (line);
+        data.Document.SetIsBookmarked (line, false);
+      }
+      if (redraw) {
+        data.Document.RequestUpdate (new UpdateAll ());
+        data.Document.CommitDocumentUpdate ();
+      }
+    }
+  }
 }

@@ -34,65 +34,65 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Unused type parameter",
-		Description = "Type parameter is never used.",
-		Category = IssueCategories.RedundanciesInDeclarations,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "UnusedTypeParameter")]
-	public class UnusedTypeParameterIssue : GatherVisitorCodeIssueProvider
-	{
-		static FindReferences refFinder = new FindReferences();
+  [IssueDescription("Unused type parameter",
+    Description = "Type parameter is never used.",
+    Category = IssueCategories.RedundanciesInDeclarations,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "UnusedTypeParameter")]
+  public class UnusedTypeParameterIssue : GatherVisitorCodeIssueProvider
+  {
+    static FindReferences refFinder = new FindReferences();
 
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			var unit = context.RootNode as SyntaxTree;
-			if (unit == null)
-				return null;
-			return new GatherVisitor(context, unit);
-		}
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      var unit = context.RootNode as SyntaxTree;
+      if (unit == null)
+        return null;
+      return new GatherVisitor(context, unit);
+    }
 
-		protected static bool FindUsage(BaseRefactoringContext context, SyntaxTree unit,
-		                                 ITypeParameter typeParameter, AstNode declaration)
-		{
-			var found = false;
-			var searchScopes = refFinder.GetSearchScopes(typeParameter);
-			refFinder.FindReferencesInFile(searchScopes, context.Resolver,
-				(node, resolveResult) => {
-					if (node != declaration)
-						found = true;
-				}, context.CancellationToken);
-			return found;
-		}
+    protected static bool FindUsage(BaseRefactoringContext context, SyntaxTree unit,
+                                     ITypeParameter typeParameter, AstNode declaration)
+    {
+      var found = false;
+      var searchScopes = refFinder.GetSearchScopes(typeParameter);
+      refFinder.FindReferencesInFile(searchScopes, context.Resolver,
+        (node, resolveResult) => {
+          if (node != declaration)
+            found = true;
+        }, context.CancellationToken);
+      return found;
+    }
 
-		class GatherVisitor : GatherVisitorBase<UnusedTypeParameterIssue>
-		{
-			SyntaxTree unit;
+    class GatherVisitor : GatherVisitorBase<UnusedTypeParameterIssue>
+    {
+      SyntaxTree unit;
 
-			public GatherVisitor(BaseRefactoringContext ctx, SyntaxTree unit)
-				: base(ctx)
-			{
-				this.unit = unit;
-			}
+      public GatherVisitor(BaseRefactoringContext ctx, SyntaxTree unit)
+        : base(ctx)
+      {
+        this.unit = unit;
+      }
 
-			public override void VisitTypeParameterDeclaration(TypeParameterDeclaration decl)
-			{
-				base.VisitTypeParameterDeclaration(decl);
+      public override void VisitTypeParameterDeclaration(TypeParameterDeclaration decl)
+      {
+        base.VisitTypeParameterDeclaration(decl);
 
-				var resolveResult = ctx.Resolve(decl) as TypeResolveResult;
-				if (resolveResult == null)
-					return;
-				var typeParameter = resolveResult.Type as ITypeParameter;
-				if (typeParameter == null)
-					return;
-				var methodDecl = decl.Parent as MethodDeclaration;
-				if (methodDecl == null)
-					return;
+        var resolveResult = ctx.Resolve(decl) as TypeResolveResult;
+        if (resolveResult == null)
+          return;
+        var typeParameter = resolveResult.Type as ITypeParameter;
+        if (typeParameter == null)
+          return;
+        var methodDecl = decl.Parent as MethodDeclaration;
+        if (methodDecl == null)
+          return;
 
-				if (FindUsage(ctx, unit, typeParameter, decl))
-					return;
+        if (FindUsage(ctx, unit, typeParameter, decl))
+          return;
 
-				AddIssue(new CodeIssue(decl.NameToken, ctx.TranslateString("Type parameter is never used")) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+        AddIssue(new CodeIssue(decl.NameToken, ctx.TranslateString("Type parameter is never used")) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

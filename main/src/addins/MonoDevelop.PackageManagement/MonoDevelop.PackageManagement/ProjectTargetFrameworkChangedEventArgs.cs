@@ -28,16 +28,16 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProjectTargetFrameworkChangedEventArgs : EventArgs
-	{
-		public ProjectTargetFrameworkChangedEventArgs (IDotNetProject project, bool isReload)
-		{
-			Project = project;
-			IsReload = isReload;
-		}
+  internal class ProjectTargetFrameworkChangedEventArgs : EventArgs
+  {
+    public ProjectTargetFrameworkChangedEventArgs (IDotNetProject project, bool isReload)
+    {
+      Project = project;
+      IsReload = isReload;
+    }
 
-		public IDotNetProject Project { get; private set; }
-		public bool IsReload { get; private set; }
-	}
+    public IDotNetProject Project { get; private set; }
+    public bool IsReload { get; private set; }
+  }
 }
 

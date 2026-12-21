@@ -28,185 +28,185 @@ using System.CodeDom;
 
 namespace Stetic {
 
-	public class RadioGroup {
-		public string Name;
-		public ArrayList Widgets;
+  public class RadioGroup {
+    public string Name;
+    public ArrayList Widgets;
 
-		public RadioGroup (string name)
-		{
-			Name = name;
-			Widgets = new ArrayList ();
-		}
-	}
-	
-	public class RadioGroupManager: IRadioGroupManager
-	{
-		PropertyInfo groupProperty;
-		ArrayList groups;
-		Hashtable widgets;
+    public RadioGroup (string name)
+    {
+      Name = name;
+      Widgets = new ArrayList ();
+    }
+  }
+  
+  public class RadioGroupManager: IRadioGroupManager
+  {
+    PropertyInfo groupProperty;
+    ArrayList groups;
+    Hashtable widgets;
 
-		public RadioGroupManager (Type widgetType)
-		{
-			groupProperty = widgetType.GetProperty ("Group");
-			if (groupProperty == null || groupProperty.PropertyType != typeof (GLib.SList))
-				throw new ArgumentException ("No 'public GLib.SList Group' property on '" + widgetType.FullName + "'");
+    public RadioGroupManager (Type widgetType)
+    {
+      groupProperty = widgetType.GetProperty ("Group");
+      if (groupProperty == null || groupProperty.PropertyType != typeof (GLib.SList))
+        throw new ArgumentException ("No 'public GLib.SList Group' property on '" + widgetType.FullName + "'");
 
-			groups = new ArrayList ();
-			widgets = new Hashtable ();
-		}
+      groups = new ArrayList ();
+      widgets = new Hashtable ();
+    }
 
-		public event GroupsChangedDelegate GroupsChanged; 
+    public event GroupsChangedDelegate GroupsChanged; 
 
-		void EmitGroupsChanged ()
-		{
-			if (GroupsChanged != null)
-				GroupsChanged ();
-		}
+    void EmitGroupsChanged ()
+    {
+      if (GroupsChanged != null)
+        GroupsChanged ();
+    }
 
-		public IEnumerable GroupNames {
-			get {
-				string[] names = new string[groups.Count];
-				for (int i = 0; i < groups.Count; i++)
-					names[i] = ((RadioGroup)groups[i]).Name;
-				return names;
-			}
-		}
+    public IEnumerable GroupNames {
+      get {
+        string[] names = new string[groups.Count];
+        for (int i = 0; i < groups.Count; i++)
+          names[i] = ((RadioGroup)groups[i]).Name;
+        return names;
+      }
+    }
 
-		public string LastGroup {
-			get {
-				if (groups.Count == 0)
-					Add ("group1");
-				RadioGroup group = groups[groups.Count - 1] as RadioGroup;
-				return group.Name;
-			}
-		}
+    public string LastGroup {
+      get {
+        if (groups.Count == 0)
+          Add ("group1");
+        RadioGroup group = groups[groups.Count - 1] as RadioGroup;
+        return group.Name;
+      }
+    }
 
-		public RadioGroup FindGroup (string name)
-		{
-			for (int i = 0; i < groups.Count; i++) {
-				RadioGroup group = groups[i] as RadioGroup;
-				if (group.Name == name)
-					return group;
-			}
-			return null;
-		}
+    public RadioGroup FindGroup (string name)
+    {
+      for (int i = 0; i < groups.Count; i++) {
+        RadioGroup group = groups[i] as RadioGroup;
+        if (group.Name == name)
+          return group;
+      }
+      return null;
+    }
 
-		void IRadioGroupManager.Add (string name)
-		{
-			Add (name);
-		}
-		
-		public RadioGroup Add (string name)
-		{
-			RadioGroup group = new RadioGroup (name);
-			groups.Add (group);
-			EmitGroupsChanged ();
-			return group;
-		}
+    void IRadioGroupManager.Add (string name)
+    {
+      Add (name);
+    }
+    
+    public RadioGroup Add (string name)
+    {
+      RadioGroup group = new RadioGroup (name);
+      groups.Add (group);
+      EmitGroupsChanged ();
+      return group;
+    }
 
-		public void Rename (string oldName, string newName)
-		{
-			RadioGroup group = FindGroup (oldName);
-			if (group != null) {
-				group.Name = newName;
-				EmitGroupsChanged ();
-			}
-		}
+    public void Rename (string oldName, string newName)
+    {
+      RadioGroup group = FindGroup (oldName);
+      if (group != null) {
+        group.Name = newName;
+        EmitGroupsChanged ();
+      }
+    }
 
-		void RadioDestroyed (object obj, EventArgs args)
-		{
-			Gtk.Widget radio = obj as Gtk.Widget;
-			this[radio] = null;
-		}
+    void RadioDestroyed (object obj, EventArgs args)
+    {
+      Gtk.Widget radio = obj as Gtk.Widget;
+      this[radio] = null;
+    }
 
-		public string this[Gtk.Widget radio] {
-			get {
-				RadioGroup group = widgets[radio] as RadioGroup;
-				if (group != null)
-					return group.Name;
-				else
-					return null;
-			}
-			set {
-				GLib.SList group_value;
+    public string this[Gtk.Widget radio] {
+      get {
+        RadioGroup group = widgets[radio] as RadioGroup;
+        if (group != null)
+          return group.Name;
+        else
+          return null;
+      }
+      set {
+        GLib.SList group_value;
 
-				RadioGroup oldGroup = widgets[radio] as RadioGroup;
-				if (oldGroup == null) {
-					radio.Destroyed += RadioDestroyed;
-				} else {
-					if (oldGroup.Name == value)
-						return;
-					oldGroup.Widgets.Remove (radio);
-					if (oldGroup.Widgets.Count == 0) {
-						groups.Remove (oldGroup);
-						EmitGroupsChanged ();
-					}
-				}
+        RadioGroup oldGroup = widgets[radio] as RadioGroup;
+        if (oldGroup == null) {
+          radio.Destroyed += RadioDestroyed;
+        } else {
+          if (oldGroup.Name == value)
+            return;
+          oldGroup.Widgets.Remove (radio);
+          if (oldGroup.Widgets.Count == 0) {
+            groups.Remove (oldGroup);
+            EmitGroupsChanged ();
+          }
+        }
 
-				if (value == null) {
-					radio.Destroyed -= RadioDestroyed;
-					groupProperty.SetValue (radio, new GLib.SList (IntPtr.Zero), null);
-					widgets.Remove (radio);
-					return;
-				}
+        if (value == null) {
+          radio.Destroyed -= RadioDestroyed;
+          groupProperty.SetValue (radio, new GLib.SList (IntPtr.Zero), null);
+          widgets.Remove (radio);
+          return;
+        }
 
-				RadioGroup newGroup = FindGroup (value);
-				if (newGroup == null)
-					newGroup = Add (value);
+        RadioGroup newGroup = FindGroup (value);
+        if (newGroup == null)
+          newGroup = Add (value);
 
-				if (newGroup.Widgets.Count == 0)
-					group_value = new GLib.SList (IntPtr.Zero);
-				else
-					group_value = (GLib.SList)groupProperty.GetValue (newGroup.Widgets[0], null);
+        if (newGroup.Widgets.Count == 0)
+          group_value = new GLib.SList (IntPtr.Zero);
+        else
+          group_value = (GLib.SList)groupProperty.GetValue (newGroup.Widgets[0], null);
 
-				groupProperty.SetValue (radio, group_value, null);
-				newGroup.Widgets.Add (radio);
-				widgets[radio] = newGroup;
-			}
-		}
+        groupProperty.SetValue (radio, group_value, null);
+        newGroup.Widgets.Add (radio);
+        widgets[radio] = newGroup;
+      }
+    }
 
-		public string GladeGroupName (Gtk.Widget radio)
-		{
-			RadioGroup group = widgets[radio] as RadioGroup;
-			if (group == null || group.Widgets.Count == 0)
-				return null;
+    public string GladeGroupName (Gtk.Widget radio)
+    {
+      RadioGroup group = widgets[radio] as RadioGroup;
+      if (group == null || group.Widgets.Count == 0)
+        return null;
 
-			Gtk.Widget leader = (Gtk.Widget)group.Widgets[0];
-			return leader.Name;
-		}
-		
-		public CodeExpression GenerateGroupExpression (GeneratorContext ctx, Gtk.Widget widget)
-		{
-			// Returns and expression that represents the group to which the radio belongs.
-			// This expression can be an empty SList, if this is the first radio of the
-			// group that has been generated, or an SList taken from previously generated
-			// radios from the same group.
-			
-			RadioGroup group = widgets[widget] as RadioGroup;
-			CodeExpression var = null;
-			
-			foreach (Gtk.Widget radio in group.Widgets) {
-				if (radio == widget)
-					continue;
-				var = ctx.WidgetMap.GetWidgetExp (radio);
-				if (var != null)
-					break;
-			}
-			
-			if (var == null) {
-				return new CodeObjectCreateExpression (
-					"GLib.SList".ToGlobalTypeRef (),
-					new CodePropertyReferenceExpression (
-						new CodeTypeReferenceExpression (new CodeTypeReference (typeof(IntPtr), CodeTypeReferenceOptions.GlobalReference)),
-						"Zero"
-					)
-				);
-			} else {
-				return new CodePropertyReferenceExpression (
-					var,
-					"Group"
-				);
-			}
-		}
-	}
+      Gtk.Widget leader = (Gtk.Widget)group.Widgets[0];
+      return leader.Name;
+    }
+    
+    public CodeExpression GenerateGroupExpression (GeneratorContext ctx, Gtk.Widget widget)
+    {
+      // Returns and expression that represents the group to which the radio belongs.
+      // This expression can be an empty SList, if this is the first radio of the
+      // group that has been generated, or an SList taken from previously generated
+      // radios from the same group.
+      
+      RadioGroup group = widgets[widget] as RadioGroup;
+      CodeExpression var = null;
+      
+      foreach (Gtk.Widget radio in group.Widgets) {
+        if (radio == widget)
+          continue;
+        var = ctx.WidgetMap.GetWidgetExp (radio);
+        if (var != null)
+          break;
+      }
+      
+      if (var == null) {
+        return new CodeObjectCreateExpression (
+          "GLib.SList".ToGlobalTypeRef (),
+          new CodePropertyReferenceExpression (
+            new CodeTypeReferenceExpression (new CodeTypeReference (typeof(IntPtr), CodeTypeReferenceOptions.GlobalReference)),
+            "Zero"
+          )
+        );
+      } else {
+        return new CodePropertyReferenceExpression (
+          var,
+          "Group"
+        );
+      }
+    }
+  }
 }

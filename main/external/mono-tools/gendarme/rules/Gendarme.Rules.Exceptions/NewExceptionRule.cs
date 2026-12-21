@@ -2,8 +2,8 @@
 // Gendarme.Rules.Exceptions.NewExceptionsRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Daniel Abramov <ex@vingrad.ru>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Daniel Abramov
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -37,49 +37,49 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Exceptions {
 
-	[EngineDependency (typeof (OpCodeEngine))]
-	abstract public class NewExceptionsRule : Rule, IMethodRule {
+  [EngineDependency (typeof (OpCodeEngine))]
+  abstract public class NewExceptionsRule : Rule, IMethodRule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
-			// if the module does not reference any of these types, don't analyze it
-			// (unless this is corlib itself since they're defined in it :-)
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
-					e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
-						return CheckException (tr);
-					}));
-			};
-		}
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
+      // if the module does not reference any of these types, don't analyze it
+      // (unless this is corlib itself since they're defined in it :-)
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
+          e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
+            return CheckException (tr);
+          }));
+      };
+    }
 
-		abstract protected bool CheckException (TypeReference type);
-		abstract protected Severity Severity { get; }
+    abstract protected bool CheckException (TypeReference type);
+    abstract protected Severity Severity { get; }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// if method has no IL, the rule doesn't apply
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // if method has no IL, the rule doesn't apply
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			// and when the IL contains a NewObj instruction
-			if (!OpCodeEngine.GetBitmask (method).Get (Code.Newobj))
-				return RuleResult.DoesNotApply;
+      // and when the IL contains a NewObj instruction
+      if (!OpCodeEngine.GetBitmask (method).Get (Code.Newobj))
+        return RuleResult.DoesNotApply;
 
-			// look for newobj instructions
-			foreach (Instruction ins in method.Body.Instructions) {
-				if (ins.OpCode.Code != Code.Newobj)
-					continue;
+      // look for newobj instructions
+      foreach (Instruction ins in method.Body.Instructions) {
+        if (ins.OpCode.Code != Code.Newobj)
+          continue;
 
-				// obtain a reference to the constructor's type
-				TypeReference ctype = (ins.Operand as MethodReference).DeclaringType;
+        // obtain a reference to the constructor's type
+        TypeReference ctype = (ins.Operand as MethodReference).DeclaringType;
 
-				// report a defect if an offending exception type is found
-				if (CheckException (ctype))
-					Runner.Report (method, ins, Severity, Confidence.High, ctype.Name);
-			}
+        // report a defect if an offending exception type is found
+        if (CheckException (ctype))
+          Runner.Report (method, ins, Severity, Confidence.High, ctype.Name);
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

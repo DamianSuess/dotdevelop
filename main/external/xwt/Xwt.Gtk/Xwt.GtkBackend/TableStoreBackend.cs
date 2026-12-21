@@ -35,63 +35,63 @@ using TreeModel = Gtk.ITreeModel;
 
 namespace Xwt.GtkBackend
 {
-	public abstract class TableStoreBackend
-	{
-		public Type[] ColumnTypes {
-			get;
-			private set;
-		}
+  public abstract class TableStoreBackend
+  {
+    public Type[] ColumnTypes {
+      get;
+      private set;
+    }
 
-		public TreeModel Store {
-			get;
-			protected set;
-		}
+    public TreeModel Store {
+      get;
+      protected set;
+    }
 
-		public ApplicationContext ApplicationContext {
-			get;
-			private set;
-		}
+    public ApplicationContext ApplicationContext {
+      get;
+      private set;
+    }
 
-		public void Initialize (Type[] columnTypes)
-		{
-			ColumnTypes = new Type[columnTypes.Length];
-			for (int n=0; n<ColumnTypes.Length; n++) {
-				if (columnTypes [n] == typeof(Gtk.Image))
-					ColumnTypes [n] = typeof(ImageDescription);
-				else if (columnTypes [n] == typeof(object))
-					ColumnTypes [n] = typeof(ObjectWrapper);
-				else
-					ColumnTypes [n] = columnTypes [n];
-			}
-			Store = InitializeModel (ColumnTypes);
-		}
+    public void Initialize (Type[] columnTypes)
+    {
+      ColumnTypes = new Type[columnTypes.Length];
+      for (int n=0; n<ColumnTypes.Length; n++) {
+        if (columnTypes [n] == typeof(Gtk.Image))
+          ColumnTypes [n] = typeof(ImageDescription);
+        else if (columnTypes [n] == typeof(object))
+          ColumnTypes [n] = typeof(ObjectWrapper);
+        else
+          ColumnTypes [n] = columnTypes [n];
+      }
+      Store = InitializeModel (ColumnTypes);
+    }
 
-		public abstract TreeModel InitializeModel (Type[] columnTypes);
-		
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			ApplicationContext = context;
-		}
+    public abstract TreeModel InitializeModel (Type[] columnTypes);
+    
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      ApplicationContext = context;
+    }
 
-		public void SetValue (Gtk.TreeIter it, int column, object value)
-		{
-			CellUtil.SetModelValue (Store, it, column, ColumnTypes [column], value);
-		}
+    public void SetValue (Gtk.TreeIter it, int column, object value)
+    {
+      CellUtil.SetModelValue (Store, it, column, ColumnTypes [column], value);
+    }
 
-		public object GetValue (Gtk.TreeIter it, int column)
-		{
-			return CellUtil.GetModelValue (Store, it, column);
-		}
-	}
-	
-	class ObjectWrapper
-	{
-		public object Object;
-		
-		public ObjectWrapper (object ob)
-		{
-			Object = ob;
-		}
-	}
+    public object GetValue (Gtk.TreeIter it, int column)
+    {
+      return CellUtil.GetModelValue (Store, it, column);
+    }
+  }
+  
+  class ObjectWrapper
+  {
+    public object Object;
+    
+    public ObjectWrapper (object ob)
+    {
+      Object = ob;
+    }
+  }
 }
 

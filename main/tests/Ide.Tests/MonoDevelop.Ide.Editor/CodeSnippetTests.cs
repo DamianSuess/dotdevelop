@@ -44,85 +44,85 @@ using MonoDevelop.Ide.Editor.TextMate;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	public class CodeSnippetTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  public class CodeSnippetTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
-		{ // need to instantiate a random text editor extension for the editor chain.
-			yield return new TextMateCompletionTextEditorExtension ();
-		}
-
-
-		//Bug 620177: [Feedback] VS for Mac: code snippet problem
-		[Test]
-		public async Task TestBug620177 ()
-		{
-			var snippet = new CodeTemplate ();
-			snippet.Code = "class Foo:Test\n{\n    $end$\n}";
-
-			using (var testCase = await RunSnippet (snippet)) {
-				Assert.AreEqual ("class Foo : Test\n{\n\n}", testCase.Document.Editor.Text);
-				Assert.AreEqual ("class Foo : Test\n{\n".Length, testCase.Document.Editor.CaretOffset);
-			}
-		}
-
-		async Task<TextEditorExtensionTestCase> RunSnippet (CodeTemplate snippet)
-		{
-			var testCase = await SetupTestCase ("");
-			var doc = testCase.Document;
-			doc.Editor.Options = new CustomEditorOptions (doc.Editor.Options) {
-				IndentStyle = IndentStyle.Smart,
-				RemoveTrailingWhitespaces = true
-			};
-			doc.Editor.IndentationTracker = new TestIndentTracker ("    ");
-			await doc.DocumentContext.UpdateParseDocument ();
-			snippet.Insert (doc);
-			return testCase;
-		}
-
-		[Test]
-		public async Task TestVSTS685153 ()
-		{
-			using (var testCase = await SetupTestCase ("namespace Foo { Exception")) {
-				var doc = testCase.Document;
-				doc.Editor.CaretOffset = doc.Editor.Length;
-				var extensibleEditor = doc.Editor.GetContent<SourceEditorView> ().TextEditor;
-				Assert.IsTrue (extensibleEditor.DoInsertTemplate (doc.Editor, testCase.Document.DocumentContext));
-			}
-		}
+    protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
+    { // need to instantiate a random text editor extension for the editor chain.
+      yield return new TextMateCompletionTextEditorExtension ();
+    }
 
 
-		class TestIndentTracker : IndentationTracker
-		{
-			string indentString;
-			Dictionary<int, string> definedIndents = new Dictionary<int, string> ();
+    //Bug 620177: [Feedback] VS for Mac: code snippet problem
+    [Test]
+    public async Task TestBug620177 ()
+    {
+      var snippet = new CodeTemplate ();
+      snippet.Code = "class Foo:Test\n{\n    $end$\n}";
 
-			public override IndentationTrackerFeatures SupportedFeatures {
-				get {
-					return IndentationTrackerFeatures.All;
-				}
-			}
+      using (var testCase = await RunSnippet (snippet)) {
+        Assert.AreEqual ("class Foo : Test\n{\n\n}", testCase.Document.Editor.Text);
+        Assert.AreEqual ("class Foo : Test\n{\n".Length, testCase.Document.Editor.CaretOffset);
+      }
+    }
 
-			public TestIndentTracker (string indentString = "\t\t")
-			{
-				this.indentString = indentString;
-			}
+    async Task<TextEditorExtensionTestCase> RunSnippet (CodeTemplate snippet)
+    {
+      var testCase = await SetupTestCase ("");
+      var doc = testCase.Document;
+      doc.Editor.Options = new CustomEditorOptions (doc.Editor.Options) {
+        IndentStyle = IndentStyle.Smart,
+        RemoveTrailingWhitespaces = true
+      };
+      doc.Editor.IndentationTracker = new TestIndentTracker ("    ");
+      await doc.DocumentContext.UpdateParseDocument ();
+      snippet.Insert (doc);
+      return testCase;
+    }
 
-			public override string GetIndentationString (int lineNumber)
-			{
-				if (definedIndents.TryGetValue (lineNumber, out string result))
-					return result;
-				return indentString;
-			}
+    [Test]
+    public async Task TestVSTS685153 ()
+    {
+      using (var testCase = await SetupTestCase ("namespace Foo { Exception")) {
+        var doc = testCase.Document;
+        doc.Editor.CaretOffset = doc.Editor.Length;
+        var extensibleEditor = doc.Editor.GetContent<SourceEditorView> ().TextEditor;
+        Assert.IsTrue (extensibleEditor.DoInsertTemplate (doc.Editor, testCase.Document.DocumentContext));
+      }
+    }
 
-			public void SetIndent (int lineNumber, string indentationString)
-			{
-				definedIndents [lineNumber] = indentationString;
-			}
-		}
 
-	}
+    class TestIndentTracker : IndentationTracker
+    {
+      string indentString;
+      Dictionary<int, string> definedIndents = new Dictionary<int, string> ();
+
+      public override IndentationTrackerFeatures SupportedFeatures {
+        get {
+          return IndentationTrackerFeatures.All;
+        }
+      }
+
+      public TestIndentTracker (string indentString = "\t\t")
+      {
+        this.indentString = indentString;
+      }
+
+      public override string GetIndentationString (int lineNumber)
+      {
+        if (definedIndents.TryGetValue (lineNumber, out string result))
+          return result;
+        return indentString;
+      }
+
+      public void SetIndent (int lineNumber, string indentationString)
+      {
+        definedIndents [lineNumber] = indentationString;
+      }
+    }
+
+  }
 }
 

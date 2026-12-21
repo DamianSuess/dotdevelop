@@ -30,140 +30,140 @@ using Gtk;
 using MonoDevelop.Components.AtkCocoaHelper;
 namespace MonoDevelop.Components
 {
-	class MiniButton: Gtk.EventBox
-	{
-		public event EventHandler Clicked;
-		Gdk.Color normalColor;
-		bool pressed;
-		bool highligted;
-		bool backgroundColorSet;
-		
-		public MiniButton ()
-		{
-			Events |= Gdk.EventMask.EnterNotifyMask | Gdk.EventMask.LeaveNotifyMask;
-			Clickable = true;
+  class MiniButton: Gtk.EventBox
+  {
+    public event EventHandler Clicked;
+    Gdk.Color normalColor;
+    bool pressed;
+    bool highligted;
+    bool backgroundColorSet;
+    
+    public MiniButton ()
+    {
+      Events |= Gdk.EventMask.EnterNotifyMask | Gdk.EventMask.LeaveNotifyMask;
+      Clickable = true;
 
-			Accessible.Role = Atk.Role.PushButton;
-			var actionHandler = new ActionDelegate (this);
-			actionHandler.PerformPress += PerformPress;
-		}
-		
-		public MiniButton (Gtk.Widget label): this ()
-		{
-			Add (label);
-			label.Show ();
-		}
-		
-		public MiniButton (string text): this ()
-		{
-			Label label = new Label (text);
-			Add (label);
-			label.Show ();
-		}
-		
-		public MiniButton (string text, string icon): this ()
-		{
-			HBox box = new HBox (false, 3);
-			ImageView img = new ImageView (icon, IconSize.Menu);
-			box.PackStart (img, false, false, 0);
-			Label label = new Label (text);
-			label.Xalign = 0;
-			box.PackStart (label, true, true, 0);
-			box.ShowAll ();
-			Add (box);
-		}
-		
-		public bool Clickable { get; set; }
-		
-		public bool ToggleMode { get; set; }
-		
-		public bool ClickOnRelease { get; set; }
-		
-		public Gdk.Color BackroundColor {
-			get { return normalColor; }
-			set {
-				normalColor = value;
-				ModifyBg (StateType.Normal, normalColor);
-				backgroundColorSet = true;
-			}
-		}
-		
-		public bool Pressed {
-			get {
-				return pressed;
-			}
-			set {
-				if (ToggleMode && Clickable && pressed != value) {
-					pressed = value;
-					SetBg (value || highligted);
-				}
-			}
-		}
-		
-		protected virtual void OnClicked ()
-		{
-			if (ToggleMode)
-				Pressed = !pressed;
-			if (Clicked != null)
-				Clicked (this, EventArgs.Empty);
-		}
+      Accessible.Role = Atk.Role.PushButton;
+      var actionHandler = new ActionDelegate (this);
+      actionHandler.PerformPress += PerformPress;
+    }
+    
+    public MiniButton (Gtk.Widget label): this ()
+    {
+      Add (label);
+      label.Show ();
+    }
+    
+    public MiniButton (string text): this ()
+    {
+      Label label = new Label (text);
+      Add (label);
+      label.Show ();
+    }
+    
+    public MiniButton (string text, string icon): this ()
+    {
+      HBox box = new HBox (false, 3);
+      ImageView img = new ImageView (icon, IconSize.Menu);
+      box.PackStart (img, false, false, 0);
+      Label label = new Label (text);
+      label.Xalign = 0;
+      box.PackStart (label, true, true, 0);
+      box.ShowAll ();
+      Add (box);
+    }
+    
+    public bool Clickable { get; set; }
+    
+    public bool ToggleMode { get; set; }
+    
+    public bool ClickOnRelease { get; set; }
+    
+    public Gdk.Color BackroundColor {
+      get { return normalColor; }
+      set {
+        normalColor = value;
+        ModifyBg (StateType.Normal, normalColor);
+        backgroundColorSet = true;
+      }
+    }
+    
+    public bool Pressed {
+      get {
+        return pressed;
+      }
+      set {
+        if (ToggleMode && Clickable && pressed != value) {
+          pressed = value;
+          SetBg (value || highligted);
+        }
+      }
+    }
+    
+    protected virtual void OnClicked ()
+    {
+      if (ToggleMode)
+        Pressed = !pressed;
+      if (Clicked != null)
+        Clicked (this, EventArgs.Empty);
+    }
 
-		void PerformPress (object sender, EventArgs args)
-		{
-			OnClicked ();
-		}
+    void PerformPress (object sender, EventArgs args)
+    {
+      OnClicked ();
+    }
 
-		protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
-		{
-			if (!ClickOnRelease && Clickable && evnt.Button == 1 && !evnt.TriggersContextMenu ()) {
-				OnClicked ();
-				return true;
-			}
-			return base.OnButtonPressEvent (evnt);
-		}
-		
-		protected override bool OnButtonReleaseEvent (Gdk.EventButton evnt)
-		{
-			if (ClickOnRelease && evnt.Button == 1 && !evnt.TriggersContextMenu ()) {
-				OnClicked ();
-				return true;
-			}
-			return base.OnButtonReleaseEvent (evnt);
-		}
-		
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
-			//if (!backgroundColorSet)
-				//normalColor = Parent.Style.Background (Gtk.StateType.Normal);
-		}
-		
-		protected override bool OnEnterNotifyEvent (Gdk.EventCrossing evnt)
-		{
-			if (Clickable) {
-				highligted = true;
-				if (!ToggleMode || !pressed)
-					SetBg (true);
-			}
-			return base.OnEnterNotifyEvent (evnt);
-		}
-		
-		protected override bool OnLeaveNotifyEvent (Gdk.EventCrossing evnt)
-		{
-			if (Clickable) {
-				highligted = false;
-				if (!ToggleMode || !pressed)
-					SetBg (false);
-			}
-			return base.OnLeaveNotifyEvent (evnt);
-		}
-		
-		void SetBg (bool hilight)
-		{
-			//if (hilight)
-			//	ModifyBg (StateType.Normal, Style.Base (Gtk.StateType.Normal));
-			//else
-				ModifyBg (StateType.Normal, normalColor);
-		}
-	}
+    protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
+    {
+      if (!ClickOnRelease && Clickable && evnt.Button == 1 && !evnt.TriggersContextMenu ()) {
+        OnClicked ();
+        return true;
+      }
+      return base.OnButtonPressEvent (evnt);
+    }
+    
+    protected override bool OnButtonReleaseEvent (Gdk.EventButton evnt)
+    {
+      if (ClickOnRelease && evnt.Button == 1 && !evnt.TriggersContextMenu ()) {
+        OnClicked ();
+        return true;
+      }
+      return base.OnButtonReleaseEvent (evnt);
+    }
+    
+    protected override void OnRealized ()
+    {
+      base.OnRealized ();
+      //if (!backgroundColorSet)
+        //normalColor = Parent.Style.Background (Gtk.StateType.Normal);
+    }
+    
+    protected override bool OnEnterNotifyEvent (Gdk.EventCrossing evnt)
+    {
+      if (Clickable) {
+        highligted = true;
+        if (!ToggleMode || !pressed)
+          SetBg (true);
+      }
+      return base.OnEnterNotifyEvent (evnt);
+    }
+    
+    protected override bool OnLeaveNotifyEvent (Gdk.EventCrossing evnt)
+    {
+      if (Clickable) {
+        highligted = false;
+        if (!ToggleMode || !pressed)
+          SetBg (false);
+      }
+      return base.OnLeaveNotifyEvent (evnt);
+    }
+    
+    void SetBg (bool hilight)
+    {
+      //if (hilight)
+      //  ModifyBg (StateType.Normal, Style.Base (Gtk.StateType.Normal));
+      //else
+        ModifyBg (StateType.Normal, normalColor);
+    }
+  }
 }

@@ -29,70 +29,70 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public class XwtTest
-	{
-		public void Run (Action a)
-		{
-			Exception ex = null;
-			Application.Invoke (delegate {
-				try {
-					a ();
-				} catch (Exception e) {
-					ex = e;
-				}
-				Application.Exit ();
-			});
-			Application.Run ();
-			if (ex != null)
-				throw new Exception ("Exception in gui event loop", ex);
-		}
-		
-		protected void WaitForEvents (int ms = 1)
-		{
-			DateTime t = DateTime.Now;
-			do {
-				Application.MainLoop.DispatchPendingEvents ();
-				System.Threading.Thread.Sleep (20);
-			} while ((DateTime.Now - t).TotalMilliseconds < ms);
-		}
+  public class XwtTest
+  {
+    public void Run (Action a)
+    {
+      Exception ex = null;
+      Application.Invoke (delegate {
+        try {
+          a ();
+        } catch (Exception e) {
+          ex = e;
+        }
+        Application.Exit ();
+      });
+      Application.Run ();
+      if (ex != null)
+        throw new Exception ("Exception in gui event loop", ex);
+    }
+    
+    protected void WaitForEvents (int ms = 1)
+    {
+      DateTime t = DateTime.Now;
+      do {
+        Application.MainLoop.DispatchPendingEvents ();
+        System.Threading.Thread.Sleep (20);
+      } while ((DateTime.Now - t).TotalMilliseconds < ms);
+    }
 
-		public void ShowWindow (Window win)
-		{
-			var ev = new ManualResetEvent (false);
+    public void ShowWindow (Window win)
+    {
+      var ev = new ManualResetEvent (false);
 
-			win.Shown += delegate {
-				ev.Set ();
-			};
+      win.Shown += delegate {
+        ev.Set ();
+      };
 
-			win.Show ();
-			ev.WaitForEvent ();
-			Application.MainLoop.DispatchPendingEvents ();
-		}
+      win.Show ();
+      ev.WaitForEvent ();
+      Application.MainLoop.DispatchPendingEvents ();
+    }
 
-		public void CheckWidgetRender (string refImageName, Xwt.Widget widget, int winWidth = 300, int winHeight = 100)
-		{
-			using (var win = new Window { Width = winWidth, Height = winHeight }) {
-				win.Content = widget;
-				ShowWindow (win);
-				var img = Toolkit.CurrentEngine.RenderWidget (widget);
-				ReferenceImageManager.CheckImage (refImageName, img);
-			}
-		}
-	}
-	
-	static class EventHelper
-	{
-		public static void WaitForEvent (this ManualResetEvent ev)
-		{
-			DateTime t = DateTime.Now;
-			do {
-				Application.MainLoop.DispatchPendingEvents ();
-				if (ev.WaitOne (100))
-					return;
-			} while ((DateTime.Now - t).TotalMilliseconds < 1000);
+    public void CheckWidgetRender (string refImageName, Xwt.Widget widget, int winWidth = 300, int winHeight = 100)
+    {
+      using (var win = new Window { Width = winWidth, Height = winHeight }) {
+        win.Content = widget;
+        ShowWindow (win);
+        var img = Toolkit.CurrentEngine.RenderWidget (widget);
+        ReferenceImageManager.CheckImage (refImageName, img);
+      }
+    }
+  }
+  
+  static class EventHelper
+  {
+    public static void WaitForEvent (this ManualResetEvent ev)
+    {
+      DateTime t = DateTime.Now;
+      do {
+        Application.MainLoop.DispatchPendingEvents ();
+        if (ev.WaitOne (100))
+          return;
+      } while ((DateTime.Now - t).TotalMilliseconds < 1000);
 
-			Assert.Fail ("Event not fired");
-		}
-	}
+      Assert.Fail ("Event not fired");
+    }
+  }
 }
 

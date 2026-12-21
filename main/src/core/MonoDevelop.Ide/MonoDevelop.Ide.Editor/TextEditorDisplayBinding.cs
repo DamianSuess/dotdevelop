@@ -40,38 +40,38 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[ExportDocumentControllerFactory (Id = "TextEditor", MimeType = "*")]
-	public class TextEditorDisplayBinding : FileDocumentControllerFactory
-	{
-		protected override async Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (FileDescriptor file)
-		{
-			var list = ImmutableList<DocumentControllerDescription>.Empty;
+  [ExportDocumentControllerFactory (Id = "TextEditor", MimeType = "*")]
+  public class TextEditorDisplayBinding : FileDocumentControllerFactory
+  {
+    protected override async Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (FileDescriptor file)
+    {
+      var list = ImmutableList<DocumentControllerDescription>.Empty;
 
-			var desktopService = await ServiceProvider.GetService<DesktopService> ();
-			if (!file.FilePath.IsNullOrEmpty) {
-				if (!desktopService.GetFileIsText (file.FilePath, file.MimeType))
-					return list;
-			}
+      var desktopService = await ServiceProvider.GetService<DesktopService> ();
+      if (!file.FilePath.IsNullOrEmpty) {
+        if (!desktopService.GetFileIsText (file.FilePath, file.MimeType))
+          return list;
+      }
 
-			if (!string.IsNullOrEmpty (file.MimeType)) {
-				if (!desktopService.GetMimeTypeIsText (file.MimeType))
-					return list;
-			}
+      if (!string.IsNullOrEmpty (file.MimeType)) {
+        if (!desktopService.GetMimeTypeIsText (file.MimeType))
+          return list;
+      }
 
-			return list.Add (new DocumentControllerDescription {
-				 Name = GettextCatalog.GetString ("Source Code Editor"),
-				 Role = DocumentControllerRole.Source,
-				 CanUseAsDefault = true
-			});
-		}
+      return list.Add (new DocumentControllerDescription {
+         Name = GettextCatalog.GetString ("Source Code Editor"),
+         Role = DocumentControllerRole.Source,
+         CanUseAsDefault = true
+      });
+    }
 
-		public override Task<DocumentController> CreateController (FileDescriptor file, DocumentControllerDescription controllerDescription)
-		{
-			return Task.FromResult<DocumentController> (new TextEditorViewContent ());
-		}
+    public override Task<DocumentController> CreateController (FileDescriptor file, DocumentControllerDescription controllerDescription)
+    {
+      return Task.FromResult<DocumentController> (new TextEditorViewContent ());
+    }
 
-		public override string Id => "MonoDevelop.Ide.Editor.TextEditorDisplayBinding";
-	}
+    public override string Id => "MonoDevelop.Ide.Editor.TextEditorDisplayBinding";
+  }
 }
 
 #endif

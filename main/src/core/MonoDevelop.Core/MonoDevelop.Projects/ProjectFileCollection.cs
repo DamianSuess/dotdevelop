@@ -35,236 +35,236 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.Projects
 {
-	class ProjectFileNode
-	{
-		public SortedList<string, ProjectFileNode> Children { get; private set; }
-		public ProjectFileNode Parent { get; private set; }
+  class ProjectFileNode
+  {
+    public SortedList<string, ProjectFileNode> Children { get; private set; }
+    public ProjectFileNode Parent { get; private set; }
 
-		public ProjectFile ProjectFile { get; set; }
-		public string FileName { get; set; }
+    public ProjectFile ProjectFile { get; set; }
+    public string FileName { get; set; }
 
-		public ProjectFileNode () : this (null, string.Empty) { }
+    public ProjectFileNode () : this (null, string.Empty) { }
 
-		public ProjectFileNode (ProjectFileNode parent, ProjectFile file)
-		{
-			Children = new SortedList<string, ProjectFileNode> ();
-			FileName = file.ProjectVirtualPath.FileName;
-			ProjectFile = file;
-			Parent = parent;
-		}
+    public ProjectFileNode (ProjectFileNode parent, ProjectFile file)
+    {
+      Children = new SortedList<string, ProjectFileNode> ();
+      FileName = file.ProjectVirtualPath.FileName;
+      ProjectFile = file;
+      Parent = parent;
+    }
 
-		public ProjectFileNode (ProjectFileNode parent, string fileName)
-		{
-			Children = new SortedList<string, ProjectFileNode> ();
-			FileName = fileName;
-			ProjectFile = null;
-			Parent = parent;
-		}
+    public ProjectFileNode (ProjectFileNode parent, string fileName)
+    {
+      Children = new SortedList<string, ProjectFileNode> ();
+      FileName = fileName;
+      ProjectFile = null;
+      Parent = parent;
+    }
 
-		ProjectFileNode Find (string[] path, int pathIndex, bool create)
-		{
-			ProjectFileNode child;
+    ProjectFileNode Find (string[] path, int pathIndex, bool create)
+    {
+      ProjectFileNode child;
 
-			if (Children.TryGetValue (path[pathIndex], out child)) {
-				if (pathIndex + 1 == path.Length)
-					return child;
+      if (Children.TryGetValue (path[pathIndex], out child)) {
+        if (pathIndex + 1 == path.Length)
+          return child;
 
-				return child.Find (path, pathIndex + 1, create);
-			}
+        return child.Find (path, pathIndex + 1, create);
+      }
 
-			if (create) {
-				child = new ProjectFileNode (this, path[pathIndex]);
-				Children.Add (child.FileName, child);
+      if (create) {
+        child = new ProjectFileNode (this, path[pathIndex]);
+        Children.Add (child.FileName, child);
 
-				if (pathIndex + 1 == path.Length)
-					return child;
+        if (pathIndex + 1 == path.Length)
+          return child;
 
-				return child.Find (path, pathIndex + 1, create);
-			}
+        return child.Find (path, pathIndex + 1, create);
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		public ProjectFileNode Find (string vpath, bool create)
-		{
-			if (string.IsNullOrEmpty (vpath))
-				return this;
+    public ProjectFileNode Find (string vpath, bool create)
+    {
+      if (string.IsNullOrEmpty (vpath))
+        return this;
 
-			var path = vpath.Split (new char[] { Path.DirectorySeparatorChar }, StringSplitOptions.None);
+      var path = vpath.Split (new char[] { Path.DirectorySeparatorChar }, StringSplitOptions.None);
 
-			return Find (path, 0, create);
-		}
+      return Find (path, 0, create);
+    }
 
-		public IEnumerable<ProjectFile> EnumerateProjectFiles (bool recursive)
-		{
-			foreach (var child in Children.Select (x => x.Value)) {
-				if (child.ProjectFile != null)
-					yield return child.ProjectFile;
+    public IEnumerable<ProjectFile> EnumerateProjectFiles (bool recursive)
+    {
+      foreach (var child in Children.Select (x => x.Value)) {
+        if (child.ProjectFile != null)
+          yield return child.ProjectFile;
 
-				if (recursive) {
-					foreach (var pf in child.EnumerateProjectFiles (recursive))
-						yield return pf;
-				}
-			}
+        if (recursive) {
+          foreach (var pf in child.EnumerateProjectFiles (recursive))
+            yield return pf;
+        }
+      }
 
-			yield break;
-		}
-	}
+      yield break;
+    }
+  }
 
-	[Serializable()]
-	public class ProjectFileCollection : ProjectItemCollection<ProjectFile>
-	{
-		ImmutableDictionary<FilePath, ProjectFile> files;
-		ProjectFileNode root;
+  [Serializable()]
+  public class ProjectFileCollection : ProjectItemCollection<ProjectFile>
+  {
+    ImmutableDictionary<FilePath, ProjectFile> files;
+    ProjectFileNode root;
 
-		public ProjectFileCollection ()
-		{
-			files = ImmutableDictionary<FilePath, ProjectFile>.Empty;
-			root = new ProjectFileNode ();
-		}
+    public ProjectFileCollection ()
+    {
+      files = ImmutableDictionary<FilePath, ProjectFile>.Empty;
+      root = new ProjectFileNode ();
+    }
 
-		void ProjectVirtualPathChanged (object sender, ProjectFileVirtualPathChangedEventArgs e)
-		{
-			ProjectFileNode node;
+    void ProjectVirtualPathChanged (object sender, ProjectFileVirtualPathChangedEventArgs e)
+    {
+      ProjectFileNode node;
 
-			// Note: if the OldVirtualPath is null, then it means that a Project was just set on the ProjectFile
-			// which means that it hasn't yet been added to our VirtualProjectPath tree.
-			if (e.OldVirtualPath.IsNotNull) {
-				node = root.Find (e.OldVirtualPath, false);
-				if (node != null) {
-					node.Parent.Children.Remove (node.FileName);
-					PruneEmptyParents (node.Parent);
-				}
-			}
+      // Note: if the OldVirtualPath is null, then it means that a Project was just set on the ProjectFile
+      // which means that it hasn't yet been added to our VirtualProjectPath tree.
+      if (e.OldVirtualPath.IsNotNull) {
+        node = root.Find (e.OldVirtualPath, false);
+        if (node != null) {
+          node.Parent.Children.Remove (node.FileName);
+          PruneEmptyParents (node.Parent);
+        }
+      }
 
-			node = root.Find (e.NewVirtualPath, true);
-			node.ProjectFile = e.ProjectFile;
-		}
+      node = root.Find (e.NewVirtualPath, true);
+      node.ProjectFile = e.ProjectFile;
+    }
 
-		void FilePathChanged (object sender, ProjectFilePathChangedEventArgs e)
-		{
-			AssertCanWrite ();
-			ProjectVirtualPathChanged (sender, e);
-			files = files.Remove (e.OldPath);
-			files = files.SetItem (e.NewPath, e.ProjectFile);
-		}
+    void FilePathChanged (object sender, ProjectFilePathChangedEventArgs e)
+    {
+      AssertCanWrite ();
+      ProjectVirtualPathChanged (sender, e);
+      files = files.Remove (e.OldPath);
+      files = files.SetItem (e.NewPath, e.ProjectFile);
+    }
 
-		IEnumerable<KeyValuePair<FilePath, ProjectFile>> AddProjectFiles (IEnumerable<ProjectFile> items)
-		{
-			foreach (var item in items) {
-				item.VirtualPathChanged += ProjectVirtualPathChanged;
-				item.PathChanged += FilePathChanged;
+    IEnumerable<KeyValuePair<FilePath, ProjectFile>> AddProjectFiles (IEnumerable<ProjectFile> items)
+    {
+      foreach (var item in items) {
+        item.VirtualPathChanged += ProjectVirtualPathChanged;
+        item.PathChanged += FilePathChanged;
 
-				if (item.Project != null) {
-					// Note: the ProjectVirtualPath is useless unless a Project is specified.
-					var node = root.Find (item.ProjectVirtualPath, true);
-					node.ProjectFile = item;
-				}
-				yield return new KeyValuePair<FilePath, ProjectFile> (item.FilePath, item);
-			}
-		}
+        if (item.Project != null) {
+          // Note: the ProjectVirtualPath is useless unless a Project is specified.
+          var node = root.Find (item.ProjectVirtualPath, true);
+          node.ProjectFile = item;
+        }
+        yield return new KeyValuePair<FilePath, ProjectFile> (item.FilePath, item);
+      }
+    }
 
-		void PruneEmptyParents (ProjectFileNode node)
-		{
-			if (node.Children.Count > 0 || node.ProjectFile != null || node.Parent == null)
-				return;
+    void PruneEmptyParents (ProjectFileNode node)
+    {
+      if (node.Children.Count > 0 || node.ProjectFile != null || node.Parent == null)
+        return;
 
-			node.Parent.Children.Remove (node.FileName);
-			PruneEmptyParents (node.Parent);
-		}
+      node.Parent.Children.Remove (node.FileName);
+      PruneEmptyParents (node.Parent);
+    }
 
-		void RemoveProjectFile (ProjectFile item)
-		{
-			var node = root.Find (item.ProjectVirtualPath, false);
-			if (node != null) {
-				node.Parent.Children.Remove (node.FileName);
-				PruneEmptyParents (node.Parent);
-			}
+    void RemoveProjectFile (ProjectFile item)
+    {
+      var node = root.Find (item.ProjectVirtualPath, false);
+      if (node != null) {
+        node.Parent.Children.Remove (node.FileName);
+        PruneEmptyParents (node.Parent);
+      }
 
-			files = files.Remove (item.FilePath);
+      files = files.Remove (item.FilePath);
 
-			item.VirtualPathChanged -= ProjectVirtualPathChanged;
-			item.PathChanged -= FilePathChanged;
-		}
+      item.VirtualPathChanged -= ProjectVirtualPathChanged;
+      item.PathChanged -= FilePathChanged;
+    }
 
-		#region ItemCollection<T>
-		protected override void OnItemsAdded (IEnumerable<ProjectFile> items)
-		{
-			var pairs = AddProjectFiles (items);
-			files = files.SetItems (pairs);
-			base.OnItemsAdded (items);
-		}
+    #region ItemCollection<T>
+    protected override void OnItemsAdded (IEnumerable<ProjectFile> items)
+    {
+      var pairs = AddProjectFiles (items);
+      files = files.SetItems (pairs);
+      base.OnItemsAdded (items);
+    }
 
-		protected override void OnItemsRemoved (IEnumerable<ProjectFile> items)
-		{
-			foreach (var item in items)
-				RemoveProjectFile (item);
-			base.OnItemsRemoved (items);
-		}
-		#endregion
+    protected override void OnItemsRemoved (IEnumerable<ProjectFile> items)
+    {
+      foreach (var item in items)
+        RemoveProjectFile (item);
+      base.OnItemsRemoved (items);
+    }
+    #endregion
 
-		public ProjectFile GetFile (FilePath path)
-		{
-			if (path.IsNull)
-				return null;
+    public ProjectFile GetFile (FilePath path)
+    {
+      if (path.IsNull)
+        return null;
 
-			return GetFileFromFullPath (path.FullPath);
-		}
+      return GetFileFromFullPath (path.FullPath);
+    }
 
-		internal ProjectFile GetFileFromFullPath (FilePath fullPath)
-		{
-			return files.TryGetValue (fullPath, out var pf) ? pf : null;
-		}
+    internal ProjectFile GetFileFromFullPath (FilePath fullPath)
+    {
+      return files.TryGetValue (fullPath, out var pf) ? pf : null;
+    }
 
-		public ProjectFile GetFileWithVirtualPath (string virtualPath)
-		{
-			if (string.IsNullOrEmpty (virtualPath))
-				return null;
+    public ProjectFile GetFileWithVirtualPath (string virtualPath)
+    {
+      if (string.IsNullOrEmpty (virtualPath))
+        return null;
 
-			var node = root.Find (virtualPath, false);
-			if (node != null && node.ProjectFile != null)
-				return node.ProjectFile;
+      var node = root.Find (virtualPath, false);
+      if (node != null && node.ProjectFile != null)
+        return node.ProjectFile;
 
-			return null;
-		}
-		
-		public IEnumerable<ProjectFile> GetFilesInVirtualPath (string virtualPath)
-		{
-			if (string.IsNullOrEmpty (virtualPath))
-				yield break;
+      return null;
+    }
+    
+    public IEnumerable<ProjectFile> GetFilesInVirtualPath (string virtualPath)
+    {
+      if (string.IsNullOrEmpty (virtualPath))
+        yield break;
 
-			var node = root.Find (virtualPath, false);
-			if (node == null)
-				yield break;
+      var node = root.Find (virtualPath, false);
+      if (node == null)
+        yield break;
 
-			foreach (var pf in node.EnumerateProjectFiles (true))
-				yield return pf;
+      foreach (var pf in node.EnumerateProjectFiles (true))
+        yield return pf;
 
-			yield break;
-		}
-		
-		public ProjectFile[] GetFilesInPath (FilePath path)
-		{
-			List<ProjectFile> list = new List<ProjectFile> ();
-			foreach (ProjectFile file in this) {
-				if (file.FilePath.IsChildPathOf (path))
-					list.Add (file);
-			}
-			return list.ToArray ();
-		}
+      yield break;
+    }
+    
+    public ProjectFile[] GetFilesInPath (FilePath path)
+    {
+      List<ProjectFile> list = new List<ProjectFile> ();
+      foreach (ProjectFile file in this) {
+        if (file.FilePath.IsChildPathOf (path))
+          list.Add (file);
+      }
+      return list.ToArray ();
+    }
 
-		internal void RemoveFilesInPath (FilePath path)
-		{
-			SetItems (this.Where (file => !file.FilePath.IsChildPathOf (path)));
-		}
-		
-		public void Remove (string fileName)
-		{
-			fileName = FileService.GetFullPath (fileName);
+    internal void RemoveFilesInPath (FilePath path)
+    {
+      SetItems (this.Where (file => !file.FilePath.IsChildPathOf (path)));
+    }
+    
+    public void Remove (string fileName)
+    {
+      fileName = FileService.GetFullPath (fileName);
 
-			if (files.TryGetValue (fileName, out var projectFile)) {
-				Remove (projectFile);
-			}
-		}
-	}
+      if (files.TryGetValue (fileName, out var projectFile)) {
+        Remove (projectFile);
+      }
+    }
+  }
 }

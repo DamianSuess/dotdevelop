@@ -28,14 +28,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class PartialMethodParameterNameMismatchIssueTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class PartialMethodParameterNameMismatchIssueTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void SimpleCaseFix ()
-		{
-			Test<PartialMethodParameterNameMismatchIssue>(@"
+    [Test]
+    public void SimpleCaseFix ()
+    {
+      Test<PartialMethodParameterNameMismatchIssue>(@"
 partial class Test
 {
 	partial void FooBar(int bar);
@@ -60,12 +60,12 @@ partial class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<PartialMethodParameterNameMismatchIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<PartialMethodParameterNameMismatchIssue>(@"
 // ReSharper disable PartialMethodParameterNameMismatch
 partial class Test
 {
@@ -80,7 +80,7 @@ partial class Test
 }
 // ReSharper restore PartialMethodParameterNameMismatch
 ");
-		}
-	}
+    }
+  }
 }
 

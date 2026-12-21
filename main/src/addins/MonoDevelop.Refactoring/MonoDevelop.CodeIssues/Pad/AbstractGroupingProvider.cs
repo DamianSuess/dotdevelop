@@ -28,88 +28,88 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.CodeIssues
 {
-	public abstract class AbstractGroupingProvider<T>: IGroupingProvider
-	{
-		/// <summary>
-		/// Associates a parent group and grouping key to a child group.
-		/// </summary>
-		readonly Dictionary<Tuple<IssueGroup, T>, IssueGroup> groups = new Dictionary<Tuple<IssueGroup, T>, IssueGroup> ();
-		
-		protected AbstractGroupingProvider()
-		{
-			Next = NullGroupingProvider.Instance;
-		}
-		
-		#region IGroupingProvider implementation
+  public abstract class AbstractGroupingProvider<T>: IGroupingProvider
+  {
+    /// <summary>
+    /// Associates a parent group and grouping key to a child group.
+    /// </summary>
+    readonly Dictionary<Tuple<IssueGroup, T>, IssueGroup> groups = new Dictionary<Tuple<IssueGroup, T>, IssueGroup> ();
+    
+    protected AbstractGroupingProvider()
+    {
+      Next = NullGroupingProvider.Instance;
+    }
+    
+    #region IGroupingProvider implementation
 
-		protected abstract T GetGroupingKey (IssueSummary issue);
-		
-		protected abstract string GetGroupName (IssueSummary issue);
+    protected abstract T GetGroupingKey (IssueSummary issue);
+    
+    protected abstract string GetGroupName (IssueSummary issue);
 
-		public IssueGroup GetIssueGroup (IssueGroup parentGroup, IssueSummary issue)
-		{
-			IssueGroup group;
-			var providerCategory = GetGroupingKey (issue);
-			if (providerCategory == null)
-				return null;
-			var key = Tuple.Create (parentGroup, providerCategory);
-			if (!groups.TryGetValue (key, out group)) {
-				group = new IssueGroup (Next, GetGroupName(issue));
-				groups.Add (key, group);
-			}
-			return group;
-		}
+    public IssueGroup GetIssueGroup (IssueGroup parentGroup, IssueSummary issue)
+    {
+      IssueGroup group;
+      var providerCategory = GetGroupingKey (issue);
+      if (providerCategory == null)
+        return null;
+      var key = Tuple.Create (parentGroup, providerCategory);
+      if (!groups.TryGetValue (key, out group)) {
+        group = new IssueGroup (Next, GetGroupName(issue));
+        groups.Add (key, group);
+      }
+      return group;
+    }
 
-		public void Reset ()
-		{
-			groups.Clear ();
-			Next.Reset ();
-		}
+    public void Reset ()
+    {
+      groups.Clear ();
+      Next.Reset ();
+    }
 
-		IGroupingProvider next;
-		public IGroupingProvider Next
-		{
-			get {
-				return next;
-			}
-			set {
-				var eventArgs = new GroupingProviderEventArgs (this, next);
-				next = value;
-				foreach (var group in groups.Values) {
-					group.GroupingProvider = value;
-				}
-				OnNextChanged (eventArgs);
-			}
-		}
+    IGroupingProvider next;
+    public IGroupingProvider Next
+    {
+      get {
+        return next;
+      }
+      set {
+        var eventArgs = new GroupingProviderEventArgs (this, next);
+        next = value;
+        foreach (var group in groups.Values) {
+          group.GroupingProvider = value;
+        }
+        OnNextChanged (eventArgs);
+      }
+    }
 
-		protected virtual void OnNextChanged (GroupingProviderEventArgs eventArgs)
-		{
-			var handler = nextChanged;
-			if (handler != null) {
-				handler (this, eventArgs);
-			}
-		}
-		
-		event EventHandler<GroupingProviderEventArgs> nextChanged;
-		
-		event EventHandler<GroupingProviderEventArgs> IGroupingProvider.NextChanged
-		{
-			add {
-				nextChanged += value;
-			}
-			remove {
-				nextChanged -= value;
-			}
-		}
+    protected virtual void OnNextChanged (GroupingProviderEventArgs eventArgs)
+    {
+      var handler = nextChanged;
+      if (handler != null) {
+        handler (this, eventArgs);
+      }
+    }
+    
+    event EventHandler<GroupingProviderEventArgs> nextChanged;
+    
+    event EventHandler<GroupingProviderEventArgs> IGroupingProvider.NextChanged
+    {
+      add {
+        nextChanged += value;
+      }
+      remove {
+        nextChanged -= value;
+      }
+    }
 
-		public bool SupportsNext
-		{
-			get {
-				return true;
-			}
-		}
+    public bool SupportsNext
+    {
+      get {
+        return true;
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

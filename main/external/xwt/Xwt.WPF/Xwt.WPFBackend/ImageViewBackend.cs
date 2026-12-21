@@ -31,27 +31,27 @@ using Image = System.Windows.Controls.Image;
 
 namespace Xwt.WPFBackend
 {
-	public class ImageViewBackend
-		: WidgetBackend, IImageViewBackend
-	{
-		public ImageViewBackend()
-		{
-		}
+  public class ImageViewBackend
+    : WidgetBackend, IImageViewBackend
+  {
+    public ImageViewBackend()
+    {
+    }
 
-		protected override void Initialize ()
-		{
-			base.Initialize ();
-			Widget = new ImageBox (Context);
-		}
+    protected override void Initialize ()
+    {
+      base.Initialize ();
+      Widget = new ImageBox (Context);
+    }
 
-		public void SetImage (ImageDescription image)
-		{
-			Image.ImageSource = image;
-		}
+    public void SetImage (ImageDescription image)
+    {
+      Image.ImageSource = image;
+    }
 
-		protected ImageBox Image
-		{
-			get { return (ImageBox)NativeWidget; }
-		}
-	}
+    protected ImageBox Image
+    {
+      get { return (ImageBox)NativeWidget; }
+    }
+  }
 }

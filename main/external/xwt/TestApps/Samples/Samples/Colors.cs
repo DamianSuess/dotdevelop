@@ -28,14 +28,14 @@ using Xwt;
 
 namespace Samples
 {
-	public class ColorsSample: VBox
-	{
-		public ColorsSample ()
-		{
-			Label la = new Label ("Normal color");
-			la.BackgroundColor = la.BackgroundColor;
-			PackStart (la);
-		}
-	}
+  public class ColorsSample: VBox
+  {
+    public ColorsSample ()
+    {
+      Label la = new Label ("Normal color");
+      la.BackgroundColor = la.BackgroundColor;
+      PackStart (la);
+    }
+  }
 }
 

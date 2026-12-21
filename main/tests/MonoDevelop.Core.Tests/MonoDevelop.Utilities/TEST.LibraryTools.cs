@@ -29,27 +29,27 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Utilities
 {
-	[TestFixture]
-	public class TEST_LibraryTools
-	{
-		[Test]
-		public void LoadLibraryAndMethod_ValidMethods_DoesNotThrow ()
-		{
-			//Arrange
-			var lib = LibraryTools.LoadLibrary (CairoLibraryDefinition.Library);
-			//Act
-			var pushgroup = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PushGroup);
-			var popgroup = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PopGroup);
-			var popgrouptosource = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PopGroupToSource);
-			var getsource = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.GetSource);
-			var patternsetextend = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PatternSetExtend);
-			//Assert
-			Assert.AreNotEqual (IntPtr.Zero, lib, "library is not found");
-			Assert.AreNotEqual (IntPtr.Zero, pushgroup, "proc address pushgroup is not found");
-			Assert.AreNotEqual (IntPtr.Zero, popgroup, "proc address popgroup is not found");
-			Assert.AreNotEqual (IntPtr.Zero, popgrouptosource, "proc address popgrouptosource is not found");
-			Assert.AreNotEqual (IntPtr.Zero, getsource, "proc address getsource is not found");
-			Assert.AreNotEqual (IntPtr.Zero, patternsetextend, "proc address patternsetextend is not found");
-		}
-	}
+  [TestFixture]
+  public class TEST_LibraryTools
+  {
+    [Test]
+    public void LoadLibraryAndMethod_ValidMethods_DoesNotThrow ()
+    {
+      //Arrange
+      var lib = LibraryTools.LoadLibrary (CairoLibraryDefinition.Library);
+      //Act
+      var pushgroup = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PushGroup);
+      var popgroup = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PopGroup);
+      var popgrouptosource = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PopGroupToSource);
+      var getsource = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.GetSource);
+      var patternsetextend = LibraryTools.GetProcAddress (lib, CairoLibraryDefinition.API.PatternSetExtend);
+      //Assert
+      Assert.AreNotEqual (IntPtr.Zero, lib, "library is not found");
+      Assert.AreNotEqual (IntPtr.Zero, pushgroup, "proc address pushgroup is not found");
+      Assert.AreNotEqual (IntPtr.Zero, popgroup, "proc address popgroup is not found");
+      Assert.AreNotEqual (IntPtr.Zero, popgrouptosource, "proc address popgrouptosource is not found");
+      Assert.AreNotEqual (IntPtr.Zero, getsource, "proc address getsource is not found");
+      Assert.AreNotEqual (IntPtr.Zero, patternsetextend, "proc address patternsetextend is not found");
+    }
+  }
 }

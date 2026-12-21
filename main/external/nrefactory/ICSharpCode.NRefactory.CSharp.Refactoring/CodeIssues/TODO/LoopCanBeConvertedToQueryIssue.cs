@@ -28,24 +28,24 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription ("Loop can be converted into LINQ expression",
-//		Description = "Loop can be converted into LINQ expression",
-//		Category = IssueCategories.Opportunities,
-//		Severity = Severity.Suggestion,
-//		AnalysisDisableKeyword = "LoopCanBeConvertedToQuery")]
-	public class LoopCanBeConvertedToQueryIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+//  [IssueDescription ("Loop can be converted into LINQ expression",
+//    Description = "Loop can be converted into LINQ expression",
+//    Category = IssueCategories.Opportunities,
+//    Severity = Severity.Suggestion,
+//    AnalysisDisableKeyword = "LoopCanBeConvertedToQuery")]
+  public class LoopCanBeConvertedToQueryIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<LoopCanBeConvertedToQueryIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
-		}
-	}
+    class GatherVisitor : GatherVisitorBase<LoopCanBeConvertedToQueryIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
+    }
+  }
 }
 

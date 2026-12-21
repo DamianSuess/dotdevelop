@@ -32,76 +32,76 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide
 {
-	public static class LocalizationService
-	{
-		const string path = "/MonoDevelop/Ide/LocaleSet";
-		static readonly List<LocaleSet[]> locales = new List<LocaleSet[]> ();
+  public static class LocalizationService
+  {
+    const string path = "/MonoDevelop/Ide/LocaleSet";
+    static readonly List<LocaleSet[]> locales = new List<LocaleSet[]> ();
 
-		static LocalizationService ()
-		{
-			AddinManager.AddExtensionNodeHandler (path, OnExtensionChanged);
-			Array.Sort (defaultLocaleSet, (x, y) => x.DisplayName.CompareTo (y.DisplayName));
-		}
+    static LocalizationService ()
+    {
+      AddinManager.AddExtensionNodeHandler (path, OnExtensionChanged);
+      Array.Sort (defaultLocaleSet, (x, y) => x.DisplayName.CompareTo (y.DisplayName));
+    }
 
-		public static IReadOnlyList<LocaleSet> CurrentLocaleSet { get { return locales.FirstOrDefault () ?? defaultLocaleSet; } }
+    public static IReadOnlyList<LocaleSet> CurrentLocaleSet { get { return locales.FirstOrDefault () ?? defaultLocaleSet; } }
 
-		static void OnExtensionChanged (object sender, ExtensionNodeEventArgs args)
-		{
-			var node = (TypeExtensionNode)args.ExtensionNode;
-			var value = (LocaleSetProvider)node.GetInstance (typeof (LocaleSetProvider));
-			if (args.Change == ExtensionChange.Add)
-				locales.Add (value.LocaleSet);
-			else
-				locales.Remove (value.LocaleSet);
-		}
+    static void OnExtensionChanged (object sender, ExtensionNodeEventArgs args)
+    {
+      var node = (TypeExtensionNode)args.ExtensionNode;
+      var value = (LocaleSetProvider)node.GetInstance (typeof (LocaleSetProvider));
+      if (args.Change == ExtensionChange.Add)
+        locales.Add (value.LocaleSet);
+      else
+        locales.Remove (value.LocaleSet);
+    }
 
-		static LocaleSet [] defaultLocaleSet = {
-			new LocaleSet ("", GettextCatalog.GetString ("(Default)")),
-			new LocaleSet ("ca", "Català"),
-			new LocaleSet ("zh_CN", "中文 - 中国"),
-			new LocaleSet ("zh_TW", "中文 - 台灣"),
-			new LocaleSet ("cs", "Čeština"),
-			new LocaleSet ("da", "Dansk"),
-			new LocaleSet ("de", "Deutsch"),
-			new LocaleSet ("nl", "Dutch"),
-			new LocaleSet ("fr", "Français"),
-			new LocaleSet ("gl", "Galego"),
-			new LocaleSet ("en", "English"),
-			new LocaleSet ("es", "Español"),
-			new LocaleSet ("hu", "Magyar"),
-			new LocaleSet ("id", "Indonesian"),
-			new LocaleSet ("it", "Italiano"),
-			new LocaleSet ("ja", "日本語"),
-			new LocaleSet ("ko", "한국어"),
-			new LocaleSet ("pl", "Polski"),
-			new LocaleSet ("pt", "Português"),
-			new LocaleSet ("pt_BR", "Português – Brasil"),
-			new LocaleSet ("ru", "Русский"),
-			new LocaleSet ("sl", "Slovenščina"),
-			new LocaleSet ("sv", "Svenska"),
-			new LocaleSet ("tr", "Türkçe")
-		};
-	}
+    static LocaleSet [] defaultLocaleSet = {
+      new LocaleSet ("", GettextCatalog.GetString ("(Default)")),
+      new LocaleSet ("ca", "Català"),
+      new LocaleSet ("zh_CN", "中文 - 中国"),
+      new LocaleSet ("zh_TW", "中文 - 台灣"),
+      new LocaleSet ("cs", "Čeština"),
+      new LocaleSet ("da", "Dansk"),
+      new LocaleSet ("de", "Deutsch"),
+      new LocaleSet ("nl", "Dutch"),
+      new LocaleSet ("fr", "Français"),
+      new LocaleSet ("gl", "Galego"),
+      new LocaleSet ("en", "English"),
+      new LocaleSet ("es", "Español"),
+      new LocaleSet ("hu", "Magyar"),
+      new LocaleSet ("id", "Indonesian"),
+      new LocaleSet ("it", "Italiano"),
+      new LocaleSet ("ja", "日本語"),
+      new LocaleSet ("ko", "한국어"),
+      new LocaleSet ("pl", "Polski"),
+      new LocaleSet ("pt", "Português"),
+      new LocaleSet ("pt_BR", "Português – Brasil"),
+      new LocaleSet ("ru", "Русский"),
+      new LocaleSet ("sl", "Slovenščina"),
+      new LocaleSet ("sv", "Svenska"),
+      new LocaleSet ("tr", "Türkçe")
+    };
+  }
 
-	public class LocaleSetProvider
-	{
-		public LocaleSet[] LocaleSet { get; protected set; }
+  public class LocaleSetProvider
+  {
+    public LocaleSet[] LocaleSet { get; protected set; }
 
-		public LocaleSetProvider ()
-		{
-		}
-	}
+    public LocaleSetProvider ()
+    {
+    }
+  }
 
-	public class LocaleSet
-	{
-		public string Culture { get; private set; }
-		public string DisplayName { get; private set; }
+  public class LocaleSet
+  {
+    public string Culture { get; private set; }
+    public string DisplayName { get; private set; }
 
-		public LocaleSet (string culture, string displayName)
-		{
-			Culture = culture;
-			DisplayName = displayName;
-		}
-	}
+    public LocaleSet (string culture, string displayName)
+    {
+      Culture = culture;
+      DisplayName = displayName;
+    }
+  }
 }
 

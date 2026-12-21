@@ -5,58 +5,58 @@ using Microsoft.VisualStudio.Language.Intellisense.Utilities;
 
 namespace MonoDevelop.Ide.Composition
 {
-	[Export(typeof(IWaitIndicator))]
-	class EditorWaitIndicator : IWaitIndicator
-	{
-		WaitIndicatorResult IWaitIndicator.Wait (string title, string message, bool allowCancel, Action<IWaitContext> action)
-		{
-			using (var waitContext = StartWait (title, message, allowCancel)) {
-				action (waitContext);
-			}
+  [Export(typeof(IWaitIndicator))]
+  class EditorWaitIndicator : IWaitIndicator
+  {
+    WaitIndicatorResult IWaitIndicator.Wait (string title, string message, bool allowCancel, Action<IWaitContext> action)
+    {
+      using (var waitContext = StartWait (title, message, allowCancel)) {
+        action (waitContext);
+      }
 
-			return WaitIndicatorResult.Completed;
-		}
+      return WaitIndicatorResult.Completed;
+    }
 
-		public IWaitContext StartWait (string title, string message, bool allowCancel)
-		{
-			return new WaitContext (title, message, allowCancel);
-		}
+    public IWaitContext StartWait (string title, string message, bool allowCancel)
+    {
+      return new WaitContext (title, message, allowCancel);
+    }
 
-		private sealed class WaitContext : IWaitContext
-		{
-			public WaitContext (string title, string message, bool allowCancel)
-			{
-			}
+    private sealed class WaitContext : IWaitContext
+    {
+      public WaitContext (string title, string message, bool allowCancel)
+      {
+      }
 
-			public CancellationToken CancellationToken {
-				get { return CancellationToken.None; }
-			}
+      public CancellationToken CancellationToken {
+        get { return CancellationToken.None; }
+      }
 
-			public void UpdateProgress ()
-			{
-			}
+      public void UpdateProgress ()
+      {
+      }
 
-			public bool AllowCancel {
-				get {
-					return false;
-				}
+      public bool AllowCancel {
+        get {
+          return false;
+        }
 
-				set {
-				}
-			}
+        set {
+        }
+      }
 
-			public string Message {
-				get {
-					return "";
-				}
+      public string Message {
+        get {
+          return "";
+        }
 
-				set {
-				}
-			}
+        set {
+        }
+      }
 
-			public void Dispose ()
-			{
-			}
-		}
-	}
+      public void Dispose ()
+      {
+      }
+    }
+  }
 }

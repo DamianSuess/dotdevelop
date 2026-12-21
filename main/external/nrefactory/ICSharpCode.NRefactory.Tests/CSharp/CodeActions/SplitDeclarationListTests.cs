@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class SplitDeclarationListTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestLocalVariable ()
-		{
-			Test<SplitDeclarationListAction> (@"
+  [TestFixture]
+  public class SplitDeclarationListTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestLocalVariable ()
+    {
+      Test<SplitDeclarationListAction> (@"
 class TestClass
 {
 	void TestMethod()
@@ -52,12 +52,12 @@ class TestClass
 		int c;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestField ()
-		{
-			Test<SplitDeclarationListAction> (@"
+    [Test]
+    public void TestField ()
+    {
+      Test<SplitDeclarationListAction> (@"
 class TestClass
 {
 	public int $a, b, c;
@@ -68,12 +68,12 @@ class TestClass
 	public int b;
 	public int c;
 }");
-		}
+    }
 
-		[Test]
-		public void TestEvent ()
-		{
-			Test<SplitDeclarationListAction> (@"
+    [Test]
+    public void TestEvent ()
+    {
+      Test<SplitDeclarationListAction> (@"
 class TestClass
 {
 	event System.EventHandler $a, b, c;
@@ -84,12 +84,12 @@ class TestClass
 	event System.EventHandler b;
 	event System.EventHandler c;
 }");
-		}
+    }
 
-		[Test]
-		public void TestFixedField ()
-		{
-			Test<SplitDeclarationListAction> (@"
+    [Test]
+    public void TestFixedField ()
+    {
+      Test<SplitDeclarationListAction> (@"
 struct TestStruct
 {
 	unsafe fixed int $a[10], b[10], c[10];
@@ -100,12 +100,12 @@ struct TestStruct
 	unsafe fixed int b[10];
 	unsafe fixed int c[10];
 }");
-		}
+    }
 
-		[Test]
-		public void TestVariableInFor ()
-		{
-			TestWrongContext<SplitDeclarationListAction> (@"
+    [Test]
+    public void TestVariableInFor ()
+    {
+      TestWrongContext<SplitDeclarationListAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -114,12 +114,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSingleVariable ()
-		{
-			TestWrongContext<SplitDeclarationListAction> (@"
+    [Test]
+    public void TestSingleVariable ()
+    {
+      TestWrongContext<SplitDeclarationListAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -127,6 +127,6 @@ class TestClass
 		int $a;
 	}
 }");
-		}
-	}
+    }
+  }
 }

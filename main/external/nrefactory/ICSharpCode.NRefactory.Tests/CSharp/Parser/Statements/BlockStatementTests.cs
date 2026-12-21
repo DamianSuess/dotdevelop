@@ -22,20 +22,20 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class BlockStatementTests
-	{
-		[Test]
-		public void BlockStatementTest()
-		{
-			BlockStatement blockStmt = ParseUtilCSharp.ParseStatement<BlockStatement>("{}");
-			Assert.AreEqual(0, blockStmt.Statements.Count());
-		}
-		
-		[Test]
-		public void ComplexBlockStatementPositionTest()
-		{
-			string code = @"{
+  [TestFixture]
+  public class BlockStatementTests
+  {
+    [Test]
+    public void BlockStatementTest()
+    {
+      BlockStatement blockStmt = ParseUtilCSharp.ParseStatement<BlockStatement>("{}");
+      Assert.AreEqual(0, blockStmt.Statements.Count());
+    }
+    
+    [Test]
+    public void ComplexBlockStatementPositionTest()
+    {
+      string code = @"{
 	WebClient wc = new WebClient();
 	wc.Test();
 	wc.UploadStringCompleted += delegate {
@@ -44,14 +44,14 @@ namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 		                   });
 	};
 }";
-			BlockStatement blockStmt = ParseUtilCSharp.ParseStatement<BlockStatement>(code);
+      BlockStatement blockStmt = ParseUtilCSharp.ParseStatement<BlockStatement>(code);
 // start column gets moved by ParseStatement
-//			Assert.AreEqual(1, blockStmt.StartLocation.Column);
-			Assert.AreEqual(1, blockStmt.StartLocation.Line);
-			Assert.AreEqual(2, blockStmt.EndLocation.Column);
-			Assert.AreEqual(9, blockStmt.EndLocation.Line);
-			
-			Assert.AreEqual(3, blockStmt.Statements.Count());
-		}
-	}
+//      Assert.AreEqual(1, blockStmt.StartLocation.Column);
+      Assert.AreEqual(1, blockStmt.StartLocation.Line);
+      Assert.AreEqual(2, blockStmt.EndLocation.Column);
+      Assert.AreEqual(9, blockStmt.EndLocation.Line);
+      
+      Assert.AreEqual(3, blockStmt.Statements.Count());
+    }
+  }
 }

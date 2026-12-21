@@ -32,76 +32,76 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Static field in generic type",
-	                  Description = "Warns about static fields in generic types.",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
-	                  SuppressMessageCategory = "Microsoft.Design",
-	                  SuppressMessageCheckId  = "CA1000:DoNotDeclareStaticMembersOnGenericTypes",
+  [IssueDescription("Static field in generic type",
+                    Description = "Warns about static fields in generic types.",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
+                    SuppressMessageCategory = "Microsoft.Design",
+                    SuppressMessageCheckId  = "CA1000:DoNotDeclareStaticMembersOnGenericTypes",
                       AnalysisDisableKeyword = "StaticFieldInGenericType"
-	                  )]
-	public class StaticFieldInGenericTypeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<StaticFieldInGenericTypeIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+                    )]
+  public class StaticFieldInGenericTypeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<StaticFieldInGenericTypeIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			IList<ITypeParameter> availableTypeParameters = new List<ITypeParameter>();
+      IList<ITypeParameter> availableTypeParameters = new List<ITypeParameter>();
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				var typeResolveResult = ctx.Resolve(typeDeclaration);
-				var typeDefinition = typeResolveResult.Type.GetDefinition();
-				if (typeDefinition == null)
-					return;
-				var newTypeParameters = typeDefinition.TypeParameters;
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        var typeResolveResult = ctx.Resolve(typeDeclaration);
+        var typeDefinition = typeResolveResult.Type.GetDefinition();
+        if (typeDefinition == null)
+          return;
+        var newTypeParameters = typeDefinition.TypeParameters;
 
-				var oldTypeParameters = availableTypeParameters; 
-				availableTypeParameters = Concat(availableTypeParameters, newTypeParameters);
+        var oldTypeParameters = availableTypeParameters; 
+        availableTypeParameters = Concat(availableTypeParameters, newTypeParameters);
 
-				base.VisitTypeDeclaration(typeDeclaration);
+        base.VisitTypeDeclaration(typeDeclaration);
 
-				availableTypeParameters = oldTypeParameters;
-			}
+        availableTypeParameters = oldTypeParameters;
+      }
 
-			static IList<ITypeParameter> Concat(params IList<ITypeParameter>[] lists)
-			{
-				return lists.SelectMany(l => l).ToList();
-			}
+      static IList<ITypeParameter> Concat(params IList<ITypeParameter>[] lists)
+      {
+        return lists.SelectMany(l => l).ToList();
+      }
 
-			bool UsesAllTypeParameters(FieldDeclaration fieldDeclaration)
-			{
-				if (availableTypeParameters.Count == 0)
-					return true;
+      bool UsesAllTypeParameters(FieldDeclaration fieldDeclaration)
+      {
+        if (availableTypeParameters.Count == 0)
+          return true;
 
-				var fieldType = ctx.Resolve(fieldDeclaration.ReturnType).Type as ParameterizedType;
-				if (fieldType == null)
-					return false;
+        var fieldType = ctx.Resolve(fieldDeclaration.ReturnType).Type as ParameterizedType;
+        if (fieldType == null)
+          return false;
 
-				// Check that all current type parameters are used in the field type
-				var fieldTypeParameters = fieldType.TypeArguments;
-				foreach (var typeParameter in availableTypeParameters) {
-					if (!fieldTypeParameters.Contains(typeParameter))
-						return false;
-				}
-				return true;
-			}
+        // Check that all current type parameters are used in the field type
+        var fieldTypeParameters = fieldType.TypeArguments;
+        foreach (var typeParameter in availableTypeParameters) {
+          if (!fieldTypeParameters.Contains(typeParameter))
+            return false;
+        }
+        return true;
+      }
 
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-				base.VisitFieldDeclaration(fieldDeclaration);
-				if (fieldDeclaration.Modifiers.HasFlag(Modifiers.Static) && !UsesAllTypeParameters(fieldDeclaration)) {
-					AddIssue(new CodeIssue(fieldDeclaration, ctx.TranslateString("Static field in generic type")));
-				}
-			}
-		}
-	}
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+        base.VisitFieldDeclaration(fieldDeclaration);
+        if (fieldDeclaration.Modifiers.HasFlag(Modifiers.Static) && !UsesAllTypeParameters(fieldDeclaration)) {
+          AddIssue(new CodeIssue(fieldDeclaration, ctx.TranslateString("Static field in generic type")));
+        }
+      }
+    }
+  }
 }
 

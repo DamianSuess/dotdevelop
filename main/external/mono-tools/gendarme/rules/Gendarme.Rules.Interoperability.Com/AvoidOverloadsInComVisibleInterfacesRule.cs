@@ -2,7 +2,7 @@
 // Gendarme.Rules.Interoperability.Com.AvoidOverloadsInComVisibleInterfacesRule
 //
 // Authors:
-//	N Lum <nol888@gmail.com>
+//  N Lum <nol888@gmail.com>
 // 
 // Copyright (C) 2010 N Lum
 //
@@ -35,61 +35,61 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Interoperability.Com {
 
-	/// <summary>
-	/// This rule checks for ComVisible interface which contains overloaded methods.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	///	[ComVisible(true)]
-	///	public interface Bad {
-	///		void SomeMethod();
-	///		void SomeMethod(int SomeValue);
-	///	}
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [ComVisible(true)]
-	///	public interface Good {
-	///		void SomeMethod();
-	///		void SomeMethodWithValue(int SomeValue);
-	///	}
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for ComVisible interface which contains overloaded methods.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  ///  [ComVisible(true)]
+  ///  public interface Bad {
+  ///    void SomeMethod();
+  ///    void SomeMethod(int SomeValue);
+  ///  }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [ComVisible(true)]
+  ///  public interface Good {
+  ///    void SomeMethod();
+  ///    void SomeMethodWithValue(int SomeValue);
+  ///  }
+  /// </code>
+  /// </example>
 
-	[Problem ("ComVisible interfaces which contain overloaded methods cannot be implemented by all COM clients.")]
-	[Solution ("Rename the overloaded methods so the names are unique, change visiblity of the interface to internal, or change the ComVisibleAttribute value to false.")]
-	[FxCopCompatibility ("Microsoft.Interoperability", "CA1402:AvoidOverloadsInComVisibleInterfaces")]
-	public class AvoidOverloadsInComVisibleInterfacesRule : Rule, ITypeRule {
+  [Problem ("ComVisible interfaces which contain overloaded methods cannot be implemented by all COM clients.")]
+  [Solution ("Rename the overloaded methods so the names are unique, change visiblity of the interface to internal, or change the ComVisibleAttribute value to false.")]
+  [FxCopCompatibility ("Microsoft.Interoperability", "CA1402:AvoidOverloadsInComVisibleInterfaces")]
+  public class AvoidOverloadsInComVisibleInterfacesRule : Rule, ITypeRule {
 
-		private HashSet<string> methods;
+    private HashSet<string> methods;
 
-		public AvoidOverloadsInComVisibleInterfacesRule()
-		{
-			methods = new HashSet<string> ();
-		}
+    public AvoidOverloadsInComVisibleInterfacesRule()
+    {
+      methods = new HashSet<string> ();
+    }
 
-		public RuleResult CheckType(TypeDefinition type)
-		{
-			// This rule only applies to public interfaces with methods and explicit ComVisible.
-			if (!type.IsInterface || !type.IsPublic || !type.HasMethods)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType(TypeDefinition type)
+    {
+      // This rule only applies to public interfaces with methods and explicit ComVisible.
+      if (!type.IsInterface || !type.IsPublic || !type.HasMethods)
+        return RuleResult.DoesNotApply;
 
-			if (!type.IsTypeComVisible ())
-				return RuleResult.DoesNotApply;
+      if (!type.IsTypeComVisible ())
+        return RuleResult.DoesNotApply;
 
-			methods.Clear ();
-			foreach (MethodDefinition method in type.Methods) {
-				var name = method.Name;
-				if (methods.Contains (name) && (method.IsComVisible () ?? true))
-					Runner.Report (method, Severity.Critical, Confidence.Total);
-				else
-					methods.Add (name);
-			}
+      methods.Clear ();
+      foreach (MethodDefinition method in type.Methods) {
+        var name = method.Name;
+        if (methods.Contains (name) && (method.IsComVisible () ?? true))
+          Runner.Report (method, Severity.Critical, Confidence.Total);
+        else
+          methods.Add (name);
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

@@ -30,117 +30,117 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class RadioButtonBackend : ViewBackend <NSButton, IRadioButtonEventSink>, IRadioButtonBackend
-	{
-		MacRadioButtonGroup radioGroup;
-		NSCellStateValue lastState;
+  public class RadioButtonBackend : ViewBackend <NSButton, IRadioButtonEventSink>, IRadioButtonBackend
+  {
+    MacRadioButtonGroup radioGroup;
+    NSCellStateValue lastState;
 
-		public object Group {
-			get {
-				if (radioGroup == null) {
-					radioGroup = new MacRadioButtonGroup ();
-					radioGroup.Add ((MacButton)Widget);
-				}
-				return radioGroup;
-			}
+    public object Group {
+      get {
+        if (radioGroup == null) {
+          radioGroup = new MacRadioButtonGroup ();
+          radioGroup.Add ((MacButton)Widget);
+        }
+        return radioGroup;
+      }
 
-			set {
-				var g = value as MacRadioButtonGroup;
-				if (g == radioGroup)
-					return;
-				radioGroup = g;
-				radioGroup.Add ((MacButton)Widget);
-			}
-		}
-		
-		public bool Active {
-			get { return Widget.State == NSCellStateValue.On; }
-			set { 
- 				if (value) {
-					Widget.State = NSCellStateValue.On; 
-					var g = Group as MacRadioButtonGroup;
-					g.Activate ((MacButton)Widget);
-				} else
-					Widget.State = NSCellStateValue.Off;
-				NotifyToggle ();
-			}
-		}
+      set {
+        var g = value as MacRadioButtonGroup;
+        if (g == radioGroup)
+          return;
+        radioGroup = g;
+        radioGroup.Add ((MacButton)Widget);
+      }
+    }
+    
+    public bool Active {
+      get { return Widget.State == NSCellStateValue.On; }
+      set { 
+         if (value) {
+          Widget.State = NSCellStateValue.On; 
+          var g = Group as MacRadioButtonGroup;
+          g.Activate ((MacButton)Widget);
+        } else
+          Widget.State = NSCellStateValue.Off;
+        NotifyToggle ();
+      }
+    }
 
-		public RadioButtonBackend ()
-		{
-		}
-	
-		public override void Initialize ()
-		{
-			var mb = new MacButton (EventSink, ApplicationContext);
-			lastState = mb.State = NSCellStateValue.On;
-			mb.ActivatedInternal += HandleActivatedInternal;
-			ViewObject = mb;
-			Widget.SetButtonType (NSButtonType.Radio);
-			Widget.Title = String.Empty;
-		}
+    public RadioButtonBackend ()
+    {
+    }
+  
+    public override void Initialize ()
+    {
+      var mb = new MacButton (EventSink, ApplicationContext);
+      lastState = mb.State = NSCellStateValue.On;
+      mb.ActivatedInternal += HandleActivatedInternal;
+      ViewObject = mb;
+      Widget.SetButtonType (NSButtonType.Radio);
+      Widget.Title = String.Empty;
+    }
 
-		void HandleActivatedInternal (MacButton button)
-		{
-			if (radioGroup == null)
-				return;
+    void HandleActivatedInternal (MacButton button)
+    {
+      if (radioGroup == null)
+        return;
 
-			if (button == null || button.State != NSCellStateValue.On)
-				return;
-			radioGroup.Activate (button);
-			NotifyToggle ();
-		}
+      if (button == null || button.State != NSCellStateValue.On)
+        return;
+      radioGroup.Activate (button);
+      NotifyToggle ();
+    }
 
-		internal void NotifyToggle ()
-		{
-			if (lastState != Widget.State) {
-				lastState = Widget.State;
-				ApplicationContext.InvokeUserCode (EventSink.OnToggled);
-			}
-		}
+    internal void NotifyToggle ()
+    {
+      if (lastState != Widget.State) {
+        lastState = Widget.State;
+        ApplicationContext.InvokeUserCode (EventSink.OnToggled);
+      }
+    }
 
-		public void SetContent (IWidgetBackend widget)
-		{
-		}
+    public void SetContent (IWidgetBackend widget)
+    {
+    }
 
-		public void SetContent (string label)
-		{
-			Widget.Title = label;
-			ResetFittingSize ();
-		}
-	}
+    public void SetContent (string label)
+    {
+      Widget.Title = label;
+      ResetFittingSize ();
+    }
+  }
 
-	// Radio button groups are implemented using a visual element on Mac - NSMatrix. That limits the ways
-	// in which radio buttons can be grouped - they must be children of the same view. Since XWT uses a
-	// non-visual radio button group abstraction we need to emulate the job done by NSMatrix here
-	class MacRadioButtonGroup
-	{
-		MacButton lastActive;
+  // Radio button groups are implemented using a visual element on Mac - NSMatrix. That limits the ways
+  // in which radio buttons can be grouped - they must be children of the same view. Since XWT uses a
+  // non-visual radio button group abstraction we need to emulate the job done by NSMatrix here
+  class MacRadioButtonGroup
+  {
+    MacButton lastActive;
 
-		public void Add (MacButton button)
-		{
-			if (button == null)
-				return;
-			if (button.State == NSCellStateValue.On) {
-				if (lastActive == null)
-					Activate (button);
-				else {
-					button.State = NSCellStateValue.Off;
-					((RadioButtonBackend)button.Backend).NotifyToggle ();
-				}
-			}
-		}
+    public void Add (MacButton button)
+    {
+      if (button == null)
+        return;
+      if (button.State == NSCellStateValue.On) {
+        if (lastActive == null)
+          Activate (button);
+        else {
+          button.State = NSCellStateValue.Off;
+          ((RadioButtonBackend)button.Backend).NotifyToggle ();
+        }
+      }
+    }
 
-		public void Activate (MacButton button)
-		{
-			if (button == null || button == lastActive)
-				return;
-			if (lastActive != null) {
-				lastActive.State = NSCellStateValue.Off;
-				((RadioButtonBackend)lastActive.Backend).NotifyToggle ();
-			}
-			lastActive = button;
-		}
-	}
+    public void Activate (MacButton button)
+    {
+      if (button == null || button == lastActive)
+        return;
+      if (lastActive != null) {
+        lastActive.State = NSCellStateValue.Off;
+        ((RadioButtonBackend)lastActive.Backend).NotifyToggle ();
+      }
+      lastActive = button;
+    }
+  }
 }
 

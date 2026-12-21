@@ -8,73 +8,73 @@ using Xamarin.PropertyEditing.ViewModels;
 
 namespace Xamarin.PropertyEditing.Tests
 {
-	[TestFixture]
-	public class AddValueConverterViewModelTests
-	{
-		[SetUp]
-		public void Setup ()
-		{
-			this.syncContext = new TestContext ();
-			SynchronizationContext.SetSynchronizationContext (this.syncContext);
-		}
+  [TestFixture]
+  public class AddValueConverterViewModelTests
+  {
+    [SetUp]
+    public void Setup ()
+    {
+      this.syncContext = new TestContext ();
+      SynchronizationContext.SetSynchronizationContext (this.syncContext);
+    }
 
-		[TearDown]
-		public void TearDown ()
-		{
-			SynchronizationContext.SetSynchronizationContext (null);
-			this.syncContext.ThrowPendingExceptions ();
-		}
+    [TearDown]
+    public void TearDown ()
+    {
+      SynchronizationContext.SetSynchronizationContext (null);
+      this.syncContext.ThrowPendingExceptions ();
+    }
 
-		[Test]
-		public void ConverterNameSuggestedWithProvider ()
-		{
-			object target = new object();
+    [Test]
+    public void ConverterNameSuggestedWithProvider ()
+    {
+      object target = new object();
 
-			var editorProvider = new Mock<IEditorProvider> ();
+      var editorProvider = new Mock<IEditorProvider> ();
 
-			var type = new TypeInfo (new AssemblyInfo ("Assembly", false), "Namespace", "Name");
+      var type = new TypeInfo (new AssemblyInfo ("Assembly", false), "Namespace", "Name");
 
-			const string suggested = "SuggestedName";
+      const string suggested = "SuggestedName";
 
-			var resourcesProvider = new Mock<IResourceProvider> ();
-			resourcesProvider.Setup (rp => rp.SuggestResourceNameAsync (It.IsAny<IReadOnlyCollection<object>> (), type))
-				.ReturnsAsync (suggested);
+      var resourcesProvider = new Mock<IResourceProvider> ();
+      resourcesProvider.Setup (rp => rp.SuggestResourceNameAsync (It.IsAny<IReadOnlyCollection<object>> (), type))
+        .ReturnsAsync (suggested);
 
-			var types = new AssignableTypesResult (new [] { type });
-			var vm = new AddValueConverterViewModel (
-				new TargetPlatform (editorProvider.Object, resourcesProvider.Object), target,
-				new AsyncValue<IReadOnlyDictionary<IAssemblyInfo, ILookup<string, ITypeInfo>>> (
-					Task.FromResult (types.GetTypeTree ())));
+      var types = new AssignableTypesResult (new [] { type });
+      var vm = new AddValueConverterViewModel (
+        new TargetPlatform (editorProvider.Object, resourcesProvider.Object), target,
+        new AsyncValue<IReadOnlyDictionary<IAssemblyInfo, ILookup<string, ITypeInfo>>> (
+          Task.FromResult (types.GetTypeTree ())));
 
-			Assume.That (vm.ConverterName, Is.Null);
+      Assume.That (vm.ConverterName, Is.Null);
 
-			vm.SelectedType = type;
+      vm.SelectedType = type;
 
-			Assert.That (vm.ConverterName, Is.EqualTo (suggested));
-		}
+      Assert.That (vm.ConverterName, Is.EqualTo (suggested));
+    }
 
-		[Test]
-		public void ConverterNameSuggestedWithoutProvider ()
-		{
-			object target = new object ();
+    [Test]
+    public void ConverterNameSuggestedWithoutProvider ()
+    {
+      object target = new object ();
 
-			var editorProvider = new Mock<IEditorProvider> ();
+      var editorProvider = new Mock<IEditorProvider> ();
 
-			var type = new TypeInfo (new AssemblyInfo ("Assembly", false), "Namespace", "Name");
+      var type = new TypeInfo (new AssemblyInfo ("Assembly", false), "Namespace", "Name");
 
-			var types = new AssignableTypesResult (new[] { type });
-			var vm = new AddValueConverterViewModel (
-				new TargetPlatform (editorProvider.Object), target,
-				new AsyncValue<IReadOnlyDictionary<IAssemblyInfo, ILookup<string, ITypeInfo>>> (
-					Task.FromResult (types.GetTypeTree ())));
+      var types = new AssignableTypesResult (new[] { type });
+      var vm = new AddValueConverterViewModel (
+        new TargetPlatform (editorProvider.Object), target,
+        new AsyncValue<IReadOnlyDictionary<IAssemblyInfo, ILookup<string, ITypeInfo>>> (
+          Task.FromResult (types.GetTypeTree ())));
 
-			Assume.That (vm.ConverterName, Is.Null);
+      Assume.That (vm.ConverterName, Is.Null);
 
-			vm.SelectedType = type;
+      vm.SelectedType = type;
 
-			Assert.That (vm.ConverterName, Is.EqualTo (type.Name));
-		}
+      Assert.That (vm.ConverterName, Is.EqualTo (type.Name));
+    }
 
-		private TestContext syncContext;
-	}
+    private TestContext syncContext;
+  }
 }

@@ -35,136 +35,136 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal class PackageReferenceNodeCommandHandler : NodeCommandHandler
-	{
-		public override void DeleteItem ()
-		{
-			var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
-			ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRemoveSinglePackageMessage (packageReferenceNode.Id);
+  internal class PackageReferenceNodeCommandHandler : NodeCommandHandler
+  {
+    public override void DeleteItem ()
+    {
+      var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
+      ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRemoveSinglePackageMessage (packageReferenceNode.Id);
 
-			try {
-				RemovePackage (packageReferenceNode, progressMessage);
-			} catch (Exception ex) {
-				PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
-			}
-		}
+      try {
+        RemovePackage (packageReferenceNode, progressMessage);
+      } catch (Exception ex) {
+        PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
+      }
+    }
 
-		void RemovePackage (PackageReferenceNode packageReferenceNode, ProgressMonitorStatusMessage progressMessage)
-		{
-			IPackageAction action = CreateUninstallPackageAction (packageReferenceNode);
-			PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
-		}
+    void RemovePackage (PackageReferenceNode packageReferenceNode, ProgressMonitorStatusMessage progressMessage)
+    {
+      IPackageAction action = CreateUninstallPackageAction (packageReferenceNode);
+      PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
+    }
 
-		IPackageAction CreateUninstallPackageAction (PackageReferenceNode packageReferenceNode)
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (packageReferenceNode.Project.ParentSolution);
-			if (packageReferenceNode.NeedsRestoreBeforeUninstall ()) {
-				return new RestoreAndUninstallNuGetPackageAction (solutionManager, packageReferenceNode.Project) {
-					PackageId = packageReferenceNode.Id,
-					Version = packageReferenceNode.Version
-				};
-			}
+    IPackageAction CreateUninstallPackageAction (PackageReferenceNode packageReferenceNode)
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (packageReferenceNode.Project.ParentSolution);
+      if (packageReferenceNode.NeedsRestoreBeforeUninstall ()) {
+        return new RestoreAndUninstallNuGetPackageAction (solutionManager, packageReferenceNode.Project) {
+          PackageId = packageReferenceNode.Id,
+          Version = packageReferenceNode.Version
+        };
+      }
 
-			return new UninstallNuGetPackageAction (solutionManager, packageReferenceNode.Project) {
-				PackageId = packageReferenceNode.Id
-			};
-		}
+      return new UninstallNuGetPackageAction (solutionManager, packageReferenceNode.Project) {
+        PackageId = packageReferenceNode.Id
+      };
+    }
 
-		static internal IPackageAction CreateUninstallPackageAction (DotNetProject project, string packageId)
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
-			return new UninstallNuGetPackageAction (solutionManager, new DotNetProjectProxy (project)) {
-				PackageId = packageId
-			};
-		}
+    static internal IPackageAction CreateUninstallPackageAction (DotNetProject project, string packageId)
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
+      return new UninstallNuGetPackageAction (solutionManager, new DotNetProjectProxy (project)) {
+        PackageId = packageId
+      };
+    }
 
-		internal static IPackageAction CreateUninstallPackagesAction (DotNetProject project, string[] packageIds)
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
-			var action = new UninstallNuGetPackagesAction (solutionManager, new DotNetProjectProxy (project));
-			action.AddPackageIds (packageIds);
-			return action;
-		}
+    internal static IPackageAction CreateUninstallPackagesAction (DotNetProject project, string[] packageIds)
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
+      var action = new UninstallNuGetPackagesAction (solutionManager, new DotNetProjectProxy (project));
+      action.AddPackageIds (packageIds);
+      return action;
+    }
 
-		[CommandUpdateHandler (EditCommands.Delete)]
-		public void UpdateRemoveItem (CommandInfo info)
-		{
-			info.Enabled = CanDeleteMultipleItems ();
-			info.Text = GettextCatalog.GetString ("Remove");
-		}
+    [CommandUpdateHandler (EditCommands.Delete)]
+    public void UpdateRemoveItem (CommandInfo info)
+    {
+      info.Enabled = CanDeleteMultipleItems ();
+      info.Text = GettextCatalog.GetString ("Remove");
+    }
 
-		public override bool CanDeleteMultipleItems ()
-		{
-			return !MultipleSelectedNodes;
-		}
+    public override bool CanDeleteMultipleItems ()
+    {
+      return !MultipleSelectedNodes;
+    }
 
-		[CommandUpdateHandler (PackageReferenceNodeCommands.UpdatePackage)]
-		void CheckCanUpdatePackage (CommandInfo info)
-		{
-			var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
-			info.Text = packageReferenceNode.GetUpdateLabel ();
-		}
+    [CommandUpdateHandler (PackageReferenceNodeCommands.UpdatePackage)]
+    void CheckCanUpdatePackage (CommandInfo info)
+    {
+      var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
+      info.Text = packageReferenceNode.GetUpdateLabel ();
+    }
 
-		[CommandHandler (PackageReferenceNodeCommands.UpdatePackage)]
-		public void UpdatePackage ()
-		{
-			var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
+    [CommandHandler (PackageReferenceNodeCommands.UpdatePackage)]
+    public void UpdatePackage ()
+    {
+      var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
 
-			UpdatePackage (
-				packageReferenceNode.Project,
-				packageReferenceNode.Id,
-				!packageReferenceNode.IsReleaseVersion ());
-		}
+      UpdatePackage (
+        packageReferenceNode.Project,
+        packageReferenceNode.Id,
+        !packageReferenceNode.IsReleaseVersion ());
+    }
 
-		internal static void UpdatePackage (IDotNetProject project, string packageId, bool includePrerelease)
-		{
-			try {
-				var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
-				var action = new UpdateNuGetPackageAction (solutionManager, project) {
-					PackageId = packageId,
-					IncludePrerelease = includePrerelease
-				};
+    internal static void UpdatePackage (IDotNetProject project, string packageId, bool includePrerelease)
+    {
+      try {
+        var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
+        var action = new UpdateNuGetPackageAction (solutionManager, project) {
+          PackageId = packageId,
+          IncludePrerelease = includePrerelease
+        };
 
-				ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingSinglePackageMessage (packageId, project);
-				UpdatePackage (progressMessage, action);
-			} catch (Exception ex) {
-				ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingSinglePackageMessage (packageId);
-				PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
-			}
-		}
+        ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingSinglePackageMessage (packageId, project);
+        UpdatePackage (progressMessage, action);
+      } catch (Exception ex) {
+        ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingSinglePackageMessage (packageId);
+        PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
+      }
+    }
 
-		static void UpdatePackage (ProgressMonitorStatusMessage progressMessage, IPackageAction action)
-		{
-			try {
-				PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
-			} catch (Exception ex) {
-				PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
-			}
-		}
+    static void UpdatePackage (ProgressMonitorStatusMessage progressMessage, IPackageAction action)
+    {
+      try {
+        PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
+      } catch (Exception ex) {
+        PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
+      }
+    }
 
-		[CommandUpdateHandler (PackageReferenceNodeCommands.ReinstallPackage)]
-		public void UpdateReinstallPackageItem (CommandInfo info)
-		{
-			var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
-			info.Visible = packageReferenceNode.IsReinstallNeeded;
-		}
+    [CommandUpdateHandler (PackageReferenceNodeCommands.ReinstallPackage)]
+    public void UpdateReinstallPackageItem (CommandInfo info)
+    {
+      var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
+      info.Visible = packageReferenceNode.IsReinstallNeeded;
+    }
 
-		[CommandHandler (PackageReferenceNodeCommands.ReinstallPackage)]
-		public void ReinstallPackage ()
-		{
-			var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
-			var reinstaller = new PackageReinstaller ();
-			reinstaller.Run (packageReferenceNode);
-		}
+    [CommandHandler (PackageReferenceNodeCommands.ReinstallPackage)]
+    public void ReinstallPackage ()
+    {
+      var packageReferenceNode = (PackageReferenceNode)CurrentNode.DataItem;
+      var reinstaller = new PackageReinstaller ();
+      reinstaller.Run (packageReferenceNode);
+    }
 
-		Solution GetSelectedSolution ()
-		{
-			var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
-			if (project != null) {
-				return project.ParentSolution;
-			}
-			return IdeApp.ProjectOperations.CurrentSelectedSolution;
-		}
-	}
+    Solution GetSelectedSolution ()
+    {
+      var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
+      if (project != null) {
+        return project.ParentSolution;
+      }
+      return IdeApp.ProjectOperations.CurrentSelectedSolution;
+    }
+  }
 }
 

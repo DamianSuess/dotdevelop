@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.AvoidMultidimensionalIndexerRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,50 +35,50 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule checks for externally visible indexer properties which have more
-	/// than one index argument. These can be confusing to some developers and
-	/// IDEs with auto-complete don't always handle them as well as methods so
-	/// it can be hard to know which argument is which. 
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public int this [int x, int y] {
-	///	get {
-	///		return 0;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public int Get (int x, int y)
-	/// {
-	///	return 0;
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.0</remarks>
+  /// <summary>
+  /// This rule checks for externally visible indexer properties which have more
+  /// than one index argument. These can be confusing to some developers and
+  /// IDEs with auto-complete don't always handle them as well as methods so
+  /// it can be hard to know which argument is which. 
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public int this [int x, int y] {
+  ///  get {
+  ///    return 0;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public int Get (int x, int y)
+  /// {
+  ///  return 0;
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.0</remarks>
 
-	[Problem ("This indexer use multiple indexes which can impair its usability.")]
-	[Solution ("Consider converting the indexer into a method.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1023:IndexersShouldNotBeMultidimensional")]
-	public class AvoidMultidimensionalIndexerRule : Rule, IMethodRule {
+  [Problem ("This indexer use multiple indexes which can impair its usability.")]
+  [Solution ("Consider converting the indexer into a method.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1023:IndexersShouldNotBeMultidimensional")]
+  public class AvoidMultidimensionalIndexerRule : Rule, IMethodRule {
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule only applies to indexers
-			if (method.Name != "get_Item")
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule only applies to indexers
+      if (method.Name != "get_Item")
+        return RuleResult.DoesNotApply;
 
-			// if there is a single argument or if the method is not visible outside the assembly
-			if ((method.HasParameters && (method.Parameters.Count == 1)) || !method.IsVisible ())
-				return RuleResult.Success;
+      // if there is a single argument or if the method is not visible outside the assembly
+      if ((method.HasParameters && (method.Parameters.Count == 1)) || !method.IsVisible ())
+        return RuleResult.Success;
 
-			Runner.Report (method, Severity.Medium, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (method, Severity.Medium, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

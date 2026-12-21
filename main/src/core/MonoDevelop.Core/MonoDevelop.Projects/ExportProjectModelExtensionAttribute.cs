@@ -29,8 +29,8 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects
 {
-	public class ExportProjectModelExtensionAttribute: CustomExtensionAttribute
-	{
-	}
+  public class ExportProjectModelExtensionAttribute: CustomExtensionAttribute
+  {
+  }
 }
 

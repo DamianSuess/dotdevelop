@@ -31,15 +31,15 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class FolderBrowser : IFolderBrowser
-	{
-		public string SelectFolder ()
-		{
-			var dialog = new SelectFolderDialog ();
-			if (dialog.Run ()) {
-				return dialog.SelectedFile;
-			}
-			return null;
-		}
-	}
+  internal class FolderBrowser : IFolderBrowser
+  {
+    public string SelectFolder ()
+    {
+      var dialog = new SelectFolderDialog ();
+      if (dialog.Run ()) {
+        return dialog.SelectedFile;
+      }
+      return null;
+    }
+  }
 }

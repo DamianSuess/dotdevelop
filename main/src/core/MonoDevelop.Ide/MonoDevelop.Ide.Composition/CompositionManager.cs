@@ -43,165 +43,165 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Ide.Composition
 {
-	/// <summary>
-	/// The host of the MonoDevelop MEF composition. Uses https://github.com/Microsoft/vs-mef.
-	/// </summary>
-	[DefaultServiceImplementation]
-	public partial class CompositionManager: Service
-	{
-		static CompositionManager instance;
+  /// <summary>
+  /// The host of the MonoDevelop MEF composition. Uses https://github.com/Microsoft/vs-mef.
+  /// </summary>
+  [DefaultServiceImplementation]
+  public partial class CompositionManager: Service
+  {
+    static CompositionManager instance;
 
-		static readonly Resolver StandardResolver = Resolver.DefaultInstance;
-		static readonly PartDiscovery Discovery = PartDiscovery.Combine (
-			new AttributedPartDiscoveryV1 (StandardResolver),
-			new AttributedPartDiscovery (StandardResolver, true));
+    static readonly Resolver StandardResolver = Resolver.DefaultInstance;
+    static readonly PartDiscovery Discovery = PartDiscovery.Combine (
+      new AttributedPartDiscoveryV1 (StandardResolver),
+      new AttributedPartDiscovery (StandardResolver, true));
 
-		public static CompositionManager Instance {
-			get {
-				if (instance == null) {
-					var task = Runtime.GetService<CompositionManager> ();
-					if (!task.IsCompleted && Runtime.IsMainThread) {
-						LoggingService.LogWarning ("UI thread queried MEF while it was still being built:{0}{1}", Environment.NewLine, Environment.StackTrace);
-					}
-					instance = task.WaitAndGetResult ();
-				}
+    public static CompositionManager Instance {
+      get {
+        if (instance == null) {
+          var task = Runtime.GetService<CompositionManager> ();
+          if (!task.IsCompleted && Runtime.IsMainThread) {
+            LoggingService.LogWarning ("UI thread queried MEF while it was still being built:{0}{1}", Environment.NewLine, Environment.StackTrace);
+          }
+          instance = task.WaitAndGetResult ();
+        }
 
-				return instance;
-			}
-		}
+        return instance;
+      }
+    }
 
-		protected override Task OnInitialize (ServiceProvider serviceProvider)
-		{
-			return Runtime.RunInMainThread (() => {
-				var timings = new Dictionary<string, long> ();
-				var metadata = new CompositionLoadMetadata (timings);
+    protected override Task OnInitialize (ServiceProvider serviceProvider)
+    {
+      return Runtime.RunInMainThread (() => {
+        var timings = new Dictionary<string, long> ();
+        var metadata = new CompositionLoadMetadata (timings);
 
-				var timer = Counters.CompositionLoad.BeginTiming (metadata);
-				var stepTimer = System.Diagnostics.Stopwatch.StartNew ();
+        var timer = Counters.CompositionLoad.BeginTiming (metadata);
+        var stepTimer = System.Diagnostics.Stopwatch.StartNew ();
 
-				var mefAssemblies = ReadAssembliesFromAddins (timer);
+        var mefAssemblies = ReadAssembliesFromAddins (timer);
 
-				timings ["ReadFromAddins"] = stepTimer.ElapsedMilliseconds;
+        timings ["ReadFromAddins"] = stepTimer.ElapsedMilliseconds;
 
-				return Task.Run (() => InitializeInstanceAsync (timer, mefAssemblies));
-			});
-		}
+        return Task.Run (() => InitializeInstanceAsync (timer, mefAssemblies));
+      });
+    }
 
-		/// <summary>
-		/// Returns an instance of type T that is exported by some composition part. The instance is shared (singleton).
-		/// </summary>
-		public T GetExportedValue<T> () => ExportProvider.GetExportedValue<T> ();
+    /// <summary>
+    /// Returns an instance of type T that is exported by some composition part. The instance is shared (singleton).
+    /// </summary>
+    public T GetExportedValue<T> () => ExportProvider.GetExportedValue<T> ();
 
-		/// <summary>
-		/// Returns all instances of type T that are exported by some composition part. The instances are shared (singletons).
-		/// </summary>
-		public IEnumerable<T> GetExportedValues<T> () => ExportProvider.GetExportedValues<T> ();
+    /// <summary>
+    /// Returns all instances of type T that are exported by some composition part. The instances are shared (singletons).
+    /// </summary>
+    public IEnumerable<T> GetExportedValues<T> () => ExportProvider.GetExportedValues<T> ();
 
-		/// <summary>
-		/// Returns a lazy holding the instance of type T that is exported by some composition part. The instance is shared (singleton).
-		/// </summary>
-		public static Lazy<T> GetExport<T> () => new Lazy<T> (() => Instance.ExportProvider.GetExportedValue<T> ());
+    /// <summary>
+    /// Returns a lazy holding the instance of type T that is exported by some composition part. The instance is shared (singleton).
+    /// </summary>
+    public static Lazy<T> GetExport<T> () => new Lazy<T> (() => Instance.ExportProvider.GetExportedValue<T> ());
 
-		/// <summary>
-		/// Returns a lazy holding all instances of type T that are exported by some composition part. The instances are shared (singletons).
-		/// </summary>
-		public static Lazy<IEnumerable<T>> GetExports<T> () => new Lazy<IEnumerable<T>> (() => Instance.ExportProvider.GetExportedValues<T> ());
+    /// <summary>
+    /// Returns a lazy holding all instances of type T that are exported by some composition part. The instances are shared (singletons).
+    /// </summary>
+    public static Lazy<IEnumerable<T>> GetExports<T> () => new Lazy<IEnumerable<T>> (() => Instance.ExportProvider.GetExportedValues<T> ());
 
-		public RuntimeComposition RuntimeComposition { get; private set; }
-		public IExportProviderFactory ExportProviderFactory { get; private set; }
-		public ExportProvider ExportProvider { get; private set; }
-		public HostServices HostServices { get; private set; }
+    public RuntimeComposition RuntimeComposition { get; private set; }
+    public IExportProviderFactory ExportProviderFactory { get; private set; }
+    public ExportProvider ExportProvider { get; private set; }
+    public HostServices HostServices { get; private set; }
 
-		internal CompositionManager ()
-		{
-		}
+    internal CompositionManager ()
+    {
+    }
 
-		async Task InitializeInstanceAsync (ITimeTracker<CompositionLoadMetadata> timer, HashSet<Assembly> mefAssemblies)
-		{
-			var metadata = timer.Metadata;
-			var fullTimer = System.Diagnostics.Stopwatch.StartNew ();
-			var stepTimer = System.Diagnostics.Stopwatch.StartNew ();
+    async Task InitializeInstanceAsync (ITimeTracker<CompositionLoadMetadata> timer, HashSet<Assembly> mefAssemblies)
+    {
+      var metadata = timer.Metadata;
+      var fullTimer = System.Diagnostics.Stopwatch.StartNew ();
+      var stepTimer = System.Diagnostics.Stopwatch.StartNew ();
 
-			var caching = new Caching (mefAssemblies, new IdeRuntimeCompositionExceptionHandler ());
+      var caching = new Caching (mefAssemblies, new IdeRuntimeCompositionExceptionHandler ());
 
-			// Try to use cached MEF data
-			using (timer) {
+      // Try to use cached MEF data
+      using (timer) {
 
-			// oe NOTICE caching is NOT working... exception when trying to write cache.
-			//oe	var canUse = metadata.ValidCache = caching.CanUse ();
-			//oe	if (canUse) {
-			//oe		LoggingService.LogInfo ("Creating MEF composition from cache");
-			//oe		RuntimeComposition = await TryCreateRuntimeCompositionFromCache (caching);
-			//oe	}
+      // oe NOTICE caching is NOT working... exception when trying to write cache.
+      //oe  var canUse = metadata.ValidCache = caching.CanUse ();
+      //oe  if (canUse) {
+      //oe    LoggingService.LogInfo ("Creating MEF composition from cache");
+      //oe    RuntimeComposition = await TryCreateRuntimeCompositionFromCache (caching);
+      //oe  }
 
-				metadata.Timings ["LoadFromCache"] = stepTimer.ElapsedMilliseconds;
-				stepTimer.Restart ();
+        metadata.Timings ["LoadFromCache"] = stepTimer.ElapsedMilliseconds;
+        stepTimer.Restart ();
 
-				// Otherwise fallback to runtime discovery.
-				if (RuntimeComposition == null) {
-					LoggingService.LogInfo ("Creating MEF composition from runtime");
-					var (runtimeComposition, catalog) = await CreateRuntimeCompositionFromDiscovery (caching, timer);
-					RuntimeComposition = runtimeComposition;
+        // Otherwise fallback to runtime discovery.
+        if (RuntimeComposition == null) {
+          LoggingService.LogInfo ("Creating MEF composition from runtime");
+          var (runtimeComposition, catalog) = await CreateRuntimeCompositionFromDiscovery (caching, timer);
+          RuntimeComposition = runtimeComposition;
 
-					CachedComposition cacheManager = new CachedComposition ();
-					caching.Write (RuntimeComposition, catalog, cacheManager).Ignore ();
-				}
-				metadata.Timings ["LoadRuntimeComposition"] = stepTimer.ElapsedMilliseconds;
-				stepTimer.Restart ();
+          CachedComposition cacheManager = new CachedComposition ();
+          caching.Write (RuntimeComposition, catalog, cacheManager).Ignore ();
+        }
+        metadata.Timings ["LoadRuntimeComposition"] = stepTimer.ElapsedMilliseconds;
+        stepTimer.Restart ();
 
-				ExportProviderFactory = RuntimeComposition.CreateExportProviderFactory ();
-				ExportProvider = ExportProviderFactory.CreateExportProvider ();
-				HostServices = Microsoft.VisualStudio.LanguageServices.VisualStudioMefHostServices.Create (ExportProvider);
+        ExportProviderFactory = RuntimeComposition.CreateExportProviderFactory ();
+        ExportProvider = ExportProviderFactory.CreateExportProvider ();
+        HostServices = Microsoft.VisualStudio.LanguageServices.VisualStudioMefHostServices.Create (ExportProvider);
 
-				metadata.Timings ["CreateServices"] = stepTimer.ElapsedMilliseconds;
-				metadata.Duration = fullTimer.ElapsedMilliseconds;
-			}
-		}
+        metadata.Timings ["CreateServices"] = stepTimer.ElapsedMilliseconds;
+        metadata.Duration = fullTimer.ElapsedMilliseconds;
+      }
+    }
 
-		internal static async Task<RuntimeComposition> TryCreateRuntimeCompositionFromCache (Caching caching)
-		{
-			var cacheManager = new CachedComposition ();
+    internal static async Task<RuntimeComposition> TryCreateRuntimeCompositionFromCache (Caching caching)
+    {
+      var cacheManager = new CachedComposition ();
 
-			try {
-				using (var cacheStream = caching.OpenCacheStream ()) {
-					return await cacheManager.LoadRuntimeCompositionAsync (cacheStream, StandardResolver);
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("Could not deserialize MEF cache", ex);
-				caching.DeleteFiles ();
-			}
-			return null;
-		}
+      try {
+        using (var cacheStream = caching.OpenCacheStream ()) {
+          return await cacheManager.LoadRuntimeCompositionAsync (cacheStream, StandardResolver);
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("Could not deserialize MEF cache", ex);
+        caching.DeleteFiles ();
+      }
+      return null;
+    }
 
-		internal static async Task<(RuntimeComposition, ComposableCatalog)> CreateRuntimeCompositionFromDiscovery (Caching caching, ITimeTracker timer = null)
-		{
-			var parts = await Discovery.CreatePartsAsync (caching.MefAssemblies);
-			timer?.Trace ("Composition parts discovered");
+    internal static async Task<(RuntimeComposition, ComposableCatalog)> CreateRuntimeCompositionFromDiscovery (Caching caching, ITimeTracker timer = null)
+    {
+      var parts = await Discovery.CreatePartsAsync (caching.MefAssemblies);
+      timer?.Trace ("Composition parts discovered");
 
-			ComposableCatalog catalog = ComposableCatalog.Create (StandardResolver)
-				.WithCompositionService ()
-				.AddParts (parts);
+      ComposableCatalog catalog = ComposableCatalog.Create (StandardResolver)
+        .WithCompositionService ()
+        .AddParts (parts);
 
-			var discoveryErrors = catalog.DiscoveredParts.DiscoveryErrors;
-			if (!discoveryErrors.IsEmpty) {
-				foreach (var error in discoveryErrors) {
-					LoggingService.LogInfo ("MEF discovery error", error);
-				}
+      var discoveryErrors = catalog.DiscoveredParts.DiscoveryErrors;
+      if (!discoveryErrors.IsEmpty) {
+        foreach (var error in discoveryErrors) {
+          LoggingService.LogInfo ("MEF discovery error", error);
+        }
 
-				// throw new ApplicationException ("MEF discovery errors");
-			}
+        // throw new ApplicationException ("MEF discovery errors");
+      }
 
-			CompositionConfiguration configuration = CompositionConfiguration.Create (catalog);
+      CompositionConfiguration configuration = CompositionConfiguration.Create (catalog);
 
-			if (!configuration.CompositionErrors.IsEmpty) {
-				// capture the errors in an array for easier debugging
-				var errors = configuration.CompositionErrors.SelectMany (e => e).ToArray ();
-				foreach (var error in errors) {
-					LoggingService.LogInfo ("MEF composition error: " + error.Message);
-				}
+      if (!configuration.CompositionErrors.IsEmpty) {
+        // capture the errors in an array for easier debugging
+        var errors = configuration.CompositionErrors.SelectMany (e => e).ToArray ();
+        foreach (var error in errors) {
+          LoggingService.LogInfo ("MEF composition error: " + error.Message);
+        }
 
-				// For now while we're still transitioning to VSMEF it's useful to work
-				// even if the composition has some errors. TODO: re-enable this.
+        // For now while we're still transitioning to VSMEF it's useful to work
+        // even if the composition has some errors. TODO: re-enable this.
 
 var _errors = configuration.CompositionErrors.ToArray ();
 var _messages = _errors.SelectMany (e => e).Select (e => e.Message);
@@ -213,160 +213,160 @@ Console.WriteLine( _text );
 Console.WriteLine( "" );
 Console.WriteLine( "" );
 
-				// oe NOTICE : un-comment this to stop on any errors:
-				//configuration.ThrowOnErrors ();
-			}
-			timer?.Trace ("Composition configured");
+        // oe NOTICE : un-comment this to stop on any errors:
+        //configuration.ThrowOnErrors ();
+      }
+      timer?.Trace ("Composition configured");
 
-			var runtimeComposition = RuntimeComposition.CreateRuntimeComposition (configuration);
-			timer?.Trace ("Composition created");
+      var runtimeComposition = RuntimeComposition.CreateRuntimeComposition (configuration);
+      timer?.Trace ("Composition created");
 
-			return (runtimeComposition, catalog);
-		}
+      return (runtimeComposition, catalog);
+    }
 
-		internal static HashSet<Assembly> ReadAssembliesFromAddins (ITimeTracker<CompositionLoadMetadata> timer = null)
-		{
-			var readAssemblies = new HashSet<Assembly> ();
+    internal static HashSet<Assembly> ReadAssembliesFromAddins (ITimeTracker<CompositionLoadMetadata> timer = null)
+    {
+      var readAssemblies = new HashSet<Assembly> ();
 
 
 
-			string[] extraLibraries = new [] {
+      string[] extraLibraries = new [] {
 
-				"MonoDevelop.Ide",	// PlaformCatalog
+        "MonoDevelop.Ide",  // PlaformCatalog
 
 // oe NOTICE these are .dll names, but without the ".dll" extension...
 // oe NOTICE these are .dll names, but without the ".dll" extension...
 // oe NOTICE these are .dll names, but without the ".dll" extension...
 
-	"Microsoft.VisualStudio.Composition",
+  "Microsoft.VisualStudio.Composition",
 #if !WIN32
-	"Microsoft.VisualStudio.Composition.NetFxAttributes",
-	"Microsoft.VisualStudio.CoreUtilityImplementation",
-	"Microsoft.VisualStudio.Language.Implementation",
-	"Microsoft.VisualStudio.Language.Utilities",
-	"Microsoft.VisualStudio.Logic.Text.BufferUndoManager.Implementation",
-	"Microsoft.VisualStudio.Logic.Text.Classification.Aggregator.Implementation",
-	"Microsoft.VisualStudio.Logic.Text.Classification.LookUp.Implementation",
-	"Microsoft.VisualStudio.Logic.Text.Find.Implementation",
-	"Microsoft.VisualStudio.Logic.Text.Navigation.Implementation",
-	"Microsoft.VisualStudio.Logic.Text.Tagging.Aggregator.Implementation",
-	"Microsoft.VisualStudio.Text.BraceCompletion.Implementation",
-	"Microsoft.VisualStudio.Text.Data.Utilities",
-	"Microsoft.VisualStudio.Text.Differencing.Implementation",
-	"Microsoft.VisualStudio.Text.EditorOptions.Implementation",
-	"Microsoft.VisualStudio.Text.Implementation.StandaloneUndo",
-	"Microsoft.VisualStudio.Text.Logic.Utilities",
-	"Microsoft.VisualStudio.Text.Model.Implementation",
-	"Microsoft.VisualStudio.Text.MultiCaret.Implementation",
-	"Microsoft.VisualStudio.Text.Outlining.Implementation",
-	"Microsoft.VisualStudio.Text.PatternMatching.Implementation",
-	"Microsoft.VisualStudio.Text.UI.Common",
-	"Microsoft.VisualStudio.Text.UI.Gtk",
-	"Microsoft.VisualStudio.Text.UI.Gtk.Utilities",
-	"Microsoft.VisualStudio.Text.UI.Utilities",
-	"Microsoft.VisualStudio.UI.Text.Commanding.Implementation",
-	"Microsoft.VisualStudio.UI.Text.EditorOperations.Implementation",
-	"Microsoft.VisualStudio.UI.Text.EditorPrimitives.Implementation",
+  "Microsoft.VisualStudio.Composition.NetFxAttributes",
+  "Microsoft.VisualStudio.CoreUtilityImplementation",
+  "Microsoft.VisualStudio.Language.Implementation",
+  "Microsoft.VisualStudio.Language.Utilities",
+  "Microsoft.VisualStudio.Logic.Text.BufferUndoManager.Implementation",
+  "Microsoft.VisualStudio.Logic.Text.Classification.Aggregator.Implementation",
+  "Microsoft.VisualStudio.Logic.Text.Classification.LookUp.Implementation",
+  "Microsoft.VisualStudio.Logic.Text.Find.Implementation",
+  "Microsoft.VisualStudio.Logic.Text.Navigation.Implementation",
+  "Microsoft.VisualStudio.Logic.Text.Tagging.Aggregator.Implementation",
+  "Microsoft.VisualStudio.Text.BraceCompletion.Implementation",
+  "Microsoft.VisualStudio.Text.Data.Utilities",
+  "Microsoft.VisualStudio.Text.Differencing.Implementation",
+  "Microsoft.VisualStudio.Text.EditorOptions.Implementation",
+  "Microsoft.VisualStudio.Text.Implementation.StandaloneUndo",
+  "Microsoft.VisualStudio.Text.Logic.Utilities",
+  "Microsoft.VisualStudio.Text.Model.Implementation",
+  "Microsoft.VisualStudio.Text.MultiCaret.Implementation",
+  "Microsoft.VisualStudio.Text.Outlining.Implementation",
+  "Microsoft.VisualStudio.Text.PatternMatching.Implementation",
+  "Microsoft.VisualStudio.Text.UI.Common",
+  "Microsoft.VisualStudio.Text.UI.Gtk",
+  "Microsoft.VisualStudio.Text.UI.Gtk.Utilities",
+  "Microsoft.VisualStudio.Text.UI.Utilities",
+  "Microsoft.VisualStudio.UI.Text.Commanding.Implementation",
+  "Microsoft.VisualStudio.UI.Text.EditorOperations.Implementation",
+  "Microsoft.VisualStudio.UI.Text.EditorPrimitives.Implementation",
 #endif
-	"Microsoft.VisualStudio.CoreUtility",
-	"Microsoft.VisualStudio.ImageCatalog",
-	"Microsoft.VisualStudio.Imaging",
-	"Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime",
-	"Microsoft.VisualStudio.Language",
-	"Microsoft.VisualStudio.Language.Intellisense",
-	"Microsoft.VisualStudio.Language.StandardClassification",
-	"Microsoft.VisualStudio.Text.Data",
-	"Microsoft.VisualStudio.Text.Internal",
-	"Microsoft.VisualStudio.Text.Logic",
-	"Microsoft.VisualStudio.Text.UI",
-	"Microsoft.VisualStudio.Text.UI.Wpf",
-	"Microsoft.VisualStudio.Threading",
-	"Microsoft.VisualStudio.Utilities",
-	"Microsoft.VisualStudio.Validation"
+  "Microsoft.VisualStudio.CoreUtility",
+  "Microsoft.VisualStudio.ImageCatalog",
+  "Microsoft.VisualStudio.Imaging",
+  "Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime",
+  "Microsoft.VisualStudio.Language",
+  "Microsoft.VisualStudio.Language.Intellisense",
+  "Microsoft.VisualStudio.Language.StandardClassification",
+  "Microsoft.VisualStudio.Text.Data",
+  "Microsoft.VisualStudio.Text.Internal",
+  "Microsoft.VisualStudio.Text.Logic",
+  "Microsoft.VisualStudio.Text.UI",
+  "Microsoft.VisualStudio.Text.UI.Wpf",
+  "Microsoft.VisualStudio.Threading",
+  "Microsoft.VisualStudio.Utilities",
+  "Microsoft.VisualStudio.Validation"
 
-			};
+      };
 
-			foreach (var asmName in extraLibraries) {
+      foreach (var asmName in extraLibraries) {
 
 Console.WriteLine( "oeDEBUG :: CompositionManager :: INIT-1 " + asmName );
 
-				try {
-					var asm = Assembly.Load (asmName);
-					if (asm == null)
-						continue;
+        try {
+          var asm = Assembly.Load (asmName);
+          if (asm == null)
+            continue;
 
-//	foreach ( Type t in asm.GetTypes() ) {
-//		Console.WriteLine( "oeDEBUG :: CompositionManager :: I1-type " + t.Name );
-//	}
+//  foreach ( Type t in asm.GetTypes() ) {
+//    Console.WriteLine( "oeDEBUG :: CompositionManager :: I1-type " + t.Name );
+//  }
 
-					readAssemblies.Add (asm);
-				} catch (Exception ex) {
-					LoggingService.LogError ("Error - can't load extra assembly: " + asmName, ex);
-				}
-			}
+          readAssemblies.Add (asm);
+        } catch (Exception ex) {
+          LoggingService.LogError ("Error - can't load extra assembly: " + asmName, ex);
+        }
+      }
 
 
 
 Console.WriteLine( "oeDEBUG :: CompositionManager :: INIT-addins-start" );
-			timer?.Trace ("Start: reading assemblies");
-			ReadAssemblies (readAssemblies, "/MonoDevelop/Ide/TypeService/PlatformMefHostServices");
-			ReadAssemblies (readAssemblies, "/MonoDevelop/Ide/TypeService/MefHostServices");
-			ReadAssemblies (readAssemblies, "/MonoDevelop/Ide/Composition");
-			timer?.Trace ("Start: end reading assemblies");
+      timer?.Trace ("Start: reading assemblies");
+      ReadAssemblies (readAssemblies, "/MonoDevelop/Ide/TypeService/PlatformMefHostServices");
+      ReadAssemblies (readAssemblies, "/MonoDevelop/Ide/TypeService/MefHostServices");
+      ReadAssemblies (readAssemblies, "/MonoDevelop/Ide/Composition");
+      timer?.Trace ("Start: end reading assemblies");
 Console.WriteLine( "oeDEBUG :: CompositionManager :: INIT-addins-completed" );
 
-			return readAssemblies;
+      return readAssemblies;
 
-			void ReadAssemblies (HashSet<Assembly> assemblies, string extensionPath)
-			{
+      void ReadAssemblies (HashSet<Assembly> assemblies, string extensionPath)
+      {
 
 Console.WriteLine( "oeDEBUG :: ReadAssembliesFromAddins : from extensionPath " + extensionPath );
 
-				foreach (var node in AddinManager.GetExtensionNodes (extensionPath)) {
-					if (node is AssemblyExtensionNode assemblyNode) {
-						try {
-							string id = assemblyNode.Addin.Id;
-							string assemblyName = assemblyNode.FileName;
-							// Make sure the add-in that registered the assembly is loaded, since it can bring other
-							// other assemblies required to load this one
+        foreach (var node in AddinManager.GetExtensionNodes (extensionPath)) {
+          if (node is AssemblyExtensionNode assemblyNode) {
+            try {
+              string id = assemblyNode.Addin.Id;
+              string assemblyName = assemblyNode.FileName;
+              // Make sure the add-in that registered the assembly is loaded, since it can bring other
+              // other assemblies required to load this one
 
-							AddinManager.LoadAddin (null, id);
+              AddinManager.LoadAddin (null, id);
 
-							var assemblyFilePath = assemblyNode.Addin.GetFilePath (assemblyNode.FileName);
+              var assemblyFilePath = assemblyNode.Addin.GetFilePath (assemblyNode.FileName);
 
 Console.WriteLine( "oeDEBUG :: ReadAssembliesFromAddins " + assemblyFilePath );
 
-							var assembly = Runtime.LoadAssemblyFrom (assemblyFilePath);
-							assemblies.Add (assembly);
-						} catch (Exception e) {
-							LoggingService.LogError ("Composition can't load assembly: " + assemblyNode.FileName, e);
-						}
-					}
-				}
-			}
-		}
+              var assembly = Runtime.LoadAssemblyFrom (assemblyFilePath);
+              assemblies.Add (assembly);
+            } catch (Exception e) {
+              LoggingService.LogError ("Composition can't load assembly: " + assemblyNode.FileName, e);
+            }
+          }
+        }
+      }
+    }
 
-		sealed class IdeRuntimeCompositionExceptionHandler : RuntimeCompositionExceptionHandler
-		{
-			static class Strings
-			{
-				public static string Quit = GettextCatalog.GetString ("Quit");
-				public static string Restart = GettextCatalog.GetString ("Restart");
-			}
+    sealed class IdeRuntimeCompositionExceptionHandler : RuntimeCompositionExceptionHandler
+    {
+      static class Strings
+      {
+        public static string Quit = GettextCatalog.GetString ("Quit");
+        public static string Restart = GettextCatalog.GetString ("Restart");
+      }
 
-			public override void HandleException (string message, Exception e)
-			{
-				base.HandleException (message, e);
+      public override void HandleException (string message, Exception e)
+      {
+        base.HandleException (message, e);
 
-				if (e is IOException)
-					return;
+        if (e is IOException)
+          return;
 
-				if (!IdeApp.IsInitialized) {
-					Console.WriteLine (e);
-					return;
-				}
+        if (!IdeApp.IsInitialized) {
+          Console.WriteLine (e);
+          return;
+        }
 
-				var text = GettextCatalog.GetString ("There was a problem loading one or more extensions and {0} needs to be restarted.", BrandingService.ApplicationName);
+        var text = GettextCatalog.GetString ("There was a problem loading one or more extensions and {0} needs to be restarted.", BrandingService.ApplicationName);
 
 // oeDEBUG print out more specific message.
 text += "\n";
@@ -374,23 +374,23 @@ text += "message : " + message + "\n";
 text += "\n";
 text += "exception : " + e.ToString() + "\n";
 
-				var quitButton = new AlertButton (Strings.Quit);
-				var restartButton = new AlertButton (Strings.Restart);
+        var quitButton = new AlertButton (Strings.Quit);
+        var restartButton = new AlertButton (Strings.Restart);
 
-				var result = MessageService.GenericAlert (
-					IdeServices.DesktopService.GetFocusedTopLevelWindow (),
-					Gui.Stock.Error,
-					text,
-					secondaryText: null,
-					defaultButton: 1,
-					quitButton,
-					restartButton
-				);
-				if (result == restartButton)
-					IdeApp.Restart (false).Ignore ();
-				else
-					IdeApp.Exit ().Ignore ();
-			}
-		}
-	}
+        var result = MessageService.GenericAlert (
+          IdeServices.DesktopService.GetFocusedTopLevelWindow (),
+          Gui.Stock.Error,
+          text,
+          secondaryText: null,
+          defaultButton: 1,
+          quitButton,
+          restartButton
+        );
+        if (result == restartButton)
+          IdeApp.Restart (false).Ignore ();
+        else
+          IdeApp.Exit ().Ignore ();
+      }
+    }
+  }
 }

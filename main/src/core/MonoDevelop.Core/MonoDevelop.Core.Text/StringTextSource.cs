@@ -29,164 +29,164 @@ using System.IO;
 
 namespace MonoDevelop.Core.Text
 {
-	/// <summary>
-	/// Implements the ITextSource interface using a string.
-	/// Note that objects from this class are immutable.
-	/// </summary>
-	[Serializable]
-	[Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
-	public class StringTextSource : ITextSource
-	{
-		/// <summary>
-		/// Gets a text source containing the empty string.
-		/// </summary>
-		public static readonly StringTextSource Empty = new StringTextSource (string.Empty);
+  /// <summary>
+  /// Implements the ITextSource interface using a string.
+  /// Note that objects from this class are immutable.
+  /// </summary>
+  [Serializable]
+  [Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
+  public class StringTextSource : ITextSource
+  {
+    /// <summary>
+    /// Gets a text source containing the empty string.
+    /// </summary>
+    public static readonly StringTextSource Empty = new StringTextSource (string.Empty);
 
-		readonly string text;
-		readonly ITextSourceVersion version;
+    readonly string text;
+    readonly ITextSourceVersion version;
 
-		/// <summary>
-		/// Encoding of the text that was read from or is going to be saved to.
-		/// </summary>
-		public Encoding Encoding { get; private set; }
+    /// <summary>
+    /// Encoding of the text that was read from or is going to be saved to.
+    /// </summary>
+    public Encoding Encoding { get; private set; }
 
-		/// <summary>
-		/// Creates a new StringTextSource with the given text.
-		/// </summary>
-		public StringTextSource (string text, Encoding encoding = null)
-		{
-			if (text == null)
-				throw new ArgumentNullException ("text");
-			this.text = text;
-			this.Encoding = encoding ?? Encoding.UTF8;
-		}
+    /// <summary>
+    /// Creates a new StringTextSource with the given text.
+    /// </summary>
+    public StringTextSource (string text, Encoding encoding = null)
+    {
+      if (text == null)
+        throw new ArgumentNullException ("text");
+      this.text = text;
+      this.Encoding = encoding ?? Encoding.UTF8;
+    }
 
-		/// <summary>
-		/// Creates a new StringTextSource with the given text.
-		/// </summary>
-		public StringTextSource (string text, ITextSourceVersion version, Encoding encoding = null)
-		{
-			if (text == null)
-				throw new ArgumentNullException ("text");
-			this.text = text;
-			this.version = version;
-			this.Encoding = encoding ?? Encoding.UTF8;
-		}
+    /// <summary>
+    /// Creates a new StringTextSource with the given text.
+    /// </summary>
+    public StringTextSource (string text, ITextSourceVersion version, Encoding encoding = null)
+    {
+      if (text == null)
+        throw new ArgumentNullException ("text");
+      this.text = text;
+      this.version = version;
+      this.Encoding = encoding ?? Encoding.UTF8;
+    }
 
-		/// <inheritdoc/>
-		public ITextSourceVersion Version {
-			get { return version; }
-		}
+    /// <inheritdoc/>
+    public ITextSourceVersion Version {
+      get { return version; }
+    }
 
-		/// <inheritdoc/>
-		public int Length {
-			get { return text.Length; }
-		}
+    /// <inheritdoc/>
+    public int Length {
+      get { return text.Length; }
+    }
 
-		/// <inheritdoc/>
-		public string Text {
-			get { return text; }
-		}
+    /// <inheritdoc/>
+    public string Text {
+      get { return text; }
+    }
 
-		/// <inheritdoc/>
-		public ITextSource CreateSnapshot ()
-		{
-			return this; // StringTextSource is immutable
-		}
+    /// <inheritdoc/>
+    public ITextSource CreateSnapshot ()
+    {
+      return this; // StringTextSource is immutable
+    }
 
-		/// <inheritdoc/>
-		public ITextSource CreateSnapshot (int offset, int length)
-		{
-			return new StringTextSource (text.Substring (offset, length));
-		}
+    /// <inheritdoc/>
+    public ITextSource CreateSnapshot (int offset, int length)
+    {
+      return new StringTextSource (text.Substring (offset, length));
+    }
 
-		/// <inheritdoc/>
-		public char GetCharAt (int offset)
-		{
-			return text [offset];
-		}
+    /// <inheritdoc/>
+    public char GetCharAt (int offset)
+    {
+      return text [offset];
+    }
 
-		public char this [int offset] {
-			get {
-				return text [offset];
-			}
-		}
+    public char this [int offset] {
+      get {
+        return text [offset];
+      }
+    }
 
-		/// <inheritdoc/>
-		public string GetTextAt (int offset, int length)
-		{
-			return text.Substring (offset, length);
-		}
+    /// <inheritdoc/>
+    public string GetTextAt (int offset, int length)
+    {
+      return text.Substring (offset, length);
+    }
 
-		public StringTextSource WithEncoding (Encoding encoding)
-		{
-			return new StringTextSource (text, encoding);
-		}
+    public StringTextSource WithEncoding (Encoding encoding)
+    {
+      return new StringTextSource (text, encoding);
+    }
 
-		public StringTextSource WithBom (bool useBom)
-		{
-			var newEncoding = this.Encoding;
-			if ((newEncoding?.WindowsCodePage == 1200 /*UTF8*/) && ((newEncoding.GetPreamble().Length > 0) != useBom))
-			{
-				newEncoding = useBom ? Encoding.UTF8 : TextFileUtility.DefaultEncoding;
-			}
+    public StringTextSource WithBom (bool useBom)
+    {
+      var newEncoding = this.Encoding;
+      if ((newEncoding?.WindowsCodePage == 1200 /*UTF8*/) && ((newEncoding.GetPreamble().Length > 0) != useBom))
+      {
+        newEncoding = useBom ? Encoding.UTF8 : TextFileUtility.DefaultEncoding;
+      }
 
-			return new StringTextSource(text, newEncoding);
-		}
+      return new StringTextSource(text, newEncoding);
+    }
 
-		public static StringTextSource ReadFrom (string fileName)
-		{
-			Encoding encoding;
-			var text = TextFileUtility.ReadAllText (fileName, out encoding);
-			return new StringTextSource (text, encoding);
-		}
+    public static StringTextSource ReadFrom (string fileName)
+    {
+      Encoding encoding;
+      var text = TextFileUtility.ReadAllText (fileName, out encoding);
+      return new StringTextSource (text, encoding);
+    }
 
-		public static StringTextSource ReadFrom (Stream stream)
-		{
-			Encoding encoding;
-			var text = TextFileUtility.GetText (stream, out encoding);
-			return new StringTextSource (text, encoding);
-		}
+    public static StringTextSource ReadFrom (Stream stream)
+    {
+      Encoding encoding;
+      var text = TextFileUtility.GetText (stream, out encoding);
+      return new StringTextSource (text, encoding);
+    }
 
-		public static StringTextSource ReadFrom (byte[] data)
-		{
-			Encoding encoding;
-			var text = TextFileUtility.GetText (data, out encoding);
-			return new StringTextSource (text, encoding);
-		}
+    public static StringTextSource ReadFrom (byte[] data)
+    {
+      Encoding encoding;
+      var text = TextFileUtility.GetText (data, out encoding);
+      return new StringTextSource (text, encoding);
+    }
 
-		/// <inheritdoc/>
-		public TextReader CreateReader ()
-		{
-			return new StringReader (text);
-		}
+    /// <inheritdoc/>
+    public TextReader CreateReader ()
+    {
+      return new StringReader (text);
+    }
 
-		/// <inheritdoc/>
-		public TextReader CreateReader (int offset, int length)
-		{
-			return new StringReader (text.Substring (offset, length));
-		}
+    /// <inheritdoc/>
+    public TextReader CreateReader (int offset, int length)
+    {
+      return new StringReader (text.Substring (offset, length));
+    }
 
-		/// <inheritdoc/>
-		public void WriteTextTo (TextWriter writer)
-		{
-			if (writer == null)
-				throw new ArgumentNullException ("writer");
-			writer.Write (text);
-		}
+    /// <inheritdoc/>
+    public void WriteTextTo (TextWriter writer)
+    {
+      if (writer == null)
+        throw new ArgumentNullException ("writer");
+      writer.Write (text);
+    }
 
-		/// <inheritdoc/>
-		public void WriteTextTo (TextWriter writer, int offset, int length)
-		{
-			if (writer == null)
-				throw new ArgumentNullException ("writer");
-			writer.Write (text.Substring (offset, length));
-		}
+    /// <inheritdoc/>
+    public void WriteTextTo (TextWriter writer, int offset, int length)
+    {
+      if (writer == null)
+        throw new ArgumentNullException ("writer");
+      writer.Write (text.Substring (offset, length));
+    }
 
-		/// <inheritdoc/>
-		public void CopyTo (int sourceIndex, char [] destination, int destinationIndex, int count)
-		{
-			text.CopyTo (sourceIndex, destination, destinationIndex, count); 
-		}
-	}
+    /// <inheritdoc/>
+    public void CopyTo (int sourceIndex, char [] destination, int destinationIndex, int count)
+    {
+      text.CopyTo (sourceIndex, destination, destinationIndex, count); 
+    }
+  }
 }

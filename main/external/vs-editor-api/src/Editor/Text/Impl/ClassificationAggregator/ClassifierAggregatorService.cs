@@ -27,19 +27,19 @@ namespace Microsoft.VisualStudio.Text.Classification.Implementation
         internal IViewTagAggregatorFactoryService _viewTagAggregatorFactory { get; set; }
 
 // oe NOT IMPLEMENTED...
-//oe	[Import]
-//oe	internal IClassificationTypeRegistryService _classificationTypeRegistry { get; set; }
+//oe  [Import]
+//oe  internal IClassificationTypeRegistryService _classificationTypeRegistry { get; set; }
 
         public IClassifier GetClassifier(ITextBuffer textBuffer)
         {
-	//oe	return new ClassifierAggregator(textBuffer, _bufferTagAggregatorFactory, _classificationTypeRegistry);
-		throw new NotImplementedException();
+  //oe  return new ClassifierAggregator(textBuffer, _bufferTagAggregatorFactory, _classificationTypeRegistry);
+    throw new NotImplementedException();
         }
 
         public IClassifier GetClassifier(ITextView textView)
         {
-	//oe	return new ClassifierAggregator(textView, _viewTagAggregatorFactory, _classificationTypeRegistry);
-		throw new NotImplementedException();
+  //oe  return new ClassifierAggregator(textView, _viewTagAggregatorFactory, _classificationTypeRegistry);
+    throw new NotImplementedException();
         }
 
     }

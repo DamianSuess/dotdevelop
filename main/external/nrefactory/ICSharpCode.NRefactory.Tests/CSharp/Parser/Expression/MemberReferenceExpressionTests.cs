@@ -21,106 +21,106 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class MemberReferenceExpressionTests
-	{
-		[Test]
-		public void SimpleFieldReferenceExpressionTest()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"myTargetObject.myField",
-				new IdentifierExpression("myTargetObject").Member("myField")
-			);
-		}
-		
-		[Test]
-		public void ShortMaxValueTest()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"short.MaxValue",
-				new PrimitiveType("short").Member("MaxValue")
-			);
-		}
-		
-		[Test]
-		public void IdentShortMaxValueTest()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"@short.MaxValue",
-				new IdentifierExpression("short").Member("MaxValue")
-			);
-		}
-		
-		[Test]
-		public void GenericFieldReferenceExpressionTest()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"SomeClass<string>.myField",
-				new IdentifierExpression("SomeClass") { TypeArguments = { new PrimitiveType("string") } }.Member("myField")
-			);
-		}
-		
-		[Test]
-		public void FullNamespaceGenericFieldReferenceExpressionTest()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"Namespace.Subnamespace.SomeClass<string>.myField",
-				new MemberReferenceExpression {
-					Target = new IdentifierExpression("Namespace").Member("Subnamespace"),
-					MemberName = "SomeClass",
-					TypeArguments = { new PrimitiveType("string") }
-				}.Member("myField")
-			);
-		}
-		
-		[Test]
-		public void GlobalFullNamespaceGenericFieldReferenceExpressionTest()
-		{
-			var target = new MemberType {
-						Target = new SimpleType("global"),
-						IsDoubleColon = true,
-						MemberName = "Namespace"
-					}.Member("Subnamespace").Member ("SomeClass");
-			
-			target.AddChild (new PrimitiveType("string"), Roles.TypeArgument);
-			
-			ParseUtilCSharp.AssertExpression(
-				"global::Namespace.Subnamespace.SomeClass<string>.myField",
-				new MemberReferenceExpression {
-					Target = target,
-					MemberName = "myField"
-				}
-			);
-		}
-		
-		[Test]
-		public void NestedGenericFieldReferenceExpressionTest()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"MyType<string>.InnerClass<int>.myField",
-				new MemberReferenceExpression {
-					Target = new IdentifierExpression("MyType") { TypeArguments = { new PrimitiveType("string") } },
-					MemberName = "InnerClass",
-					TypeArguments = { new PrimitiveType("int") }
-				}.Member("myField")
-			);
-		}
-		
-		[Test]
-		public void AliasedNamespace()
-		{
-			ParseUtilCSharp.AssertExpression(
-				"a::b.c",
-				new MemberReferenceExpression {
-					Target = new TypeReferenceExpression {
-						Type = new MemberType {
-							Target = new SimpleType("a"),
-							IsDoubleColon = true,
-							MemberName = "b"
-						}
-					},
-					MemberName = "c"
-				});
-		}
-	}
+  [TestFixture]
+  public class MemberReferenceExpressionTests
+  {
+    [Test]
+    public void SimpleFieldReferenceExpressionTest()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "myTargetObject.myField",
+        new IdentifierExpression("myTargetObject").Member("myField")
+      );
+    }
+    
+    [Test]
+    public void ShortMaxValueTest()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "short.MaxValue",
+        new PrimitiveType("short").Member("MaxValue")
+      );
+    }
+    
+    [Test]
+    public void IdentShortMaxValueTest()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "@short.MaxValue",
+        new IdentifierExpression("short").Member("MaxValue")
+      );
+    }
+    
+    [Test]
+    public void GenericFieldReferenceExpressionTest()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "SomeClass<string>.myField",
+        new IdentifierExpression("SomeClass") { TypeArguments = { new PrimitiveType("string") } }.Member("myField")
+      );
+    }
+    
+    [Test]
+    public void FullNamespaceGenericFieldReferenceExpressionTest()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "Namespace.Subnamespace.SomeClass<string>.myField",
+        new MemberReferenceExpression {
+          Target = new IdentifierExpression("Namespace").Member("Subnamespace"),
+          MemberName = "SomeClass",
+          TypeArguments = { new PrimitiveType("string") }
+        }.Member("myField")
+      );
+    }
+    
+    [Test]
+    public void GlobalFullNamespaceGenericFieldReferenceExpressionTest()
+    {
+      var target = new MemberType {
+            Target = new SimpleType("global"),
+            IsDoubleColon = true,
+            MemberName = "Namespace"
+          }.Member("Subnamespace").Member ("SomeClass");
+      
+      target.AddChild (new PrimitiveType("string"), Roles.TypeArgument);
+      
+      ParseUtilCSharp.AssertExpression(
+        "global::Namespace.Subnamespace.SomeClass<string>.myField",
+        new MemberReferenceExpression {
+          Target = target,
+          MemberName = "myField"
+        }
+      );
+    }
+    
+    [Test]
+    public void NestedGenericFieldReferenceExpressionTest()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "MyType<string>.InnerClass<int>.myField",
+        new MemberReferenceExpression {
+          Target = new IdentifierExpression("MyType") { TypeArguments = { new PrimitiveType("string") } },
+          MemberName = "InnerClass",
+          TypeArguments = { new PrimitiveType("int") }
+        }.Member("myField")
+      );
+    }
+    
+    [Test]
+    public void AliasedNamespace()
+    {
+      ParseUtilCSharp.AssertExpression(
+        "a::b.c",
+        new MemberReferenceExpression {
+          Target = new TypeReferenceExpression {
+            Type = new MemberType {
+              Target = new SimpleType("a"),
+              IsDoubleColon = true,
+              MemberName = "b"
+            }
+          },
+          MemberName = "c"
+        });
+    }
+  }
 }

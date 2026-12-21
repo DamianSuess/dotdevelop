@@ -36,58 +36,58 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Tasks
 {
-	class ProjectCommentTags
-	{
-		Dictionary<string, IReadOnlyList<Tag>> tags = new Dictionary<string, IReadOnlyList<Tag>> ();
+  class ProjectCommentTags
+  {
+    Dictionary<string, IReadOnlyList<Tag>> tags = new Dictionary<string, IReadOnlyList<Tag>> ();
 
-		public IDictionary<string, IReadOnlyList<Tag>> Tags {
-			get {
-				return tags;
-			}
-		}
+    public IDictionary<string, IReadOnlyList<Tag>> Tags {
+      get {
+        return tags;
+      }
+    }
 
-		public void UpdateTags (Project project, string fileName, IReadOnlyList<Tag> tagComments)
-		{
-			var list = tagComments == null || tagComments.Count == 0 ? null : new List<Tag> (tagComments);
-			lock (tags) {
-				IReadOnlyList<Tag> oldList;
-				tags.TryGetValue (fileName, out oldList);
-				if (list == null && oldList == null)
-					return;
-				tags[fileName] = list;
-				IdeServices.TaskService.InformCommentTasks (new CommentTasksChangedEventArgs (fileName, tagComments, project));
-			}
-		}
+    public void UpdateTags (Project project, string fileName, IReadOnlyList<Tag> tagComments)
+    {
+      var list = tagComments == null || tagComments.Count == 0 ? null : new List<Tag> (tagComments);
+      lock (tags) {
+        IReadOnlyList<Tag> oldList;
+        tags.TryGetValue (fileName, out oldList);
+        if (list == null && oldList == null)
+          return;
+        tags[fileName] = list;
+        IdeServices.TaskService.InformCommentTasks (new CommentTasksChangedEventArgs (fileName, tagComments, project));
+      }
+    }
 
-		public void RemoveFile (Project project, string fileName)
-		{
-			lock (tags) {
-				if (!tags.ContainsKey (fileName))
-					return;
-				tags[fileName] = null;
-			}
-			
-			IdeServices.TaskService.InformCommentTasks (new CommentTasksChangedEventArgs (fileName, null, project));
-		}
+    public void RemoveFile (Project project, string fileName)
+    {
+      lock (tags) {
+        if (!tags.ContainsKey (fileName))
+          return;
+        tags[fileName] = null;
+      }
+      
+      IdeServices.TaskService.InformCommentTasks (new CommentTasksChangedEventArgs (fileName, null, project));
+    }
 
-		internal async Task UpdateAsync (Project project, ProjectFile[] files, CancellationToken token = default (CancellationToken))
-		{
-			var changes = new List<CommentTaskChange> ();
-			var newTags = new Dictionary<string, IReadOnlyList<Tag>> ();
-			foreach (var file in files) {
-				if (file.BuildAction == BuildAction.None)
-					continue;
-				var pd = await IdeApp.TypeSystemService.ParseFile (project, file.FilePath, token).ConfigureAwait (false);
-				if (pd != null) {
-					var commentTagList = await pd.GetTagCommentsAsync (token).ConfigureAwait (false);
-					changes.Add (new CommentTaskChange (file.FilePath, commentTagList, project));
-					newTags[file.FilePath] = commentTagList;
-				}
-			}
-			await Runtime.RunInMainThread (delegate {
-				this.tags = newTags;
-				IdeServices.TaskService.InformCommentTasks (new CommentTasksChangedEventArgs (changes));
-			}).ConfigureAwait (false);
-		}
-	}
+    internal async Task UpdateAsync (Project project, ProjectFile[] files, CancellationToken token = default (CancellationToken))
+    {
+      var changes = new List<CommentTaskChange> ();
+      var newTags = new Dictionary<string, IReadOnlyList<Tag>> ();
+      foreach (var file in files) {
+        if (file.BuildAction == BuildAction.None)
+          continue;
+        var pd = await IdeApp.TypeSystemService.ParseFile (project, file.FilePath, token).ConfigureAwait (false);
+        if (pd != null) {
+          var commentTagList = await pd.GetTagCommentsAsync (token).ConfigureAwait (false);
+          changes.Add (new CommentTaskChange (file.FilePath, commentTagList, project));
+          newTags[file.FilePath] = commentTagList;
+        }
+      }
+      await Runtime.RunInMainThread (delegate {
+        this.tags = newTags;
+        IdeServices.TaskService.InformCommentTasks (new CommentTasksChangedEventArgs (changes));
+      }).ConfigureAwait (false);
+    }
+  }
 }

@@ -32,69 +32,69 @@ using Mono.Debugging.Evaluation;
 
 namespace Mono.Debugging.Win32
 {
-	class ArrayAdaptor: ICollectionAdaptor
-	{
-		readonly CorEvaluationContext ctx;
-		readonly CorValRef<CorArrayValue> valRef;
+  class ArrayAdaptor: ICollectionAdaptor
+  {
+    readonly CorEvaluationContext ctx;
+    readonly CorValRef<CorArrayValue> valRef;
 
-		public ArrayAdaptor (EvaluationContext ctx, CorValRef<CorArrayValue> valRef)
-		{
-			this.ctx = (CorEvaluationContext) ctx;
-			this.valRef = valRef;
-		}
+    public ArrayAdaptor (EvaluationContext ctx, CorValRef<CorArrayValue> valRef)
+    {
+      this.ctx = (CorEvaluationContext) ctx;
+      this.valRef = valRef;
+    }
 
-		public int[] GetLowerBounds ()
-		{
-			var array = valRef.Val;
-			if (array != null && array.HasBaseIndicies) {
-				return array.GetBaseIndicies ();
-			} else {
-				return new int[GetDimensions ().Length];
-			}
-		}
-		
-		public int[] GetDimensions ()
-		{
-			var array = valRef.Val;
-			return array != null ? array.GetDimensions () : new int[0];
-		}
-		
-		public object GetElement (int[] indices)
-		{
-			return new CorValRef (delegate {
-				var array = valRef.Val;
-				return array != null ? array.GetElement (indices) : null;
-			});
-		}
+    public int[] GetLowerBounds ()
+    {
+      var array = valRef.Val;
+      if (array != null && array.HasBaseIndicies) {
+        return array.GetBaseIndicies ();
+      } else {
+        return new int[GetDimensions ().Length];
+      }
+    }
+    
+    public int[] GetDimensions ()
+    {
+      var array = valRef.Val;
+      return array != null ? array.GetDimensions () : new int[0];
+    }
+    
+    public object GetElement (int[] indices)
+    {
+      return new CorValRef (delegate {
+        var array = valRef.Val;
+        return array != null ? array.GetElement (indices) : null;
+      });
+    }
 
-		public Array GetElements (int[] indices, int count)
-		{
-			// FIXME: the point of this method is to be more efficient than getting 1 array element at a time...
-			var elements = new ArrayList ();
+    public Array GetElements (int[] indices, int count)
+    {
+      // FIXME: the point of this method is to be more efficient than getting 1 array element at a time...
+      var elements = new ArrayList ();
 
-			int[] idx = new int[indices.Length];
-			for (int i = 0; i < indices.Length; i++)
-				idx[i] = indices[i];
+      int[] idx = new int[indices.Length];
+      for (int i = 0; i < indices.Length; i++)
+        idx[i] = indices[i];
 
-			for (int i = 0; i < count; i++) {
-				elements.Add (GetElement ((int[])idx.Clone ()));
-				idx[idx.Length - 1]++;
-			}
+      for (int i = 0; i < count; i++) {
+        elements.Add (GetElement ((int[])idx.Clone ()));
+        idx[idx.Length - 1]++;
+      }
 
-			return elements.ToArray ();
-		}
-		
-		public void SetElement (int[] indices, object val)
-		{
-			CorValRef it = (CorValRef) GetElement (indices);
-			valRef.Invalidate ();
-			it.SetValue (ctx, (CorValRef) val);
-		}
-		
-		public object ElementType {
-			get {
-				return valRef.Val.ExactType.FirstTypeParameter;
-			}
-		}
-	}
+      return elements.ToArray ();
+    }
+    
+    public void SetElement (int[] indices, object val)
+    {
+      CorValRef it = (CorValRef) GetElement (indices);
+      valRef.Invalidate ();
+      it.SetValue (ctx, (CorValRef) val);
+    }
+    
+    public object ElementType {
+      get {
+        return valRef.Val.ExactType.FirstTypeParameter;
+      }
+    }
+  }
 }

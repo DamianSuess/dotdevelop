@@ -29,25 +29,25 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	class DotNetCorePath
-	{
-		public DotNetCorePath ()
-		{
-			FileName = GetDotNetFileName ();
-		}
+  class DotNetCorePath
+  {
+    public DotNetCorePath ()
+    {
+      FileName = GetDotNetFileName ();
+    }
 
-		public string FileName { get; private set; }
+    public string FileName { get; private set; }
 
-		private static string GetDotNetFileName ()
-		{
-			if (!Platform.IsWindows) {
-				const string dotnetFileName = "/usr/local/share/dotnet/dotnet";
-				if (File.Exists (dotnetFileName)) {
-					return dotnetFileName;
-				}
-			}
+    private static string GetDotNetFileName ()
+    {
+      if (!Platform.IsWindows) {
+        const string dotnetFileName = "/usr/local/share/dotnet/dotnet";
+        if (File.Exists (dotnetFileName)) {
+          return dotnetFileName;
+        }
+      }
 
-			return "dotnet";
-		}
-	}
+      return "dotnet";
+    }
+  }
 }

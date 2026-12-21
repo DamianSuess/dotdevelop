@@ -33,42 +33,42 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.UnitTesting
 {
-	static class TestStatusIcon
-	{
-		public static readonly Xwt.Drawing.Image Running;
-		public static readonly Xwt.Drawing.Image None;
-		public static readonly Xwt.Drawing.Image NotRun;
-		public static readonly Xwt.Drawing.Image Loading;
+  static class TestStatusIcon
+  {
+    public static readonly Xwt.Drawing.Image Running;
+    public static readonly Xwt.Drawing.Image None;
+    public static readonly Xwt.Drawing.Image NotRun;
+    public static readonly Xwt.Drawing.Image Loading;
 
-		public static readonly Xwt.Drawing.Image Failure;
-		public static readonly Xwt.Drawing.Image Success;
-		public static readonly Xwt.Drawing.Image SuccessAndFailure;
-		public static readonly Xwt.Drawing.Image Inconclusive;
-		
-		public static readonly Xwt.Drawing.Image OldFailure;
-		public static readonly Xwt.Drawing.Image OldSuccess;
-		public static readonly Xwt.Drawing.Image OldSuccessAndFailure;
-		public static readonly Xwt.Drawing.Image OldInconclusive;
+    public static readonly Xwt.Drawing.Image Failure;
+    public static readonly Xwt.Drawing.Image Success;
+    public static readonly Xwt.Drawing.Image SuccessAndFailure;
+    public static readonly Xwt.Drawing.Image Inconclusive;
+    
+    public static readonly Xwt.Drawing.Image OldFailure;
+    public static readonly Xwt.Drawing.Image OldSuccess;
+    public static readonly Xwt.Drawing.Image OldSuccessAndFailure;
+    public static readonly Xwt.Drawing.Image OldInconclusive;
 
-		static TestStatusIcon ()
-		{
-			try {
-				Running = Xwt.Drawing.Image.FromResource ("unit-running-16.png");
-				Failure = Xwt.Drawing.Image.FromResource ("unit-failed-16.png");
-				None = Xwt.Drawing.Image.FromResource ("unit-not-yet-run-16.png");
-				NotRun = Xwt.Drawing.Image.FromResource ("unit-skipped-16.png");
-				Success = Xwt.Drawing.Image.FromResource ("unit-success-16.png");
-				SuccessAndFailure = Xwt.Drawing.Image.FromResource ("unit-mixed-results-16.png");
-				Loading = Xwt.Drawing.Image.FromResource ("unit-loading-16.png");
-				Inconclusive = Xwt.Drawing.Image.FromResource ("unit-inconclusive-16.png");
-				OldFailure = Failure.WithAlpha (0.4);
-				OldSuccess = Success.WithAlpha (0.4);
-				OldSuccessAndFailure = SuccessAndFailure.WithAlpha (0.4);
-				OldInconclusive = Inconclusive.WithAlpha (0.4);
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while loading icons.", e);
-			}
-		}
-	}
+    static TestStatusIcon ()
+    {
+      try {
+        Running = Xwt.Drawing.Image.FromResource ("unit-running-16.png");
+        Failure = Xwt.Drawing.Image.FromResource ("unit-failed-16.png");
+        None = Xwt.Drawing.Image.FromResource ("unit-not-yet-run-16.png");
+        NotRun = Xwt.Drawing.Image.FromResource ("unit-skipped-16.png");
+        Success = Xwt.Drawing.Image.FromResource ("unit-success-16.png");
+        SuccessAndFailure = Xwt.Drawing.Image.FromResource ("unit-mixed-results-16.png");
+        Loading = Xwt.Drawing.Image.FromResource ("unit-loading-16.png");
+        Inconclusive = Xwt.Drawing.Image.FromResource ("unit-inconclusive-16.png");
+        OldFailure = Failure.WithAlpha (0.4);
+        OldSuccess = Success.WithAlpha (0.4);
+        OldSuccessAndFailure = SuccessAndFailure.WithAlpha (0.4);
+        OldInconclusive = Inconclusive.WithAlpha (0.4);
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while loading icons.", e);
+      }
+    }
+  }
 }
 

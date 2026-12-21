@@ -7,97 +7,97 @@
 //
 namespace MonoDevelop.SourceEditor.Braces
 {
-	using System;
-	using Microsoft.VisualStudio.Text.Editor;
-	using MonoDevelop.Components;
-	using MonoDevelop.Ide.Editor;
-	using MonoDevelop.Ide.Editor.Highlighting;
-	using Microsoft.VisualStudio.Text;
+  using System;
+  using Microsoft.VisualStudio.Text.Editor;
+  using MonoDevelop.Components;
+  using MonoDevelop.Ide.Editor;
+  using MonoDevelop.Ide.Editor.Highlighting;
+  using Microsoft.VisualStudio.Text;
 
-	/// <summary>
-	/// A service for displaying an adornment under the inner most closing brace.
-	/// </summary>
-	internal class BraceCompletionAdornmentService : IBraceCompletionAdornmentService
-	{
-		#region Private Members
+  /// <summary>
+  /// A service for displaying an adornment under the inner most closing brace.
+  /// </summary>
+  internal class BraceCompletionAdornmentService : IBraceCompletionAdornmentService
+  {
+    #region Private Members
 
-		private ITrackingPoint _trackingPoint;
-		private ITextView _view;
-		private TextEditor _textEditor;
-		private IGenericTextSegmentMarker _marker;
+    private ITrackingPoint _trackingPoint;
+    private ITextView _view;
+    private TextEditor _textEditor;
+    private IGenericTextSegmentMarker _marker;
 
-		#endregion
+    #endregion
 
-		#region Constructors
+    #region Constructors
 
-		public BraceCompletionAdornmentService (ITextView textView)
-		{
-			if (textView == null)
-				throw new ArgumentNullException ("textView");
+    public BraceCompletionAdornmentService (ITextView textView)
+    {
+      if (textView == null)
+        throw new ArgumentNullException ("textView");
 
-			_view = textView;
-		}
+      _view = textView;
+    }
 
-		#endregion
+    #endregion
 
-		#region IBraceCompletionAdornmentService
+    #region IBraceCompletionAdornmentService
 
-		public ITrackingPoint Point {
-			get {
-				return _trackingPoint;
-			}
+    public ITrackingPoint Point {
+      get {
+        return _trackingPoint;
+      }
 
-			set {
-				if (_trackingPoint != null) {
-					TextEditor.RemoveMarker (_marker);
+      set {
+        if (_trackingPoint != null) {
+          TextEditor.RemoveMarker (_marker);
 
-					_trackingPoint.TextBuffer.Changed -= OnTextBufferChanged;
-					_marker = null;
-				}
+          _trackingPoint.TextBuffer.Changed -= OnTextBufferChanged;
+          _marker = null;
+        }
 
-				if (value != null) {
-					value.TextBuffer.Changed += OnTextBufferChanged;
+        if (value != null) {
+          value.TextBuffer.Changed += OnTextBufferChanged;
 
-					int newPosition = value.GetPosition (value.TextBuffer.CurrentSnapshot) - 1;
+          int newPosition = value.GetPosition (value.TextBuffer.CurrentSnapshot) - 1;
 
-					EditorTheme colorScheme = SyntaxHighlightingService.GetEditorTheme (MonoDevelop.Ide.IdeApp.Preferences.ColorScheme);
-					HslColor color = SyntaxHighlightingService.GetColor (colorScheme, EditorThemeColors.Selection);
+          EditorTheme colorScheme = SyntaxHighlightingService.GetEditorTheme (MonoDevelop.Ide.IdeApp.Preferences.ColorScheme);
+          HslColor color = SyntaxHighlightingService.GetColor (colorScheme, EditorThemeColors.Selection);
 
-					_marker = TextMarkerFactory.CreateGenericTextSegmentMarker (TextEditor, TextSegmentMarkerEffect.Underline, color, newPosition, 1);
-					TextEditor.AddMarker (_marker);
-				}
+          _marker = TextMarkerFactory.CreateGenericTextSegmentMarker (TextEditor, TextSegmentMarkerEffect.Underline, color, newPosition, 1);
+          TextEditor.AddMarker (_marker);
+        }
 
-				_trackingPoint = value;
-			}
-		}
+        _trackingPoint = value;
+      }
+    }
 
-		#endregion
+    #endregion
 
-		#region Private Helpers
+    #region Private Helpers
 
-		private void OnTextBufferChanged (object sender, TextContentChangedEventArgs e)
-		{
-			int newPosition = _trackingPoint.GetPosition (_trackingPoint.TextBuffer.CurrentSnapshot) - 1;
+    private void OnTextBufferChanged (object sender, TextContentChangedEventArgs e)
+    {
+      int newPosition = _trackingPoint.GetPosition (_trackingPoint.TextBuffer.CurrentSnapshot) - 1;
 
-			if (newPosition != _marker.Offset) {
-				TextEditor.RemoveMarker (_marker);
+      if (newPosition != _marker.Offset) {
+        TextEditor.RemoveMarker (_marker);
 
-				_marker = TextMarkerFactory.CreateGenericTextSegmentMarker (TextEditor, TextSegmentMarkerEffect.Underline, _marker.Color, newPosition, 1);
+        _marker = TextMarkerFactory.CreateGenericTextSegmentMarker (TextEditor, TextSegmentMarkerEffect.Underline, _marker.Color, newPosition, 1);
 
-				TextEditor.AddMarker (_marker);
-			}
-		}
+        TextEditor.AddMarker (_marker);
+      }
+    }
 
-		private TextEditor TextEditor {
-			get {
-				if (_textEditor == null) {
-					_textEditor = _view.Properties.GetProperty<TextEditor> (typeof (TextEditor));
-				}
+    private TextEditor TextEditor {
+      get {
+        if (_textEditor == null) {
+          _textEditor = _view.Properties.GetProperty<TextEditor> (typeof (TextEditor));
+        }
 
-				return _textEditor;
-			}
-		}
+        return _textEditor;
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

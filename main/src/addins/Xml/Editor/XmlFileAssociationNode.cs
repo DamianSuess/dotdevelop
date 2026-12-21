@@ -26,29 +26,29 @@ using Mono.Addins;
 
 namespace MonoDevelop.Xml.Editor
 {
-	class XmlFileAssociationNode : ExtensionNode
-	{
-		//ignore warning: field is never assigned
+  class XmlFileAssociationNode : ExtensionNode
+  {
+    //ignore warning: field is never assigned
 #pragma warning disable 649
-		
-		[NodeAttribute ("extension", true)]
-		string fileExtension;
-		
-		[NodeAttribute ("namespacePrefix", false)]
-		string namespacePrefix;
-		
-		[NodeAttribute ("namespaceUri", false)]
-		string namespaceUri;
-		
-		[NodeAttribute ("schemaFile", false)]
-		string schemaFile;
-		
-		public XmlFileAssociation GetAssociation ()
-		{
-			var ns = namespaceUri;
-			if (!string.IsNullOrEmpty (schemaFile))
-				ns = new Uri (Addin.GetFilePath (schemaFile), UriKind.Absolute).ToString ();
-			return new XmlFileAssociation (fileExtension, ns, namespacePrefix);
-		}
-	}
+    
+    [NodeAttribute ("extension", true)]
+    string fileExtension;
+    
+    [NodeAttribute ("namespacePrefix", false)]
+    string namespacePrefix;
+    
+    [NodeAttribute ("namespaceUri", false)]
+    string namespaceUri;
+    
+    [NodeAttribute ("schemaFile", false)]
+    string schemaFile;
+    
+    public XmlFileAssociation GetAssociation ()
+    {
+      var ns = namespaceUri;
+      if (!string.IsNullOrEmpty (schemaFile))
+        ns = new Uri (Addin.GetFilePath (schemaFile), UriKind.Absolute).ToString ();
+      return new XmlFileAssociation (fileExtension, ns, namespacePrefix);
+    }
+  }
 }

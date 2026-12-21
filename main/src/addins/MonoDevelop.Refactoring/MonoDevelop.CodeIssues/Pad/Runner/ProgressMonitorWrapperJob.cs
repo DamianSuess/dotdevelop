@@ -32,95 +32,95 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class ProgressMonitorWrapperJob : IAnalysisJob
-	{
-		readonly IAnalysisJob wrappedJob;
+  public class ProgressMonitorWrapperJob : IAnalysisJob
+  {
+    readonly IAnalysisJob wrappedJob;
 
-		ProgressMonitor monitor;
+    ProgressMonitor monitor;
 
-		int reportingThinningFactor = 100;
+    int reportingThinningFactor = 100;
 
-		int completedWork;
+    int completedWork;
 
-		public ProgressMonitorWrapperJob (IAnalysisJob wrappedJob, string message)
-		{
-			this.wrappedJob = wrappedJob;
-			monitor = IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor (message, null, false);
-			var work = wrappedJob.GetFiles ().Sum (f => wrappedJob.GetIssueProviders (f).Count ());
-			
-			monitor.BeginTask (message, work);
-		}
+    public ProgressMonitorWrapperJob (IAnalysisJob wrappedJob, string message)
+    {
+      this.wrappedJob = wrappedJob;
+      monitor = IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor (message, null, false);
+      var work = wrappedJob.GetFiles ().Sum (f => wrappedJob.GetIssueProviders (f).Count ());
+      
+      monitor.BeginTask (message, work);
+    }
 
-		#region IAnalysisJob implementation
+    #region IAnalysisJob implementation
 
-		public event EventHandler<CodeIssueEventArgs> CodeIssueAdded {
-			add {
-				wrappedJob.CodeIssueAdded += value;
-			}
-			remove {
-				wrappedJob.CodeIssueAdded -= value;
-			}
-		}
+    public event EventHandler<CodeIssueEventArgs> CodeIssueAdded {
+      add {
+        wrappedJob.CodeIssueAdded += value;
+      }
+      remove {
+        wrappedJob.CodeIssueAdded -= value;
+      }
+    }
 
-		public IEnumerable<ProjectFile> GetFiles ()
-		{
-			return wrappedJob.GetFiles ();
-		}
+    public IEnumerable<ProjectFile> GetFiles ()
+    {
+      return wrappedJob.GetFiles ();
+    }
 
-		public IEnumerable<BaseCodeIssueProvider> GetIssueProviders (ProjectFile file)
-		{
-			return wrappedJob.GetIssueProviders (file);
-		}
+    public IEnumerable<BaseCodeIssueProvider> GetIssueProviders (ProjectFile file)
+    {
+      return wrappedJob.GetIssueProviders (file);
+    }
 
-		public void AddResult (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> issues)
-		{
-			Step ();
-			wrappedJob.AddResult (file, provider, issues);
-		}
+    public void AddResult (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> issues)
+    {
+      Step ();
+      wrappedJob.AddResult (file, provider, issues);
+    }
 
-		public void AddError (ProjectFile file, BaseCodeIssueProvider provider)
-		{
-			Step ();
-			wrappedJob.AddError (file, provider);
-		}
+    public void AddError (ProjectFile file, BaseCodeIssueProvider provider)
+    {
+      Step ();
+      wrappedJob.AddError (file, provider);
+    }
 
-		public event EventHandler<EventArgs> Completed {
-			add {
-				wrappedJob.Completed += value;
-			}
-			remove {
-				wrappedJob.Completed -= value;
-			}
-		}
+    public event EventHandler<EventArgs> Completed {
+      add {
+        wrappedJob.Completed += value;
+      }
+      remove {
+        wrappedJob.Completed -= value;
+      }
+    }
 
-		public void SetCompleted ()
-		{
-			StopReporting ();
-			wrappedJob.SetCompleted ();
-		}
+    public void SetCompleted ()
+    {
+      StopReporting ();
+      wrappedJob.SetCompleted ();
+    }
 
-		void Step ()
-		{
-			completedWork++;
-			if (monitor != null && completedWork % reportingThinningFactor == 0) {
-				monitor.Step (reportingThinningFactor);
-			}
-		}
+    void Step ()
+    {
+      completedWork++;
+      if (monitor != null && completedWork % reportingThinningFactor == 0) {
+        monitor.Step (reportingThinningFactor);
+      }
+    }
 
-		void StopReporting ()
-		{
-			if (monitor != null) {
-				monitor.Dispose ();
-				monitor = null;
-			}
-		}
+    void StopReporting ()
+    {
+      if (monitor != null) {
+        monitor.Dispose ();
+        monitor = null;
+      }
+    }
 
-		public void NotifyCancelled ()
-		{
-			StopReporting ();
-		}
+    public void NotifyCancelled ()
+    {
+      StopReporting ();
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

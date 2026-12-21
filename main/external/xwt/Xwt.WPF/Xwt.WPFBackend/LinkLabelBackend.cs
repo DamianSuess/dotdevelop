@@ -37,131 +37,131 @@ using System.Windows.Documents;
 
 namespace Xwt.WPFBackend
 {
-	public class LinkLabelBackend : WidgetBackend, ILinkLabelBackend
-	{
-		public LinkLabelBackend ()
-		{
-			Widget = new WpfLinkLabel ();
-		}
+  public class LinkLabelBackend : WidgetBackend, ILinkLabelBackend
+  {
+    public LinkLabelBackend ()
+    {
+      Widget = new WpfLinkLabel ();
+    }
 
-		new ILinkLabelEventSink EventSink {
-			get { return (ILinkLabelEventSink) base.EventSink; }
-		}
+    new ILinkLabelEventSink EventSink {
+      get { return (ILinkLabelEventSink) base.EventSink; }
+    }
 
-		new WpfLinkLabel Widget {
-			get { return (WpfLinkLabel) base.Widget; }
-			set { base.Widget = value; }
-		}
+    new WpfLinkLabel Widget {
+      get { return (WpfLinkLabel) base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		public Uri Uri {
-			get { return Widget.Hyperlink.NavigateUri; }
-			set { Widget.Hyperlink.NavigateUri = value; }
-		}
+    public Uri Uri {
+      get { return Widget.Hyperlink.NavigateUri; }
+      set { Widget.Hyperlink.NavigateUri = value; }
+    }
 
-		public string Text
-		{
-			get { return (string) Widget.Content; }
-			set
-			{
-				Widget.Text.Text = value;
-				Widget.InvalidateMeasure ();
-			}
-		}
+    public string Text
+    {
+      get { return (string) Widget.Content; }
+      set
+      {
+        Widget.Text.Text = value;
+        Widget.InvalidateMeasure ();
+      }
+    }
 
-		public bool Selectable { get; set; } // TODO: this is only supported on Win10 with UWP?
+    public bool Selectable { get; set; } // TODO: this is only supported on Win10 with UWP?
 
-		public void SetFormattedText(FormattedText text)
-		{
-		}
+    public void SetFormattedText(FormattedText text)
+    {
+    }
 
-		public Alignment TextAlignment
-		{
-			get { return DataConverter.ToXwtAlignment (Widget.HorizontalContentAlignment); }
-			set { Widget.HorizontalContentAlignment = DataConverter.ToWpfAlignment (value); }
-		}
+    public Alignment TextAlignment
+    {
+      get { return DataConverter.ToXwtAlignment (Widget.HorizontalContentAlignment); }
+      set { Widget.HorizontalContentAlignment = DataConverter.ToWpfAlignment (value); }
+    }
 
-		// TODO
-		public EllipsizeMode Ellipsize
-		{
-			get;
-			set;
-		}
+    // TODO
+    public EllipsizeMode Ellipsize
+    {
+      get;
+      set;
+    }
 
-		public WrapMode Wrap {
-			get;
-			set;
-		}
+    public WrapMode Wrap {
+      get;
+      set;
+    }
 
-		public Xwt.Drawing.Color TextColor
-		{
-			get
-			{
-				return Widget.Foreground.ToXwtColor ();
-			}
-			set
-			{
-				Widget.Foreground = ResPool.GetSolidBrush (value);
-			}
-		}
+    public Xwt.Drawing.Color TextColor
+    {
+      get
+      {
+        return Widget.Foreground.ToXwtColor ();
+      }
+      set
+      {
+        Widget.Foreground = ResPool.GetSolidBrush (value);
+      }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is LinkLabelEvent) {
-				switch ((LinkLabelEvent) eventId) {
-				case LinkLabelEvent.NavigateToUrl:
-					Widget.Hyperlink.Click += HandleClicked;
-					break;
-				}
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is LinkLabelEvent) {
+        switch ((LinkLabelEvent) eventId) {
+        case LinkLabelEvent.NavigateToUrl:
+          Widget.Hyperlink.Click += HandleClicked;
+          break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is LinkLabelEvent) {
-				switch ((LinkLabelEvent) eventId) {
-				case LinkLabelEvent.NavigateToUrl:
-					Widget.Hyperlink.Click -= HandleClicked;
-					break;
-				}
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is LinkLabelEvent) {
+        switch ((LinkLabelEvent) eventId) {
+        case LinkLabelEvent.NavigateToUrl:
+          Widget.Hyperlink.Click -= HandleClicked;
+          break;
+        }
+      }
+    }
 
-		void HandleClicked (object sender, EventArgs e)
-		{
-			Context.InvokeUserCode (() => {
-				EventSink.OnNavigateToUrl (Uri);
-			});
-		}
-	}
+    void HandleClicked (object sender, EventArgs e)
+    {
+      Context.InvokeUserCode (() => {
+        EventSink.OnNavigateToUrl (Uri);
+      });
+    }
+  }
 
-	class WpfLinkLabel : ContentControl, IWpfWidget
-	{
-		public WidgetBackend Backend { get; set; }
+  class WpfLinkLabel : ContentControl, IWpfWidget
+  {
+    public WidgetBackend Backend { get; set; }
 
-		public System.Windows.Documents.Hyperlink Hyperlink {
-			get; set;
-		}
+    public System.Windows.Documents.Hyperlink Hyperlink {
+      get; set;
+    }
 
-		public Run Text {
-			get; set;
-		}
+    public Run Text {
+      get; set;
+    }
 
-		public WpfLinkLabel ()
-		{
-			Text = new Run ();
-			Hyperlink = new System.Windows.Documents.Hyperlink (Text);
+    public WpfLinkLabel ()
+    {
+      Text = new Run ();
+      Hyperlink = new System.Windows.Documents.Hyperlink (Text);
 
-			var content = new TextBlock ();
-			content.Inlines.Add (Hyperlink);
-			Content = content;
-		}
+      var content = new TextBlock ();
+      content.Inlines.Add (Hyperlink);
+      Content = content;
+    }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			var s = base.MeasureOverride (constraint);
-			return Backend.MeasureOverride (constraint, s);
-		}
-	}
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      var s = base.MeasureOverride (constraint);
+      return Backend.MeasureOverride (constraint, s);
+    }
+  }
 }

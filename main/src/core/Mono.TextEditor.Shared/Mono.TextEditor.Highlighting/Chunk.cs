@@ -31,49 +31,49 @@ using MonoDevelop.Core.Text;
 
 namespace Mono.TextEditor
 {
-	class Chunk : ISegment
-	{
-		public Chunk Next {
-			get;
-			set;
-		}
+  class Chunk : ISegment
+  {
+    public Chunk Next {
+      get;
+      set;
+    }
 
-		public string Style {
-			get;
-			set;
-		}
+    public string Style {
+      get;
+      set;
+    }
 
-		public int Offset {
-			get;
-			set;
-		}
+    public int Offset {
+      get;
+      set;
+    }
 
-		public int Length {
-			get;
-			set;
-		}
+    public int Length {
+      get;
+      set;
+    }
 
-		public int EndOffset {
-			get {
-				return Offset + Length;
-			}
-		}
+    public int EndOffset {
+      get {
+        return Offset + Length;
+      }
+    }
 
-		public Chunk ()
-		{
-			Next = null;
-		}
-		
-		public Chunk (int offset, int length, string styleName)
-		{
-			this.Style = styleName;
-			this.Offset = offset;
-			this.Length = length;
-		}
+    public Chunk ()
+    {
+      Next = null;
+    }
+    
+    public Chunk (int offset, int length, string styleName)
+    {
+      this.Style = styleName;
+      this.Offset = offset;
+      this.Length = length;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[Chunk: Style={0}, Offset={1}, Length={2}]", Style, Offset, Length);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("[Chunk: Style={0}, Offset={1}, Length={2}]", Style, Offset, Length);
+    }
+  }
 }

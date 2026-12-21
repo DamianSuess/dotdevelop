@@ -44,126 +44,126 @@ using MonoDevelop.CSharp;
 
 namespace MonoDevelop.CodeGeneration
 {
-	sealed class CodeGenerationOptions
-	{
-		readonly int offset;
+  sealed class CodeGenerationOptions
+  {
+    readonly int offset;
 
-		public Ide.Editor.TextEditor Editor
-		{
-			get;
-			private set;
-		}
+    public Ide.Editor.TextEditor Editor
+    {
+      get;
+      private set;
+    }
 
-		public DocumentContext DocumentContext
-		{
-			get;
-			private set;
-		}
+    public DocumentContext DocumentContext
+    {
+      get;
+      private set;
+    }
 
-		public ITypeSymbol EnclosingType
-		{
-			get;
-			private set;
-		}
+    public ITypeSymbol EnclosingType
+    {
+      get;
+      private set;
+    }
 
-		public SyntaxNode EnclosingMemberSyntax
-		{
-			get;
-			private set;
-		}
+    public SyntaxNode EnclosingMemberSyntax
+    {
+      get;
+      private set;
+    }
 
-		public TypeDeclarationSyntax EnclosingPart
-		{
-			get;
-			private set;
-		}
+    public TypeDeclarationSyntax EnclosingPart
+    {
+      get;
+      private set;
+    }
 
-		public ISymbol EnclosingMember
-		{
-			get;
-			private set;
-		}
+    public ISymbol EnclosingMember
+    {
+      get;
+      private set;
+    }
 
-		public string MimeType
-		{
-			get
-			{
-				return IdeServices.DesktopService.GetMimeTypeForUri (DocumentContext.Name);
-			}
-		}
+    public string MimeType
+    {
+      get
+      {
+        return IdeServices.DesktopService.GetMimeTypeForUri (DocumentContext.Name);
+      }
+    }
 
-		public SemanticModel CurrentState
-		{
-			get;
-			private set;
-		}
+    public SemanticModel CurrentState
+    {
+      get;
+      private set;
+    }
 
-		internal CodeGenerationOptions (Ide.Editor.TextEditor editor, DocumentContext ctx)
-		{
-			Editor = editor;
-			DocumentContext = ctx;
-			if (ctx.AnalysisDocument != null)
-				CurrentState = ctx.AnalysisDocument.GetSemanticModelAsync ().WaitAndGetResult ();
-			offset = editor.CaretOffset;
-			var tree = CurrentState.SyntaxTree;
-			EnclosingPart = tree.GetContainingTypeDeclaration (offset, default(CancellationToken));
-			if (EnclosingPart != null) {
-				EnclosingType = CurrentState.GetDeclaredSymbol (EnclosingPart) as ITypeSymbol;
+    internal CodeGenerationOptions (Ide.Editor.TextEditor editor, DocumentContext ctx)
+    {
+      Editor = editor;
+      DocumentContext = ctx;
+      if (ctx.AnalysisDocument != null)
+        CurrentState = ctx.AnalysisDocument.GetSemanticModelAsync ().WaitAndGetResult ();
+      offset = editor.CaretOffset;
+      var tree = CurrentState.SyntaxTree;
+      EnclosingPart = tree.GetContainingTypeDeclaration (offset, default(CancellationToken));
+      if (EnclosingPart != null) {
+        EnclosingType = CurrentState.GetDeclaredSymbol (EnclosingPart) as ITypeSymbol;
 
-				foreach (var member in EnclosingPart.Members) {
-					if (member.Span.Contains (offset)) {
-						EnclosingMemberSyntax = member;
-						break;
-					}
+        foreach (var member in EnclosingPart.Members) {
+          if (member.Span.Contains (offset)) {
+            EnclosingMemberSyntax = member;
+            break;
+          }
 
-				}
-				if (EnclosingMemberSyntax != null)
-					EnclosingMember = CurrentState.GetDeclaredSymbol (EnclosingMemberSyntax);
-			}
-		}
+        }
+        if (EnclosingMemberSyntax != null)
+          EnclosingMember = CurrentState.GetDeclaredSymbol (EnclosingMemberSyntax);
+      }
+    }
 
-		public string CreateShortType (ITypeSymbol fullType)
-		{
-			return CSharp.CSharpAmbience.SafeMinimalDisplayString (fullType, CurrentState, offset);
-		}
+    public string CreateShortType (ITypeSymbol fullType)
+    {
+      return CSharp.CSharpAmbience.SafeMinimalDisplayString (fullType, CurrentState, offset);
+    }
 
-		public static CodeGenerationOptions CreateCodeGenerationOptions (Ide.Editor.TextEditor document, DocumentContext ctx)
-		{
-			return new CodeGenerationOptions (document, ctx);
-		}
+    public static CodeGenerationOptions CreateCodeGenerationOptions (Ide.Editor.TextEditor document, DocumentContext ctx)
+    {
+      return new CodeGenerationOptions (document, ctx);
+    }
 
-		public async Task<string> OutputNode (SyntaxNode node, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			var options = await DocumentContext.GetOptionsAsync (cancellationToken);
-			node = Formatter.Format (node, IdeApp.TypeSystemService.Workspace, options, cancellationToken);
+    public async Task<string> OutputNode (SyntaxNode node, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      var options = await DocumentContext.GetOptionsAsync (cancellationToken);
+      node = Formatter.Format (node, IdeApp.TypeSystemService.Workspace, options, cancellationToken);
 
-			var text = Editor.Text;
-			string nodeText = node.ToString ();
-			text = text.Insert (offset, nodeText);
+      var text = Editor.Text;
+      string nodeText = node.ToString ();
+      text = text.Insert (offset, nodeText);
 
-			var backgroundDocument = DocumentContext.AnalysisDocument.WithText (SourceText.From (text));
+      var backgroundDocument = DocumentContext.AnalysisDocument.WithText (SourceText.From (text));
 
-			var currentRoot = await backgroundDocument.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
+      var currentRoot = await backgroundDocument.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
 
-			// add formatter & simplifier annotations 
-			var oldNode = currentRoot.FindNode (TextSpan.FromBounds(offset, offset + nodeText.Length));
-			currentRoot = currentRoot.ReplaceNode (oldNode, oldNode.WithAdditionalAnnotations (Formatter.Annotation, Simplifier.Annotation)); 
+      // add formatter & simplifier annotations 
+      var oldNode = currentRoot.FindNode (TextSpan.FromBounds(offset, offset + nodeText.Length));
+      currentRoot = currentRoot.ReplaceNode (oldNode, oldNode.WithAdditionalAnnotations (Formatter.Annotation, Simplifier.Annotation)); 
 
-			// get updated node
-			node = currentRoot.FindNode (TextSpan.FromBounds(offset, offset + nodeText.Length));
-			currentRoot = currentRoot.TrackNodes (node);
+      // get updated node
+      node = currentRoot.FindNode (TextSpan.FromBounds(offset, offset + nodeText.Length));
+      currentRoot = currentRoot.TrackNodes (node);
 
-			backgroundDocument = backgroundDocument.WithSyntaxRoot (currentRoot);
-			backgroundDocument = await Formatter.FormatAsync (backgroundDocument, Formatter.Annotation, cancellationToken: cancellationToken).ConfigureAwait(false);
-			backgroundDocument = await Simplifier.ReduceAsync (backgroundDocument, Simplifier.Annotation, cancellationToken: cancellationToken).ConfigureAwait(false);
-			var newRoot = await backgroundDocument.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
+      backgroundDocument = backgroundDocument.WithSyntaxRoot (currentRoot);
+      backgroundDocument = await Formatter.FormatAsync (backgroundDocument, Formatter.Annotation, cancellationToken: cancellationToken).ConfigureAwait(false);
+      backgroundDocument = await Simplifier.ReduceAsync (backgroundDocument, Simplifier.Annotation, cancellationToken: cancellationToken).ConfigureAwait(false);
+      var newRoot = await backgroundDocument.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
 
-			var formattedNode = newRoot.GetCurrentNode (node);
-			if (formattedNode == null) {
-				LoggingService.LogError ("Fatal error: Can't find current formatted node in code generator document.");
-				return nodeText;
-			}
-			return formattedNode.ToString ();
-		}
-	}
+      var formattedNode = newRoot.GetCurrentNode (node);
+      if (formattedNode == null) {
+        LoggingService.LogError ("Fatal error: Can't find current formatted node in code generator document.");
+        return nodeText;
+      }
+      return formattedNode.ToString ();
+    }
+  }
 }

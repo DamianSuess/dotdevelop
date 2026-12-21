@@ -27,51 +27,51 @@ using System;
 
 namespace MonoDevelop.SourceEditor
 {
-	class SearchAndReplaceOptions
+  class SearchAndReplaceOptions
     {
-		static string searchPattern;
-		public static string SearchPattern {
-			get {
-				return searchPattern;
-			}
-			set {
-				if (searchPattern == value)
-					return;
-				searchPattern = value;
-				OnSearchPatternChanged (EventArgs.Empty);
-			}
-		}
+    static string searchPattern;
+    public static string SearchPattern {
+      get {
+        return searchPattern;
+      }
+      set {
+        if (searchPattern == value)
+          return;
+        searchPattern = value;
+        OnSearchPatternChanged (EventArgs.Empty);
+      }
+    }
 
-		public static event EventHandler SearchPatternChanged;
+    public static event EventHandler SearchPatternChanged;
 
-		static void OnSearchPatternChanged (EventArgs e)
-		{
-			var handler = SearchPatternChanged;
-			if (handler != null)
-				handler (null, e);
-		}
+    static void OnSearchPatternChanged (EventArgs e)
+    {
+      var handler = SearchPatternChanged;
+      if (handler != null)
+        handler (null, e);
+    }
 
-		static string replacePattern;
-		public static string ReplacePattern {
-			get {
-				return replacePattern;
-			}
-			set {
-				if (replacePattern == value)
-					return;
-				replacePattern = value;
-				OnReplacePatternChanged (EventArgs.Empty);
-			}
-		}
+    static string replacePattern;
+    public static string ReplacePattern {
+      get {
+        return replacePattern;
+      }
+      set {
+        if (replacePattern == value)
+          return;
+        replacePattern = value;
+        OnReplacePatternChanged (EventArgs.Empty);
+      }
+    }
 
-		public static event EventHandler ReplacePatternChanged;
+    public static event EventHandler ReplacePatternChanged;
 
-		static void OnReplacePatternChanged (EventArgs e)
-		{
-			var handler = ReplacePatternChanged;
-			if (handler != null)
-				handler (null, e);
-		}
-	}
+    static void OnReplacePatternChanged (EventArgs e)
+    {
+      var handler = ReplacePatternChanged;
+      if (handler != null)
+        handler (null, e);
+    }
+  }
 }
 

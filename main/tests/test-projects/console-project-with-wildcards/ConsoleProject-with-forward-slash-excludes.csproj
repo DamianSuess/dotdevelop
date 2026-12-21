@@ -40,6 +40,6 @@
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Target Name="Test">
-  	<Message Text="@(Compile);@(Content)" />
+    <Message Text="@(Compile);@(Content)" />
   </Target>
 </Project>

@@ -34,94 +34,94 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui
 {
-	internal class StatusProgressMonitor: ProgressMonitor
-	{
-		string icon;
-		bool showErrorDialogs;
-		bool showTaskTitles;
-		bool lockGui;
-		bool showCancelButton;
-		string title;
-		StatusBarContext statusBar;
-		Pad statusSourcePad;
-		
-		public StatusProgressMonitor (string title, string iconName, bool showErrorDialogs, bool showTaskTitles, bool lockGui, Pad statusSourcePad, bool showCancelButton): base (Runtime.MainSynchronizationContext)
-		{
+  internal class StatusProgressMonitor: ProgressMonitor
+  {
+    string icon;
+    bool showErrorDialogs;
+    bool showTaskTitles;
+    bool lockGui;
+    bool showCancelButton;
+    string title;
+    StatusBarContext statusBar;
+    Pad statusSourcePad;
+    
+    public StatusProgressMonitor (string title, string iconName, bool showErrorDialogs, bool showTaskTitles, bool lockGui, Pad statusSourcePad, bool showCancelButton): base (Runtime.MainSynchronizationContext)
+    {
 
-			this.lockGui = lockGui;
-			this.showErrorDialogs = showErrorDialogs;
-			this.showTaskTitles = showTaskTitles;
-			this.title = title;
-			this.statusSourcePad = statusSourcePad;
-			this.showCancelButton = showCancelButton;
-			icon = iconName;
-			statusBar = IdeApp.Workbench.StatusBar.CreateContext ();
-			statusBar.StatusSourcePad = statusSourcePad;
-			if (showCancelButton)
-				statusBar.CancellationTokenSource = CancellationTokenSource;
-			statusBar.BeginProgress (iconName, title);
-			if (lockGui)
-				IdeApp.Workbench.LockGui ();
-		}
-		
-		protected override void OnProgressChanged ()
-		{
-			if (showTaskTitles)
-				statusBar.ShowMessage (icon, CurrentTaskName);
-			if (!ProgressIsUnknown) {
-				statusBar.SetProgressFraction (Progress);
-				IdeServices.DesktopService.SetGlobalProgress (Progress);
-			} else
-				IdeServices.DesktopService.ShowGlobalProgressIndeterminate ();
-		}
-		
-		public void UpdateStatusBar ()
-		{
-			if (showTaskTitles)
-				statusBar.ShowMessage (icon, CurrentTaskName);
-			else
-				statusBar.ShowMessage (icon, title);
-			if (!ProgressIsUnknown)
-				statusBar.SetProgressFraction (Progress);
-			else
-				statusBar.SetProgressFraction (0);
-		}
-		
-		protected override void OnCompleted ()
-		{
-			if (lockGui)
-				IdeApp.Workbench.UnlockGui ();
+      this.lockGui = lockGui;
+      this.showErrorDialogs = showErrorDialogs;
+      this.showTaskTitles = showTaskTitles;
+      this.title = title;
+      this.statusSourcePad = statusSourcePad;
+      this.showCancelButton = showCancelButton;
+      icon = iconName;
+      statusBar = IdeApp.Workbench.StatusBar.CreateContext ();
+      statusBar.StatusSourcePad = statusSourcePad;
+      if (showCancelButton)
+        statusBar.CancellationTokenSource = CancellationTokenSource;
+      statusBar.BeginProgress (iconName, title);
+      if (lockGui)
+        IdeApp.Workbench.LockGui ();
+    }
+    
+    protected override void OnProgressChanged ()
+    {
+      if (showTaskTitles)
+        statusBar.ShowMessage (icon, CurrentTaskName);
+      if (!ProgressIsUnknown) {
+        statusBar.SetProgressFraction (Progress);
+        IdeServices.DesktopService.SetGlobalProgress (Progress);
+      } else
+        IdeServices.DesktopService.ShowGlobalProgressIndeterminate ();
+    }
+    
+    public void UpdateStatusBar ()
+    {
+      if (showTaskTitles)
+        statusBar.ShowMessage (icon, CurrentTaskName);
+      else
+        statusBar.ShowMessage (icon, title);
+      if (!ProgressIsUnknown)
+        statusBar.SetProgressFraction (Progress);
+      else
+        statusBar.SetProgressFraction (0);
+    }
+    
+    protected override void OnCompleted ()
+    {
+      if (lockGui)
+        IdeApp.Workbench.UnlockGui ();
 
-			statusBar.EndProgress ();
+      statusBar.EndProgress ();
 
-			try {
-				if (Errors.Length > 0 || Warnings.Length > 0) {
-					if (Errors.Length > 0) {
-						statusBar.ShowError (Errors [Errors.Length - 1].DisplayMessage);
-					} else if (SuccessMessages.Length == 0) {
-						statusBar.ShowWarning (Warnings [Warnings.Length - 1]);
-					}
+      try {
+        if (Errors.Length > 0 || Warnings.Length > 0) {
+          if (Errors.Length > 0) {
+            statusBar.ShowError (Errors [Errors.Length - 1].DisplayMessage);
+          } else if (SuccessMessages.Length == 0) {
+            statusBar.ShowWarning (Warnings [Warnings.Length - 1]);
+          }
 
-					IdeServices.DesktopService.ShowGlobalProgressError ();
+          IdeServices.DesktopService.ShowGlobalProgressError ();
 
-					base.OnCompleted ();
+          base.OnCompleted ();
 
-					if (!CancellationToken.IsCancellationRequested && showErrorDialogs)
-						this.ShowResultDialog ();
-					return;
-				}
+          if (!CancellationToken.IsCancellationRequested && showErrorDialogs)
+            this.ShowResultDialog ();
+          return;
+        }
 
-				if (SuccessMessages.Length > 0)
-					statusBar.ShowMessage (MonoDevelop.Ide.Gui.Stock.StatusSuccess, SuccessMessages [SuccessMessages.Length - 1]);
+        if (SuccessMessages.Length > 0)
+          statusBar.ShowMessage (MonoDevelop.Ide.Gui.Stock.StatusSuccess, SuccessMessages [SuccessMessages.Length - 1]);
 
-			} finally {
-				statusBar.StatusSourcePad = statusSourcePad;
-				statusBar.Dispose ();
-			}
+      } finally {
+        statusBar.StatusSourcePad = statusSourcePad;
+        statusBar.Dispose ();
+      }
 
-			IdeServices.DesktopService.SetGlobalProgress (Progress);
+      IdeServices.DesktopService.SetGlobalProgress (Progress);
 
-			base.OnCompleted ();
-		}
-	}
+      base.OnCompleted ();
+    }
+  }
 }

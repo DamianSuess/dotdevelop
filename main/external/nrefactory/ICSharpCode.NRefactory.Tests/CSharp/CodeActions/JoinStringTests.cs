@@ -29,12 +29,12 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class JoinStringTests : ContextActionTestBase
-	{
-		public void Test (string input, string output)
-		{
-			Test<JoinStringAction> (@"
+  [TestFixture]
+  public class JoinStringTests : ContextActionTestBase
+  {
+    public void Test (string input, string output)
+    {
+      Test<JoinStringAction> (@"
 class TestClass
 {
 	string TestMethod (string arg)
@@ -49,24 +49,24 @@ class TestClass
 		return " + output + @";
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRegularString ()
-		{
-			Test ("\"a\" $+ \"a\"", "\"aa\"");
-			Test ("arg + \"a\" $+ \"a\"", "arg + \"aa\"");
-		}
+    [Test]
+    public void TestRegularString ()
+    {
+      Test ("\"a\" $+ \"a\"", "\"aa\"");
+      Test ("arg + \"a\" $+ \"a\"", "arg + \"aa\"");
+    }
 
-		[Test]
-		public void TestVerbatimString ()
-		{
-			Test ("@\"a\" $+ @\"a\"", "@\"aa\"");
-		}
+    [Test]
+    public void TestVerbatimString ()
+    {
+      Test ("@\"a\" $+ @\"a\"", "@\"aa\"");
+    }
 
-		public void TestWrongContext (string input)
-		{
-			TestWrongContext<JoinStringAction> (@"
+    public void TestWrongContext (string input)
+    {
+      TestWrongContext<JoinStringAction> (@"
 class TestClass
 {
 	string TestMethod ()
@@ -74,13 +74,13 @@ class TestClass
 		return " + input + @";
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWrongContext ()
-		{
-			TestWrongContext ("@\"a\" $+ \"a\"");
-			TestWrongContext ("\"a\" $+ @\"a\"");
-		}
-	}
+    [Test]
+    public void TestWrongContext ()
+    {
+      TestWrongContext ("@\"a\" $+ \"a\"");
+      TestWrongContext ("\"a\" $+ @\"a\"");
+    }
+  }
 }

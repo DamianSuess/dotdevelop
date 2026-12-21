@@ -28,21 +28,21 @@ using Xwt;
 
 namespace Samples
 {
-	public class PasswordEntries : VBox
-	{
-		public PasswordEntries ()
-		{
-			PasswordEntry te1 = new PasswordEntry ();
-			te1.PlaceholderText = "Enter Password ...";
-			PackStart (te1);
-			Button b = new Button ("Show password");
-			Label l = new Label ();
-			b.Clicked += (sender, e) => {
-				l.Text = ("Password is: " + te1.Password);
-			};
-			PackStart (b);
-			PackStart (l);
-		}
-	}
+  public class PasswordEntries : VBox
+  {
+    public PasswordEntries ()
+    {
+      PasswordEntry te1 = new PasswordEntry ();
+      te1.PlaceholderText = "Enter Password ...";
+      PackStart (te1);
+      Button b = new Button ("Show password");
+      Label l = new Label ();
+      b.Clicked += (sender, e) => {
+        l.Text = ("Password is: " + te1.Password);
+      };
+      PackStart (b);
+      PackStart (l);
+    }
+  }
 }
 

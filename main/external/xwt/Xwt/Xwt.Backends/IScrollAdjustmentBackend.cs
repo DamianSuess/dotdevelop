@@ -27,60 +27,60 @@ using System;
 
 namespace Xwt.Backends
 {
-	/// <summary>
-	/// A backend for a scrollbar
-	/// </summary>
-	/// <remarks>
-	/// XWT supports creating standalone ScrollAdjustment instances, but toolkits don't need to provide
-	/// a backend for those cases, since XWT uses a default platform-agnostic implementation. 
-	/// </remarks>
-	public interface IScrollAdjustmentBackend: IBackend
-	{
-		/// <summary>
-		/// Called to initialize the backend
-		/// </summary>
-		/// <param name='eventSink'>
-		/// The event sink to be used to report events
-		/// </param>
-		void Initialize (IScrollAdjustmentEventSink eventSink);
-		
-		/// <summary>
-		/// Gets or sets the current position of the scrollbar.
-		/// </summary>
-		/// <value>
-		/// The position
-		/// </value>
-		/// <remarks>
-		/// Value is the position of top coordinate of the visible rect (or left for horizontal scrollbars).
-		/// So for example, if you set Value=35 and PageSize=100, the visible range will be 35 to 135.
-		/// Value must be >= LowerValue and &lt;= (UpperValue - PageSize).
-		/// </remarks>
-		double Value { get; set; }
-		
-		/// <summary>
-		/// Sets the scroll range and the inital value
-		/// </summary>
-		/// <param name="lowerValue">The lowest value of the scroll range</param>
-		/// <param name="upperValue">The highest value of the scroll range</param>
-		/// <param name="pageSize">Size of the visible range</param>
-		/// <param name="pageIncrement">How much Value will be incremented when you click on the scrollbar to move
-		/// to the next page (when the scrollbar supports it)</param>
-		/// <param name="stepIncrement">How much the Value is incremented/decremented when you click on the down/up button in the scrollbar</param>
-		/// <param name="value">Value.</param>
-		void SetRange (double lowerValue, double upperValue, double pageSize, double pageIncrement, double stepIncrement, double value);
-	}
+  /// <summary>
+  /// A backend for a scrollbar
+  /// </summary>
+  /// <remarks>
+  /// XWT supports creating standalone ScrollAdjustment instances, but toolkits don't need to provide
+  /// a backend for those cases, since XWT uses a default platform-agnostic implementation. 
+  /// </remarks>
+  public interface IScrollAdjustmentBackend: IBackend
+  {
+    /// <summary>
+    /// Called to initialize the backend
+    /// </summary>
+    /// <param name='eventSink'>
+    /// The event sink to be used to report events
+    /// </param>
+    void Initialize (IScrollAdjustmentEventSink eventSink);
+    
+    /// <summary>
+    /// Gets or sets the current position of the scrollbar.
+    /// </summary>
+    /// <value>
+    /// The position
+    /// </value>
+    /// <remarks>
+    /// Value is the position of top coordinate of the visible rect (or left for horizontal scrollbars).
+    /// So for example, if you set Value=35 and PageSize=100, the visible range will be 35 to 135.
+    /// Value must be >= LowerValue and &lt;= (UpperValue - PageSize).
+    /// </remarks>
+    double Value { get; set; }
+    
+    /// <summary>
+    /// Sets the scroll range and the inital value
+    /// </summary>
+    /// <param name="lowerValue">The lowest value of the scroll range</param>
+    /// <param name="upperValue">The highest value of the scroll range</param>
+    /// <param name="pageSize">Size of the visible range</param>
+    /// <param name="pageIncrement">How much Value will be incremented when you click on the scrollbar to move
+    /// to the next page (when the scrollbar supports it)</param>
+    /// <param name="stepIncrement">How much the Value is incremented/decremented when you click on the down/up button in the scrollbar</param>
+    /// <param name="value">Value.</param>
+    void SetRange (double lowerValue, double upperValue, double pageSize, double pageIncrement, double stepIncrement, double value);
+  }
 
-	public interface IScrollAdjustmentEventSink
-	{
-		/// <summary>
-		/// Raised when the position of the scrollbar changes
-		/// </summary>
-		void OnValueChanged ();
-	}
-	
-	public enum ScrollAdjustmentEvent
-	{
-		ValueChanged
-	}
+  public interface IScrollAdjustmentEventSink
+  {
+    /// <summary>
+    /// Raised when the position of the scrollbar changes
+    /// </summary>
+    void OnValueChanged ();
+  }
+  
+  public enum ScrollAdjustmentEvent
+  {
+    ValueChanged
+  }
 }
 

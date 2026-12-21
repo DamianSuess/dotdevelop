@@ -29,16 +29,16 @@ using System;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	/// <summary>
-	/// The folding parser is used for generating a preliminary parsed document that does not
-	/// contain a full dom - only some basic lexical constructs like comments or pre processor directives.
-	/// 
-	/// This is useful for opening a document the first time to have some folding regions as start that are folded by default.
-	/// Otherwise an irritating screen update will occur.
-	/// </summary>
-	[Obsolete("Use Visual Studio Editor APIs")]
-	public interface IFoldingParser
-	{
-		ParsedDocument Parse (string fileName, string content);
-	}
+  /// <summary>
+  /// The folding parser is used for generating a preliminary parsed document that does not
+  /// contain a full dom - only some basic lexical constructs like comments or pre processor directives.
+  /// 
+  /// This is useful for opening a document the first time to have some folding regions as start that are folded by default.
+  /// Otherwise an irritating screen update will occur.
+  /// </summary>
+  [Obsolete("Use Visual Studio Editor APIs")]
+  public interface IFoldingParser
+  {
+    ParsedDocument Parse (string fileName, string content);
+  }
 }

@@ -20,128 +20,128 @@
 // Copyright (c) 2007 Novell, Inc. (http://www.novell.com)
 //
 // Authors:
-//	Chris Toshok (toshok@ximian.com)
+//  Chris Toshok (toshok@ximian.com)
 //
 
 namespace System.Windows {
 
-	public abstract class Freezable : DependencyObject {
-		protected Freezable () {
-		}
+  public abstract class Freezable : DependencyObject {
+    protected Freezable () {
+    }
 
-		public Freezable Clone ()
-		{
-			throw new NotImplementedException ();
-		}
+    public Freezable Clone ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected virtual void CloneCore (Freezable sourceFreezable)
-		{
-			throw new NotImplementedException ();
-		}
+    protected virtual void CloneCore (Freezable sourceFreezable)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Freezable CloneCurrentValue ()
-		{
-			throw new NotImplementedException ();
-		}
+    public Freezable CloneCurrentValue ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected virtual void CloneCurrentValueCore (Freezable sourceFreezable)
-		{
-			throw new NotImplementedException ();
-		}
+    protected virtual void CloneCurrentValueCore (Freezable sourceFreezable)
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected Freezable CreateInstance ()
-		{
-			throw new NotImplementedException ();
-		}
+    protected Freezable CreateInstance ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected abstract Freezable CreateInstanceCore ();
+    protected abstract Freezable CreateInstanceCore ();
 
-		public void Freeze ()
-		{
-			IsFrozen = true;
-		}
+    public void Freeze ()
+    {
+      IsFrozen = true;
+    }
 
-		protected static bool Freeze (Freezable freezable,
-					      bool isChecking)
-		{
-			throw new NotImplementedException ();
-		}
+    protected static bool Freeze (Freezable freezable,
+                bool isChecking)
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected virtual bool FreezeCore (bool isChecking)
-		{
-			IsFrozen = true;
-			return true;
-		}
+    protected virtual bool FreezeCore (bool isChecking)
+    {
+      IsFrozen = true;
+      return true;
+    }
 
-		public Freezable GetAsFrozen ()
-		{
-			throw new NotImplementedException ();
-		}
+    public Freezable GetAsFrozen ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected virtual void GetAsFrozenCore (Freezable sourceFreezable)
-		{
-			throw new NotImplementedException ();
-		}
+    protected virtual void GetAsFrozenCore (Freezable sourceFreezable)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Freezable GetCurrentValueAsFrozen ()
-		{
-			throw new NotImplementedException ();
-		}
+    public Freezable GetCurrentValueAsFrozen ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected virtual void GetCurrentValueAsFrozenCore (Freezable sourceFreezable)
-		{
-			throw new NotImplementedException ();
-		}
+    protected virtual void GetCurrentValueAsFrozenCore (Freezable sourceFreezable)
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected virtual void OnChanged ()
-		{
-			throw new NotImplementedException ();
-		}
+    protected virtual void OnChanged ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected void OnFreezablePropertyChanged (DependencyObject oldValue,
-							   DependencyObject newValue)
+    protected void OnFreezablePropertyChanged (DependencyObject oldValue,
+                 DependencyObject newValue)
 
-		{
-			throw new NotImplementedException ();
-		}
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected void OnFreezablePropertyChanged (DependencyObject oldValue,
-							   DependencyObject newValue,
-							   DependencyProperty property)
-		{
-			throw new NotImplementedException ();
-		}
+    protected void OnFreezablePropertyChanged (DependencyObject oldValue,
+                 DependencyObject newValue,
+                 DependencyProperty property)
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected override void OnPropertyChanged (DependencyPropertyChangedEventArgs e)
-		{
-			throw new NotImplementedException ();
-		}
+    protected override void OnPropertyChanged (DependencyPropertyChangedEventArgs e)
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected void ReadPreamble ()
-		{
-			throw new NotImplementedException ();
-		}
+    protected void ReadPreamble ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected void WritePostscript ()
-		{
-			throw new NotImplementedException ();
-		}
+    protected void WritePostscript ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected void WritePreamble ()
-		{
-			throw new NotImplementedException ();
-		}
+    protected void WritePreamble ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool CanFreeze {
-			get { return FreezeCore (true); }
-		}
+    public bool CanFreeze {
+      get { return FreezeCore (true); }
+    }
 
-		public bool IsFrozen {
-			get; private set;
-		}
+    public bool IsFrozen {
+      get; private set;
+    }
 
-		public event EventHandler Changed;
-	}
+    public event EventHandler Changed;
+  }
 
 }
-	
+  

@@ -26,49 +26,49 @@
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Converts statement of lambda body to expression",
-					Description = "Converts statement of lambda body to expression")]
-	public class ConvertLambdaBodyStatementToExpressionAction : SpecializedCodeAction<LambdaExpression>
-	{
-		internal static bool TryGetConvertableExpression(AstNode body, out BlockStatement blockStatement, out Expression expr)
-		{
-			expr = null;
-			blockStatement = body as BlockStatement;
-			if (blockStatement == null || blockStatement.Statements.Count > 1)
-				return false;
-			var returnStatement = blockStatement.Statements.FirstOrNullObject() as ReturnStatement;
-			if (returnStatement != null) {
-				expr = returnStatement.Expression;
-			} else {
-				var exprStatement = blockStatement.Statements.FirstOrNullObject() as ExpressionStatement;
-				if (exprStatement == null)
-					return false;
-				expr = exprStatement.Expression;
-			}
-			return true;
-		}
+  [ContextAction ("Converts statement of lambda body to expression",
+          Description = "Converts statement of lambda body to expression")]
+  public class ConvertLambdaBodyStatementToExpressionAction : SpecializedCodeAction<LambdaExpression>
+  {
+    internal static bool TryGetConvertableExpression(AstNode body, out BlockStatement blockStatement, out Expression expr)
+    {
+      expr = null;
+      blockStatement = body as BlockStatement;
+      if (blockStatement == null || blockStatement.Statements.Count > 1)
+        return false;
+      var returnStatement = blockStatement.Statements.FirstOrNullObject() as ReturnStatement;
+      if (returnStatement != null) {
+        expr = returnStatement.Expression;
+      } else {
+        var exprStatement = blockStatement.Statements.FirstOrNullObject() as ExpressionStatement;
+        if (exprStatement == null)
+          return false;
+        expr = exprStatement.Expression;
+      }
+      return true;
+    }
 
-		internal static CodeAction CreateAction (BaseRefactoringContext context, AstNode node, BlockStatement blockStatement, Expression expr)
-		{
-			return new CodeAction (
-				context.TranslateString ("Convert to lambda expression"),
-				script => script.Replace (blockStatement, expr.Clone ()), 
-				node
-			);
-		}
+    internal static CodeAction CreateAction (BaseRefactoringContext context, AstNode node, BlockStatement blockStatement, Expression expr)
+    {
+      return new CodeAction (
+        context.TranslateString ("Convert to lambda expression"),
+        script => script.Replace (blockStatement, expr.Clone ()), 
+        node
+      );
+    }
 
-		protected override CodeAction GetAction (RefactoringContext context, LambdaExpression node)
-		{
-			if (!node.ArrowToken.Contains (context.Location))
-				return null;
+    protected override CodeAction GetAction (RefactoringContext context, LambdaExpression node)
+    {
+      if (!node.ArrowToken.Contains (context.Location))
+        return null;
 
-			BlockStatement blockStatement;
-			Expression expr;
-			if (!TryGetConvertableExpression(node.Body, out blockStatement, out expr))
-				return null;
+      BlockStatement blockStatement;
+      Expression expr;
+      if (!TryGetConvertableExpression(node.Body, out blockStatement, out expr))
+        return null;
 
-			
-			return CreateAction (context, node.ArrowToken, blockStatement, expr);
-		}
-	}
+      
+      return CreateAction (context, node.ArrowToken, blockStatement, expr);
+    }
+  }
 }

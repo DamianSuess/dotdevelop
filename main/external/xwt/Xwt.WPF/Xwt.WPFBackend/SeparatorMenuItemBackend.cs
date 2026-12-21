@@ -29,12 +29,12 @@ using SWC = System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	public class SeparatorMenuItemBackend
-		: MenuItemBackend, ISeparatorMenuItemBackend
-	{
-		public SeparatorMenuItemBackend()
-			: base (new SWC.Separator())
-		{
-		}
-	}
+  public class SeparatorMenuItemBackend
+    : MenuItemBackend, ISeparatorMenuItemBackend
+  {
+    public SeparatorMenuItemBackend()
+      : base (new SWC.Separator())
+    {
+    }
+  }
 }

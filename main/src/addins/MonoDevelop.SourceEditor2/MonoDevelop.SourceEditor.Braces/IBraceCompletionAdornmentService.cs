@@ -7,17 +7,17 @@
 //
 namespace MonoDevelop.SourceEditor.Braces
 {
-	using System;
-	using Microsoft.VisualStudio.Text;
+  using System;
+  using Microsoft.VisualStudio.Text;
 
-	internal interface IBraceCompletionAdornmentService
-	{
-		/// <summary>
-		/// Gets or sets the tracking point used by the brace completion adornment
-		/// to indicate the closing brace. The adornment span is length one
-		/// with the given point as the end.
-		/// </summary>
-		/// <remarks>Setting the tracking point to null clears the adornment.</remarks>
-		ITrackingPoint Point { get; set; }
-	}
+  internal interface IBraceCompletionAdornmentService
+  {
+    /// <summary>
+    /// Gets or sets the tracking point used by the brace completion adornment
+    /// to indicate the closing brace. The adornment span is length one
+    /// with the given point as the end.
+    /// </summary>
+    /// <remarks>Setting the tracking point to null clears the adornment.</remarks>
+    ITrackingPoint Point { get; set; }
+  }
 }

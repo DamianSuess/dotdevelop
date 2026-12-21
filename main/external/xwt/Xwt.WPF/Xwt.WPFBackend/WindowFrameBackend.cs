@@ -40,449 +40,449 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	public class WindowFrameBackend : IWindowFrameBackend, IDispatcherBackend
-	{
-		System.Windows.Window window;
-		WindowInteropHelper interopHelper;
-		IWindowFrameEventSink eventSink;
-		WindowFrame frontend;
-		bool resizable = true;
+  public class WindowFrameBackend : IWindowFrameBackend, IDispatcherBackend
+  {
+    System.Windows.Window window;
+    WindowInteropHelper interopHelper;
+    IWindowFrameEventSink eventSink;
+    WindowFrame frontend;
+    bool resizable = true;
 
-		public WindowFrameBackend ()
-		{
-		}
+    public WindowFrameBackend ()
+    {
+    }
 
-		void IBackend.InitializeBackend (object frontend, ApplicationContext context)
-		{
-			this.frontend = (WindowFrame) frontend;
-			Context = context;
-		}
+    void IBackend.InitializeBackend (object frontend, ApplicationContext context)
+    {
+      this.frontend = (WindowFrame) frontend;
+      Context = context;
+    }
 
-		void IWindowFrameBackend.Initialize (IWindowFrameEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-			Initialize ();
-		}
+    void IWindowFrameBackend.Initialize (IWindowFrameEventSink eventSink)
+    {
+      this.eventSink = eventSink;
+      Initialize ();
+    }
 
-		public ApplicationContext Context { get; private set; }
+    public ApplicationContext Context { get; private set; }
 
-		public virtual void Initialize ()
-		{
-		}
+    public virtual void Initialize ()
+    {
+    }
 
-		public virtual void Dispose ()
-		{
-			if (Window.Dispatcher.CheckAccess ()) {
-				Window.Close ();
-			} else {
-				Window.Dispatcher.Invoke (DispatcherPriority.Normal, new ThreadStart (Window.Close));
-			}
-		}
+    public virtual void Dispose ()
+    {
+      if (Window.Dispatcher.CheckAccess ()) {
+        Window.Close ();
+      } else {
+        Window.Dispatcher.Invoke (DispatcherPriority.Normal, new ThreadStart (Window.Close));
+      }
+    }
 
-		public bool Close ()
-		{
-			closePerformed = true;
-			Window.Close ();
-			return closePerformed;
-		}
+    public bool Close ()
+    {
+      closePerformed = true;
+      Window.Close ();
+      return closePerformed;
+    }
 
-		public System.Windows.Window Window {
-			get { return window; }
-			set {
-				window = value;
-				interopHelper = new WindowInteropHelper(window);
-			}
-		}
+    public System.Windows.Window Window {
+      get { return window; }
+      set {
+        window = value;
+        interopHelper = new WindowInteropHelper(window);
+      }
+    }
 
-		object IWindowFrameBackend.Window
-		{
-			get { return window; }
-		}
+    object IWindowFrameBackend.Window
+    {
+      get { return window; }
+    }
 
-		public IntPtr NativeHandle
-		{
-			get { return interopHelper != null ? interopHelper.Handle : IntPtr.Zero; }
-		}
+    public IntPtr NativeHandle
+    {
+      get { return interopHelper != null ? interopHelper.Handle : IntPtr.Zero; }
+    }
 
-		public virtual bool HasMenu {
-			get { return false;  }
-		}
+    public virtual bool HasMenu {
+      get { return false;  }
+    }
 
-		protected WindowFrame Frontend {
-			get { return frontend; }
-		}
+    protected WindowFrame Frontend {
+      get { return frontend; }
+    }
 
-		public IWindowFrameEventSink EventSink
-		{
-			get { return eventSink; }
-		}
+    public IWindowFrameEventSink EventSink
+    {
+      get { return eventSink; }
+    }
 
-		public virtual bool Decorated {
-			get { return window.WindowStyle != WindowStyle.None; }
-			set {
-				window.WindowStyle = value ? WindowStyle.SingleBorderWindow : WindowStyle.None;
-				UpdateResizeMode ();
-			}
-		}
+    public virtual bool Decorated {
+      get { return window.WindowStyle != WindowStyle.None; }
+      set {
+        window.WindowStyle = value ? WindowStyle.SingleBorderWindow : WindowStyle.None;
+        UpdateResizeMode ();
+      }
+    }
 
-		bool IWindowFrameBackend.ShowInTaskbar {
-			get { return window.ShowInTaskbar; }
-			set { window.ShowInTaskbar = value; }
-		}
+    bool IWindowFrameBackend.ShowInTaskbar {
+      get { return window.ShowInTaskbar; }
+      set { window.ShowInTaskbar = value; }
+    }
 
-		public void SetTransientFor (IWindowFrameBackend window)
-		{
-			var wpfBackend = window as WindowFrameBackend;
-			if (wpfBackend != null)
-				Window.Owner = wpfBackend.Window;
-			else if (window != null)
-				interopHelper.Owner = window.NativeHandle;
-			else
-				Window.Owner = null;
-		}
+    public void SetTransientFor (IWindowFrameBackend window)
+    {
+      var wpfBackend = window as WindowFrameBackend;
+      if (wpfBackend != null)
+        Window.Owner = wpfBackend.Window;
+      else if (window != null)
+        interopHelper.Owner = window.NativeHandle;
+      else
+        Window.Owner = null;
+    }
 
-		public virtual bool Resizable {
-			get {
-				return resizable;
-			}
-			set {
-				if (value != resizable) {
-					resizable = value;
-					UpdateResizeMode ();
-					var bounds = Bounds;
-					window.ResizeMode = value ? ResizeMode.CanResize : ResizeMode.NoResize;
-					if (window.IsLoaded && bounds != Bounds) {
-						// The size of the border of resizable windows is different from fixed windows.
-						// If we change the resize mode, the border size will change, and the client
-						// area will then change. Here, we restore the client area to the size it
-						// had before the mode change.
-						Bounds = bounds;
-					}
-				}
-			}
-		}
+    public virtual bool Resizable {
+      get {
+        return resizable;
+      }
+      set {
+        if (value != resizable) {
+          resizable = value;
+          UpdateResizeMode ();
+          var bounds = Bounds;
+          window.ResizeMode = value ? ResizeMode.CanResize : ResizeMode.NoResize;
+          if (window.IsLoaded && bounds != Bounds) {
+            // The size of the border of resizable windows is different from fixed windows.
+            // If we change the resize mode, the border size will change, and the client
+            // area will then change. Here, we restore the client area to the size it
+            // had before the mode change.
+            Bounds = bounds;
+          }
+        }
+      }
+    }
 
-		protected void UpdateResizeMode ()
-		{
-			var m = resizable && window.WindowStyle != WindowStyle.None ? ResizeMode.CanResize : ResizeMode.NoResize;
-			if (m != window.ResizeMode) {
-				window.ResizeMode = m;
-				OnResizeModeChanged ();
-			}
-		}
+    protected void UpdateResizeMode ()
+    {
+      var m = resizable && window.WindowStyle != WindowStyle.None ? ResizeMode.CanResize : ResizeMode.NoResize;
+      if (m != window.ResizeMode) {
+        window.ResizeMode = m;
+        OnResizeModeChanged ();
+      }
+    }
 
-		protected virtual void OnResizeModeChanged ()
-		{
-		}
+    protected virtual void OnResizeModeChanged ()
+    {
+    }
 
-		public void SetIcon (ImageDescription imageBackend)
-		{
-			window.Icon = imageBackend.ToImageSource ();
-		}
+    public void SetIcon (ImageDescription imageBackend)
+    {
+      window.Icon = imageBackend.ToImageSource ();
+    }
 
-		string IWindowFrameBackend.Name {
-			get { return window.Name; }
-			set { window.Name = value; }
-		}
+    string IWindowFrameBackend.Name {
+      get { return window.Name; }
+      set { window.Name = value; }
+    }
 
-		string IWindowFrameBackend.Title {
-			get { return window.Title; }
-			set { window.Title = value; }
-		}
+    string IWindowFrameBackend.Title {
+      get { return window.Title; }
+      set { window.Title = value; }
+    }
 
-		bool IWindowFrameBackend.Visible
-		{
-			get { return window.Visibility == Visibility.Visible; }
-			set {
-				if (value)
-					window.Show ();
-				else
-					window.Hide ();
-			}
-		}
+    bool IWindowFrameBackend.Visible
+    {
+      get { return window.Visibility == Visibility.Visible; }
+      set {
+        if (value)
+          window.Show ();
+        else
+          window.Hide ();
+      }
+    }
 
-		bool IWindowFrameBackend.Sensitive
-		{
-			get { return window.IsEnabled; }
-			set { window.IsEnabled = value;	}
-		}
+    bool IWindowFrameBackend.Sensitive
+    {
+      get { return window.IsEnabled; }
+      set { window.IsEnabled = value;  }
+    }
 
-		public double Opacity
-		{
-			get { return window.Opacity; }
-			set { window.Opacity = value; }
-		}
+    public double Opacity
+    {
+      get { return window.Opacity; }
+      set { window.Opacity = value; }
+    }
 
-		public bool HasFocus
-		{
-			get { return window.IsActive; }
-		}
+    public bool HasFocus
+    {
+      get { return window.IsActive; }
+    }
 
-		void IWindowFrameBackend.Present ()
-		{
-			window.Activate ();
-		}
-		
-		bool IWindowFrameBackend.FullScreen {
-			get {
-				return window.WindowState == WindowState.Maximized 
-					&& window.ResizeMode == ResizeMode.NoResize;
-			}
-			set {
-				if (value) {
-					window.WindowState = WindowState.Maximized;
-					window.ResizeMode = ResizeMode.NoResize;
-				}
-				else {
-					window.WindowState = WindowState.Normal;
-					window.ResizeMode = ResizeMode.CanResize;
-				}
-			}
-		}
+    void IWindowFrameBackend.Present ()
+    {
+      window.Activate ();
+    }
+    
+    bool IWindowFrameBackend.FullScreen {
+      get {
+        return window.WindowState == WindowState.Maximized 
+          && window.ResizeMode == ResizeMode.NoResize;
+      }
+      set {
+        if (value) {
+          window.WindowState = WindowState.Maximized;
+          window.ResizeMode = ResizeMode.NoResize;
+        }
+        else {
+          window.WindowState = WindowState.Normal;
+          window.ResizeMode = ResizeMode.CanResize;
+        }
+      }
+    }
 
-		object IWindowFrameBackend.Screen {
-			get {
-				var sb = Bounds;
-				return System.Windows.Forms.Screen.FromRectangle (new System.Drawing.Rectangle ((int)sb.X, (int)sb.Y, (int)sb.Width, (int)sb.Height));
-			}
-		}
+    object IWindowFrameBackend.Screen {
+      get {
+        var sb = Bounds;
+        return System.Windows.Forms.Screen.FromRectangle (new System.Drawing.Rectangle ((int)sb.X, (int)sb.Y, (int)sb.Width, (int)sb.Height));
+      }
+    }
 
-		public void Move (double x, double y)
-		{
-			var value = ToNonClientRect (new Rectangle (x, y, 1, 1));
-			window.Top = value.Top;
-			window.Left = value.Left;
-			Context.InvokeUserCode (delegate
-			{
-				eventSink.OnBoundsChanged (Bounds);
-			});
-		}
+    public void Move (double x, double y)
+    {
+      var value = ToNonClientRect (new Rectangle (x, y, 1, 1));
+      window.Top = value.Top;
+      window.Left = value.Left;
+      Context.InvokeUserCode (delegate
+      {
+        eventSink.OnBoundsChanged (Bounds);
+      });
+    }
 
-		public void SetSize (double width, double height)
-		{
-			var r = Bounds;
-			if (width >= 0)
-				r.Width = width;
-			if (height >= 0)
-				r.Height = height;
-			Bounds = r;
-		}
+    public void SetSize (double width, double height)
+    {
+      var r = Bounds;
+      if (width >= 0)
+        r.Width = width;
+      if (height >= 0)
+        r.Height = height;
+      Bounds = r;
+    }
 
-		public virtual Rectangle Bounds {
-			get {
-				double width = Double.IsNaN (window.Width) ? window.ActualWidth : window.Width;
-				double height = Double.IsNaN (window.Height) ? window.ActualHeight : window.Height;
-				return ToClientRect (new Rectangle (window.Left, window.Top, width, height));
-			}
-			set {
-				value = ToNonClientRect (value);
-				window.Top = value.Top;
-				window.Left = value.Left;
-				window.Width = value.Width;
-				window.Height = value.Height;
-				Context.InvokeUserCode (delegate {
-					eventSink.OnBoundsChanged (Bounds);
-				});
-			}
-		}
+    public virtual Rectangle Bounds {
+      get {
+        double width = Double.IsNaN (window.Width) ? window.ActualWidth : window.Width;
+        double height = Double.IsNaN (window.Height) ? window.ActualHeight : window.Height;
+        return ToClientRect (new Rectangle (window.Left, window.Top, width, height));
+      }
+      set {
+        value = ToNonClientRect (value);
+        window.Top = value.Top;
+        window.Left = value.Left;
+        window.Width = value.Width;
+        window.Height = value.Height;
+        Context.InvokeUserCode (delegate {
+          eventSink.OnBoundsChanged (Bounds);
+        });
+      }
+    }
 
-		public virtual void EnableEvent (object eventId)
-		{
-			if (eventId is WindowFrameEvent) {
-				switch ((WindowFrameEvent)eventId) {
-					case WindowFrameEvent.BoundsChanged:
-						window.LocationChanged += BoundsChangedHandler;
-						window.SizeChanged += BoundsChangedHandler;
-						break;
-					case WindowFrameEvent.Shown:
-						window.IsVisibleChanged += ShownHandler;
-						break;
-					case WindowFrameEvent.Hidden:
-						window.IsVisibleChanged += HiddenHandler;
-						break;
-					case WindowFrameEvent.CloseRequested:
-						window.Closing += ClosingHandler;
-						break;
-					case WindowFrameEvent.Closed:
-						window.Closed += ClosedHandler;
-						break;
-				}
-			}
-		}
+    public virtual void EnableEvent (object eventId)
+    {
+      if (eventId is WindowFrameEvent) {
+        switch ((WindowFrameEvent)eventId) {
+          case WindowFrameEvent.BoundsChanged:
+            window.LocationChanged += BoundsChangedHandler;
+            window.SizeChanged += BoundsChangedHandler;
+            break;
+          case WindowFrameEvent.Shown:
+            window.IsVisibleChanged += ShownHandler;
+            break;
+          case WindowFrameEvent.Hidden:
+            window.IsVisibleChanged += HiddenHandler;
+            break;
+          case WindowFrameEvent.CloseRequested:
+            window.Closing += ClosingHandler;
+            break;
+          case WindowFrameEvent.Closed:
+            window.Closed += ClosedHandler;
+            break;
+        }
+      }
+    }
 
-		public virtual void DisableEvent (object eventId)
-		{
-			if (eventId is WindowFrameEvent) {
-				switch ((WindowFrameEvent)eventId) {
-					case WindowFrameEvent.BoundsChanged:
-						window.LocationChanged -= BoundsChangedHandler;
-						window.SizeChanged -= BoundsChangedHandler;
-						break;
-					case WindowFrameEvent.Shown:
-						window.IsVisibleChanged -= ShownHandler;
-						break;
-					case WindowFrameEvent.Hidden:
-						window.IsVisibleChanged -= HiddenHandler;
-						break;
-					case WindowFrameEvent.CloseRequested:
-						window.Closing -= ClosingHandler;
-						break;
-					case WindowFrameEvent.Closed:
-						window.Closing -= ClosedHandler;
-						break;
-				}
-			}
-		}
+    public virtual void DisableEvent (object eventId)
+    {
+      if (eventId is WindowFrameEvent) {
+        switch ((WindowFrameEvent)eventId) {
+          case WindowFrameEvent.BoundsChanged:
+            window.LocationChanged -= BoundsChangedHandler;
+            window.SizeChanged -= BoundsChangedHandler;
+            break;
+          case WindowFrameEvent.Shown:
+            window.IsVisibleChanged -= ShownHandler;
+            break;
+          case WindowFrameEvent.Hidden:
+            window.IsVisibleChanged -= HiddenHandler;
+            break;
+          case WindowFrameEvent.CloseRequested:
+            window.Closing -= ClosingHandler;
+            break;
+          case WindowFrameEvent.Closed:
+            window.Closing -= ClosedHandler;
+            break;
+        }
+      }
+    }
 
-		private void ClosedHandler (object sender, EventArgs e)
-		{
-			if (!InhibitCloseRequested)
-				Context.InvokeUserCode (eventSink.OnClosed);
-		}
+    private void ClosedHandler (object sender, EventArgs e)
+    {
+      if (!InhibitCloseRequested)
+        Context.InvokeUserCode (eventSink.OnClosed);
+    }
 
-		void BoundsChangedHandler (object o, EventArgs args)
-		{
-			Context.InvokeUserCode (delegate () {
-				eventSink.OnBoundsChanged (Bounds);
-			});
-		}
+    void BoundsChangedHandler (object o, EventArgs args)
+    {
+      Context.InvokeUserCode (delegate () {
+        eventSink.OnBoundsChanged (Bounds);
+      });
+    }
 
-		private void ShownHandler (object sender, DependencyPropertyChangedEventArgs e)
-		{
-			// delay shown event until window is loaded
-			if (!window.IsLoaded) {
-				window.Loaded += (sender2, e2) => ShownHandler (sender, e);
-				return;
-			}
-			if((bool)e.NewValue)
-			{
-				Context.InvokeUserCode (delegate ()
-				{
-					eventSink.OnShown ();
-				});
-			}
-		}
+    private void ShownHandler (object sender, DependencyPropertyChangedEventArgs e)
+    {
+      // delay shown event until window is loaded
+      if (!window.IsLoaded) {
+        window.Loaded += (sender2, e2) => ShownHandler (sender, e);
+        return;
+      }
+      if((bool)e.NewValue)
+      {
+        Context.InvokeUserCode (delegate ()
+        {
+          eventSink.OnShown ();
+        });
+      }
+    }
 
-		private void HiddenHandler (object sender, DependencyPropertyChangedEventArgs e)
-		{
-			if((bool)e.NewValue == false)
-			{
-				Context.InvokeUserCode (delegate ()
-				{
-					eventSink.OnHidden ();
-				});
-			}
-		}
+    private void HiddenHandler (object sender, DependencyPropertyChangedEventArgs e)
+    {
+      if((bool)e.NewValue == false)
+      {
+        Context.InvokeUserCode (delegate ()
+        {
+          eventSink.OnHidden ();
+        });
+      }
+    }
 
-		protected bool InhibitCloseRequested { get; set; }
+    protected bool InhibitCloseRequested { get; set; }
 
-		bool closePerformed;
+    bool closePerformed;
 
-		private void ClosingHandler (object sender, System.ComponentModel.CancelEventArgs e)
-		{
-			if (InhibitCloseRequested)
-				return;
-			Context.InvokeUserCode (delegate ()
-			{
-				e.Cancel = !eventSink.OnCloseRequested ();
-				closePerformed = !e.Cancel;
-			});
-		}
+    private void ClosingHandler (object sender, System.ComponentModel.CancelEventArgs e)
+    {
+      if (InhibitCloseRequested)
+        return;
+      Context.InvokeUserCode (delegate ()
+      {
+        e.Cancel = !eventSink.OnCloseRequested ();
+        closePerformed = !e.Cancel;
+      });
+    }
 
-		Size GetBorderSize ()
-		{
-			if (window.ResizeMode == ResizeMode.CanResize)
-				return new Size (SystemParameters.ResizeFrameVerticalBorderWidth, SystemParameters.ResizeFrameHorizontalBorderHeight);
-			else
-				return new Size (SystemParameters.FixedFrameVerticalBorderWidth, SystemParameters.FixedFrameHorizontalBorderHeight);
-		}
+    Size GetBorderSize ()
+    {
+      if (window.ResizeMode == ResizeMode.CanResize)
+        return new Size (SystemParameters.ResizeFrameVerticalBorderWidth, SystemParameters.ResizeFrameHorizontalBorderHeight);
+      else
+        return new Size (SystemParameters.FixedFrameVerticalBorderWidth, SystemParameters.FixedFrameHorizontalBorderHeight);
+    }
 
-		protected Rectangle ToNonClientRect (Rectangle rect)
-		{
-			// WARNING: SystemParameters.ResizeFrameHorizontalBorderHeight is known to return invalid values in some cases, due to
-			// a workaround in the Windows API to support legacy applications running on Aero.
-			// We can't rely then on ToNonClientRect and ToClientRect to return 100% correct values, so they are not used for calculating
-			// the required client area. However, the result of those methods is good enough for calculating the position of the window.
+    protected Rectangle ToNonClientRect (Rectangle rect)
+    {
+      // WARNING: SystemParameters.ResizeFrameHorizontalBorderHeight is known to return invalid values in some cases, due to
+      // a workaround in the Windows API to support legacy applications running on Aero.
+      // We can't rely then on ToNonClientRect and ToClientRect to return 100% correct values, so they are not used for calculating
+      // the required client area. However, the result of those methods is good enough for calculating the position of the window.
 
-			var size = rect.Size;
-			var loc = rect.Location;
+      var size = rect.Size;
+      var loc = rect.Location;
 
-			if (((IWindowFrameBackend)this).Decorated) {
-			    var border = GetBorderSize ();
-			    size.Height += border.Height * 2;
-			    size.Width += border.Width * 2;
-			    loc.X -= border.Width;
-			    loc.Y -= border.Height;
-				size.Height += SystemParameters.WindowCaptionHeight;
-				loc.Y -= SystemParameters.WindowCaptionHeight;
-			}
-			if (HasMenu) {
-				size.Height += SystemParameters.MenuBarHeight;
-				loc.Y -= SystemParameters.MenuBarHeight;
-			}
+      if (((IWindowFrameBackend)this).Decorated) {
+          var border = GetBorderSize ();
+          size.Height += border.Height * 2;
+          size.Width += border.Width * 2;
+          loc.X -= border.Width;
+          loc.Y -= border.Height;
+        size.Height += SystemParameters.WindowCaptionHeight;
+        loc.Y -= SystemParameters.WindowCaptionHeight;
+      }
+      if (HasMenu) {
+        size.Height += SystemParameters.MenuBarHeight;
+        loc.Y -= SystemParameters.MenuBarHeight;
+      }
 
-			return new Rectangle (loc, size);
-		}
+      return new Rectangle (loc, size);
+    }
 
-		protected Rectangle ToClientRect (Rectangle rect)
-		{
-			var size = rect.Size;
-			var loc = rect.Location;
+    protected Rectangle ToClientRect (Rectangle rect)
+    {
+      var size = rect.Size;
+      var loc = rect.Location;
 
 
-			if (((IWindowFrameBackend)this).Decorated) {
-			    var border = GetBorderSize ();
-			    size.Height -= border.Height * 2;
-			    size.Width -= border.Width * 2;
-			    loc.X += border.Width;
-			    loc.Y += border.Height;
+      if (((IWindowFrameBackend)this).Decorated) {
+          var border = GetBorderSize ();
+          size.Height -= border.Height * 2;
+          size.Width -= border.Width * 2;
+          loc.X += border.Width;
+          loc.Y += border.Height;
                 size.Height -= SystemParameters.WindowCaptionHeight;
                 loc.Y += SystemParameters.WindowCaptionHeight;
-			}
-			if (HasMenu) {
-				size.Height -= SystemParameters.MenuBarHeight;
-				loc.Y += SystemParameters.MenuBarHeight;
-			}
+      }
+      if (HasMenu) {
+        size.Height -= SystemParameters.MenuBarHeight;
+        loc.Y += SystemParameters.MenuBarHeight;
+      }
 
-			size.Width = Math.Max (0, size.Width);
-			size.Height = Math.Max (0, size.Height);
+      size.Width = Math.Max (0, size.Width);
+      size.Height = Math.Max (0, size.Height);
 
-			return new Rectangle (loc, size);
-		}
+      return new Rectangle (loc, size);
+    }
 
-		Task IDispatcherBackend.InvokeAsync(Action action)
-		{
-			var ts = new TaskCompletionSource<int>();
-			var result = Window.Dispatcher.BeginInvoke((Action)delegate
-			{
-				try
-				{
-					action();
-					ts.SetResult(0);
-				}
-				catch (Exception ex)
-				{
-					ts.SetException(ex);
-				}
-			}, null);
-			return ts.Task;
-		}
+    Task IDispatcherBackend.InvokeAsync(Action action)
+    {
+      var ts = new TaskCompletionSource<int>();
+      var result = Window.Dispatcher.BeginInvoke((Action)delegate
+      {
+        try
+        {
+          action();
+          ts.SetResult(0);
+        }
+        catch (Exception ex)
+        {
+          ts.SetException(ex);
+        }
+      }, null);
+      return ts.Task;
+    }
 
-		Task<T> IDispatcherBackend.InvokeAsync<T>(Func<T> func)
-		{
-			var ts = new TaskCompletionSource<T>();
-			var result = Window.Dispatcher.BeginInvoke((Action)delegate
-			{
-				try
-				{
-					ts.SetResult(func());
-				}
-				catch (Exception ex)
-				{
-					ts.SetException(ex);
-				}
-			}, null);
-			return ts.Task;
-		}
-	}
+    Task<T> IDispatcherBackend.InvokeAsync<T>(Func<T> func)
+    {
+      var ts = new TaskCompletionSource<T>();
+      var result = Window.Dispatcher.BeginInvoke((Action)delegate
+      {
+        try
+        {
+          ts.SetResult(func());
+        }
+        catch (Exception ex)
+        {
+          ts.SetException(ex);
+        }
+      }, null);
+      return ts.Task;
+    }
+  }
 }

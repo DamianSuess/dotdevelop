@@ -2,7 +2,7 @@
 // Unit tests for DoNotUseEnumIsAssignableFromRule
 //
 // Authors:
-//	Jb Evain  <jbevain@novell.com>
+//  Jb Evain  <jbevain@novell.com>
 //
 // Copyright (C) 2009 Novell, Inc (http://www.novell.com)
 //
@@ -35,56 +35,56 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.BadPractice {
 
-	[TestFixture]
-	public class DoNotUseEnumIsAssignableFromTest : MethodRuleTestFixture<DoNotUseEnumIsAssignableFromRule> {
+  [TestFixture]
+  public class DoNotUseEnumIsAssignableFromTest : MethodRuleTestFixture<DoNotUseEnumIsAssignableFromRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no CALL[VIRT] instruction
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no CALL[VIRT] instruction
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		public bool EnumIsAssignableFromType (Type type)
-		{
-			return typeof (Enum).IsAssignableFrom (type);
-		}
+    public bool EnumIsAssignableFromType (Type type)
+    {
+      return typeof (Enum).IsAssignableFrom (type);
+    }
 
-		public bool EnumIsAssignableFromBaseType (Type type)
-		{
-			return typeof (Enum).IsAssignableFrom (type.BaseType);
-		}
+    public bool EnumIsAssignableFromBaseType (Type type)
+    {
+      return typeof (Enum).IsAssignableFrom (type.BaseType);
+    }
 
-		public bool EnumIsEnum (Type type)
-		{
-			return type.IsEnum;
-		}
+    public bool EnumIsEnum (Type type)
+    {
+      return type.IsEnum;
+    }
 
-		enum Foo {
-			Bar,
-			Baz,
-			Gaz,
-		}
+    enum Foo {
+      Bar,
+      Baz,
+      Gaz,
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			Assert.IsTrue (EnumIsAssignableFromType (typeof (Foo)), "EnumIsAssignableFromType");
-			AssertRuleFailure<DoNotUseEnumIsAssignableFromTest> ("EnumIsAssignableFromType", 1);
-			Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "1");
+    [Test]
+    public void Bad ()
+    {
+      Assert.IsTrue (EnumIsAssignableFromType (typeof (Foo)), "EnumIsAssignableFromType");
+      AssertRuleFailure<DoNotUseEnumIsAssignableFromTest> ("EnumIsAssignableFromType", 1);
+      Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "1");
 
-			Assert.IsTrue (EnumIsAssignableFromBaseType (typeof (Foo)), "EnumIsAssignableFromBaseType");
-			AssertRuleFailure<DoNotUseEnumIsAssignableFromTest> ("EnumIsAssignableFromBaseType", 1);
-			Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "1");
-		}
+      Assert.IsTrue (EnumIsAssignableFromBaseType (typeof (Foo)), "EnumIsAssignableFromBaseType");
+      AssertRuleFailure<DoNotUseEnumIsAssignableFromTest> ("EnumIsAssignableFromBaseType", 1);
+      Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "1");
+    }
 
-		[Test]
-		public void Good ()
-		{
-			Assert.IsTrue (EnumIsEnum (typeof (Foo)), "EnumIsEnum");
-			AssertRuleSuccess<DoNotUseEnumIsAssignableFromTest> ("EnumIsEnum");
-		}
-	}
+    [Test]
+    public void Good ()
+    {
+      Assert.IsTrue (EnumIsEnum (typeof (Foo)), "EnumIsEnum");
+      AssertRuleSuccess<DoNotUseEnumIsAssignableFromTest> ("EnumIsEnum");
+    }
+  }
 }

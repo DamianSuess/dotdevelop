@@ -3,7 +3,7 @@
 //
 // Authors:
 //      Abramov Daniel <ex@vingrad.ru>
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 //  (C) 2007 Daniel Abramov
 // Copyright (C) 2008, 2010 Novell, Inc (http://www.novell.com)
@@ -36,102 +36,102 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Naming {
 
-	public class C {
-	}
+  public class C {
+  }
 
-	public class CorrectClass {
-	}
+  public class CorrectClass {
+  }
 
-	public class AnotherCorrectClass {
-	}
+  public class AnotherCorrectClass {
+  }
 
-	public class CIncorrectClass {
-	}
+  public class CIncorrectClass {
+  }
 
-	public class INcorrectClass {
-	}
+  public class INcorrectClass {
+  }
 
-	public class ILRange {
-	}
+  public class ILRange {
+  }
 
-	public class InMemoryDoohicky
-	{
-	}
+  public class InMemoryDoohicky
+  {
+  }
 
-	public interface I {
-	}
+  public interface I {
+  }
 
-	public interface ICorrectInterface {
-	}
+  public interface ICorrectInterface {
+  }
 
-	public interface IncorrectInterface {
-	}
+  public interface IncorrectInterface {
+  }
 
-	public interface AnotherIncorrectInterface {
-	}
+  public interface AnotherIncorrectInterface {
+  }
 
-	public class CLSAbbreviation { // ok
-	}
+  public class CLSAbbreviation { // ok
+  }
 
-	public interface ICLSAbbreviation { // ok too
-	}
+  public interface ICLSAbbreviation { // ok too
+  }
 
-	public class GoodSingleGenericType<T, V, K> {
-	}
+  public class GoodSingleGenericType<T, V, K> {
+  }
 
-	public class GoodPrefixGenericType<TPrefix> {
-	}
+  public class GoodPrefixGenericType<TPrefix> {
+  }
 
-	public class BadCapsGenericType<a, b> {
-	}
+  public class BadCapsGenericType<a, b> {
+  }
 
-	public class BadPrefixGenericType<Prefix> {
-	}
+  public class BadPrefixGenericType<Prefix> {
+  }
 
-	[TestFixture]
-	public class UseCorrectPrefixTypeTest : TypeRuleTestFixture<UseCorrectPrefixRule> {
+  [TestFixture]
+  public class UseCorrectPrefixTypeTest : TypeRuleTestFixture<UseCorrectPrefixRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.GeneratedType);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.GeneratedType);
+    }
 
-		[Test]
-		public void Types ()
-		{
-			AssertRuleSuccess<C> ();
-			AssertRuleSuccess<CorrectClass> ();
-			AssertRuleSuccess<AnotherCorrectClass> ();
-			AssertRuleFailure<CIncorrectClass> (1);
-			AssertRuleFailure<INcorrectClass> (1);
-			AssertRuleSuccess<ILRange> ();
-			AssertRuleSuccess<InMemoryDoohicky> ();
-		}
+    [Test]
+    public void Types ()
+    {
+      AssertRuleSuccess<C> ();
+      AssertRuleSuccess<CorrectClass> ();
+      AssertRuleSuccess<AnotherCorrectClass> ();
+      AssertRuleFailure<CIncorrectClass> (1);
+      AssertRuleFailure<INcorrectClass> (1);
+      AssertRuleSuccess<ILRange> ();
+      AssertRuleSuccess<InMemoryDoohicky> ();
+    }
 
-		[Test]
-		public void Interfaces ()
-		{
-			AssertRuleFailure<I> (1);
-			AssertRuleSuccess<ICorrectInterface> ();
-			AssertRuleFailure<IncorrectInterface> (1);
-			AssertRuleFailure<AnotherIncorrectInterface> (1);
-		}
+    [Test]
+    public void Interfaces ()
+    {
+      AssertRuleFailure<I> (1);
+      AssertRuleSuccess<ICorrectInterface> ();
+      AssertRuleFailure<IncorrectInterface> (1);
+      AssertRuleFailure<AnotherIncorrectInterface> (1);
+    }
 
-		[Test]
-		public void Abbreviations ()
-		{
-			AssertRuleSuccess<CLSAbbreviation> ();
-			AssertRuleSuccess<ICLSAbbreviation> ();
-		}
+    [Test]
+    public void Abbreviations ()
+    {
+      AssertRuleSuccess<CLSAbbreviation> ();
+      AssertRuleSuccess<ICLSAbbreviation> ();
+    }
 
-		[Test]
-		public void GenericParameters ()
-		{
-			AssertRuleSuccess<GoodSingleGenericType<int, int, int>> ();
-			AssertRuleSuccess<GoodPrefixGenericType<int>> ();
-			AssertRuleFailure<BadCapsGenericType<int, int>> (2);
-			AssertRuleFailure<BadPrefixGenericType<int>> (1);
-		}
-	}
+    [Test]
+    public void GenericParameters ()
+    {
+      AssertRuleSuccess<GoodSingleGenericType<int, int, int>> ();
+      AssertRuleSuccess<GoodPrefixGenericType<int>> ();
+      AssertRuleFailure<BadCapsGenericType<int, int>> (2);
+      AssertRuleFailure<BadPrefixGenericType<int>> (1);
+    }
+  }
 }

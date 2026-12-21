@@ -31,66 +31,66 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class ProgressBarBackend: WidgetBackend, IProgressBarBackend
-	{
-		public ProgressBarBackend ()
-		{
-		}
+  public class ProgressBarBackend: WidgetBackend, IProgressBarBackend
+  {
+    public ProgressBarBackend ()
+    {
+    }
 
-		uint? timerId = null;
+    uint? timerId = null;
 
-		public override void Initialize ()
-		{
-			var progressBar = new Gtk.ProgressBar ();
-			Widget = progressBar;
-			Widget.Show ();
-		}
+    public override void Initialize ()
+    {
+      var progressBar = new Gtk.ProgressBar ();
+      Widget = progressBar;
+      Widget.Show ();
+    }
 
-		private bool Pulse ()
-		{
-			Widget.Pulse ();
-			return true;
-		}
-		
-		protected new Gtk.ProgressBar Widget {
-			get { return (Gtk.ProgressBar)base.Widget; }
-			set { base.Widget = value; }
-		}
+    private bool Pulse ()
+    {
+      Widget.Pulse ();
+      return true;
+    }
+    
+    protected new Gtk.ProgressBar Widget {
+      get { return (Gtk.ProgressBar)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		public void SetIndeterminate (bool value) {
-			if (value) {
-				if (timerId != null)
-					return;
+    public void SetIndeterminate (bool value) {
+      if (value) {
+        if (timerId != null)
+          return;
 
-				timerId = GLib.Timeout.Add (100, Pulse);
+        timerId = GLib.Timeout.Add (100, Pulse);
 
-			} else {
+      } else {
 
-				if (timerId == null)
-					return;
+        if (timerId == null)
+          return;
 
-				DisposeTimeout ();
-			}
-		}
+        DisposeTimeout ();
+      }
+    }
 
-		public void SetFraction (double fraction)
-		{
-			Widget.Fraction = fraction;
-		}
+    public void SetFraction (double fraction)
+    {
+      Widget.Fraction = fraction;
+    }
 
-		protected void DisposeTimeout ()
-		{
-			if (timerId != null) {
-				GLib.Source.Remove (timerId.Value);
-				timerId = null;
-			}
-		}
+    protected void DisposeTimeout ()
+    {
+      if (timerId != null) {
+        GLib.Source.Remove (timerId.Value);
+        timerId = null;
+      }
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			DisposeTimeout ();
-			base.Dispose(disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      DisposeTimeout ();
+      base.Dispose(disposing);
+    }
+  }
 }
 

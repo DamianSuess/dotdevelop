@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.AvoidPropertiesWithoutGetAccessorRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -33,70 +33,70 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule fires if an externally visible type contains a property with a setter but
-	/// not a getter. This is confusing to users and can make it difficult to use shared
-	/// objects. Instead either add a getter or make the property a method.
-	/// </summary>
-	/// <example>
-	/// Bad examples:
-	/// <code>
-	/// public double Seed {
-	///	// no get since there's no use case for it
-	///	set {
-	///		seed = value;
-	///	}
-	/// }
-	/// 
-	/// public sting Password {
-	///	// no get as we don't want to expose the password
-	///	set {
-	///		password = value;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good examples:
-	/// <code>
-	/// public double Seed {
-	///	get {
-	///		return seed;
-	///	}
-	///	set {
-	///		seed = value;
-	///	}
-	/// }
-	/// 
-	/// public void SetPassword (string value)
-	/// {
-	///	password = value;
-	/// }	
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule fires if an externally visible type contains a property with a setter but
+  /// not a getter. This is confusing to users and can make it difficult to use shared
+  /// objects. Instead either add a getter or make the property a method.
+  /// </summary>
+  /// <example>
+  /// Bad examples:
+  /// <code>
+  /// public double Seed {
+  ///  // no get since there's no use case for it
+  ///  set {
+  ///    seed = value;
+  ///  }
+  /// }
+  /// 
+  /// public sting Password {
+  ///  // no get as we don't want to expose the password
+  ///  set {
+  ///    password = value;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good examples:
+  /// <code>
+  /// public double Seed {
+  ///  get {
+  ///    return seed;
+  ///  }
+  ///  set {
+  ///    seed = value;
+  ///  }
+  /// }
+  /// 
+  /// public void SetPassword (string value)
+  /// {
+  ///  password = value;
+  /// }  
+  /// </code>
+  /// </example>
 
-	[Problem ("This type contains properties which only have setters.")]
-	[Solution ("Add a getter to the property or change the property into a method.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1044:PropertiesShouldNotBeWriteOnly")]
-	public class AvoidPropertiesWithoutGetAccessorRule : Rule, ITypeRule {
+  [Problem ("This type contains properties which only have setters.")]
+  [Solution ("Add a getter to the property or change the property into a method.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1044:PropertiesShouldNotBeWriteOnly")]
+  public class AvoidPropertiesWithoutGetAccessorRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule applies to type with properties
-			if (!type.HasProperties)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule applies to type with properties
+      if (!type.HasProperties)
+        return RuleResult.DoesNotApply;
 
-			// rule applies
+      // rule applies
 
-			foreach (PropertyDefinition property in type.Properties) {
-				MethodDefinition setter = property.SetMethod;
-				if (setter != null) {
-					if (property.GetMethod == null) {
-						Runner.Report (setter, Severity.Medium, Confidence.Total);
-					}
-				}
-			}
-			return Runner.CurrentRuleResult;
-		}
-	}
+      foreach (PropertyDefinition property in type.Properties) {
+        MethodDefinition setter = property.SetMethod;
+        if (setter != null) {
+          if (property.GetMethod == null) {
+            Runner.Report (setter, Severity.Medium, Confidence.Total);
+          }
+        }
+      }
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

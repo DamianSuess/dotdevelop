@@ -31,58 +31,58 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'if-do-while' statement can be re-written as 'while' statement",
-	                  Description = "Convert 'if-do-while' to 'while' statement",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "ConvertIfDoToWhile")]
-	public class ConvertIfDoToWhileIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("'if-do-while' statement can be re-written as 'while' statement",
+                    Description = "Convert 'if-do-while' to 'while' statement",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "ConvertIfDoToWhile")]
+  public class ConvertIfDoToWhileIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConvertIfDoToWhileIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConvertIfDoToWhileIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			static readonly AstNode ifPattern = 
-				new IfElseStatement(
-					new AnyNode ("condition"),
-					PatternHelper.EmbeddedStatement (
-						new DoWhileStatement (new AnyNode("condition2"), new AnyNode ("EmbeddedStatement"))
-					)
-				);
+      static readonly AstNode ifPattern = 
+        new IfElseStatement(
+          new AnyNode ("condition"),
+          PatternHelper.EmbeddedStatement (
+            new DoWhileStatement (new AnyNode("condition2"), new AnyNode ("EmbeddedStatement"))
+          )
+        );
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
-				var match = ifPattern.Match(ifElseStatement);
-				if (match.Success) {
-					var cond1 = match.Get<Expression>("condition").Single();
-					var cond2 = match.Get<Expression>("condition2").Single();
-					if (!CSharpUtil.AreConditionsEqual(cond1, cond2))
-						return;
-					AddIssue(new CodeIssue(
-						ifElseStatement.IfToken,
-						ctx.TranslateString("Statement can be simplified to 'while' statement"),
-						ctx.TranslateString("Replace with 'while'"),
-						script => {
-							script.Replace(
-								ifElseStatement, 
-								new WhileStatement(
-									cond1.Clone(),
-									match.Get<Statement>("EmbeddedStatement").Single().Clone()
-								)
-							);
-						}
-					) { IssueMarker = IssueMarker.DottedLine });
-				}
-			}
-		}
-	}
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
+        var match = ifPattern.Match(ifElseStatement);
+        if (match.Success) {
+          var cond1 = match.Get<Expression>("condition").Single();
+          var cond2 = match.Get<Expression>("condition2").Single();
+          if (!CSharpUtil.AreConditionsEqual(cond1, cond2))
+            return;
+          AddIssue(new CodeIssue(
+            ifElseStatement.IfToken,
+            ctx.TranslateString("Statement can be simplified to 'while' statement"),
+            ctx.TranslateString("Replace with 'while'"),
+            script => {
+              script.Replace(
+                ifElseStatement, 
+                new WhileStatement(
+                  cond1.Clone(),
+                  match.Get<Statement>("EmbeddedStatement").Single().Clone()
+                )
+              );
+            }
+          ) { IssueMarker = IssueMarker.DottedLine });
+        }
+      }
+    }
+  }
 }
 

@@ -2,8 +2,8 @@
 // Gendarme.Rules.Correctness.FloatComparisonRule
 //
 // Authors:
-//	Lukasz Knop <lukasz.knop@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Lukasz Knop <lukasz.knop@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2007 Lukasz Knop
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -38,41 +38,41 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Correctness {
 
-	[EngineDependency (typeof (OpCodeEngine))]
-	abstract public class FloatingComparisonRule : Rule {
+  [EngineDependency (typeof (OpCodeEngine))]
+  abstract public class FloatingComparisonRule : Rule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// we want to avoid checking all methods if the module doesn't refer to either
-			// System.Single or System.Double (big performance difference)
-			// note: mscorlib.dll is an exception since it defines, not refer, System.Single and Double
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				Active = (e.CurrentAssembly.Name.Name == "mscorlib") ||
-					e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
-						return tr.IsFloatingPoint ();
-					});
-			};
-		}
+      // we want to avoid checking all methods if the module doesn't refer to either
+      // System.Single or System.Double (big performance difference)
+      // note: mscorlib.dll is an exception since it defines, not refer, System.Single and Double
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        Active = (e.CurrentAssembly.Name.Name == "mscorlib") ||
+          e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
+            return tr.IsFloatingPoint ();
+          });
+      };
+    }
 
-		static protected bool IsApplicable (MethodDefinition method)
-		{
-			// we only check methods with a body
-			if ((method == null) || !method.HasBody)
-				return false;
+    static protected bool IsApplicable (MethodDefinition method)
+    {
+      // we only check methods with a body
+      if ((method == null) || !method.HasBody)
+        return false;
 
-			// we don't check System.Single and System.Double
-			// special case for handling mscorlib.dll
-			if (method.DeclaringType.IsFloatingPoint ())
-				return false;
+      // we don't check System.Single and System.Double
+      // special case for handling mscorlib.dll
+      if (method.DeclaringType.IsFloatingPoint ())
+        return false;
 
-			// rule applies only if the method contains Call[virt] (calls to Equals)
-			OpCodeBitmask mask = OpCodeEngine.GetBitmask (method);
-			if (OpCodeBitmask.Calls.Intersect (mask))
-				return true;
-			// *or* Ceq instructions
-			return mask.Get (Code.Ceq);
-		}
-	}
+      // rule applies only if the method contains Call[virt] (calls to Equals)
+      OpCodeBitmask mask = OpCodeEngine.GetBitmask (method);
+      if (OpCodeBitmask.Calls.Intersect (mask))
+        return true;
+      // *or* Ceq instructions
+      return mask.Get (Code.Ceq);
+    }
+  }
 }

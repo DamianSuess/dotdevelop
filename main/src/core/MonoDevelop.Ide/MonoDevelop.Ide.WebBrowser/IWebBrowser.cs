@@ -30,45 +30,45 @@ using System;
 
 namespace MonoDevelop.Ide.WebBrowser
 {
-	
-	public interface IWebBrowser
-	{
-		void GoForward ();
-		void GoBack ();
-		void LoadUrl (string url);
-		void LoadHtml (string html);
-		
-		string Title { get; }
-		string JSStatus { get; } //status bar messages shown from javascript
-		string Location { get; }
-		string LinkStatus { get; } //staus bar messages shown when hovering over links
-		
-		bool CanGoBack { get; }
-		bool CanGoForward { get; }
-		
-		void Reload ();
-		void StopLoad ();
-		
-		event PageLoadedHandler PageLoaded;
-		
-		//the differnce between these two is that LocationChanging will be fired by all nav changes including calls to 
-		//LoadUrl or LoadHtml, whereas LocationChanging is only fired by changes initiated from within the browser
-		event LocationChangingHandler LinkClicked;
-		event LocationChangingHandler LocationChanging;
-		
-		event LocationChangedHandler LocationChanged;
-		event TitleChangedHandler TitleChanged;
-		event StatusMessageChangedHandler JSStatusChanged;
-		event StatusMessageChangedHandler LinkStatusChanged;
-		event LoadingProgressChangedHandler LoadingProgressChanged;
-		event EventHandler NetStart;
-		event EventHandler NetStop;
-	}
-	
-	public delegate void PageLoadedHandler (object sender, EventArgs args);
-	public delegate void LocationChangedHandler (object sender, LocationChangedEventArgs args);
-	public delegate void LocationChangingHandler (object sender, LocationChangingEventArgs args);
-	public delegate void TitleChangedHandler (object sender, TitleChangedEventArgs args);	
-	public delegate void StatusMessageChangedHandler (object sender, StatusMessageChangedEventArgs args);
-	public delegate void LoadingProgressChangedHandler (object sender, LoadingProgressChangedEventArgs args);
+  
+  public interface IWebBrowser
+  {
+    void GoForward ();
+    void GoBack ();
+    void LoadUrl (string url);
+    void LoadHtml (string html);
+    
+    string Title { get; }
+    string JSStatus { get; } //status bar messages shown from javascript
+    string Location { get; }
+    string LinkStatus { get; } //staus bar messages shown when hovering over links
+    
+    bool CanGoBack { get; }
+    bool CanGoForward { get; }
+    
+    void Reload ();
+    void StopLoad ();
+    
+    event PageLoadedHandler PageLoaded;
+    
+    //the differnce between these two is that LocationChanging will be fired by all nav changes including calls to 
+    //LoadUrl or LoadHtml, whereas LocationChanging is only fired by changes initiated from within the browser
+    event LocationChangingHandler LinkClicked;
+    event LocationChangingHandler LocationChanging;
+    
+    event LocationChangedHandler LocationChanged;
+    event TitleChangedHandler TitleChanged;
+    event StatusMessageChangedHandler JSStatusChanged;
+    event StatusMessageChangedHandler LinkStatusChanged;
+    event LoadingProgressChangedHandler LoadingProgressChanged;
+    event EventHandler NetStart;
+    event EventHandler NetStop;
+  }
+  
+  public delegate void PageLoadedHandler (object sender, EventArgs args);
+  public delegate void LocationChangedHandler (object sender, LocationChangedEventArgs args);
+  public delegate void LocationChangingHandler (object sender, LocationChangingEventArgs args);
+  public delegate void TitleChangedHandler (object sender, TitleChangedEventArgs args);  
+  public delegate void StatusMessageChangedHandler (object sender, StatusMessageChangedEventArgs args);
+  public delegate void LoadingProgressChangedHandler (object sender, LoadingProgressChangedEventArgs args);
 }

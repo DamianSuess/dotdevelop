@@ -31,133 +31,133 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	abstract class FileNameEvalutor
-	{
-		public static FileNameEvalutor CreateFileNameEvaluator (IEnumerable<string> patterns, char separator = '|')
-		{
-			var splitPatterns = SplitPatterns (patterns, separator).ToList ();
-			if (EndsWithFileNameEvaluator.IsCompatible (splitPatterns))
-				return new EndsWithFileNameEvaluator (splitPatterns);
-			if (ExactFileNameEvaluator.IsCompatible (splitPatterns))
-				return new ExactFileNameEvaluator (splitPatterns);
-			return new RegexFileNameEvaluator (splitPatterns);
-		}
+  abstract class FileNameEvalutor
+  {
+    public static FileNameEvalutor CreateFileNameEvaluator (IEnumerable<string> patterns, char separator = '|')
+    {
+      var splitPatterns = SplitPatterns (patterns, separator).ToList ();
+      if (EndsWithFileNameEvaluator.IsCompatible (splitPatterns))
+        return new EndsWithFileNameEvaluator (splitPatterns);
+      if (ExactFileNameEvaluator.IsCompatible (splitPatterns))
+        return new ExactFileNameEvaluator (splitPatterns);
+      return new RegexFileNameEvaluator (splitPatterns);
+    }
 
-		static IEnumerable<string> SplitPatterns (IEnumerable<string> patterns, char separator)
-		{
-			foreach (var filePattern in patterns) {
-				foreach (string pattern in filePattern.Split (separator).Select (p => p.Trim ())) {
-					yield return pattern;
-				}
-			}
-		}
+    static IEnumerable<string> SplitPatterns (IEnumerable<string> patterns, char separator)
+    {
+      foreach (var filePattern in patterns) {
+        foreach (string pattern in filePattern.Split (separator).Select (p => p.Trim ())) {
+          yield return pattern;
+        }
+      }
+    }
 
-		public abstract bool SupportsFile (string fileName);
+    public abstract bool SupportsFile (string fileName);
 
-		static string SafeGetFileName (string fileName)
-		{
-			try {
-				return System.IO.Path.GetFileName (fileName);
-			} catch (Exception e) {
-				LoggingService.LogInternalError (e);
-				return fileName;
-			}
-		}
+    static string SafeGetFileName (string fileName)
+    {
+      try {
+        return System.IO.Path.GetFileName (fileName);
+      } catch (Exception e) {
+        LoggingService.LogInternalError (e);
+        return fileName;
+      }
+    }
 
-		class RegexFileNameEvaluator : FileNameEvalutor
-		{
-			Regex regex;
+    class RegexFileNameEvaluator : FileNameEvalutor
+    {
+      Regex regex;
 
-			public RegexFileNameEvaluator (IEnumerable<string> patterns)
-			{
-				regex = CreateRegex (patterns);
-			}
+      public RegexFileNameEvaluator (IEnumerable<string> patterns)
+      {
+        regex = CreateRegex (patterns);
+      }
 
-			Regex CreateRegex (IEnumerable<string> patterns)
-			{
-				var globalPattern = StringBuilderCache.Allocate ();
+      Regex CreateRegex (IEnumerable<string> patterns)
+      {
+        var globalPattern = StringBuilderCache.Allocate ();
 
-				foreach (var filePattern in patterns) {
-					string pattern = Regex.Escape (filePattern);
-					pattern = pattern.Replace ("\\*", ".*");
-					pattern = pattern.Replace ("\\?", ".");
-					pattern = "^" + pattern + "$";
-					if (globalPattern.Length > 0)
-						globalPattern.Append ('|');
-					globalPattern.Append (pattern);
-				}
-				return new Regex (StringBuilderCache.ReturnAndFree (globalPattern), RegexOptions.IgnoreCase);
-			}
+        foreach (var filePattern in patterns) {
+          string pattern = Regex.Escape (filePattern);
+          pattern = pattern.Replace ("\\*", ".*");
+          pattern = pattern.Replace ("\\?", ".");
+          pattern = "^" + pattern + "$";
+          if (globalPattern.Length > 0)
+            globalPattern.Append ('|');
+          globalPattern.Append (pattern);
+        }
+        return new Regex (StringBuilderCache.ReturnAndFree (globalPattern), RegexOptions.IgnoreCase);
+      }
 
-			public override bool SupportsFile (string fileName)
-			{
-				return regex.IsMatch (SafeGetFileName (fileName));
-			}
-		}
+      public override bool SupportsFile (string fileName)
+      {
+        return regex.IsMatch (SafeGetFileName (fileName));
+      }
+    }
 
-		class EndsWithFileNameEvaluator : FileNameEvalutor
-		{
-			string [] endings;
+    class EndsWithFileNameEvaluator : FileNameEvalutor
+    {
+      string [] endings;
 
-			public EndsWithFileNameEvaluator (IEnumerable<string> patterns)
-			{
-				endings = ExtractEndings (patterns);
-			}
+      public EndsWithFileNameEvaluator (IEnumerable<string> patterns)
+      {
+        endings = ExtractEndings (patterns);
+      }
 
-			string [] ExtractEndings (IEnumerable<string> patterns)
-			{
-				var result = new List<string> ();
-				foreach (var pattern in patterns)
-					result.Add (pattern.Substring (1));
-				return result.ToArray ();
-			}
+      string [] ExtractEndings (IEnumerable<string> patterns)
+      {
+        var result = new List<string> ();
+        foreach (var pattern in patterns)
+          result.Add (pattern.Substring (1));
+        return result.ToArray ();
+      }
 
-			public override bool SupportsFile (string fileName)
-			{
-				foreach (var ending in endings)
-					if (fileName.EndsWith (ending, StringComparison.OrdinalIgnoreCase))
-						return true;
-				return false;
-			}
+      public override bool SupportsFile (string fileName)
+      {
+        foreach (var ending in endings)
+          if (fileName.EndsWith (ending, StringComparison.OrdinalIgnoreCase))
+            return true;
+        return false;
+      }
 
-			internal static bool IsCompatible (IEnumerable<string> patterns)
-			{
-				foreach (var pattern in patterns) {
-					if (pattern.Length == 0 || pattern [0] != '*')
-						return false;
-					if (pattern.IndexOfAny (new [] { '*', '?' }, 1) != -1)
-						return false;
-				}
-				return true;
-			}
-		}
+      internal static bool IsCompatible (IEnumerable<string> patterns)
+      {
+        foreach (var pattern in patterns) {
+          if (pattern.Length == 0 || pattern [0] != '*')
+            return false;
+          if (pattern.IndexOfAny (new [] { '*', '?' }, 1) != -1)
+            return false;
+        }
+        return true;
+      }
+    }
 
-		class ExactFileNameEvaluator : FileNameEvalutor
-		{
-			string [] names;
+    class ExactFileNameEvaluator : FileNameEvalutor
+    {
+      string [] names;
 
-			public ExactFileNameEvaluator (IEnumerable<string> patterns)
-			{
-				names = patterns.ToArray ();
-			}
+      public ExactFileNameEvaluator (IEnumerable<string> patterns)
+      {
+        names = patterns.ToArray ();
+      }
 
-			public override bool SupportsFile (string fileName)
-			{
-				fileName = SafeGetFileName (fileName);
-				foreach (var name in names)
-					if (name.Equals (fileName, StringComparison.OrdinalIgnoreCase))
-						return true;
-				return false;
-			}
+      public override bool SupportsFile (string fileName)
+      {
+        fileName = SafeGetFileName (fileName);
+        foreach (var name in names)
+          if (name.Equals (fileName, StringComparison.OrdinalIgnoreCase))
+            return true;
+        return false;
+      }
 
-			internal static bool IsCompatible (IEnumerable<string> patterns)
-			{
-				foreach (var pattern in patterns) {
-					if (pattern.Any (p => p == '*' || p == '?'))
-						return false;
-				}
-				return true;
-			}
-		}
-	}
+      internal static bool IsCompatible (IEnumerable<string> patterns)
+      {
+        foreach (var pattern in patterns) {
+          if (pattern.Any (p => p == '*' || p == '?'))
+            return false;
+        }
+        return true;
+      }
+    }
+  }
 }

@@ -28,9 +28,9 @@ using NUnit.TestUtilities;
 
 namespace NUnit.Framework.Assertions
 {
-	/// <summary>
-	/// Summary description for ArrayEqualsFailureMessageFixture.
-	/// </summary>
+  /// <summary>
+  /// Summary description for ArrayEqualsFailureMessageFixture.
+  /// </summary>
     [TestFixture]
     public class ArrayEqualsFailureMessageFixture : MessageChecker
     {
@@ -185,18 +185,18 @@ namespace NUnit.Framework.Assertions
             Assert.That(actual, Is.EqualTo(expected).AsCollection);
         }
 
-        //		[Test,ExpectedException(typeof(AssertionException))]
-        //		public void ExpectedArrayIsLonger()
-        //		{
-        //			string[] array1 = { "one", "two", "three" };
-        //			string[] array2 = { "one", "two", "three", "four", "five" };
+        //    [Test,ExpectedException(typeof(AssertionException))]
+        //    public void ExpectedArrayIsLonger()
+        //    {
+        //      string[] array1 = { "one", "two", "three" };
+        //      string[] array2 = { "one", "two", "three", "four", "five" };
         //
-        //			expectedMessage =
-        //				"  Expected is <System.String[5]>, actual is <System.String[3]>" + NL +
-        //				"  Values differ at index [3]" + NL +
-        //				"  Missing:  < \"four\", \"five\" >";
-        //			Assert.That(array1, Is.EqualTo(array2));
-        //		}
+        //      expectedMessage =
+        //        "  Expected is <System.String[5]>, actual is <System.String[3]>" + NL +
+        //        "  Values differ at index [3]" + NL +
+        //        "  Missing:  < \"four\", \"five\" >";
+        //      Assert.That(array1, Is.EqualTo(array2));
+        //    }
 
         [Test, ExpectedException(typeof(AssertionException))]
         public void SameLengthDifferentContent()

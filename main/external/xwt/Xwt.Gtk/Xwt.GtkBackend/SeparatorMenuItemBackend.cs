@@ -28,11 +28,11 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class SeparatorMenuItemBackend: MenuItemBackend, ISeparatorMenuItemBackend
-	{
-		public SeparatorMenuItemBackend (): base (new Gtk.SeparatorMenuItem ())
-		{
-		}
-	}
+  public class SeparatorMenuItemBackend: MenuItemBackend, ISeparatorMenuItemBackend
+  {
+    public SeparatorMenuItemBackend (): base (new Gtk.SeparatorMenuItem ())
+    {
+    }
+  }
 }
 

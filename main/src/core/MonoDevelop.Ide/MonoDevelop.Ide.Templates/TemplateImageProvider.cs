@@ -31,112 +31,112 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class TemplateImageProvider : IDisposable
-	{
-		Dictionary<string, Image> images = new Dictionary<string, Image> ();
-		Dictionary<string, Image> fileImages = new Dictionary<string, Image> ();
-		Image defaultImage;
+  class TemplateImageProvider : IDisposable
+  {
+    Dictionary<string, Image> images = new Dictionary<string, Image> ();
+    Dictionary<string, Image> fileImages = new Dictionary<string, Image> ();
+    Image defaultImage;
 
-		public TemplateImageProvider ()
-		{
-			LoadDefaultTemplateImage ();
-		}
+    public TemplateImageProvider ()
+    {
+      LoadDefaultTemplateImage ();
+    }
 
-		void LoadDefaultTemplateImage ()
-		{
-			defaultImage = LoadImageFromResource (SolutionTemplate.DefaultImageId);
-			if (defaultImage != null) {
-				images [SolutionTemplate.DefaultImageId] = defaultImage;
-			}
-		}
+    void LoadDefaultTemplateImage ()
+    {
+      defaultImage = LoadImageFromResource (SolutionTemplate.DefaultImageId);
+      if (defaultImage != null) {
+        images [SolutionTemplate.DefaultImageId] = defaultImage;
+      }
+    }
 
-		Image LoadImageFromResource (string imageId)
-		{
-			if (IdeApp.IsInitialized)
-				return IdeServices.TemplatingService.LoadTemplateImage (imageId);
+    Image LoadImageFromResource (string imageId)
+    {
+      if (IdeApp.IsInitialized)
+        return IdeServices.TemplatingService.LoadTemplateImage (imageId);
 
-			// Should only happen when running unit tests.
-			return null;
-		}
+      // Should only happen when running unit tests.
+      return null;
+    }
 
-		public void Dispose ()
-		{
-			Dispose (images);
-			Dispose (fileImages);
-		}
+    public void Dispose ()
+    {
+      Dispose (images);
+      Dispose (fileImages);
+    }
 
-		static void Dispose (Dictionary<string, Image> images)
-		{
-			foreach (Image image in images.Values) {
-				image.Dispose ();
-			}
-			images.Clear ();
-		}
+    static void Dispose (Dictionary<string, Image> images)
+    {
+      foreach (Image image in images.Values) {
+        image.Dispose ();
+      }
+      images.Clear ();
+    }
 
-		public Image GetImage (SolutionTemplate template)
-		{
-			try {
-				Image image = GetCachedImage (template);
-				if (image != null) {
-					return image;
-				}
+    public Image GetImage (SolutionTemplate template)
+    {
+      try {
+        Image image = GetCachedImage (template);
+        if (image != null) {
+          return image;
+        }
 
-				image = GetImageFile (template);
-				if (image == null) {
-					image = GetImageFromId (template.ImageId);
-				}
+        image = GetImageFile (template);
+        if (image == null) {
+          image = GetImageFromId (template.ImageId);
+        }
 
-				if (image == null) {
-					image = defaultImage;
-				}
+        if (image == null) {
+          image = defaultImage;
+        }
 
-				return image;
-			} catch (Exception ex) {
-				LoggingService.LogError (String.Format ("Unable to load image for project template '{0}'.", template.Id), ex);
-				return defaultImage;
-			}
-		}
+        return image;
+      } catch (Exception ex) {
+        LoggingService.LogError (String.Format ("Unable to load image for project template '{0}'.", template.Id), ex);
+        return defaultImage;
+      }
+    }
 
-		Image GetCachedImage (SolutionTemplate template)
-		{
-			Image image = null;
-			if (template.HasImageFile) {
-				if (fileImages.TryGetValue (template.Id, out image)) {
-					return image;
-				}
-			} else {
-				if (images.TryGetValue (template.ImageId, out image)) {
-					return image;
-				}
-			}
-			return null;
-		}
+    Image GetCachedImage (SolutionTemplate template)
+    {
+      Image image = null;
+      if (template.HasImageFile) {
+        if (fileImages.TryGetValue (template.Id, out image)) {
+          return image;
+        }
+      } else {
+        if (images.TryGetValue (template.ImageId, out image)) {
+          return image;
+        }
+      }
+      return null;
+    }
 
-		Image GetImageFile (SolutionTemplate template)
-		{
-			if (template.HasImageFile) {
-				Image image = Image.FromFile (template.ImageFile);
+    Image GetImageFile (SolutionTemplate template)
+    {
+      if (template.HasImageFile) {
+        Image image = Image.FromFile (template.ImageFile);
 
-				if (image != null) {
-					fileImages [template.Id] = image;
-					return image;
-				}
-			}
-			return null;
-		}
+        if (image != null) {
+          fileImages [template.Id] = image;
+          return image;
+        }
+      }
+      return null;
+    }
 
-		Image GetImageFromId (string imageId)
-		{
-			if (String.IsNullOrEmpty (imageId)) {
-				return null;
-			}
+    Image GetImageFromId (string imageId)
+    {
+      if (String.IsNullOrEmpty (imageId)) {
+        return null;
+      }
 
-			Image image = LoadImageFromResource (imageId);
-			if (image != null) {
-				images [imageId] = image;
-			}
-			return image;
-		}
-	}
+      Image image = LoadImageFromResource (imageId);
+      if (image != null) {
+        images [imageId] = image;
+      }
+      return image;
+    }
+  }
 }
 

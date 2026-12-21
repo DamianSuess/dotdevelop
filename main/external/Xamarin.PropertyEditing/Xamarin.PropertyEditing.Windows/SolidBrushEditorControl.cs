@@ -6,47 +6,47 @@ using Xamarin.PropertyEditing.ViewModels;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	internal class SolidBrushEditorControl
-		: PropertyEditorControl
-	{
-		public SolidBrushEditorControl ()
-		{
-			DefaultStyleKey = typeof (SolidBrushEditorControl);
-		}
+  internal class SolidBrushEditorControl
+    : PropertyEditorControl
+  {
+    public SolidBrushEditorControl ()
+    {
+      DefaultStyleKey = typeof (SolidBrushEditorControl);
+    }
 
-		ComboBox colorSpacePicker;
+    ComboBox colorSpacePicker;
 
-		BrushPropertyViewModel ViewModel => DataContext as BrushPropertyViewModel;
+    BrushPropertyViewModel ViewModel => DataContext as BrushPropertyViewModel;
 
-		public override void OnApplyTemplate ()
-		{
-			base.OnApplyTemplate ();
+    public override void OnApplyTemplate ()
+    {
+      base.OnApplyTemplate ();
 
-			if (ViewModel == null) return;
+      if (ViewModel == null) return;
 
-			this.colorSpacePicker = GetTemplateChild ("colorSpacePicker") as ComboBox;
+      this.colorSpacePicker = GetTemplateChild ("colorSpacePicker") as ComboBox;
 
-			if (this.colorSpacePicker == null)
-				throw new InvalidOperationException ($"{nameof (SolidBrushEditorControl)} is missing a child ComboBox named \"colorSpacePicker\"");
+      if (this.colorSpacePicker == null)
+        throw new InvalidOperationException ($"{nameof (SolidBrushEditorControl)} is missing a child ComboBox named \"colorSpacePicker\"");
 
-			if (ViewModel.Solid.ColorSpaces == null || ViewModel.Solid.ColorSpaces.Count == 0) {
-				this.colorSpacePicker.Visibility = Visibility.Collapsed;
-			}
+      if (ViewModel.Solid.ColorSpaces == null || ViewModel.Solid.ColorSpaces.Count == 0) {
+        this.colorSpacePicker.Visibility = Visibility.Collapsed;
+      }
 
-			if (ViewModel.Property.CanWrite) {
-				// Handle color space changes
-				this.colorSpacePicker.SelectionChanged += (s, e) => {
-					if (ViewModel != null && ViewModel.Value != null) {
-						ViewModel.Value = new CommonSolidBrush (ViewModel.Solid.Color, (string)e.AddedItems[0]);
-					}
-				};
-			}
+      if (ViewModel.Property.CanWrite) {
+        // Handle color space changes
+        this.colorSpacePicker.SelectionChanged += (s, e) => {
+          if (ViewModel != null && ViewModel.Value != null) {
+            ViewModel.Value = new CommonSolidBrush (ViewModel.Solid.Color, (string)e.AddedItems[0]);
+          }
+        };
+      }
 
-			AddHandler (CurrentColorCommitterControlBase.CommitCurrentColorEvent,
-				new RoutedEventHandler((s, e) => ViewModel.Solid.CommitLastColor ()));
+      AddHandler (CurrentColorCommitterControlBase.CommitCurrentColorEvent,
+        new RoutedEventHandler((s, e) => ViewModel.Solid.CommitLastColor ()));
 
-			AddHandler (CurrentColorCommitterControlBase.CommitHueEvent,
-				new RoutedEventHandler ((s, e) => ViewModel.Solid.CommitHue ()));
-		}
-	}
+      AddHandler (CurrentColorCommitterControlBase.CommitHueEvent,
+        new RoutedEventHandler ((s, e) => ViewModel.Solid.CommitHue ()));
+    }
+  }
 }

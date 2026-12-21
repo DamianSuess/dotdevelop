@@ -26,8 +26,8 @@
 using System;
 namespace Mono.Addins.Setup
 {
-	public abstract class AddinRepositoryProvider
-	{
-		public abstract Repository DownloadRepository (IProgressMonitor monitor, Uri absUri, AddinRepository rr);
-	}
+  public abstract class AddinRepositoryProvider
+  {
+    public abstract Repository DownloadRepository (IProgressMonitor monitor, Uri absUri, AddinRepository rr);
+  }
 }

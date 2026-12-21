@@ -28,9 +28,9 @@ using MonoDevelop.CodeActions;
 
 namespace MonoDevelop.CodeIssues
 {
-	public interface IActionMatcher
-	{
-		IEnumerable<IssueMatch> Match (IList<ActionSummary> summaries, IList<CodeAction> realIssues);
-	}
+  public interface IActionMatcher
+  {
+    IEnumerable<IssueMatch> Match (IList<ActionSummary> summaries, IList<CodeAction> realIssues);
+  }
 }
 

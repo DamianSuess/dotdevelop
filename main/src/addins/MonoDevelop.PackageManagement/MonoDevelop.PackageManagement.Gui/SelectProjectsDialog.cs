@@ -30,78 +30,78 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	partial class SelectProjectsDialog
-	{
-		SelectProjectsViewModel viewModel;
+  partial class SelectProjectsDialog
+  {
+    SelectProjectsViewModel viewModel;
 
-		public SelectProjectsDialog (SelectProjectsViewModel viewModel)
-		{
-			this.viewModel = viewModel;
+    public SelectProjectsDialog (SelectProjectsViewModel viewModel)
+    {
+      this.viewModel = viewModel;
 
-			Build ();
+      Build ();
 
-			UpdateTopLabel (viewModel.Projects.Count ());
+      UpdateTopLabel (viewModel.Projects.Count ());
 
-			AddProjects ();
-		}
+      AddProjects ();
+    }
 
-		public IEnumerable<IDotNetProject> GetSelectedProjects ()
-		{
-			return viewModel.GetSelectedProjects ();
-		}
+    public IEnumerable<IDotNetProject> GetSelectedProjects ()
+    {
+      return viewModel.GetSelectedProjects ();
+    }
 
-		void UpdateTopLabel (int projectsCount)
-		{
-			if (viewModel.IsAddingSinglePackage) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Add the package to the project:",
-					"Add the package to the projects:",
-					projectsCount);
-			} else if (viewModel.IsAddingMultiplePackages) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Add the packages to the project:",
-					"Add the packages to the projects:",
-					projectsCount);
-			} else if (viewModel.IsRemovingSinglePackage) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Remove the package from the project:",
-					"Remove the package from the projects:",
-					projectsCount);
-			} else if (viewModel.IsRemovingMultiplePackages) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Remove the packages from the project:",
-					"Remove the packages from the projects:",
-					projectsCount);
-			} else if (viewModel.IsUpdatingSinglePackage) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Update the package in the project:",
-					"Update the package in the projects:",
-					projectsCount);
-			} else if (viewModel.IsUpdatingMultiplePackages) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Update the packages in the project:",
-					"Update the packages in the projects:",
-					projectsCount);
-			} else if (viewModel.IsConsolidatingSinglePackage) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Consolidate the package in the project:",
-					"Consolidate the package in the projects:",
-					projectsCount);
-			} else if (viewModel.IsConsolidatingMultiplePackages) {
-				topLabel.Text = GettextCatalog.GetPluralString (
-					"Consolidate the packages in the project:",
-					"Consolidate the packages in the projects:",
-					projectsCount);
-			}
-		}
+    void UpdateTopLabel (int projectsCount)
+    {
+      if (viewModel.IsAddingSinglePackage) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Add the package to the project:",
+          "Add the package to the projects:",
+          projectsCount);
+      } else if (viewModel.IsAddingMultiplePackages) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Add the packages to the project:",
+          "Add the packages to the projects:",
+          projectsCount);
+      } else if (viewModel.IsRemovingSinglePackage) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Remove the package from the project:",
+          "Remove the package from the projects:",
+          projectsCount);
+      } else if (viewModel.IsRemovingMultiplePackages) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Remove the packages from the project:",
+          "Remove the packages from the projects:",
+          projectsCount);
+      } else if (viewModel.IsUpdatingSinglePackage) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Update the package in the project:",
+          "Update the package in the projects:",
+          projectsCount);
+      } else if (viewModel.IsUpdatingMultiplePackages) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Update the packages in the project:",
+          "Update the packages in the projects:",
+          projectsCount);
+      } else if (viewModel.IsConsolidatingSinglePackage) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Consolidate the package in the project:",
+          "Consolidate the package in the projects:",
+          projectsCount);
+      } else if (viewModel.IsConsolidatingMultiplePackages) {
+        topLabel.Text = GettextCatalog.GetPluralString (
+          "Consolidate the packages in the project:",
+          "Consolidate the packages in the projects:",
+          projectsCount);
+      }
+    }
 
-		void AddProjects ()
-		{
-			foreach (SelectedProjectViewModel project in viewModel.Projects) {
-				AddProject (project);
-			}
+    void AddProjects ()
+    {
+      foreach (SelectedProjectViewModel project in viewModel.Projects) {
+        AddProject (project);
+      }
 
-			UpdateOkButtonSensitivity ();
-		}
-	}
+      UpdateOkButtonSensitivity ();
+    }
+  }
 }

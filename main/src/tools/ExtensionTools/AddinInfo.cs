@@ -6,7 +6,7 @@ using Mono.Addins.Description;
 [assembly:Addin ("ExtensionTool", 
     Namespace = "MonoDevelop",
     Version = MonoDevelop.BuildInfo.Version,
-	Category = "MonoDevelop Core")]
+  Category = "MonoDevelop Core")]
 
 [assembly:AddinName ("Extension Developer Tools")]
 [assembly:AddinDescription ("Tools used to analyze the extension model")]

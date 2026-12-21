@@ -34,15 +34,15 @@ using Xwt.Drawing;
 
 namespace Mono.TextEditor
 {
-	class EditModeChangedEventArgs : EventArgs
-	{
-		public EditMode OldMode { get; private set; }
-		public EditMode NewMode { get; private set; }
+  class EditModeChangedEventArgs : EventArgs
+  {
+    public EditMode OldMode { get; private set; }
+    public EditMode NewMode { get; private set; }
 
-		public EditModeChangedEventArgs (EditMode oldMode, EditMode newMode)
-		{
-			this.OldMode = oldMode;
-			this.NewMode = newMode;
-		}
-	}
+    public EditModeChangedEventArgs (EditMode oldMode, EditMode newMode)
+    {
+      this.OldMode = oldMode;
+      this.NewMode = newMode;
+    }
+  }
 }

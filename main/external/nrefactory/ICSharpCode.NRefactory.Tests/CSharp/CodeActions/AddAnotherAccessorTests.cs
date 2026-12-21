@@ -30,106 +30,106 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class AddAnotherAccessorTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestAddSet ()
-		{
-			string result = RunContextAction (
-				new AddAnotherAccessorAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int field;" + Environment.NewLine +
-				"	public int $Field {" + Environment.NewLine +
-				"		get {" + Environment.NewLine +
-				"			return field;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int field;" + Environment.NewLine +
-				"	public int Field {" + Environment.NewLine +
-				"		get {" + Environment.NewLine +
-				"			return field;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"		set {" + Environment.NewLine +
-				"			field = value;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-		
-		[Test]
-		public void TestAddSet_ReadOnlyField ()
-		{
-			string result = RunContextAction (
-				new AddAnotherAccessorAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	readonly int field;" + Environment.NewLine +
-				"	public int $Field {" + Environment.NewLine +
-				"		get {" + Environment.NewLine +
-				"			return field;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	readonly int field;" + Environment.NewLine +
-				"	public int Field {" + Environment.NewLine +
-				"		get {" + Environment.NewLine +
-				"			return field;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"		set {" + Environment.NewLine +
-				"			throw new System.NotImplementedException ();" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-		
-		[Test]
-		public void TestAddGet ()
-		{
-			string result = RunContextAction (
-				new AddAnotherAccessorAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int field;" + Environment.NewLine +
-				"	public int $Field {" + Environment.NewLine +
-				"		set {" + Environment.NewLine +
-				"			field = value;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int field;" + Environment.NewLine +
-				"	public int Field {" + Environment.NewLine +
-				"		get {" + Environment.NewLine +
-				"			return field;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"		set {" + Environment.NewLine +
-				"			field = value;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class AddAnotherAccessorTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestAddSet ()
+    {
+      string result = RunContextAction (
+        new AddAnotherAccessorAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int field;" + Environment.NewLine +
+        "	public int $Field {" + Environment.NewLine +
+        "		get {" + Environment.NewLine +
+        "			return field;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int field;" + Environment.NewLine +
+        "	public int Field {" + Environment.NewLine +
+        "		get {" + Environment.NewLine +
+        "			return field;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "		set {" + Environment.NewLine +
+        "			field = value;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+    
+    [Test]
+    public void TestAddSet_ReadOnlyField ()
+    {
+      string result = RunContextAction (
+        new AddAnotherAccessorAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	readonly int field;" + Environment.NewLine +
+        "	public int $Field {" + Environment.NewLine +
+        "		get {" + Environment.NewLine +
+        "			return field;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	readonly int field;" + Environment.NewLine +
+        "	public int Field {" + Environment.NewLine +
+        "		get {" + Environment.NewLine +
+        "			return field;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "		set {" + Environment.NewLine +
+        "			throw new System.NotImplementedException ();" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+    
+    [Test]
+    public void TestAddGet ()
+    {
+      string result = RunContextAction (
+        new AddAnotherAccessorAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int field;" + Environment.NewLine +
+        "	public int $Field {" + Environment.NewLine +
+        "		set {" + Environment.NewLine +
+        "			field = value;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int field;" + Environment.NewLine +
+        "	public int Field {" + Environment.NewLine +
+        "		get {" + Environment.NewLine +
+        "			return field;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "		set {" + Environment.NewLine +
+        "			field = value;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestAutoProperty ()
-		{
-			Test<AddAnotherAccessorAction> (@"class TestClass
+    [Test()]
+    public void TestAutoProperty ()
+    {
+      Test<AddAnotherAccessorAction> (@"class TestClass
 {
 	string $Test {
 		get;
@@ -141,6 +141,6 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		set;
 	}
 }");
-		}
-	}
+    }
+  }
 }

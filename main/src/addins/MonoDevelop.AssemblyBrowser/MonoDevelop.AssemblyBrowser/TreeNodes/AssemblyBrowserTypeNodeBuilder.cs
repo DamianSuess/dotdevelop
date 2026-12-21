@@ -38,58 +38,58 @@ using System.Linq;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	abstract class AssemblyBrowserTypeNodeBuilder : TypeNodeBuilder
-	{
-		internal AssemblyBrowserWidget Widget {
-			get; 
-			private set; 
-		}
-		readonly static CSharpAmbience ambience = new CSharpAmbience ();
-		public static readonly Task<List<ReferenceSegment>> EmptyReferenceSegmentTask = Task.FromResult (new List<ReferenceSegment> ());
+  abstract class AssemblyBrowserTypeNodeBuilder : TypeNodeBuilder
+  {
+    internal AssemblyBrowserWidget Widget {
+      get; 
+      private set; 
+    }
+    readonly static CSharpAmbience ambience = new CSharpAmbience ();
+    public static readonly Task<List<ReferenceSegment>> EmptyReferenceSegmentTask = Task.FromResult (new List<ReferenceSegment> ());
 
-		protected CSharpAmbience Ambience {
-			get {
-				return ambience; 
-			}
-		}
-		
-		internal AssemblyLoader GetCecilLoader (ITreeNavigator navigator)
-		{
-			return navigator.GetParentDataItem<AssemblyLoader> (false);
-		}
-		
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			try {
-				if (thisNode == null || otherNode == null)
-					return -1;
-				return string.Compare (thisNode.NodeName, otherNode.NodeName, StringComparison.OrdinalIgnoreCase);
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception in assembly browser sort function.", e);
-				return -1;
-			}
-		}
-		
-		protected AssemblyBrowserTypeNodeBuilder (AssemblyBrowserWidget assemblyBrowserWidget)
-		{
-			this.Widget = assemblyBrowserWidget;
-		}
-		
-		protected static bool IsFromAssembly (ITreeNavigator treeBuilder)
-		{
-			return treeBuilder.GetParentDataItem (typeof(AssemblyLoader), true) != null;
-		}
+    protected CSharpAmbience Ambience {
+      get {
+        return ambience; 
+      }
+    }
+    
+    internal AssemblyLoader GetCecilLoader (ITreeNavigator navigator)
+    {
+      return navigator.GetParentDataItem<AssemblyLoader> (false);
+    }
+    
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      try {
+        if (thisNode == null || otherNode == null)
+          return -1;
+        return string.Compare (thisNode.NodeName, otherNode.NodeName, StringComparison.OrdinalIgnoreCase);
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception in assembly browser sort function.", e);
+        return -1;
+      }
+    }
+    
+    protected AssemblyBrowserTypeNodeBuilder (AssemblyBrowserWidget assemblyBrowserWidget)
+    {
+      this.Widget = assemblyBrowserWidget;
+    }
+    
+    protected static bool IsFromAssembly (ITreeNavigator treeBuilder)
+    {
+      return treeBuilder.GetParentDataItem (typeof(AssemblyLoader), true) != null;
+    }
 
-		protected static void AddFilteredChildren<T> (ITreeBuilder builder, IReadOnlyCollection<T> collection, bool publicApiOnly) where T:IEntity
-		{
-			if (collection.Count == 0)
-				return;
+    protected static void AddFilteredChildren<T> (ITreeBuilder builder, IReadOnlyCollection<T> collection, bool publicApiOnly) where T:IEntity
+    {
+      if (collection.Count == 0)
+        return;
 
-			var children = publicApiOnly
-				? collection.Where (x => x.IsPublic ())
-				: collection;
+      var children = publicApiOnly
+        ? collection.Where (x => x.IsPublic ())
+        : collection;
 
-			builder.AddChildren (collection);
-		}
-	}
+      builder.AddChildren (collection);
+    }
+  }
 }

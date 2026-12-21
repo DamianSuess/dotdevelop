@@ -34,38 +34,38 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.DesignerSupport
 {
-	class DirectoryPathPropertyInfo
-		: DescriptorPropertyInfo, IEquatable<DescriptorPropertyInfo>
-	{
-		public DirectoryPathPropertyInfo (PropertyDescriptor propertyInfo, object propertyProvider, ValueSources valueSources) : base (propertyInfo, propertyProvider, valueSources)
-		{
-		}
+  class DirectoryPathPropertyInfo
+    : DescriptorPropertyInfo, IEquatable<DescriptorPropertyInfo>
+  {
+    public DirectoryPathPropertyInfo (PropertyDescriptor propertyInfo, object propertyProvider, ValueSources valueSources) : base (propertyInfo, propertyProvider, valueSources)
+    {
+    }
 
-		public override Type Type => typeof (DirectoryPath);
+    public override Type Type => typeof (DirectoryPath);
 
-		internal override void SetValue<T> (object target, T value)
-		{
-			if (value is DirectoryPath directoryPath) {
-				PropertyDescriptor.SetValue (PropertyProvider, new MonoDevelop.Core.FilePath (directoryPath.Source));
-			} else {
-				throw new Exception (string.Format ("Value: {0} of type {1} is not a DirectoryPath", value, value.GetType ()));
-			}
-		}
+    internal override void SetValue<T> (object target, T value)
+    {
+      if (value is DirectoryPath directoryPath) {
+        PropertyDescriptor.SetValue (PropertyProvider, new MonoDevelop.Core.FilePath (directoryPath.Source));
+      } else {
+        throw new Exception (string.Format ("Value: {0} of type {1} is not a DirectoryPath", value, value.GetType ()));
+      }
+    }
 
-		internal override Task<T> GetValueAsync<T> (object target)
-		{
-			try {
-				if (target is Core.FilePath directoryPath) {
-					T result = (T)(object)new DirectoryPath (directoryPath.FullPath);
-					return Task.FromResult (result);
-				}
-				LoggingService.LogWarning (string.Format ("Value: {0} of type {1} is not a DirectoryPath", target, target.GetType ()));
-			} catch (Exception e) {
-				LogGetValueAsyncError (e);
-			}
-			return base.GetValueAsync<T> (target);
-		}
-	}
+    internal override Task<T> GetValueAsync<T> (object target)
+    {
+      try {
+        if (target is Core.FilePath directoryPath) {
+          T result = (T)(object)new DirectoryPath (directoryPath.FullPath);
+          return Task.FromResult (result);
+        }
+        LoggingService.LogWarning (string.Format ("Value: {0} of type {1} is not a DirectoryPath", target, target.GetType ()));
+      } catch (Exception e) {
+        LogGetValueAsyncError (e);
+      }
+      return base.GetValueAsync<T> (target);
+    }
+  }
 }
 
 #endif

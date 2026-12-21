@@ -31,63 +31,63 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal class RestorePackagesInProjectHandler : PackagesCommandHandler
-	{
-		protected override void Run ()
-		{
-			Run (GetSelectedDotNetProject ());
-		}
+  internal class RestorePackagesInProjectHandler : PackagesCommandHandler
+  {
+    protected override void Run ()
+    {
+      Run (GetSelectedDotNetProject ());
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = CanRestorePackagesForSelectedDotNetProject ();
-		}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = CanRestorePackagesForSelectedDotNetProject ();
+    }
 
-		public static void Run (DotNetProject project)
-		{
-			Run (project, false);
-		}
+    public static void Run (DotNetProject project)
+    {
+      Run (project, false);
+    }
 
-		public static void Run (DotNetProject project, bool restoreTransitiveProjectReferences, bool reevaluateBeforeRestore = false)
-		{
-			try {
-				ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateRestoringPackagesInProjectMessage ();
-				IPackageAction action = CreateRestorePackagesAction (project, restoreTransitiveProjectReferences, reevaluateBeforeRestore);
-				PackageManagementServices.BackgroundPackageActionRunner.Run (message, action);
-			} catch (Exception ex) {
-				ShowStatusBarError (ex);
-			}
-		}
+    public static void Run (DotNetProject project, bool restoreTransitiveProjectReferences, bool reevaluateBeforeRestore = false)
+    {
+      try {
+        ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateRestoringPackagesInProjectMessage ();
+        IPackageAction action = CreateRestorePackagesAction (project, restoreTransitiveProjectReferences, reevaluateBeforeRestore);
+        PackageManagementServices.BackgroundPackageActionRunner.Run (message, action);
+      } catch (Exception ex) {
+        ShowStatusBarError (ex);
+      }
+    }
 
-		static IPackageAction CreateRestorePackagesAction (DotNetProject project, bool restoreTransitiveProjectReferences, bool reevaluateBeforeRestore)
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
-			var nugetProject = solutionManager.GetNuGetProject (new DotNetProjectProxy (project));
+    static IPackageAction CreateRestorePackagesAction (DotNetProject project, bool restoreTransitiveProjectReferences, bool reevaluateBeforeRestore)
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
+      var nugetProject = solutionManager.GetNuGetProject (new DotNetProjectProxy (project));
 
-			var buildIntegratedProject = nugetProject as BuildIntegratedNuGetProject;
-			if (buildIntegratedProject != null) {
-				return new RestoreNuGetPackagesInNuGetIntegratedProject (
-					project,
-					buildIntegratedProject,
-					solutionManager,
-					restoreTransitiveProjectReferences) {
-					ReevaluateBeforeRestore = reevaluateBeforeRestore
-				};
-			}
+      var buildIntegratedProject = nugetProject as BuildIntegratedNuGetProject;
+      if (buildIntegratedProject != null) {
+        return new RestoreNuGetPackagesInNuGetIntegratedProject (
+          project,
+          buildIntegratedProject,
+          solutionManager,
+          restoreTransitiveProjectReferences) {
+          ReevaluateBeforeRestore = reevaluateBeforeRestore
+        };
+      }
 
-			var nugetAwareProject = project as INuGetAwareProject;
-			if (nugetAwareProject != null) {
-				return new RestoreNuGetPackagesInNuGetAwareProjectAction (project, solutionManager);
-			}
+      var nugetAwareProject = project as INuGetAwareProject;
+      if (nugetAwareProject != null) {
+        return new RestoreNuGetPackagesInNuGetAwareProjectAction (project, solutionManager);
+      }
 
-			return new RestoreNuGetPackagesInProjectAction (project, nugetProject, solutionManager);
-		}
+      return new RestoreNuGetPackagesInProjectAction (project, nugetProject, solutionManager);
+    }
 
-		static void ShowStatusBarError (Exception ex)
-		{
-			ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateRestoringPackagesInProjectMessage ();
-			PackageManagementServices.BackgroundPackageActionRunner.ShowError (message, ex);
-		}
-	}
+    static void ShowStatusBarError (Exception ex)
+    {
+      ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateRestoringPackagesInProjectMessage ();
+      PackageManagementServices.BackgroundPackageActionRunner.ShowError (message, ex);
+    }
+  }
 }
 

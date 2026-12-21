@@ -32,122 +32,122 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.ProgressMonitoring
 {
-	// Progress monitor that reports errors and warnings in message dialogs.
-	
-	public class MessageDialogProgressMonitor: ProgressMonitor
-	{
-		ProgressDialog dialog;
-		bool hideWhenDone;
-		bool showDetails;
+  // Progress monitor that reports errors and warnings in message dialogs.
+  
+  public class MessageDialogProgressMonitor: ProgressMonitor
+  {
+    ProgressDialog dialog;
+    bool hideWhenDone;
+    bool showDetails;
 
-		public ProgressDialog ProgressDialog => dialog;
+    public ProgressDialog ProgressDialog => dialog;
 
-		public MessageDialogProgressMonitor (): this (false)
-		{
-		}
-		
-		public MessageDialogProgressMonitor (bool showProgress): this (showProgress, true, true)
-		{
-		}
-		
-		public MessageDialogProgressMonitor (bool showProgress, bool allowCancel): this (showProgress, allowCancel, true)
-		{
-		}
-		
-		public MessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails)
-		: this (showProgress, allowCancel, showDetails, true)
-		{
-		}
-		
-		public MessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails, bool hideWhenDone)
-			: this (showProgress, allowCancel, showDetails, hideWhenDone, null)
-		{
-		}
+    public MessageDialogProgressMonitor (): this (false)
+    {
+    }
+    
+    public MessageDialogProgressMonitor (bool showProgress): this (showProgress, true, true)
+    {
+    }
+    
+    public MessageDialogProgressMonitor (bool showProgress, bool allowCancel): this (showProgress, allowCancel, true)
+    {
+    }
+    
+    public MessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails)
+    : this (showProgress, allowCancel, showDetails, true)
+    {
+    }
+    
+    public MessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails, bool hideWhenDone)
+      : this (showProgress, allowCancel, showDetails, hideWhenDone, null)
+    {
+    }
 
-		public MessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails, bool hideWhenDone, Components.Window parent)
-			: base (Runtime.MainSynchronizationContext)
-		{
-			if (showProgress) {
-				var parentWindow = parent ?? IdeServices.DesktopService.GetFocusedTopLevelWindow ();
-				dialog = new ProgressDialog (parentWindow, allowCancel, showDetails);
-				dialog.Message = "";
-				MessageService.PlaceDialog (dialog, parentWindow);
-				dialog.Show ();
-				dialog.CancellationTokenSource = CancellationTokenSource;
-				DispatchService.RunPendingEvents ();
-				this.hideWhenDone = hideWhenDone;
-				this.showDetails = showDetails;
-			}
-		}
+    public MessageDialogProgressMonitor (bool showProgress, bool allowCancel, bool showDetails, bool hideWhenDone, Components.Window parent)
+      : base (Runtime.MainSynchronizationContext)
+    {
+      if (showProgress) {
+        var parentWindow = parent ?? IdeServices.DesktopService.GetFocusedTopLevelWindow ();
+        dialog = new ProgressDialog (parentWindow, allowCancel, showDetails);
+        dialog.Message = "";
+        MessageService.PlaceDialog (dialog, parentWindow);
+        dialog.Show ();
+        dialog.CancellationTokenSource = CancellationTokenSource;
+        DispatchService.RunPendingEvents ();
+        this.hideWhenDone = hideWhenDone;
+        this.showDetails = showDetails;
+      }
+    }
 
-		protected override void OnWriteLog (string text)
-		{
-			if (dialog != null) {
-				dialog.WriteText (text);
-				DispatchService.RunPendingEvents ();
-			}
-		}
-		
-		protected override void OnProgressChanged ()
-		{
-			if (dialog != null) {
-				dialog.Message = CurrentTaskName;
-				dialog.Progress = Progress;
-			}
-		}
-		
-		protected override void OnBeginTask (string name, int totalWork, int stepWork)
-		{
-			if (dialog != null) {
-				dialog.BeginTask (name);
-			}
-		}
+    protected override void OnWriteLog (string text)
+    {
+      if (dialog != null) {
+        dialog.WriteText (text);
+        DispatchService.RunPendingEvents ();
+      }
+    }
+    
+    protected override void OnProgressChanged ()
+    {
+      if (dialog != null) {
+        dialog.Message = CurrentTaskName;
+        dialog.Progress = Progress;
+      }
+    }
+    
+    protected override void OnBeginTask (string name, int totalWork, int stepWork)
+    {
+      if (dialog != null) {
+        dialog.BeginTask (name);
+      }
+    }
 
-		protected override void OnEndTask (string name, int totalWork, int stepWork)
-		{
-			if (dialog != null) {
-				dialog.EndTask ();
-			}
-			base.OnEndTask (name, totalWork, stepWork);
-			DispatchService.RunPendingEvents ();
-		}
+    protected override void OnEndTask (string name, int totalWork, int stepWork)
+    {
+      if (dialog != null) {
+        dialog.EndTask ();
+      }
+      base.OnEndTask (name, totalWork, stepWork);
+      DispatchService.RunPendingEvents ();
+    }
 
-		protected override void OnWarningReported (string message)
-		{
-			if (dialog != null) {
-				dialog.WriteText (GettextCatalog.GetString ("WARNING: ") + message + "\n");
-				DispatchService.RunPendingEvents ();
-			}
-			base.OnWarningReported (message);
-		}
+    protected override void OnWarningReported (string message)
+    {
+      if (dialog != null) {
+        dialog.WriteText (GettextCatalog.GetString ("WARNING: ") + message + "\n");
+        DispatchService.RunPendingEvents ();
+      }
+      base.OnWarningReported (message);
+    }
 
-		protected override void OnErrorReported (string message, Exception exception)
-		{
-			if (dialog != null) {
-				dialog.WriteText (GettextCatalog.GetString ("ERROR: ") + Errors [Errors.Length - 1].DisplayMessage + "\n");
-				DispatchService.RunPendingEvents ();
-			}
-			base.OnErrorReported (message, exception);
-		}
+    protected override void OnErrorReported (string message, Exception exception)
+    {
+      if (dialog != null) {
+        dialog.WriteText (GettextCatalog.GetString ("ERROR: ") + Errors [Errors.Length - 1].DisplayMessage + "\n");
+        DispatchService.RunPendingEvents ();
+      }
+      base.OnErrorReported (message, exception);
+    }
 
-		protected override void OnCompleted ()
-		{
-			Runtime.RunInMainThread ((Action) ShowDialogs);
-			base.OnCompleted ();
-		}
+    protected override void OnCompleted ()
+    {
+      Runtime.RunInMainThread ((Action) ShowDialogs);
+      base.OnCompleted ();
+    }
 
-		void ShowDialogs ()
-		{
-			if (dialog != null) {
-				dialog.ShowDone (Warnings.Length > 0, Errors.Length > 0);
-				if (hideWhenDone)
-					dialog.Destroy ();
-			}
-			
-			if (showDetails)
-				return;
+    void ShowDialogs ()
+    {
+      if (dialog != null) {
+        dialog.ShowDone (Warnings.Length > 0, Errors.Length > 0);
+        if (hideWhenDone)
+          dialog.Destroy ();
+      }
+      
+      if (showDetails)
+        return;
 
-			this.ShowResultDialog (hideWhenDone ? MessageService.RootWindow : dialog);
-		}
-	}
+      this.ShowResultDialog (hideWhenDone ? MessageService.RootWindow : dialog);
+    }
+  }
 }

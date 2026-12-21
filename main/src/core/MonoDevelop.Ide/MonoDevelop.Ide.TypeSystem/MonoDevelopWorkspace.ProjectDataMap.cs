@@ -31,222 +31,222 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	public partial class MonoDevelopWorkspace
-	{
-		internal class ProjectDataMap
-		{
-			public MonoDevelopWorkspace Workspace { get; }
-			readonly object gate = new object ();
+  public partial class MonoDevelopWorkspace
+  {
+    internal class ProjectDataMap
+    {
+      public MonoDevelopWorkspace Workspace { get; }
+      readonly object gate = new object ();
 
-			ImmutableDictionary<ProjectId, MonoDevelop.Projects.Project> projectIdToMdProjectMap = ImmutableDictionary<ProjectId, MonoDevelop.Projects.Project>.Empty;
-			readonly Dictionary<MonoDevelop.Projects.Project, List<FrameworkMap>> projectIdMap = new Dictionary<MonoDevelop.Projects.Project, List<FrameworkMap>> ();
-			readonly Dictionary<ProjectId, ProjectData> projectDataMap = new Dictionary<ProjectId, ProjectData> ();
-			readonly object updatingProjectDataLock = new object ();
+      ImmutableDictionary<ProjectId, MonoDevelop.Projects.Project> projectIdToMdProjectMap = ImmutableDictionary<ProjectId, MonoDevelop.Projects.Project>.Empty;
+      readonly Dictionary<MonoDevelop.Projects.Project, List<FrameworkMap>> projectIdMap = new Dictionary<MonoDevelop.Projects.Project, List<FrameworkMap>> ();
+      readonly Dictionary<ProjectId, ProjectData> projectDataMap = new Dictionary<ProjectId, ProjectData> ();
+      readonly object updatingProjectDataLock = new object ();
 
-			public ProjectDataMap (MonoDevelopWorkspace workspace)
-			{
-				Workspace = workspace;
-			}
+      public ProjectDataMap (MonoDevelopWorkspace workspace)
+      {
+        Workspace = workspace;
+      }
 
-			internal ProjectId GetId (MonoDevelop.Projects.Project p, string framework = null)
-			{
-				lock (gate) {
-					if (projectIdMap.TryGetValue (p, out var frameworkMappings)) {
-						foreach (var map in frameworkMappings) {
-							if (map.Framework == framework)
-								return map.ProjectId;
-						}
-						if (framework == null) {
-							// Ensure that code that is not multi-framework aware finds a ProjectId.
-							var map = frameworkMappings.FirstOrDefault ();
-							return map?.ProjectId;
-						}
-					}
-					return null;
-				}
-			}
+      internal ProjectId GetId (MonoDevelop.Projects.Project p, string framework = null)
+      {
+        lock (gate) {
+          if (projectIdMap.TryGetValue (p, out var frameworkMappings)) {
+            foreach (var map in frameworkMappings) {
+              if (map.Framework == framework)
+                return map.ProjectId;
+            }
+            if (framework == null) {
+              // Ensure that code that is not multi-framework aware finds a ProjectId.
+              var map = frameworkMappings.FirstOrDefault ();
+              return map?.ProjectId;
+            }
+          }
+          return null;
+        }
+      }
 
-			internal ProjectId[] GetIds (MonoDevelop.Projects.Project p)
-			{
-				lock (gate) {
-					if (projectIdMap.TryGetValue (p, out var frameworkMappings))
-						return frameworkMappings.Select (f => f.ProjectId).ToArray ();
-					return null;
-				}
-			}
+      internal ProjectId[] GetIds (MonoDevelop.Projects.Project p)
+      {
+        lock (gate) {
+          if (projectIdMap.TryGetValue (p, out var frameworkMappings))
+            return frameworkMappings.Select (f => f.ProjectId).ToArray ();
+          return null;
+        }
+      }
 
-			internal ProjectId GetOrCreateId (MonoDevelop.Projects.Project p, MonoDevelop.Projects.Project oldProject, string framework = null)
-			{
-				lock (gate) {
-					var frameworkMappings = MigrateOldProjectInfo ();
-					if (frameworkMappings != null) {
-						foreach (var map in frameworkMappings) {
-							if (map.Framework == framework)
-								return map.ProjectId;
-						}
-					} else {
-						frameworkMappings = new List<FrameworkMap> ();
-						projectIdMap [p] = frameworkMappings;
-					}
+      internal ProjectId GetOrCreateId (MonoDevelop.Projects.Project p, MonoDevelop.Projects.Project oldProject, string framework = null)
+      {
+        lock (gate) {
+          var frameworkMappings = MigrateOldProjectInfo ();
+          if (frameworkMappings != null) {
+            foreach (var map in frameworkMappings) {
+              if (map.Framework == framework)
+                return map.ProjectId;
+            }
+          } else {
+            frameworkMappings = new List<FrameworkMap> ();
+            projectIdMap [p] = frameworkMappings;
+          }
 
-					string debugName = string.IsNullOrEmpty (framework) ? p.Name : $"{p.Name} ({framework})";
-					ProjectId id = ProjectId.CreateNewId (debugName);
-					frameworkMappings.Add (new FrameworkMap (framework, id));
-					projectIdToMdProjectMap = projectIdToMdProjectMap.Add (id, p);
-					return id;
-				}
+          string debugName = string.IsNullOrEmpty (framework) ? p.Name : $"{p.Name} ({framework})";
+          ProjectId id = ProjectId.CreateNewId (debugName);
+          frameworkMappings.Add (new FrameworkMap (framework, id));
+          projectIdToMdProjectMap = projectIdToMdProjectMap.Add (id, p);
+          return id;
+        }
 
-				List<FrameworkMap> MigrateOldProjectInfo ()
-				{
-					if (projectIdMap.TryGetValue (p, out var frameworkMappings)) {
-						return frameworkMappings;
-					}
+        List<FrameworkMap> MigrateOldProjectInfo ()
+        {
+          if (projectIdMap.TryGetValue (p, out var frameworkMappings)) {
+            return frameworkMappings;
+          }
 
-					p.Modified += Workspace.OnProjectModified;
-					if (oldProject == null)
-						return null;
+          p.Modified += Workspace.OnProjectModified;
+          if (oldProject == null)
+            return null;
 
-					oldProject.Modified -= Workspace.OnProjectModified;
-					if (projectIdMap.TryGetValue (oldProject, out frameworkMappings)) {
-						projectIdMap.Remove (oldProject);
-						projectIdMap [p] = frameworkMappings;
-						foreach (var mapping in frameworkMappings)
-							projectIdToMdProjectMap = projectIdToMdProjectMap.SetItem (mapping.ProjectId, p);
-					}
-					return frameworkMappings;
-				}
-			}
+          oldProject.Modified -= Workspace.OnProjectModified;
+          if (projectIdMap.TryGetValue (oldProject, out frameworkMappings)) {
+            projectIdMap.Remove (oldProject);
+            projectIdMap [p] = frameworkMappings;
+            foreach (var mapping in frameworkMappings)
+              projectIdToMdProjectMap = projectIdToMdProjectMap.SetItem (mapping.ProjectId, p);
+          }
+          return frameworkMappings;
+        }
+      }
 
-			internal void RemoveProject (MonoDevelop.Projects.Project project)
-			{
-				List<FrameworkMap> frameworkMappings = null;
+      internal void RemoveProject (MonoDevelop.Projects.Project project)
+      {
+        List<FrameworkMap> frameworkMappings = null;
 
-				lock (gate) {
-					if (projectIdMap.TryGetValue (project, out frameworkMappings)) {
-						projectIdMap.Remove (project);
-						projectIdToMdProjectMap = projectIdToMdProjectMap.RemoveRange (
-							frameworkMappings.Select (mapping => mapping.ProjectId));
-					}
-				}
+        lock (gate) {
+          if (projectIdMap.TryGetValue (project, out frameworkMappings)) {
+            projectIdMap.Remove (project);
+            projectIdToMdProjectMap = projectIdToMdProjectMap.RemoveRange (
+              frameworkMappings.Select (mapping => mapping.ProjectId));
+          }
+        }
 
-				if (frameworkMappings != null) {
-					foreach (FrameworkMap mapping in frameworkMappings) {
-						RemoveData (mapping.ProjectId);
-					}
-				}
-			}
+        if (frameworkMappings != null) {
+          foreach (FrameworkMap mapping in frameworkMappings) {
+            RemoveData (mapping.ProjectId);
+          }
+        }
+      }
 
-			internal MonoDevelop.Projects.Project RemoveProject (ProjectId id)
-			{
-				MonoDevelop.Projects.Project actualProject;
+      internal MonoDevelop.Projects.Project RemoveProject (ProjectId id)
+      {
+        MonoDevelop.Projects.Project actualProject;
 
-				lock (gate) {
-					if (projectIdToMdProjectMap.TryGetValue (id, out actualProject)) {
-						if (projectIdMap.TryGetValue (actualProject, out var frameworkMappings)) {
-							frameworkMappings.RemoveAll (mapping => mapping.ProjectId == id);
-							if (frameworkMappings.Count == 0)
-								projectIdMap.Remove (actualProject);
-						}
-						projectIdToMdProjectMap = projectIdToMdProjectMap.Remove (id);
-					}
-				}
+        lock (gate) {
+          if (projectIdToMdProjectMap.TryGetValue (id, out actualProject)) {
+            if (projectIdMap.TryGetValue (actualProject, out var frameworkMappings)) {
+              frameworkMappings.RemoveAll (mapping => mapping.ProjectId == id);
+              if (frameworkMappings.Count == 0)
+                projectIdMap.Remove (actualProject);
+            }
+            projectIdToMdProjectMap = projectIdToMdProjectMap.Remove (id);
+          }
+        }
 
-				RemoveData (id);
+        RemoveData (id);
 
-				return actualProject;
-			}
+        return actualProject;
+      }
 
-			internal MonoDevelop.Projects.Project GetMonoProject (ProjectId projectId)
-			{
-				lock (gate) {
-					return projectIdToMdProjectMap.TryGetValue (projectId, out var result) ? result : null;
-				}
-			}
+      internal MonoDevelop.Projects.Project GetMonoProject (ProjectId projectId)
+      {
+        lock (gate) {
+          return projectIdToMdProjectMap.TryGetValue (projectId, out var result) ? result : null;
+        }
+      }
 
-			internal (MonoDevelop.Projects.Project project, string framework) GetMonoProjectAndFramework (ProjectId projectId)
-			{
-				lock (gate) {
-					var project = projectIdToMdProjectMap.TryGetValue (projectId, out var result) ? result : null;
-					if (project != null && projectIdMap.TryGetValue (project, out var frameworkMappings)) {
-						var frameworkMap = frameworkMappings.FirstOrDefault (mapping => mapping.ProjectId == projectId);
-						return (project, frameworkMap.Framework);
-					}
+      internal (MonoDevelop.Projects.Project project, string framework) GetMonoProjectAndFramework (ProjectId projectId)
+      {
+        lock (gate) {
+          var project = projectIdToMdProjectMap.TryGetValue (projectId, out var result) ? result : null;
+          if (project != null && projectIdMap.TryGetValue (project, out var frameworkMappings)) {
+            var frameworkMap = frameworkMappings.FirstOrDefault (mapping => mapping.ProjectId == projectId);
+            return (project, frameworkMap.Framework);
+          }
 
-					return (project, null);
-				}
-			}
+          return (project, null);
+        }
+      }
 
-			internal bool Contains (ProjectId projectId)
-			{
-				lock (updatingProjectDataLock) {
-					return projectDataMap.ContainsKey (projectId);
-				}
-			}
+      internal bool Contains (ProjectId projectId)
+      {
+        lock (updatingProjectDataLock) {
+          return projectDataMap.ContainsKey (projectId);
+        }
+      }
 
-			internal ProjectData GetData (ProjectId id)
-			{
-				lock (updatingProjectDataLock) {
-					projectDataMap.TryGetValue (id, out ProjectData result);
-					return result;
-				}
-			}
+      internal ProjectData GetData (ProjectId id)
+      {
+        lock (updatingProjectDataLock) {
+          projectDataMap.TryGetValue (id, out ProjectData result);
+          return result;
+        }
+      }
 
-			internal ProjectData RemoveData (ProjectId id)
-			{
-				lock (updatingProjectDataLock) {
-					if (projectDataMap.TryGetValue (id, out ProjectData result)) {
-						projectDataMap.Remove (id);
-						result.Disconnect ();
-					}
-					return result;
-				}
-			}
+      internal ProjectData RemoveData (ProjectId id)
+      {
+        lock (updatingProjectDataLock) {
+          if (projectDataMap.TryGetValue (id, out ProjectData result)) {
+            projectDataMap.Remove (id);
+            result.Disconnect ();
+          }
+          return result;
+        }
+      }
 
-			/// <summary>
-			/// Construct, connect to, and return a new <see cref="ProjectData"/> based on
-			/// <paramref name="metadataReferences"/>. This replaces any old <see cref="ProjectData"/> for
-			/// <paramref name="id"/>.
-			/// </summary>
-			internal ProjectData ReplaceData (ProjectId id, ImmutableArray<MonoDevelopMetadataReference> metadataReferences, out ProjectData oldData)
-			{
-				var result = new ProjectData (id, metadataReferences, Workspace);
-				ReplaceData (id, result, out oldData);
-				return result;
-			}
+      /// <summary>
+      /// Construct, connect to, and return a new <see cref="ProjectData"/> based on
+      /// <paramref name="metadataReferences"/>. This replaces any old <see cref="ProjectData"/> for
+      /// <paramref name="id"/>.
+      /// </summary>
+      internal ProjectData ReplaceData (ProjectId id, ImmutableArray<MonoDevelopMetadataReference> metadataReferences, out ProjectData oldData)
+      {
+        var result = new ProjectData (id, metadataReferences, Workspace);
+        ReplaceData (id, result, out oldData);
+        return result;
+      }
 
-			/// <summary>
-			/// Remove the old <see cref="ProjectData"/> for <paramref name="id"/>, replace it with
-			/// <paramref name="newData"/>, and and connect to <paramref name="newData"/>.
-			/// </summary>
-			internal void ReplaceData (ProjectId id, ProjectData newData, out ProjectData oldData)
-			{
-				lock (updatingProjectDataLock) {
-					oldData = RemoveData (id);
-					if (newData != null) {
-						newData.Connect ();
-						projectDataMap [id] = newData;
-					}
-				}
-			}
+      /// <summary>
+      /// Remove the old <see cref="ProjectData"/> for <paramref name="id"/>, replace it with
+      /// <paramref name="newData"/>, and and connect to <paramref name="newData"/>.
+      /// </summary>
+      internal void ReplaceData (ProjectId id, ProjectData newData, out ProjectData oldData)
+      {
+        lock (updatingProjectDataLock) {
+          oldData = RemoveData (id);
+          if (newData != null) {
+            newData.Connect ();
+            projectDataMap [id] = newData;
+          }
+        }
+      }
 
-			internal ProjectId[] GetProjectIds ()
-			{
-				lock (updatingProjectDataLock) {
-					return projectDataMap.Keys.ToArray ();
-				}
-			}
+      internal ProjectId[] GetProjectIds ()
+      {
+        lock (updatingProjectDataLock) {
+          return projectDataMap.Keys.ToArray ();
+        }
+      }
 
-			sealed class FrameworkMap
-			{
-				public FrameworkMap (string framework, ProjectId projectId)
-				{
-					Framework = framework;
-					ProjectId = projectId;
-				}
+      sealed class FrameworkMap
+      {
+        public FrameworkMap (string framework, ProjectId projectId)
+        {
+          Framework = framework;
+          ProjectId = projectId;
+        }
 
-				public string Framework { get; set; }
-				public ProjectId ProjectId { get; set; }
-			}
-		}
-	}
+        public string Framework { get; set; }
+        public ProjectId ProjectId { get; set; }
+      }
+    }
+  }
 }

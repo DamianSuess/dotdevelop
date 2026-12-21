@@ -302,19 +302,19 @@ namespace Microsoft.Samples.Debugging.CorMetadata
                                     out pulCodeRVA,
                                     out pdwImplFlags);
 
-			// [Xamarin] Expression evaluator.
-			CorCallingConvention callingConv;
+      // [Xamarin] Expression evaluator.
+      CorCallingConvention callingConv;
             MetadataHelperFunctionsExtensions.ReadMethodSignature (importer, instantiation, ref ppvSigBlob, out callingConv, out m_retType, out m_argTypes, out m_sentinelIndex);
             m_name = szMethodName.ToString();
             m_methodAttributes = (MethodAttributes)pdwAttr;
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override Type ReturnType 
         {
             get 
             {
-				return m_retType;
+        return m_retType;
             }
         }
 
@@ -374,30 +374,30 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             throw new NotImplementedException();
         }
 
-		// [Xamarin] Expression evaluator.
-		public override bool IsDefined (Type attributeType, bool inherit)
-		{
-			return GetCustomAttributes (attributeType, inherit).Length > 0;
-		}
+    // [Xamarin] Expression evaluator.
+    public override bool IsDefined (Type attributeType, bool inherit)
+    {
+      return GetCustomAttributes (attributeType, inherit).Length > 0;
+    }
 
-		// [Xamarin] Expression evaluator.
-		public override object[] GetCustomAttributes (Type attributeType, bool inherit)
-		{
-			ArrayList list = new ArrayList ();
-			foreach (object ob in GetCustomAttributes (inherit)) {
-				if (attributeType.IsInstanceOfType (ob))
-					list.Add (ob);
-			}
-			return list.ToArray ();
-		}
+    // [Xamarin] Expression evaluator.
+    public override object[] GetCustomAttributes (Type attributeType, bool inherit)
+    {
+      ArrayList list = new ArrayList ();
+      foreach (object ob in GetCustomAttributes (inherit)) {
+        if (attributeType.IsInstanceOfType (ob))
+          list.Add (ob);
+      }
+      return list.ToArray ();
+    }
 
-		// [Xamarin] Expression evaluator.
-		public override object[] GetCustomAttributes(bool inherit)
-		{
-			if (m_customAttributes == null)
-				m_customAttributes = MetadataHelperFunctionsExtensions.GetDebugAttributes (m_importer, m_methodToken);
-			return m_customAttributes;
-		}
+    // [Xamarin] Expression evaluator.
+    public override object[] GetCustomAttributes(bool inherit)
+    {
+      if (m_customAttributes == null)
+        m_customAttributes = MetadataHelperFunctionsExtensions.GetDebugAttributes (m_importer, m_methodToken);
+      return m_customAttributes;
+    }
 
         public override object Invoke(object obj, BindingFlags invokeAttr, Binder binder, object[] parameters, CultureInfo culture)
         {
@@ -409,12 +409,12 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             throw new NotImplementedException();
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override System.Reflection.ParameterInfo[] GetParameters()
         {
             ArrayList al = new ArrayList();
             IntPtr hEnum = new IntPtr();
-			int nArg = 0;
+      int nArg = 0;
             try 
             {
                 while(true) 
@@ -430,10 +430,10 @@ namespace Microsoft.Samples.Debugging.CorMetadata
                     Type argType = nArg < m_argTypes.Count ? m_argTypes[nArg++] : typeof(object);
 
                     var mp = new MetadataParameterInfo (m_importer, paramToken, this, argType);
-					if (mp.Name != String.Empty)
-						al.Add (mp);
-					//al.Add(new MetadataParameterInfo(m_importer,paramToken,
-					//                                 this,DeclaringType));
+          if (mp.Name != String.Empty)
+            al.Add (mp);
+          //al.Add(new MetadataParameterInfo(m_importer,paramToken,
+          //                                 this,DeclaringType));
                 }
             }
             finally 

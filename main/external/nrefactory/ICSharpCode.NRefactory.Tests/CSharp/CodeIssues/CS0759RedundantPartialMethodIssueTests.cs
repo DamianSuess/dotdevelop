@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0759RedundantPartialMethodIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestRedundantModifier()
-		{
-			var input = @"
+  [TestFixture]
+  public class CS0759RedundantPartialMethodIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestRedundantModifier()
+    {
+      var input = @"
 partial class TestClass
 {
 	partial void TestMethod ()
@@ -43,7 +43,7 @@ partial class TestClass
 		int i = 1;
 	}
 }";
-			var output = @"
+      var output = @"
 partial class TestClass
 {
 	void TestMethod ()
@@ -51,24 +51,24 @@ partial class TestClass
 		int i = 1;
 	}
 }";
-			Test<CS0759RedundantPartialMethodIssue>(input, 1, output);
-		}
+      Test<CS0759RedundantPartialMethodIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestMethodWithNoBody()
-		{
-			var input = @"
+    [Test]
+    public void TestMethodWithNoBody()
+    {
+      var input = @"
 partial class TestClass
 {
 	partial void TestMethod ();
 }";
-			Test<CS0759RedundantPartialMethodIssue>(input, 0);
-		}
+      Test<CS0759RedundantPartialMethodIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNecessaryModifier()
-		{
-			var input = @"
+    [Test]
+    public void TestNecessaryModifier()
+    {
+      var input = @"
 partial class TestClass
 {
 	partial void TestMethod ();
@@ -80,7 +80,7 @@ partial class TestClass
 		int i = 1;
 	}
 }";
-			Test<CS0759RedundantPartialMethodIssue>(input, 0);
-		}
-	}
+      Test<CS0759RedundantPartialMethodIssue>(input, 0);
+    }
+  }
 }

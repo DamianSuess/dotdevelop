@@ -111,7 +111,7 @@ namespace Microsoft.VisualStudio.Text.Projection.Implementation
             }
             if (this.totalLength != version.Length)
             {
-            	Debug.Fail(string.Format(System.Globalization.CultureInfo.CurrentCulture,
+              Debug.Fail(string.Format(System.Globalization.CultureInfo.CurrentCulture,
                                         "Projection Snapshot Inconsistency. Sum of spans: {0}, Previous + delta: {1}", this.totalLength, version.Length));
                 throw new InvalidOperationException(Strings.InvalidLengthCalculation);
             }

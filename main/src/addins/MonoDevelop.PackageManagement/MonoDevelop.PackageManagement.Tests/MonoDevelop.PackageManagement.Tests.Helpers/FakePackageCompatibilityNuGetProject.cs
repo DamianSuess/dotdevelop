@@ -35,31 +35,31 @@ using NuGet.Packaging.Core;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakePackageCompatibilityNuGetProject : IPackageCompatibilityNuGetProject
-	{
-		public FakePackageCompatibilityNuGetProject ()
-		{
-			TargetFramework = NuGetFramework.Parse ("net45");
-		}
+  class FakePackageCompatibilityNuGetProject : IPackageCompatibilityNuGetProject
+  {
+    public FakePackageCompatibilityNuGetProject ()
+    {
+      TargetFramework = NuGetFramework.Parse ("net45");
+    }
 
-		public NuGetFramework TargetFramework { get; set; }
+    public NuGetFramework TargetFramework { get; set; }
 
-		public string InstalledPackageFilePath = "MyPackages";
+    public string InstalledPackageFilePath = "MyPackages";
 
-		public string GetInstalledPackageFilePath (PackageIdentity packageIdentity)
-		{
-			return InstalledPackageFilePath;
-		}
+    public string GetInstalledPackageFilePath (PackageIdentity packageIdentity)
+    {
+      return InstalledPackageFilePath;
+    }
 
-		public Exception ExceptionToThrowWhenInstalledPackagesCalled;
-		public List<PackageReference> InstalledPackages = new List<PackageReference> ();
+    public Exception ExceptionToThrowWhenInstalledPackagesCalled;
+    public List<PackageReference> InstalledPackages = new List<PackageReference> ();
 
-		public Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
-		{
-			if (ExceptionToThrowWhenInstalledPackagesCalled != null)
-				throw ExceptionToThrowWhenInstalledPackagesCalled;
+    public Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
+    {
+      if (ExceptionToThrowWhenInstalledPackagesCalled != null)
+        throw ExceptionToThrowWhenInstalledPackagesCalled;
 
-			return Task.FromResult (InstalledPackages.AsEnumerable ());
-		}
-	}
+      return Task.FromResult (InstalledPackages.AsEnumerable ());
+    }
+  }
 }

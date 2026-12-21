@@ -33,21 +33,21 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	interface ICompletionViewEventSink
-	{
-		void OnDoubleClick ();
-		void OnListScrolled ();
-		void OnAllocationChanged ();
-		void OnPreviewCompletionEntryChanged (string text);
-		void OnPreviewCompletionEntryActivated ();
-		void OnPreviewCompletionEntryLostFocus ();
-		void OnSelectedItemChanged ();
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  interface ICompletionViewEventSink
+  {
+    void OnDoubleClick ();
+    void OnListScrolled ();
+    void OnAllocationChanged ();
+    void OnPreviewCompletionEntryChanged (string text);
+    void OnPreviewCompletionEntryActivated ();
+    void OnPreviewCompletionEntryLostFocus ();
+    void OnSelectedItemChanged ();
 
-		/// <summary>
-		/// Notifies that text in the preview completion widget entry has changed
-		/// </summary>
-		/// <returns><c>true</c>, if the event has been processed, <c>false</c> otherwise.</returns>
-		bool OnPreProcessPreviewCompletionEntryKey (KeyDescriptor descriptor);
-	}
+    /// <summary>
+    /// Notifies that text in the preview completion widget entry has changed
+    /// </summary>
+    /// <returns><c>true</c>, if the event has been processed, <c>false</c> otherwise.</returns>
+    bool OnPreProcessPreviewCompletionEntryKey (KeyDescriptor descriptor);
+  }
 }

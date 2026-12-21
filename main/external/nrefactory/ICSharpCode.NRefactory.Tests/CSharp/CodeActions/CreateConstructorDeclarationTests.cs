@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateConstructorDeclarationTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestCreateConstructor ()
-		{
-			Test<CreateConstructorDeclarationAction> (
+  [TestFixture]
+  public class CreateConstructorDeclarationTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestCreateConstructor ()
+    {
+      Test<CreateConstructorDeclarationAction> (
 @"
 class Foo
 {
@@ -66,12 +66,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestCreateConstructorInnerClass ()
-		{
-			Test<CreateConstructorDeclarationAction> (
+    [Test()]
+    public void TestCreateConstructorInnerClass ()
+    {
+      Test<CreateConstructorDeclarationAction> (
 @"
 class TestClass
 {
@@ -99,12 +99,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestCreateConstructorInStaticClass ()
-		{
-			TestWrongContext<CreateConstructorDeclarationAction> (
+    [Test()]
+    public void TestCreateConstructorInStaticClass ()
+    {
+      TestWrongContext<CreateConstructorDeclarationAction> (
 @"
 static class Foo
 {
@@ -118,12 +118,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestCreateConstructorInSealedClass ()
-		{
-			TestWrongContext<CreateConstructorDeclarationAction> (
+    [Test()]
+    public void TestCreateConstructorInSealedClass ()
+    {
+      TestWrongContext<CreateConstructorDeclarationAction> (
 @"
 sealed class Foo
 {
@@ -137,13 +137,13 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestCreateConstructorInFramework ()
-		{
+    [Test()]
+    public void TestCreateConstructorInFramework ()
+    {
 
-			TestWrongContext<CreateConstructorDeclarationAction> (
+      TestWrongContext<CreateConstructorDeclarationAction> (
 @"
 class TestClass
 {
@@ -153,13 +153,13 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestBug9664  ()
-		{
-			TestWrongContext<CreateConstructorDeclarationAction> (
-				@"enum Foo
+    [Test]
+    public void TestBug9664  ()
+    {
+      TestWrongContext<CreateConstructorDeclarationAction> (
+        @"enum Foo
 {
     Bar,
 }
@@ -179,6 +179,6 @@ class Program
     }
 }
 ");
-		}
-	}
+    }
+  }
 }

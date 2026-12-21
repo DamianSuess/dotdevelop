@@ -32,65 +32,65 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor
 {
-	class OpenRazorDocument : IDisposable
-	{
-		ITextDocument document;
-		ChangeInfo lastChange;
+  class OpenRazorDocument : IDisposable
+  {
+    ITextDocument document;
+    ChangeInfo lastChange;
 
-		public OpenRazorDocument (ITextDocument document)
-		{
-			this.document = document;
-			document.TextChanging += OnTextReplacing;
-		}
+    public OpenRazorDocument (ITextDocument document)
+    {
+      this.document = document;
+      document.TextChanging += OnTextReplacing;
+    }
 
-		public void Dispose ()
-		{
-			document.TextChanging -= OnTextReplacing;
-			if (ParseComplete != null) {
-				ParseComplete.Dispose ();
-				ParseComplete = null;
-			}
-			if (EditorParser != null) {
-				EditorParser.Dispose ();
-				EditorParser = null;
-			}
-		}
+    public void Dispose ()
+    {
+      document.TextChanging -= OnTextReplacing;
+      if (ParseComplete != null) {
+        ParseComplete.Dispose ();
+        ParseComplete = null;
+      }
+      if (EditorParser != null) {
+        EditorParser.Dispose ();
+        EditorParser = null;
+      }
+    }
 
-		public ITextDocument Document {
-			get { return document; }
-		}
+    public ITextDocument Document {
+      get { return document; }
+    }
 
-		public string FileName {
-			get { return document.FileName; }
-		}
+    public string FileName {
+      get { return document.FileName; }
+    }
 
-		public MonoDevelop.Web.Razor.EditorParserFixed.RazorEditorParser EditorParser { get; set; }
-		public DocumentParseCompleteEventArgs CapturedArgs { get; set; }
-		public AutoResetEvent ParseComplete { get; set; }
+    public MonoDevelop.Web.Razor.EditorParserFixed.RazorEditorParser EditorParser { get; set; }
+    public DocumentParseCompleteEventArgs CapturedArgs { get; set; }
+    public AutoResetEvent ParseComplete { get; set; }
 
-		public ChangeInfo LastTextChange {
-			get { return lastChange; }
-		}
+    public ChangeInfo LastTextChange {
+      get { return lastChange; }
+    }
 
-		public void ClearLastTextChange ()
-		{
-			lock (document)
-				lastChange = null;
-		}
+    public void ClearLastTextChange ()
+    {
+      lock (document)
+        lastChange = null;
+    }
 
-		void OnTextReplacing (object sender, MonoDevelop.Core.Text.TextChangeEventArgs e)
-		{
-			lock (document) {
-				var change = e.TextChanges[0];
-				if (lastChange == null)
-					lastChange = new ChangeInfo (change.Offset, new System.Web.Razor.Text.SeekableTextReader ((sender as MonoDevelop.Ide.Editor.ITextDocument).Text));
-				if (change.ChangeDelta > 0) {
-					lastChange.Length += change.InsertionLength;
-				} else {
-					lastChange.Length -= change.RemovalLength;
-				}
-			}
-		}
-	}
+    void OnTextReplacing (object sender, MonoDevelop.Core.Text.TextChangeEventArgs e)
+    {
+      lock (document) {
+        var change = e.TextChanges[0];
+        if (lastChange == null)
+          lastChange = new ChangeInfo (change.Offset, new System.Web.Razor.Text.SeekableTextReader ((sender as MonoDevelop.Ide.Editor.ITextDocument).Text));
+        if (change.ChangeDelta > 0) {
+          lastChange.Length += change.InsertionLength;
+        } else {
+          lastChange.Length -= change.RemovalLength;
+        }
+      }
+    }
+  }
 }
 

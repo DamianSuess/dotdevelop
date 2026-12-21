@@ -34,76 +34,76 @@ using Microsoft.VisualStudio.Text.Editor;
 
 namespace Mono.TextEditor
 {
-	partial class MonoTextEditor : IViewScroller
-	{
-		void IViewScroller.EnsureSpanVisible(SnapshotSpan span)
-		{
-			((IViewScroller)this).EnsureSpanVisible (new VirtualSnapshotSpan (span), EnsureSpanVisibleOptions.None);
-		}
+  partial class MonoTextEditor : IViewScroller
+  {
+    void IViewScroller.EnsureSpanVisible(SnapshotSpan span)
+    {
+      ((IViewScroller)this).EnsureSpanVisible (new VirtualSnapshotSpan (span), EnsureSpanVisibleOptions.None);
+    }
 
-		void IViewScroller.EnsureSpanVisible(SnapshotSpan span, EnsureSpanVisibleOptions options)
-		{
-			((IViewScroller)this).EnsureSpanVisible (new VirtualSnapshotSpan (span), options);
-		}
+    void IViewScroller.EnsureSpanVisible(SnapshotSpan span, EnsureSpanVisibleOptions options)
+    {
+      ((IViewScroller)this).EnsureSpanVisible (new VirtualSnapshotSpan (span), options);
+    }
 
-		void IViewScroller.EnsureSpanVisible (VirtualSnapshotSpan span, EnsureSpanVisibleOptions options)
-		{
-			// If the textview is closed, this should be a no-op
-			if (!IsClosed) {
-				if ((options & ~(EnsureSpanVisibleOptions.ShowStart | EnsureSpanVisibleOptions.MinimumScroll | EnsureSpanVisibleOptions.AlwaysCenter)) != 0x00)
-					throw new ArgumentOutOfRangeException ("options");
+    void IViewScroller.EnsureSpanVisible (VirtualSnapshotSpan span, EnsureSpanVisibleOptions options)
+    {
+      // If the textview is closed, this should be a no-op
+      if (!IsClosed) {
+        if ((options & ~(EnsureSpanVisibleOptions.ShowStart | EnsureSpanVisibleOptions.MinimumScroll | EnsureSpanVisibleOptions.AlwaysCenter)) != 0x00)
+          throw new ArgumentOutOfRangeException ("options");
 
-				//It is possible that this call is a result of an action that was defered until the view was loaded (& if so, it is possible that the
-				//snapshot changed inbetween).
-				span = span.TranslateTo (TextSnapshot);
+        //It is possible that this call is a result of an action that was defered until the view was loaded (& if so, it is possible that the
+        //snapshot changed inbetween).
+        span = span.TranslateTo (TextSnapshot);
 
-				// TODO: handle the various options for scrolling
-				ScrollTo (span.Start.Position);
-			}
-		}
+        // TODO: handle the various options for scrolling
+        ScrollTo (span.Start.Position);
+      }
+    }
 
-		void IViewScroller.ScrollViewportHorizontallyByPixels (double distanceToScroll)
-		{
-			HAdjustment.Value += distanceToScroll;
-		}
+    void IViewScroller.ScrollViewportHorizontallyByPixels (double distanceToScroll)
+    {
+      HAdjustment.Value += distanceToScroll;
+    }
 
-		void IViewScroller.ScrollViewportVerticallyByLine (ScrollDirection direction)
-		{
-			((IViewScroller)this).ScrollViewportVerticallyByLines (direction, 1);
-		}
+    void IViewScroller.ScrollViewportVerticallyByLine (ScrollDirection direction)
+    {
+      ((IViewScroller)this).ScrollViewportVerticallyByLines (direction, 1);
+    }
 
-		void IViewScroller.ScrollViewportVerticallyByLines (ScrollDirection direction, int count)
-		{
-			switch (direction) {
-			case ScrollDirection.Up:
-				VAdjustment.Value -= LineHeight * count;
-				break;
-			case ScrollDirection.Down:
-				VAdjustment.Value += LineHeight * count;
-				break;
-			}
-		}
+    void IViewScroller.ScrollViewportVerticallyByLines (ScrollDirection direction, int count)
+    {
+      switch (direction) {
+      case ScrollDirection.Up:
+        VAdjustment.Value -= LineHeight * count;
+        break;
+      case ScrollDirection.Down:
+        VAdjustment.Value += LineHeight * count;
+        break;
+      }
+    }
 
-		bool IViewScroller.ScrollViewportVerticallyByPage (ScrollDirection direction)
-		{
-			switch (direction) {
-			case ScrollDirection.Up:
-				if (VAdjustment.Value == 0)
-					return false;
-				VAdjustment.Value -= VAdjustment.PageSize;
-				return true;
-			case ScrollDirection.Down:
-				if (VAdjustment.Value + VAdjustment.PageSize > VAdjustment.Upper)
-					return false;
-				VAdjustment.Value += VAdjustment.PageSize;
-				return true;
-			}
-			return false;
-		}
+    bool IViewScroller.ScrollViewportVerticallyByPage (ScrollDirection direction)
+    {
+      switch (direction) {
+      case ScrollDirection.Up:
+        if (VAdjustment.Value == 0)
+          return false;
+        VAdjustment.Value -= VAdjustment.PageSize;
+        return true;
+      case ScrollDirection.Down:
+        if (VAdjustment.Value + VAdjustment.PageSize > VAdjustment.Upper)
+          return false;
+        VAdjustment.Value += VAdjustment.PageSize;
+        return true;
+      }
+      return false;
+    }
 
-		void IViewScroller.ScrollViewportVerticallyByPixels(double distanceToScroll)
-		{
-			VAdjustment.Value += distanceToScroll;
-		}
-	}
+    void IViewScroller.ScrollViewportVerticallyByPixels(double distanceToScroll)
+    {
+      VAdjustment.Value += distanceToScroll;
+    }
+  }
 }

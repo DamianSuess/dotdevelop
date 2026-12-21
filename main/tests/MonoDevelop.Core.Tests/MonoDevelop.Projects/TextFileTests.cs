@@ -31,47 +31,47 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Projects
 {
-	public class TextFileTests
-	{
-		[Test]
-		public void TestRead ()
-		{
-			var cwd = new FileInfo (Assembly.GetExecutingAssembly ().Location).DirectoryName;
-			string tempFilename = Path.Combine (cwd, Path.GetRandomFileName());
+  public class TextFileTests
+  {
+    [Test]
+    public void TestRead ()
+    {
+      var cwd = new FileInfo (Assembly.GetExecutingAssembly ().Location).DirectoryName;
+      string tempFilename = Path.Combine (cwd, Path.GetRandomFileName());
 
-			string testText = "hello world!";
-			File.WriteAllText (tempFilename, testText);
+      string testText = "hello world!";
+      File.WriteAllText (tempFilename, testText);
 
-			var filePath = new MonoDevelop.Core.FilePath (tempFilename);
-			var tf = new Text.TextFile ();
-			tf.Read (filePath, "UTF8");
+      var filePath = new MonoDevelop.Core.FilePath (tempFilename);
+      var tf = new Text.TextFile ();
+      tf.Read (filePath, "UTF8");
 
-			try {
-				Assert.AreEqual (tf.Text, testText);
-			} finally {
-				File.Delete (tempFilename);
-			}
-		}
+      try {
+        Assert.AreEqual (tf.Text, testText);
+      } finally {
+        File.Delete (tempFilename);
+      }
+    }
 
-		[Test]
-		public void TestWrite ()
-		{
-			var cwd = new FileInfo (Assembly.GetExecutingAssembly ().Location).DirectoryName;
-			string tempFilename = Path.Combine (cwd, Path.GetRandomFileName());
+    [Test]
+    public void TestWrite ()
+    {
+      var cwd = new FileInfo (Assembly.GetExecutingAssembly ().Location).DirectoryName;
+      string tempFilename = Path.Combine (cwd, Path.GetRandomFileName());
 
-			string testText = "hello world!";
+      string testText = "hello world!";
 
-			var filePath = new MonoDevelop.Core.FilePath (tempFilename);
-			Text.TextFile.WriteFile (filePath, testText, "UTF8");
+      var filePath = new MonoDevelop.Core.FilePath (tempFilename);
+      Text.TextFile.WriteFile (filePath, testText, "UTF8");
 
-			string fileContents = File.ReadAllText (tempFilename);
+      string fileContents = File.ReadAllText (tempFilename);
 
-			try {
-				Assert.AreEqual (fileContents, testText);
-			} finally {
-				File.Delete (tempFilename);
-			}
-		}
-	}
+      try {
+        Assert.AreEqual (fileContents, testText);
+      } finally {
+        File.Delete (tempFilename);
+      }
+    }
+  }
 }
 

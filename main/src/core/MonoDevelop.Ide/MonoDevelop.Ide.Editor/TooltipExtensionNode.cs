@@ -28,11 +28,11 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Editor
 {
-	sealed class TooltipExtensionNode : TypeExtensionNode
-	{
-		[NodeAttribute ("mimeType", false, "The mimetype that this tooltip provider can handle.")]
-		public string MimeType { get; private set; }
+  sealed class TooltipExtensionNode : TypeExtensionNode
+  {
+    [NodeAttribute ("mimeType", false, "The mimetype that this tooltip provider can handle.")]
+    public string MimeType { get; private set; }
 
-		internal bool IsValidFor (string mimeType) => string.IsNullOrEmpty (MimeType) || MimeType == mimeType;
-	}
+    internal bool IsValidFor (string mimeType) => string.IsNullOrEmpty (MimeType) || MimeType == mimeType;
+  }
 }

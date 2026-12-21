@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertEqualityOperatorToEqualsActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestEquality ()
-		{
-			Test<ConvertEqualityOperatorToEqualsAction> (@"class FooBar
+  [TestFixture]
+  public class ConvertEqualityOperatorToEqualsActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestEquality ()
+    {
+      Test<ConvertEqualityOperatorToEqualsAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -49,12 +49,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInEquality ()
-		{
-			Test<ConvertEqualityOperatorToEqualsAction> (@"class FooBar
+    [Test]
+    public void TestInEquality ()
+    {
+      Test<ConvertEqualityOperatorToEqualsAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -69,12 +69,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEqualsFallback ()
-		{
-			Test<ConvertEqualityOperatorToEqualsAction> (@"class FooBar
+    [Test]
+    public void TestEqualsFallback ()
+    {
+      Test<ConvertEqualityOperatorToEqualsAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -97,7 +97,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		return false;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

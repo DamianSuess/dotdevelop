@@ -28,26 +28,26 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class NextSiblingsOperation : Operation
-	{
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			List<AppResult> newResultSet = new List<AppResult> ();
+  public class NextSiblingsOperation : Operation
+  {
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      List<AppResult> newResultSet = new List<AppResult> ();
 
-			foreach (var result in resultSet) {
-				List<AppResult> newResults = result.NextSiblings ();
-				if (newResults != null) {
-					newResultSet.AddRange (newResults);
-				}
-			}
+      foreach (var result in resultSet) {
+        List<AppResult> newResults = result.NextSiblings ();
+        if (newResults != null) {
+          newResultSet.AddRange (newResults);
+        }
+      }
 
-			return newResultSet;
-		}
+      return newResultSet;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("NextSiblings ()");
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("NextSiblings ()");
+    }
+  }
 }
 

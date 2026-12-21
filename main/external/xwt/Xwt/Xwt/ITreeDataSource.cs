@@ -31,74 +31,74 @@ using System.Collections.Generic;
 
 namespace Xwt
 {
-	public interface ITreeDataSource
-	{
-		TreePosition GetParent (TreePosition pos);
-		TreePosition GetChild (TreePosition pos, int index);
-		int GetChildrenCount (TreePosition pos);
-		object GetValue (TreePosition pos, int column);
-		void SetValue (TreePosition pos, int column, object value);
-		Type[] ColumnTypes { get; }
-		
-		event EventHandler<TreeNodeEventArgs> NodeInserted;
-		event EventHandler<TreeNodeChildEventArgs> NodeDeleted;
-		event EventHandler<TreeNodeEventArgs> NodeChanged;
-		event EventHandler<TreeNodeOrderEventArgs> NodesReordered;
-		event EventHandler Cleared;
-	}
-	
-	public class TreeNodeEventArgs: EventArgs
-	{
-		public TreeNodeEventArgs (TreePosition node): this (node, -1)
-		{
-		}
+  public interface ITreeDataSource
+  {
+    TreePosition GetParent (TreePosition pos);
+    TreePosition GetChild (TreePosition pos, int index);
+    int GetChildrenCount (TreePosition pos);
+    object GetValue (TreePosition pos, int column);
+    void SetValue (TreePosition pos, int column, object value);
+    Type[] ColumnTypes { get; }
+    
+    event EventHandler<TreeNodeEventArgs> NodeInserted;
+    event EventHandler<TreeNodeChildEventArgs> NodeDeleted;
+    event EventHandler<TreeNodeEventArgs> NodeChanged;
+    event EventHandler<TreeNodeOrderEventArgs> NodesReordered;
+    event EventHandler Cleared;
+  }
+  
+  public class TreeNodeEventArgs: EventArgs
+  {
+    public TreeNodeEventArgs (TreePosition node): this (node, -1)
+    {
+    }
 
-		public TreeNodeEventArgs (TreePosition node, int childIndex)
-		{
-			Node = node;
-			ChildIndex = childIndex;
-		}
-		
-		public TreePosition Node {
-			get;
-			private set;
-		}
+    public TreeNodeEventArgs (TreePosition node, int childIndex)
+    {
+      Node = node;
+      ChildIndex = childIndex;
+    }
+    
+    public TreePosition Node {
+      get;
+      private set;
+    }
 
-		public int ChildIndex {
-			get;
-			private set;
-		}
-	}
-	
-	public class TreeNodeChildEventArgs: TreeNodeEventArgs
-	{
-		[Obsolete ("Use the constructor that takes the child object")]
-		public TreeNodeChildEventArgs (TreePosition parent, int childIndex): base (parent, childIndex)
-		{
-		}
+    public int ChildIndex {
+      get;
+      private set;
+    }
+  }
+  
+  public class TreeNodeChildEventArgs: TreeNodeEventArgs
+  {
+    [Obsolete ("Use the constructor that takes the child object")]
+    public TreeNodeChildEventArgs (TreePosition parent, int childIndex): base (parent, childIndex)
+    {
+    }
 
 #pragma warning disable CS0618 // Type or member is obsolete
-		public TreeNodeChildEventArgs (TreePosition parent, int childIndex, TreePosition child): this (parent, childIndex)
+    public TreeNodeChildEventArgs (TreePosition parent, int childIndex, TreePosition child): this (parent, childIndex)
 #pragma warning restore CS0618 // Type or member is obsolete
-		{
-			Child = child;
-		}
-		
-		public TreePosition Child {
-			get;
-			private set;
-		}
-	}
-	
-	public class TreeNodeOrderEventArgs: TreeNodeEventArgs
-	{
-		public TreeNodeOrderEventArgs (TreePosition parentNode, int[] childrenOrder): base (parentNode, -1)
-		{
-			ChildrenOrder = childrenOrder;
-		}
-		
-		public int[] ChildrenOrder {
-			get;
-			private set;
-		}
-	}}
+    {
+      Child = child;
+    }
+    
+    public TreePosition Child {
+      get;
+      private set;
+    }
+  }
+  
+  public class TreeNodeOrderEventArgs: TreeNodeEventArgs
+  {
+    public TreeNodeOrderEventArgs (TreePosition parentNode, int[] childrenOrder): base (parentNode, -1)
+    {
+      ChildrenOrder = childrenOrder;
+    }
+    
+    public int[] ChildrenOrder {
+      get;
+      private set;
+    }
+  }}

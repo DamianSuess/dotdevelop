@@ -30,27 +30,27 @@ using System.Collections.Generic;
 
 namespace UserInterfaceTests
 {
-	public class LogMessageValidator
-	{
-		static List<string> invalidLogStrings = new List<string> {
-			"Gtk-Critical: void gtk_container_remove(GtkContainer , GtkWidget )"
-		};
+  public class LogMessageValidator
+  {
+    static List<string> invalidLogStrings = new List<string> {
+      "Gtk-Critical: void gtk_container_remove(GtkContainer , GtkWidget )"
+    };
 
-		public static void Validate (string fileName)
-		{
-			string readIdeLog = string.Empty;
-			using (FileStream fileStream = new FileStream (fileName, FileMode.Open, 
-				                               FileAccess.Read, FileShare.ReadWrite)) {
-				using (StreamReader streamReader = new StreamReader (fileStream)) {
-					readIdeLog = streamReader.ReadToEnd ();
-				}
-			}
+    public static void Validate (string fileName)
+    {
+      string readIdeLog = string.Empty;
+      using (FileStream fileStream = new FileStream (fileName, FileMode.Open, 
+                                       FileAccess.Read, FileShare.ReadWrite)) {
+        using (StreamReader streamReader = new StreamReader (fileStream)) {
+          readIdeLog = streamReader.ReadToEnd ();
+        }
+      }
 
-			foreach (var error in invalidLogStrings) {
-				Assert.IsFalse (readIdeLog.Contains (error),
-					string.Format ("GTK Error detected in Ide.log file:\n\t{0}",error));
-			}
-		}
-	}
+      foreach (var error in invalidLogStrings) {
+        Assert.IsFalse (readIdeLog.Contains (error),
+          string.Format ("GTK Error detected in Ide.log file:\n\t{0}",error));
+      }
+    }
+  }
 }
 

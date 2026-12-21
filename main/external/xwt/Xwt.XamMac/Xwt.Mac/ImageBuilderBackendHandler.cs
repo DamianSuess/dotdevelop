@@ -31,70 +31,70 @@ using Xwt.Drawing;
 
 namespace Xwt.Mac
 {
-	public class MacImageBuilderBackendHandler: ImageBuilderBackendHandler
-	{
-		public MacImageBuilderBackendHandler ()
-		{
-		}
+  public class MacImageBuilderBackendHandler: ImageBuilderBackendHandler
+  {
+    public MacImageBuilderBackendHandler ()
+    {
+    }
 
-		public override bool DisposeHandleOnUiThread => true;
+    public override bool DisposeHandleOnUiThread => true;
 
-		#region IImageBuilderBackendHandler implementation
-		public override object CreateImageBuilder (int width, int height, ImageFormat format)
-		{
-			var flags = CGBitmapFlags.ByteOrderDefault;
-			int bytesPerRow;
-			switch (format) {
+    #region IImageBuilderBackendHandler implementation
+    public override object CreateImageBuilder (int width, int height, ImageFormat format)
+    {
+      var flags = CGBitmapFlags.ByteOrderDefault;
+      int bytesPerRow;
+      switch (format) {
 
-			case ImageFormat.ARGB32:
-				bytesPerRow = width * 4;
-				flags |= CGBitmapFlags.PremultipliedFirst;
-				break;
+      case ImageFormat.ARGB32:
+        bytesPerRow = width * 4;
+        flags |= CGBitmapFlags.PremultipliedFirst;
+        break;
 
-			case ImageFormat.RGB24:
-				bytesPerRow = width * 3;
-				flags |= CGBitmapFlags.None;
-				break;
+      case ImageFormat.RGB24:
+        bytesPerRow = width * 3;
+        flags |= CGBitmapFlags.None;
+        break;
 
-			default:
-				throw new NotImplementedException ("ImageFormat: " + format.ToString ());
-			}
+      default:
+        throw new NotImplementedException ("ImageFormat: " + format.ToString ());
+      }
 
-			var bmp = new CGBitmapContext (IntPtr.Zero, width, height, 8, bytesPerRow, Util.DeviceRGBColorSpace, flags);
-			bmp.TranslateCTM (0, height);
-			bmp.ScaleCTM (1, -1);
-			return new CGContextBackend {
-				Context = bmp,
-				Size = new CGSize (width, height),
-				InverseViewTransform = bmp.GetCTM ().Invert ()
-			};
-		}
+      var bmp = new CGBitmapContext (IntPtr.Zero, width, height, 8, bytesPerRow, Util.DeviceRGBColorSpace, flags);
+      bmp.TranslateCTM (0, height);
+      bmp.ScaleCTM (1, -1);
+      return new CGContextBackend {
+        Context = bmp,
+        Size = new CGSize (width, height),
+        InverseViewTransform = bmp.GetCTM ().Invert ()
+      };
+    }
 
-		public override object CreateContext (object backend)
-		{
-			return backend;
-		}
+    public override object CreateContext (object backend)
+    {
+      return backend;
+    }
 
-		public override object CreateImage (object backend)
-		{
-			var gc = (CGContextBackend)backend;
-			using (var img = new NSImage(((CGBitmapContext)gc.Context).ToImage(), gc.Size))
-			using (var imageData = img.AsTiff())
-			{
-				var imageRep = (NSBitmapImageRep)NSBitmapImageRep.ImageRepFromData(imageData);
-				var im = new NSImage();
-				im.AddRepresentation(imageRep);
-				return im;
-			}
-		}
+    public override object CreateImage (object backend)
+    {
+      var gc = (CGContextBackend)backend;
+      using (var img = new NSImage(((CGBitmapContext)gc.Context).ToImage(), gc.Size))
+      using (var imageData = img.AsTiff())
+      {
+        var imageRep = (NSBitmapImageRep)NSBitmapImageRep.ImageRepFromData(imageData);
+        var im = new NSImage();
+        im.AddRepresentation(imageRep);
+        return im;
+      }
+    }
 
-		public override void Dispose (object backend)
-		{
-			((CGContextBackend)backend).Context.Dispose ();
-		}
-		#endregion
+    public override void Dispose (object backend)
+    {
+      ((CGContextBackend)backend).Context.Dispose ();
+    }
+    #endregion
 
 
-	}
+  }
 }
 

@@ -30,63 +30,63 @@ using System.Linq;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildImportGroup: MSBuildElement
-	{
-		internal override void ReadChildElement (MSBuildXmlReader reader)
-		{
-			if (reader.LocalName == "Import") {
-				var item = new MSBuildImport ();
-				item.ParentNode = this;
-				item.Read (reader);
-				ChildNodes = ChildNodes.Add (item);
-			} else
-				base.ReadChildElement (reader);
-		}
+  public class MSBuildImportGroup: MSBuildElement
+  {
+    internal override void ReadChildElement (MSBuildXmlReader reader)
+    {
+      if (reader.LocalName == "Import") {
+        var item = new MSBuildImport ();
+        item.ParentNode = this;
+        item.Read (reader);
+        ChildNodes = ChildNodes.Add (item);
+      } else
+        base.ReadChildElement (reader);
+    }
 
-		internal override string GetElementName ()
-		{
-			return "ImportGroup";
-		}
+    internal override string GetElementName ()
+    {
+      return "ImportGroup";
+    }
 
-		public bool IsImported {
-			get;
-			set;
-		}
+    public bool IsImported {
+      get;
+      set;
+    }
 
-		public MSBuildImport AddNewImport (string name, string condition = null, MSBuildImport beforeImport = null)
-		{
-			AssertCanModify ();
-			var import = new MSBuildImport ();
-			import.Project = name;
-			import.Condition = condition;
+    public MSBuildImport AddNewImport (string name, string condition = null, MSBuildImport beforeImport = null)
+    {
+      AssertCanModify ();
+      var import = new MSBuildImport ();
+      import.Project = name;
+      import.Condition = condition;
 
-			int insertIndex = -1;
-			if (beforeImport != null)
-				insertIndex = ChildNodes.IndexOf (beforeImport);
+      int insertIndex = -1;
+      if (beforeImport != null)
+        insertIndex = ChildNodes.IndexOf (beforeImport);
 
-			if (insertIndex != -1)
-				ChildNodes = ChildNodes.Insert (insertIndex, import);
-			else
-				ChildNodes = ChildNodes.Add (import);
+      if (insertIndex != -1)
+        ChildNodes = ChildNodes.Insert (insertIndex, import);
+      else
+        ChildNodes = ChildNodes.Add (import);
 
-			import.ResetIndent (false);
-			NotifyChanged ();
-			return import;
-		}
+      import.ResetIndent (false);
+      NotifyChanged ();
+      return import;
+    }
 
-		public void RemoveImport (MSBuildImport import)
-		{
-			AssertCanModify ();
-			if (import.ParentObject == this) {
-				import.RemoveIndent ();
-				ChildNodes = ChildNodes.Remove (import);
-				NotifyChanged ();
-			}
-		}
+    public void RemoveImport (MSBuildImport import)
+    {
+      AssertCanModify ();
+      if (import.ParentObject == this) {
+        import.RemoveIndent ();
+        ChildNodes = ChildNodes.Remove (import);
+        NotifyChanged ();
+      }
+    }
 
-		public IEnumerable<MSBuildImport> Imports {
-			get { return ChildNodes.OfType<MSBuildImport> (); }
-		}
-	}
+    public IEnumerable<MSBuildImport> Imports {
+      get { return ChildNodes.OfType<MSBuildImport> (); }
+    }
+  }
 }
 

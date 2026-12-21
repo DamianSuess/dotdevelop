@@ -39,45 +39,45 @@ using MonoDevelop.GtkCore.GuiBuilder;
 
 namespace MonoDevelop.GtkCore.NodeBuilders
 {
-	public class ProjectNodeBuilder: NodeBuilderExtension
-	{
-		static ProjectNodeBuilder instance;
+  public class ProjectNodeBuilder: NodeBuilderExtension
+  {
+    static ProjectNodeBuilder instance;
 
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(DotNetProject).IsAssignableFrom (dataType);
-		}
-		
-		protected override void Initialize ()
-		{
-			base.Initialize ();
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(DotNetProject).IsAssignableFrom (dataType);
+    }
+    
+    protected override void Initialize ()
+    {
+      base.Initialize ();
 
-			lock (typeof (ProjectNodeBuilder))
-				instance = this;
-		}
-		
-		public override void Dispose ()
-		{
-			lock (typeof (ProjectNodeBuilder))
-				instance = null;
+      lock (typeof (ProjectNodeBuilder))
+        instance = this;
+    }
+    
+    public override void Dispose ()
+    {
+      lock (typeof (ProjectNodeBuilder))
+        instance = null;
 
-			base.Dispose ();
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			if (GtkDesignInfo.HasDesignedObjects ((Project)dataObject))
-				builder.AddChild (new WindowsFolder ((Project)dataObject));
-		}
-		
-		public static void OnSupportChanged (Project p)
-		{
-			if (instance == null)
-				return;
+      base.Dispose ();
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      if (GtkDesignInfo.HasDesignedObjects ((Project)dataObject))
+        builder.AddChild (new WindowsFolder ((Project)dataObject));
+    }
+    
+    public static void OnSupportChanged (Project p)
+    {
+      if (instance == null)
+        return;
 
-			ITreeBuilder tb = instance.Context.GetTreeBuilder (p);
-			if (tb != null)
-				tb.UpdateAll ();
-		}
-	}
+      ITreeBuilder tb = instance.Context.GetTreeBuilder (p);
+      if (tb != null)
+        tb.UpdateAll ();
+    }
+  }
 }

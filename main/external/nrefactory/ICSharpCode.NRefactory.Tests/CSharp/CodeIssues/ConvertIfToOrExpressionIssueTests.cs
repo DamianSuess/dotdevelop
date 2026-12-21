@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertIfToOrExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestVariableDeclarationCase ()
-		{
-			Test<ConvertIfToOrExpressionIssue>(@"class Foo
+  [TestFixture]
+  public class ConvertIfToOrExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestVariableDeclarationCase ()
+    {
+      Test<ConvertIfToOrExpressionIssue>(@"class Foo
 {
 	int Bar(int o)
 	{
@@ -51,12 +51,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		bool b = o > 10 || o < 10;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCommonCase ()
-		{
-			Test<ConvertIfToOrExpressionIssue>(@"class Foo
+    [Test]
+    public void TestCommonCase ()
+    {
+      Test<ConvertIfToOrExpressionIssue>(@"class Foo
 {
 	int Bar(int o)
 	{
@@ -74,13 +74,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		b |= o < 10;
 	}
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestConversionBug ()
-		{
-			Test<ConvertIfToOrExpressionIssue>(@"class Foo
+    
+    [Test]
+    public void TestConversionBug ()
+    {
+      Test<ConvertIfToOrExpressionIssue>(@"class Foo
 {
 	public override void VisitComposedType (ComposedType composedType)
 	{
@@ -94,12 +94,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		unsafeStateStack.Peek ().UseUnsafeConstructs |= composedType.PointerRank > 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertIfToOrExpressionIssue>(@"class Foo
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertIfToOrExpressionIssue>(@"class Foo
 {
 	int Bar(int o)
 	{
@@ -109,12 +109,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			b = true;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullCheckBug ()
-		{
-			TestWrongContext<ConvertIfToOrExpressionIssue>(@"class Foo
+    [Test]
+    public void TestNullCheckBug ()
+    {
+      TestWrongContext<ConvertIfToOrExpressionIssue>(@"class Foo
 {
 	public bool Enabled { get; set; }
 
@@ -124,10 +124,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			fileChangeWatcher.Enabled = true;
 	}
 }");
-		}
+    }
 
 
 
-	}
+  }
 }
 

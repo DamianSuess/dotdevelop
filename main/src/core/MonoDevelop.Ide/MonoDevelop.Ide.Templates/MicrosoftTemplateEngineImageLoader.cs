@@ -38,52 +38,52 @@ using Microsoft.TemplateEngine.Edge.Settings;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class MicrosoftTemplateEngineImageLoader : IImageLoader
-	{
-		static char[] DirectorySeparators = new [] { Path.DirectorySeparatorChar };
-		readonly SettingsLoader settings;
-		readonly ITemplateInfo template;
+  class MicrosoftTemplateEngineImageLoader : IImageLoader
+  {
+    static char[] DirectorySeparators = new [] { Path.DirectorySeparatorChar };
+    readonly SettingsLoader settings;
+    readonly ITemplateInfo template;
 
-		public MicrosoftTemplateEngineImageLoader (SettingsLoader settingsLoader, ITemplateInfo templateInfo)
-		{
-			settings = settingsLoader;
-			template = templateInfo;
-		}
+    public MicrosoftTemplateEngineImageLoader (SettingsLoader settingsLoader, ITemplateInfo templateInfo)
+    {
+      settings = settingsLoader;
+      template = templateInfo;
+    }
 
-		public IEnumerable<string> GetAlternativeFiles (string fileName, string baseName, string ext)
-		{
-			IMountPoint mountPoint;
-			IDirectory dir;
+    public IEnumerable<string> GetAlternativeFiles (string fileName, string baseName, string ext)
+    {
+      IMountPoint mountPoint;
+      IDirectory dir;
 
-			if (!settings.TryGetMountPointFromId (template.ConfigMountPointId, out mountPoint))
-				yield break;
+      if (!settings.TryGetMountPointFromId (template.ConfigMountPointId, out mountPoint))
+        yield break;
 
-			dir = mountPoint.Root;
+      dir = mountPoint.Root;
 
-			var path = baseName.Split (DirectorySeparators, StringSplitOptions.RemoveEmptyEntries);
-			for (int i = 0; i < path.Length - 1; i++) {
-				dir = dir.EnumerateDirectories (path[i], SearchOption.TopDirectoryOnly).FirstOrDefault ();
+      var path = baseName.Split (DirectorySeparators, StringSplitOptions.RemoveEmptyEntries);
+      for (int i = 0; i < path.Length - 1; i++) {
+        dir = dir.EnumerateDirectories (path[i], SearchOption.TopDirectoryOnly).FirstOrDefault ();
 
-				if (dir == null)
-					yield break;
-			}
+        if (dir == null)
+          yield break;
+      }
 
-			var pattern = string.Format ("{0}*{1}", path[path.Length - 1], ext);
-			foreach (var entry in dir.EnumerateFiles (pattern, SearchOption.TopDirectoryOnly))
-				yield return entry.FullPath;
+      var pattern = string.Format ("{0}*{1}", path[path.Length - 1], ext);
+      foreach (var entry in dir.EnumerateFiles (pattern, SearchOption.TopDirectoryOnly))
+        yield return entry.FullPath;
 
-			yield break;
-		}
+      yield break;
+    }
 
-		public Stream LoadImage (string fileName)
-		{
-			IMountPoint mountPoint;
-			IFile file;
+    public Stream LoadImage (string fileName)
+    {
+      IMountPoint mountPoint;
+      IFile file;
 
-			if (!settings.TryGetFileFromIdAndPath (template.ConfigMountPointId, fileName, out file, out mountPoint))
-				return null;
+      if (!settings.TryGetFileFromIdAndPath (template.ConfigMountPointId, fileName, out file, out mountPoint))
+        return null;
 
-			return file.OpenRead ();
-		}
-	}
+      return file.OpenRead ();
+    }
+  }
 }

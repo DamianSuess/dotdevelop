@@ -30,67 +30,67 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	class AggregatePackageSourceErrorMessage
-	{
-		int totalPackageSources;
-		int failedPackageSourcesCount;
-		StringBuilder errorBuilder = new StringBuilder ();
+  class AggregatePackageSourceErrorMessage
+  {
+    int totalPackageSources;
+    int failedPackageSourcesCount;
+    StringBuilder errorBuilder = new StringBuilder ();
 
-		public AggregatePackageSourceErrorMessage (int totalPackageSources)
-		{
-			this.totalPackageSources = totalPackageSources;
-			ErrorMessage = String.Empty;
-		}
+    public AggregatePackageSourceErrorMessage (int totalPackageSources)
+    {
+      this.totalPackageSources = totalPackageSources;
+      ErrorMessage = String.Empty;
+    }
 
-		public string ErrorMessage { get; private set; }
+    public string ErrorMessage { get; private set; }
 
-		public void AddError (string message)
-		{
-			failedPackageSourcesCount++;
+    public void AddError (string message)
+    {
+      failedPackageSourcesCount++;
 
-			AppendErrorMessage (message);
+      AppendErrorMessage (message);
 
-			if (!MultiplePackageSources) {
-				ErrorMessage = errorBuilder.ToString ();
-			} else if (AllFailed) {
-				ErrorMessage = GetAllPackageSourcesCouldNotBeReachedErrorMessage ();
-			} else {
-				ErrorMessage = GetSomePackageSourcesCouldNotBeReachedErrorMessage ();
-			}
-		}
+      if (!MultiplePackageSources) {
+        ErrorMessage = errorBuilder.ToString ();
+      } else if (AllFailed) {
+        ErrorMessage = GetAllPackageSourcesCouldNotBeReachedErrorMessage ();
+      } else {
+        ErrorMessage = GetSomePackageSourcesCouldNotBeReachedErrorMessage ();
+      }
+    }
 
-		bool MultiplePackageSources {
-			get { return totalPackageSources > 1; }
-		}
+    bool MultiplePackageSources {
+      get { return totalPackageSources > 1; }
+    }
 
-		bool AllFailed {
-			get { return failedPackageSourcesCount >= totalPackageSources; }
-		}
+    bool AllFailed {
+      get { return failedPackageSourcesCount >= totalPackageSources; }
+    }
 
-		void AppendErrorMessage (string message)
-		{
-			if (errorBuilder.Length == 0) {
-				errorBuilder.Append (message);
-			} else {
-				errorBuilder.AppendLine ();
-				errorBuilder.AppendLine ();
-				errorBuilder.Append (message);
-			}
-		}
+    void AppendErrorMessage (string message)
+    {
+      if (errorBuilder.Length == 0) {
+        errorBuilder.Append (message);
+      } else {
+        errorBuilder.AppendLine ();
+        errorBuilder.AppendLine ();
+        errorBuilder.Append (message);
+      }
+    }
 
-		string GetAllPackageSourcesCouldNotBeReachedErrorMessage ()
-		{
-			return GettextCatalog.GetString ("All package sources could not be reached.") +
-				Environment.NewLine +
-				errorBuilder.ToString ();
-		}
+    string GetAllPackageSourcesCouldNotBeReachedErrorMessage ()
+    {
+      return GettextCatalog.GetString ("All package sources could not be reached.") +
+        Environment.NewLine +
+        errorBuilder.ToString ();
+    }
 
-		string GetSomePackageSourcesCouldNotBeReachedErrorMessage ()
-		{
-			return GettextCatalog.GetString ("Some package sources could not be reached.") +
-				Environment.NewLine +
-				errorBuilder.ToString ();
-		}
-	}
+    string GetSomePackageSourcesCouldNotBeReachedErrorMessage ()
+    {
+      return GettextCatalog.GetString ("Some package sources could not be reached.") +
+        Environment.NewLine +
+        errorBuilder.ToString ();
+    }
+  }
 }
 

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ParameterOnlyAssignedIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestUnusedValue ()
-		{
-			var input = @"
+  [TestFixture]
+  public class ParameterOnlyAssignedIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestUnusedValue ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod(int i)
@@ -43,13 +43,13 @@ class TestClass
 		i = 1;
 	}
 }";
-			Test<ParameterOnlyAssignedIssue> (input, 1);
-		}
+      Test<ParameterOnlyAssignedIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestUsedValue ()
-		{
-			var input = @"
+    [Test]
+    public void TestUsedValue ()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod(int i)
@@ -58,13 +58,13 @@ class TestClass
 		return i;
 	}
 }";
-			Test<ParameterOnlyAssignedIssue> (input, 0);
-		}
+      Test<ParameterOnlyAssignedIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestOutParametr ()
-		{
-			var input = @"
+    [Test]
+    public void TestOutParametr ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod(out int i)
@@ -72,13 +72,13 @@ class TestClass
 		i = 1;
 	}
 }";
-			Test<ParameterOnlyAssignedIssue> (input, 0);
-		}
+      Test<ParameterOnlyAssignedIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestRefParametr ()
-		{
-			var input = @"
+    [Test]
+    public void TestRefParametr ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod(ref int i)
@@ -86,7 +86,7 @@ class TestClass
 		i = 1;
 	}
 }";
-			Test<ParameterOnlyAssignedIssue> (input, 0);
-		}
-	}
+      Test<ParameterOnlyAssignedIssue> (input, 0);
+    }
+  }
 }

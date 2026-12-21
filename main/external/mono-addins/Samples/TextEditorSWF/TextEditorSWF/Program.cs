@@ -9,25 +9,25 @@ using Mono.Addins;
 
 namespace TextEditorSWF
 {
-	public static class Program
-	{
-		[STAThread]
-		static void Main ()
-		{
-			// Initialize the add-in engine
-			AddinManager.Initialize (".");
-			AddinManager.Registry.Update ();
+  public static class Program
+  {
+    [STAThread]
+    static void Main ()
+    {
+      // Initialize the add-in engine
+      AddinManager.Initialize (".");
+      AddinManager.Registry.Update ();
 
-			Application.EnableVisualStyles ();
-			Application.SetCompatibleTextRenderingDefault (false);
-			MainWindow = new TextEditor ();
-			MainWindow.Initialize ();
-			Application.Run (MainWindow);
-		}
+      Application.EnableVisualStyles ();
+      Application.SetCompatibleTextRenderingDefault (false);
+      MainWindow = new TextEditor ();
+      MainWindow.Initialize ();
+      Application.Run (MainWindow);
+    }
 
-		/// <summary>
-		/// The main window of the text editor
-		/// </summary>
-		public static TextEditor MainWindow { get; private set; }
-	}
+    /// <summary>
+    /// The main window of the text editor
+    /// </summary>
+    public static TextEditor MainWindow { get; private set; }
+  }
 }

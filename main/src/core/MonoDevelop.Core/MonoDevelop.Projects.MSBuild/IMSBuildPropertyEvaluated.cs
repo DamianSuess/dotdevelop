@@ -30,27 +30,27 @@ using MonoDevelop.Core;
 namespace MonoDevelop.Projects.MSBuild
 {
 
-	public interface IMSBuildPropertyEvaluated
-	{
-		bool IsImported { get; }
+  public interface IMSBuildPropertyEvaluated
+  {
+    bool IsImported { get; }
 
-		string Name { get; }
+    string Name { get; }
 
-		MSBuildProject ParentProject { get; }
+    MSBuildProject ParentProject { get; }
 
-		string Value { get; }
+    string Value { get; }
 
-		string UnevaluatedValue { get; }
+    string UnevaluatedValue { get; }
 
-		T GetValue<T> ();
+    T GetValue<T> ();
 
-		object GetValue (Type t);
+    object GetValue (Type t);
 
-		FilePath GetPathValue (bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
+    FilePath GetPathValue (bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
 
-		bool TryGetPathValue (out FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
+    bool TryGetPathValue (out FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
 
-		string Condition { get; }
-	}
-	
+    string Condition { get; }
+  }
+  
 }

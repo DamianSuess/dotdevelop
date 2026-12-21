@@ -29,51 +29,51 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class PartialTypeWithSinglePartIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestRedundantModifier()
-		{
-			var input = @"
+  [TestFixture]
+  public class PartialTypeWithSinglePartIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestRedundantModifier()
+    {
+      var input = @"
 partial class TestClass
 {
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 }";
-			Test<PartialTypeWithSinglePartIssue>(input, 1, output);
-		}
+      Test<PartialTypeWithSinglePartIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestNecessaryModifier()
-		{
-			var input = @"
+    [Test]
+    public void TestNecessaryModifier()
+    {
+      var input = @"
 partial class TestClass
 {
 }
 partial class TestClass
 {
 }";
-			Test<PartialTypeWithSinglePartIssue>(input, 0);
-		}
+      Test<PartialTypeWithSinglePartIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			var input = @"
+    [Test]
+    public void TestDisable()
+    {
+      var input = @"
 // ReSharper disable once PartialTypeWithSinglePart
 partial class TestClass
 {
 }";
-			TestWrongContext<PartialTypeWithSinglePartIssue>(input);
-		}
+      TestWrongContext<PartialTypeWithSinglePartIssue>(input);
+    }
 
-		[Test]
-		public void TestRedundantNestedPartial()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantNestedPartial()
+    {
+      var input = @"
 partial class TestClass
 {
 	partial class Nested
@@ -83,7 +83,7 @@ partial class TestClass
 partial class TestClass
 {
 }";
-			var output = @"
+      var output = @"
 partial class TestClass
 {
 	class Nested
@@ -93,33 +93,33 @@ partial class TestClass
 partial class TestClass
 {
 }";
-			Test<PartialTypeWithSinglePartIssue>(input, output);
-		}
+      Test<PartialTypeWithSinglePartIssue>(input, output);
+    }
 
-		[Test]
-		public void TestRedundantNestedPartialInNonPartialOuterClass()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantNestedPartialInNonPartialOuterClass()
+    {
+      var input = @"
 class TestClass
 {
 	partial class Nested
 	{
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	class Nested
 	{
 	}
 }";
-			Test<PartialTypeWithSinglePartIssue>(input, output);
-		}
+      Test<PartialTypeWithSinglePartIssue>(input, output);
+    }
 
-		[Test]
-		public void TestRedundantNestedPartialDisable()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantNestedPartialDisable()
+    {
+      var input = @"
 // ReSharper disable PartialTypeWithSinglePart
 partial class TestClass
 // ReSharper restore PartialTypeWithSinglePart
@@ -129,7 +129,7 @@ partial class TestClass
 	}
 }
 ";
-			var output = @"
+      var output = @"
 // ReSharper disable PartialTypeWithSinglePart
 partial class TestClass
 // ReSharper restore PartialTypeWithSinglePart
@@ -139,14 +139,14 @@ partial class TestClass
 	}
 }
 ";
-			Test<PartialTypeWithSinglePartIssue>(input, output);
-		}
+      Test<PartialTypeWithSinglePartIssue>(input, output);
+    }
 
 
-		[Test]
-		public void TestNeededNestedPartial()
-		{
-			var input = @"
+    [Test]
+    public void TestNeededNestedPartial()
+    {
+      var input = @"
 partial class TestClass
 {
 	partial class Nested
@@ -159,9 +159,9 @@ partial class TestClass
 	{
 	}
 }";
-			Test<PartialTypeWithSinglePartIssue>(input, 0);
-		}
+      Test<PartialTypeWithSinglePartIssue>(input, 0);
+    }
 
 
-	}
+  }
 }

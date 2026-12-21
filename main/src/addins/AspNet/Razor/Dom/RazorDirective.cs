@@ -2,7 +2,7 @@
 // RazorDirective.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,30 +29,30 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Dom
 {
-	public class RazorDirective : RazorCodeFragment
-	{
-		public RazorDirective (DocumentLocation start) : base (start)
-		{
-		}
+  public class RazorDirective : RazorCodeFragment
+  {
+    public RazorDirective (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected RazorDirective ()
-		{
-		}
+    protected RazorDirective ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new RazorDirective ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new RazorDirective ();
+    }
 
-		public bool IsSimpleDirective { get; set; }
+    public bool IsSimpleDirective { get; set; }
 
-		public override string ToString ()
-		{
-			return string.Format ("[RazorDirective Location='{0}'", this.Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[RazorDirective Location='{0}'", this.Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "@" + Name; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "@" + Name; }
+    }
+  }
 }

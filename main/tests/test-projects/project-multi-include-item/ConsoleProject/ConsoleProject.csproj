@@ -35,7 +35,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program1.cs;Program2.cs;Program3.cs">
-    	<Visible>False</Visible>
+      <Visible>False</Visible>
     </Compile>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

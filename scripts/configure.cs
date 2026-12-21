@@ -12,27 +12,27 @@ using System.Reflection;
 
 namespace MonoDevelop.Configuration
 {
-	public class PlatformInfo
-	{
-		public string AppId;
-		public string UpdaterId;
-		public string UpdaterVersion;
-	}
+  public class PlatformInfo
+  {
+    public string AppId;
+    public string UpdaterId;
+    public string UpdaterVersion;
+  }
 
-	public enum Platform
-	{
-		Mac,
-		Windows,
-		Linux
-	}
+  public enum Platform
+  {
+    Mac,
+    Windows,
+    Linux
+  }
 
-	class Program
-	{
+  class Program
+  {
         static IdeConfigurationTool config;
 
-		static int Main (string[] args)
-		{
-			try {
+    static int Main (string[] args)
+    {
+      try {
                 config = new IdeConfigurationTool (new FileInfo(Assembly.GetEntryAssembly().Location).Directory.Parent.FullName);
 
                 if (args.Length == 0)
@@ -70,34 +70,34 @@ namespace MonoDevelop.Configuration
                 }
                 return 0;
             }
-			catch (UserException ex) {
-				Console.WriteLine (ex.Message);
-				return 1;
-			}
-			catch (Exception ex) {
+      catch (UserException ex) {
+        Console.WriteLine (ex.Message);
+        return 1;
+      }
+      catch (Exception ex) {
                 Console.WriteLine (ex.ToString());
-				return 1;
-			}
-		}
+        return 1;
+      }
+    }
 
-		static void GetVersion (string[] args)
-		{
-			Console.WriteLine (config.ProductVersion);
-		}
+    static void GetVersion (string[] args)
+    {
+      Console.WriteLine (config.ProductVersion);
+    }
 
-		static void GetIsPreview (string[] args)
-		{
-			Console.WriteLine (config.IsPreview);
-		}
+    static void GetIsPreview (string[] args)
+    {
+      Console.WriteLine (config.IsPreview);
+    }
 
-		static void GetIsMajorPreview (string[] args)
-		{
-			Console.WriteLine (config.IsMajorPreview);
-		}
-		static void GetReleaseId (string[] args)
-		{
-			Console.WriteLine (config.ReleaseId);
-		}
+    static void GetIsMajorPreview (string[] args)
+    {
+      Console.WriteLine (config.IsMajorPreview);
+    }
+    static void GetReleaseId (string[] args)
+    {
+      Console.WriteLine (config.ReleaseId);
+    }
 
         static void GenerateUpdateInfo(string[] args)
         {
@@ -139,7 +139,7 @@ namespace MonoDevelop.Configuration
         public readonly string ProductVersion;
         public readonly string ProductVersionText;
         public readonly string CompatVersion;
-		public readonly string SourceUrl;
+    public readonly string SourceUrl;
         public readonly string AssemblyVersion = "4.0.0.0";
         public readonly string ReleaseId;
         public readonly PlatformInfo PlatformInfo;
@@ -154,17 +154,17 @@ namespace MonoDevelop.Configuration
             Version = SystemUtil.Grep(versionTxt, @"Version=(.*)");
             ProductVersionText = SystemUtil.Grep(versionTxt, "Label=(.*)");
             CompatVersion = SystemUtil.Grep(versionTxt, "CompatVersion=(.*)");
-			SourceUrl = SystemUtil.Grep(versionTxt, "SourceUrl=(.*)", true);
+      SourceUrl = SystemUtil.Grep(versionTxt, "SourceUrl=(.*)", true);
             IsPreview = SystemUtil.Grep(versionTxt, "IsPreview=(.*)") == "true";
             IsMajorPreview = SystemUtil.Grep(versionTxt, "IsMajorPreview=(.*)") == "true";
 
-			var customSource = Environment.GetEnvironmentVariable ("MONODEVELOP_UPDATEINFO_SOURCE_URL");
-			if (!string.IsNullOrEmpty (customSource))
-				SourceUrl = customSource;
+      var customSource = Environment.GetEnvironmentVariable ("MONODEVELOP_UPDATEINFO_SOURCE_URL");
+      if (!string.IsNullOrEmpty (customSource))
+        SourceUrl = customSource;
 
-			var customLabel = Environment.GetEnvironmentVariable ("MONODEVELOP_UPDATEINFO_LABEL");
-			if (!string.IsNullOrEmpty (customLabel))
-				ProductVersionText = customLabel;
+      var customLabel = Environment.GetEnvironmentVariable ("MONODEVELOP_UPDATEINFO_LABEL");
+      if (!string.IsNullOrEmpty (customLabel))
+        ProductVersionText = customLabel;
 
             Version ver = new Version(Version);
             int vbuild = ver.Build != -1 ? ver.Build : 0;
@@ -174,66 +174,66 @@ namespace MonoDevelop.Configuration
             ProductVersion = ver.Major + "." + ver.Minor + "." + vbuild + "." + vbrev;
         }
 
-		public void GenerateUpdateInfo (string platformConfigFile, string targetDir)
-		{
-			PlatformInfo pinfo;
+    public void GenerateUpdateInfo (string platformConfigFile, string targetDir)
+    {
+      PlatformInfo pinfo;
             using (var sr = new StreamReader(platformConfigFile))
             {
-				XmlSerializer ser = new XmlSerializer (typeof(PlatformInfo));
-				pinfo = (PlatformInfo)ser.Deserialize (sr);
-			}
+        XmlSerializer ser = new XmlSerializer (typeof(PlatformInfo));
+        pinfo = (PlatformInfo)ser.Deserialize (sr);
+      }
 
-			if (pinfo.AppId != null) {
-				var content = pinfo.AppId + " " + ReleaseId;
-				if (!string.IsNullOrEmpty (SourceUrl))
-					content += "\nsource-url:" + SourceUrl;
-				File.WriteAllText (Path.Combine (targetDir, "updateinfo"), content);
-			}
+      if (pinfo.AppId != null) {
+        var content = pinfo.AppId + " " + ReleaseId;
+        if (!string.IsNullOrEmpty (SourceUrl))
+          content += "\nsource-url:" + SourceUrl;
+        File.WriteAllText (Path.Combine (targetDir, "updateinfo"), content);
+      }
 
-			if (pinfo.UpdaterId != null)
-				File.WriteAllText (Path.Combine (targetDir, "updateinfo.updater"), pinfo.UpdaterId + " " + pinfo.UpdaterVersion);
-		}
+      if (pinfo.UpdaterId != null)
+        File.WriteAllText (Path.Combine (targetDir, "updateinfo.updater"), pinfo.UpdaterId + " " + pinfo.UpdaterVersion);
+    }
 
         public void GenerateBuildInfo(string targetDir)
-		{
+    {
             string head = SystemUtil.RunProcess(SystemUtil.GitExe, "rev-parse HEAD", MonoDevelopPath).Trim();
 
-			var txt = "Release ID: " + ReleaseId + "\n";
-			txt += "Git revision: " + head + "\n";
-			txt += "Build date: " + DateTime.Now.ToString ("yyyy-MM-dd HH:mm:sszz") + "\n";
+      var txt = "Release ID: " + ReleaseId + "\n";
+      txt += "Git revision: " + head + "\n";
+      txt += "Build date: " + DateTime.Now.ToString ("yyyy-MM-dd HH:mm:sszz") + "\n";
 
-			var buildBranch = Environment.GetEnvironmentVariable ("BUILD_SOURCEBRANCHNAME");
-			if (!string.IsNullOrWhiteSpace (buildBranch))
-				txt += "Build branch: " + buildBranch;
+      var buildBranch = Environment.GetEnvironmentVariable ("BUILD_SOURCEBRANCHNAME");
+      if (!string.IsNullOrWhiteSpace (buildBranch))
+        txt += "Build branch: " + buildBranch;
 
             File.WriteAllText(Path.Combine(targetDir, "buildinfo"), txt);
-		}
+    }
 
-		static int GetVersionCommitDistance (string path)
-		{
+    static int GetVersionCommitDistance (string path)
+    {
             var blame = new StringReader(SystemUtil.RunProcess(SystemUtil.GitExe, "blame version.config", path));
-			string line;
-			while ((line = blame.ReadLine ()) != null && line.IndexOf ("Version=") == -1)
-				;
-			if (line != null) {
-				string hash = line.Substring (0, line.IndexOf (' ')).TrimStart ('^');
-				// Git blame reports an all-zero commit for a local version change.
-				if (hash.Trim ('0').Length == 0)
-					return 0;
+      string line;
+      while ((line = blame.ReadLine ()) != null && line.IndexOf ("Version=") == -1)
+        ;
+      if (line != null) {
+        string hash = line.Substring (0, line.IndexOf (' ')).TrimStart ('^');
+        // Git blame reports an all-zero commit for a local version change.
+        if (hash.Trim ('0').Length == 0)
+          return 0;
                 string dist = SystemUtil.RunProcess(SystemUtil.GitExe, "rev-list --count " + hash + "..HEAD", path);
-				return int.Parse (dist.Trim ());
-			}
-			return 0;
-		}
-	}
+        return int.Parse (dist.Trim ());
+      }
+      return 0;
+    }
+  }
 
-	class UserException: Exception
-	{
-		public UserException (string msg)
-			: base (msg)
-		{
-		}
-	}
+  class UserException: Exception
+  {
+    public UserException (string msg)
+      : base (msg)
+    {
+    }
+  }
 
     public static class Logging
     {
@@ -273,47 +273,47 @@ namespace MonoDevelop.Configuration
         }
     }
 
-	public static class SystemUtil
-	{
-		static SystemUtil ()
-		{
-			if (Path.DirectorySeparatorChar == '\\')
-				Platform = Platform.Windows;
-			else if (Directory.Exists ("/Library/Application Support"))
-				Platform = Platform.Mac;
-			else
-				Platform = Platform.Linux;
+  public static class SystemUtil
+  {
+    static SystemUtil ()
+    {
+      if (Path.DirectorySeparatorChar == '\\')
+        Platform = Platform.Windows;
+      else if (Directory.Exists ("/Library/Application Support"))
+        Platform = Platform.Mac;
+      else
+        Platform = Platform.Linux;
 
-			if (Platform == Platform.Windows) {
-				if (File.Exists (@"c:\Program Files\Git\bin\git.exe"))
-					GitExe = @"c:\Program Files\Git\bin\git.exe";
-				else if (File.Exists (@"c:\Program Files (x86)\Git\bin\git.exe"))
-					GitExe = @"c:\Program Files (x86)\Git\bin\git.exe";
-				else if (File.Exists (@"c:\msysgit\bin\git.exe"))
-					GitExe = @"c:\msysgit\bin\git.exe";
-				else
-					GitExe = "git.exe";
-			} else {
-				if (File.Exists ("/usr/bin/git"))
-					GitExe = "/usr/bin/git";
-				else
-					GitExe = "git";
-			}
-		}
+      if (Platform == Platform.Windows) {
+        if (File.Exists (@"c:\Program Files\Git\bin\git.exe"))
+          GitExe = @"c:\Program Files\Git\bin\git.exe";
+        else if (File.Exists (@"c:\Program Files (x86)\Git\bin\git.exe"))
+          GitExe = @"c:\Program Files (x86)\Git\bin\git.exe";
+        else if (File.Exists (@"c:\msysgit\bin\git.exe"))
+          GitExe = @"c:\msysgit\bin\git.exe";
+        else
+          GitExe = "git.exe";
+      } else {
+        if (File.Exists ("/usr/bin/git"))
+          GitExe = "/usr/bin/git";
+        else
+          GitExe = "git";
+      }
+    }
 
-		public static string GitExe { get; private set; }
+    public static string GitExe { get; private set; }
 
-		public static Platform Platform { get; private set; }
+    public static Platform Platform { get; private set; }
 
         public static string Grep(string file, string regex, bool optional = false)
         {
             string txt = File.ReadAllText(file);
             var m = Regex.Match(txt, regex);
-			if (m == null || !m.Success) {
-				if (!optional)
-					throw new UserException ("Match not found for regex: " + regex);
-				return null;
-			}
+      if (m == null || !m.Success) {
+        if (!optional)
+          throw new UserException ("Match not found for regex: " + regex);
+        return null;
+      }
             if (m.Groups.Count != 2)
                 throw new UserException("Invalid regex: expression must have a single capture group: " + regex);
             Group cap = m.Groups[1];

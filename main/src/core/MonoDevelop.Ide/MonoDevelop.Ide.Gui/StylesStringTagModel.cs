@@ -30,26 +30,26 @@ using MonoDevelop.Core.StringParsing;
 
 namespace MonoDevelop.Ide.Gui
 {
-	class StylesStringTagModel : IStringTagModel
-	{
-		static readonly Dictionary<string, PropertyInfo> tagGetters = new Dictionary<string, PropertyInfo> ();
+  class StylesStringTagModel : IStringTagModel
+  {
+    static readonly Dictionary<string, PropertyInfo> tagGetters = new Dictionary<string, PropertyInfo> ();
 
-		public object GetValue (string name)
-		{
-			PropertyInfo styleProp = null;
-			if (!tagGetters.TryGetValue (name, out styleProp)) {
-				styleProp = typeof (Styles).GetProperty (name, BindingFlags.Static | BindingFlags.Public | BindingFlags.IgnoreCase);
-				if (styleProp == null)
-					return null;
-				tagGetters [name] = styleProp;
-			}
-			if (styleProp == null)
-				return null;
-			var value = styleProp.GetValue (typeof(Styles), null);
-			if (value is Xwt.Drawing.Color)
-				return ((Xwt.Drawing.Color)value).ToHexString (false);
-			return value.ToString ();
-		}
-	}
+    public object GetValue (string name)
+    {
+      PropertyInfo styleProp = null;
+      if (!tagGetters.TryGetValue (name, out styleProp)) {
+        styleProp = typeof (Styles).GetProperty (name, BindingFlags.Static | BindingFlags.Public | BindingFlags.IgnoreCase);
+        if (styleProp == null)
+          return null;
+        tagGetters [name] = styleProp;
+      }
+      if (styleProp == null)
+        return null;
+      var value = styleProp.GetValue (typeof(Styles), null);
+      if (value is Xwt.Drawing.Color)
+        return ((Xwt.Drawing.Color)value).ToHexString (false);
+      return value.ToString ();
+    }
+  }
 }
 

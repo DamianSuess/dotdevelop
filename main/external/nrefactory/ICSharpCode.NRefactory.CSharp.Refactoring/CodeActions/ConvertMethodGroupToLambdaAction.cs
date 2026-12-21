@@ -31,47 +31,47 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Convert method group to lambda expression",
-	               Description = "Convert method group to lambda expression")]
-	public class ConvertMethodGroupToLambdaAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			Expression node = context.GetNode<IdentifierExpression>();
-			if (node == null) {
-				var mr = context.GetNode<MemberReferenceExpression>();
-				if (mr == null || !mr.MemberNameToken.IsInside(context.Location))
-					yield break;
-				node = mr;
-			}
-			if (node == null)
-				yield break;
-			var rr = context.Resolve(node) as MethodGroupResolveResult;
-			if (rr == null || rr.IsError)
-				yield break;
-			var type = TypeGuessing.GetValidTypes(context.Resolver, node).FirstOrDefault(t => t.Kind == TypeKind.Delegate);
-			if (type == null)
-				yield break;
-			var invocationMethod = type.GetDelegateInvokeMethod();
-			if (invocationMethod == null)
-				yield break;
+  [ContextAction("Convert method group to lambda expression",
+                 Description = "Convert method group to lambda expression")]
+  public class ConvertMethodGroupToLambdaAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      Expression node = context.GetNode<IdentifierExpression>();
+      if (node == null) {
+        var mr = context.GetNode<MemberReferenceExpression>();
+        if (mr == null || !mr.MemberNameToken.IsInside(context.Location))
+          yield break;
+        node = mr;
+      }
+      if (node == null)
+        yield break;
+      var rr = context.Resolve(node) as MethodGroupResolveResult;
+      if (rr == null || rr.IsError)
+        yield break;
+      var type = TypeGuessing.GetValidTypes(context.Resolver, node).FirstOrDefault(t => t.Kind == TypeKind.Delegate);
+      if (type == null)
+        yield break;
+      var invocationMethod = type.GetDelegateInvokeMethod();
+      if (invocationMethod == null)
+        yield break;
 
-			yield return new CodeAction(
-				context.TranslateString("Convert to lambda expression"), 
-				script => {
-					var invocation = new InvocationExpression(node.Clone(), invocationMethod.Parameters.Select(p => new IdentifierExpression(context.GetNameProposal(p.Name))));
-					var lambda = new LambdaExpression {
-						Body = invocation
-					};
-					lambda.Parameters.AddRange(
-						invocation.Arguments
-							.Cast<IdentifierExpression>()
-							.Select(p => new ParameterDeclaration { Name = p.Identifier })
-					);
-					script.Replace(node, lambda);
-				},
-				node
-			);
-		}
-	}
+      yield return new CodeAction(
+        context.TranslateString("Convert to lambda expression"), 
+        script => {
+          var invocation = new InvocationExpression(node.Clone(), invocationMethod.Parameters.Select(p => new IdentifierExpression(context.GetNameProposal(p.Name))));
+          var lambda = new LambdaExpression {
+            Body = invocation
+          };
+          lambda.Parameters.AddRange(
+            invocation.Arguments
+              .Cast<IdentifierExpression>()
+              .Select(p => new ParameterDeclaration { Name = p.Identifier })
+          );
+          script.Replace(node, lambda);
+        },
+        node
+      );
+    }
+  }
 }

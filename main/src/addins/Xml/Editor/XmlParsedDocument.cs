@@ -35,54 +35,54 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Editor
 {
-	public class XmlParsedDocument : DefaultParsedDocument
-	{
-		public XmlParsedDocument (string fileName) : base (fileName)
-		{
-		}
-		
-		public XDocument XDocument { get; set; }
+  public class XmlParsedDocument : DefaultParsedDocument
+  {
+    public XmlParsedDocument (string fileName) : base (fileName)
+    {
+    }
+    
+    public XDocument XDocument { get; set; }
 
-		public override Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (System.Threading.CancellationToken cancellationToken)
-		{
-			return Task.FromResult((IReadOnlyList<FoldingRegion>)Foldings.ToList ());
-		}
+    public override Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (System.Threading.CancellationToken cancellationToken)
+    {
+      return Task.FromResult((IReadOnlyList<FoldingRegion>)Foldings.ToList ());
+    }
 
-		public IEnumerable<FoldingRegion> Foldings {
-			get {
-				if (XDocument == null)
-					yield break;
-				foreach (XNode node in XDocument.AllDescendentNodes) {
-					if (node is XCData) {
-						if (node.Region.EndLine - node.Region.BeginLine > 2)
-							yield return new FoldingRegion ("<![CDATA[ ]]>", node.Region);
-					} 
-					else if (node is XComment) {
-						if (node.Region.EndLine - node.Region.BeginLine > 2)
-							yield return new FoldingRegion ("<!-- -->", node.Region);
-					}
-					else if (node is XElement el) {
-						if (el.IsClosed && el.ClosingTag.Region.EndLine - el.Region.BeginLine > 2) {
-							yield return new FoldingRegion (
-								$"<{el.Name.FullName}...>",
-								new DocumentRegion (el.Region.Begin, el.ClosingTag.Region.End));
-						}
-					} else if (node is XDocType dt) {
-						string id = !string.IsNullOrEmpty (dt.PublicFpi) ? dt.PublicFpi
-							: !string.IsNullOrEmpty (dt.Uri) ? dt.Uri : null;
+    public IEnumerable<FoldingRegion> Foldings {
+      get {
+        if (XDocument == null)
+          yield break;
+        foreach (XNode node in XDocument.AllDescendentNodes) {
+          if (node is XCData) {
+            if (node.Region.EndLine - node.Region.BeginLine > 2)
+              yield return new FoldingRegion ("<![CDATA[ ]]>", node.Region);
+          } 
+          else if (node is XComment) {
+            if (node.Region.EndLine - node.Region.BeginLine > 2)
+              yield return new FoldingRegion ("<!-- -->", node.Region);
+          }
+          else if (node is XElement el) {
+            if (el.IsClosed && el.ClosingTag.Region.EndLine - el.Region.BeginLine > 2) {
+              yield return new FoldingRegion (
+                $"<{el.Name.FullName}...>",
+                new DocumentRegion (el.Region.Begin, el.ClosingTag.Region.End));
+            }
+          } else if (node is XDocType dt) {
+            string id = !string.IsNullOrEmpty (dt.PublicFpi) ? dt.PublicFpi
+              : !string.IsNullOrEmpty (dt.Uri) ? dt.Uri : null;
 
-						if (id != null && dt.Region.EndLine - dt.Region.BeginLine > 2) {
-							if (id.Length > 50)
-								id = id.Substring (0, 47) + "...";
+            if (id != null && dt.Region.EndLine - dt.Region.BeginLine > 2) {
+              if (id.Length > 50)
+                id = id.Substring (0, 47) + "...";
 
-							var fr = new FoldingRegion ($"<!DOCTYPE {id}>", dt.Region) {
-								IsFoldedByDefault = true
-							};
-							yield return fr;
-						}
-					}
-				}
-			}
-		}
-	}
+              var fr = new FoldingRegion ($"<!DOCTYPE {id}>", dt.Region) {
+                IsFoldedByDefault = true
+              };
+              yield return fr;
+            }
+          }
+        }
+      }
+    }
+  }
 }

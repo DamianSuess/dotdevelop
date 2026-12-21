@@ -30,24 +30,24 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class NuGetPackageLicense
-	{
-		public NuGetPackageLicense (IPackageSearchMetadata metadata)
-		{
-			PackageIdentity = metadata.Identity;
-			PackageId = metadata.Identity.Id;
-			PackageTitle = metadata.Title;
-			PackageAuthor = metadata.Authors;
-			LicenseUrl = metadata.LicenseUrl;
-			IconUrl = metadata.IconUrl;
-		}
+  internal class NuGetPackageLicense
+  {
+    public NuGetPackageLicense (IPackageSearchMetadata metadata)
+    {
+      PackageIdentity = metadata.Identity;
+      PackageId = metadata.Identity.Id;
+      PackageTitle = metadata.Title;
+      PackageAuthor = metadata.Authors;
+      LicenseUrl = metadata.LicenseUrl;
+      IconUrl = metadata.IconUrl;
+    }
 
-		public PackageIdentity PackageIdentity { get; private set; }
-		public string PackageId { get; private set; }
-		public string PackageTitle { get; private set; }
-		public string PackageAuthor { get; private set; }
-		public Uri LicenseUrl { get; private set; }
-		public Uri IconUrl { get; private set; }
-	}
+    public PackageIdentity PackageIdentity { get; private set; }
+    public string PackageId { get; private set; }
+    public string PackageTitle { get; private set; }
+    public string PackageAuthor { get; private set; }
+    public Uri LicenseUrl { get; private set; }
+    public Uri IconUrl { get; private set; }
+  }
 }
 

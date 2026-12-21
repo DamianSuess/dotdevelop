@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class HBoxTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new HBox ();
-		}
-	}
+  public class HBoxTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new HBox ();
+    }
+  }
 }
 

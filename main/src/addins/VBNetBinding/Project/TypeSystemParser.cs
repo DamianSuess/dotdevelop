@@ -36,22 +36,22 @@ using Microsoft.CodeAnalysis.VisualBasic;
 
 namespace MonoDevelop.VBNetBinding
 {
-	sealed class TypeSystemParser : MonoDevelop.Ide.TypeSystem.TypeSystemParser
-	{
-		public override System.Threading.Tasks.Task<ParsedDocument> Parse (MonoDevelop.Ide.TypeSystem.ParseOptions options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-		{
-			var fileName = options.FileName;
-			var project = options.Project;
-			var result = new VBNetParsedDocument (options, fileName);
-			DateTime time;
-			try {
-				time = System.IO.File.GetLastWriteTimeUtc (fileName);
-			} catch (Exception) {
-				time = DateTime.UtcNow;
-			}
-			result.LastWriteTimeUtc = time;
-			return Task.FromResult<ParsedDocument> (result);
-		}
-	}
+  sealed class TypeSystemParser : MonoDevelop.Ide.TypeSystem.TypeSystemParser
+  {
+    public override System.Threading.Tasks.Task<ParsedDocument> Parse (MonoDevelop.Ide.TypeSystem.ParseOptions options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+    {
+      var fileName = options.FileName;
+      var project = options.Project;
+      var result = new VBNetParsedDocument (options, fileName);
+      DateTime time;
+      try {
+        time = System.IO.File.GetLastWriteTimeUtc (fileName);
+      } catch (Exception) {
+        time = DateTime.UtcNow;
+      }
+      result.LastWriteTimeUtc = time;
+      return Task.FromResult<ParsedDocument> (result);
+    }
+  }
 }
 

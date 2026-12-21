@@ -29,26 +29,26 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public class ListViewTests: ScrollableWidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ListView ();
-		}
+  public class ListViewTests: ScrollableWidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ListView ();
+    }
 
-		public override IScrollableWidget CreateScrollableWidget ()
-		{
-			DataField<string> text = new DataField<string> ();
-			ListStore s = new ListStore (text);
-			var list = new ListView (s);
-			list.Columns.Add ("Hi", text);
+    public override IScrollableWidget CreateScrollableWidget ()
+    {
+      DataField<string> text = new DataField<string> ();
+      ListStore s = new ListStore (text);
+      var list = new ListView (s);
+      list.Columns.Add ("Hi", text);
 
-			for (int n = 0; n < 100; n++) {
-				var r = s.AddRow ();
-				s.SetValue (r, text, n + new string ('.',100));
-			}
-			return list;
-		}
-	}
+      for (int n = 0; n < 100; n++) {
+        var r = s.AddRow ();
+        s.SetValue (r, text, n + new string ('.',100));
+      }
+      return list;
+    }
+  }
 }
 

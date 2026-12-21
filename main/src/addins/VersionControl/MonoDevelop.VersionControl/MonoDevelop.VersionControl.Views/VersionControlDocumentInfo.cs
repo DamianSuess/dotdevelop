@@ -34,118 +34,118 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.VersionControl.Views
 {
-	public class VersionControlDocumentInfo
-	{
-		bool alreadyStarted = false;
-		Document document;
+  public class VersionControlDocumentInfo
+  {
+    bool alreadyStarted = false;
+    Document document;
 
-		public Document Document {
-			get => document ?? Controller?.Document;
-			set => document = value;
-		}
+    public Document Document {
+      get => document ?? Controller?.Document;
+      set => document = value;
+    }
 
-		public VersionControlDocumentController VersionControlExtension {
-			get;
-			set;
-		}
+    public VersionControlDocumentController VersionControlExtension {
+      get;
+      set;
+    }
 
-		public DocumentController Controller { get; }
+    public DocumentController Controller { get; }
 
-		public VersionControlItem Item {
-			get;
-			set;
-		}
+    public VersionControlItem Item {
+      get;
+      set;
+    }
 
-		public Revision[] History {
-			get;
-			set;
-		}
+    public Revision[] History {
+      get;
+      set;
+    }
 
-		public Repository Repository {
-			get { return Item.Repository; }
-			set { Item.Repository = value; }
-		}
+    public Repository Repository {
+      get { return Item.Repository; }
+      set { Item.Repository = value; }
+    }
 
-		public bool Started {
-			get { return alreadyStarted; }
-		}
+    public bool Started {
+      get { return alreadyStarted; }
+    }
 
-		public VersionControlDocumentInfo (VersionControlDocumentController versionControlExtension, DocumentController controller, VersionControlItem item, Repository repository)
-		{
-			this.VersionControlExtension = versionControlExtension;
-			Controller = controller;
-			this.Item = item;
-			item.Repository = repository;
-		}
+    public VersionControlDocumentInfo (VersionControlDocumentController versionControlExtension, DocumentController controller, VersionControlItem item, Repository repository)
+    {
+      this.VersionControlExtension = versionControlExtension;
+      Controller = controller;
+      this.Item = item;
+      item.Repository = repository;
+    }
 
-		public void Start (bool rerun = false)
-		{
-			if (!rerun && alreadyStarted)
-				return;
-			alreadyStarted = true;
-			Task.Run (async delegate {
-				if (!Item.Repository.TryGetVersionInfo (Item.Path, out var versionInfo))
-					versionInfo = VersionInfo.CreateUnversioned (Item.Path, false);
-				var history = await Item.Repository.GetHistoryAsync (Item.Path, null);
+    public void Start (bool rerun = false)
+    {
+      if (!rerun && alreadyStarted)
+        return;
+      alreadyStarted = true;
+      Task.Run (async delegate {
+        if (!Item.Repository.TryGetVersionInfo (Item.Path, out var versionInfo))
+          versionInfo = VersionInfo.CreateUnversioned (Item.Path, false);
+        var history = await Item.Repository.GetHistoryAsync (Item.Path, null);
 
-				lock (updateLock) {
-					try {
-						History = history;
-						Item.VersionInfo  = versionInfo;
-					} catch (Exception ex) {
-						LoggingService.LogError ("Error retrieving history", ex);
-					}
+        lock (updateLock) {
+          try {
+            History = history;
+            Item.VersionInfo  = versionInfo;
+          } catch (Exception ex) {
+            LoggingService.LogError ("Error retrieving history", ex);
+          }
 
-					Runtime.RunInMainThread (delegate {
-						OnUpdated (EventArgs.Empty);
-					});
-					mre.Set ();
-				}
-			});
-		}
+          Runtime.RunInMainThread (delegate {
+            OnUpdated (EventArgs.Empty);
+          });
+          mre.Set ();
+        }
+      });
+    }
 
-		object updateLock = new object ();
-		ManualResetEvent mre = new ManualResetEvent (false);
+    object updateLock = new object ();
+    ManualResetEvent mre = new ManualResetEvent (false);
 
-		// Runs an action in the GUI thread.
-		public void RunAfterUpdate (Action act)
-		{
-			if (mre == null) {
-				act ();
-				return;
-			}
+    // Runs an action in the GUI thread.
+    public void RunAfterUpdate (Action act)
+    {
+      if (mre == null) {
+        act ();
+        return;
+      }
 
-			ThreadPool.QueueUserWorkItem (delegate {
-				mre.WaitOne ();
-				mre.Dispose ();
-				mre = null;
-				Runtime.RunInMainThread (delegate {
-					act ();
-				});
-			});
-		}
+      ThreadPool.QueueUserWorkItem (delegate {
+        mre.WaitOne ();
+        mre.Dispose ();
+        mre = null;
+        Runtime.RunInMainThread (delegate {
+          act ();
+        });
+      });
+    }
 
 
-		public void RunAfterUpdate (Func<Task> act)
-		{
-			if (mre == null) {
-				act ().Ignore ();
-				return;
-			}
-			Task.Run (async delegate {
-				mre.WaitOne ();
-				mre.Dispose ();
-				mre = null;
-				await Runtime.RunInMainThread (act);
-			}).Ignore ();
-			return;
-		}
-		protected virtual void OnUpdated (EventArgs e)
-		{
-			Updated?.Invoke (this, e);
-		}
+    public void RunAfterUpdate (Func<Task> act)
+    {
+      if (mre == null) {
+        act ().Ignore ();
+        return;
+      }
+      Task.Run (async delegate {
+        mre.WaitOne ();
+        mre.Dispose ();
+        mre = null;
+        await Runtime.RunInMainThread (act);
+      }).Ignore ();
+      return;
+    }
+    protected virtual void OnUpdated (EventArgs e)
+    {
+      Updated?.Invoke (this, e);
+    }
 
-		public event EventHandler Updated;
+    public event EventHandler Updated;
 
-	}
+  }
 }

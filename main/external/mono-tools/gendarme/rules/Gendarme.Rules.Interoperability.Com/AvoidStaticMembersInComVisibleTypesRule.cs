@@ -2,7 +2,7 @@
 // Gendarme.Rules.Interoperability.Com.AvoidStaticMembersInComVisibleTypesRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,91 +36,91 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Interoperability.Com {
 
-	/// <summary>
-	/// COM visible types should not contain static methods because they are
-	/// not supported by COM
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// [assembly: ComVisible (false)]
-	/// namespace InteropLibrary {
-	///	[ComVisible (true)]
-	///	public class Bad {
-	///		public static void BadMethod ()
-	///		{
-	///			// do something
-	///		}
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [assembly: ComVisible (false)]
-	/// namespace InteropLibrary {
-	///	[ComVisible (true)]
-	///	public class Good {
-	///		[ComVisiblte (false)]
-	///		public static void GoodMethod ()
-	///		{
-	///			// do something
-	///		}
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>
-	/// This rule ignores methods marked with ComRegisterFunctionAttribute or ComUnregisterFunctionAttribute attributes. 
-	/// Rule applies only when the containing assembly has ComVisible attribute explicitly set to false 
-	/// and the type has ComVisible attribute explicitly set to true.</remarks>
-	[Problem ("Static method is visible to COM, while COM does not support statics.")]
-	[Solution ("Add [ComVisible (false)] attribute to the method, or make static method an instance method.")]
-	[FxCopCompatibility ("Microsoft.Interoperability", "CA1407:AvoidStaticMembersInComVisibleTypes")]
-	public class AvoidStaticMembersInComVisibleTypesRule : Rule, IMethodRule {
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!IsApplicableMethod (method))
-				return RuleResult.DoesNotApply;
+  /// <summary>
+  /// COM visible types should not contain static methods because they are
+  /// not supported by COM
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// [assembly: ComVisible (false)]
+  /// namespace InteropLibrary {
+  ///  [ComVisible (true)]
+  ///  public class Bad {
+  ///    public static void BadMethod ()
+  ///    {
+  ///      // do something
+  ///    }
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [assembly: ComVisible (false)]
+  /// namespace InteropLibrary {
+  ///  [ComVisible (true)]
+  ///  public class Good {
+  ///    [ComVisiblte (false)]
+  ///    public static void GoodMethod ()
+  ///    {
+  ///      // do something
+  ///    }
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>
+  /// This rule ignores methods marked with ComRegisterFunctionAttribute or ComUnregisterFunctionAttribute attributes. 
+  /// Rule applies only when the containing assembly has ComVisible attribute explicitly set to false 
+  /// and the type has ComVisible attribute explicitly set to true.</remarks>
+  [Problem ("Static method is visible to COM, while COM does not support statics.")]
+  [Solution ("Add [ComVisible (false)] attribute to the method, or make static method an instance method.")]
+  [FxCopCompatibility ("Microsoft.Interoperability", "CA1407:AvoidStaticMembersInComVisibleTypes")]
+  public class AvoidStaticMembersInComVisibleTypesRule : Rule, IMethodRule {
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!IsApplicableMethod (method))
+        return RuleResult.DoesNotApply;
 
-			// check if assembly has [ComVisible (false)]
-			// and type has [ComVisible (true)]
-			if (!method.DeclaringType.IsTypeComVisible ())
-				return RuleResult.DoesNotApply;
-			
-			bool comVisibleValue = true;
-			
-			if (method.HasCustomAttributes) {
-				foreach (CustomAttribute attribute in method.CustomAttributes) {
-					TypeReference type = attribute.AttributeType;
-					if (type.Namespace != "System.Runtime.InteropServices")
-						continue;
+      // check if assembly has [ComVisible (false)]
+      // and type has [ComVisible (true)]
+      if (!method.DeclaringType.IsTypeComVisible ())
+        return RuleResult.DoesNotApply;
+      
+      bool comVisibleValue = true;
+      
+      if (method.HasCustomAttributes) {
+        foreach (CustomAttribute attribute in method.CustomAttributes) {
+          TypeReference type = attribute.AttributeType;
+          if (type.Namespace != "System.Runtime.InteropServices")
+            continue;
 
-					switch (type.Name) {
-					case "ComUnregisterFunctionAttribute":
-					case "ComRegisterFunctionAttribute":
-						return RuleResult.DoesNotApply;
-					case "ComVisibleAttribute":
-						comVisibleValue = (bool)attribute.ConstructorArguments [0].Value;
-						break;
-					}
-				}
-			}
+          switch (type.Name) {
+          case "ComUnregisterFunctionAttribute":
+          case "ComRegisterFunctionAttribute":
+            return RuleResult.DoesNotApply;
+          case "ComVisibleAttribute":
+            comVisibleValue = (bool)attribute.ConstructorArguments [0].Value;
+            break;
+          }
+        }
+      }
 
-			if (comVisibleValue)
-				Runner.Report (method, Severity.Medium, Confidence.High);
+      if (comVisibleValue)
+        Runner.Report (method, Severity.Medium, Confidence.High);
 
-			return Runner.CurrentRuleResult;
-		}
-		
-		private static bool IsApplicableMethod (MethodDefinition method)
-		{
-			return !(!method.IsStatic || !method.IsPublic || method.HasGenericParameters || 
-				method.IsAddOn || method.IsRemoveOn || method.IsGetter || method.IsSetter ||
-				((method.Attributes & MethodAttributes.SpecialName) != 0 && method.Name.StartsWith ("op_", StringComparison.Ordinal)) ||
-				method.DeclaringType.HasGenericParameters || method.DeclaringType.IsEnum ||
-				method.DeclaringType.IsInterface);
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+    
+    private static bool IsApplicableMethod (MethodDefinition method)
+    {
+      return !(!method.IsStatic || !method.IsPublic || method.HasGenericParameters || 
+        method.IsAddOn || method.IsRemoveOn || method.IsGetter || method.IsSetter ||
+        ((method.Attributes & MethodAttributes.SpecialName) != 0 && method.Name.StartsWith ("op_", StringComparison.Ordinal)) ||
+        method.DeclaringType.HasGenericParameters || method.DeclaringType.IsEnum ||
+        method.DeclaringType.IsInterface);
+    }
+  }
 }

@@ -32,65 +32,65 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class TargetFrameworkNode
-	{
-		PackageDependencyInfo dependency;
+  class TargetFrameworkNode
+  {
+    PackageDependencyInfo dependency;
 
-		public TargetFrameworkNode (
-			DependenciesNode dependenciesNode,
-			PackageDependencyInfo dependency)
-		{
-			DependenciesNode = dependenciesNode;
-			this.dependency = dependency;
-		}
+    public TargetFrameworkNode (
+      DependenciesNode dependenciesNode,
+      PackageDependencyInfo dependency)
+    {
+      DependenciesNode = dependenciesNode;
+      this.dependency = dependency;
+    }
 
-		internal DotNetProject Project {
-			get { return DependenciesNode.Project; }
-		}
+    internal DotNetProject Project {
+      get { return DependenciesNode.Project; }
+    }
 
-		internal DependenciesNode DependenciesNode { get; }
+    internal DependenciesNode DependenciesNode { get; }
 
-		public string Name {
-			get { return dependency.Name; }
-		}
+    public string Name {
+      get { return dependency.Name; }
+    }
 
-		public string GetLabel ()
-		{
-			return GLib.Markup.EscapeText (Name);
-		}
+    public string GetLabel ()
+    {
+      return GLib.Markup.EscapeText (Name);
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			return string.Format ("({0})", dependency.Version);
-		}
+    public string GetSecondaryLabel ()
+    {
+      return string.Format ("({0})", dependency.Version);
+    }
 
-		public IconId GetIconId ()
-		{
-			return new IconId ("md-framework-dependency");
-		}
+    public IconId GetIconId ()
+    {
+      return new IconId ("md-framework-dependency");
+    }
 
-		public IEnumerable<PackageDependencyNode> GetDependencyNodes (bool sdkDependencies)
-		{
-			return PackageDependencyNode.GetDependencyNodes (
-				DependenciesNode,
-				dependency,
-				sdkDependencies,
-				topLevel: true);
-		}
+    public IEnumerable<PackageDependencyNode> GetDependencyNodes (bool sdkDependencies)
+    {
+      return PackageDependencyNode.GetDependencyNodes (
+        DependenciesNode,
+        dependency,
+        sdkDependencies,
+        topLevel: true);
+    }
 
-		public IEnumerable<object> GetChildNodes ()
-		{
-			return DependenciesNode.GetChildNodes (this);
-		}
+    public IEnumerable<object> GetChildNodes ()
+    {
+      return DependenciesNode.GetChildNodes (this);
+    }
 
-		public bool CanGetFrameworkReferences ()
-		{
-			return FrameworkReferenceNodeCache.CanGetFrameworkReferences (GetTargetFrameworkMoniker ());
-		}
+    public bool CanGetFrameworkReferences ()
+    {
+      return FrameworkReferenceNodeCache.CanGetFrameworkReferences (GetTargetFrameworkMoniker ());
+    }
 
-		internal TargetFrameworkMoniker GetTargetFrameworkMoniker ()
-		{
-			return new TargetFrameworkMoniker (dependency.Name, dependency.Version);
-		}
-	}
+    internal TargetFrameworkMoniker GetTargetFrameworkMoniker ()
+    {
+      return new TargetFrameworkMoniker (dependency.Name, dependency.Version);
+    }
+  }
 }

@@ -5,11 +5,11 @@ using Mono.Addins;
 
 namespace TextEditor.CompilerService
 {
-	public class RunCommand: ICommand
-	{
-		public void Run ()
-		{
-			CompilerManager.Run (TextEditorApp.OpenFileName);
-		}
-	}
+  public class RunCommand: ICommand
+  {
+    public void Run ()
+    {
+      CompilerManager.Run (TextEditorApp.OpenFileName);
+    }
+  }
 }

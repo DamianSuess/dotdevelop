@@ -38,20 +38,20 @@ namespace Xwt.WPFBackend
             CellView = cellView;
             this.rendererTarget = rendererTarget;
 
-			factory.AddHandler (UIElement.MouseEnterEvent, new MouseEventHandler (HandleMouseEnter));
-			factory.AddHandler (UIElement.MouseLeaveEvent, new MouseEventHandler (HandleMouseLeave));
-			factory.AddHandler (UIElement.MouseMoveEvent, new MouseEventHandler (HandleMouseMove));
-			factory.AddHandler (UIElement.MouseDownEvent, new MouseButtonEventHandler (HandleMouseDown));
-			factory.AddHandler (UIElement.MouseUpEvent, new MouseButtonEventHandler (HandleMouseUp));
-			factory.AddHandler (UIElement.PreviewKeyDownEvent, new KeyEventHandler (HandlePreviewKeyDown));
-			factory.AddHandler (UIElement.PreviewKeyUpEvent, new KeyEventHandler (HandlePreviewKeyUp));
+      factory.AddHandler (UIElement.MouseEnterEvent, new MouseEventHandler (HandleMouseEnter));
+      factory.AddHandler (UIElement.MouseLeaveEvent, new MouseEventHandler (HandleMouseLeave));
+      factory.AddHandler (UIElement.MouseMoveEvent, new MouseEventHandler (HandleMouseMove));
+      factory.AddHandler (UIElement.MouseDownEvent, new MouseButtonEventHandler (HandleMouseDown));
+      factory.AddHandler (UIElement.MouseUpEvent, new MouseButtonEventHandler (HandleMouseUp));
+      factory.AddHandler (UIElement.PreviewKeyDownEvent, new KeyEventHandler (HandlePreviewKeyDown));
+      factory.AddHandler (UIElement.PreviewKeyUpEvent, new KeyEventHandler (HandlePreviewKeyUp));
 
-			OnInitialize (cellView, factory);
+      OnInitialize (cellView, factory);
         }
 
-		public virtual void OnInitialize(CellView cellView, FrameworkElementFactory factory)
-		{
-		}
+    public virtual void OnInitialize(CellView cellView, FrameworkElementFactory factory)
+    {
+    }
 
         public void Load (FrameworkElement elem)
         {
@@ -107,15 +107,15 @@ namespace Xwt.WPFBackend
 
         public void EnableEvent(object eventId)
         {
-			if (eventId is WidgetEvent)
-				enabledEvents |= (WidgetEvent)eventId;
+      if (eventId is WidgetEvent)
+        enabledEvents |= (WidgetEvent)eventId;
         }
 
         public void DisableEvent(object eventId)
         {
-			if (eventId is WidgetEvent)
-				enabledEvents &= ~(WidgetEvent)eventId;
-		}
+      if (eventId is WidgetEvent)
+        enabledEvents &= ~(WidgetEvent)eventId;
+    }
 
         void HandleMouseEnter(object sender, MouseEventArgs e)
         {

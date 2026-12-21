@@ -37,58 +37,58 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete]
-	partial class EditorFormattingServiceTextEditorExtension : TextEditorExtension
-	{
-		protected override void Initialize()
-		{
-			base.Initialize();
-		}
+  [Obsolete]
+  partial class EditorFormattingServiceTextEditorExtension : TextEditorExtension
+  {
+    protected override void Initialize()
+    {
+      base.Initialize();
+    }
 
-		public override bool KeyPress(KeyDescriptor descriptor)
-		{
-			var result = base.KeyPress (descriptor);
+    public override bool KeyPress(KeyDescriptor descriptor)
+    {
+      var result = base.KeyPress (descriptor);
 
-			var doc = DocumentContext.AnalysisDocument;
-			if (doc == null)
-				return result;
-			
-			var formattingService = doc.GetLanguageService<IEditorFormattingService> ();
-			if (formattingService == null)
-				return result;
+      var doc = DocumentContext.AnalysisDocument;
+      if (doc == null)
+        return result;
+      
+      var formattingService = doc.GetLanguageService<IEditorFormattingService> ();
+      if (formattingService == null)
+        return result;
 
-			if (descriptor.SpecialKey == SpecialKey.Return) {
-				if (formattingService.SupportsFormatOnReturn)
-					TryFormat (formattingService, descriptor.KeyChar, Editor.CaretOffset, true, default (CancellationToken));
-			} else if (formattingService.SupportsFormattingOnTypedCharacter(doc, descriptor.KeyChar)) {
-				TryFormat (formattingService, descriptor.KeyChar, Editor.CaretOffset, false, default (CancellationToken));
-			}
-			return result;
-		}
+      if (descriptor.SpecialKey == SpecialKey.Return) {
+        if (formattingService.SupportsFormatOnReturn)
+          TryFormat (formattingService, descriptor.KeyChar, Editor.CaretOffset, true, default (CancellationToken));
+      } else if (formattingService.SupportsFormattingOnTypedCharacter(doc, descriptor.KeyChar)) {
+        TryFormat (formattingService, descriptor.KeyChar, Editor.CaretOffset, false, default (CancellationToken));
+      }
+      return result;
+    }
 
-		bool TryFormat (IEditorFormattingService formattingService, char typedChar, int position, bool formatOnReturn, CancellationToken cancellationToken)
-		{
-			var document = DocumentContext.AnalysisDocument;
-			IEnumerable<TextChange> changes;
-			if (formatOnReturn) {
-				if (!formattingService.SupportsFormatOnReturn)
-					return false;
-				changes = formattingService.GetFormattingChangesOnReturnAsync (document, position, cancellationToken).WaitAndGetResult (cancellationToken);
-			} else {
-				if (!formattingService.SupportsFormattingOnTypedCharacter (document, typedChar))
-					return false;
-				changes = formattingService.GetFormattingChangesAsync (document, typedChar, position, cancellationToken).WaitAndGetResult (cancellationToken);
-				var line = Editor.GetLineByOffset (position);
-				if (typedChar == '#') {
-					changes = changes.Where (c => c.Span.Start >= line.Offset);
-				}
-			}
+    bool TryFormat (IEditorFormattingService formattingService, char typedChar, int position, bool formatOnReturn, CancellationToken cancellationToken)
+    {
+      var document = DocumentContext.AnalysisDocument;
+      IEnumerable<TextChange> changes;
+      if (formatOnReturn) {
+        if (!formattingService.SupportsFormatOnReturn)
+          return false;
+        changes = formattingService.GetFormattingChangesOnReturnAsync (document, position, cancellationToken).WaitAndGetResult (cancellationToken);
+      } else {
+        if (!formattingService.SupportsFormattingOnTypedCharacter (document, typedChar))
+          return false;
+        changes = formattingService.GetFormattingChangesAsync (document, typedChar, position, cancellationToken).WaitAndGetResult (cancellationToken);
+        var line = Editor.GetLineByOffset (position);
+        if (typedChar == '#') {
+          changes = changes.Where (c => c.Span.Start >= line.Offset);
+        }
+      }
 
-			if (changes == null) {
-				return false;
-			}
-			Editor.ApplyTextChanges (changes);
-			return true;
-		}
-	}
+      if (changes == null) {
+        return false;
+      }
+      Editor.ApplyTextChanges (changes);
+      return true;
+    }
+  }
 }

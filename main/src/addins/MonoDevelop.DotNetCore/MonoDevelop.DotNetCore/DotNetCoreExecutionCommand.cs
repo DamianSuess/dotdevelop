@@ -28,34 +28,34 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.DotNetCore
 {
-	public class DotNetCoreBaseExecutionCommand : ProcessExecutionCommand
-	{
-		public DotNetCoreBaseExecutionCommand (string directory, string outputPath, string arguments)
-		{
-			WorkingDirectory = directory;
-			OutputPath = outputPath;
-			DotNetArguments = arguments;
+  public class DotNetCoreBaseExecutionCommand : ProcessExecutionCommand
+  {
+    public DotNetCoreBaseExecutionCommand (string directory, string outputPath, string arguments)
+    {
+      WorkingDirectory = directory;
+      OutputPath = outputPath;
+      DotNetArguments = arguments;
 
-			Command = DotNetCoreRuntime.FileName;
-			Arguments = string.Format ("\"{0}\" {1}", outputPath, arguments);
-		}
+      Command = DotNetCoreRuntime.FileName;
+      Arguments = string.Format ("\"{0}\" {1}", outputPath, arguments);
+    }
 
-		public string OutputPath { get; private set; }
-		public string DotNetArguments { get; private set; }
+    public string OutputPath { get; private set; }
+    public string DotNetArguments { get; private set; }
 
-		public bool PauseConsoleOutput { get; set; }
-		public bool ExternalConsole { get; set; }
-		public bool LaunchBrowser { get; set; }
-		public string LaunchURL { get; set; }
-		public string ApplicationURL { get; set; }
-		public PipeTransportSettings PipeTransport { get; set; }
-	}
+    public bool PauseConsoleOutput { get; set; }
+    public bool ExternalConsole { get; set; }
+    public bool LaunchBrowser { get; set; }
+    public string LaunchURL { get; set; }
+    public string ApplicationURL { get; set; }
+    public PipeTransportSettings PipeTransport { get; set; }
+  }
 
-	public class DotNetCoreExecutionCommand : DotNetCoreBaseExecutionCommand
-	{
-		public DotNetCoreExecutionCommand (string directory, string outputPath, string arguments)
-			: base (directory, outputPath, arguments)
-		{
-		}
-	}
+  public class DotNetCoreExecutionCommand : DotNetCoreBaseExecutionCommand
+  {
+    public DotNetCoreExecutionCommand (string directory, string outputPath, string arguments)
+      : base (directory, outputPath, arguments)
+    {
+    }
+  }
 }

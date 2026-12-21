@@ -41,66 +41,66 @@ using ICSharpCode.NRefactory6.CSharp;
 
 namespace MonoDevelop.CSharp.Navigation
 {
-	class FindBaseSymbolsHandler : CommandHandler
-	{
-		Task FindSymbols (ISymbol sym, CancellationTokenSource cancellationTokenSource)
-		{
-			if (sym == null)
-				return Task.CompletedTask;
-			return Task.Run (delegate {
-				var searchMonitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true);
-				using (var monitor = searchMonitor.WithCancellationSource (cancellationTokenSource)) {
-					var foundSymbol = sym.OverriddenMember ();
-					while (foundSymbol != null) {
-						foreach (var loc in foundSymbol.Locations) {
-							if (monitor.CancellationToken.IsCancellationRequested)
-								return;
+  class FindBaseSymbolsHandler : CommandHandler
+  {
+    Task FindSymbols (ISymbol sym, CancellationTokenSource cancellationTokenSource)
+    {
+      if (sym == null)
+        return Task.CompletedTask;
+      return Task.Run (delegate {
+        var searchMonitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true);
+        using (var monitor = searchMonitor.WithCancellationSource (cancellationTokenSource)) {
+          var foundSymbol = sym.OverriddenMember ();
+          while (foundSymbol != null) {
+            foreach (var loc in foundSymbol.Locations) {
+              if (monitor.CancellationToken.IsCancellationRequested)
+                return;
 
-							if (loc.SourceTree == null)
-								continue;
-							
-							searchMonitor.ReportResult (new MemberReference (foundSymbol, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
-						}
-						foundSymbol = foundSymbol.OverriddenMember ();
-					}
-				}
-			});
-		}
+              if (loc.SourceTree == null)
+                continue;
+              
+              searchMonitor.ReportResult (new MemberReference (foundSymbol, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
+            }
+            foundSymbol = foundSymbol.OverriddenMember ();
+          }
+        }
+      });
+    }
 
-		internal static async Task<ISymbol> GetSymbolAtCaret (Ide.Gui.Document doc, CancellationToken cancelToken = default)
-		{
-			if (doc == null || doc.Editor == null)
-				return null;
-			var info = await RefactoringSymbolInfo.GetSymbolInfoAsync (doc.DocumentContext, doc.Editor, cancelToken);
-			return info.Symbol ?? info.DeclaredSymbol;
-		}
+    internal static async Task<ISymbol> GetSymbolAtCaret (Ide.Gui.Document doc, CancellationToken cancelToken = default)
+    {
+      if (doc == null || doc.Editor == null)
+        return null;
+      var info = await RefactoringSymbolInfo.GetSymbolInfoAsync (doc.DocumentContext, doc.Editor, cancelToken);
+      return info.Symbol ?? info.DeclaredSymbol;
+    }
 
-		protected override async Task UpdateAsync (CommandInfo info, CancellationToken cancelToken)
-		{
-			var sym = await GetSymbolAtCaret (IdeApp.Workbench.ActiveDocument, cancelToken);
-			info.Enabled = sym != null;
-			info.Bypass = !info.Enabled;
-		}
+    protected override async Task UpdateAsync (CommandInfo info, CancellationToken cancelToken)
+    {
+      var sym = await GetSymbolAtCaret (IdeApp.Workbench.ActiveDocument, cancelToken);
+      info.Enabled = sym != null;
+      info.Bypass = !info.Enabled;
+    }
 
-		protected override async void Run ()
-		{
-			using (var timer = Counters.NavigateTo.BeginTiming (new Counters.NavigationMetadata ("BaseSymbols"))) {
-				var sym = await GetSymbolAtCaret (IdeApp.Workbench.ActiveDocument);
-				if (sym == null) {
-					timer.Metadata.SetUserFault ();
-					return;
-				}
+    protected override async void Run ()
+    {
+      using (var timer = Counters.NavigateTo.BeginTiming (new Counters.NavigationMetadata ("BaseSymbols"))) {
+        var sym = await GetSymbolAtCaret (IdeApp.Workbench.ActiveDocument);
+        if (sym == null) {
+          timer.Metadata.SetUserFault ();
+          return;
+        }
 
-				using (var source = new CancellationTokenSource ()) {
-					try {
-						await FindSymbols (sym, source);
-						timer.Metadata.SetResult (true);
-					} finally {
-						timer.Metadata.UpdateUserCancellation (source.Token);
-					}
-				}
-			}
-		}
-	}
+        using (var source = new CancellationTokenSource ()) {
+          try {
+            await FindSymbols (sym, source);
+            timer.Metadata.SetResult (true);
+          } finally {
+            timer.Metadata.UpdateUserCancellation (source.Token);
+          }
+        }
+      }
+    }
+  }
 }
 

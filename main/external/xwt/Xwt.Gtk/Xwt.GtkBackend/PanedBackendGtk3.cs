@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public partial class PanedBackend
-	{
-		public PanedBackend ()
-		{
-			NeedsEventBox = false;
-		}
-	}
+  public partial class PanedBackend
+  {
+    public PanedBackend ()
+    {
+      NeedsEventBox = false;
+    }
+  }
 }
 

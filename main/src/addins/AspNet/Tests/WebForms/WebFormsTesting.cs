@@ -37,104 +37,104 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Tests.WebForms
 {
-	//largely copied from RazorCompletionTesting
-	static class WebFormsTesting
-	{
-		public static async Task<CompletionDataList> CreateProvider (string text, string extension, bool isCtrlSpace = false)
-		{
-			var result = await CreateEditor (text, extension);
-			var textEditorCompletion = result.Extension;
-			string editorText = result.EditorText;
-			TestViewContent sev = result.ViewContent;
-			int cursorPosition = text.IndexOf ('$');
+  //largely copied from RazorCompletionTesting
+  static class WebFormsTesting
+  {
+    public static async Task<CompletionDataList> CreateProvider (string text, string extension, bool isCtrlSpace = false)
+    {
+      var result = await CreateEditor (text, extension);
+      var textEditorCompletion = result.Extension;
+      string editorText = result.EditorText;
+      TestViewContent sev = result.ViewContent;
+      int cursorPosition = text.IndexOf ('$');
 
-			var ctx = textEditorCompletion.GetCodeCompletionContext (sev);
+      var ctx = textEditorCompletion.GetCodeCompletionContext (sev);
 
-			if (isCtrlSpace)
-				return await textEditorCompletion.HandleCodeCompletionAsync (ctx, CompletionTriggerInfo.CodeCompletionCommand) as CompletionDataList;
-			else {
-				var task = textEditorCompletion.HandleCodeCompletionAsync (ctx, new CompletionTriggerInfo (CompletionTriggerReason.CharTyped, editorText [cursorPosition - 1]));
-				if (task != null) {
-					return await task as CompletionDataList;
-				}
-				return null;
-			}
-		}
+      if (isCtrlSpace)
+        return await textEditorCompletion.HandleCodeCompletionAsync (ctx, CompletionTriggerInfo.CodeCompletionCommand) as CompletionDataList;
+      else {
+        var task = textEditorCompletion.HandleCodeCompletionAsync (ctx, new CompletionTriggerInfo (CompletionTriggerReason.CharTyped, editorText [cursorPosition - 1]));
+        if (task != null) {
+          return await task as CompletionDataList;
+        }
+        return null;
+      }
+    }
 
-		struct CreateEditorResult
-		{
-			public WebFormsTestingEditorExtension Extension;
-			public string EditorText;
-			public TestViewContent ViewContent;
-		}
+    struct CreateEditorResult
+    {
+      public WebFormsTestingEditorExtension Extension;
+      public string EditorText;
+      public TestViewContent ViewContent;
+    }
 
-		static async Task<CreateEditorResult> CreateEditor (string text, string extension)
-		{
-			string editorText;
-			TestViewContent sev;
-			string parsedText;
-			int cursorPosition = text.IndexOf ('$');
-			int endPos = text.IndexOf ('$', cursorPosition + 1);
-			if (endPos == -1)
-				parsedText = editorText = text.Substring (0, cursorPosition) + text.Substring (cursorPosition + 1);
-			else {
-				parsedText = text.Substring (0, cursorPosition) + new string (' ', endPos - cursorPosition) + text.Substring (endPos + 1);
-				editorText = text.Substring (0, cursorPosition) + text.Substring (cursorPosition + 1, endPos - cursorPosition - 1) + text.Substring (endPos + 1);
-				cursorPosition = endPos - 1;
-			}
+    static async Task<CreateEditorResult> CreateEditor (string text, string extension)
+    {
+      string editorText;
+      TestViewContent sev;
+      string parsedText;
+      int cursorPosition = text.IndexOf ('$');
+      int endPos = text.IndexOf ('$', cursorPosition + 1);
+      if (endPos == -1)
+        parsedText = editorText = text.Substring (0, cursorPosition) + text.Substring (cursorPosition + 1);
+      else {
+        parsedText = text.Substring (0, cursorPosition) + new string (' ', endPos - cursorPosition) + text.Substring (endPos + 1);
+        editorText = text.Substring (0, cursorPosition) + text.Substring (cursorPosition + 1, endPos - cursorPosition - 1) + text.Substring (endPos + 1);
+        cursorPosition = endPos - 1;
+      }
 
-			var project = Services.ProjectService.CreateDotNetProject ("C#");
-			project.References.Add (ProjectReference.CreateAssemblyReference ("System"));
-			project.References.Add (ProjectReference.CreateAssemblyReference ("System.Web"));
-			project.FileName = UnitTests.TestBase.GetTempFile (".csproj");
-			string file = UnitTests.TestBase.GetTempFile (extension);
-			project.AddFile (file);
+      var project = Services.ProjectService.CreateDotNetProject ("C#");
+      project.References.Add (ProjectReference.CreateAssemblyReference ("System"));
+      project.References.Add (ProjectReference.CreateAssemblyReference ("System.Web"));
+      project.FileName = UnitTests.TestBase.GetTempFile (".csproj");
+      string file = UnitTests.TestBase.GetTempFile (extension);
+      project.AddFile (file);
 
-			sev = new TestViewContent ();
-			await sev.Initialize (new FileDescriptor (file, null, project), null);
+      sev = new TestViewContent ();
+      await sev.Initialize (new FileDescriptor (file, null, project), null);
 
-			sev.Text = editorText;
-			sev.CursorPosition = cursorPosition;
+      sev.Text = editorText;
+      sev.CursorPosition = cursorPosition;
 
-			var parser = new WebFormsParser ();
-			var options = new ParseOptions {
-				Project = project,
-				FileName = file,
-				Content = new StringTextSource (parsedText)
-			};
-			sev.Editor.FileName = sev.FilePath;
+      var parser = new WebFormsParser ();
+      var options = new ParseOptions {
+        Project = project,
+        FileName = file,
+        Content = new StringTextSource (parsedText)
+      };
+      sev.Editor.FileName = sev.FilePath;
 
-			var parsedDoc = await parser.Parse (options, default(CancellationToken)) as WebFormsParsedDocument;
+      var parsedDoc = await parser.Parse (options, default(CancellationToken)) as WebFormsParsedDocument;
 
-			var documentContext = sev.GetContent<RoslynDocumentContext> ();
-			documentContext.SetParsedDocument (parsedDoc);
+      var documentContext = sev.GetContent<RoslynDocumentContext> ();
+      documentContext.SetParsedDocument (parsedDoc);
 
-			return new CreateEditorResult {
-				Extension = new WebFormsTestingEditorExtension (sev.Editor, documentContext),
-				EditorText = editorText,
-				ViewContent = sev
-			};
-		}
+      return new CreateEditorResult {
+        Extension = new WebFormsTestingEditorExtension (sev.Editor, documentContext),
+        EditorText = editorText,
+        ViewContent = sev
+      };
+    }
 
-		public class WebFormsTestingEditorExtension : WebFormsEditorExtension
-		{
-			public WebFormsTestingEditorExtension (TextEditor editor, DocumentContext documentContext)
-			{
-				Initialize (editor, documentContext);
-			}
+    public class WebFormsTestingEditorExtension : WebFormsEditorExtension
+    {
+      public WebFormsTestingEditorExtension (TextEditor editor, DocumentContext documentContext)
+      {
+        Initialize (editor, documentContext);
+      }
 
-			public CodeCompletionContext GetCodeCompletionContext (TestViewContent sev)
-			{
-				var ctx = new CodeCompletionContext ();
-				ctx.TriggerOffset = sev.CursorPosition;
+      public CodeCompletionContext GetCodeCompletionContext (TestViewContent sev)
+      {
+        var ctx = new CodeCompletionContext ();
+        ctx.TriggerOffset = sev.CursorPosition;
 
-				int line, column;
-				sev.GetLineColumnFromPosition (ctx.TriggerOffset, out line, out column);
-				ctx.TriggerLine = line;
-				ctx.TriggerLineOffset = column - 1;
+        int line, column;
+        sev.GetLineColumnFromPosition (ctx.TriggerOffset, out line, out column);
+        ctx.TriggerLine = line;
+        ctx.TriggerLineOffset = column - 1;
 
-				return ctx;
-			}
-		}
-	}
+        return ctx;
+      }
+    }
+  }
 }

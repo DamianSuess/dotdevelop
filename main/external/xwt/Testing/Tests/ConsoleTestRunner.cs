@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt
 {
-	public class ConsoleTestRunner
-	{
-		public void Run (string[] args)
-		{
-		}
-	}
+  public class ConsoleTestRunner
+  {
+    public void Run (string[] args)
+    {
+    }
+  }
 }
 

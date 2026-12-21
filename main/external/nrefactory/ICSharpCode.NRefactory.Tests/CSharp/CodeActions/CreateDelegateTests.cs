@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateDelegateTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestCreateDelegate ()
-		{
-			Test<CreateDelegateAction> (
+  [TestFixture]
+  public class CreateDelegateTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestCreateDelegate ()
+    {
+      Test<CreateDelegateAction> (
 @"
 class TestClass
 {
@@ -49,12 +49,12 @@ class TestClass
 	event MyEventHandler evt;
 }
 ");
-		}
-		
-		[Test()]
-		public void TestCreatePublicDelegate ()
-		{
-			Test<CreateDelegateAction> (
+    }
+    
+    [Test()]
+    public void TestCreatePublicDelegate ()
+    {
+      Test<CreateDelegateAction> (
 @"
 class TestClass
 {
@@ -67,7 +67,7 @@ class TestClass
 	public event MyEventHandler evt;
 }
 ");
-		}
+    }
 
-	}
+  }
 }

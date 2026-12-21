@@ -27,74 +27,74 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.Demo
 {
-	/// <summary>
-	/// Description of SemanticTreeDialog.
-	/// </summary>
-	public partial class SemanticTreeDialog : Form
-	{
-		public SemanticTreeDialog()
-		{
-			//
-			// The InitializeComponent() call is required for Windows Forms designer support.
-			//
-			InitializeComponent();
-		}
-		
-		public void AddRoot(string prefix, object obj)
-		{
-			var rootNode = MakeObjectNode(prefix, obj);
-			rootNode.Expand();
-			treeView.Nodes.Add(rootNode);
-		}
-		
-		TreeNode MakeObjectNode(string prefix, object obj)
-		{
-			if (obj == null)
-				return new TreeNode(prefix + "null");
-			if (obj is ResolveResult || (obj is Conversion && UseNodeForConversion((Conversion)obj))) {
-				TreeNode t = new TreeNode(prefix + obj.GetType().Name);
-				t.Tag = obj;
-				foreach (PropertyInfo p in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance)) {
-					if (p.Name == "ConstantValue" && !((ResolveResult)obj).IsCompileTimeConstant)
-						continue;
-					TreeNode child = MakePropertyNode(p.Name, p.PropertyType, p.GetValue(obj, null));
-					if (child != null)
-						t.Nodes.Add(child);
-				}
-				foreach (FieldInfo p in obj.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)) {
-					TreeNode child = MakePropertyNode(p.Name, p.FieldType, p.GetValue(obj));
-					if (child != null)
-						t.Nodes.Add(child);
-				}
-				return t;
-			} else {
-				return new TreeNode(prefix + obj.ToString());
-			}
-		}
-		
-		bool UseNodeForConversion(Conversion conversion)
-		{
-			return conversion.IsMethodGroupConversion || conversion.IsUserDefined;
-		}
-		
-		TreeNode MakePropertyNode(string propertyName, Type propertyType, object propertyValue)
-		{
-			if (propertyName == "IsError" && (propertyValue as bool?) == false)
-				return null;
-			if (propertyName == "IsCompileTimeConstant" && (propertyValue as bool?) == false)
-				return null;
-			if (propertyValue == null) {
-				return new TreeNode(propertyName + " = null");
-			}
-			if (propertyType.GetInterface("System.Collections.IEnumerable") != null && propertyType != typeof(string)) {
-				var collection = ((IEnumerable)propertyValue).Cast<object>().ToList();
-				var node = new TreeNode(propertyName + " = Collection with " + collection.Count + " elements");
-				foreach (object element in collection) {
-					node.Nodes.Add(MakeObjectNode("", element));
-				}
-				return node;
-			}
-			return MakeObjectNode(propertyName + " = ", propertyValue);
-		}
-	}
+  /// <summary>
+  /// Description of SemanticTreeDialog.
+  /// </summary>
+  public partial class SemanticTreeDialog : Form
+  {
+    public SemanticTreeDialog()
+    {
+      //
+      // The InitializeComponent() call is required for Windows Forms designer support.
+      //
+      InitializeComponent();
+    }
+    
+    public void AddRoot(string prefix, object obj)
+    {
+      var rootNode = MakeObjectNode(prefix, obj);
+      rootNode.Expand();
+      treeView.Nodes.Add(rootNode);
+    }
+    
+    TreeNode MakeObjectNode(string prefix, object obj)
+    {
+      if (obj == null)
+        return new TreeNode(prefix + "null");
+      if (obj is ResolveResult || (obj is Conversion && UseNodeForConversion((Conversion)obj))) {
+        TreeNode t = new TreeNode(prefix + obj.GetType().Name);
+        t.Tag = obj;
+        foreach (PropertyInfo p in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance)) {
+          if (p.Name == "ConstantValue" && !((ResolveResult)obj).IsCompileTimeConstant)
+            continue;
+          TreeNode child = MakePropertyNode(p.Name, p.PropertyType, p.GetValue(obj, null));
+          if (child != null)
+            t.Nodes.Add(child);
+        }
+        foreach (FieldInfo p in obj.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)) {
+          TreeNode child = MakePropertyNode(p.Name, p.FieldType, p.GetValue(obj));
+          if (child != null)
+            t.Nodes.Add(child);
+        }
+        return t;
+      } else {
+        return new TreeNode(prefix + obj.ToString());
+      }
+    }
+    
+    bool UseNodeForConversion(Conversion conversion)
+    {
+      return conversion.IsMethodGroupConversion || conversion.IsUserDefined;
+    }
+    
+    TreeNode MakePropertyNode(string propertyName, Type propertyType, object propertyValue)
+    {
+      if (propertyName == "IsError" && (propertyValue as bool?) == false)
+        return null;
+      if (propertyName == "IsCompileTimeConstant" && (propertyValue as bool?) == false)
+        return null;
+      if (propertyValue == null) {
+        return new TreeNode(propertyName + " = null");
+      }
+      if (propertyType.GetInterface("System.Collections.IEnumerable") != null && propertyType != typeof(string)) {
+        var collection = ((IEnumerable)propertyValue).Cast<object>().ToList();
+        var node = new TreeNode(propertyName + " = Collection with " + collection.Count + " elements");
+        foreach (object element in collection) {
+          node.Nodes.Add(MakeObjectNode("", element));
+        }
+        return node;
+      }
+      return MakeObjectNode(propertyName + " = ", propertyValue);
+    }
+  }
 }

@@ -25,67 +25,67 @@ using System.Collections.Generic;
 using Mono.Profiler;
 
 namespace Mono.Profiler.Widgets {
-	
-	internal class StatStore : ProfileStore {
+  
+  internal class StatStore : ProfileStore {
 
-		class StatNode : Node {
-		
-			static List<Node> children = new List<Node> ();
-			IStatisticalHitItem item;
-			
-			public static Comparison<Node> CompareByHits = delegate (Node a, Node b) {
-				return (b as StatNode).item.StatisticalHits.CompareTo ((a as StatNode).item.StatisticalHits);
-			};
+    class StatNode : Node {
+    
+      static List<Node> children = new List<Node> ();
+      IStatisticalHitItem item;
+      
+      public static Comparison<Node> CompareByHits = delegate (Node a, Node b) {
+        return (b as StatNode).item.StatisticalHits.CompareTo ((a as StatNode).item.StatisticalHits);
+      };
 
-			public StatNode (ProfileStore store, Node parent, IStatisticalHitItem item) : base (store, parent)
-			{
-				this.item = item;
-			}
-			
-			public override List<Node> Children {
-				get { return children; }
-			}
-			
-			public IStatisticalHitItem HitItem {
-				get { return item; }
-			}
+      public StatNode (ProfileStore store, Node parent, IStatisticalHitItem item) : base (store, parent)
+      {
+        this.item = item;
+      }
+      
+      public override List<Node> Children {
+        get { return children; }
+      }
+      
+      public IStatisticalHitItem HitItem {
+        get { return item; }
+      }
 
-			public override string Name {
-				get { return item.Name; }
-			}
-			
-			public override ulong Value {
-				get { return item.StatisticalHits; }
-			}
-		}
-		
-		ulong total_hits;
+      public override string Name {
+        get { return item.Name; }
+      }
+      
+      public override ulong Value {
+        get { return item.StatisticalHits; }
+      }
+    }
+    
+    ulong total_hits;
 
-		public StatStore (ProfilerEventHandler data, DisplayOptions options) : base (data, options)
-		{
-			nodes = new List<Node> ();
-			foreach (IStatisticalHitItem item in data.StatisticalHitItems) {
-				if (item.StatisticalHits <= 0)
-					continue;
-				total_hits += item.StatisticalHits;
-				nodes.Add (new StatNode (this, null, item));
-			}
-			nodes.Sort (StatNode.CompareByHits);
-		}
+    public StatStore (ProfilerEventHandler data, DisplayOptions options) : base (data, options)
+    {
+      nodes = new List<Node> ();
+      foreach (IStatisticalHitItem item in data.StatisticalHitItems) {
+        if (item.StatisticalHits <= 0)
+          continue;
+        total_hits += item.StatisticalHits;
+        nodes.Add (new StatNode (this, null, item));
+      }
+      nodes.Sort (StatNode.CompareByHits);
+    }
 
-		public IStatisticalHitItem this [int index] {
-			get { return (nodes [index] as StatNode).HitItem; }
-		}
+    public IStatisticalHitItem this [int index] {
+      get { return (nodes [index] as StatNode).HitItem; }
+    }
 
-		public override void GetValue (Gtk.TreeIter iter, int column, ref GLib.Value val)
-		{
-			Node node = (Node) iter;
-			if (column == 0)
-				val = new GLib.Value (node.Name);
-			else if (column == 1) {
-				double percent = (double) node.Value / (double) total_hits * 100.0;
-				val = new GLib.Value (String.Format ("{0,5:F2}%", percent));
-			}
-		}		
-	}
+    public override void GetValue (Gtk.TreeIter iter, int column, ref GLib.Value val)
+    {
+      Node node = (Node) iter;
+      if (column == 0)
+        val = new GLib.Value (node.Name);
+      else if (column == 1) {
+        double percent = (double) node.Value / (double) total_hits * 100.0;
+        val = new GLib.Value (String.Format ("{0,5:F2}%", percent));
+      }
+    }    
+  }
 }

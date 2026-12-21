@@ -2,8 +2,8 @@
 // Unit test for AvoidConstructorsInStaticTypesRule
 //
 // Authors:
-//	Lukasz Knop <lukasz.knop@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Lukasz Knop <lukasz.knop@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2007 Lukasz Knop
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -41,121 +41,121 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Correctness {
 
-	[TestFixture]
-	public class AvoidConstructorsInStaticTypesTest : TypeRuleTestFixture<AvoidConstructorsInStaticTypesRule> {
+  [TestFixture]
+  public class AvoidConstructorsInStaticTypesTest : TypeRuleTestFixture<AvoidConstructorsInStaticTypesRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		public class CannotBeMadeStatic_Method {
+    public class CannotBeMadeStatic_Method {
 
-			public void Method()
-			{
-			}
-		}
+      public void Method()
+      {
+      }
+    }
 
-		public class CannotBeMadeStatic_Field {
+    public class CannotBeMadeStatic_Field {
 
-			private int field = 42;
-		}
+      private int field = 42;
+    }
 
-		public class CannotBeMadeStatic_Ctor {
+    public class CannotBeMadeStatic_Ctor {
 
-			CannotBeMadeStatic_Ctor (int a, int b)
-			{
-			}
-		}
+      CannotBeMadeStatic_Ctor (int a, int b)
+      {
+      }
+    }
 
-		[Test]
-		public void TestClassCannotBeMadeStatic ()
-		{
-			AssertRuleSuccess<CannotBeMadeStatic_Method> ();
-			AssertRuleSuccess<CannotBeMadeStatic_Field> ();
-			AssertRuleSuccess<CannotBeMadeStatic_Ctor> ();
-		}
+    [Test]
+    public void TestClassCannotBeMadeStatic ()
+    {
+      AssertRuleSuccess<CannotBeMadeStatic_Method> ();
+      AssertRuleSuccess<CannotBeMadeStatic_Field> ();
+      AssertRuleSuccess<CannotBeMadeStatic_Ctor> ();
+    }
 
-		public class CouldBeStatic {
+    public class CouldBeStatic {
 
-			public static void Method ()
-			{
-			}
-		}
+      public static void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void TestClassCanBeMadeStatic ()
-		{
-			AssertRuleFailure<CouldBeStatic> (1);
-		}
+    [Test]
+    public void TestClassCanBeMadeStatic ()
+    {
+      AssertRuleFailure<CouldBeStatic> (1);
+    }
 
-		public class IsMadeStatic {
+    public class IsMadeStatic {
 
-			private IsMadeStatic ()
-			{
-			}
+      private IsMadeStatic ()
+      {
+      }
 
-			public static void Method ()
-			{
-			}
-		}
+      public static void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void TestClassHasNoPublicConstructors ()
-		{
-			AssertRuleSuccess<IsMadeStatic> ();
-		}
+    [Test]
+    public void TestClassHasNoPublicConstructors ()
+    {
+      AssertRuleSuccess<IsMadeStatic> ();
+    }
 
-		public class EmptyClass {
-			// this creates a public ctor
-		}
+    public class EmptyClass {
+      // this creates a public ctor
+    }
 
-		public class InheritClass : EmptyClass {
-			private int x;
+    public class InheritClass : EmptyClass {
+      private int x;
 
-			public void Show ()
-			{
-				Console.WriteLine (x);
-			}
-		}
+      public void Show ()
+      {
+        Console.WriteLine (x);
+      }
+    }
 
-		public class InheritAddingOnlyStatic : InheritClass {
+    public class InheritAddingOnlyStatic : InheritClass {
 
-			static string Message = "Hello";
+      static string Message = "Hello";
 
-			static public void Display ()
-			{
-				Console.WriteLine (Message);
-			}
-		}
+      static public void Display ()
+      {
+        Console.WriteLine (Message);
+      }
+    }
 
-		[Test]
-		public void Inheritance ()
-		{
-			AssertRuleFailure<EmptyClass> (1); // default, visible, ctor
-			AssertRuleSuccess<InheritClass> ();
-			AssertRuleSuccess<InheritAddingOnlyStatic> ();
-		}
+    [Test]
+    public void Inheritance ()
+    {
+      AssertRuleFailure<EmptyClass> (1); // default, visible, ctor
+      AssertRuleSuccess<InheritClass> ();
+      AssertRuleSuccess<InheritAddingOnlyStatic> ();
+    }
 
-		static class StaticClass {
+    static class StaticClass {
 
-			static void Show ()
-			{
-				Console.WriteLine ("hello");
-			}
-		}
+      static void Show ()
+      {
+        Console.WriteLine ("hello");
+      }
+    }
 
-		[Test]
-		public void StaticType ()
-		{
-			// the nice generic-based test syntax won't work on static types :(
-			Assembly a = typeof (AvoidConstructorsInStaticTypesTest).Assembly;
-			TypeDefinition type = DefinitionLoader.GetTypeDefinition (a, "Test.Rules.Correctness.AvoidConstructorsInStaticTypesTest/StaticClass");
-			AssertRuleDoesNotApply (type);
-		}
-	}
+    [Test]
+    public void StaticType ()
+    {
+      // the nice generic-based test syntax won't work on static types :(
+      Assembly a = typeof (AvoidConstructorsInStaticTypesTest).Assembly;
+      TypeDefinition type = DefinitionLoader.GetTypeDefinition (a, "Test.Rules.Correctness.AvoidConstructorsInStaticTypesTest/StaticClass");
+      AssertRuleDoesNotApply (type);
+    }
+  }
 }

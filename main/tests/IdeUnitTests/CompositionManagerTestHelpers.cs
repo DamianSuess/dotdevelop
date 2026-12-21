@@ -29,18 +29,18 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.Composition
 {
-	public static class CompositionManagerTestHelpers
-	{
-		public static void AssertExport<TExport, TActual> (this CompositionManager manager)
-		{
-			var export = manager.ExportProvider.GetExportedValue<TExport> ();
-			Assert.That (export, Is.TypeOf<TActual> ());
-		}
+  public static class CompositionManagerTestHelpers
+  {
+    public static void AssertExport<TExport, TActual> (this CompositionManager manager)
+    {
+      var export = manager.ExportProvider.GetExportedValue<TExport> ();
+      Assert.That (export, Is.TypeOf<TActual> ());
+    }
 
-		public static void AssertExportsContains<TExport, TActual> (this CompositionManager manager)
-		{
-			var export = manager.ExportProvider.GetExportedValues<TExport> ().Single ();
-			Assert.That (export, Is.TypeOf<TActual> ());
-		}
-	}
+    public static void AssertExportsContains<TExport, TActual> (this CompositionManager manager)
+    {
+      var export = manager.ExportProvider.GetExportedValues<TExport> ().Single ();
+      Assert.That (export, Is.TypeOf<TActual> ());
+    }
+  }
 }

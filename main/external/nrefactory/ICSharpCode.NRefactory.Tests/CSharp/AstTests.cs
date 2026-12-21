@@ -29,14 +29,14 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp
 {
-	[TestFixture]
+  [TestFixture]
 
-	public class AstTests
-	{
-		[Test]
-		public void TestDescendants ()
-		{
-			var tree = SyntaxTree.Parse(@"class Test
+  public class AstTests
+  {
+    [Test]
+    public void TestDescendants ()
+    {
+      var tree = SyntaxTree.Parse(@"class Test
 {
 	void Foo()
 	{
@@ -47,16 +47,16 @@ namespace ICSharpCode.NRefactory.CSharp
 		Call3();
 	}
 }");
-			var method = tree.GetNodeAt<MethodDeclaration>(6, 1);
-			// Body, Call1, Block, Call2 and Call 3
-			Assert.AreEqual(5, method.DescendantNodes().Count(n => n is Statement)); 
-		}
+      var method = tree.GetNodeAt<MethodDeclaration>(6, 1);
+      // Body, Call1, Block, Call2 and Call 3
+      Assert.AreEqual(5, method.DescendantNodes().Count(n => n is Statement)); 
+    }
 
 
-		[Test]
-		public void TestDescendantsWithPredicate ()
-		{
-			var tree = SyntaxTree.Parse(@"class Test
+    [Test]
+    public void TestDescendantsWithPredicate ()
+    {
+      var tree = SyntaxTree.Parse(@"class Test
 {
 	void Foo()
 	{
@@ -67,20 +67,20 @@ namespace ICSharpCode.NRefactory.CSharp
 		Call3();
 	}
 }");
-			var method = tree.GetNodeAt<MethodDeclaration>(6, 1);
-			// Body, Call1, Block and Call 3 - NOT call2
-			var childs = method.DescendantNodes(child => !(child is BlockStatement) || (((BlockStatement)child).Parent is MethodDeclaration)).Where(n => n is Statement).ToList();
-			Assert.AreEqual(4, childs.Count); 
-		}
-		
-		[Test]
-		public void GetNodesBetween()
-		{
-			var parser = new CSharpParser();
-			var expr = parser.ParseExpression("a*b+c*d");
-			var nodes = expr.GetNodesBetween(1, 3, 1, 6).ToList();
-			Assert.AreEqual(new[] { "b", "+", "c" }, nodes.Select(n => n.ToString()).ToList());
-		}
-	}
+      var method = tree.GetNodeAt<MethodDeclaration>(6, 1);
+      // Body, Call1, Block and Call 3 - NOT call2
+      var childs = method.DescendantNodes(child => !(child is BlockStatement) || (((BlockStatement)child).Parent is MethodDeclaration)).Where(n => n is Statement).ToList();
+      Assert.AreEqual(4, childs.Count); 
+    }
+    
+    [Test]
+    public void GetNodesBetween()
+    {
+      var parser = new CSharpParser();
+      var expr = parser.ParseExpression("a*b+c*d");
+      var nodes = expr.GetNodesBetween(1, 3, 1, 6).ToList();
+      Assert.AreEqual(new[] { "b", "+", "c" }, nodes.Select(n => n.ToString()).ToList());
+    }
+  }
 }
 

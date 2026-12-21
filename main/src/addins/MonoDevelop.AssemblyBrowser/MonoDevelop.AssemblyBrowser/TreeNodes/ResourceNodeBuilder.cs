@@ -31,35 +31,35 @@ using System;
 using MonoDevelop.Ide.Gui.Components;
 using MonoDevelop.Ide.Gui;
 using ICSharpCode.Decompiler.Metadata;
-	
+  
 namespace MonoDevelop.AssemblyBrowser
 {
-	class ResourceNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(Resource); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var resource = (Resource)dataObject;
-			return resource.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var resource = (Resource)dataObject;
-			nodeInfo.Label = Ide.TypeSystem.Ambience.EscapeText (resource.Name);
-			nodeInfo.Icon = Context.GetIcon (Stock.ResourceFileIcon);
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
-		{
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return false;
-		}
-	}
+  class ResourceNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(Resource); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var resource = (Resource)dataObject;
+      return resource.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var resource = (Resource)dataObject;
+      nodeInfo.Label = Ide.TypeSystem.Ambience.EscapeText (resource.Name);
+      nodeInfo.Icon = Context.GetIcon (Stock.ResourceFileIcon);
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
+    {
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return false;
+    }
+  }
 }

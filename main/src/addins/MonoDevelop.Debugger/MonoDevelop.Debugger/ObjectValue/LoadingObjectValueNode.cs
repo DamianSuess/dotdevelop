@@ -28,11 +28,11 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Debugger
 {
-	sealed class LoadingObjectValueNode : ObjectValueNode
-	{
-		public LoadingObjectValueNode (ObjectValueNode parent) : base (GettextCatalog.GetString ("Loading\u2026"))
-		{
-			Parent = parent;
-		}
-	}
+  sealed class LoadingObjectValueNode : ObjectValueNode
+  {
+    public LoadingObjectValueNode (ObjectValueNode parent) : base (GettextCatalog.GetString ("Loading\u2026"))
+    {
+      Parent = parent;
+    }
+  }
 }

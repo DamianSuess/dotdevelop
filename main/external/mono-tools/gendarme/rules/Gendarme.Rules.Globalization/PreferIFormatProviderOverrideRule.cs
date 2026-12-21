@@ -2,7 +2,7 @@
 // Gendarme.Rules.Globalization.PreferIFormatProviderOverrideRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -36,76 +36,76 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Globalization {
 
-	/// <summary>
-	/// This rule detects calls to method that could be changed to call an <c>override</c> accepting an
-	/// extra <c>System.IFormatProvider</c> or <c>System.Globalization.CultureInfo</c> parameter (the
-	/// later implements <c>System.IFormatProvider</c>).
-	/// Generally data displayed to the end user should be using 
-	/// <c>System.Globalization.CultureInfo.CurrentCulture</c> while other data (e.g. used internally,
-	/// stored in files/databases) should use <c>System.Globalization.CultureInfo.InvariantCulture</c>.
-	/// The rule will ignore the following special methods:
-	/// <list>
-	/// <item><c>System.Activator.CreateInstance</c></item>
-	/// <item><c>System.Resources.ResourceManager.GetObject</c></item>
-	/// <item><c>System.Resources.ResourceManager.GetString</c></item>
-	/// </list>
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public bool Confirm (double amount)
-	/// {
-	///	string msg = String.Format ("Accept payment of {0} ?", amount);
-	///	Transaction.Log ("{0} {1}", DateTime.Now, amount);
-	///	return Prompt (msg);
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public bool Confirm (double amount)
-	/// {
-	///	string msg = String.Format (CultureInfo.CurrentCulture, "Accept payment of {0} ?", amount);
-	///	Transaction.Log (CultureInfo.InvariantCulture, "{0} {1}", DateTime.Now, amount);
-	///	return Prompt (msg);
-	/// }
-	/// </code>
-	/// </example>
-	[Problem ("A call is made to a method for which an override, accepting an extra IFormatProvider or CultureInfo, is available")]
-	[Solution ("Specify how the string should be compared by adding the right IFormatProvider/CultureInfo value to the call")]
-	[FxCopCompatibility ("Microsoft.Globalization", "CA1304:SpecifyCultureInfo")]
-	[FxCopCompatibility ("Microsoft.Globalization", "CA1305:SpecifyIFormatProvider")]
-	public class PreferIFormatProviderOverrideRule : PreferOverrideBaseRule {
+  /// <summary>
+  /// This rule detects calls to method that could be changed to call an <c>override</c> accepting an
+  /// extra <c>System.IFormatProvider</c> or <c>System.Globalization.CultureInfo</c> parameter (the
+  /// later implements <c>System.IFormatProvider</c>).
+  /// Generally data displayed to the end user should be using 
+  /// <c>System.Globalization.CultureInfo.CurrentCulture</c> while other data (e.g. used internally,
+  /// stored in files/databases) should use <c>System.Globalization.CultureInfo.InvariantCulture</c>.
+  /// The rule will ignore the following special methods:
+  /// <list>
+  /// <item><c>System.Activator.CreateInstance</c></item>
+  /// <item><c>System.Resources.ResourceManager.GetObject</c></item>
+  /// <item><c>System.Resources.ResourceManager.GetString</c></item>
+  /// </list>
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public bool Confirm (double amount)
+  /// {
+  ///  string msg = String.Format ("Accept payment of {0} ?", amount);
+  ///  Transaction.Log ("{0} {1}", DateTime.Now, amount);
+  ///  return Prompt (msg);
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public bool Confirm (double amount)
+  /// {
+  ///  string msg = String.Format (CultureInfo.CurrentCulture, "Accept payment of {0} ?", amount);
+  ///  Transaction.Log (CultureInfo.InvariantCulture, "{0} {1}", DateTime.Now, amount);
+  ///  return Prompt (msg);
+  /// }
+  /// </code>
+  /// </example>
+  [Problem ("A call is made to a method for which an override, accepting an extra IFormatProvider or CultureInfo, is available")]
+  [Solution ("Specify how the string should be compared by adding the right IFormatProvider/CultureInfo value to the call")]
+  [FxCopCompatibility ("Microsoft.Globalization", "CA1304:SpecifyCultureInfo")]
+  [FxCopCompatibility ("Microsoft.Globalization", "CA1305:SpecifyIFormatProvider")]
+  public class PreferIFormatProviderOverrideRule : PreferOverrideBaseRule {
 
-		protected override bool CheckFirstParameter
-		{
-			get { return true; }
-		}
+    protected override bool CheckFirstParameter
+    {
+      get { return true; }
+    }
 
-		protected override bool IsPrefered (TypeReference type)
-		{
-			return (type.IsNamed ("System", "IFormatProvider") || type.IsNamed ("System.Globalization", "CultureInfo"));
-		}
+    protected override bool IsPrefered (TypeReference type)
+    {
+      return (type.IsNamed ("System", "IFormatProvider") || type.IsNamed ("System.Globalization", "CultureInfo"));
+    }
 
-		protected override bool IsSpecialCase (MethodReference method)
-		{
-			if ((method == null) || method.IsNamed ("System", "Activator", "CreateInstance"))
-				return true;
+    protected override bool IsSpecialCase (MethodReference method)
+    {
+      if ((method == null) || method.IsNamed ("System", "Activator", "CreateInstance"))
+        return true;
 
-			TypeReference type = method.DeclaringType;
-			if (!type.IsNamed ("System.Resources", "ResourceManager"))
-				return false;
+      TypeReference type = method.DeclaringType;
+      if (!type.IsNamed ("System.Resources", "ResourceManager"))
+        return false;
 
-			string name = method.Name;
-			return (name == "GetObject" || name == "GetString");
-		}
+      string name = method.Name;
+      return (name == "GetObject" || name == "GetString");
+    }
 
-		protected override void Report (MethodDefinition method, Instruction instruction, MethodReference prefered)
-		{
-			string msg = String.Format (CultureInfo.InvariantCulture,
-				"Consider using the perfered '{0}' override.", prefered.GetFullName ());
-			Runner.Report (method, instruction, Severity.Medium, Confidence.High, msg);
-		}
-	}
+    protected override void Report (MethodDefinition method, Instruction instruction, MethodReference prefered)
+    {
+      string msg = String.Format (CultureInfo.InvariantCulture,
+        "Consider using the perfered '{0}' override.", prefered.GetFullName ());
+      Runner.Report (method, instruction, Severity.Medium, Confidence.High, msg);
+    }
+  }
 }

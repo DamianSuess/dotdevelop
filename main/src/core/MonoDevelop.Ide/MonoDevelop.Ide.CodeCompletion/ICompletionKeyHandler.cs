@@ -28,29 +28,29 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public interface ICompletionDataKeyHandler
-	{
-		/// <summary>
-		/// Returns true if the character typed should be used to filter the specified completion
-		/// item.  A character will be checked to see if it should filter an item.  If not, it will be
-		/// checked to see if it should commit that item.  If it does neither, then completion will
-		/// be dismissed.
-		/// </summary>
-		bool IsFilterCharacter(CompletionData completionItem, char ch, string textTypedSoFar);
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  public interface ICompletionDataKeyHandler
+  {
+    /// <summary>
+    /// Returns true if the character typed should be used to filter the specified completion
+    /// item.  A character will be checked to see if it should filter an item.  If not, it will be
+    /// checked to see if it should commit that item.  If it does neither, then completion will
+    /// be dismissed.
+    /// </summary>
+    bool IsFilterCharacter(CompletionData completionItem, char ch, string textTypedSoFar);
 
-		/// <summary>
-		/// Returns true if the character is one that can commit the specified completion item. A
-		/// character will be checked to see if it should filter an item.  If not, it will be checked
-		/// to see if it should commit that item.  If it does neither, then completion will be
-		/// dismissed.
-		/// </summary>
-		bool IsCommitCharacter(CompletionData completionItem, char ch, string textTypedSoFar);
+    /// <summary>
+    /// Returns true if the character is one that can commit the specified completion item. A
+    /// character will be checked to see if it should filter an item.  If not, it will be checked
+    /// to see if it should commit that item.  If it does neither, then completion will be
+    /// dismissed.
+    /// </summary>
+    bool IsCommitCharacter(CompletionData completionItem, char ch, string textTypedSoFar);
 
-		/// <summary>
-		/// Returns true if the enter key that was typed should also be sent through to the editor
-		/// after committing the provided completion item.
-		/// </summary>
-		bool SendEnterThroughToEditor(CompletionData completionItem, string textTypedSoFar);
-	}	
+    /// <summary>
+    /// Returns true if the enter key that was typed should also be sent through to the editor
+    /// after committing the provided completion item.
+    /// </summary>
+    bool SendEnterThroughToEditor(CompletionData completionItem, string textTypedSoFar);
+  }  
 }

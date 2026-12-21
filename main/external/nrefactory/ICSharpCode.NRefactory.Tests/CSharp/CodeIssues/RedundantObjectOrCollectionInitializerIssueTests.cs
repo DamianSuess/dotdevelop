@@ -30,13 +30,13 @@ using NUnit.Framework;
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
    
-	[TestFixture]
-	public class RedundantObjectOrCollectionInitializerIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantObjectOrCollectionInitializerIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -44,7 +44,7 @@ class TestClass
 		var x = new TestClass () { };
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -53,11 +53,11 @@ class TestClass
 	}
 }";
             Test<RedundantObjectOrCollectionInitializerIssue>(input, 1, output);
-		}
+    }
 
         [Test]
-	    public void TestDisable()
-	    {
+      public void TestDisable()
+      {
             TestWrongContext<RedundantObjectOrCollectionInitializerIssue>(@" class TestClass
     {
         void TestMethod()
@@ -66,12 +66,12 @@ class TestClass
             var x = new TestClass() { };
         }
     }");
-	    }
+      }
 
-		[Test]
-		public void TestNoArgumentList ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoArgumentList ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -79,7 +79,7 @@ class TestClass
 		var x = new TestClass { };
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -87,13 +87,13 @@ class TestClass
 		var x = new TestClass ();
 	}
 }";
-			Test<RedundantObjectOrCollectionInitializerIssue> (input, 1, output);
-		}
+      Test<RedundantObjectOrCollectionInitializerIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	public int Prop { get; set; }
@@ -103,7 +103,7 @@ class TestClass
 		var y = new TestClass () { Prop = 1 };
 	}
 }";
-			Test<RedundantObjectOrCollectionInitializerIssue> (input, 0);
-		}
-	}
+      Test<RedundantObjectOrCollectionInitializerIssue> (input, 0);
+    }
+  }
 }

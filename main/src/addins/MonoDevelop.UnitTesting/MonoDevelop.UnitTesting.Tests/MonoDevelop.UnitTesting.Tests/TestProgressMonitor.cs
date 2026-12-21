@@ -29,24 +29,24 @@ using System.Threading;
 
 namespace MonoDevelop.UnitTesting.Tests
 {
-	class TestProgressMonitor : ITestProgressMonitor
-	{
-		public CancellationToken CancellationToken { get; set; }
+  class TestProgressMonitor : ITestProgressMonitor
+  {
+    public CancellationToken CancellationToken { get; set; }
 
-		public void BeginTest (UnitTest test)
-		{
-		}
+    public void BeginTest (UnitTest test)
+    {
+    }
 
-		public void EndTest (UnitTest test, UnitTestResult result)
-		{
-		}
+    public void EndTest (UnitTest test, UnitTestResult result)
+    {
+    }
 
-		public void ReportRuntimeError (string message, Exception exception)
-		{
-		}
+    public void ReportRuntimeError (string message, Exception exception)
+    {
+    }
 
-		public void WriteGlobalLog (string message)
-		{
-		}
-	}
+    public void WriteGlobalLog (string message)
+    {
+    }
+  }
 }

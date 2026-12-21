@@ -2,7 +2,7 @@
 // Unit tests for AvoidVisibleNestedTypesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,100 +34,100 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class AvoidVisibleNestedTypesTest : TypeRuleTestFixture<AvoidVisibleNestedTypesRule> {
+  [TestFixture]
+  public class AvoidVisibleNestedTypesTest : TypeRuleTestFixture<AvoidVisibleNestedTypesRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// note: SimpleTypes.* are nested
-			AssertRuleDoesNotApply<Confidence> ();		// enum
-			AssertRuleDoesNotApply<IRule> ();		// interface
-			AssertRuleDoesNotApply<AvoidVisibleNestedTypesTest> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // note: SimpleTypes.* are nested
+      AssertRuleDoesNotApply<Confidence> ();    // enum
+      AssertRuleDoesNotApply<IRule> ();    // interface
+      AssertRuleDoesNotApply<AvoidVisibleNestedTypesTest> ();
+    }
 
-		public enum PublicEnum {
-		}
+    public enum PublicEnum {
+    }
 
-		public interface PublicInterface {
-		}
+    public interface PublicInterface {
+    }
 
-		public class PublicClass {
-		}
+    public class PublicClass {
+    }
 
-		public struct PublicStruct {
-		}
+    public struct PublicStruct {
+    }
 
-		[Test]
-		public void Public ()
-		{
-			AssertRuleFailure<PublicEnum> (1);
-			AssertRuleFailure<PublicInterface> (1);
-			AssertRuleFailure<PublicClass> (1);
-			AssertRuleFailure<PublicStruct> (1);
-		}
+    [Test]
+    public void Public ()
+    {
+      AssertRuleFailure<PublicEnum> (1);
+      AssertRuleFailure<PublicInterface> (1);
+      AssertRuleFailure<PublicClass> (1);
+      AssertRuleFailure<PublicStruct> (1);
+    }
 
-		protected enum ProtectedEnum {
-		}
+    protected enum ProtectedEnum {
+    }
 
-		protected interface ProtectedInterface {
-		}
+    protected interface ProtectedInterface {
+    }
 
-		protected class ProtectedClass {
-		}
+    protected class ProtectedClass {
+    }
 
-		protected struct ProtectedStruct {
-		}
+    protected struct ProtectedStruct {
+    }
 
-		[Test]
-		public void Protected ()
-		{
-			AssertRuleFailure<ProtectedEnum> (1);
-			AssertRuleFailure<ProtectedInterface> (1);
-			AssertRuleFailure<ProtectedClass> (1);
-			AssertRuleFailure<ProtectedStruct> (1);
-		}
+    [Test]
+    public void Protected ()
+    {
+      AssertRuleFailure<ProtectedEnum> (1);
+      AssertRuleFailure<ProtectedInterface> (1);
+      AssertRuleFailure<ProtectedClass> (1);
+      AssertRuleFailure<ProtectedStruct> (1);
+    }
 
-		private enum PrivateEnum {
-		}
+    private enum PrivateEnum {
+    }
 
-		private interface PrivateInterface {
-		}
+    private interface PrivateInterface {
+    }
 
-		private class PrivateClass {
-		}
+    private class PrivateClass {
+    }
 
-		private struct PrivateStruct {
-		}
+    private struct PrivateStruct {
+    }
 
-		[Test]
-		public void Private ()
-		{
-			AssertRuleSuccess<PrivateEnum> ();
-			AssertRuleSuccess<PrivateInterface> ();
-			AssertRuleSuccess<PrivateClass> ();
-			AssertRuleSuccess<PrivateStruct> ();
-		}
+    [Test]
+    public void Private ()
+    {
+      AssertRuleSuccess<PrivateEnum> ();
+      AssertRuleSuccess<PrivateInterface> ();
+      AssertRuleSuccess<PrivateClass> ();
+      AssertRuleSuccess<PrivateStruct> ();
+    }
 
-		private enum InternalEnum {
-		}
+    private enum InternalEnum {
+    }
 
-		private interface InternalInterface {
-		}
+    private interface InternalInterface {
+    }
 
-		private class InternalClass {
-		}
+    private class InternalClass {
+    }
 
-		private struct InternalStruct {
-		}
+    private struct InternalStruct {
+    }
 
-		[Test]
-		public void Internal ()
-		{
-			AssertRuleSuccess<InternalEnum> ();
-			AssertRuleSuccess<InternalInterface> ();
-			AssertRuleSuccess<InternalClass> ();
-			AssertRuleSuccess<InternalStruct> ();
-		}
-	}
+    [Test]
+    public void Internal ()
+    {
+      AssertRuleSuccess<InternalEnum> ();
+      AssertRuleSuccess<InternalInterface> ();
+      AssertRuleSuccess<InternalClass> ();
+      AssertRuleSuccess<InternalStruct> ();
+    }
+  }
 }

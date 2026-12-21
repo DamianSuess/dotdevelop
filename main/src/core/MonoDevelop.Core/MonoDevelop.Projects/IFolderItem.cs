@@ -29,8 +29,8 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public interface IFolderItem
-	{
-		FilePath BaseDirectory { get; }
-	}
+  public interface IFolderItem
+  {
+    FilePath BaseDirectory { get; }
+  }
 }

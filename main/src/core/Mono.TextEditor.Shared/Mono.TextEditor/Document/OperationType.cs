@@ -36,9 +36,9 @@ using System.Threading;
 
 namespace Mono.TextEditor
 {
-	enum OperationType
-	{
-		Undefined,
-		Format
-	}
+  enum OperationType
+  {
+    Undefined,
+    Format
+  }
 }

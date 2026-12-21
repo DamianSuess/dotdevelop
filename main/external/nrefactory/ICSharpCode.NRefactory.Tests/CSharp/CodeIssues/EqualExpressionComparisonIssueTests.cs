@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class EqualExpressionComparisonIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestEquality ()
-		{
-			Test<EqualExpressionComparisonIssue>(@"class Foo
+  [TestFixture]
+  public class EqualExpressionComparisonIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestEquality ()
+    {
+      Test<EqualExpressionComparisonIssue>(@"class Foo
 {
 	static int Bar (object o)
 	{
@@ -54,13 +54,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return 5;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestInequality ()
-		{
-			Test<EqualExpressionComparisonIssue>(@"class Foo
+    [Test]
+    public void TestInequality ()
+    {
+      Test<EqualExpressionComparisonIssue>(@"class Foo
 {
 	static int Bar (object o)
 	{
@@ -77,13 +77,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return 5;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestEquals ()
-		{
-			Test<EqualExpressionComparisonIssue>(@"class Foo
+    [Test]
+    public void TestEquals ()
+    {
+      Test<EqualExpressionComparisonIssue>(@"class Foo
 {
 	static int Bar (object o)
 	{
@@ -100,12 +100,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNotEquals ()
-		{
-			Test<EqualExpressionComparisonIssue>(@"class Foo
+    [Test]
+    public void TestNotEquals ()
+    {
+      Test<EqualExpressionComparisonIssue>(@"class Foo
 {
 	static int Bar (object o)
 	{
@@ -122,12 +122,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestStaticEquals ()
-		{
-			Test<EqualExpressionComparisonIssue>(@"class Foo
+    [Test]
+    public void TestStaticEquals ()
+    {
+      Test<EqualExpressionComparisonIssue>(@"class Foo
 {
 	static int Bar (object o)
 	{
@@ -144,12 +144,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNotStaticEquals ()
-		{
-			Test<EqualExpressionComparisonIssue>(@"class Foo
+    [Test]
+    public void TestNotStaticEquals ()
+    {
+      Test<EqualExpressionComparisonIssue>(@"class Foo
 {
 	static int Bar (object o)
 	{
@@ -166,12 +166,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<EqualExpressionComparisonIssue>(@"class Foo
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<EqualExpressionComparisonIssue>(@"class Foo
 {
 	static int Bar (object o)
 	{
@@ -181,8 +181,8 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return 5;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

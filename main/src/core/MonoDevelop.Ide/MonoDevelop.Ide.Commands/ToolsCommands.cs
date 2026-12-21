@@ -36,143 +36,143 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Commands
 {
-	public enum ToolCommands
-	{
-		AddinManager,
-		ToolList,
-		InstrumentationViewer,
-		ToggleSessionRecorder,
-		ReplaySession,
-		EditCustomTools,
-	}
+  public enum ToolCommands
+  {
+    AddinManager,
+    ToolList,
+    InstrumentationViewer,
+    ToggleSessionRecorder,
+    ReplaySession,
+    EditCustomTools,
+  }
 
-	internal class AddinManagerHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			AddinsUpdateHandler.ShowManager ();
-		}
-	}
+  internal class AddinManagerHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      AddinsUpdateHandler.ShowManager ();
+    }
+  }
 
-	internal class RunCustomToolHandler : CommandHandler
-	{
-		ExternalTools.ExternalTool tool;
+  internal class RunCustomToolHandler : CommandHandler
+  {
+    ExternalTools.ExternalTool tool;
 
-		public RunCustomToolHandler (ExternalTools.ExternalTool tool)
-		{
-			this.tool = tool;
-		}
+    public RunCustomToolHandler (ExternalTools.ExternalTool tool)
+    {
+      this.tool = tool;
+    }
 
-		protected override void Run ()
-		{
-			tool.Run ();
-		}
-	}
+    protected override void Run ()
+    {
+      tool.Run ();
+    }
+  }
 
-	internal class ToolListHandler : CommandHandler
-	{
-		protected override void Update (CommandArrayInfo info)
-		{
-			foreach (ExternalTools.ExternalTool externalTool in ExternalTools.ExternalToolService.Tools) {
-				//Create CommandInfo object
-				CommandInfo commandInfo = new CommandInfo ();
-				commandInfo.Text = externalTool.MenuCommand;
-				commandInfo.Description = GettextCatalog.GetString ("Start tool {0}", string.Join (string.Empty, externalTool.MenuCommand.Split('&')));
-				commandInfo.AccelKey = externalTool.AccelKey;
+  internal class ToolListHandler : CommandHandler
+  {
+    protected override void Update (CommandArrayInfo info)
+    {
+      foreach (ExternalTools.ExternalTool externalTool in ExternalTools.ExternalToolService.Tools) {
+        //Create CommandInfo object
+        CommandInfo commandInfo = new CommandInfo ();
+        commandInfo.Text = externalTool.MenuCommand;
+        commandInfo.Description = GettextCatalog.GetString ("Start tool {0}", string.Join (string.Empty, externalTool.MenuCommand.Split('&')));
+        commandInfo.AccelKey = externalTool.AccelKey;
 
-				//Add menu item
-				info.Add (commandInfo, externalTool);
+        //Add menu item
+        info.Add (commandInfo, externalTool);
 
-			}
-			if (info.Count > 0)
-				info.AddSeparator ();
-		}
+      }
+      if (info.Count > 0)
+        info.AddSeparator ();
+    }
 
-		protected override void Run (object dataItem)
-		{
-			ExternalTools.ExternalTool tool = (ExternalTools.ExternalTool)dataItem;
-			tool.Run ();
-		}
-	}
+    protected override void Run (object dataItem)
+    {
+      ExternalTools.ExternalTool tool = (ExternalTools.ExternalTool)dataItem;
+      tool.Run ();
+    }
+  }
 
-	internal class EditCustomToolsHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Text = ExternalTools.ExternalToolService.Tools.Count > 0 ? GettextCatalog.GetString ("Edit Custom Tools...") : GettextCatalog.GetString ("Add Custom Tool...");
-		}
-		
-		protected override void Run ()
-		{
-			IdeApp.Workbench.ShowGlobalPreferencesDialog (IdeServices.DesktopService.GetFocusedTopLevelWindow (), "ExternalTools");
-		}
-	}
+  internal class EditCustomToolsHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      info.Text = ExternalTools.ExternalToolService.Tools.Count > 0 ? GettextCatalog.GetString ("Edit Custom Tools...") : GettextCatalog.GetString ("Add Custom Tool...");
+    }
+    
+    protected override void Run ()
+    {
+      IdeApp.Workbench.ShowGlobalPreferencesDialog (IdeServices.DesktopService.GetFocusedTopLevelWindow (), "ExternalTools");
+    }
+  }
 
-	internal class InstrumentationViewerHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			MonoDevelop.Core.Instrumentation.InstrumentationService.StartMonitor ();
-		}
-		
-		protected override void Update (CommandInfo info)
-		{
-			info.Visible = MonoDevelop.Core.Instrumentation.InstrumentationService.Enabled;
-		}
-	}
+  internal class InstrumentationViewerHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      MonoDevelop.Core.Instrumentation.InstrumentationService.StartMonitor ();
+    }
+    
+    protected override void Update (CommandInfo info)
+    {
+      info.Visible = MonoDevelop.Core.Instrumentation.InstrumentationService.Enabled;
+    }
+  }
 
-	internal class ToggleSessionRecorderHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			if (AutoTestService.CurrentRecordSession == null) {
-				AutoTestService.StartRecordingSession ();
-			} else {
-				var selector = new FileSelectorDialog ("Save session as...", Gtk.FileChooserAction.Save);
-				try {
-					var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
+  internal class ToggleSessionRecorderHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      if (AutoTestService.CurrentRecordSession == null) {
+        AutoTestService.StartRecordingSession ();
+      } else {
+        var selector = new FileSelectorDialog ("Save session as...", Gtk.FileChooserAction.Save);
+        try {
+          var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
 
-					if (result == (int)Gtk.ResponseType.Cancel) {
-						return;
-					}
+          if (result == (int)Gtk.ResponseType.Cancel) {
+            return;
+          }
 
-					AutoTestService.StopRecordingSession (selector.Filename);
-				} finally {
-					selector.Destroy ();
-				}
-			}
-		}
+          AutoTestService.StopRecordingSession (selector.Filename);
+        } finally {
+          selector.Destroy ();
+        }
+      }
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Visible = IdeApp.Preferences.EnableAutomatedTesting;
-			info.Text = AutoTestService.CurrentRecordSession == null ? "Start Session Recorder" : "Stop Session Recorder";
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Visible = IdeApp.Preferences.EnableAutomatedTesting;
+      info.Text = AutoTestService.CurrentRecordSession == null ? "Start Session Recorder" : "Stop Session Recorder";
+    }
+  }
 
-	internal class ReplaySessionHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			var selector = new FileSelectorDialog ("Open session");
-			string filename = null;
-			try {
-				var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
+  internal class ReplaySessionHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      var selector = new FileSelectorDialog ("Open session");
+      string filename = null;
+      try {
+        var result = MessageService.RunCustomDialog (selector, MessageService.RootWindow);
 
-				if (result == (int)Gtk.ResponseType.Cancel) {
-					return;
-				}
+        if (result == (int)Gtk.ResponseType.Cancel) {
+          return;
+        }
 
-				filename = selector.Filename;
-			} finally {
-				selector.Destroy ();
-			}
-			AutoTestService.ReplaySessionFromFile (filename);
-		}
+        filename = selector.Filename;
+      } finally {
+        selector.Destroy ();
+      }
+      AutoTestService.ReplaySessionFromFile (filename);
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Visible = IdeApp.Preferences.EnableAutomatedTesting;
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Visible = IdeApp.Preferences.EnableAutomatedTesting;
+    }
+  }
 }

@@ -4,9 +4,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("Debugger.Soft.AspNet", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Debugging")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Debugging")]
 
 [assembly:AddinName ("Mono Soft Debugger Support for ASP.NET")]
 [assembly:AddinDescription ("Mono Soft Debugger Support for ASP.NET")]

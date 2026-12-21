@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class AddArgumentNameTests : ContextActionTestBase
-	{
-		[Test]
-		public void MethodInvocation1()
-		{
-			Test<AddArgumentNameAction>(@"
+  [TestFixture]
+  public class AddArgumentNameTests : ContextActionTestBase
+  {
+    [Test]
+    public void MethodInvocation1()
+    {
+      Test<AddArgumentNameAction>(@"
 class TestClass
 {
 	public void Foo(int a, int b, float c = 0.1){}
@@ -51,12 +51,12 @@ class TestClass
 		Foo (a: 1, b: 2);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void MethodInvocation2()
-		{
-			Test<AddArgumentNameAction>(@"
+    [Test]
+    public void MethodInvocation2()
+    {
+      Test<AddArgumentNameAction>(@"
 class TestClass
 {
 	public void Foo(int a, int b, float c = 0.1){}
@@ -73,12 +73,12 @@ class TestClass
 		Foo (a: 1, b: 2);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void AttributeUsage()
-		{
-			Test<AddArgumentNameAction>(@"
+    [Test]
+    public void AttributeUsage()
+    {
+      Test<AddArgumentNameAction>(@"
 using System;
 public class AnyClass
 {
@@ -91,12 +91,12 @@ public class AnyClass
 	[Obsolete(message: "" "", error: true)]
 	static void Old() { }
 }");
-		}
+    }
 
-		[Test]
-		public void AttributeNamedArgument()
-		{
-			Test<AddArgumentNameAction>(@"
+    [Test]
+    public void AttributeNamedArgument()
+    {
+      Test<AddArgumentNameAction>(@"
 class MyAttribute : System.Attribute
 {
 	public string Name1 { get; set; }
@@ -135,12 +135,12 @@ public class Test
 {
 }
 ");
-		}
+    }
 
-		[Test]
-		public void AttributeNamedArgumentInvalidCase()
-		{
-			TestWrongContext<AddArgumentNameAction>(@"
+    [Test]
+    public void AttributeNamedArgumentInvalidCase()
+    {
+      TestWrongContext<AddArgumentNameAction>(@"
 class MyAttribute : System.Attribute
 {
 	public string Name1 { get; set; }
@@ -160,12 +160,12 @@ public class Test
 {
 }
 ");
-		}
+    }
 
-		[Test]
-		public void IndexerInvocation()
-		{
-			Test<AddArgumentNameAction>(@"
+    [Test]
+    public void IndexerInvocation()
+    {
+      Test<AddArgumentNameAction>(@"
 public class TestClass
 {
 	public int this[int i, int j]
@@ -198,13 +198,13 @@ internal class Test
 		int a = TestBases [i: 1, j: 2];
 	}
 }");
-		}
-	
-		[Test]
-		public void TestParamsInvalidContext()
-		{
+    }
+  
+    [Test]
+    public void TestParamsInvalidContext()
+    {
 
-			TestWrongContext<AddArgumentNameAction>(@"
+      TestWrongContext<AddArgumentNameAction>(@"
 class TestClass
 {
 	public void F()
@@ -212,7 +212,7 @@ class TestClass
 		System.Console.WriteLine (""foo"", 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, $12);
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

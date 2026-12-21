@@ -26,56 +26,56 @@
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Convert assignment to 'if'",
-	               Description = "Convert assignment to 'if'")]
-	public class ConvertAssignmentToIfAction : SpecializedCodeAction<AssignmentExpression>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, AssignmentExpression node)
-		{
-			if (!node.OperatorToken.Contains(context.Location) || !(node.Parent is ExpressionStatement))
-				return null;
+  [ContextAction("Convert assignment to 'if'",
+                 Description = "Convert assignment to 'if'")]
+  public class ConvertAssignmentToIfAction : SpecializedCodeAction<AssignmentExpression>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, AssignmentExpression node)
+    {
+      if (!node.OperatorToken.Contains(context.Location) || !(node.Parent is ExpressionStatement))
+        return null;
 
-			if (node.Right is ConditionalExpression)
-				return CreateForConditionalExpression(context, node, (ConditionalExpression)node.Right);
+      if (node.Right is ConditionalExpression)
+        return CreateForConditionalExpression(context, node, (ConditionalExpression)node.Right);
 
-			var bOp = node.Right as BinaryOperatorExpression;
-			if (bOp != null && bOp.Operator == BinaryOperatorType.NullCoalescing)
-				return CreateForNullCoalesingExpression(context, node, bOp);
-			return null;
-		}
+      var bOp = node.Right as BinaryOperatorExpression;
+      if (bOp != null && bOp.Operator == BinaryOperatorType.NullCoalescing)
+        return CreateForNullCoalesingExpression(context, node, bOp);
+      return null;
+    }
 
-		static CodeAction CreateForConditionalExpression(RefactoringContext ctx, AssignmentExpression node, ConditionalExpression conditionalExpression)
-		{
-			return new CodeAction (
-				ctx.TranslateString("Replace with 'if' statement"),
-				script => {
-					var ifStatement = new IfElseStatement(
-						conditionalExpression.Condition.Clone(),
-						new AssignmentExpression(node.Left.Clone(), node.Operator, conditionalExpression.TrueExpression.Clone()),
-						new AssignmentExpression(node.Left.Clone(), node.Operator, conditionalExpression.FalseExpression.Clone())
-					);
-					script.Replace(node.Parent, ifStatement); 
-				},
-				node.OperatorToken
-			);
-		}
+    static CodeAction CreateForConditionalExpression(RefactoringContext ctx, AssignmentExpression node, ConditionalExpression conditionalExpression)
+    {
+      return new CodeAction (
+        ctx.TranslateString("Replace with 'if' statement"),
+        script => {
+          var ifStatement = new IfElseStatement(
+            conditionalExpression.Condition.Clone(),
+            new AssignmentExpression(node.Left.Clone(), node.Operator, conditionalExpression.TrueExpression.Clone()),
+            new AssignmentExpression(node.Left.Clone(), node.Operator, conditionalExpression.FalseExpression.Clone())
+          );
+          script.Replace(node.Parent, ifStatement); 
+        },
+        node.OperatorToken
+      );
+    }
 
-		static CodeAction CreateForNullCoalesingExpression(RefactoringContext ctx, AssignmentExpression node, BinaryOperatorExpression bOp)
-		{
-			return new CodeAction (
-				ctx.TranslateString("Replace with 'if' statement"),
-				script => {
-					var ifStatement = new IfElseStatement(
-						new BinaryOperatorExpression(bOp.Left.Clone(), BinaryOperatorType.InEquality, new NullReferenceExpression()), 
-						new AssignmentExpression(node.Left.Clone(), node.Operator, bOp.Left.Clone()),
-						new AssignmentExpression(node.Left.Clone(), node.Operator, bOp.Right.Clone())
-					);
-					script.Replace(node.Parent, ifStatement); 
-				},
-				node.OperatorToken
-			);
-		}
+    static CodeAction CreateForNullCoalesingExpression(RefactoringContext ctx, AssignmentExpression node, BinaryOperatorExpression bOp)
+    {
+      return new CodeAction (
+        ctx.TranslateString("Replace with 'if' statement"),
+        script => {
+          var ifStatement = new IfElseStatement(
+            new BinaryOperatorExpression(bOp.Left.Clone(), BinaryOperatorType.InEquality, new NullReferenceExpression()), 
+            new AssignmentExpression(node.Left.Clone(), node.Operator, bOp.Left.Clone()),
+            new AssignmentExpression(node.Left.Clone(), node.Operator, bOp.Right.Clone())
+          );
+          script.Replace(node.Parent, ifStatement); 
+        },
+        node.OperatorToken
+      );
+    }
 
-	}
+  }
 }
 

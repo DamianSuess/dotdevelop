@@ -27,15 +27,15 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	[Flags]
-	public enum ProjectFeatures
-	{
-		None = 0,
-		Build = 1,
-		Execute = 2,
-		Configurations = 4,
-		RunConfigurations = 8,
-		UserSpecificRunConfigurations = 16
-	}
+  [Flags]
+  public enum ProjectFeatures
+  {
+    None = 0,
+    Build = 1,
+    Execute = 2,
+    Configurations = 4,
+    RunConfigurations = 8,
+    UserSpecificRunConfigurations = 16
+  }
 }
 

@@ -30,8 +30,8 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public abstract class ItemTemplatePackageInstaller
-	{
-		public abstract Task Run (Project project, IEnumerable<TemplatePackageReference> packageReferences);
-	}
+  public abstract class ItemTemplatePackageInstaller
+  {
+    public abstract Task Run (Project project, IEnumerable<TemplatePackageReference> packageReferences);
+  }
 }

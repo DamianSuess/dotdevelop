@@ -48,8 +48,8 @@
   <ItemGroup> 
     <EmbeddedResource Include="Resources\layout\Main.axml" />
     <EmbeddedResource Include="Resources\values\Strings.xml">
-			<Generator>MSBuild:UpdateGeneratedFiles</Generator>
-	</EmbeddedResource>
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+  </EmbeddedResource>
     <EmbeddedResource Include="Resources\mipmap-hdpi\Icon.png" />
     <EmbeddedResource Include="Resources\mipmap-mdpi\Icon.png" />
     <EmbeddedResource Include="Resources\mipmap-xhdpi\Icon.png" />

@@ -29,73 +29,73 @@ using static Xwt.Interop.DllImportGtk;
 
 namespace Xwt.GtkBackend
 {
-	public class Gtk3FontChooserDialog : Gtk.Dialog
-	{
-		
-		public Gtk3FontChooserDialog (IntPtr raw) : base(raw)
-		{
-		}
+  public class Gtk3FontChooserDialog : Gtk.Dialog
+  {
+    
+    public Gtk3FontChooserDialog (IntPtr raw) : base(raw)
+    {
+    }
 
-		public Gtk3FontChooserDialog (string title, Gtk.Window parent = null) : base (IntPtr.Zero)
-		{
-			IntPtr ptitle = GLib.Marshaller.StringToPtrGStrdup (title);
-			Raw = gtk_font_chooser_dialog_new(ptitle, parent == null ? IntPtr.Zero : parent.Handle);
-			GLib.Marshaller.Free (ptitle);
+    public Gtk3FontChooserDialog (string title, Gtk.Window parent = null) : base (IntPtr.Zero)
+    {
+      IntPtr ptitle = GLib.Marshaller.StringToPtrGStrdup (title);
+      Raw = gtk_font_chooser_dialog_new(ptitle, parent == null ? IntPtr.Zero : parent.Handle);
+      GLib.Marshaller.Free (ptitle);
 
-			using (GLib.Value val = new GLib.Value (true)) {
-				SetProperty ("show-preview-entry", val);
-			}
-		}
+      using (GLib.Value val = new GLib.Value (true)) {
+        SetProperty ("show-preview-entry", val);
+      }
+    }
 
-		public static new GLib.GType GType { 
-			get {
-				IntPtr raw_ret = gtk_font_chooser_widget_get_type();
-				GLib.GType ret = new GLib.GType(raw_ret);
-				return ret;
-			}
-		}
+    public static new GLib.GType GType { 
+      get {
+        IntPtr raw_ret = gtk_font_chooser_widget_get_type();
+        GLib.GType ret = new GLib.GType(raw_ret);
+        return ret;
+      }
+    }
 
-		public string FontName {
-			get  {
-				using (GLib.Value property = GetProperty ("font")) {
-					string result = (string)property;
-					return result;
-				}
-			}
-			set  {
-				using (GLib.Value val = new GLib.Value (value)) {
-					SetProperty ("font", val);
-				}
-			}
-		}
+    public string FontName {
+      get  {
+        using (GLib.Value property = GetProperty ("font")) {
+          string result = (string)property;
+          return result;
+        }
+      }
+      set  {
+        using (GLib.Value val = new GLib.Value (value)) {
+          SetProperty ("font", val);
+        }
+      }
+    }
 
-		public void SetFontName (string fontname)
-		{
-			FontName = fontname;
-		}
+    public void SetFontName (string fontname)
+    {
+      FontName = fontname;
+    }
 
-		public string PreviewText {
-			get {
-				using (GLib.Value property = GetProperty ("preview-text")) {
-					string result = (string)property;
-					return result;
-				}
-			}
-			set {
-				using (GLib.Value val = new GLib.Value (value)) {
-					SetProperty ("preview-text", val);
-				}
-			}
-		}
+    public string PreviewText {
+      get {
+        using (GLib.Value property = GetProperty ("preview-text")) {
+          string result = (string)property;
+          return result;
+        }
+      }
+      set {
+        using (GLib.Value val = new GLib.Value (value)) {
+          SetProperty ("preview-text", val);
+        }
+      }
+    }
 
-		[GLib.Signal("font-activated")]
-		public event EventHandler FontActivated {
-			add {
-				AddSignalHandler ("font-activated", value, typeof (EventArgs));
-			}
-			remove {
-				RemoveSignalHandler ("font-activated", value);
-			}
-		}
-	}
+    [GLib.Signal("font-activated")]
+    public event EventHandler FontActivated {
+      add {
+        AddSignalHandler ("font-activated", value, typeof (EventArgs));
+      }
+      remove {
+        RemoveSignalHandler ("font-activated", value);
+      }
+    }
+  }
 }

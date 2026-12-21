@@ -34,61 +34,61 @@ using System.IO;
 
 namespace Mono.Addins.MSBuild
 {
-	public class ResolveAddinReferences: Task
-	{
-		List<TaskItem> references = new List<TaskItem> ();
-		ITaskItem[] addinReferences;
-		string extensionDomain;
-		
-		public override bool Execute ()
-		{
-			if (string.IsNullOrEmpty (extensionDomain)) {
-				Log.LogError ("ExtensionDomain item not found");
-				return false;
-			}
-			if (addinReferences == null) {
-				return true;
-			}
+  public class ResolveAddinReferences: Task
+  {
+    List<TaskItem> references = new List<TaskItem> ();
+    ITaskItem[] addinReferences;
+    string extensionDomain;
+    
+    public override bool Execute ()
+    {
+      if (string.IsNullOrEmpty (extensionDomain)) {
+        Log.LogError ("ExtensionDomain item not found");
+        return false;
+      }
+      if (addinReferences == null) {
+        return true;
+      }
 
-			Application app = SetupService.GetExtensibleApplication (extensionDomain);
-			if (app == null) {
-				Log.LogError ("Extension domain '{0}' not found", extensionDomain);
-				return false;
-			}
-			
-			foreach (ITaskItem item in addinReferences) {
-				string addinId = item.ItemSpec.Replace (':',',');
-				Addin addin = app.Registry.GetAddin (addinId);
-				if (addin == null) {
-					Log.LogError ("Add-in '{0}' not found", addinId);
-					return false;
-				}
-				if (addin.Description == null) {
-					Log.LogError ("Add-in '{0}' could not be loaded", addinId);
-					return false;
-				}
-				foreach (string asm in addin.Description.MainModule.Assemblies) {
-					string file = Path.Combine (addin.Description.BasePath, Util.NormalizePath (asm));
-					TaskItem ti = new TaskItem (file);
-					references.Add (ti);
-				}
-			}
-			return true;
-		}
-		
-		public ITaskItem[] AddinReferences {
-			get { return addinReferences; }
-			set { addinReferences = value; }
-		}
-		
-		public string ExtensionDomain {
-			get { return extensionDomain; }
-			set { extensionDomain = value; }
-		}
-		
-		[Output]
-		public ITaskItem[] References {
-			get { return references.ToArray (); }
-		}
-	}
+      Application app = SetupService.GetExtensibleApplication (extensionDomain);
+      if (app == null) {
+        Log.LogError ("Extension domain '{0}' not found", extensionDomain);
+        return false;
+      }
+      
+      foreach (ITaskItem item in addinReferences) {
+        string addinId = item.ItemSpec.Replace (':',',');
+        Addin addin = app.Registry.GetAddin (addinId);
+        if (addin == null) {
+          Log.LogError ("Add-in '{0}' not found", addinId);
+          return false;
+        }
+        if (addin.Description == null) {
+          Log.LogError ("Add-in '{0}' could not be loaded", addinId);
+          return false;
+        }
+        foreach (string asm in addin.Description.MainModule.Assemblies) {
+          string file = Path.Combine (addin.Description.BasePath, Util.NormalizePath (asm));
+          TaskItem ti = new TaskItem (file);
+          references.Add (ti);
+        }
+      }
+      return true;
+    }
+    
+    public ITaskItem[] AddinReferences {
+      get { return addinReferences; }
+      set { addinReferences = value; }
+    }
+    
+    public string ExtensionDomain {
+      get { return extensionDomain; }
+      set { extensionDomain = value; }
+    }
+    
+    [Output]
+    public ITaskItem[] References {
+      get { return references.ToArray (); }
+    }
+  }
 }

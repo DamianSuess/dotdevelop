@@ -7,24 +7,24 @@ using System;
 using Gtk;
 
 namespace Mono.Profiler {
-	public partial class MainWindow: Gtk.Window
-	{	
-		public MainWindow (): base (Gtk.WindowType.Toplevel)
-		{
-			Build ();
-		}
-		
-		public Mono.Profiler.HeapSnapshotExplorer HeapExplorer {
-			get {
-				return heapExplorer;
-			}
-		}
-		
-		protected void OnDeleteEvent (object sender, DeleteEventArgs a)
-		{
-			Application.Quit ();
-			a.RetVal = true;
-		}
-	}
+  public partial class MainWindow: Gtk.Window
+  {  
+    public MainWindow (): base (Gtk.WindowType.Toplevel)
+    {
+      Build ();
+    }
+    
+    public Mono.Profiler.HeapSnapshotExplorer HeapExplorer {
+      get {
+        return heapExplorer;
+      }
+    }
+    
+    protected void OnDeleteEvent (object sender, DeleteEventArgs a)
+    {
+      Application.Quit ();
+      a.RetVal = true;
+    }
+  }
 }
 

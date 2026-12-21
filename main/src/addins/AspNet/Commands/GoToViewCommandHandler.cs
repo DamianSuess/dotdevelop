@@ -32,39 +32,39 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.AspNet.Commands
 {
-	class GoToViewCommandHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			MvcCommandsCommonHandler.Update (info);
-		}
+  class GoToViewCommandHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      MvcCommandsCommonHandler.Update (info);
+    }
 
-		protected override void Run ()
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			var method = MethodDeclarationAtCaret.Create (doc);
-			string controllerName = method.GetParentMvcControllerName ();
+    protected override void Run ()
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      var method = MethodDeclarationAtCaret.Create (doc);
+      string controllerName = method.GetParentMvcControllerName ();
 
-			var baseDirectory = doc.FileName.ParentDirectory.ParentDirectory;
+      var baseDirectory = doc.FileName.ParentDirectory.ParentDirectory;
 
-			string actionName = method.Name;
-			var viewFoldersPaths = new [] {
-				baseDirectory.Combine ("Views", controllerName),
-				baseDirectory.Combine ("Views", "Shared")
-			};
-			var viewExtensions = new [] { ".aspx", ".cshtml" };
+      string actionName = method.Name;
+      var viewFoldersPaths = new [] {
+        baseDirectory.Combine ("Views", controllerName),
+        baseDirectory.Combine ("Views", "Shared")
+      };
+      var viewExtensions = new [] { ".aspx", ".cshtml" };
 
-			foreach (var folder in viewFoldersPaths) {
-				foreach (var ext in viewExtensions) {
-					var possibleFile = folder.Combine (actionName + ext);
-					if (File.Exists (possibleFile)) {
-						IdeApp.Workbench.OpenDocument (possibleFile, doc.Owner);
-						return;
-					}
-				}
-			}
+      foreach (var folder in viewFoldersPaths) {
+        foreach (var ext in viewExtensions) {
+          var possibleFile = folder.Combine (actionName + ext);
+          if (File.Exists (possibleFile)) {
+            IdeApp.Workbench.OpenDocument (possibleFile, doc.Owner);
+            return;
+          }
+        }
+      }
 
-			MessageService.ShowError (GettextCatalog.GetString ("Matching view cannot be found."));
-		}
-	}
+      MessageService.ShowError (GettextCatalog.GetString ("Matching view cannot be found."));
+    }
+  }
 }

@@ -12,7 +12,7 @@ using System.Reflection.Emit;
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class CompiledRegexRunner : RegexRunner {
         NoParamDelegate goMethod;
         FindFirstCharDelegate findFirstCharMethod;
@@ -39,10 +39,10 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
         }
     }
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal delegate void NoParamDelegate (RegexRunner r);
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal delegate bool FindFirstCharDelegate (RegexRunner r);
     
 }

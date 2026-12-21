@@ -6,13 +6,13 @@ using System;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0029InvalidConversionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestConversion()
-		{
-			var input = @"
+  [TestFixture]
+  public class CS0029InvalidConversionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestConversion()
+    {
+      var input = @"
 class TestClass
 {
 enum Enum{ };
@@ -22,7 +22,7 @@ enum Enum{ };
 		x = i;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 enum Enum{ };
@@ -32,13 +32,13 @@ enum Enum{ };
 		x = (int)i;
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
-		
-		[Test]
-		public void TestConversionInInitializer()
-		{
-			var input = @"
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
+    
+    [Test]
+    public void TestConversionInInitializer()
+    {
+      var input = @"
 class TestClass
 {
 enum Enum{ };
@@ -47,7 +47,7 @@ enum Enum{ };
 		int x = i;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 enum Enum{ };
@@ -56,13 +56,13 @@ enum Enum{ };
 		int x = (int)i;
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
-		
-		[Test]
-		public void TestClassConversion()
-		{
-			var input = @"
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
+    
+    [Test]
+    public void TestClassConversion()
+    {
+      var input = @"
 class Base {}
 class Test: Base {}
 class TestClass
@@ -73,13 +73,13 @@ class TestClass
 		x = i;
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, 0);
-		}
+      Test<CS0029InvalidConversionIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestConversionDoubleFloat()
-		{
-			var input = @"
+    [Test]
+    public void TestConversionDoubleFloat()
+    {
+      var input = @"
 class Foo
 {
 	void Bar () {
@@ -88,7 +88,7 @@ class Foo
 		fc = c;
 	}
 }";
-			var output = @"
+      var output = @"
 class Foo
 {
 	void Bar () {
@@ -98,13 +98,13 @@ class Foo
 	}
 }";
 
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
 
-		[Test]
-		public void TestConversionEnumToInt()
-		{
-			var input = @"
+    [Test]
+    public void TestConversionEnumToInt()
+    {
+      var input = @"
 class Foo
 {
 	enum Enum { Zero }
@@ -114,7 +114,7 @@ class Foo
 		val = e;
 	}
 }";
-			var output = @"
+      var output = @"
 class Foo
 {
 	enum Enum { Zero }
@@ -124,13 +124,13 @@ class Foo
 		val = (int)e;
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
 
-		[Test]
-		public void TestConversionSameType()
-		{
-			var input = @"
+    [Test]
+    public void TestConversionSameType()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -140,13 +140,13 @@ class TestClass
 		$x = i;
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, 0);
-		}
-		
-		[Test]
-		public void TestUserDefinedAddition()
-		{
-			var input = @"
+      Test<CS0029InvalidConversionIssue>(input, 0);
+    }
+    
+    [Test]
+    public void TestUserDefinedAddition()
+    {
+      var input = @"
 struct Vector {
   public static explicit operator Point(Vector v) { return new Point(); }
 }
@@ -161,13 +161,13 @@ class TestClass
 		$p += new Vector();
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, 0);
-		}
+      Test<CS0029InvalidConversionIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestImplicitOperator()
-		{
-			var input = @"
+    [Test]
+    public void TestImplicitOperator()
+    {
+      var input = @"
 struct Vector {
   public static implicit operator Point(Vector v) { return new Point(); }
 }
@@ -184,13 +184,13 @@ class TestClass
 		p = new Vector ();
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, 0);
-		}
-		
-		[Test]
-		public void TestAssignZeroToEnum()
-		{
-			var input = @"using System;
+      Test<CS0029InvalidConversionIssue>(input, 0);
+    }
+    
+    [Test]
+    public void TestAssignZeroToEnum()
+    {
+      var input = @"using System;
 class TestClass
 {
 	void TestMethod ()
@@ -199,13 +199,13 @@ class TestClass
 		c = 0;
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, 0);
-		}
-		
-		[Test]
-		public void AssignCustomClassToString()
-		{
-			Test<CS0029InvalidConversionIssue>(@"
+      Test<CS0029InvalidConversionIssue>(input, 0);
+    }
+    
+    [Test]
+    public void AssignCustomClassToString()
+    {
+      Test<CS0029InvalidConversionIssue>(@"
 class TestClass
 {
 	void TestMethod ()
@@ -220,15 +220,15 @@ class TestClass
 		var x = this;
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 12490 - Cast warnings with literals 
-		/// </summary>
-		[Test]
-		public void TestBug12490()
-		{
-			var input = @"
+    /// <summary>
+    /// Bug 12490 - Cast warnings with literals 
+    /// </summary>
+    [Test]
+    public void TestBug12490()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -237,15 +237,15 @@ class TestClass
 		t = 6;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void TestReturnInMethod()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void TestReturnInMethod()
+    {
+      var input = @"
 class TestClass
 {
 	enum Enum{ };
@@ -254,7 +254,7 @@ class TestClass
 		return i;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	enum Enum{ };
@@ -263,13 +263,13 @@ class TestClass
 		return (int)i;
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
 
-		[Test]
-		public void TestReturnInMethodChangeReturnType()
-		{
-			var input = @"
+    [Test]
+    public void TestReturnInMethodChangeReturnType()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -277,7 +277,7 @@ class TestClass
 		return ""foo"";
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	string TestMethod ()
@@ -285,14 +285,14 @@ class TestClass
 		return ""foo"";
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
 
-		
-		[Test]
-		public void TestReturnInAnonymousMethod()
-		{
-			var input = @"using System;
+    
+    [Test]
+    public void TestReturnInAnonymousMethod()
+    {
+      var input = @"using System;
 
 class TestClass
 {
@@ -304,7 +304,7 @@ class TestClass
 		};
 	}
 }";
-			var output = @"using System;
+      var output = @"using System;
 
 class TestClass
 {
@@ -316,14 +316,14 @@ class TestClass
 		};
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
 
 
-		[Test]
-		public void TestReturnInProperty()
-		{
-			var input = @"
+    [Test]
+    public void TestReturnInProperty()
+    {
+      var input = @"
 class TestClass
 {
 	enum Enum{ A };
@@ -333,7 +333,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	enum Enum{ A };
@@ -343,13 +343,13 @@ class TestClass
 		}
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
 
-		[Test]
-		public void TestCall()
-		{
-			var input = @"
+    [Test]
+    public void TestCall()
+    {
+      var input = @"
 class TestClass
 {
 	enum Enum{ };
@@ -359,7 +359,7 @@ class TestClass
 		Foo (""Bar"", i);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	enum Enum{ };
@@ -369,14 +369,14 @@ class TestClass
 		Foo (""Bar"", (int)i);
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
 
 
-		[Test]
-		public void TestCallWithOverloads()
-		{
-			var input = @"
+    [Test]
+    public void TestCallWithOverloads()
+    {
+      var input = @"
 class TestClass
 {
 	enum Enum{ };
@@ -387,15 +387,15 @@ class TestClass
 		Foo (""Bar"", i);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestCallWithOverloads2()
-		{
-			var input = @"
+    [Test]
+    public void TestCallWithOverloads2()
+    {
+      var input = @"
 class TestClass
 {
 	enum Enum{ };
@@ -406,15 +406,15 @@ class TestClass
 		Foo (""Bar"", i);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
 
-		[Test]
-		public void TestArrayInitializer()
-		{
-			var input = @"
+    [Test]
+    public void TestArrayInitializer()
+    {
+      var input = @"
 class TestClass
 {
 	enum Enum{ A }
@@ -423,7 +423,7 @@ class TestClass
 		System.Console.WriteLine (new int[] { Enum.A });
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	enum Enum{ A }
@@ -432,13 +432,13 @@ class TestClass
 		System.Console.WriteLine (new int[] { (int)Enum.A });
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
-		
-		[Test]
-		public void ExplicitConversionFromUnknownType()
-		{
-			string input = @"
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
+    
+    [Test]
+    public void ExplicitConversionFromUnknownType()
+    {
+      string input = @"
 class Test {
 	void M(MissingInterface m) {
 		this.Project = (Project)m;
@@ -446,13 +446,13 @@ class Test {
 	public Project Project { get; set; }
 }
 class Project : MissingInterface {}";
-			TestWrongContext<CS0029InvalidConversionIssue>(input);
-		}
+      TestWrongContext<CS0029InvalidConversionIssue>(input);
+    }
 
-		[Test]
-		public void TestFixedConversion()
-		{
-			var input = @"unsafe struct TestMe
+    [Test]
+    public void TestFixedConversion()
+    {
+      var input = @"unsafe struct TestMe
 {
 	fixed int textureID[8], fooBar[12];
 
@@ -463,15 +463,15 @@ class Project : MissingInterface {}";
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0029InvalidConversionIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestBinaryOperator()
-		{
-			var input = @"
+    [Test]
+    public void TestBinaryOperator()
+    {
+      var input = @"
 class TestClass
 {
 enum Enum{ };
@@ -481,7 +481,7 @@ enum Enum{ };
 		x = i + i;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 enum Enum{ };
@@ -491,13 +491,13 @@ enum Enum{ };
 		x = (int)(i + i);
 	}
 }";
-			Test<CS0029InvalidConversionIssue>(input, output);
-		}
-	
-		[Test]
-		public void TestDeclarationFix ()
-		{
-			Test<CS0029InvalidConversionIssue>(@"
+      Test<CS0029InvalidConversionIssue>(input, output);
+    }
+  
+    [Test]
+    public void TestDeclarationFix ()
+    {
+      Test<CS0029InvalidConversionIssue>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -508,12 +508,12 @@ class TestClass
 {
 	List<string> str = new List<string> ();
 }");
-		}
+    }
 
-		[Test]
-		public void TestLocalDeclarationFix ()
-		{
-			Test<CS0029InvalidConversionIssue>(@"
+    [Test]
+    public void TestLocalDeclarationFix ()
+    {
+      Test<CS0029InvalidConversionIssue>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -530,12 +530,12 @@ class TestClass
 		var str = new List<string> ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void LinqQueryBug()
-		{
-			var input = @"
+    [Test]
+    public void LinqQueryBug()
+    {
+      var input = @"
 using System;
 
 public static class FooExt
@@ -561,7 +561,7 @@ public class EmptyClass
 	}
 }
 ";
-			TestWrongContext<CS0029InvalidConversionIssue> (input);
-		}
-	}
+      TestWrongContext<CS0029InvalidConversionIssue> (input);
+    }
+  }
 }

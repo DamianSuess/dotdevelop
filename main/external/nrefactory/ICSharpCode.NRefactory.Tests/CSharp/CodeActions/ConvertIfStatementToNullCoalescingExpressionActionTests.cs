@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertIfStatementToNullCoalescingExpressionActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestDeclaration ()
-		{
-			string input = @"
+  [TestFixture]
+  public class ConvertIfStatementToNullCoalescingExpressionActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestDeclaration ()
+    {
+      string input = @"
 class TestClass
 {
 	void Foo()
@@ -52,7 +52,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 class TestClass
 {
 	void Foo()
@@ -66,13 +66,13 @@ class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
+    }
 
-		[Test]
-		public void TestYodaConditionals ()
-		{
-			string input = @"
+    [Test]
+    public void TestYodaConditionals ()
+    {
+      string input = @"
 class TestClass
 {
 	void Foo()
@@ -88,7 +88,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 class TestClass
 {
 	void Foo()
@@ -102,13 +102,13 @@ class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
+    }
 
-		[Test]
-		public void TestAssignment ()
-		{
-			string input = @"
+    [Test]
+    public void TestAssignment ()
+    {
+      string input = @"
 class TestClass
 {
 	void Foo()
@@ -125,7 +125,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 class TestClass
 {
 	void Foo()
@@ -140,13 +140,13 @@ class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
+    }
 
-		[Test]
-		public void TestIsolated ()
-		{
-			string input = @"
+    [Test]
+    public void TestIsolated ()
+    {
+      string input = @"
 class TestClass
 {
 	object o;
@@ -158,7 +158,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 class TestClass
 {
 	object o;
@@ -169,13 +169,13 @@ class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
+    }
 
-		[Test]
-		public void TestBlock ()
-		{
-			string input = @"
+    [Test]
+    public void TestBlock ()
+    {
+      string input = @"
 class TestClass
 {
 	void Foo()
@@ -193,7 +193,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 class TestClass
 {
 	void Foo()
@@ -207,13 +207,13 @@ class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
+    }
 
-		[Test]
-		public void TestInvertedCondition ()
-		{
-			string input = @"
+    [Test]
+    public void TestInvertedCondition ()
+    {
+      string input = @"
 class TestClass
 {
 	void Foo()
@@ -232,7 +232,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 class TestClass
 {
 	void Foo()
@@ -246,13 +246,13 @@ class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new ConvertIfStatementToNullCoalescingExpressionAction(), input));
+    }
 
-		[Test]
-		public void TestDisabledForImproperCondition()
-		{
-			string input = @"
+    [Test]
+    public void TestDisabledForImproperCondition()
+    {
+      string input = @"
 class TestClass
 {
 	void Foo()
@@ -270,7 +270,7 @@ class TestClass
 }
 ";
 
-			TestWrongContext<ConvertIfStatementToNullCoalescingExpressionAction>(input);
-		}
-	}
+      TestWrongContext<ConvertIfStatementToNullCoalescingExpressionAction>(input);
+    }
+  }
 }

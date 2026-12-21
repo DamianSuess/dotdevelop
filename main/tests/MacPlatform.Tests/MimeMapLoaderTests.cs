@@ -32,26 +32,26 @@ using NUnit.Framework;
 
 namespace MacPlatform.Tests
 {
-	[TestFixture]
-	public class MimeMapLoaderTests
-	{
-		[TestCase ("text/css\t\t\t\t\tcss", "text/css", ".css")]
-		[TestCase ("#text/abc\ntext/css\t\t\t\t\tcss", "text/css", ".css")]
-		[TestCase ("video/mp4\t\t\t\t\tmp4", "video/mp4", ".mp4")]
-		[TestCase ("text/x-c\t\t\t\t\tc h", "text/x-c", ".c")]
-		[TestCase ("text/x-c\t\t\t\t\tc h", "text/x-c", ".h")]
-		public void MimeMap (string line, string mimeType, string extension)
-		{
-			var map = new Dictionary<string, string> ();
-			var stringReader = new StringReader (line);
-			var loader = new MimeMapLoader (map);
-			loader.LoadMimeMap (stringReader);
+  [TestFixture]
+  public class MimeMapLoaderTests
+  {
+    [TestCase ("text/css\t\t\t\t\tcss", "text/css", ".css")]
+    [TestCase ("#text/abc\ntext/css\t\t\t\t\tcss", "text/css", ".css")]
+    [TestCase ("video/mp4\t\t\t\t\tmp4", "video/mp4", ".mp4")]
+    [TestCase ("text/x-c\t\t\t\t\tc h", "text/x-c", ".c")]
+    [TestCase ("text/x-c\t\t\t\t\tc h", "text/x-c", ".h")]
+    public void MimeMap (string line, string mimeType, string extension)
+    {
+      var map = new Dictionary<string, string> ();
+      var stringReader = new StringReader (line);
+      var loader = new MimeMapLoader (map);
+      loader.LoadMimeMap (stringReader);
 
-			string matchedMimeType = null;
-			map.TryGetValue (extension, out matchedMimeType);
+      string matchedMimeType = null;
+      map.TryGetValue (extension, out matchedMimeType);
 
-			Assert.AreEqual (mimeType, matchedMimeType);
-		}
-	}
+      Assert.AreEqual (mimeType, matchedMimeType);
+    }
+  }
 }
 

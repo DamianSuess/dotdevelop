@@ -2,9 +2,9 @@
 // Gendarme.Framework.DocumentationUriAttribute class
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2008 Néstor Salceda
+//   (C) 2008 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -29,17 +29,17 @@
 using System;
 
 namespace Gendarme.Framework {
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
-	public sealed class DocumentationUriAttribute : Attribute {
-		
-		public DocumentationUriAttribute (string documentationUri) 
-		{
-			DocumentationUri = new Uri (documentationUri);
-		}
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
+  public sealed class DocumentationUriAttribute : Attribute {
+    
+    public DocumentationUriAttribute (string documentationUri) 
+    {
+      DocumentationUri = new Uri (documentationUri);
+    }
 
-		public Uri DocumentationUri {
-			get;
-			private set;
-		}
-	}
+    public Uri DocumentationUri {
+      get;
+      private set;
+    }
+  }
 }

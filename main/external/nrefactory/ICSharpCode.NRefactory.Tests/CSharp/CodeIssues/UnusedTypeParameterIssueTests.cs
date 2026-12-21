@@ -29,40 +29,40 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UnusedTypeParameterIssueTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class UnusedTypeParameterIssueTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void TestUnusedTypeParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestUnusedTypeParameter ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod<T> ()
 	{
 	}
 }";
-			Test<UnusedTypeParameterIssue> (input, 1);
-		}
+      Test<UnusedTypeParameterIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestUsedTypeParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestUsedTypeParameter ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod<T> (T i)
 	{
 	}
 }";
-			var input2 = @"
+      var input2 = @"
 class TestClass {
 	T TestMethod<T> ()
 	{
 	}
 }";
-			Test<UnusedTypeParameterIssue> (input, 0);
-			Test<UnusedTypeParameterIssue> (input2, 0);
-		}
+      Test<UnusedTypeParameterIssue> (input, 0);
+      Test<UnusedTypeParameterIssue> (input2, 0);
+    }
 
-	}
+  }
 }

@@ -2,7 +2,7 @@
 // ReplaceWithIsOperatorIssue.cs
 //
 // Author:
-//	   Ji Kun <jikun.nus@gmail.com>
+//     Ji Kun <jikun.nus@gmail.com>
 //
 // Copyright (c) 2013 Ji Kun
 //
@@ -32,63 +32,63 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Operator 'is' can be used",
-		Description = "Operator Is can be used instead of comparing object GetType() and instances of System.Type object.",
-		Category = IssueCategories.CodeQualityIssues,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "OperatorIsCanBeUsed")]
-	public class OperatorIsCanBeUsedIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Operator 'is' can be used",
+    Description = "Operator Is can be used instead of comparing object GetType() and instances of System.Type object.",
+    Category = IssueCategories.CodeQualityIssues,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "OperatorIsCanBeUsed")]
+  public class OperatorIsCanBeUsedIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		sealed class GatherVisitor : GatherVisitorBase<OperatorIsCanBeUsedIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
-			{
-			}
+    sealed class GatherVisitor : GatherVisitorBase<OperatorIsCanBeUsedIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
+      {
+      }
 
-			static readonly AstNode pattern = 
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(
-					new InvocationExpression(new MemberReferenceExpression(new AnyNode("a"), "GetType"), null),
-					BinaryOperatorType.Equality,
-					new TypeOfExpression(new AnyNode("b"))
-				);
+      static readonly AstNode pattern = 
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(
+          new InvocationExpression(new MemberReferenceExpression(new AnyNode("a"), "GetType"), null),
+          BinaryOperatorType.Equality,
+          new TypeOfExpression(new AnyNode("b"))
+        );
 
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
 
-				var m = pattern.Match(binaryOperatorExpression);
-				if (!m.Success)
-					return;
+        var m = pattern.Match(binaryOperatorExpression);
+        if (!m.Success)
+          return;
 
-				Expression identifier = m.Get<Expression>("a").Single();
-				AstType type = m.Get<AstType>("b").Single();
-				
-				var typeResolved = ctx.Resolve(type) as TypeResolveResult;
-				if (typeResolved == null)
-					return;
+        Expression identifier = m.Get<Expression>("a").Single();
+        AstType type = m.Get<AstType>("b").Single();
+        
+        var typeResolved = ctx.Resolve(type) as TypeResolveResult;
+        if (typeResolved == null)
+          return;
 
-				if (typeResolved.Type.Kind == TypeKind.Class) {
-					if (!typeResolved.Type.GetDefinition().IsSealed) {
-						return;
-					}
-				}
+        if (typeResolved.Type.Kind == TypeKind.Class) {
+          if (!typeResolved.Type.GetDefinition().IsSealed) {
+            return;
+          }
+        }
 
-				AddIssue(new CodeIssue(
-					binaryOperatorExpression, 
-					ctx.TranslateString("Operator 'is' can be used"), 
-					ctx.TranslateString("Replace with 'is' operator"), 
-					script => {
-						var isExpr = new IsExpression(identifier.Clone(), type.Clone());
-						script.Replace(binaryOperatorExpression, isExpr);
-					}
-				));
-			}
-		}
-	}
+        AddIssue(new CodeIssue(
+          binaryOperatorExpression, 
+          ctx.TranslateString("Operator 'is' can be used"), 
+          ctx.TranslateString("Replace with 'is' operator"), 
+          script => {
+            var isExpr = new IsExpression(identifier.Clone(), type.Clone());
+            script.Replace(binaryOperatorExpression, isExpr);
+          }
+        ));
+      }
+    }
+  }
 }
 

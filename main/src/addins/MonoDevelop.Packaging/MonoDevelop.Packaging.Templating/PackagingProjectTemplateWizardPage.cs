@@ -34,139 +34,139 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.Packaging.Templating
 {
-	class PackagingProjectTemplateWizardPage : WizardPage
-	{
-		readonly string title = GettextCatalog.GetString ("Configure your NuGet package");
-		readonly PackagingProjectTemplateWizard wizard;
-		GtkPackagingProjectTemplateWizardPageWidget view;
-		string id = string.Empty;
-		string version = string.Empty;
-		string description = string.Empty;
-		string authors = string.Empty;
-		bool validId;
-		bool validVersion;
+  class PackagingProjectTemplateWizardPage : WizardPage
+  {
+    readonly string title = GettextCatalog.GetString ("Configure your NuGet package");
+    readonly PackagingProjectTemplateWizard wizard;
+    GtkPackagingProjectTemplateWizardPageWidget view;
+    string id = string.Empty;
+    string version = string.Empty;
+    string description = string.Empty;
+    string authors = string.Empty;
+    bool validId;
+    bool validVersion;
 
-		public PackagingProjectTemplateWizardPage (PackagingProjectTemplateWizard wizard)
-		{
-			this.wizard = wizard;
+    public PackagingProjectTemplateWizardPage (PackagingProjectTemplateWizard wizard)
+    {
+      this.wizard = wizard;
 
-			Authors = AuthorInformation.Default.Name;
-			Version = "1.0.0";
-		}
+      Authors = AuthorInformation.Default.Name;
+      Version = "1.0.0";
+    }
 
-		public override string Title {
-			get { return title; }
-		}
+    public override string Title {
+      get { return title; }
+    }
 
-		protected override object CreateNativeWidget<T> ()
-		{
-			if (view == null)
-				view = new GtkPackagingProjectTemplateWizardPageWidget (this);
+    protected override object CreateNativeWidget<T> ()
+    {
+      if (view == null)
+        view = new GtkPackagingProjectTemplateWizardPageWidget (this);
 
-			return view;
-		}
+      return view;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (view != null) {
-				view.Dispose ();
-				view = null;
-			}
-		}
+    protected override void Dispose (bool disposing)
+    {
+      if (view != null) {
+        view.Dispose ();
+        view = null;
+      }
+    }
 
-		void UpdateCanMoveNext ()
-		{
-			CanMoveToNextPage = validId &&
-				validVersion &&
-				!string.IsNullOrEmpty (description) &&
-				!string.IsNullOrEmpty (authors);
-		}
+    void UpdateCanMoveNext ()
+    {
+      CanMoveToNextPage = validId &&
+        validVersion &&
+        !string.IsNullOrEmpty (description) &&
+        !string.IsNullOrEmpty (authors);
+    }
 
-		bool IsValidId ()
-		{
-			IdError = null;
+    bool IsValidId ()
+    {
+      IdError = null;
 
-			if (string.IsNullOrEmpty (id)) {
-				return false;
-			} else if (id.Length > NuGetPackageMetadata.MaxPackageIdLength) {
-				IdError = GettextCatalog.GetString ("The package id must not exceed 100 characters.");
-				return false;
-			} else if (!PackageIdValidator.IsValidPackageId (id)) {
-				IdError = GettextCatalog.GetString ("The package id contains invalid characters. Examples of valid package ids include 'MyPackage' and 'MyPackage.Sample'.");
-				return false;
-			}
+      if (string.IsNullOrEmpty (id)) {
+        return false;
+      } else if (id.Length > NuGetPackageMetadata.MaxPackageIdLength) {
+        IdError = GettextCatalog.GetString ("The package id must not exceed 100 characters.");
+        return false;
+      } else if (!PackageIdValidator.IsValidPackageId (id)) {
+        IdError = GettextCatalog.GetString ("The package id contains invalid characters. Examples of valid package ids include 'MyPackage' and 'MyPackage.Sample'.");
+        return false;
+      }
 
-			return true;
-		}
+      return true;
+    }
 
-		bool IsValidVersion ()
-		{
-			VersionError = null;
+    bool IsValidVersion ()
+    {
+      VersionError = null;
 
-			if (string.IsNullOrEmpty (version)) {
-				return false;
-			} else {
-				NuGetVersion nugetVersion = null;
-				if (!NuGetVersion.TryParse (version, out nugetVersion)) {
-					VersionError = GettextCatalog.GetString ("The package version contains invalid characters. Examples of valid version include '1.0.0' and '1.2.3-beta1'.");
-					return false;
-				}
-			}
+      if (string.IsNullOrEmpty (version)) {
+        return false;
+      } else {
+        NuGetVersion nugetVersion = null;
+        if (!NuGetVersion.TryParse (version, out nugetVersion)) {
+          VersionError = GettextCatalog.GetString ("The package version contains invalid characters. Examples of valid version include '1.0.0' and '1.2.3-beta1'.");
+          return false;
+        }
+      }
 
-			return true;
-		}
+      return true;
+    }
 
-		public string Id {
-			get { return id; }
-			set {
-				id = value.Trim ();
-				wizard.Parameters ["PackageId"] = id;
-				wizard.Parameters ["ProjectName"] = NewProjectConfiguration.GenerateValidProjectName (id);
-				validId = IsValidId ();
-				UpdateCanMoveNext ();
-			}
-		}
+    public string Id {
+      get { return id; }
+      set {
+        id = value.Trim ();
+        wizard.Parameters ["PackageId"] = id;
+        wizard.Parameters ["ProjectName"] = NewProjectConfiguration.GenerateValidProjectName (id);
+        validId = IsValidId ();
+        UpdateCanMoveNext ();
+      }
+    }
 
-		public string IdError { get; private set; }
+    public string IdError { get; private set; }
 
-		public bool HasIdError ()
-		{
-			return !string.IsNullOrEmpty (IdError);
-		}
+    public bool HasIdError ()
+    {
+      return !string.IsNullOrEmpty (IdError);
+    }
 
-		public string Version {
-			get { return version; }
-			set {
-				version = value.Trim ();
-				wizard.Parameters ["PackageVersion"] = version;
-				validVersion = IsValidVersion ();
-				UpdateCanMoveNext ();
-			}
-		}
+    public string Version {
+      get { return version; }
+      set {
+        version = value.Trim ();
+        wizard.Parameters ["PackageVersion"] = version;
+        validVersion = IsValidVersion ();
+        UpdateCanMoveNext ();
+      }
+    }
 
-		public string VersionError { get; private set; }
+    public string VersionError { get; private set; }
 
-		public bool HasVersionError ()
-		{
-			return !string.IsNullOrEmpty (VersionError);
-		}
+    public bool HasVersionError ()
+    {
+      return !string.IsNullOrEmpty (VersionError);
+    }
 
-		public string Description {
-			get { return description; }
-			set {
-				description = value.Trim ();
-				wizard.Parameters ["PackageDescription"] = description;
-				UpdateCanMoveNext ();
-			}
-		}
+    public string Description {
+      get { return description; }
+      set {
+        description = value.Trim ();
+        wizard.Parameters ["PackageDescription"] = description;
+        UpdateCanMoveNext ();
+      }
+    }
 
-		public string Authors {
-			get { return authors; }
-			set {
-				authors = value.Trim ();
-				wizard.Parameters ["PackageAuthors"] = authors;
-				UpdateCanMoveNext ();
-			}
-		}
-	}
+    public string Authors {
+      get { return authors; }
+      set {
+        authors = value.Trim ();
+        wizard.Parameters ["PackageAuthors"] = authors;
+        UpdateCanMoveNext ();
+      }
+    }
+  }
 }

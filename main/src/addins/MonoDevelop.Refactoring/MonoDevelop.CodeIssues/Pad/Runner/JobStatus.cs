@@ -28,59 +28,59 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.CodeIssues
 {
-	/// <summary>
-	/// Keeps track of the status of a possibly partially executed job.
-	/// </summary>
-	public class JobStatus
-	{
-		readonly object _lock = new object();
+  /// <summary>
+  /// Keeps track of the status of a possibly partially executed job.
+  /// </summary>
+  public class JobStatus
+  {
+    readonly object _lock = new object();
 
-		/// <summary>
-		/// The job.
-		/// </summary>
-		readonly IAnalysisJob job;
+    /// <summary>
+    /// The job.
+    /// </summary>
+    readonly IAnalysisJob job;
 
-		/// <summary>
-		/// The slices that the job has been split into.
-		/// </summary>
-		readonly ISet<JobSlice> slices = new HashSet<JobSlice> ();
+    /// <summary>
+    /// The slices that the job has been split into.
+    /// </summary>
+    readonly ISet<JobSlice> slices = new HashSet<JobSlice> ();
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="MonoDevelop.CodeIssues.JobStatus"/> class.
-		/// </summary>
-		/// <param name="job">The job.</param>
-		public JobStatus (IAnalysisJob job)
-		{
-			if (job == null)
-				throw new ArgumentNullException (nameof(job));
-			
-			this.job = job;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MonoDevelop.CodeIssues.JobStatus"/> class.
+    /// </summary>
+    /// <param name="job">The job.</param>
+    public JobStatus (IAnalysisJob job)
+    {
+      if (job == null)
+        throw new ArgumentNullException (nameof(job));
+      
+      this.job = job;
+    }
 
-		/// <summary>
-		/// Adds another slice. This method should not be called after <see cref="MarkAsComplete"/> has been called.
-		/// </summary>
-		/// <param name="slice">Slice.</param>
-		public void AddSlice (JobSlice slice)
-		{
-			lock (_lock) {
-				slices.Add (slice);
-			}
-		}
+    /// <summary>
+    /// Adds another slice. This method should not be called after <see cref="MarkAsComplete"/> has been called.
+    /// </summary>
+    /// <param name="slice">Slice.</param>
+    public void AddSlice (JobSlice slice)
+    {
+      lock (_lock) {
+        slices.Add (slice);
+      }
+    }
 
-		/// <summary>
-		/// Marks a slice of the job as complete and marks the job as completed if all slices have been completed.
-		/// </summary>
-		/// <param name="slice">The completed slice.</param>
-		public void MarkAsComplete(JobSlice slice)
-		{
-			lock (_lock) {
-				slices.Remove (slice);
-				if (slices.Count == 0) {
-					job.SetCompleted ();
-				}
-			}
-		}
-	}
+    /// <summary>
+    /// Marks a slice of the job as complete and marks the job as completed if all slices have been completed.
+    /// </summary>
+    /// <param name="slice">The completed slice.</param>
+    public void MarkAsComplete(JobSlice slice)
+    {
+      lock (_lock) {
+        slices.Remove (slice);
+        if (slices.Count == 0) {
+          job.SetCompleted ();
+        }
+      }
+    }
+  }
 }
 

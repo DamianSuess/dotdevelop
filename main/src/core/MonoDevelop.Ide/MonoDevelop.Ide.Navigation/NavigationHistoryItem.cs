@@ -31,60 +31,60 @@ using MonoDevelop.Ide.Gui.Content;
 
 namespace MonoDevelop.Ide.Navigation
 {
-	public class NavigationHistoryItem: IDisposable
-	{
-		DateTime created = DateTime.Now;
-		NavigationPoint navPoint;
-		HistoryList list;
-		
-		internal NavigationHistoryItem (NavigationPoint navPoint)
-		{
-			this.navPoint = navPoint;
-			navPoint.ParentItem = this;
-		}
-		
-		internal void SetParentList (HistoryList list)
-		{
-			this.list = list;
-		}
-		
-		public void Dispose ()
-		{
-			navPoint.Dispose ();
-		}
+  public class NavigationHistoryItem: IDisposable
+  {
+    DateTime created = DateTime.Now;
+    NavigationPoint navPoint;
+    HistoryList list;
+    
+    internal NavigationHistoryItem (NavigationPoint navPoint)
+    {
+      this.navPoint = navPoint;
+      navPoint.ParentItem = this;
+    }
+    
+    internal void SetParentList (HistoryList list)
+    {
+      this.list = list;
+    }
+    
+    public void Dispose ()
+    {
+      navPoint.Dispose ();
+    }
 
-		public void Show ()
-		{
-			if (NavigationPoint is DocumentNavigationPoint) {
-				if (!IdeServices.NavigationHistoryService.IsCurrent (this))
-					IdeServices.NavigationHistoryService.MoveTo (this);
-			}
-			NavigationPoint.ShowDocument ();
-		}
-		
-		public string DisplayName {
-			get { return navPoint.DisplayName; }
-		}
-		
-		public DateTime Created {
-			get { return created; }
-		}
-		
-		internal DateTime Visited { get; private set; }
-		
-		internal void SetVisited ()
-		{
-			Visited = DateTime.Now;
-		}
-		
-		internal NavigationPoint NavigationPoint {
-			get { return navPoint; }
-		}
-		
-		internal void NotifyDestroyed ()
-		{
-			if (list != null)
-				list.NotifyDestroyed (this);
-		}
-	}
+    public void Show ()
+    {
+      if (NavigationPoint is DocumentNavigationPoint) {
+        if (!IdeServices.NavigationHistoryService.IsCurrent (this))
+          IdeServices.NavigationHistoryService.MoveTo (this);
+      }
+      NavigationPoint.ShowDocument ();
+    }
+    
+    public string DisplayName {
+      get { return navPoint.DisplayName; }
+    }
+    
+    public DateTime Created {
+      get { return created; }
+    }
+    
+    internal DateTime Visited { get; private set; }
+    
+    internal void SetVisited ()
+    {
+      Visited = DateTime.Now;
+    }
+    
+    internal NavigationPoint NavigationPoint {
+      get { return navPoint; }
+    }
+    
+    internal void NotifyDestroyed ()
+    {
+      if (list != null)
+        list.NotifyDestroyed (this);
+    }
+  }
 }

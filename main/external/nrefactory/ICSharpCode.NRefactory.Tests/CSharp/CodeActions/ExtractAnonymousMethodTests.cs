@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ExtractAnonymousMethodTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestLambdaWithBodyStatement ()
-		{
-			Test<ExtractAnonymousMethodAction> (@"
+  [TestFixture]
+  public class ExtractAnonymousMethodTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestLambdaWithBodyStatement ()
+    {
+      Test<ExtractAnonymousMethodAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -54,12 +54,12 @@ class TestClass
 		System.Action<int> a = Method;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLambdaWithBodyExpression ()
-		{
-			Test<ExtractAnonymousMethodAction> (@"
+    [Test]
+    public void TestLambdaWithBodyExpression ()
+    {
+      Test<ExtractAnonymousMethodAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -79,7 +79,7 @@ class TestClass
 	}
 }");
 
-			Test<ExtractAnonymousMethodAction> (@"
+      Test<ExtractAnonymousMethodAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -98,12 +98,12 @@ class TestClass
 		System.Func<int> a = Method;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAnonymousMethod ()
-		{
-			Test<ExtractAnonymousMethodAction> (@"
+    [Test]
+    public void TestAnonymousMethod ()
+    {
+      Test<ExtractAnonymousMethodAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -122,12 +122,12 @@ class TestClass
 		System.Action<int> a = Method;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestContainLocalReference ()
-		{
-			TestWrongContext<ExtractAnonymousMethodAction> (@"
+    [Test]
+    public void TestContainLocalReference ()
+    {
+      TestWrongContext<ExtractAnonymousMethodAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -136,12 +136,12 @@ class TestClass
 		System.Func<int, int> a = $delegate (int i) { return i + j; };
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLambdaInField ()
-		{
-			Test<ExtractAnonymousMethodAction> (@"
+    [Test]
+    public void TestLambdaInField ()
+    {
+      Test<ExtractAnonymousMethodAction> (@"
 class TestClass
 {
 	System.Action<int> a = i $=>  { i++; };
@@ -154,6 +154,6 @@ class TestClass
 	}
 	System.Action<int> a = Method;
 }");
-		}
-	}
+    }
+  }
 }

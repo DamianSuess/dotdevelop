@@ -34,33 +34,33 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.GtkCore.GuiBuilder
 {
-	internal class ClassUtils
-	{
-		public static IFieldSymbol FindWidgetField (ITypeSymbol cls, string name)
-		{
-			foreach (var field in cls.GetMembers ().OfType<IFieldSymbol> ()) {
-				if (name == GetWidgetFieldName (field))
-					return field;
-			}
-			return null;
-		}
-		
-		public static string GetWidgetFieldName (IFieldSymbol field)
-		{
-			foreach (AttributeData att in field.GetAttributes ())	{
-				var type = att.AttributeClass;
-				if (type.Name == "Widget" ||  type.Name == "WidgetAttribute") {
-					var pArgs = att.ConstructorArguments;
-					if (pArgs != null && pArgs.Length > 0) {
-						var exp = pArgs[0].Value;
-						if (exp != null)
-							return exp.ToString ();
-					} else {
-						return field.Name;
-					}
-				}
-			}
-			return field.Name;
-		}
-	}
+  internal class ClassUtils
+  {
+    public static IFieldSymbol FindWidgetField (ITypeSymbol cls, string name)
+    {
+      foreach (var field in cls.GetMembers ().OfType<IFieldSymbol> ()) {
+        if (name == GetWidgetFieldName (field))
+          return field;
+      }
+      return null;
+    }
+    
+    public static string GetWidgetFieldName (IFieldSymbol field)
+    {
+      foreach (AttributeData att in field.GetAttributes ())  {
+        var type = att.AttributeClass;
+        if (type.Name == "Widget" ||  type.Name == "WidgetAttribute") {
+          var pArgs = att.ConstructorArguments;
+          if (pArgs != null && pArgs.Length > 0) {
+            var exp = pArgs[0].Value;
+            if (exp != null)
+              return exp.ToString ();
+          } else {
+            return field.Name;
+          }
+        }
+      }
+      return field.Name;
+    }
+  }
 }

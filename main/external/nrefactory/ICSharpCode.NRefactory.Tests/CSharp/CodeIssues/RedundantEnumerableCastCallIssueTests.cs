@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantEnumerableCastCallIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestRedundantCast()
-		{
-			Test<RedundantEnumerableCastCallIssue>(@"
+  [TestFixture]
+  public class RedundantEnumerableCastCallIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestRedundantCast()
+    {
+      Test<RedundantEnumerableCastCallIssue>(@"
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -61,12 +61,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestRedundantCastCase2()
-		{
-			Test<RedundantEnumerableCastCallIssue>(@"
+    [Test]
+    public void TestRedundantCastCase2()
+    {
+      Test<RedundantEnumerableCastCallIssue>(@"
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -91,12 +91,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestRedundantOfType()
-		{
-			Test<RedundantEnumerableCastCallIssue>(@"
+    [Test]
+    public void TestRedundantOfType()
+    {
+      Test<RedundantEnumerableCastCallIssue>(@"
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -121,12 +121,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestRedundantOfTypeResolution2()
-		{
-			Test<RedundantEnumerableCastCallIssue>(@"
+    [Test]
+    public void TestRedundantOfTypeResolution2()
+    {
+      Test<RedundantEnumerableCastCallIssue>(@"
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -151,13 +151,13 @@ class Test
 	}
 }
 ", 1);
-		}
+    }
 
 
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<RedundantEnumerableCastCallIssue>(@"
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<RedundantEnumerableCastCallIssue>(@"
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -170,13 +170,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantEnumerableCastCallIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantEnumerableCastCallIssue>(@"
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -190,8 +190,8 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

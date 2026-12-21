@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.InternalNamespacesShouldNotExposeTypesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,65 +37,65 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule checks for externally visible types that reside inside internal namespaces, i.e.
-	/// namespaces ending with <c>Internal</c> or <c>Impl</c>.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// namespace MyStuff.Internal {
-	///	public class Helper {
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (internal type):
-	/// <code>
-	/// namespace MyStuff.Internal {
-	///	internal class Helper {
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (non-internal namespace):
-	/// <code>
-	/// namespace MyStuff {
-	///	public class Helper {
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for externally visible types that reside inside internal namespaces, i.e.
+  /// namespaces ending with <c>Internal</c> or <c>Impl</c>.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// namespace MyStuff.Internal {
+  ///  public class Helper {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (internal type):
+  /// <code>
+  /// namespace MyStuff.Internal {
+  ///  internal class Helper {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (non-internal namespace):
+  /// <code>
+  /// namespace MyStuff {
+  ///  public class Helper {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This internal namespace should not expose visible types outside the assembly.")]
-	[Solution ("If the type needs to be public move it in another namespace, otherwise make the type internal.")]
-	[EngineDependency (typeof (NamespaceEngine))]
-	public class InternalNamespacesShouldNotExposeTypesRule : Rule, IAssemblyRule {
+  [Problem ("This internal namespace should not expose visible types outside the assembly.")]
+  [Solution ("If the type needs to be public move it in another namespace, otherwise make the type internal.")]
+  [EngineDependency (typeof (NamespaceEngine))]
+  public class InternalNamespacesShouldNotExposeTypesRule : Rule, IAssemblyRule {
 
-		public RuleResult CheckAssembly (AssemblyDefinition assembly)
-		{
-			// check every namespaces inside the assembly using the NamespaceEngine
-			foreach (string ns in NamespaceEngine.NamespacesInside (assembly)) {
-				// rule only apply to "internal" namespaces
-				if (!ns.EndsWith (".Internal", StringComparison.Ordinal) && 
-					!ns.EndsWith (".Impl", StringComparison.Ordinal)) {
-					continue;
-				}
+    public RuleResult CheckAssembly (AssemblyDefinition assembly)
+    {
+      // check every namespaces inside the assembly using the NamespaceEngine
+      foreach (string ns in NamespaceEngine.NamespacesInside (assembly)) {
+        // rule only apply to "internal" namespaces
+        if (!ns.EndsWith (".Internal", StringComparison.Ordinal) && 
+          !ns.EndsWith (".Impl", StringComparison.Ordinal)) {
+          continue;
+        }
 
-				foreach (TypeDefinition type in NamespaceEngine.TypesInside (ns)) {
-					// only report for this assembly
-					if (type.Module.Assembly != assembly)
-						continue;
+        foreach (TypeDefinition type in NamespaceEngine.TypesInside (ns)) {
+          // only report for this assembly
+          if (type.Module.Assembly != assembly)
+            continue;
 
-					// report all types inside that namespace
-					if (type.IsVisible ())
-						Runner.Report (type, Severity.Medium, Confidence.Total);
-				}
+          // report all types inside that namespace
+          if (type.IsVisible ())
+            Runner.Report (type, Severity.Medium, Confidence.Total);
+        }
 
-			}
-			return Runner.CurrentRuleResult;
-		}
-	}
+      }
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

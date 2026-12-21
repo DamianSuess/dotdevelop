@@ -3,7 +3,7 @@ using System;
 
 namespace Stetic
 {
-	public class NoGuiDispatchAttribute: Attribute
-	{
-	}
+  public class NoGuiDispatchAttribute: Attribute
+  {
+  }
 }

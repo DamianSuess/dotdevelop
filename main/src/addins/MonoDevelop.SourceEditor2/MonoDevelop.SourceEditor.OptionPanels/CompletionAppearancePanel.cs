@@ -32,42 +32,42 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.SourceEditor.OptionPanels
 {
-	[System.ComponentModel.ToolboxItem(false)]
-	partial class CompletionAppearancePanel : Gtk.Bin, IOptionsPanel
-	{
-		public CompletionAppearancePanel ()
-		{
-			this.Build ();
-		}
+  [System.ComponentModel.ToolboxItem(false)]
+  partial class CompletionAppearancePanel : Gtk.Bin, IOptionsPanel
+  {
+    public CompletionAppearancePanel ()
+    {
+      this.Build ();
+    }
 
-		#region IOptionsPanel implementation
+    #region IOptionsPanel implementation
 
-		void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
-		{
-		}
+    void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
+    {
+    }
 
-		Control IOptionsPanel.CreatePanelWidget ()
-		{
-			filterByBrowsableCheckbutton.Active = !IdeApp.Preferences.CompletionOptionsHideAdvancedMembers;
-			return this;
-		}
+    Control IOptionsPanel.CreatePanelWidget ()
+    {
+      filterByBrowsableCheckbutton.Active = !IdeApp.Preferences.CompletionOptionsHideAdvancedMembers;
+      return this;
+    }
 
-		bool IOptionsPanel.IsVisible ()
-		{
-			return true;
-		}
+    bool IOptionsPanel.IsVisible ()
+    {
+      return true;
+    }
 
-		bool IOptionsPanel.ValidateChanges ()
-		{
-			return true;
-		}
+    bool IOptionsPanel.ValidateChanges ()
+    {
+      return true;
+    }
 
-		void IOptionsPanel.ApplyChanges ()
-		{
-			IdeApp.Preferences.CompletionOptionsHideAdvancedMembers.Value = !filterByBrowsableCheckbutton.Active;
-		}
+    void IOptionsPanel.ApplyChanges ()
+    {
+      IdeApp.Preferences.CompletionOptionsHideAdvancedMembers.Value = !filterByBrowsableCheckbutton.Active;
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

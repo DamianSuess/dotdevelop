@@ -30,47 +30,47 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	[Serializable]
-	public class DataValue: DataNode
-	{
-		string value;
-		bool? storeAsAttribute;
-		
-		public DataValue (string name, string value)
-		{
-			Name = name;
-			this.value = value;
-		}
-		
-		public string Value {
-			get { return value; }
-		}
-			
-		internal bool? StoreAsAttribute {
-			get {
-				return storeAsAttribute;
-			}
-			set {
-				storeAsAttribute = value;
-			}
-		}
+  [Serializable]
+  public class DataValue: DataNode
+  {
+    string value;
+    bool? storeAsAttribute;
+    
+    public DataValue (string name, string value)
+    {
+      Name = name;
+      this.value = value;
+    }
+    
+    public string Value {
+      get { return value; }
+    }
+      
+    internal bool? StoreAsAttribute {
+      get {
+        return storeAsAttribute;
+      }
+      set {
+        storeAsAttribute = value;
+      }
+    }
 
-		internal bool StoreAsAttributeRequired {
-			get { return storeAsAttribute.HasValue && storeAsAttribute.Value; }
-		}
+    internal bool StoreAsAttributeRequired {
+      get { return storeAsAttribute.HasValue && storeAsAttribute.Value; }
+    }
 
-		internal bool StoreAsElementRequired {
-			get { return storeAsAttribute.HasValue && !storeAsAttribute.Value; }
-		}
+    internal bool StoreAsElementRequired {
+      get { return storeAsAttribute.HasValue && !storeAsAttribute.Value; }
+    }
 
-		public override string ToString ()
-		{
-			return ToString (0);
-		}
-		
-		internal override string ToString (int indent)
-		{
-			return new string (' ', indent) + "[" + Name + " = '" + value + "']";
-		}
-	}
+    public override string ToString ()
+    {
+      return ToString (0);
+    }
+    
+    internal override string ToString (int indent)
+    {
+      return new string (' ', indent) + "[" + Name + " = '" + value + "']";
+    }
+  }
 }

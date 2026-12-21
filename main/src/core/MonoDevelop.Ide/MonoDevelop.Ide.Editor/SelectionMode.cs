@@ -26,8 +26,8 @@
 
 namespace MonoDevelop.Ide.Editor
 {
-	public enum SelectionMode {
-		Normal,
-		Block
-	}
+  public enum SelectionMode {
+    Normal,
+    Block
+  }
 }

@@ -34,18 +34,18 @@ using NUnit.TestUtilities;
 
 namespace NUnit.Framework.Attributes
 {
-	[TestFixture]
-	public class FixtureSetupTearDownTest
-	{
-		[Test]
-		public void MakeSureSetUpAndTearDownAreCalled()
-		{
-			SetUpAndTearDownFixture fixture = new SetUpAndTearDownFixture();
+  [TestFixture]
+  public class FixtureSetupTearDownTest
+  {
+    [Test]
+    public void MakeSureSetUpAndTearDownAreCalled()
+    {
+      SetUpAndTearDownFixture fixture = new SetUpAndTearDownFixture();
             TestBuilder.RunTestFixture(fixture);
 
-			Assert.AreEqual(1, fixture.setUpCount, "SetUp");
-			Assert.AreEqual(1, fixture.tearDownCount, "TearDown");
-		}
+      Assert.AreEqual(1, fixture.setUpCount, "SetUp");
+      Assert.AreEqual(1, fixture.tearDownCount, "TearDown");
+    }
 
         [Test]
         public void MakeSureSetUpAndTearDownAreCalledOnExplicitFixture()
@@ -57,15 +57,15 @@ namespace NUnit.Framework.Attributes
             Assert.AreEqual(1, fixture.tearDownCount, "TearDown");
         }
 
-		[Test]
-		public void CheckInheritedSetUpAndTearDownAreCalled()
-		{
-			InheritSetUpAndTearDown fixture = new InheritSetUpAndTearDown();
+    [Test]
+    public void CheckInheritedSetUpAndTearDownAreCalled()
+    {
+      InheritSetUpAndTearDown fixture = new InheritSetUpAndTearDown();
             TestBuilder.RunTestFixture(fixture);
 
-			Assert.AreEqual(1, fixture.setUpCount);
-			Assert.AreEqual(1, fixture.tearDownCount);
-		}
+      Assert.AreEqual(1, fixture.setUpCount);
+      Assert.AreEqual(1, fixture.tearDownCount);
+    }
 
         [Test]
         public static void StaticSetUpAndTearDownAreCalled()
@@ -93,8 +93,8 @@ namespace NUnit.Framework.Attributes
 #endif
 
         [Test]
-		public void OverriddenSetUpAndTearDownAreNotCalled()
-		{
+    public void OverriddenSetUpAndTearDownAreNotCalled()
+    {
             DefineInheritSetUpAndTearDown fixture = new DefineInheritSetUpAndTearDown();
             TestBuilder.RunTestFixture(fixture);
 
@@ -138,110 +138,110 @@ namespace NUnit.Framework.Attributes
         }
 
         [Test]
-		public void HandleErrorInFixtureSetup() 
-		{
-			MisbehavingFixture fixture = new MisbehavingFixture();
-			fixture.blowUpInSetUp = true;
+    public void HandleErrorInFixtureSetup() 
+    {
+      MisbehavingFixture fixture = new MisbehavingFixture();
+      fixture.blowUpInSetUp = true;
             ITestResult result = TestBuilder.RunTestFixture(fixture);
 
-			Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
-			Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
+      Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
+      Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
 
-			Assert.AreEqual(ResultState.Error, result.ResultState);
-			Assert.AreEqual("System.Exception : This was thrown from fixture setup", result.Message, "TestSuite Message");
-			Assert.IsNotNull(result.StackTrace, "TestSuite StackTrace should not be null");
+      Assert.AreEqual(ResultState.Error, result.ResultState);
+      Assert.AreEqual("System.Exception : This was thrown from fixture setup", result.Message, "TestSuite Message");
+      Assert.IsNotNull(result.StackTrace, "TestSuite StackTrace should not be null");
 
             Assert.AreEqual(0, result.Children.Count, "Result should have no children");
             Assert.AreEqual(1, result.FailCount, "Failure count");
-		}
+    }
 
-		[Test]
-		public void RerunFixtureAfterSetUpFixed() 
-		{
-			MisbehavingFixture fixture = new MisbehavingFixture();
-			fixture.blowUpInSetUp = true;
+    [Test]
+    public void RerunFixtureAfterSetUpFixed() 
+    {
+      MisbehavingFixture fixture = new MisbehavingFixture();
+      fixture.blowUpInSetUp = true;
             ITestResult result = TestBuilder.RunTestFixture(fixture);
 
             Assert.AreEqual(ResultState.Error, result.ResultState);
 
-			//fix the blow up in setup
-			fixture.Reinitialize();
+      //fix the blow up in setup
+      fixture.Reinitialize();
             result = TestBuilder.RunTestFixture(fixture);
 
-			Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
-			Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
+      Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
+      Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
 
             Assert.AreEqual(ResultState.Success, result.ResultState);
-		}
+    }
 
-		[Test]
-		public void HandleIgnoreInFixtureSetup() 
-		{
-			IgnoreInFixtureSetUp fixture = new IgnoreInFixtureSetUp();
+    [Test]
+    public void HandleIgnoreInFixtureSetup() 
+    {
+      IgnoreInFixtureSetUp fixture = new IgnoreInFixtureSetUp();
             ITestResult result = TestBuilder.RunTestFixture(fixture);
 
-			// should have one suite and one fixture
+      // should have one suite and one fixture
             Assert.AreEqual(ResultState.Ignored, result.ResultState, "Suite should be ignored");
-			Assert.AreEqual("TestFixtureSetUp called Ignore", result.Message);
-			Assert.IsNotNull(result.StackTrace, "StackTrace should not be null");
+      Assert.AreEqual("TestFixtureSetUp called Ignore", result.Message);
+      Assert.IsNotNull(result.StackTrace, "StackTrace should not be null");
 
             Assert.AreEqual(0, result.Children.Count);
             Assert.AreEqual(1, result.SkipCount);
-		}
+    }
 
-		[Test]
-		public void HandleErrorInFixtureTearDown() 
-		{
-			MisbehavingFixture fixture = new MisbehavingFixture();
-			fixture.blowUpInTearDown = true;
+    [Test]
+    public void HandleErrorInFixtureTearDown() 
+    {
+      MisbehavingFixture fixture = new MisbehavingFixture();
+      fixture.blowUpInTearDown = true;
             ITestResult result = TestBuilder.RunTestFixture(fixture);
             Assert.AreEqual(1, result.Children.Count);
             Assert.AreEqual(ResultState.Error, result.ResultState);
 
-			Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
-			Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
+      Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
+      Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
 
-			Assert.AreEqual("TearDown : System.Exception : This was thrown from fixture teardown", result.Message);
-			Assert.IsNotNull(result.StackTrace, "StackTrace should not be null");
-		}
+      Assert.AreEqual("TearDown : System.Exception : This was thrown from fixture teardown", result.Message);
+      Assert.IsNotNull(result.StackTrace, "StackTrace should not be null");
+    }
 
-		[Test]
-		public void HandleExceptionInFixtureConstructor()
-		{
-			ITestResult result = TestBuilder.RunTestFixture( typeof( ExceptionInConstructor ) );
+    [Test]
+    public void HandleExceptionInFixtureConstructor()
+    {
+      ITestResult result = TestBuilder.RunTestFixture( typeof( ExceptionInConstructor ) );
 
-			Assert.AreEqual(ResultState.Error, result.ResultState);
-			Assert.AreEqual("System.Exception : This was thrown in constructor", result.Message, "TestSuite Message");
-			Assert.IsNotNull(result.StackTrace, "TestSuite StackTrace should not be null");
+      Assert.AreEqual(ResultState.Error, result.ResultState);
+      Assert.AreEqual("System.Exception : This was thrown in constructor", result.Message, "TestSuite Message");
+      Assert.IsNotNull(result.StackTrace, "TestSuite StackTrace should not be null");
 
             Assert.AreEqual(0, result.Children.Count, "Result should have no children");
             Assert.AreEqual(1, result.FailCount, "Failure count");
-		}
+    }
 
-		[Test]
-		public void RerunFixtureAfterTearDownFixed() 
-		{
-			MisbehavingFixture fixture = new MisbehavingFixture();
-			fixture.blowUpInTearDown = true;
+    [Test]
+    public void RerunFixtureAfterTearDownFixed() 
+    {
+      MisbehavingFixture fixture = new MisbehavingFixture();
+      fixture.blowUpInTearDown = true;
             ITestResult result = TestBuilder.RunTestFixture(fixture);
             Assert.AreEqual(1, result.Children.Count);
 
-			fixture.Reinitialize();
+      fixture.Reinitialize();
             result = TestBuilder.RunTestFixture(fixture);
 
-			Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
-			Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
-		}
+      Assert.AreEqual( 1, fixture.setUpCount, "setUpCount" );
+      Assert.AreEqual( 1, fixture.tearDownCount, "tearDownCOunt" );
+    }
 
-		[Test]
-		public void HandleSetUpAndTearDownWithTestInName()
-		{
-			SetUpAndTearDownWithTestInName fixture = new SetUpAndTearDownWithTestInName();
+    [Test]
+    public void HandleSetUpAndTearDownWithTestInName()
+    {
+      SetUpAndTearDownWithTestInName fixture = new SetUpAndTearDownWithTestInName();
             TestBuilder.RunTestFixture(fixture);
 
-			Assert.AreEqual(1, fixture.setUpCount);
-			Assert.AreEqual(1, fixture.tearDownCount);
-		}
+      Assert.AreEqual(1, fixture.setUpCount);
+      Assert.AreEqual(1, fixture.tearDownCount);
+    }
 
         //[Test]
         //public void RunningSingleMethodCallsSetUpAndTearDown()
@@ -257,38 +257,38 @@ namespace NUnit.Framework.Attributes
         //    Assert.AreEqual(1, fixture.tearDownCount);
         //}
 
-		[Test]
-		public void IgnoredFixtureShouldNotCallFixtureSetUpOrTearDown()
-		{
-			IgnoredFixture fixture = new IgnoredFixture();
-			TestSuite suite = new TestSuite("IgnoredFixtureSuite");
-			TestSuite fixtureSuite = TestBuilder.MakeFixture( fixture.GetType() );
-			Test test = (Test)fixtureSuite.Tests[0];
-			suite.Add( fixtureSuite );
+    [Test]
+    public void IgnoredFixtureShouldNotCallFixtureSetUpOrTearDown()
+    {
+      IgnoredFixture fixture = new IgnoredFixture();
+      TestSuite suite = new TestSuite("IgnoredFixtureSuite");
+      TestSuite fixtureSuite = TestBuilder.MakeFixture( fixture.GetType() );
+      Test test = (Test)fixtureSuite.Tests[0];
+      suite.Add( fixtureSuite );
 
             TestBuilder.RunTest(fixtureSuite, fixture);
-			Assert.IsFalse( fixture.setupCalled, "TestFixtureSetUp called running fixture" );
-			Assert.IsFalse( fixture.teardownCalled, "TestFixtureTearDown called running fixture" );
+      Assert.IsFalse( fixture.setupCalled, "TestFixtureSetUp called running fixture" );
+      Assert.IsFalse( fixture.teardownCalled, "TestFixtureTearDown called running fixture" );
 
             TestBuilder.RunTest(suite, fixture);
-			Assert.IsFalse( fixture.setupCalled, "TestFixtureSetUp called running enclosing suite" );
-			Assert.IsFalse( fixture.teardownCalled, "TestFixtureTearDown called running enclosing suite" );
+      Assert.IsFalse( fixture.setupCalled, "TestFixtureSetUp called running enclosing suite" );
+      Assert.IsFalse( fixture.teardownCalled, "TestFixtureTearDown called running enclosing suite" );
 
             TestBuilder.RunTest(test, fixture);
-			Assert.IsFalse( fixture.setupCalled, "TestFixtureSetUp called running a test case" );
-			Assert.IsFalse( fixture.teardownCalled, "TestFixtureTearDown called running a test case" );
-		}
+      Assert.IsFalse( fixture.setupCalled, "TestFixtureSetUp called running a test case" );
+      Assert.IsFalse( fixture.teardownCalled, "TestFixtureTearDown called running a test case" );
+    }
 
-		[Test]
-		public void FixtureWithNoTestsShouldCallFixtureSetUpOrTearDown()
-		{
-			FixtureWithNoTests fixture = new FixtureWithNoTests();
+    [Test]
+    public void FixtureWithNoTestsShouldCallFixtureSetUpOrTearDown()
+    {
+      FixtureWithNoTests fixture = new FixtureWithNoTests();
 
             TestBuilder.RunTestFixture(fixture);
 
             Assert.That( fixture.setupCalled, Is.True, "SetUp should be called for a fixture with no tests" );
             Assert.That( fixture.teardownCalled, Is.True, "TearDown should be called for a fixture with no tests" );
-		}
+    }
 
         [Test]
         public void DisposeCalledWhenFixtureImplementsIDisposable()
@@ -297,7 +297,7 @@ namespace NUnit.Framework.Attributes
             TestBuilder.RunTestFixture(fixture);
             Assert.IsTrue(fixture.disposeCalled);
         }
-	}
+  }
 
 #if !SILVERLIGHT && !NETCF
     [TestFixture]

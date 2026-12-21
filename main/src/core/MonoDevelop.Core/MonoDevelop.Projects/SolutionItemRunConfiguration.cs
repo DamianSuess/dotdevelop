@@ -28,45 +28,45 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects
 {
-	public class SolutionItemRunConfiguration: RunConfiguration
-	{
-		string id;
-		string name;
+  public class SolutionItemRunConfiguration: RunConfiguration
+  {
+    string id;
+    string name;
 
-		public SolutionItemRunConfiguration (string id)
-		{
-			this.name = this.id = id;
-		}
+    public SolutionItemRunConfiguration (string id)
+    {
+      this.name = this.id = id;
+    }
 
-		public SolutionItemRunConfiguration (string id, string name)
-		{
-			this.id = id;
-			this.name = name;
-		}
+    public SolutionItemRunConfiguration (string id, string name)
+    {
+      this.id = id;
+      this.name = name;
+    }
 
-		public SolutionItem ParentItem {
-			get;
-			internal set;
-		}
+    public SolutionItem ParentItem {
+      get;
+      internal set;
+    }
 
-		public sealed override string Name {
-			get { return name; }
-		}
+    public sealed override string Name {
+      get { return name; }
+    }
 
-		public sealed override string Id {
-			get { return id; }
-		}
+    public sealed override string Id {
+      get { return id; }
+    }
 
-		public override string ToString ()
-		{
-			return Name;
-		}
+    public override string ToString ()
+    {
+      return Name;
+    }
 
-		public bool IsDefaultConfiguration {
-			get { return Id == "Default"; }
-		}
+    public bool IsDefaultConfiguration {
+      get { return Id == "Default"; }
+    }
 
-		public ExecutionTarget ExecutionTarget { get; set; }
-	}
+    public ExecutionTarget ExecutionTarget { get; set; }
+  }
 }
 

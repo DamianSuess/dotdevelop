@@ -31,31 +31,31 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public sealed class ImageCellView: CellView, IImageCellViewFrontend
-	{
-		Image image;
+  public sealed class ImageCellView: CellView, IImageCellViewFrontend
+  {
+    Image image;
 
-		public ImageCellView ()
-		{
-		}
-		
-		public ImageCellView (IDataField<Image> imageField)
-		{
-			ImageField = imageField;
-		}
-		
-		public ImageCellView (Image image)
-		{
-			this.image = image;
-		}
-		
-		public IDataField<Image> ImageField { get; set; }
+    public ImageCellView ()
+    {
+    }
+    
+    public ImageCellView (IDataField<Image> imageField)
+    {
+      ImageField = imageField;
+    }
+    
+    public ImageCellView (Image image)
+    {
+      this.image = image;
+    }
+    
+    public IDataField<Image> ImageField { get; set; }
 
-		[DefaultValue (null)]
-		public Image Image {
-			get { return GetValue (ImageField, image); }
-			set { image = value; }
-		}
-	}
+    [DefaultValue (null)]
+    public Image Image {
+      get { return GetValue (ImageField, image); }
+      set { image = value; }
+    }
+  }
 }
 

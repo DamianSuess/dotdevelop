@@ -8,187 +8,187 @@ using System.Threading;
 
 namespace MonoDevelop.VersionControl
 {
-	public class ChangeSet
-	{
-		// Commits should be atomic and small. Therefore having a List instead
-		// of a HashSet should be faster in most cases.
-		List<ChangeSetItem> items = new List<ChangeSetItem> ();
-		Repository repo;
-		FilePath basePath;
-		Hashtable extendedProperties;
+  public class ChangeSet
+  {
+    // Commits should be atomic and small. Therefore having a List instead
+    // of a HashSet should be faster in most cases.
+    List<ChangeSetItem> items = new List<ChangeSetItem> ();
+    Repository repo;
+    FilePath basePath;
+    Hashtable extendedProperties;
 
-		internal protected ChangeSet (Repository repo, FilePath basePath)
-		{
-			this.repo = repo;
+    internal protected ChangeSet (Repository repo, FilePath basePath)
+    {
+      this.repo = repo;
 
-			// Make sure the path has a trailing slash or the ChangeLogWriter's
-			// call to GetDirectoryName will take us one extra directory up.
-			string bp = basePath.ToString ();
-			if (bp [bp.Length - 1] != System.IO.Path.DirectorySeparatorChar)
-				basePath = bp + System.IO.Path.DirectorySeparatorChar;
+      // Make sure the path has a trailing slash or the ChangeLogWriter's
+      // call to GetDirectoryName will take us one extra directory up.
+      string bp = basePath.ToString ();
+      if (bp [bp.Length - 1] != System.IO.Path.DirectorySeparatorChar)
+        basePath = bp + System.IO.Path.DirectorySeparatorChar;
 
-			this.basePath = basePath;
-			GlobalComment = "";
-		}
-		
-		public IDictionary ExtendedProperties {
-			get {
-				if (extendedProperties == null)
-					extendedProperties = new Hashtable ();
-				return extendedProperties;
-			}
-		}
-		
-		public string GlobalComment {
-			get;
-			set;
-		}
-		
-		public bool IsEmpty {
-			get { return items.Count == 0; }
-		}
+      this.basePath = basePath;
+      GlobalComment = "";
+    }
+    
+    public IDictionary ExtendedProperties {
+      get {
+        if (extendedProperties == null)
+          extendedProperties = new Hashtable ();
+        return extendedProperties;
+      }
+    }
+    
+    public string GlobalComment {
+      get;
+      set;
+    }
+    
+    public bool IsEmpty {
+      get { return items.Count == 0; }
+    }
 
-		
-		public int Count {
-			get { return items.Count; }
-		}
-		
-		public int CommentsCount {
-			get { return items.Count (item => !string.IsNullOrEmpty (item.Comment)); }
-		}
-		
-		public string GenerateGlobalComment (CommitMessageFormat format, MonoDevelop.Projects.AuthorInformation userInfo)
-		{
-			return GeneratePathComment (basePath.FullPath, items, format, userInfo);
-		}
-		
-		public string GeneratePathComment (string path, IEnumerable<ChangeSetItem> items, 
-			CommitMessageFormat messageFormat, MonoDevelop.Projects.AuthorInformation userInfo)
-		{
-			var writer = new ChangeLogWriter (path, userInfo);
-			writer.MessageFormat = messageFormat;
-			
-			foreach (ChangeSetItem item in items) {
-				writer.AddFile (item.Comment, item.LocalPath);
-			}
-			
-			return writer.ToString ();
-		}
-		
-		public FilePath BaseLocalPath {
-			get { return basePath; }
-		}
-		
-		public IEnumerable<ChangeSetItem> Items {
-			get { return items; }
-		}
-		
-		public Repository Repository {
-			get { return repo; }
-		}
+    
+    public int Count {
+      get { return items.Count; }
+    }
+    
+    public int CommentsCount {
+      get { return items.Count (item => !string.IsNullOrEmpty (item.Comment)); }
+    }
+    
+    public string GenerateGlobalComment (CommitMessageFormat format, MonoDevelop.Projects.AuthorInformation userInfo)
+    {
+      return GeneratePathComment (basePath.FullPath, items, format, userInfo);
+    }
+    
+    public string GeneratePathComment (string path, IEnumerable<ChangeSetItem> items, 
+      CommitMessageFormat messageFormat, MonoDevelop.Projects.AuthorInformation userInfo)
+    {
+      var writer = new ChangeLogWriter (path, userInfo);
+      writer.MessageFormat = messageFormat;
+      
+      foreach (ChangeSetItem item in items) {
+        writer.AddFile (item.Comment, item.LocalPath);
+      }
+      
+      return writer.ToString ();
+    }
+    
+    public FilePath BaseLocalPath {
+      get { return basePath; }
+    }
+    
+    public IEnumerable<ChangeSetItem> Items {
+      get { return items; }
+    }
+    
+    public Repository Repository {
+      get { return repo; }
+    }
 
-		public bool ContainsFile (FilePath fileName)
-		{
-			return items.Any (item => item.LocalPath == fileName);
-		}
+    public bool ContainsFile (FilePath fileName)
+    {
+      return items.Any (item => item.LocalPath == fileName);
+    }
 
-		public async Task<ChangeSetItem> AddFileAsync (FilePath file, CancellationToken cancellationToken = default)
-		{
-			return AddFile (await repo.GetVersionInfoAsync (file, cancellationToken: cancellationToken));
-		}
-		
-		public ChangeSetItem AddFile (VersionInfo fileVersionInfo)
-		{
-			ChangeSetItem item = GetFileItem (fileVersionInfo.LocalPath);
-			if (item != null)
-				return item;
+    public async Task<ChangeSetItem> AddFileAsync (FilePath file, CancellationToken cancellationToken = default)
+    {
+      return AddFile (await repo.GetVersionInfoAsync (file, cancellationToken: cancellationToken));
+    }
+    
+    public ChangeSetItem AddFile (VersionInfo fileVersionInfo)
+    {
+      ChangeSetItem item = GetFileItem (fileVersionInfo.LocalPath);
+      if (item != null)
+        return item;
 
-			item = new ChangeSetItem (fileVersionInfo);
-			items.Add (item);
-			return item;
-		}
-		
-		public void AddFiles (IReadOnlyList<VersionInfo> fileVersionInfos)
-		{
-			foreach (var vi in fileVersionInfos)
-				AddFile (vi);
-		}
+      item = new ChangeSetItem (fileVersionInfo);
+      items.Add (item);
+      return item;
+    }
+    
+    public void AddFiles (IReadOnlyList<VersionInfo> fileVersionInfos)
+    {
+      foreach (var vi in fileVersionInfos)
+        AddFile (vi);
+    }
 
-		public ChangeSetItem GetFileItem (FilePath file)
-		{
-			return items.Find (it => it.LocalPath == file);
-		}
+    public ChangeSetItem GetFileItem (FilePath file)
+    {
+      return items.Find (it => it.LocalPath == file);
+    }
 
-		public void RemoveFile (FilePath file)
-		{
-			foreach (ChangeSetItem it in items) {
-				if (it.LocalPath == file) {
-					items.Remove (it);
-					return;
-				}
-			}
-		}
-		
-		public void RemoveItem (ChangeSetItem item)
-		{
-			items.Remove (item);
-		}
-		
-		public ChangeSet Clone ()
-		{
-			var cs = (ChangeSet) MemberwiseClone ();
-			cs.CopyFrom (this);
-			return cs;
-		}
-		
-		public virtual void CopyFrom (ChangeSet other)
-		{
-			repo = other.repo;
-			basePath = other.basePath;
-			items = new List<ChangeSetItem> (other.items.Select (cit => cit.Clone()));
-		}
-	}
-	
-	public class ChangeSetItem
-	{
-		VersionInfo versionInfo;
-		
-		internal ChangeSetItem (VersionInfo versionInfo)
-		{
-			this.versionInfo = versionInfo;
-		}
-		
-		public string Comment {
-			get { return VersionControlService.GetCommitComment (LocalPath) ?? String.Empty; }
-			set { VersionControlService.SetCommitComment (LocalPath, value, true); }
-		}
-		
-		public FilePath LocalPath {
-			get { return versionInfo.LocalPath; }
-		}
-		
-		public VersionStatus Status {
-			get { return versionInfo.Status; }
-		}
-		
-		public bool HasLocalChanges {
-			get { return versionInfo.HasLocalChanges; }
-		}
-		
-		public bool IsDirectory {
-			get { return versionInfo.IsDirectory; }
-		}
-		
-		public ChangeSetItem Clone ()
-		{
-			var cs = (ChangeSetItem) MemberwiseClone ();
-			cs.CopyFrom (this);
-			return cs;
-		}
-		
-		public virtual void CopyFrom (ChangeSetItem other)
-		{
-			versionInfo = other.versionInfo;
-		}
-	}
+    public void RemoveFile (FilePath file)
+    {
+      foreach (ChangeSetItem it in items) {
+        if (it.LocalPath == file) {
+          items.Remove (it);
+          return;
+        }
+      }
+    }
+    
+    public void RemoveItem (ChangeSetItem item)
+    {
+      items.Remove (item);
+    }
+    
+    public ChangeSet Clone ()
+    {
+      var cs = (ChangeSet) MemberwiseClone ();
+      cs.CopyFrom (this);
+      return cs;
+    }
+    
+    public virtual void CopyFrom (ChangeSet other)
+    {
+      repo = other.repo;
+      basePath = other.basePath;
+      items = new List<ChangeSetItem> (other.items.Select (cit => cit.Clone()));
+    }
+  }
+  
+  public class ChangeSetItem
+  {
+    VersionInfo versionInfo;
+    
+    internal ChangeSetItem (VersionInfo versionInfo)
+    {
+      this.versionInfo = versionInfo;
+    }
+    
+    public string Comment {
+      get { return VersionControlService.GetCommitComment (LocalPath) ?? String.Empty; }
+      set { VersionControlService.SetCommitComment (LocalPath, value, true); }
+    }
+    
+    public FilePath LocalPath {
+      get { return versionInfo.LocalPath; }
+    }
+    
+    public VersionStatus Status {
+      get { return versionInfo.Status; }
+    }
+    
+    public bool HasLocalChanges {
+      get { return versionInfo.HasLocalChanges; }
+    }
+    
+    public bool IsDirectory {
+      get { return versionInfo.IsDirectory; }
+    }
+    
+    public ChangeSetItem Clone ()
+    {
+      var cs = (ChangeSetItem) MemberwiseClone ();
+      cs.CopyFrom (this);
+      return cs;
+    }
+    
+    public virtual void CopyFrom (ChangeSetItem other)
+    {
+      versionInfo = other.versionInfo;
+    }
+  }
 }

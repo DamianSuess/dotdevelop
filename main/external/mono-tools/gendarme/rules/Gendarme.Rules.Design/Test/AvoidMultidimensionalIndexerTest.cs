@@ -2,7 +2,7 @@
 // Unit tests for AvoidMultidimensionalIndexerRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,77 +36,77 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class AvoidMultidimensionalIndexerTest : MethodRuleTestFixture<AvoidMultidimensionalIndexerRule> {
+  [TestFixture]
+  public class AvoidMultidimensionalIndexerTest : MethodRuleTestFixture<AvoidMultidimensionalIndexerRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
 
-		Type [] intint = new Type [] { typeof (int), typeof (int) };
-		Type [] stringstring = new Type [] { typeof (string), typeof (string) };
+    Type [] intint = new Type [] { typeof (int), typeof (int) };
+    Type [] stringstring = new Type [] { typeof (string), typeof (string) };
 
-		public int this [int index] {
-			get { return 0; }
-		}
+    public int this [int index] {
+      get { return 0; }
+    }
 
-		protected int this [string name] {
-			get { return 0; }
-		}
+    protected int this [string name] {
+      get { return 0; }
+    }
 
-		public int this [int x, int y] {
-			get { return 0; }
-		}
+    public int this [int x, int y] {
+      get { return 0; }
+    }
 
-		protected int this [string name, string subname] {
-			get { return 0; }
-		}
+    protected int this [string name, string subname] {
+      get { return 0; }
+    }
 
-		[Test]
-		public void Visible ()
-		{
-			// single argument indexers
-			AssertRuleSuccess<AvoidMultidimensionalIndexerTest> ("get_Item", new Type [] { typeof (int) });
-			AssertRuleSuccess<AvoidMultidimensionalIndexerTest> ("get_Item", new Type [] { typeof (string) });
-			// multiple argument indexers
-			AssertRuleFailure<AvoidMultidimensionalIndexerTest> ("get_Item", intint, 1);
-			AssertRuleFailure<AvoidMultidimensionalIndexerTest> ("get_Item", stringstring, 1);
-		}
+    [Test]
+    public void Visible ()
+    {
+      // single argument indexers
+      AssertRuleSuccess<AvoidMultidimensionalIndexerTest> ("get_Item", new Type [] { typeof (int) });
+      AssertRuleSuccess<AvoidMultidimensionalIndexerTest> ("get_Item", new Type [] { typeof (string) });
+      // multiple argument indexers
+      AssertRuleFailure<AvoidMultidimensionalIndexerTest> ("get_Item", intint, 1);
+      AssertRuleFailure<AvoidMultidimensionalIndexerTest> ("get_Item", stringstring, 1);
+    }
 
-		class NonVisibleType {
+    class NonVisibleType {
 
-			public int this [int x, int y] {
-				get { return 0; }
-			}
+      public int this [int x, int y] {
+        get { return 0; }
+      }
 
-			protected int this [string name, string subname] {
-				get { return 0; }
-			}
-		}
+      protected int this [string name, string subname] {
+        get { return 0; }
+      }
+    }
 
-		public class VisibleType {
+    public class VisibleType {
 
-			private int this [int x, int y] {
-				get { return 0; }
-			}
+      private int this [int x, int y] {
+        get { return 0; }
+      }
 
-			internal int this [string name, string subname]	{
-				get { return 0; }
-			}
-		}
+      internal int this [string name, string subname]  {
+        get { return 0; }
+      }
+    }
 
 
-		[Test]
-		public void NonVisible ()
-		{
-			AssertRuleSuccess<NonVisibleType> ("get_Item", intint);
-			AssertRuleSuccess<NonVisibleType> ("get_Item", stringstring);
-			// visible type with non visible members
-			AssertRuleSuccess<VisibleType> ("get_Item", intint);
-			AssertRuleSuccess<VisibleType> ("get_Item", stringstring);
-		}
-	}
+    [Test]
+    public void NonVisible ()
+    {
+      AssertRuleSuccess<NonVisibleType> ("get_Item", intint);
+      AssertRuleSuccess<NonVisibleType> ("get_Item", stringstring);
+      // visible type with non visible members
+      AssertRuleSuccess<VisibleType> ("get_Item", intint);
+      AssertRuleSuccess<VisibleType> ("get_Item", stringstring);
+    }
+  }
 }

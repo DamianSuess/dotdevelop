@@ -23,60 +23,60 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class AnonymousMethodExpressionTests
-	{
-		AnonymousMethodExpression Parse(string expression)
-		{
-			return ParseUtilCSharp.ParseExpression<AnonymousMethodExpression>(expression);
-		}
-		
-		[Test]
-		public void AnonymousMethodWithoutParameterList()
-		{
-			AnonymousMethodExpression ame = Parse("delegate {}");
-			Assert.AreEqual(0, ame.Parameters.Count());
-			Assert.AreEqual(0, ame.Body.Statements.Count());
-			Assert.IsFalse(ame.IsAsync);
-			Assert.IsFalse(ame.HasParameterList);
-		}
-		
-		[Test]
-		public void AnonymousMethodAfterCast()
-		{
-			CastExpression c = ParseUtilCSharp.ParseExpression<CastExpression>("(ThreadStart)delegate {}");
-			AnonymousMethodExpression ame = (AnonymousMethodExpression)c.Expression;
-			Assert.AreEqual(0, ame.Parameters.Count());
-			Assert.AreEqual(0, ame.Body.Statements.Count());
-		}
-		
-		[Test]
-		public void EmptyAnonymousMethod()
-		{
-			AnonymousMethodExpression ame = Parse("delegate() {}");
-			Assert.AreEqual(0, ame.Parameters.Count());
-			Assert.AreEqual(0, ame.Body.Statements.Count());
-			Assert.IsTrue(ame.HasParameterList);
-		}
-		
-		[Test]
-		public void SimpleAnonymousMethod()
-		{
-			AnonymousMethodExpression ame = Parse("delegate(int a, int b) { return a + b; }");
-			Assert.IsTrue(ame.HasParameterList);
-			Assert.AreEqual(2, ame.Parameters.Count());
-			Assert.AreEqual(1, ame.Body.Statements.Count());
-			Assert.IsTrue(ame.Body.Statements.First() is ReturnStatement);
-		}
-		
-		[Test]
-		public void AsyncAnonymousMethod()
-		{
-			AnonymousMethodExpression ame = Parse("async delegate {}");
-			Assert.AreEqual(0, ame.Parameters.Count());
-			Assert.AreEqual(0, ame.Body.Statements.Count());
-			Assert.IsTrue(ame.IsAsync);
-			Assert.IsFalse(ame.HasParameterList);
-		}
-	}
+  [TestFixture]
+  public class AnonymousMethodExpressionTests
+  {
+    AnonymousMethodExpression Parse(string expression)
+    {
+      return ParseUtilCSharp.ParseExpression<AnonymousMethodExpression>(expression);
+    }
+    
+    [Test]
+    public void AnonymousMethodWithoutParameterList()
+    {
+      AnonymousMethodExpression ame = Parse("delegate {}");
+      Assert.AreEqual(0, ame.Parameters.Count());
+      Assert.AreEqual(0, ame.Body.Statements.Count());
+      Assert.IsFalse(ame.IsAsync);
+      Assert.IsFalse(ame.HasParameterList);
+    }
+    
+    [Test]
+    public void AnonymousMethodAfterCast()
+    {
+      CastExpression c = ParseUtilCSharp.ParseExpression<CastExpression>("(ThreadStart)delegate {}");
+      AnonymousMethodExpression ame = (AnonymousMethodExpression)c.Expression;
+      Assert.AreEqual(0, ame.Parameters.Count());
+      Assert.AreEqual(0, ame.Body.Statements.Count());
+    }
+    
+    [Test]
+    public void EmptyAnonymousMethod()
+    {
+      AnonymousMethodExpression ame = Parse("delegate() {}");
+      Assert.AreEqual(0, ame.Parameters.Count());
+      Assert.AreEqual(0, ame.Body.Statements.Count());
+      Assert.IsTrue(ame.HasParameterList);
+    }
+    
+    [Test]
+    public void SimpleAnonymousMethod()
+    {
+      AnonymousMethodExpression ame = Parse("delegate(int a, int b) { return a + b; }");
+      Assert.IsTrue(ame.HasParameterList);
+      Assert.AreEqual(2, ame.Parameters.Count());
+      Assert.AreEqual(1, ame.Body.Statements.Count());
+      Assert.IsTrue(ame.Body.Statements.First() is ReturnStatement);
+    }
+    
+    [Test]
+    public void AsyncAnonymousMethod()
+    {
+      AnonymousMethodExpression ame = Parse("async delegate {}");
+      Assert.AreEqual(0, ame.Parameters.Count());
+      Assert.AreEqual(0, ame.Body.Statements.Count());
+      Assert.IsTrue(ame.IsAsync);
+      Assert.IsFalse(ame.HasParameterList);
+    }
+  }
 }

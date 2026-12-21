@@ -28,15 +28,15 @@ using MonoDevelop.Core.Execution;
 
 namespace NUnit3Runner
 {
-	public class Application
-	{
-		static RemoteProcessServer server;
+  public class Application
+  {
+    static RemoteProcessServer server;
 
-		public static void Main (string [] args)
-		{
-			server = new RemoteProcessServer ();
-			server.Connect (args, new NUnitTestRunner (server));
-		}
-	}
+    public static void Main (string [] args)
+    {
+      server = new RemoteProcessServer ();
+      server.Connect (args, new NUnitTestRunner (server));
+    }
+  }
 }
 

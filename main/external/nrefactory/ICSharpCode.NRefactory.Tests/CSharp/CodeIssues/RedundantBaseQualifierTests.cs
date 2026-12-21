@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantBaseQualifierTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class RedundantBaseQualifierTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -67,10 +67,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 ";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantBaseQualifierIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			CheckFix(context, issues, @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantBaseQualifierIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      CheckFix(context, issues, @"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -99,12 +99,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -136,15 +136,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantBaseQualifierIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantBaseQualifierIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void ComplexTests ()
-		{
-			TestWrongContext<RedundantBaseQualifierIssue>(@"
+    [Test]
+    public void ComplexTests ()
+    {
+      TestWrongContext<RedundantBaseQualifierIssue>(@"
 
 class Base {
 	public int a;
@@ -166,12 +166,12 @@ class Foo : Base
 		int a = base.a;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      var input = @"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -203,19 +203,19 @@ class Foo : Base
 		}
 	}";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantBaseQualifierIssue(), input, out context);
-			Assert.AreEqual(2, issues.Count);
-		}
-		
-		[Test]
-		public void InvalidUseOfBaseInFieldInitializer()
-		{
-			var input = @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantBaseQualifierIssue(), input, out context);
+      Assert.AreEqual(2, issues.Count);
+    }
+    
+    [Test]
+    public void InvalidUseOfBaseInFieldInitializer()
+    {
+      var input = @"class Foo
 {
 	int a = base.a;
 }";
-			TestWrongContext<RedundantBaseQualifierIssue>(input);
-		}
-	}
+      TestWrongContext<RedundantBaseQualifierIssue>(input);
+    }
+  }
 }

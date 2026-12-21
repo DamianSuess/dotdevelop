@@ -31,67 +31,67 @@ using Mono.Addins.Description;
 using Xwt;
 namespace MonoDevelop.ExtensionTools
 {
-	class ExtensionPointsWidget : Widget
-	{
-		readonly ListStore listStore;
-		readonly ListView listView;
-		readonly DataField<string> labelField = new DataField<string> ();
-		readonly Label summary = new Label ();
+  class ExtensionPointsWidget : Widget
+  {
+    readonly ListStore listStore;
+    readonly ListView listView;
+    readonly DataField<string> labelField = new DataField<string> ();
+    readonly Label summary = new Label ();
 
-		public ExtensionPointsWidget (Addin[] addins = null)
-		{
-			addins = addins ?? AddinManager.Registry.GetAllAddins ();
+    public ExtensionPointsWidget (Addin[] addins = null)
+    {
+      addins = addins ?? AddinManager.Registry.GetAllAddins ();
 
-			listStore = new ListStore (labelField);
-			listView = new ListView (listStore);
-			listView.RowActivated += ListView_RowActivated;
+      listStore = new ListStore (labelField);
+      listView = new ListView (listStore);
+      listView.RowActivated += ListView_RowActivated;
 
-			var col = listView.Columns.Add ("Name", labelField);
-			col.Expands = true;
+      var col = listView.Columns.Add ("Name", labelField);
+      col.Expands = true;
 
-			FillData (addins);
+      FillData (addins);
 
-			var vbox = new VBox ();
-			vbox.PackStart (summary, false);
-			vbox.PackStart (listView, true);
-			Content = vbox;
-		}
+      var vbox = new VBox ();
+      vbox.PackStart (summary, false);
+      vbox.PackStart (listView, true);
+      Content = vbox;
+    }
 
-		void ListView_RowActivated (object sender, ListViewRowEventArgs e)
-		{
-			var value = listStore.GetValue (e.RowIndex, labelField);
+    void ListView_RowActivated (object sender, ListViewRowEventArgs e)
+    {
+      var value = listStore.GetValue (e.RowIndex, labelField);
 
-			var window = new Window {
-				Content = new ExtensionNodesWidget (value),
-				Height = 800,
-				Width = 600,
-			};
-			window.Show ();
-		}
+      var window = new Window {
+        Content = new ExtensionNodesWidget (value),
+        Height = 800,
+        Width = 600,
+      };
+      window.Show ();
+    }
 
-		void FillData (Addin[] addins)
-		{
-			var points = GatherExtensionPoints (addins);
+    void FillData (Addin[] addins)
+    {
+      var points = GatherExtensionPoints (addins);
 
-			summary.Text = $"Count: {points.Length}";
+      summary.Text = $"Count: {points.Length}";
 
-			foreach (var point in points) {
-				int row = listStore.AddRow ();
-				listStore.SetValue (row, labelField, point);
-			}
-		}
+      foreach (var point in points) {
+        int row = listStore.AddRow ();
+        listStore.SetValue (row, labelField, point);
+      }
+    }
 
-		string[] GatherExtensionPoints (Addin[] addins)
-		{
-			var points = new HashSet<string> ();
+    string[] GatherExtensionPoints (Addin[] addins)
+    {
+      var points = new HashSet<string> ();
 
-			foreach (var addin in addins) {
-				foreach (ExtensionPoint extensionPoint in addin.Description.ExtensionPoints) {
-					points.Add (extensionPoint.Path);
-				}
-			}
+      foreach (var addin in addins) {
+        foreach (ExtensionPoint extensionPoint in addin.Description.ExtensionPoints) {
+          points.Add (extensionPoint.Path);
+        }
+      }
 
-			return points.ToSortedArray ();
-		}
-	}
+      return points.ToSortedArray ();
+    }
+  }
 }

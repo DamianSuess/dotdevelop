@@ -31,90 +31,90 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Extract anonymous method",
-					Description = "Extract anonymous method to method of the containing type")]
-	public class ExtractAnonymousMethodAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions (RefactoringContext context)
-		{
-			// lambda
-			var lambda = context.GetNode<LambdaExpression> ();
-			if (lambda != null && lambda.ArrowToken.Contains(context.Location)) {
-				if (ContainsLocalReferences (context, lambda, lambda.Body))
-					yield break;
+  [ContextAction ("Extract anonymous method",
+          Description = "Extract anonymous method to method of the containing type")]
+  public class ExtractAnonymousMethodAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions (RefactoringContext context)
+    {
+      // lambda
+      var lambda = context.GetNode<LambdaExpression> ();
+      if (lambda != null && lambda.ArrowToken.Contains(context.Location)) {
+        if (ContainsLocalReferences (context, lambda, lambda.Body))
+          yield break;
 
-				bool noReturn = false;
-				BlockStatement body;
-				if (lambda.Body is BlockStatement) {
-					body = (BlockStatement)lambda.Body.Clone ();
-				} else {
-					if (!(lambda.Body is Expression))
-						yield break;
-					body = new BlockStatement ();
+        bool noReturn = false;
+        BlockStatement body;
+        if (lambda.Body is BlockStatement) {
+          body = (BlockStatement)lambda.Body.Clone ();
+        } else {
+          if (!(lambda.Body is Expression))
+            yield break;
+          body = new BlockStatement ();
 
-					var type = LambdaHelper.GetLambdaReturnType (context, lambda);
-					if (type == null || type.ReflectionName == "System.Void") {
-						noReturn = true;
-						body.Add ((Expression)lambda.Body.Clone ());
-					} else {
-						body.Add (new ReturnStatement ((Expression)lambda.Body.Clone ()));
-					}
-				}
-				var method = GetMethod (context, (LambdaResolveResult)context.Resolve (lambda), body, noReturn);
-				yield return GetAction (context, lambda, method);
-			}
+          var type = LambdaHelper.GetLambdaReturnType (context, lambda);
+          if (type == null || type.ReflectionName == "System.Void") {
+            noReturn = true;
+            body.Add ((Expression)lambda.Body.Clone ());
+          } else {
+            body.Add (new ReturnStatement ((Expression)lambda.Body.Clone ()));
+          }
+        }
+        var method = GetMethod (context, (LambdaResolveResult)context.Resolve (lambda), body, noReturn);
+        yield return GetAction (context, lambda, method);
+      }
 
-			// anonymous method
-			var anonymousMethod = context.GetNode<AnonymousMethodExpression> ();
-			if (anonymousMethod != null && anonymousMethod.DelegateToken.Contains(context.Location)) {
-				if (ContainsLocalReferences (context, anonymousMethod, anonymousMethod.Body))
-					yield break;
+      // anonymous method
+      var anonymousMethod = context.GetNode<AnonymousMethodExpression> ();
+      if (anonymousMethod != null && anonymousMethod.DelegateToken.Contains(context.Location)) {
+        if (ContainsLocalReferences (context, anonymousMethod, anonymousMethod.Body))
+          yield break;
 
-				var method = GetMethod (context, (LambdaResolveResult)context.Resolve (anonymousMethod), 
-										(BlockStatement)anonymousMethod.Body.Clone ());
-				yield return GetAction (context, anonymousMethod, method);
-			}
-		}
+        var method = GetMethod (context, (LambdaResolveResult)context.Resolve (anonymousMethod), 
+                    (BlockStatement)anonymousMethod.Body.Clone ());
+        yield return GetAction (context, anonymousMethod, method);
+      }
+    }
 
-		CodeAction GetAction (RefactoringContext context, AstNode node, MethodDeclaration method)
-		{
-			return new CodeAction (context.TranslateString ("Extract anonymous method"),
-				script =>
-				{
-					var identifier = new IdentifierExpression ("Method");
-					script.Replace (node, identifier);
-					script.InsertBefore (node.GetParent<EntityDeclaration> (), method);
-					script.Link (method.NameToken, identifier);
-				}, method.NameToken);
-		}
+    CodeAction GetAction (RefactoringContext context, AstNode node, MethodDeclaration method)
+    {
+      return new CodeAction (context.TranslateString ("Extract anonymous method"),
+        script =>
+        {
+          var identifier = new IdentifierExpression ("Method");
+          script.Replace (node, identifier);
+          script.InsertBefore (node.GetParent<EntityDeclaration> (), method);
+          script.Link (method.NameToken, identifier);
+        }, method.NameToken);
+    }
 
-		static MethodDeclaration GetMethod (RefactoringContext context, LambdaResolveResult lambda, BlockStatement body,
-			bool noReturnValue = false)
-		{
-			var method = new MethodDeclaration { Name = "Method" };
+    static MethodDeclaration GetMethod (RefactoringContext context, LambdaResolveResult lambda, BlockStatement body,
+      bool noReturnValue = false)
+    {
+      var method = new MethodDeclaration { Name = "Method" };
 
-			if (noReturnValue) {
-				method.ReturnType = new PrimitiveType ("void"); 
-			} else {
-				var type = lambda.ReturnType;
-				method.ReturnType = type.Kind == TypeKind.Unknown ? new PrimitiveType ("void") : context.CreateShortType (type);
-			}
+      if (noReturnValue) {
+        method.ReturnType = new PrimitiveType ("void"); 
+      } else {
+        var type = lambda.ReturnType;
+        method.ReturnType = type.Kind == TypeKind.Unknown ? new PrimitiveType ("void") : context.CreateShortType (type);
+      }
 
-			foreach (var param in lambda.Parameters)
-				method.Parameters.Add (new ParameterDeclaration (context.CreateShortType (param.Type), param.Name));
+      foreach (var param in lambda.Parameters)
+        method.Parameters.Add (new ParameterDeclaration (context.CreateShortType (param.Type), param.Name));
 
-			method.Body = body;
-			if (lambda.IsAsync)
-				method.Modifiers |= Modifiers.Async;
+      method.Body = body;
+      if (lambda.IsAsync)
+        method.Modifiers |= Modifiers.Async;
 
-			return method;
-		}
+      return method;
+    }
 
-		static bool ContainsLocalReferences (RefactoringContext context, AstNode expr, AstNode body)
-		{
-			var visitor = new ExtractMethod.VariableLookupVisitor (context);
-			body.AcceptVisitor (visitor);
-			return visitor.UsedVariables.Any (variable => !expr.Contains (variable.Region.Begin));
-		}
-	}
+    static bool ContainsLocalReferences (RefactoringContext context, AstNode expr, AstNode body)
+    {
+      var visitor = new ExtractMethod.VariableLookupVisitor (context);
+      body.AcceptVisitor (visitor);
+      return visitor.UsedVariables.Any (variable => !expr.Contains (variable.Region.Begin));
+    }
+  }
 }

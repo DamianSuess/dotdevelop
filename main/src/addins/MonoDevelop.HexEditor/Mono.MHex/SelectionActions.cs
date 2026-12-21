@@ -29,140 +29,140 @@ using Mono.MHex.Data;
 
 namespace Mono.MHex
 {
-	static class SelectionActions
-	{
-		public static Action<HexEditorData> FromMoveAction (Action<HexEditorData> moveAction)
-		{
-			return delegate (HexEditorData data) {
-				StartSelection (data);
-				moveAction (data);
-				EndSelection (data);
-			};
-		}
+  static class SelectionActions
+  {
+    public static Action<HexEditorData> FromMoveAction (Action<HexEditorData> moveAction)
+    {
+      return delegate (HexEditorData data) {
+        StartSelection (data);
+        moveAction (data);
+        EndSelection (data);
+      };
+    }
 
-		public static Action<HexEditorData> LineActionFromMoveAction (Action<HexEditorData> moveAction)
-		{
-			return delegate (HexEditorData data) {
-				StartLineSelection (data);
-				moveAction (data);
-				EndLineSelection (data);
-			};
-		}
-		
-		public static void StartSelection (HexEditorData data)
-		{
-			data.Caret.PreserveSelection = true;
-			if (!data.IsSomethingSelected) {
-				data.MainSelection = new Selection (data.Caret.Offset, data.Caret.Offset);
-			}
-//			data.Caret.AutoScrollToCaret = false;
-		}
-		
-		public static void EndSelection (HexEditorData data)
-		{
-			data.ExtendSelectionTo (data.Caret.Offset);
-//			data.Caret.AutoScrollToCaret = true;
-			data.Caret.PreserveSelection = false;
-		}
-		
-		public static void Select (HexEditorData data, Action<HexEditorData> caretMoveAction)
-		{
-			PositionChangedHandler handler = new PositionChangedHandler (data);
-			data.Caret.OffsetChanged += handler.DataCaretPositionChanged;
-			
-			StartSelection (data);
-			caretMoveAction (data);
-			data.Caret.OffsetChanged -= handler.DataCaretPositionChanged;
-			data.Caret.AutoScrollToCaret = true;
-			data.Caret.PreserveSelection = false;
-		}
+    public static Action<HexEditorData> LineActionFromMoveAction (Action<HexEditorData> moveAction)
+    {
+      return delegate (HexEditorData data) {
+        StartLineSelection (data);
+        moveAction (data);
+        EndLineSelection (data);
+      };
+    }
+    
+    public static void StartSelection (HexEditorData data)
+    {
+      data.Caret.PreserveSelection = true;
+      if (!data.IsSomethingSelected) {
+        data.MainSelection = new Selection (data.Caret.Offset, data.Caret.Offset);
+      }
+//      data.Caret.AutoScrollToCaret = false;
+    }
+    
+    public static void EndSelection (HexEditorData data)
+    {
+      data.ExtendSelectionTo (data.Caret.Offset);
+//      data.Caret.AutoScrollToCaret = true;
+      data.Caret.PreserveSelection = false;
+    }
+    
+    public static void Select (HexEditorData data, Action<HexEditorData> caretMoveAction)
+    {
+      PositionChangedHandler handler = new PositionChangedHandler (data);
+      data.Caret.OffsetChanged += handler.DataCaretPositionChanged;
+      
+      StartSelection (data);
+      caretMoveAction (data);
+      data.Caret.OffsetChanged -= handler.DataCaretPositionChanged;
+      data.Caret.AutoScrollToCaret = true;
+      data.Caret.PreserveSelection = false;
+    }
 
-		class PositionChangedHandler
-		{
-			HexEditorData data;
-			
-			public PositionChangedHandler (HexEditorData data)
-			{
-				this.data = data;
-			}
-			
-			public void DataCaretPositionChanged (object sender, CaretLocationEventArgs e)
-			{
-				data.ExtendSelectionTo (data.Caret.Offset);
-			}
-		}
+    class PositionChangedHandler
+    {
+      HexEditorData data;
+      
+      public PositionChangedHandler (HexEditorData data)
+      {
+        this.data = data;
+      }
+      
+      public void DataCaretPositionChanged (object sender, CaretLocationEventArgs e)
+      {
+        data.ExtendSelectionTo (data.Caret.Offset);
+      }
+    }
 
-		public static void StartLineSelection (HexEditorData data)
-		{
-			data.Caret.PreserveSelection = true;
-			if (!data.IsSomethingSelected)
-				data.MainSelection = new Selection (data.Caret.Offset, data.Caret.Offset);
-		}
+    public static void StartLineSelection (HexEditorData data)
+    {
+      data.Caret.PreserveSelection = true;
+      if (!data.IsSomethingSelected)
+        data.MainSelection = new Selection (data.Caret.Offset, data.Caret.Offset);
+    }
 
-		public static void EndLineSelection (HexEditorData data)
-		{
-			data.ExtendSelectionTo (data.Caret.Line * data.BytesInRow + data.BytesInRow);
-			data.Caret.PreserveSelection = false;
-		}
+    public static void EndLineSelection (HexEditorData data)
+    {
+      data.ExtendSelectionTo (data.Caret.Line * data.BytesInRow + data.BytesInRow);
+      data.Caret.PreserveSelection = false;
+    }
 
-		public static void SelectAll (HexEditorData data)
-		{
-			data.Caret.PreserveSelection = true;
-			CaretMoveActions.ToDocumentEnd (data);
-			data.MainSelection = new Selection (0, data.Length);
-			data.Caret.PreserveSelection = false;
-		}
-		
-		
-		public static void MoveLeft (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.Left);
-		}
-		
-		public static void MoveRight (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.Right);
-		}
-		
-		public static void MoveUp (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.Up);
-		}
-		
-		public static void MoveDown (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.Down);
-		}
-		
-		public static void MoveLineHome (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.LineHome);
-		}
-		
-		public static void MoveLineEnd (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.LineEnd);
-		}
-		
-		public static void MoveToDocumentStart (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.ToDocumentStart);
-		}
-		
-		public static void MoveToDocumentEnd (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.ToDocumentEnd);
-		}
-		
-		public static void MovePageUp (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.PageUp);
-		}
-		
-		public static void MovePageDown (HexEditorData data)
-		{
-			Select (data, CaretMoveActions.PageDown);
-		}
-		
-	}
+    public static void SelectAll (HexEditorData data)
+    {
+      data.Caret.PreserveSelection = true;
+      CaretMoveActions.ToDocumentEnd (data);
+      data.MainSelection = new Selection (0, data.Length);
+      data.Caret.PreserveSelection = false;
+    }
+    
+    
+    public static void MoveLeft (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.Left);
+    }
+    
+    public static void MoveRight (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.Right);
+    }
+    
+    public static void MoveUp (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.Up);
+    }
+    
+    public static void MoveDown (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.Down);
+    }
+    
+    public static void MoveLineHome (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.LineHome);
+    }
+    
+    public static void MoveLineEnd (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.LineEnd);
+    }
+    
+    public static void MoveToDocumentStart (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.ToDocumentStart);
+    }
+    
+    public static void MoveToDocumentEnd (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.ToDocumentEnd);
+    }
+    
+    public static void MovePageUp (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.PageUp);
+    }
+    
+    public static void MovePageDown (HexEditorData data)
+    {
+      Select (data, CaretMoveActions.PageDown);
+    }
+    
+  }
 }

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantTernaryExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestTrueFalseCase ()
-		{
-			Test<RedundantTernaryExpressionIssue>(@"
+  [TestFixture]
+  public class RedundantTernaryExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestTrueFalseCase ()
+    {
+      Test<RedundantTernaryExpressionIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -52,12 +52,12 @@ class Foo
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RedundantTernaryExpressionIssue>(@"
+    }
+  
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RedundantTernaryExpressionIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -67,7 +67,7 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

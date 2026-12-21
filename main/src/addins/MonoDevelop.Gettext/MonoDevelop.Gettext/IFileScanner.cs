@@ -30,9 +30,9 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Gettext
 {
-	interface IFileScanner
-	{
-		bool CanScan (TranslationProject project, Catalog catalog, string fileName, string mimeType);
-		void UpdateCatalog (TranslationProject project, Catalog catalog, ProgressMonitor monitor, string fileName);	
-	}
+  interface IFileScanner
+  {
+    bool CanScan (TranslationProject project, Catalog catalog, string fileName, string mimeType);
+    void UpdateCatalog (TranslationProject project, Catalog catalog, ProgressMonitor monitor, string fileName);  
+  }
 }

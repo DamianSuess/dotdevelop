@@ -25,15 +25,15 @@
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
     using System;
-	using System.Text;
-	using System.Collections;
+  using System.Text;
+  using System.Collections;
     using System.Collections.Generic;
     using System.Globalization;
     using System.Diagnostics;
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexCharClass
-	{
+  {
         // instance data
         private List<SingleRange>          _rangelist;
         private StringBuilder      _categories;
@@ -1173,7 +1173,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     }
                 }
             }
-			throw new ArgumentException(); 
+      throw new ArgumentException(); 
         }
 
 #if DBG

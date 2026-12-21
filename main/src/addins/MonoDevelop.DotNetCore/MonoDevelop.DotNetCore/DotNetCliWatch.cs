@@ -28,8 +28,8 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore
 {
-	[ExportProjectItemType ("Watch")]
-	class DotNetCliWatch : ProjectItem
-	{
-	}
+  [ExportProjectItemType ("Watch")]
+  class DotNetCliWatch : ProjectItem
+  {
+  }
 }

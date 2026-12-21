@@ -34,31 +34,31 @@ using System.Xml.Serialization;
 
 namespace Mono.Addins.Setup
 {
-	internal class AddinSystemConfiguration
-	{
-		ArrayList repositories = new ArrayList ();
-		int repositoryIdCount = 0;
-		StringCollection disabledAddins = new StringCollection ();
-		StringCollection addinPaths = new StringCollection ();
-		
-		[XmlArrayItem ("Repository", typeof(RepositoryRecord))]
-		public ArrayList Repositories {
-			get { return repositories; }
-		}
-		
-		public int RepositoryIdCount {
-			get { return repositoryIdCount; }
-			set { repositoryIdCount = value; }
-		}
-		
-		[XmlArrayItem ("Addin")]
-		public StringCollection DisabledAddins {
-			get { return disabledAddins; }
-		}
-		
-		[XmlArrayItem ("Addin")]
-		public StringCollection AddinPaths {
-			get { return addinPaths; }
-		}
-	}
+  internal class AddinSystemConfiguration
+  {
+    ArrayList repositories = new ArrayList ();
+    int repositoryIdCount = 0;
+    StringCollection disabledAddins = new StringCollection ();
+    StringCollection addinPaths = new StringCollection ();
+    
+    [XmlArrayItem ("Repository", typeof(RepositoryRecord))]
+    public ArrayList Repositories {
+      get { return repositories; }
+    }
+    
+    public int RepositoryIdCount {
+      get { return repositoryIdCount; }
+      set { repositoryIdCount = value; }
+    }
+    
+    [XmlArrayItem ("Addin")]
+    public StringCollection DisabledAddins {
+      get { return disabledAddins; }
+    }
+    
+    [XmlArrayItem ("Addin")]
+    public StringCollection AddinPaths {
+      get { return addinPaths; }
+    }
+  }
 }

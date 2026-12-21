@@ -40,78 +40,78 @@ using MonoDevelop.RegexToolkit;
 
 namespace MonoDevelop.RegexToolkit.CodeRefactorings
 {
-	[ExportCodeRefactoringProvider(LanguageNames.CSharp, Name = "Validate regular expression")]
-	public class ValidateActionCodeRefactoringProvider : CodeRefactoringProvider
-	{
-		public sealed override async Task ComputeRefactoringsAsync(CodeRefactoringContext context)
-		{
-			var document = context.Document;
-			if (document.Project.Solution.Workspace.Kind == WorkspaceKind.MiscellaneousFiles)
-				return;
-			var span = context.Span;
-			if (!span.IsEmpty)
-				return;
-			var cancellationToken = context.CancellationToken;
-			if (cancellationToken.IsCancellationRequested)
-				return;
+  [ExportCodeRefactoringProvider(LanguageNames.CSharp, Name = "Validate regular expression")]
+  public class ValidateActionCodeRefactoringProvider : CodeRefactoringProvider
+  {
+    public sealed override async Task ComputeRefactoringsAsync(CodeRefactoringContext context)
+    {
+      var document = context.Document;
+      if (document.Project.Solution.Workspace.Kind == WorkspaceKind.MiscellaneousFiles)
+        return;
+      var span = context.Span;
+      if (!span.IsEmpty)
+        return;
+      var cancellationToken = context.CancellationToken;
+      if (cancellationToken.IsCancellationRequested)
+        return;
 
-			var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
-			//if (model.IsFromGeneratedCode(cancellationToken))
-			//	return;
-			var root = await model.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false);
-			if (!root.Span.Contains (span))
-				return;
-			var node = root.FindNode(span, false, true);
-			if (!node.IsKind(SyntaxKind.StringLiteralExpression))
-				return;
-			var argument = node.Parent as ArgumentSyntax;
-			if (argument == null)
-				return;
-			var list = argument.Parent as ArgumentListSyntax;
+      var model = await document.GetSemanticModelAsync(cancellationToken).ConfigureAwait(false);
+      //if (model.IsFromGeneratedCode(cancellationToken))
+      //  return;
+      var root = await model.SyntaxTree.GetRootAsync(cancellationToken).ConfigureAwait(false);
+      if (!root.Span.Contains (span))
+        return;
+      var node = root.FindNode(span, false, true);
+      if (!node.IsKind(SyntaxKind.StringLiteralExpression))
+        return;
+      var argument = node.Parent as ArgumentSyntax;
+      if (argument == null)
+        return;
+      var list = argument.Parent as ArgumentListSyntax;
 
-			var invocation = argument.Parent?.Parent as InvocationExpressionSyntax;
-			if (invocation != null) {
-				var info = model.GetSymbolInfo (invocation);
-				if (!IsRegexMatchMethod (info) || list.Arguments [1] != argument)
-					return;
-			}
+      var invocation = argument.Parent?.Parent as InvocationExpressionSyntax;
+      if (invocation != null) {
+        var info = model.GetSymbolInfo (invocation);
+        if (!IsRegexMatchMethod (info) || list.Arguments [1] != argument)
+          return;
+      }
 
-			var oce = argument.Parent?.Parent as ObjectCreationExpressionSyntax;
-			if (oce != null) {
-				var info = model.GetSymbolInfo (oce);
-				if (info.Symbol == null || !IsRegexType (info.Symbol.ContainingType) || list.Arguments [0] != argument)
-					return;
-			}
-			 
-			var regex = model.GetConstantValue (node);
-			if (!regex.HasValue)
-				return;
-			
-			context.RegisterRefactoring (CodeAction.Create(
-				GettextCatalog.GetString("Validate regular expression"),
-				async t2 => {
-					(await ShowRegexToolkitHandler.RunRegexWindow ()).Regex = regex.Value.ToString ();
-					return document;
-				}
-			));
-		}
+      var oce = argument.Parent?.Parent as ObjectCreationExpressionSyntax;
+      if (oce != null) {
+        var info = model.GetSymbolInfo (oce);
+        if (info.Symbol == null || !IsRegexType (info.Symbol.ContainingType) || list.Arguments [0] != argument)
+          return;
+      }
+       
+      var regex = model.GetConstantValue (node);
+      if (!regex.HasValue)
+        return;
+      
+      context.RegisterRefactoring (CodeAction.Create(
+        GettextCatalog.GetString("Validate regular expression"),
+        async t2 => {
+          (await ShowRegexToolkitHandler.RunRegexWindow ()).Regex = regex.Value.ToString ();
+          return document;
+        }
+      ));
+    }
 
-		internal static bool IsRegexMatchMethod (SymbolInfo symbolInfo)
-		{
-			var symbol = symbolInfo.Symbol;
-			if (symbol == null)
-				return false;
-			return IsRegexType (symbol.ContainingType) && symbol.IsStatic && (symbol.Name == "IsMatch" || symbol.Name == "Match" || symbol.Name == "Matches");
-		}
+    internal static bool IsRegexMatchMethod (SymbolInfo symbolInfo)
+    {
+      var symbol = symbolInfo.Symbol;
+      if (symbol == null)
+        return false;
+      return IsRegexType (symbol.ContainingType) && symbol.IsStatic && (symbol.Name == "IsMatch" || symbol.Name == "Match" || symbol.Name == "Matches");
+    }
 
-		internal static bool IsRegexConstructor (SymbolInfo symbolInfo)
-		{
-			return symbolInfo.Symbol?.ContainingType is INamedTypeSymbol && IsRegexType (symbolInfo.Symbol.ContainingType);
-		}
+    internal static bool IsRegexConstructor (SymbolInfo symbolInfo)
+    {
+      return symbolInfo.Symbol?.ContainingType is INamedTypeSymbol && IsRegexType (symbolInfo.Symbol.ContainingType);
+    }
 
-		internal static bool IsRegexType (INamedTypeSymbol containingType)
-		{
-			return containingType != null && containingType.Name == "Regex" && containingType.ContainingNamespace.ToDisplayString () == "System.Text.RegularExpressions";
-		}
-	}
+    internal static bool IsRegexType (INamedTypeSymbol containingType)
+    {
+      return containingType != null && containingType.Name == "Regex" && containingType.ContainingNamespace.ToDisplayString () == "System.Text.RegularExpressions";
+    }
+  }
 }

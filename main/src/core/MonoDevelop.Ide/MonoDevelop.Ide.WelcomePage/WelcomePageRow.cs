@@ -28,29 +28,29 @@ using Gtk;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomePageRow: Gtk.HBox
-	{
-		public WelcomePageRow ()
-		{
-			Spacing = Styles.WelcomeScreen.Spacing;
-			MinHeight = -1;
-		}
+  public class WelcomePageRow: Gtk.HBox
+  {
+    public WelcomePageRow ()
+    {
+      Spacing = Styles.WelcomeScreen.Spacing;
+      MinHeight = -1;
+    }
 
-		public WelcomePageRow (params Gtk.Widget[] children): this ()
-		{
-			foreach (var c in children)
-				PackStart (c, false, false, 0);
-		}
+    public WelcomePageRow (params Gtk.Widget[] children): this ()
+    {
+      foreach (var c in children)
+        PackStart (c, false, false, 0);
+    }
 
-		public int MinHeight { get; set; }
+    public int MinHeight { get; set; }
 
-		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
-		{
-			base.OnGetPreferredHeight (out min_height, out natural_height);
-			if (MinHeight != -1)
-				min_height = Math.Max (min_height, MinHeight);
-			natural_height = Math.Max (min_height, natural_height);
-		}
-	}
+    protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
+    {
+      base.OnGetPreferredHeight (out min_height, out natural_height);
+      if (MinHeight != -1)
+        min_height = Math.Max (min_height, MinHeight);
+      natural_height = Math.Max (min_height, natural_height);
+    }
+  }
 }
 

@@ -28,15 +28,15 @@ using NUnit.Framework.Internal;
 
 namespace NUnit.Framework
 {
-	/// <example>
-	/// [TestFixture]
-	/// public class ExampleClass 
-	/// {}
-	/// </example>
-	[AttributeUsage(AttributeTargets.Class, AllowMultiple=true, Inherited=true)]
+  /// <example>
+  /// [TestFixture]
+  /// public class ExampleClass 
+  /// {}
+  /// </example>
+  [AttributeUsage(AttributeTargets.Class, AllowMultiple=true, Inherited=true)]
     public class TestFixtureAttribute : NUnitAttribute, IApplyToTest
-	{
-		private string description;
+  {
+    private string description;
 
         private object[] originalArgs;
         private object[] constructorArgs;
@@ -45,7 +45,7 @@ namespace NUnit.Framework
 
         private bool isIgnored;
         private string ignoreReason;
-		private string category;
+    private string category;
 
         /// <summary>
         /// Default constructor
@@ -67,14 +67,14 @@ namespace NUnit.Framework
             this.typeArgs = new Type[0];
         }
 
-		/// <summary>
-		/// Descriptive text for this fixture
-		/// </summary>
-		public string Description
-		{
-			get { return description; }
-			set { description = value; }
-		}
+    /// <summary>
+    /// Descriptive text for this fixture
+    /// </summary>
+    public string Description
+    {
+      get { return description; }
+      set { description = value; }
+    }
 
         /// <summary>
         /// The arguments originally provided to the attribute
@@ -191,10 +191,10 @@ namespace NUnit.Framework
         {
             if (!test.Properties.ContainsKey(PropertyNames.Description) && description != null)
                 test.Properties.Set(PropertyNames.Description, description);
-			
-			if (category != null)
-				foreach (string cat in category.Split(new char[] { ',' }) )
-					test.Properties.Add(PropertyNames.Category, cat);
+      
+      if (category != null)
+        foreach (string cat in category.Split(new char[] { ',' }) )
+          test.Properties.Add(PropertyNames.Category, cat);
         }
 
         #endregion

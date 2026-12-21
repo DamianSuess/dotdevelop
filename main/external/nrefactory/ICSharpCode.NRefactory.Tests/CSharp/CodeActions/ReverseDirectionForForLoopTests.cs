@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ReverseDirectionForForLoopTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestPrimitveExpression()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+  [TestFixture]
+  public class ReverseDirectionForForLoopTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestPrimitveExpression()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -53,12 +53,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPrimitveExpressionCase2()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestPrimitveExpressionCase2()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -77,12 +77,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPrimitveExpressionReverse()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestPrimitveExpressionReverse()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -101,12 +101,12 @@ class Foo
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestLowerEqualPrimitveExpression()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    }
+  
+    [Test]
+    public void TestLowerEqualPrimitveExpression()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -125,12 +125,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestLowerEqualPrimitveExpressionCase2()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestLowerEqualPrimitveExpressionCase2()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -149,12 +149,12 @@ class Foo
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestArbitraryBounds()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    }
+  
+    [Test]
+    public void TestArbitraryBounds()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar (int from, int to)
@@ -173,12 +173,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestArbitraryBoundsCase2()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestArbitraryBoundsCase2()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -197,13 +197,13 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestComplex()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestComplex()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -222,12 +222,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestComplexReverse()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestComplexReverse()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -246,12 +246,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestArbitraryBoundsReverse()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestArbitraryBoundsReverse()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar (int from, int to)
@@ -270,12 +270,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPrimitiveExpressionArbitrarySteps()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestPrimitiveExpressionArbitrarySteps()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -294,12 +294,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPrimitiveExpressionArbitraryStepsCase2()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestPrimitiveExpressionArbitraryStepsCase2()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -318,12 +318,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPrimitiveExpressionArbitraryStepsReverse()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestPrimitiveExpressionArbitraryStepsReverse()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -342,12 +342,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestArbitrarySteps()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestArbitrarySteps()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar (int from, int to, int step)
@@ -366,12 +366,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestArbitraryStepsReverse()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    [Test]
+    public void TestArbitraryStepsReverse()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar (int from, int to, int step)
@@ -390,13 +390,13 @@ class Foo
 	}
 }
 ");
-		}
-	
-		[Ignore("Implement me")]
-		[Test]
-		public void TestOptimizedFor()
-		{
-			Test<ReverseDirectionForForLoopAction>(@"
+    }
+  
+    [Ignore("Implement me")]
+    [Test]
+    public void TestOptimizedFor()
+    {
+      Test<ReverseDirectionForForLoopAction>(@"
 class Foo
 {
 	public void Bar ()
@@ -415,9 +415,9 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
 
-	}
+  }
 }
 

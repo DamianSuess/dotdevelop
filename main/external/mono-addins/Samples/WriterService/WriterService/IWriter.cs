@@ -3,8 +3,8 @@ using System;
 
 namespace WriterService
 {
-	public interface IWriter
-	{
-		string Write ();
-	}
+  public interface IWriter
+  {
+    string Write ();
+  }
 }

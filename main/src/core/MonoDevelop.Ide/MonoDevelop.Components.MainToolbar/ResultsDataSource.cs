@@ -43,151 +43,151 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	class ResultsDataSource: List<SearchResult>, ISearchDataSource
-	{
-		
-		SearchResult bestResult;
-		int bestRank = int.MinValue;
+  class ResultsDataSource: List<SearchResult>, ISearchDataSource
+  {
+    
+    SearchResult bestResult;
+    int bestRank = int.MinValue;
 
-		public ResultsDataSource ()
-		{
-		}
+    public ResultsDataSource ()
+    {
+    }
 
-		public void SortUpToN (MonoDevelop.Components.MainToolbar.SearchCategory.DataItemComparer comparison, int n)
-		{
-			// use built-in sorting for small lists since the fast algorithm is only correct for lists larger than n * 2
-			if (Count < n * 2) {
-				this.Sort (comparison);
-				return;
-			}
-			int offset = 0;
-			// build binary heap from all items
-			for (int i = 0; i < Count; i++) {
-				int index = i;
-				var item = this [offset + i]; // use next item
-				
-				// and move it on top, if greater than parent
-				while (index > 0 &&
-				       comparison.Compare (this[offset + (index - 1) / 2], item) > 0) {
-					int top = (index - 1) / 2;
-					this [offset + index] = this [offset + top];
-					index = top;
-				}
-				this [offset + index] = item;
-			}
-			
-			var bound = Math.Max (0, Count - 1 - n);
-			for (int i = Count - 1; i > bound; i--) {
-				// delete max and place it as last
-				var last = this [offset + i];
-				this [offset + i] = this [offset];
+    public void SortUpToN (MonoDevelop.Components.MainToolbar.SearchCategory.DataItemComparer comparison, int n)
+    {
+      // use built-in sorting for small lists since the fast algorithm is only correct for lists larger than n * 2
+      if (Count < n * 2) {
+        this.Sort (comparison);
+        return;
+      }
+      int offset = 0;
+      // build binary heap from all items
+      for (int i = 0; i < Count; i++) {
+        int index = i;
+        var item = this [offset + i]; // use next item
+        
+        // and move it on top, if greater than parent
+        while (index > 0 &&
+               comparison.Compare (this[offset + (index - 1) / 2], item) > 0) {
+          int top = (index - 1) / 2;
+          this [offset + index] = this [offset + top];
+          index = top;
+        }
+        this [offset + index] = item;
+      }
+      
+      var bound = Math.Max (0, Count - 1 - n);
+      for (int i = Count - 1; i > bound; i--) {
+        // delete max and place it as last
+        var last = this [offset + i];
+        this [offset + i] = this [offset];
 
-				int index = 0;
-				// the last one positioned in the heap
-				while (index * 2 + 1 < i) {
-					int left = index * 2 + 1, right = left + 1;
-					
-					if (right < i && comparison.Compare (this [offset + left], this [offset + right]) > 0) {
-						if (comparison.Compare (last, this [offset + right]) < 0)
-							break;
-						
-						this [offset + index] = this [offset + right];
-						index = right;
-					} else {
-						if (comparison.Compare (last, this [offset + left]) < 0)
-							break;
-						
-						this [offset + index] = this [offset + left];
-						index = left;
-					}
-				}
-				this [offset + index] = last;
-			}
+        int index = 0;
+        // the last one positioned in the heap
+        while (index * 2 + 1 < i) {
+          int left = index * 2 + 1, right = left + 1;
+          
+          if (right < i && comparison.Compare (this [offset + left], this [offset + right]) > 0) {
+            if (comparison.Compare (last, this [offset + right]) < 0)
+              break;
+            
+            this [offset + index] = this [offset + right];
+            index = right;
+          } else {
+            if (comparison.Compare (last, this [offset + left]) < 0)
+              break;
+            
+            this [offset + index] = this [offset + left];
+            index = left;
+          }
+        }
+        this [offset + index] = last;
+      }
 
-			// switch the lasts elements with the first ones (the last n elements are sorted)
-			for (int i = 0; i < n; i++) {
-				var tmp = this [Count - 1 - i];
-				this [Count - 1 - i] = this [i];
-				this [i] = tmp;
-			}
-		}
+      // switch the lasts elements with the first ones (the last n elements are sorted)
+      for (int i = 0; i < n; i++) {
+        var tmp = this [Count - 1 - i];
+        this [Count - 1 - i] = this [i];
+        this [i] = tmp;
+      }
+    }
 
-		#region ISearchDataSource implementation
+    #region ISearchDataSource implementation
 
-		Xwt.Drawing.Image ISearchDataSource.GetIcon (int item)
-		{
-			return this [item].Icon;
-		}
+    Xwt.Drawing.Image ISearchDataSource.GetIcon (int item)
+    {
+      return this [item].Icon;
+    }
 
-		string ISearchDataSource.GetMarkup (int item, bool isSelected)
-		{
-			if (isSelected)
-				return GLib.Markup.EscapeText (this [item].PlainText);
-			return this [item].GetMarkupText (isSelected);
-		}
+    string ISearchDataSource.GetMarkup (int item, bool isSelected)
+    {
+      if (isSelected)
+        return GLib.Markup.EscapeText (this [item].PlainText);
+      return this [item].GetMarkupText (isSelected);
+    }
 
-		string ISearchDataSource.GetDescriptionMarkup (int item, bool isSelected)
-		{
-			if (isSelected)
-				return GLib.Markup.EscapeText (this [item].Description);
-			return this [item].GetDescriptionMarkupText ();
-		}
+    string ISearchDataSource.GetDescriptionMarkup (int item, bool isSelected)
+    {
+      if (isSelected)
+        return GLib.Markup.EscapeText (this [item].Description);
+      return this [item].GetDescriptionMarkupText ();
+    }
 
-		ISegment ISearchDataSource.GetRegion (int item)
-		{
-			var result = this [item];
-			return new TextSegment (result.Offset, result.Length);
-		}
+    ISegment ISearchDataSource.GetRegion (int item)
+    {
+      var result = this [item];
+      return new TextSegment (result.Offset, result.Length);
+    }
 
-		string ISearchDataSource.GetFileName (int item)
-		{
-			var result = this [item];
-			return result.File;
-		}
+    string ISearchDataSource.GetFileName (int item)
+    {
+      var result = this [item];
+      return result.File;
+    }
 
-		bool ISearchDataSource.CanActivate (int item)
-		{
-			var result = this [item];
-			return result.CanActivate;
-		}
+    bool ISearchDataSource.CanActivate (int item)
+    {
+      var result = this [item];
+      return result.CanActivate;
+    }
 
-		void ISearchDataSource.Activate (int item)
-		{
-			var result = this [item];
-			result.Activate ();
-		}
-		
-		double ISearchDataSource.GetWeight (int item)
-		{
-			return this [item].Rank;
-		}
+    void ISearchDataSource.Activate (int item)
+    {
+      var result = this [item];
+      result.Activate ();
+    }
+    
+    double ISearchDataSource.GetWeight (int item)
+    {
+      return this [item].Rank;
+    }
 
-		int ISearchDataSource.ItemCount {
-			get {
-				return this.Count;
-			}
-		}
+    int ISearchDataSource.ItemCount {
+      get {
+        return this.Count;
+      }
+    }
 
-		Task<TooltipInformation> ISearchDataSource.GetTooltip (CancellationToken token, int item)
-		{
-			return this [item].GetTooltipInformation (token);
-		}
-		#endregion
+    Task<TooltipInformation> ISearchDataSource.GetTooltip (CancellationToken token, int item)
+    {
+      return this [item].GetTooltipInformation (token);
+    }
+    #endregion
 
-		public SearchResult BestResult {
-			get {
-				return bestResult;
-			}
-		}
+    public SearchResult BestResult {
+      get {
+        return bestResult;
+      }
+    }
 
-		public void AddResult (SearchResult res)
-		{
-			Add (res);
+    public void AddResult (SearchResult res)
+    {
+      Add (res);
 
-			if (res.Rank > bestRank) {
-				bestResult = res;
-				bestRank = res.Rank;
-			}
-		}
-	}
+      if (res.Rank > bestRank) {
+        bestResult = res;
+        bestRank = res.Rank;
+      }
+    }
+  }
 }

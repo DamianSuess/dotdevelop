@@ -27,45 +27,45 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.Documentation
 {
-	[TestFixture]
-	public class IDStringTests
-	{
-		class IDStringTestProjectContent : DefaultUnresolvedAssembly, IDocumentationProvider
-		{
-			public IDStringTestProjectContent() : base("Test") {}
-			
-			public DocumentationComment GetDocumentation(IEntity entity)
-			{
-				// Note: there's no mscorlib in the context.
-				// These tests only use primitive types from mscorlib, so the full name is known
-				// without resolving them.
-				return new DocumentationComment(IdStringProvider.GetIdString(entity), new SimpleTypeResolveContext(entity));
-			}
-		}
-		
-		IDStringTestProjectContent pc;
-		ICompilation compilation;
-		
-		void Init(string program)
-		{
-			pc = new IDStringTestProjectContent();
-			
-			var syntaxTree = SyntaxTree.Parse(program, "program.cs");
-			foreach (var type in syntaxTree.ToTypeSystem().TopLevelTypeDefinitions) {
-				pc.AddTypeDefinition(type);
-			}
-			compilation = new SimpleCompilation(pc, CecilLoaderTests.Mscorlib);
-		}
-		
-		ITypeDefinition GetTypeDefinition(string nameSpace, string name, int typeParameterCount = 0)
-		{
-			return compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName(nameSpace, name, typeParameterCount));
-		}
-		
-		[Test]
-		public void TypeDefinitions()
-		{
-			string program = @"
+  [TestFixture]
+  public class IDStringTests
+  {
+    class IDStringTestProjectContent : DefaultUnresolvedAssembly, IDocumentationProvider
+    {
+      public IDStringTestProjectContent() : base("Test") {}
+      
+      public DocumentationComment GetDocumentation(IEntity entity)
+      {
+        // Note: there's no mscorlib in the context.
+        // These tests only use primitive types from mscorlib, so the full name is known
+        // without resolving them.
+        return new DocumentationComment(IdStringProvider.GetIdString(entity), new SimpleTypeResolveContext(entity));
+      }
+    }
+    
+    IDStringTestProjectContent pc;
+    ICompilation compilation;
+    
+    void Init(string program)
+    {
+      pc = new IDStringTestProjectContent();
+      
+      var syntaxTree = SyntaxTree.Parse(program, "program.cs");
+      foreach (var type in syntaxTree.ToTypeSystem().TopLevelTypeDefinitions) {
+        pc.AddTypeDefinition(type);
+      }
+      compilation = new SimpleCompilation(pc, CecilLoaderTests.Mscorlib);
+    }
+    
+    ITypeDefinition GetTypeDefinition(string nameSpace, string name, int typeParameterCount = 0)
+    {
+      return compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName(nameSpace, name, typeParameterCount));
+    }
+    
+    [Test]
+    public void TypeDefinitions()
+    {
+      string program = @"
 enum Color { Red, Blue, Green }
 namespace Acme
 {
@@ -86,25 +86,25 @@ namespace Acme
 		class Helper<U,V> {}
 	}
 }";
-			Init(program);
-			Assert.AreEqual("T:Color", GetTypeDefinition(string.Empty, "Color").Documentation.ToString());
-			Assert.AreEqual("T:Acme.IProcess", GetTypeDefinition("Acme", "IProcess").Documentation.ToString());
-			Assert.AreEqual("T:Acme.ValueType", GetTypeDefinition("Acme", "ValueType").Documentation.ToString());
-			
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("T:Acme.Widget", widget.Documentation.ToString());
-			Assert.AreEqual("T:Acme.Widget.NestedClass", widget.NestedTypes.Single(t => t.Name == "NestedClass").Documentation.ToString());
-			Assert.AreEqual("T:Acme.Widget.IMenuItem", widget.NestedTypes.Single(t => t.Name == "IMenuItem").Documentation.ToString());
-			Assert.AreEqual("T:Acme.Widget.Del", widget.NestedTypes.Single(t => t.Name == "Del").Documentation.ToString());
-			Assert.AreEqual("T:Acme.Widget.Direction", widget.NestedTypes.Single(t => t.Name == "Direction").Documentation.ToString());
-			Assert.AreEqual("T:Acme.MyList`1", GetTypeDefinition("Acme", "MyList", 1).Documentation.ToString());
-			Assert.AreEqual("T:Acme.MyList`1.Helper`2", GetTypeDefinition("Acme", "MyList", 1).NestedTypes.Single().Documentation.ToString());
-		}
-		
-		[Test]
-		public void Fields()
-		{
-			string program = @"
+      Init(program);
+      Assert.AreEqual("T:Color", GetTypeDefinition(string.Empty, "Color").Documentation.ToString());
+      Assert.AreEqual("T:Acme.IProcess", GetTypeDefinition("Acme", "IProcess").Documentation.ToString());
+      Assert.AreEqual("T:Acme.ValueType", GetTypeDefinition("Acme", "ValueType").Documentation.ToString());
+      
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("T:Acme.Widget", widget.Documentation.ToString());
+      Assert.AreEqual("T:Acme.Widget.NestedClass", widget.NestedTypes.Single(t => t.Name == "NestedClass").Documentation.ToString());
+      Assert.AreEqual("T:Acme.Widget.IMenuItem", widget.NestedTypes.Single(t => t.Name == "IMenuItem").Documentation.ToString());
+      Assert.AreEqual("T:Acme.Widget.Del", widget.NestedTypes.Single(t => t.Name == "Del").Documentation.ToString());
+      Assert.AreEqual("T:Acme.Widget.Direction", widget.NestedTypes.Single(t => t.Name == "Direction").Documentation.ToString());
+      Assert.AreEqual("T:Acme.MyList`1", GetTypeDefinition("Acme", "MyList", 1).Documentation.ToString());
+      Assert.AreEqual("T:Acme.MyList`1.Helper`2", GetTypeDefinition("Acme", "MyList", 1).NestedTypes.Single().Documentation.ToString());
+    }
+    
+    [Test]
+    public void Fields()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget : IProcess
@@ -119,18 +119,18 @@ namespace Acme
 		private unsafe float **ppValues;
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("F:Acme.Widget.NestedClass.value", widget.NestedTypes.Single().Fields.Single().Documentation.ToString());
-			Assert.AreEqual("F:Acme.Widget.message", widget.Fields.Single(f => f.Name == "message").Documentation.ToString());
-			Assert.AreEqual("F:Acme.Widget.PI", widget.Fields.Single(f => f.Name == "PI").Documentation.ToString());
-			Assert.AreEqual("F:Acme.Widget.ppValues", widget.Fields.Single(f => f.Name == "ppValues").Documentation.ToString());
-		}
-		
-		[Test]
-		public void Constructors()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("F:Acme.Widget.NestedClass.value", widget.NestedTypes.Single().Fields.Single().Documentation.ToString());
+      Assert.AreEqual("F:Acme.Widget.message", widget.Fields.Single(f => f.Name == "message").Documentation.ToString());
+      Assert.AreEqual("F:Acme.Widget.PI", widget.Fields.Single(f => f.Name == "PI").Documentation.ToString());
+      Assert.AreEqual("F:Acme.Widget.ppValues", widget.Fields.Single(f => f.Name == "ppValues").Documentation.ToString());
+    }
+    
+    [Test]
+    public void Constructors()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget: IProcess
@@ -140,17 +140,17 @@ namespace Acme
 		public Widget(string s) {}
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("M:Acme.Widget.#cctor", widget.Methods.Single(m => m.IsStatic).Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.#ctor", widget.Methods.Single(m => !m.IsStatic && m.Parameters.Count == 0).Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.#ctor(System.String)", widget.Methods.Single(m => m.Parameters.Count == 1).Documentation.ToString());
-		}
-		
-		[Test]
-		public void Destructor()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("M:Acme.Widget.#cctor", widget.Methods.Single(m => m.IsStatic).Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.#ctor", widget.Methods.Single(m => !m.IsStatic && m.Parameters.Count == 0).Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.#ctor(System.String)", widget.Methods.Single(m => m.Parameters.Count == 1).Documentation.ToString());
+    }
+    
+    [Test]
+    public void Destructor()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget: IProcess
@@ -158,15 +158,15 @@ namespace Acme
 		~Widget() { }
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("M:Acme.Widget.Finalize", widget.Methods.Single(m => m.SymbolKind == SymbolKind.Destructor).Documentation.ToString());
-		}
-		
-		[Test]
-		public void Methods()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("M:Acme.Widget.Finalize", widget.Methods.Single(m => m.SymbolKind == SymbolKind.Destructor).Documentation.ToString());
+    }
+    
+    [Test]
+    public void Methods()
+    {
+      string program = @"
 enum Color {}
 namespace Acme
 {
@@ -198,45 +198,45 @@ namespace Acme
 		public MyList<T> GetValues<T>(T inputValue) { return null; }
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("M:Acme.Widget.NestedClass.M(System.Int32)", widget.NestedTypes.Single().Methods.Single(m => m.SymbolKind == SymbolKind.Method).Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.M0", widget.Methods.Single(m => m.Name == "M0").Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.M1(System.Char,System.Single@,Acme.ValueType@)",
-			                widget.Methods.Single(m => m.Name == "M1").Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.M2(System.Int16[],System.Int32[0:,0:],System.Int64[][])",
-			                widget.Methods.Single(m => m.Name == "M2").Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.M3(System.Int64[][],Acme.Widget[0:,0:,0:][])",
-			                widget.Methods.Single(m => m.Name == "M3").Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.M4(System.Char*,Color**)",
-			                widget.Methods.Single(m => m.Name == "M4").Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.M5(System.Void*,System.Double*[0:,0:][])",
-			                widget.Methods.Single(m => m.Name == "M5").Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.M6(System.Nullable{System.Int32},System.Object[])",
-			                widget.Methods.Single(m => m.Name == "M6").Documentation.ToString());
-			
-			Assert.AreEqual("M:Acme.MyList`1.Test(`0)",
-			                GetTypeDefinition("Acme", "MyList", 1).Methods.Single(m => m.Name == "Test").Documentation.ToString());
-			
-			Assert.AreEqual("M:Acme.UseList.Process(Acme.MyList{Color})",
-			                GetTypeDefinition("Acme", "UseList").Methods.Single(m => m.Name == "Process").Documentation.ToString());
-			Assert.AreEqual("M:Acme.UseList.GetValues``1(``0)",
-			                GetTypeDefinition("Acme", "UseList").Methods.Single(m => m.Name == "GetValues").Documentation.ToString());
-		}
-		
-		[Test]
-		public void NestedGenerics()
-		{
-			Init("class A<X> { class B<Y> { void M(A<Y>.B<X> a) { } } }");
-			ITypeDefinition b = GetTypeDefinition("", "A", 1).NestedTypes.Single();
-			Assert.AreEqual("T:A`1.B`1", b.Documentation.ToString());
-			Assert.AreEqual("M:A`1.B`1.M(A{`1}.B{`0})", b.Methods.Single(m => m.SymbolKind == SymbolKind.Method).Documentation.ToString());
-		}
-		
-		[Test]
-		public void Properties()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("M:Acme.Widget.NestedClass.M(System.Int32)", widget.NestedTypes.Single().Methods.Single(m => m.SymbolKind == SymbolKind.Method).Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.M0", widget.Methods.Single(m => m.Name == "M0").Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.M1(System.Char,System.Single@,Acme.ValueType@)",
+                      widget.Methods.Single(m => m.Name == "M1").Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.M2(System.Int16[],System.Int32[0:,0:],System.Int64[][])",
+                      widget.Methods.Single(m => m.Name == "M2").Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.M3(System.Int64[][],Acme.Widget[0:,0:,0:][])",
+                      widget.Methods.Single(m => m.Name == "M3").Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.M4(System.Char*,Color**)",
+                      widget.Methods.Single(m => m.Name == "M4").Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.M5(System.Void*,System.Double*[0:,0:][])",
+                      widget.Methods.Single(m => m.Name == "M5").Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.M6(System.Nullable{System.Int32},System.Object[])",
+                      widget.Methods.Single(m => m.Name == "M6").Documentation.ToString());
+      
+      Assert.AreEqual("M:Acme.MyList`1.Test(`0)",
+                      GetTypeDefinition("Acme", "MyList", 1).Methods.Single(m => m.Name == "Test").Documentation.ToString());
+      
+      Assert.AreEqual("M:Acme.UseList.Process(Acme.MyList{Color})",
+                      GetTypeDefinition("Acme", "UseList").Methods.Single(m => m.Name == "Process").Documentation.ToString());
+      Assert.AreEqual("M:Acme.UseList.GetValues``1(``0)",
+                      GetTypeDefinition("Acme", "UseList").Methods.Single(m => m.Name == "GetValues").Documentation.ToString());
+    }
+    
+    [Test]
+    public void NestedGenerics()
+    {
+      Init("class A<X> { class B<Y> { void M(A<Y>.B<X> a) { } } }");
+      ITypeDefinition b = GetTypeDefinition("", "A", 1).NestedTypes.Single();
+      Assert.AreEqual("T:A`1.B`1", b.Documentation.ToString());
+      Assert.AreEqual("M:A`1.B`1.M(A{`1}.B{`0})", b.Methods.Single(m => m.SymbolKind == SymbolKind.Method).Documentation.ToString());
+    }
+    
+    [Test]
+    public void Properties()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget: IProcess
@@ -246,20 +246,20 @@ namespace Acme
 		public int this[string s, int i] { get {...} set {...} }
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("P:Acme.Widget.Width", widget.Properties.Single(p => p.Parameters.Count == 0).Documentation.ToString());
-			Assert.AreEqual("P:Acme.Widget.Item(System.Int32)",
-			                widget.Properties.Single(p => p.Parameters.Count == 1).Documentation.ToString());
-			Assert.AreEqual("P:Acme.Widget.Item(System.String,System.Int32)",
-			                widget.Properties.Single(p => p.Parameters.Count == 2).Documentation.ToString());
-			
-		}
-		
-		[Test]
-		public void Event()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("P:Acme.Widget.Width", widget.Properties.Single(p => p.Parameters.Count == 0).Documentation.ToString());
+      Assert.AreEqual("P:Acme.Widget.Item(System.Int32)",
+                      widget.Properties.Single(p => p.Parameters.Count == 1).Documentation.ToString());
+      Assert.AreEqual("P:Acme.Widget.Item(System.String,System.Int32)",
+                      widget.Properties.Single(p => p.Parameters.Count == 2).Documentation.ToString());
+      
+    }
+    
+    [Test]
+    public void Event()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget: IProcess
@@ -267,16 +267,16 @@ namespace Acme
 		public event Del AnEvent;
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("E:Acme.Widget.AnEvent", widget.Events.Single().Documentation.ToString());
-			
-		}
-		
-		[Test]
-		public void UnaryOperator()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("E:Acme.Widget.AnEvent", widget.Events.Single().Documentation.ToString());
+      
+    }
+    
+    [Test]
+    public void UnaryOperator()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget: IProcess
@@ -284,15 +284,15 @@ namespace Acme
 		public static Widget operator+(Widget x) { }
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("M:Acme.Widget.op_UnaryPlus(Acme.Widget)", widget.Methods.Single(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
-		}
-		
-		[Test]
-		public void BinaryOperator()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("M:Acme.Widget.op_UnaryPlus(Acme.Widget)", widget.Methods.Single(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
+    }
+    
+    [Test]
+    public void BinaryOperator()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget: IProcess
@@ -300,15 +300,15 @@ namespace Acme
 		public static Widget operator+(Widget x1, Widget x2) { }
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("M:Acme.Widget.op_Addition(Acme.Widget,Acme.Widget)", widget.Methods.Single(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
-		}
-		
-		[Test]
-		public void ConversionOperator()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("M:Acme.Widget.op_Addition(Acme.Widget,Acme.Widget)", widget.Methods.Single(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
+    }
+    
+    [Test]
+    public void ConversionOperator()
+    {
+      string program = @"
 namespace Acme
 {
 	class Widget: IProcess
@@ -317,43 +317,43 @@ namespace Acme
 		public static implicit operator long(Widget x) { }
 	}
 }";
-			Init(program);
-			ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
-			Assert.AreEqual("M:Acme.Widget.op_Explicit(Acme.Widget)~System.Int32", widget.Methods.First(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
-			Assert.AreEqual("M:Acme.Widget.op_Implicit(Acme.Widget)~System.Int64", widget.Methods.Last(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
-		}
-		
-		[Test]
-		public void CorlibIDStrings()
-		{
-			var list = new SimpleCompilation(CecilLoaderTests.Mscorlib).FindType(typeof(List<>)).GetDefinition();
-			Assert.AreEqual("T:System.Collections.Generic.List`1",
-			                IdStringProvider.GetIdString(list));
-			Assert.AreEqual("M:System.Collections.Generic.List`1.Add(`0)",
-			                IdStringProvider.GetIdString(list.Methods.Single(m => m.Name == "Add")));
-			Assert.AreEqual("M:System.Collections.Generic.List`1.AddRange(System.Collections.Generic.IEnumerable{`0})",
-			                IdStringProvider.GetIdString(list.Methods.Single(m => m.Name == "AddRange")));
-			Assert.AreEqual("M:System.Collections.Generic.List`1.ConvertAll``1(System.Converter{`0,``0})",
-			                IdStringProvider.GetIdString(list.Methods.Single(m => m.Name == "ConvertAll")));
-		}
-		
-		[Test]
-		public void ExplicitGenericInterfaceImplementation_IDString()
-		{
-			string program = @"
+      Init(program);
+      ITypeDefinition widget = GetTypeDefinition("Acme", "Widget");
+      Assert.AreEqual("M:Acme.Widget.op_Explicit(Acme.Widget)~System.Int32", widget.Methods.First(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
+      Assert.AreEqual("M:Acme.Widget.op_Implicit(Acme.Widget)~System.Int64", widget.Methods.Last(m => m.SymbolKind == SymbolKind.Operator).Documentation.ToString());
+    }
+    
+    [Test]
+    public void CorlibIDStrings()
+    {
+      var list = new SimpleCompilation(CecilLoaderTests.Mscorlib).FindType(typeof(List<>)).GetDefinition();
+      Assert.AreEqual("T:System.Collections.Generic.List`1",
+                      IdStringProvider.GetIdString(list));
+      Assert.AreEqual("M:System.Collections.Generic.List`1.Add(`0)",
+                      IdStringProvider.GetIdString(list.Methods.Single(m => m.Name == "Add")));
+      Assert.AreEqual("M:System.Collections.Generic.List`1.AddRange(System.Collections.Generic.IEnumerable{`0})",
+                      IdStringProvider.GetIdString(list.Methods.Single(m => m.Name == "AddRange")));
+      Assert.AreEqual("M:System.Collections.Generic.List`1.ConvertAll``1(System.Converter{`0,``0})",
+                      IdStringProvider.GetIdString(list.Methods.Single(m => m.Name == "ConvertAll")));
+    }
+    
+    [Test]
+    public void ExplicitGenericInterfaceImplementation_IDString()
+    {
+      string program = @"
 namespace xxx {
 interface IGeneric<A, B> { void Test<T>(ref T a); }
 class Impl<T> : IGeneric<string[,], T> {
 	void IGeneric<string[,], T>.Test<X>(ref X a);
 } }
 ";
-			Init(program);
-			ITypeDefinition impl = GetTypeDefinition("xxx", "Impl", 1);
-			IMethod method = impl.Methods.Single(m => m.Name == "Test");
-			
-			Assert.AreEqual(
-				"M:xxx.Impl`1.xxx#IGeneric{System#String[@]@T}#Test``1(``0@)",
-				IdStringProvider.GetIdString(method));
-		}
-	}
+      Init(program);
+      ITypeDefinition impl = GetTypeDefinition("xxx", "Impl", 1);
+      IMethod method = impl.Methods.Single(m => m.Name == "Test");
+      
+      Assert.AreEqual(
+        "M:xxx.Impl`1.xxx#IGeneric{System#String[@]@T}#Test``1(``0@)",
+        IdStringProvider.GetIdString(method));
+    }
+  }
 }

@@ -29,24 +29,24 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class TestableProjectTemplateCategorizer : ProjectTemplateCategorizer
-	{
-		public TestableProjectTemplateCategorizer (IEnumerable<TemplateCategory> categories)
-			: this (categories, solutionTemplate => true)
-		{
-		}
+  class TestableProjectTemplateCategorizer : ProjectTemplateCategorizer
+  {
+    public TestableProjectTemplateCategorizer (IEnumerable<TemplateCategory> categories)
+      : this (categories, solutionTemplate => true)
+    {
+    }
 
-		public TestableProjectTemplateCategorizer (IEnumerable<TemplateCategory> categories, Predicate<SolutionTemplate> templateFilter)
-			: base (categories, templateFilter)
-		{
-		}
+    public TestableProjectTemplateCategorizer (IEnumerable<TemplateCategory> categories, Predicate<SolutionTemplate> templateFilter)
+      : base (categories, templateFilter)
+    {
+    }
 
-		public List<string> WarningsLogged = new List<string> ();
+    public List<string> WarningsLogged = new List<string> ();
 
-		protected override void LogWarning (string message)
-		{
-			WarningsLogged.Add (message);
-		}
-	}
+    protected override void LogWarning (string message)
+    {
+      WarningsLogged.Add (message);
+    }
+  }
 }
 

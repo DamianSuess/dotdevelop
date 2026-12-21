@@ -27,15 +27,15 @@ using System;
 
 namespace MonoDevelop.VersionControl
 {
-	public class VersionControlException : Exception
-	{
-		public VersionControlException (string message) : base (message)
-		{
-		}
+  public class VersionControlException : Exception
+  {
+    public VersionControlException (string message) : base (message)
+    {
+    }
 
-		public VersionControlException (string message, Exception native) : base (message, native)
-		{
-		}
-	}
+    public VersionControlException (string message, Exception native) : base (message, native)
+    {
+    }
+  }
 }
 

@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UnreachableCodeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestReturn ()
-		{
-			var input = @"
+  [TestFixture]
+  public class UnreachableCodeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestReturn ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -45,13 +45,13 @@ class TestClass
 		int a = 1;
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestBreak ()
-		{
-			var input = @"
+    [Test]
+    public void TestBreak ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -62,13 +62,13 @@ class TestClass
 		}
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestRedundantGoto ()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantGoto ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -77,13 +77,13 @@ class TestClass
 		int a = 1;
 	}
 }";
-			TestWrongContext<UnreachableCodeIssue> (input);
-		}
+      TestWrongContext<UnreachableCodeIssue> (input);
+    }
 
-		[Test]
-		public void TestGotoUnreachableBlock ()
-		{
-			var input = @"
+    [Test]
+    public void TestGotoUnreachableBlock ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -97,18 +97,18 @@ class TestClass
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new UnreachableCodeIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			var issue = issues [0];
-			Assert.AreEqual(9, issue.Start.Line);
-			Assert.AreEqual(9, issue.End.Line);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new UnreachableCodeIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      var issue = issues [0];
+      Assert.AreEqual(9, issue.Start.Line);
+      Assert.AreEqual(9, issue.End.Line);
+    }
 
-		[Test]
-		public void TestContinue ()
-		{
-			var input = @"
+    [Test]
+    public void TestContinue ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -119,13 +119,13 @@ class TestClass
 		}
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestFor ()
-		{
-			var input = @"
+    [Test]
+    public void TestFor ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -135,13 +135,13 @@ class TestClass
 		}
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestConstantCondition ()
-		{
-			var input = @"
+    [Test]
+    public void TestConstantCondition ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -152,13 +152,13 @@ class TestClass
 		int a = 1;
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestConditionalExpression ()
-		{
-			var input = @"
+    [Test]
+    public void TestConditionalExpression ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -166,7 +166,7 @@ class TestClass
 		int a = true ? 1 : 0;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -174,13 +174,13 @@ class TestClass
 		int a = 1;
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1, output);
-		}
+      Test<UnreachableCodeIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestInsideLambda ()
-		{
-			var input = @"
+    [Test]
+    public void TestInsideLambda ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -191,13 +191,13 @@ class TestClass
 		};
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestInsideAnonymousMethod ()
-		{
-			var input = @"
+    [Test]
+    public void TestInsideAnonymousMethod ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -208,13 +208,13 @@ class TestClass
 		};
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestIgnoreLambdaBody ()
-		{
-			var input = @"
+    [Test]
+    public void TestIgnoreLambdaBody ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -226,13 +226,13 @@ class TestClass
 		};
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestIgnoreAnonymousMethodBody ()
-		{
-			var input = @"
+    [Test]
+    public void TestIgnoreAnonymousMethodBody ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -244,13 +244,13 @@ class TestClass
 		};
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestGroupMultipleStatements ()
-		{
-			var input = @"
+    [Test]
+    public void TestGroupMultipleStatements ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -260,13 +260,13 @@ class TestClass
 		a++;
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 1);
-		}
+      Test<UnreachableCodeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestRemoveCode ()
-		{
-			var input = @"
+    [Test]
+    public void TestRemoveCode ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -276,7 +276,7 @@ class TestClass
 		a++;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -284,14 +284,14 @@ class TestClass
 		return;
 	}
 }";
-			Test<UnreachableCodeIssue> (input, output, 0);
-		}
+      Test<UnreachableCodeIssue> (input, output, 0);
+    }
 
-	//	[Ignore("Got broken due ast new line nodes")]
-		[Test]
-		public void TestCommentCode ()
-		{
-			var input = @"
+  //  [Ignore("Got broken due ast new line nodes")]
+    [Test]
+    public void TestCommentCode ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -301,7 +301,7 @@ class TestClass
 		a++;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -313,13 +313,13 @@ class TestClass
 */
 	}
 }";
-			Test<UnreachableCodeIssue> (input, output, 1);
-		}
+      Test<UnreachableCodeIssue> (input, output, 1);
+    }
 
-		[Test]
-		public void TestDefaultParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestDefaultParameter ()
+    {
+      var input = @"
 using System;
 
 namespace TestProjectForBug
@@ -332,13 +332,13 @@ namespace TestProjectForBug
 		}
 	}
 }";
-			Test<UnreachableCodeIssue> (input, 0);
-		}
+      Test<UnreachableCodeIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestIfTrueBranch ()
-		{
-			Test<UnreachableCodeIssue> (@"
+    [Test]
+    public void TestIfTrueBranch ()
+    {
+      Test<UnreachableCodeIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -359,12 +359,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfFalseBranch ()
-		{
-			Test<UnreachableCodeIssue> (@"
+    [Test]
+    public void TestIfFalseBranch ()
+    {
+      Test<UnreachableCodeIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -385,7 +385,7 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

@@ -36,22 +36,22 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassBrowser
 {
-	class ClassBrowserPad : SolutionPad
-	{
-		ClassBrowserPadWidget widget;
-		
-		public override Control Control {
-			get {
-				return widget;
-			}
-		}
-		
-		protected override void Initialize (IPadWindow container)
-		{
-			base.Initialize (container);
-			this.widget = new ClassBrowserPadWidget (base.TreeView, container); 
-			base.TreeView.Tree.Name = "classBrowserTree";
-		}
+  class ClassBrowserPad : SolutionPad
+  {
+    ClassBrowserPadWidget widget;
+    
+    public override Control Control {
+      get {
+        return widget;
+      }
+    }
+    
+    protected override void Initialize (IPadWindow container)
+    {
+      base.Initialize (container);
+      this.widget = new ClassBrowserPadWidget (base.TreeView, container); 
+      base.TreeView.Tree.Name = "classBrowserTree";
+    }
 
-	}
+  }
 }

@@ -34,85 +34,85 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace MonoDevelop.AspNet.Commands
 {
-	class MethodDeclarationAtCaret
-	{
-		MethodDeclarationAtCaret ()
-		{
-		}
+  class MethodDeclarationAtCaret
+  {
+    MethodDeclarationAtCaret ()
+    {
+    }
 
-		public static readonly MethodDeclarationAtCaret NullMethodDeclaration = new MethodDeclarationAtCaret ();
+    public static readonly MethodDeclarationAtCaret NullMethodDeclaration = new MethodDeclarationAtCaret ();
 
-		public bool IsMethodFound {
-			get {
-				return TypeDeclaration != null && MethodDeclaration != null;
-			}
-		}
+    public bool IsMethodFound {
+      get {
+        return TypeDeclaration != null && MethodDeclaration != null;
+      }
+    }
 
-		public TypeDeclarationSyntax TypeDeclaration { get; private set; }
-		public MethodDeclarationSyntax MethodDeclaration { get; private set; }
+    public TypeDeclarationSyntax TypeDeclaration { get; private set; }
+    public MethodDeclarationSyntax MethodDeclaration { get; private set; }
 
-		public string Name {
-			get {
-				if (MethodDeclaration != null)
-					return MethodDeclaration.Identifier.ValueText;
-				return String.Empty;
-			}
-		}
+    public string Name {
+      get {
+        if (MethodDeclaration != null)
+          return MethodDeclaration.Identifier.ValueText;
+        return String.Empty;
+      }
+    }
 
-		public static MethodDeclarationAtCaret Create (MonoDevelop.Ide.Gui.Document doc)
-		{
-			var parsedDocument = doc.DocumentContext.AnalysisDocument;
-			if (parsedDocument == null)
-				return NullMethodDeclaration;
+    public static MethodDeclarationAtCaret Create (MonoDevelop.Ide.Gui.Document doc)
+    {
+      var parsedDocument = doc.DocumentContext.AnalysisDocument;
+      if (parsedDocument == null)
+        return NullMethodDeclaration;
 
-			SyntaxNode root = null;
-			if (!parsedDocument.TryGetSyntaxRoot (out root))
-				return NullMethodDeclaration;
+      SyntaxNode root = null;
+      if (!parsedDocument.TryGetSyntaxRoot (out root))
+        return NullMethodDeclaration;
 
-			SyntaxNode currentNode;
-			try {
-				int caretOffset = doc.Editor.CaretOffset;
-				currentNode = root.FindNode (TextSpan.FromBounds (caretOffset, caretOffset));
-			} catch (Exception) {
-				return NullMethodDeclaration;
-			}
+      SyntaxNode currentNode;
+      try {
+        int caretOffset = doc.Editor.CaretOffset;
+        currentNode = root.FindNode (TextSpan.FromBounds (caretOffset, caretOffset));
+      } catch (Exception) {
+        return NullMethodDeclaration;
+      }
 
-			var currentType = currentNode.AncestorsAndSelf ().OfType<TypeDeclarationSyntax> ().FirstOrDefault ();
-			var currentMethod = currentNode.AncestorsAndSelf ().OfType<MethodDeclarationSyntax> ().FirstOrDefault ();
+      var currentType = currentNode.AncestorsAndSelf ().OfType<TypeDeclarationSyntax> ().FirstOrDefault ();
+      var currentMethod = currentNode.AncestorsAndSelf ().OfType<MethodDeclarationSyntax> ().FirstOrDefault ();
 
-			return new MethodDeclarationAtCaret {
-				TypeDeclaration = currentType,
-				MethodDeclaration = currentMethod
-			};
-		}
+      return new MethodDeclarationAtCaret {
+        TypeDeclaration = currentType,
+        MethodDeclaration = currentMethod
+      };
+    }
 
-		public bool IsParentMvcController ()
-		{
-			return TypeDeclaration.Identifier.ValueText.EndsWith ("Controller", StringComparison.OrdinalIgnoreCase);
-		}
+    public bool IsParentMvcController ()
+    {
+      return TypeDeclaration.Identifier.ValueText.EndsWith ("Controller", StringComparison.OrdinalIgnoreCase);
+    }
 
-		public bool IsMvcViewMethod ()
-		{
-			var correctReturnTypes = new [] { "ActionResult", "ViewResultBase", "ViewResult", "PartialViewResult" };
+    public bool IsMvcViewMethod ()
+    {
+      var correctReturnTypes = new [] { "ActionResult", "ViewResultBase", "ViewResult", "PartialViewResult" };
 
-			string returnTypeName = MethodDeclaration.ReturnType.ToString ();
+      string returnTypeName = MethodDeclaration.ReturnType.ToString ();
 
-			return MethodDeclaration.Modifiers.Any (t => t.Kind () == SyntaxKind.PublicKeyword) &&
-				correctReturnTypes.Any (t => t == returnTypeName);
-		}
+      return MethodDeclaration.Modifiers.Any (t => t.Kind () == SyntaxKind.PublicKeyword) &&
+        correctReturnTypes.Any (t => t == returnTypeName);
+    }
 
-		public string GetParentMvcControllerName ()
-		{
-			if (TypeDeclaration == null)
-				return String.Empty;
+    public string GetParentMvcControllerName ()
+    {
+      if (TypeDeclaration == null)
+        return String.Empty;
 
-			string controllerName = TypeDeclaration.Identifier.ValueText;
-			int pos = controllerName.LastIndexOf ("Controller", StringComparison.Ordinal);
-			if (pos > 0)
-				controllerName = controllerName.Remove (pos);
+      string controllerName = TypeDeclaration.Identifier.ValueText;
+      int pos = controllerName.LastIndexOf ("Controller", StringComparison.Ordinal);
+      if (pos > 0)
+        controllerName = controllerName.Remove (pos);
 
-			return controllerName;
-		}
-	}
+      return controllerName;
+    }
+  }
 }
 

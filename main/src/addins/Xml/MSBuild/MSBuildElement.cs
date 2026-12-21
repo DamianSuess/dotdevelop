@@ -30,174 +30,174 @@ using System.Linq;
 
 namespace MonoDevelop.Xml.MSBuild
 {
-	class MSBuildElement
-	{
-		static readonly string[] emptyArray = new string[0];
+  class MSBuildElement
+  {
+    static readonly string[] emptyArray = new string[0];
 
-		string[] children, attributes;
+    string[] children, attributes;
 
-		public IEnumerable<string> Children { get { return children; } }
-		public IEnumerable<string> Attributes { get { return attributes; } }
-		public string Name { get; private set; }
-		public string ChildType { get; private set; }
-		public bool IsSpecial  { get; private set; }
+    public IEnumerable<string> Children { get { return children; } }
+    public IEnumerable<string> Attributes { get { return attributes; } }
+    public string Name { get; private set; }
+    public string ChildType { get; private set; }
+    public bool IsSpecial  { get; private set; }
 
-		public MSBuildElement (
-			string name, bool isSpecial = false, string[] children = null,
-			string[] attributes = null, string childType = null)
-		{
-			this.Name = name;
-			this.children = children ?? emptyArray;
-			this.attributes = attributes ?? emptyArray;
-			this.ChildType = childType;
-			this.IsSpecial = isSpecial;
-		}
+    public MSBuildElement (
+      string name, bool isSpecial = false, string[] children = null,
+      string[] attributes = null, string childType = null)
+    {
+      this.Name = name;
+      this.children = children ?? emptyArray;
+      this.attributes = attributes ?? emptyArray;
+      this.ChildType = childType;
+      this.IsSpecial = isSpecial;
+    }
 
-		public bool HasChild (string name)
-		{
-			return children != null && children.Contains (name, StringComparer.Ordinal);
-		}
+    public bool HasChild (string name)
+    {
+      return children != null && children.Contains (name, StringComparer.Ordinal);
+    }
 
-		public static MSBuildElement Get (string name, MSBuildElement parent = null)
-		{
-			//if not in parent's known children, and parent has special children, then it's a special child
-			if (parent != null && parent.ChildType != null && !parent.HasChild (name))
-				name = parent.ChildType;
-			MSBuildElement result;
-			builtin.TryGetValue (name, out result);
-			return result;
-		}
+    public static MSBuildElement Get (string name, MSBuildElement parent = null)
+    {
+      //if not in parent's known children, and parent has special children, then it's a special child
+      if (parent != null && parent.ChildType != null && !parent.HasChild (name))
+        name = parent.ChildType;
+      MSBuildElement result;
+      builtin.TryGetValue (name, out result);
+      return result;
+    }
 
-		static readonly Dictionary<string,MSBuildElement> builtin = new Dictionary<string, MSBuildElement> {
-			{
-				"Choose", new MSBuildElement ("Choose",
-					children: new[] { "Otherwise", "When" }
-				)
-			},
-			{
-				"Import", new MSBuildElement ("Import",
-					attributes: new[] { "Condition", "Project" }
-				)
-			},
-			{
-				"ImportGroup", new MSBuildElement ("ImportGroup",
-					children: new[] { "Import" },
-					attributes: new[] { "Condition" }
-				)
-			},
-			{
-				"Item", new MSBuildElement ("Item",
-					childType: "ItemMetadata",
-					attributes: new[] { "Condition", "Exclude", "Include", "Remove" },
-					isSpecial: true
-				)
-			},
-			{
-				"ItemDefinitionGroup", new MSBuildElement ("ItemDefinitionGroup",
-					childType: "Item",
-					attributes: new[] { "Condition" }
-				)
-			},
-			{
-				"ItemGroup", new MSBuildElement ("ItemGroup",
-					childType: "Item",
-					attributes: new[] { "Condition" }
-				)
-			},
-			{
-				"ItemMetadata", new MSBuildElement ("ItemMetadata",
-					attributes: new[] { "Condition" },
-					isSpecial: true
-				)
-			},
-			{
-				"OnError", new MSBuildElement ("OnError",
-					attributes: new[] { "Condition", "ExecuteTargets" }
-				)
-			},
-			{
-				"Otherwise", new MSBuildElement ("Otherwise",
-					children: new[] { "Choose", "ItemGroup", "PropertyGroup" }
-				)
-			},
-			{
-				"Output", new MSBuildElement ("Output",
-					attributes: new[] { "Condition", "ItemName", "PropertyName", "TaskParameter" }
-				)
-			},
-			{
-				"Parameter", new MSBuildElement ("Parameter",
-					attributes: new[] { "Output", "ParameterType", "Required" },
-					isSpecial: true
-				)
-			},
-			{
-				"ParameterGroup", new MSBuildElement ("ParameterGroup",
-					childType: "Parameter"
-				)
-			},
-			{
-				"Project", new MSBuildElement ("Project",
-					children: new[] {
-						"Choose", "Import", "ItemGroup", "ProjectExtensions", "PropertyGroup", "Target", "UsingTask"
-					},
-					attributes: new[] {
-						"DefaultTargets", "InitialTargets", "ToolsVersion", "TreatAsLocalProperty", "xmlns"
-					}
-				)
-			},
-			{
-				"ProjectExtensions", new MSBuildElement ("ProjectExtensions",
-					childType: "Data"
-				)
-			},
-			{
-				"Property", new MSBuildElement ("Property",
-					attributes: new[] { "Condition" },
-					isSpecial: true
-				)
-			},
-			{
-				"PropertyGroup", new MSBuildElement ("PropertyGroup",
-					childType: "Property",
-					attributes: new[] { "Condition" }
-				)
-			},
-			{
-				"Target", new MSBuildElement ("Target",
-					childType: "Task",
-					children: new[] { "OnError", "ItemGroup", "PropertyGroup" },
-					attributes: new[] {
-						"AfterTargets", "BeforeTargets", "Condition", "DependsOnTargets", "Inputs",
-						"KeepDuplicateOutputs", "Name", "Outputs", "Returns"
-					}
-				)
-			},
-			{
-				"Task", new MSBuildElement ("Task",
-					children: new[] { "Output" },
-					attributes: new[] { "Condition", "ContinueOnError", "Parameter" },
-					isSpecial: true
-				)
-			},
-			{
-				"TaskBody", new MSBuildElement ("TaskBody",
-					childType: "Data",
-					attributes: new[] { "Evaluate" }
-				)
-			},
-			{
-				"UsingTask", new MSBuildElement ("UsingTask",
-					children: new[] { "ParameterGroup", "TaskBody" },
-					attributes: new[] { "AssemblyFile", "AssemblyName", "Condition", "TaskFactory", "TaskName" }
-				)
-			},
-			{
-				"When", new MSBuildElement ("When",
-					children: new[] { "Choose", "ItemGroup", "PropertyGroup" },
-					attributes: new[] { "Condition" }
-				)
-			},
-		};
-	}
+    static readonly Dictionary<string,MSBuildElement> builtin = new Dictionary<string, MSBuildElement> {
+      {
+        "Choose", new MSBuildElement ("Choose",
+          children: new[] { "Otherwise", "When" }
+        )
+      },
+      {
+        "Import", new MSBuildElement ("Import",
+          attributes: new[] { "Condition", "Project" }
+        )
+      },
+      {
+        "ImportGroup", new MSBuildElement ("ImportGroup",
+          children: new[] { "Import" },
+          attributes: new[] { "Condition" }
+        )
+      },
+      {
+        "Item", new MSBuildElement ("Item",
+          childType: "ItemMetadata",
+          attributes: new[] { "Condition", "Exclude", "Include", "Remove" },
+          isSpecial: true
+        )
+      },
+      {
+        "ItemDefinitionGroup", new MSBuildElement ("ItemDefinitionGroup",
+          childType: "Item",
+          attributes: new[] { "Condition" }
+        )
+      },
+      {
+        "ItemGroup", new MSBuildElement ("ItemGroup",
+          childType: "Item",
+          attributes: new[] { "Condition" }
+        )
+      },
+      {
+        "ItemMetadata", new MSBuildElement ("ItemMetadata",
+          attributes: new[] { "Condition" },
+          isSpecial: true
+        )
+      },
+      {
+        "OnError", new MSBuildElement ("OnError",
+          attributes: new[] { "Condition", "ExecuteTargets" }
+        )
+      },
+      {
+        "Otherwise", new MSBuildElement ("Otherwise",
+          children: new[] { "Choose", "ItemGroup", "PropertyGroup" }
+        )
+      },
+      {
+        "Output", new MSBuildElement ("Output",
+          attributes: new[] { "Condition", "ItemName", "PropertyName", "TaskParameter" }
+        )
+      },
+      {
+        "Parameter", new MSBuildElement ("Parameter",
+          attributes: new[] { "Output", "ParameterType", "Required" },
+          isSpecial: true
+        )
+      },
+      {
+        "ParameterGroup", new MSBuildElement ("ParameterGroup",
+          childType: "Parameter"
+        )
+      },
+      {
+        "Project", new MSBuildElement ("Project",
+          children: new[] {
+            "Choose", "Import", "ItemGroup", "ProjectExtensions", "PropertyGroup", "Target", "UsingTask"
+          },
+          attributes: new[] {
+            "DefaultTargets", "InitialTargets", "ToolsVersion", "TreatAsLocalProperty", "xmlns"
+          }
+        )
+      },
+      {
+        "ProjectExtensions", new MSBuildElement ("ProjectExtensions",
+          childType: "Data"
+        )
+      },
+      {
+        "Property", new MSBuildElement ("Property",
+          attributes: new[] { "Condition" },
+          isSpecial: true
+        )
+      },
+      {
+        "PropertyGroup", new MSBuildElement ("PropertyGroup",
+          childType: "Property",
+          attributes: new[] { "Condition" }
+        )
+      },
+      {
+        "Target", new MSBuildElement ("Target",
+          childType: "Task",
+          children: new[] { "OnError", "ItemGroup", "PropertyGroup" },
+          attributes: new[] {
+            "AfterTargets", "BeforeTargets", "Condition", "DependsOnTargets", "Inputs",
+            "KeepDuplicateOutputs", "Name", "Outputs", "Returns"
+          }
+        )
+      },
+      {
+        "Task", new MSBuildElement ("Task",
+          children: new[] { "Output" },
+          attributes: new[] { "Condition", "ContinueOnError", "Parameter" },
+          isSpecial: true
+        )
+      },
+      {
+        "TaskBody", new MSBuildElement ("TaskBody",
+          childType: "Data",
+          attributes: new[] { "Evaluate" }
+        )
+      },
+      {
+        "UsingTask", new MSBuildElement ("UsingTask",
+          children: new[] { "ParameterGroup", "TaskBody" },
+          attributes: new[] { "AssemblyFile", "AssemblyName", "Condition", "TaskFactory", "TaskName" }
+        )
+      },
+      {
+        "When", new MSBuildElement ("When",
+          children: new[] { "Choose", "ItemGroup", "PropertyGroup" },
+          attributes: new[] { "Condition" }
+        )
+      },
+    };
+  }
 }

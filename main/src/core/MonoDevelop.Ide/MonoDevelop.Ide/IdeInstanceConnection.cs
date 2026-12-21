@@ -35,119 +35,119 @@ using MonoDevelop.Ide.Extensions;
 
 namespace MonoDevelop.Ide
 {
-	class IdeInstanceConnection
-	{
-		const int ipcBasePort = 40000;
+  class IdeInstanceConnection
+  {
+    const int ipcBasePort = 40000;
 
-		string socket_filename;
-		Socket listen_socket;
-		EndPoint ep;
+    string socket_filename;
+    Socket listen_socket;
+    EndPoint ep;
 
-		public event EventHandler<FileEventArgs> FileOpenRequested;
+    public event EventHandler<FileEventArgs> FileOpenRequested;
 
-		public IdeInstanceConnection (bool ipcTcp)
-		{
-			// macOS has native support for opening files in an open instance
-			// via AppleEvents for applications distributed as bundles, so disable
-			// this support.
-			if (Platform.IsMac && Components.GtkWorkarounds.IsRunFromBundle ()) {
-				return;
-			}
+    public IdeInstanceConnection (bool ipcTcp)
+    {
+      // macOS has native support for opening files in an open instance
+      // via AppleEvents for applications distributed as bundles, so disable
+      // this support.
+      if (Platform.IsMac && Components.GtkWorkarounds.IsRunFromBundle ()) {
+        return;
+      }
 
-			if (ipcTcp) {
-				listen_socket = new Socket (AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.IP);
-				ep = new IPEndPoint (IPAddress.Loopback, ipcBasePort + HashSdbmBounded (Environment.UserName));
-			} else {
-				socket_filename = "/tmp/md-" + Environment.GetEnvironmentVariable ("USER") + "-socket";
-				listen_socket = new Socket (AddressFamily.Unix, SocketType.Stream, ProtocolType.IP);
-				ep = new UnixEndPoint (socket_filename);
-			}
-		}
+      if (ipcTcp) {
+        listen_socket = new Socket (AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.IP);
+        ep = new IPEndPoint (IPAddress.Loopback, ipcBasePort + HashSdbmBounded (Environment.UserName));
+      } else {
+        socket_filename = "/tmp/md-" + Environment.GetEnvironmentVariable ("USER") + "-socket";
+        listen_socket = new Socket (AddressFamily.Unix, SocketType.Stream, ProtocolType.IP);
+        ep = new UnixEndPoint (socket_filename);
+      }
+    }
 
-		public bool TryConnect (StartupInfo startupInfo)
-		{
-			if (listen_socket == null)
-				return false;
+    public bool TryConnect (StartupInfo startupInfo)
+    {
+      if (listen_socket == null)
+        return false;
 
-			try {
-				StringBuilder builder = new StringBuilder ();
-				foreach (var file in startupInfo.RequestedFileList) {
-					builder.AppendFormat ("{0};{1};{2}\n", file.FileName, file.Line, file.Column);
-				}
-				listen_socket.Connect (ep);
-				listen_socket.Send (Encoding.UTF8.GetBytes (builder.ToString ()));
-				return true;
-			} catch {
-				// Reset the socket
-				if (null != socket_filename && File.Exists (socket_filename))
-					File.Delete (socket_filename);
-				return false;
-			}
-		}
+      try {
+        StringBuilder builder = new StringBuilder ();
+        foreach (var file in startupInfo.RequestedFileList) {
+          builder.AppendFormat ("{0};{1};{2}\n", file.FileName, file.Line, file.Column);
+        }
+        listen_socket.Connect (ep);
+        listen_socket.Send (Encoding.UTF8.GetBytes (builder.ToString ()));
+        return true;
+      } catch {
+        // Reset the socket
+        if (null != socket_filename && File.Exists (socket_filename))
+          File.Delete (socket_filename);
+        return false;
+      }
+    }
 
-		public void StartListening ()
-		{
-			if (listen_socket == null)
-				return;
+    public void StartListening ()
+    {
+      if (listen_socket == null)
+        return;
 
-			// FIXME: we should probably track the last 'selected' one
-			// and do this more cleanly
-			try {
-				listen_socket.Bind (ep);
-				listen_socket.Listen (5);
-				listen_socket.BeginAccept (new AsyncCallback (ListenCallback), listen_socket);
-			} catch {
-				// Socket already in use
-			}
-		}
+      // FIXME: we should probably track the last 'selected' one
+      // and do this more cleanly
+      try {
+        listen_socket.Bind (ep);
+        listen_socket.Listen (5);
+        listen_socket.BeginAccept (new AsyncCallback (ListenCallback), listen_socket);
+      } catch {
+        // Socket already in use
+      }
+    }
 
-		void ListenCallback (IAsyncResult state)
-		{
-			var files = new List<FilePath> ();
+    void ListenCallback (IAsyncResult state)
+    {
+      var files = new List<FilePath> ();
 
-			Socket sock = (Socket)state.AsyncState;
+      Socket sock = (Socket)state.AsyncState;
 
-			Socket client = sock.EndAccept (state);
-			((Socket)state.AsyncState).BeginAccept (new AsyncCallback (ListenCallback), sock);
-			byte [] buf = new byte [1024];
-			client.Receive (buf);
-			foreach (string filename in Encoding.UTF8.GetString (buf).Split ('\n')) {
-				string trimmed = filename.Trim ();
-				string file = "";
-				foreach (char c in trimmed) {
-					if (c == 0x0000)
-						continue;
-					file += c;
-				}
-				files.Add (file);
-			}
-			if (files.Count > 0) {
-				GLib.Idle.Add (() => {
-					FileOpenRequested?.Invoke (this, new FileEventArgs (files, false));
-					return false; 
-				});
-			}
-		}
+      Socket client = sock.EndAccept (state);
+      ((Socket)state.AsyncState).BeginAccept (new AsyncCallback (ListenCallback), sock);
+      byte [] buf = new byte [1024];
+      client.Receive (buf);
+      foreach (string filename in Encoding.UTF8.GetString (buf).Split ('\n')) {
+        string trimmed = filename.Trim ();
+        string file = "";
+        foreach (char c in trimmed) {
+          if (c == 0x0000)
+            continue;
+          file += c;
+        }
+        files.Add (file);
+      }
+      if (files.Count > 0) {
+        GLib.Idle.Add (() => {
+          FileOpenRequested?.Invoke (this, new FileEventArgs (files, false));
+          return false; 
+        });
+      }
+    }
 
-		public void Dispose ()
-		{
-			// unloading services
-			if (null != socket_filename)
-				File.Delete (socket_filename);
-		}
+    public void Dispose ()
+    {
+      // unloading services
+      if (null != socket_filename)
+        File.Delete (socket_filename);
+    }
 
-		/// <summary>SDBM-style hash, bounded to a range of 1000.</summary>
-		static int HashSdbmBounded (string input)
-		{
-			ulong hash = 0;
-			for (int i = 0; i < input.Length; i++) {
-				unchecked {
-					hash = ((ulong)input [i]) + (hash << 6) + (hash << 16) - hash;
-				}
-			}
+    /// <summary>SDBM-style hash, bounded to a range of 1000.</summary>
+    static int HashSdbmBounded (string input)
+    {
+      ulong hash = 0;
+      for (int i = 0; i < input.Length; i++) {
+        unchecked {
+          hash = ((ulong)input [i]) + (hash << 6) + (hash << 16) - hash;
+        }
+      }
 
-			return (int)(hash % 1000);
-		}
+      return (int)(hash % 1000);
+    }
 
-	}
+  }
 }

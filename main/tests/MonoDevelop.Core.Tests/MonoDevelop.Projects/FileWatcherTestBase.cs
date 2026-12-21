@@ -33,129 +33,129 @@ using UnitTests;
 
 namespace MonoDevelop.Projects
 {
-	public abstract class FileWatcherTestBase : TestBase
-	{
-		protected List<FileEventInfo> fileChanges;
-		protected List<FileEventInfo> filesRemoved;
-		protected TaskCompletionSource<bool> fileChangesTask;
-		List<FilePath> waitingForFileChangeFileNames;
-		TaskCompletionSource<bool> fileRemovedTask;
-		List<FilePath> waitingForFilesToBeRemoved;
+  public abstract class FileWatcherTestBase : TestBase
+  {
+    protected List<FileEventInfo> fileChanges;
+    protected List<FileEventInfo> filesRemoved;
+    protected TaskCompletionSource<bool> fileChangesTask;
+    List<FilePath> waitingForFileChangeFileNames;
+    TaskCompletionSource<bool> fileRemovedTask;
+    List<FilePath> waitingForFilesToBeRemoved;
 
-		[SetUp]
-		public void Init ()
-		{
-			fileChanges = new List<FileEventInfo> ();
-			fileChangesTask = new TaskCompletionSource<bool> ();
+    [SetUp]
+    public void Init ()
+    {
+      fileChanges = new List<FileEventInfo> ();
+      fileChangesTask = new TaskCompletionSource<bool> ();
 
-			filesRemoved = new List<FileEventInfo> ();
-			fileRemovedTask = new TaskCompletionSource<bool> ();
+      filesRemoved = new List<FileEventInfo> ();
+      fileRemovedTask = new TaskCompletionSource<bool> ();
 
-			FileService.FileChanged += OnFileChanged;
-			FileService.FileRemoved += OnFileRemoved;
-		}
+      FileService.FileChanged += OnFileChanged;
+      FileService.FileRemoved += OnFileRemoved;
+    }
 
-		[TearDown]
-		public void TestTearDown ()
-		{
-			FileService.FileChanged -= OnFileChanged;
-			FileService.FileRemoved -= OnFileRemoved;
-		}
+    [TearDown]
+    public void TestTearDown ()
+    {
+      FileService.FileChanged -= OnFileChanged;
+      FileService.FileRemoved -= OnFileRemoved;
+    }
 
-		protected void ClearFileEventsCaptured ()
-		{
-			fileChanges.Clear ();
-			filesRemoved.Clear ();
+    protected void ClearFileEventsCaptured ()
+    {
+      fileChanges.Clear ();
+      filesRemoved.Clear ();
 
-			waitingForFilesToBeRemoved = null;
-			waitingForFileChangeFileNames = null;
+      waitingForFilesToBeRemoved = null;
+      waitingForFileChangeFileNames = null;
 
-			fileChangesTask = new TaskCompletionSource<bool> ();
-			fileRemovedTask = new TaskCompletionSource<bool> ();
-		}
+      fileChangesTask = new TaskCompletionSource<bool> ();
+      fileRemovedTask = new TaskCompletionSource<bool> ();
+    }
 
-		void OnFileChanged (object sender, FileEventArgs e)
-		{
-			fileChanges.AddRange (e);
+    void OnFileChanged (object sender, FileEventArgs e)
+    {
+      fileChanges.AddRange (e);
 
-			if (waitingForFileChangeFileNames != null) {
-				lock (fileChangesTask) {
-					int removedCount = waitingForFileChangeFileNames.RemoveAll (file => {
-						return fileChanges.Any (fileChange => fileChange.FileName == file);
-					});
-					if (removedCount > 0 && !waitingForFileChangeFileNames.Any ()) {
-						fileChangesTask.TrySetResult (true);
-					}
-				}
-			}
-		}
+      if (waitingForFileChangeFileNames != null) {
+        lock (fileChangesTask) {
+          int removedCount = waitingForFileChangeFileNames.RemoveAll (file => {
+            return fileChanges.Any (fileChange => fileChange.FileName == file);
+          });
+          if (removedCount > 0 && !waitingForFileChangeFileNames.Any ()) {
+            fileChangesTask.TrySetResult (true);
+          }
+        }
+      }
+    }
 
 
-		void OnFileRemoved (object sender, FileEventArgs e)
-		{
-			filesRemoved.AddRange (e);
+    void OnFileRemoved (object sender, FileEventArgs e)
+    {
+      filesRemoved.AddRange (e);
 
-			if (waitingForFilesToBeRemoved != null) {
-				lock (fileRemovedTask) {
-					int removedCount = waitingForFilesToBeRemoved.RemoveAll (file => {
-						return filesRemoved.Any (fileChange => fileChange.FileName == file);
-					});
-					if (removedCount > 0 && !waitingForFilesToBeRemoved.Any ()) {
-						fileRemovedTask.TrySetResult (true);
-					}
-				}
-			}
-		}
+      if (waitingForFilesToBeRemoved != null) {
+        lock (fileRemovedTask) {
+          int removedCount = waitingForFilesToBeRemoved.RemoveAll (file => {
+            return filesRemoved.Any (fileChange => fileChange.FileName == file);
+          });
+          if (removedCount > 0 && !waitingForFilesToBeRemoved.Any ()) {
+            fileRemovedTask.TrySetResult (true);
+          }
+        }
+      }
+    }
 
-		protected void AssertFileChanged (FilePath fileName)
-		{
-			var files = fileChanges.Select (fileChange => fileChange.FileName);
-			Assert.That (files, Contains.Item (fileName));
-		}
+    protected void AssertFileChanged (FilePath fileName)
+    {
+      var files = fileChanges.Select (fileChange => fileChange.FileName);
+      Assert.That (files, Contains.Item (fileName));
+    }
 
-		protected Task WaitForFileChanged (FilePath fileName, int millisecondsTimeout = 2000)
-		{
-			return WaitForFilesChanged (new [] { fileName }, millisecondsTimeout);
-		}
+    protected Task WaitForFileChanged (FilePath fileName, int millisecondsTimeout = 2000)
+    {
+      return WaitForFilesChanged (new [] { fileName }, millisecondsTimeout);
+    }
 
-		/// <summary>
-		/// File change events seem to happen out of order sometimes so allow the tests to
-		/// specify a set of files.
-		/// </summary>
-		protected Task WaitForFilesChanged (FilePath [] fileNames, int millisecondsTimeout = 2000)
-		{
-			waitingForFileChangeFileNames = new List<FilePath> (fileNames);
-			return Task.WhenAny (Task.Delay (millisecondsTimeout), fileChangesTask.Task);
-		}
+    /// <summary>
+    /// File change events seem to happen out of order sometimes so allow the tests to
+    /// specify a set of files.
+    /// </summary>
+    protected Task WaitForFilesChanged (FilePath [] fileNames, int millisecondsTimeout = 2000)
+    {
+      waitingForFileChangeFileNames = new List<FilePath> (fileNames);
+      return Task.WhenAny (Task.Delay (millisecondsTimeout), fileChangesTask.Task);
+    }
 
-		protected void AssertFileRemoved (FilePath fileName)
-		{
-			var files = filesRemoved.Select (fileChange => fileChange.FileName);
-			Assert.That (files, Contains.Item (fileName));
-		}
+    protected void AssertFileRemoved (FilePath fileName)
+    {
+      var files = filesRemoved.Select (fileChange => fileChange.FileName);
+      Assert.That (files, Contains.Item (fileName));
+    }
 
-		protected Task WaitForFileRemoved (FilePath fileName, int millisecondsTimeout = 2000)
-		{
-			return WaitForFilesRemoved (new [] { fileName }, millisecondsTimeout);
-		}
+    protected Task WaitForFileRemoved (FilePath fileName, int millisecondsTimeout = 2000)
+    {
+      return WaitForFilesRemoved (new [] { fileName }, millisecondsTimeout);
+    }
 
-		/// <summary>
-		/// File remove events seem to happen out of order sometimes so allow the tests to
-		/// specify a set of files.
-		/// </summary>
-		protected Task WaitForFilesRemoved (FilePath [] fileNames, int millisecondsTimeout = 2000)
-		{
-			waitingForFilesToBeRemoved = new List<FilePath> (fileNames);
-			return Task.WhenAny (Task.Delay (millisecondsTimeout), fileRemovedTask.Task);
-		}
+    /// <summary>
+    /// File remove events seem to happen out of order sometimes so allow the tests to
+    /// specify a set of files.
+    /// </summary>
+    protected Task WaitForFilesRemoved (FilePath [] fileNames, int millisecondsTimeout = 2000)
+    {
+      waitingForFilesToBeRemoved = new List<FilePath> (fileNames);
+      return Task.WhenAny (Task.Delay (millisecondsTimeout), fileRemovedTask.Task);
+    }
 
-		// Ensures the FileService.FileChanged event fires for the project's FileStatusTracker
-		// first so the WaitForFileChanged method finishes after the project has updated its
-		// NeedsReload property.
-		protected void ResetFileServiceChangedEventHandler ()
-		{
-			FileService.FileChanged -= OnFileChanged;
-			FileService.FileChanged += OnFileChanged;
-		}
-	}
+    // Ensures the FileService.FileChanged event fires for the project's FileStatusTracker
+    // first so the WaitForFileChanged method finishes after the project has updated its
+    // NeedsReload property.
+    protected void ResetFileServiceChangedEventHandler ()
+    {
+      FileService.FileChanged -= OnFileChanged;
+      FileService.FileChanged += OnFileChanged;
+    }
+  }
 }

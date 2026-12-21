@@ -3,9 +3,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly: Addin ("ConnectedServices",
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Ide")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Ide")]
 
 [assembly: AddinName ("ConnectedServices")]
 [assembly: AddinDescription ("ConnectedServices")]

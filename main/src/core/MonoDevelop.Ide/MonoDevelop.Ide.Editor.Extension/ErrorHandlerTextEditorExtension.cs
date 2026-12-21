@@ -38,186 +38,186 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete]
-	class ErrorHandlerTextEditorExtension: TextEditorExtension, IQuickTaskProvider
-	{
-		CancellationTokenSource src = new CancellationTokenSource ();
-		bool isDisposed;
+  [Obsolete]
+  class ErrorHandlerTextEditorExtension: TextEditorExtension, IQuickTaskProvider
+  {
+    CancellationTokenSource src = new CancellationTokenSource ();
+    bool isDisposed;
 
-		protected override void Initialize ()
-		{
-			DocumentContext.DocumentParsed += DocumentContext_DocumentParsed;
-		}
+    protected override void Initialize ()
+    {
+      DocumentContext.DocumentParsed += DocumentContext_DocumentParsed;
+    }
 
-		public override void Dispose ()
-		{
-			if (isDisposed)
-				return;
-			isDisposed = true;
+    public override void Dispose ()
+    {
+      if (isDisposed)
+        return;
+      isDisposed = true;
 
-			this.tasks = ImmutableArray<QuickTask>.Empty;
-			OnTasksUpdated (EventArgs.Empty);
+      this.tasks = ImmutableArray<QuickTask>.Empty;
+      OnTasksUpdated (EventArgs.Empty);
 
-			RemoveErrorUnderlines ();
-			RemoveErrorUndelinesResetTimerId ();
-			CancelDocumentParsedUpdate ();
-			DocumentContext.DocumentParsed -= DocumentContext_DocumentParsed;
-			base.Dispose ();
-		}
+      RemoveErrorUnderlines ();
+      RemoveErrorUndelinesResetTimerId ();
+      CancelDocumentParsedUpdate ();
+      DocumentContext.DocumentParsed -= DocumentContext_DocumentParsed;
+      base.Dispose ();
+    }
 
-		void CancelDocumentParsedUpdate ()
-		{
-			src.Cancel ();
-			src = new CancellationTokenSource ();
-		}
+    void CancelDocumentParsedUpdate ()
+    {
+      src.Cancel ();
+      src = new CancellationTokenSource ();
+    }
 
-		void DocumentContext_DocumentParsed (object sender, EventArgs e)
-		{
-			CancelDocumentParsedUpdate ();
-			var token = src.Token;
-			var caretLocation = Editor.CaretLocation;
-			var parsedDocument = DocumentContext.ParsedDocument;
-			if (parsedDocument == null)
-				return;
-			Task.Run (async () => {
-				try {
-					var ctx = DocumentContext;
-					if (ctx == null)
-						return;
+    void DocumentContext_DocumentParsed (object sender, EventArgs e)
+    {
+      CancelDocumentParsedUpdate ();
+      var token = src.Token;
+      var caretLocation = Editor.CaretLocation;
+      var parsedDocument = DocumentContext.ParsedDocument;
+      if (parsedDocument == null)
+        return;
+      Task.Run (async () => {
+        try {
+          var ctx = DocumentContext;
+          if (ctx == null)
+            return;
 
-					var docErrors = await parsedDocument.GetErrorsAsync (token).ConfigureAwait (false);
-					token.ThrowIfCancellationRequested ();
+          var docErrors = await parsedDocument.GetErrorsAsync (token).ConfigureAwait (false);
+          token.ThrowIfCancellationRequested ();
 
-					UpdateErrorUnderlines (ctx, parsedDocument, docErrors, token);
-					token.ThrowIfCancellationRequested ();
-					await UpdateQuickTasks (ctx, parsedDocument, docErrors, token).ConfigureAwait (false);
-				} catch (OperationCanceledException) {
-					// ignore
-				}
-			}, token);
-		}
+          UpdateErrorUnderlines (ctx, parsedDocument, docErrors, token);
+          token.ThrowIfCancellationRequested ();
+          await UpdateQuickTasks (ctx, parsedDocument, docErrors, token).ConfigureAwait (false);
+        } catch (OperationCanceledException) {
+          // ignore
+        }
+      }, token);
+    }
 
-		#region Error handling
-		List<IErrorMarker> errors = new List<IErrorMarker> ();
-		uint resetTimerId;
+    #region Error handling
+    List<IErrorMarker> errors = new List<IErrorMarker> ();
+    uint resetTimerId;
 
-		void RemoveErrorUndelinesResetTimerId ()
-		{
-			if (resetTimerId > 0) {
-				GLib.Source.Remove (resetTimerId);
-				resetTimerId = 0;
-			}
-		}
+    void RemoveErrorUndelinesResetTimerId ()
+    {
+      if (resetTimerId > 0) {
+        GLib.Source.Remove (resetTimerId);
+        resetTimerId = 0;
+      }
+    }
 
-		void RemoveErrorUnderlines ()
-		{
-			errors.ForEach (err => Editor.RemoveMarker (err));
-			errors.Clear ();
-		}
+    void RemoveErrorUnderlines ()
+    {
+      errors.ForEach (err => Editor.RemoveMarker (err));
+      errors.Clear ();
+    }
 
-		void UnderLineError (Error info)
-		{
-			var error = TextMarkerFactory.CreateErrorMarker (Editor, info);
-			Editor.AddMarker (error); 
-			errors.Add (error);
-		}
+    void UnderLineError (Error info)
+    {
+      var error = TextMarkerFactory.CreateErrorMarker (Editor, info);
+      Editor.AddMarker (error); 
+      errors.Add (error);
+    }
 
 
-		void UpdateErrorUnderlines (DocumentContext ctx, ParsedDocument parsedDocument, IReadOnlyList<Error> docErrors, CancellationToken token)
-		{
-			if (parsedDocument == null || isDisposed)
-				return;
-			try {
-				Application.Invoke ((o, args) => {
-					if (token.IsCancellationRequested || isDisposed)
-						return;
-					RemoveErrorUndelinesResetTimerId ();
-					const uint timeout = 500;
-					resetTimerId = GLib.Timeout.Add (timeout, delegate {
-						if (token.IsCancellationRequested) {
-							resetTimerId = 0;
-							return false;
-						}
-						RemoveErrorUnderlines ();
-						// Else we underline the error
-						if (docErrors != null) {
-							foreach (var error in docErrors) {
-								UnderLineError (error);
-							}
-						}
-						resetTimerId = 0;
-						return false;
-					});
-				});
-			} catch (OperationCanceledException) {
-				// ignore
-			}
-		}
-		#endregion
+    void UpdateErrorUnderlines (DocumentContext ctx, ParsedDocument parsedDocument, IReadOnlyList<Error> docErrors, CancellationToken token)
+    {
+      if (parsedDocument == null || isDisposed)
+        return;
+      try {
+        Application.Invoke ((o, args) => {
+          if (token.IsCancellationRequested || isDisposed)
+            return;
+          RemoveErrorUndelinesResetTimerId ();
+          const uint timeout = 500;
+          resetTimerId = GLib.Timeout.Add (timeout, delegate {
+            if (token.IsCancellationRequested) {
+              resetTimerId = 0;
+              return false;
+            }
+            RemoveErrorUnderlines ();
+            // Else we underline the error
+            if (docErrors != null) {
+              foreach (var error in docErrors) {
+                UnderLineError (error);
+              }
+            }
+            resetTimerId = 0;
+            return false;
+          });
+        });
+      } catch (OperationCanceledException) {
+        // ignore
+      }
+    }
+    #endregion
 
-		#region IQuickTaskProvider implementation
-		ImmutableArray<QuickTask> tasks = ImmutableArray<QuickTask>.Empty;
+    #region IQuickTaskProvider implementation
+    ImmutableArray<QuickTask> tasks = ImmutableArray<QuickTask>.Empty;
 
-		public event EventHandler TasksUpdated;
+    public event EventHandler TasksUpdated;
 
-		protected virtual void OnTasksUpdated (EventArgs e)
-		{
-			TasksUpdated?.Invoke (this, e);
-		}
+    protected virtual void OnTasksUpdated (EventArgs e)
+    {
+      TasksUpdated?.Invoke (this, e);
+    }
 
-		public ImmutableArray<QuickTask> QuickTasks {
-			get {
-				return tasks;
-			}
-		}
+    public ImmutableArray<QuickTask> QuickTasks {
+      get {
+        return tasks;
+      }
+    }
 
-		async Task UpdateQuickTasks (DocumentContext ctx, ParsedDocument parsedDocument, IReadOnlyList<Error> docErrors, CancellationToken token)
-		{
-			if (isDisposed)
-				return;
-			var newTasks = ImmutableArray<QuickTask>.Empty.ToBuilder ();
-			if (parsedDocument != null) {
-				var tagComments = await parsedDocument.GetTagCommentsAsync (token).ConfigureAwait (false);
-				if (tagComments != null) {
-					foreach (var cmt in tagComments) {
-						if (token.IsCancellationRequested)
-							return;
-						int offset;
-						try {
-							offset = Editor.LocationToOffset (cmt.Region.Begin.Line, cmt.Region.Begin.Column);
-						} catch (Exception) {
-							return;
-						}
-						var newTask = new QuickTask (cmt.Text, offset, DiagnosticSeverity.Info);
-						newTasks.Add (newTask);
-					}
-				}
+    async Task UpdateQuickTasks (DocumentContext ctx, ParsedDocument parsedDocument, IReadOnlyList<Error> docErrors, CancellationToken token)
+    {
+      if (isDisposed)
+        return;
+      var newTasks = ImmutableArray<QuickTask>.Empty.ToBuilder ();
+      if (parsedDocument != null) {
+        var tagComments = await parsedDocument.GetTagCommentsAsync (token).ConfigureAwait (false);
+        if (tagComments != null) {
+          foreach (var cmt in tagComments) {
+            if (token.IsCancellationRequested)
+              return;
+            int offset;
+            try {
+              offset = Editor.LocationToOffset (cmt.Region.Begin.Line, cmt.Region.Begin.Column);
+            } catch (Exception) {
+              return;
+            }
+            var newTask = new QuickTask (cmt.Text, offset, DiagnosticSeverity.Info);
+            newTasks.Add (newTask);
+          }
+        }
 
-				foreach (var error in docErrors) {
-					if (token.IsCancellationRequested)
-						return;
-					int offset;
-					try {
-						offset = Editor.LocationToOffset (error.Region.Begin.Line, error.Region.Begin.Column);
-					} catch (Exception) {
-						return;
-					}
-					var newTask = new QuickTask (error.Message, offset, error.ErrorType == ErrorType.Error ? DiagnosticSeverity.Error : DiagnosticSeverity.Warning);
-					newTasks.Add (newTask);
-				}
-			}
-			if (token.IsCancellationRequested)
-				return;
-			Application.Invoke ((o, args) => {
-				if (token.IsCancellationRequested || isDisposed)
-					return;
-				tasks = newTasks.ToImmutable ();
-				OnTasksUpdated (EventArgs.Empty);
-			});
-		}
+        foreach (var error in docErrors) {
+          if (token.IsCancellationRequested)
+            return;
+          int offset;
+          try {
+            offset = Editor.LocationToOffset (error.Region.Begin.Line, error.Region.Begin.Column);
+          } catch (Exception) {
+            return;
+          }
+          var newTask = new QuickTask (error.Message, offset, error.ErrorType == ErrorType.Error ? DiagnosticSeverity.Error : DiagnosticSeverity.Warning);
+          newTasks.Add (newTask);
+        }
+      }
+      if (token.IsCancellationRequested)
+        return;
+      Application.Invoke ((o, args) => {
+        if (token.IsCancellationRequested || isDisposed)
+          return;
+        tasks = newTasks.ToImmutable ();
+        OnTasksUpdated (EventArgs.Empty);
+      });
+    }
 
-	#endregion
+  #endregion
 
-	}
+  }
 }
 

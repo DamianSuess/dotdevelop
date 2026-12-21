@@ -27,19 +27,19 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IToggleButtonBackend: IButtonBackend
-	{
-		bool Active { get; set; }
-	}
-	
-	public interface IToggleButtonEventSink: IButtonEventSink
-	{
-		void OnToggled ();
-	}
-	
-	public enum ToggleButtonEvent
-	{
-		Toggled
-	}
+  public interface IToggleButtonBackend: IButtonBackend
+  {
+    bool Active { get; set; }
+  }
+  
+  public interface IToggleButtonEventSink: IButtonEventSink
+  {
+    void OnToggled ();
+  }
+  
+  public enum ToggleButtonEvent
+  {
+    Toggled
+  }
 }
 

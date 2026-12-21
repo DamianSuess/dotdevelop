@@ -30,46 +30,46 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ImageCache
-	{
-		const int MaxImageCount = 50;
+  internal class ImageCache
+  {
+    const int MaxImageCount = 50;
 
-		Queue<Uri> orderedKeys = new Queue<Uri> ();
-		Dictionary<Uri, Image> images = new Dictionary<Uri, Image> ();
+    Queue<Uri> orderedKeys = new Queue<Uri> ();
+    Dictionary<Uri, Image> images = new Dictionary<Uri, Image> ();
 
-		public Image GetImage (Uri uri)
-		{
-			Image image = null;
-			if (images.TryGetValue (uri, out image)) {
-				return image;
-			}
-			return null;
-		}
+    public Image GetImage (Uri uri)
+    {
+      Image image = null;
+      if (images.TryGetValue (uri, out image)) {
+        return image;
+      }
+      return null;
+    }
 
-		public void AddImage (Uri uri, Image image)
-		{
-			if (images.ContainsKey (uri))
-				return;
+    public void AddImage (Uri uri, Image image)
+    {
+      if (images.ContainsKey (uri))
+        return;
 
-			images [uri] = image;
-			orderedKeys.Enqueue (uri);
-		}
+      images [uri] = image;
+      orderedKeys.Enqueue (uri);
+    }
 
-		Image RemoveImage ()
-		{
-			Uri uri = orderedKeys.Dequeue ();
-			Image image = GetImage (uri);
-			images.Remove (uri);
-			return image;
-		}
+    Image RemoveImage ()
+    {
+      Uri uri = orderedKeys.Dequeue ();
+      Image image = GetImage (uri);
+      images.Remove (uri);
+      return image;
+    }
 
-		public void ShrinkImageCache ()
-		{
-			while (orderedKeys.Count > MaxImageCount) {
-				Image image = RemoveImage ();
-				image.Dispose ();
-			}
-		}
-	}
+    public void ShrinkImageCache ()
+    {
+      while (orderedKeys.Count > MaxImageCount) {
+        Image image = RemoveImage ();
+        image.Dispose ();
+      }
+    }
+  }
 }
 

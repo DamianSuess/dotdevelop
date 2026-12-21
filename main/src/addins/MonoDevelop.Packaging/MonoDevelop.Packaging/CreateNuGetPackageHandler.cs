@@ -30,17 +30,17 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	class CreateNuGetPackageHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
-			if (project == null)
-				return;
+  class CreateNuGetPackageHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
+      if (project == null)
+        return;
 
-			var buildTarget = new CreateNuGetPackageBuildTarget (project);
-			IdeApp.ProjectOperations.Build (buildTarget);
-		}
-	}
+      var buildTarget = new CreateNuGetPackageBuildTarget (project);
+      IdeApp.ProjectOperations.Build (buildTarget);
+    }
+  }
 }
 

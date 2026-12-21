@@ -29,12 +29,12 @@ using UnitTests;
 
 namespace MonoDevelop.Ide
 {
-	public class RoslynTestBase : TestBase
-	{
-		protected override Task InternalSetup (string rootDir)
-		{
-			RoslynServices.RoslynService.Initialize ();
-			return base.InternalSetup (rootDir);
-		}
-	}
+  public class RoslynTestBase : TestBase
+  {
+    protected override Task InternalSetup (string rootDir)
+    {
+      RoslynServices.RoslynService.Initialize ();
+      return base.InternalSetup (rootDir);
+    }
+  }
 }

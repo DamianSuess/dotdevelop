@@ -39,14 +39,14 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Flags ()]
-	public enum KeyActions
-	{
-		None = 0,
-		Process = 1,
-		Ignore = 2,
-		CloseWindow = 4,
-		Complete = 8
-	}
+  [Flags ()]
+  public enum KeyActions
+  {
+    None = 0,
+    Process = 1,
+    Ignore = 2,
+    CloseWindow = 4,
+    Complete = 8
+  }
 }
 

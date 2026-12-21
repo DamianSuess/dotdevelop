@@ -28,55 +28,55 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	class NavigateToHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = Ide.IdeApp.Workbench.Visible;
-		}
+  class NavigateToHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = Ide.IdeApp.Workbench.Visible;
+    }
 
-		protected override void Run ()
-		{
-			Ide.IdeApp.Workbench.Toolbar.FocusSearchBar ();
-		}
-	}
+    protected override void Run ()
+    {
+      Ide.IdeApp.Workbench.Toolbar.FocusSearchBar ();
+    }
+  }
 
-	class GotoTypeHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = Ide.IdeApp.Workbench.Visible;
-		}
+  class GotoTypeHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = Ide.IdeApp.Workbench.Visible;
+    }
 
-		protected override void Run ()
-		{
-			Ide.IdeApp.Workbench.Toolbar.SetSearchCategory ("type");
-		}
-	}
+    protected override void Run ()
+    {
+      Ide.IdeApp.Workbench.Toolbar.SetSearchCategory ("type");
+    }
+  }
 
-	class GotoFileHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = Ide.IdeApp.Workbench.Visible;
-		}
+  class GotoFileHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = Ide.IdeApp.Workbench.Visible;
+    }
 
-		protected override void Run ()
-		{
-			Ide.IdeApp.Workbench.Toolbar.SetSearchCategory ("file");
-		}
-	}
+    protected override void Run ()
+    {
+      Ide.IdeApp.Workbench.Toolbar.SetSearchCategory ("file");
+    }
+  }
 
-	class RunCommandHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = Ide.IdeApp.Workbench.Visible;
-		}
+  class RunCommandHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = Ide.IdeApp.Workbench.Visible;
+    }
 
-		protected override void Run ()
-		{
-			Ide.IdeApp.Workbench.Toolbar.SetSearchCategory ("command");
-		}
-	}
+    protected override void Run ()
+    {
+      Ide.IdeApp.Workbench.Toolbar.SetSearchCategory ("command");
+    }
+  }
 }

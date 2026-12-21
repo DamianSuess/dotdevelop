@@ -2,7 +2,7 @@
 // RazorComment.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,33 +29,33 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Dom
 {
-	public class RazorComment : XNode
-	{
-		public RazorComment (DocumentRegion region) : base (region)
-		{
-		}
+  public class RazorComment : XNode
+  {
+    public RazorComment (DocumentRegion region) : base (region)
+    {
+    }
 
-		public RazorComment (DocumentLocation start) : base (start)
-		{
-		}
+    public RazorComment (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected RazorComment ()
-		{
-		}
+    protected RazorComment ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new RazorComment ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new RazorComment ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[RazorComment Location='{0}'", this.Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[RazorComment Location='{0}'", this.Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "@* *@"; }
-		}
-	}
-	
+    public override string FriendlyPathRepresentation {
+      get { return "@* *@"; }
+    }
+  }
+  
 }

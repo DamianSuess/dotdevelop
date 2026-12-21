@@ -24,16 +24,16 @@ using System.Windows.Controls;
 
 namespace MonoDevelop.TextEditor
 {
-	class RootWpfWidget : GtkWPFWidget
-	{
-		public RootWpfWidget (Control control) : base(control)
-		{
-		}
+  class RootWpfWidget : GtkWPFWidget
+  {
+    public RootWpfWidget (Control control) : base(control)
+    {
+    }
 
-		protected override void RepositionWpfWindow ()
-		{
-			var scale = MonoDevelop.Components.GtkWorkarounds.GetScaleFactor (this);
-			RepositionWpfWindow (scale, scale);
-		}
-	}
+    protected override void RepositionWpfWindow ()
+    {
+      var scale = MonoDevelop.Components.GtkWorkarounds.GetScaleFactor (this);
+      RepositionWpfWindow (scale, scale);
+    }
+  }
 }

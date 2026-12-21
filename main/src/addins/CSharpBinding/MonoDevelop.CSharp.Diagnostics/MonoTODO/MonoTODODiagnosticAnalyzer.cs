@@ -36,94 +36,94 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace MonoDevelop.CSharp.Diagnostics.MonoTODODiagnostic
 {
-	[DiagnosticAnalyzer(LanguageNames.CSharp)]
-	sealed class MonoTODODiagnosticAnalyzer : DiagnosticAnalyzer
-	{
-		static readonly ImmutableArray<OperationKind> operationKindsOfInterest = ImmutableArray.Create(
-			OperationKind.EventReference,
-			OperationKind.FieldReference,
-			OperationKind.Invocation,
-			OperationKind.MethodReference,
-			OperationKind.PropertyReference,
-			OperationKind.ObjectCreation
-		);
+  [DiagnosticAnalyzer(LanguageNames.CSharp)]
+  sealed class MonoTODODiagnosticAnalyzer : DiagnosticAnalyzer
+  {
+    static readonly ImmutableArray<OperationKind> operationKindsOfInterest = ImmutableArray.Create(
+      OperationKind.EventReference,
+      OperationKind.FieldReference,
+      OperationKind.Invocation,
+      OperationKind.MethodReference,
+      OperationKind.PropertyReference,
+      OperationKind.ObjectCreation
+    );
 
-		static readonly DiagnosticDescriptor descriptor = new DiagnosticDescriptor(
-			IDEDiagnosticIds.MonoTODODiagnosticDiagnosticId,
-			"Find APIs marked as TODO in Mono",
-			"{0}",
-			DiagnosticCategory.Style,
-			defaultSeverity: DiagnosticSeverity.Warning,
-			isEnabledByDefault: true);
+    static readonly DiagnosticDescriptor descriptor = new DiagnosticDescriptor(
+      IDEDiagnosticIds.MonoTODODiagnosticDiagnosticId,
+      "Find APIs marked as TODO in Mono",
+      "{0}",
+      DiagnosticCategory.Style,
+      defaultSeverity: DiagnosticSeverity.Warning,
+      isEnabledByDefault: true);
 
-		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics {
-			get {
-				return ImmutableArray.Create(descriptor);
-			}
-		}
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics {
+      get {
+        return ImmutableArray.Create(descriptor);
+      }
+    }
 
-		const string MonoTODOAttributeName = "System.MonoTODOAttribute";
-		const string MonoNotSupportedAttributeName = "MonoNotSupportedAttribute";
-		const string MonoLimitationAttributeName = "MonoLimitationAttribute";
+    const string MonoTODOAttributeName = "System.MonoTODOAttribute";
+    const string MonoNotSupportedAttributeName = "MonoNotSupportedAttribute";
+    const string MonoLimitationAttributeName = "MonoLimitationAttribute";
 
-		public override void Initialize(AnalysisContext context)
-		{
-			context.EnableConcurrentExecution ();
-			context.RegisterCompilationStartAction (compilationContext => {
-				var compilation = compilationContext.Compilation;
-				var monoToDoAttribute = compilation.GetTypeByMetadataName (MonoTODOAttributeName);
-				var monoNotSupportedAttribute = compilation.GetTypeByMetadataName (MonoNotSupportedAttributeName);
-				var monoLimitationAttribute = compilation.GetTypeByMetadataName (MonoLimitationAttributeName);
-				if (monoToDoAttribute == null && monoNotSupportedAttribute == null && monoLimitationAttribute == null)
-					return;
+    public override void Initialize(AnalysisContext context)
+    {
+      context.EnableConcurrentExecution ();
+      context.RegisterCompilationStartAction (compilationContext => {
+        var compilation = compilationContext.Compilation;
+        var monoToDoAttribute = compilation.GetTypeByMetadataName (MonoTODOAttributeName);
+        var monoNotSupportedAttribute = compilation.GetTypeByMetadataName (MonoNotSupportedAttributeName);
+        var monoLimitationAttribute = compilation.GetTypeByMetadataName (MonoLimitationAttributeName);
+        if (monoToDoAttribute == null && monoNotSupportedAttribute == null && monoLimitationAttribute == null)
+          return;
 
-				compilationContext.RegisterOperationAction(
-					(nodeContext) => {
-						IOperation operation = nodeContext.Operation;
-						ISymbol symbol;
-						if (operation is IMemberReferenceOperation memberReference) {
-							symbol = memberReference.Member;
-						} else if (operation is IInvocationOperation invocation) {
-							symbol = invocation.TargetMethod;
-						} else if (operation is IObjectCreationOperation creation) {
-							symbol = creation.Constructor;
-						} else {
-							return;
-						}
+        compilationContext.RegisterOperationAction(
+          (nodeContext) => {
+            IOperation operation = nodeContext.Operation;
+            ISymbol symbol;
+            if (operation is IMemberReferenceOperation memberReference) {
+              symbol = memberReference.Member;
+            } else if (operation is IInvocationOperation invocation) {
+              symbol = invocation.TargetMethod;
+            } else if (operation is IObjectCreationOperation creation) {
+              symbol = creation.Constructor;
+            } else {
+              return;
+            }
 
-						Diagnostic diagnostic;
-						if (TryFindMonoTODO(operation, symbol, monoToDoAttribute, monoNotSupportedAttribute, monoLimitationAttribute, out diagnostic))
-							nodeContext.ReportDiagnostic (diagnostic);
-					}, operationKindsOfInterest
-					);
-			});
-		}
+            Diagnostic diagnostic;
+            if (TryFindMonoTODO(operation, symbol, monoToDoAttribute, monoNotSupportedAttribute, monoLimitationAttribute, out diagnostic))
+              nodeContext.ReportDiagnostic (diagnostic);
+          }, operationKindsOfInterest
+          );
+      });
+    }
 
-		bool TryFindMonoTODO (IOperation operation, ISymbol symbol, ISymbol monoToDoAttribute, ISymbol monoNotSupportedAttribute, ISymbol monoLimitationAttribute, out Diagnostic diagnostic)
-		{
-			diagnostic = default(Diagnostic);
+    bool TryFindMonoTODO (IOperation operation, ISymbol symbol, ISymbol monoToDoAttribute, ISymbol monoNotSupportedAttribute, ISymbol monoLimitationAttribute, out Diagnostic diagnostic)
+    {
+      diagnostic = default(Diagnostic);
 
-			foreach (var attr in symbol.GetAttributes ()) {
-				string val;
-				if (attr.AttributeClass == monoToDoAttribute)
-					val = "Mono TODO";
-				else if (attr.AttributeClass == monoNotSupportedAttribute)
-					val = "Mono NOT SUPPORTED";
-				else if (attr.AttributeClass == monoLimitationAttribute)
-					val = "Mono LIMITATION";
-				else
-					continue;
+      foreach (var attr in symbol.GetAttributes ()) {
+        string val;
+        if (attr.AttributeClass == monoToDoAttribute)
+          val = "Mono TODO";
+        else if (attr.AttributeClass == monoNotSupportedAttribute)
+          val = "Mono NOT SUPPORTED";
+        else if (attr.AttributeClass == monoLimitationAttribute)
+          val = "Mono LIMITATION";
+        else
+          continue;
 
-				string msg = null;
-				if (attr.ConstructorArguments.Length > 0) {
-					var arg = attr.ConstructorArguments [0];
-					msg = arg.Value?.ToString ();
-				}
-				diagnostic = Diagnostic.Create (descriptor, operation.Syntax.GetLocation (), string.IsNullOrEmpty (msg) ? val : val + ": " + msg);
-				return true;
-			}
+        string msg = null;
+        if (attr.ConstructorArguments.Length > 0) {
+          var arg = attr.ConstructorArguments [0];
+          msg = arg.Value?.ToString ();
+        }
+        diagnostic = Diagnostic.Create (descriptor, operation.Syntax.GetLocation (), string.IsNullOrEmpty (msg) ? val : val + ": " + msg);
+        return true;
+      }
 
-			return false;
-		}
-	}
+      return false;
+    }
+  }
 }

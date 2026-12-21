@@ -27,33 +27,33 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICheckBoxBackend: IWidgetBackend
-	{
-		void SetContent (IWidgetBackend widget);
-		void SetContent (string label, bool useMnemonic);
+  public interface ICheckBoxBackend: IWidgetBackend
+  {
+    void SetContent (IWidgetBackend widget);
+    void SetContent (string label, bool useMnemonic);
 
-		/// <summary>
-		/// Gets or sets the state of the checkbox.
-		/// </summary>
-		/// <exception cref="System.ArgumentOutOfRangeException">Thrown if State is not On, Off or Mixed</exception>
-		CheckBoxState State { get; set; }
+    /// <summary>
+    /// Gets or sets the state of the checkbox.
+    /// </summary>
+    /// <exception cref="System.ArgumentOutOfRangeException">Thrown if State is not On, Off or Mixed</exception>
+    CheckBoxState State { get; set; }
 
-		/// <summary>
-		/// Gets or sets whether the checkbox is allowed to have a mixed state.
-		/// </summary>
-		bool AllowMixed { get; set; }
-	}
-	
-	public interface ICheckBoxEventSink: IWidgetEventSink
-	{
-		void OnClicked ();
-		void OnToggled ();
-	}
-	
-	public enum CheckBoxEvent
-	{
-		Clicked = 1,
-		Toggled = 2
-	}
+    /// <summary>
+    /// Gets or sets whether the checkbox is allowed to have a mixed state.
+    /// </summary>
+    bool AllowMixed { get; set; }
+  }
+  
+  public interface ICheckBoxEventSink: IWidgetEventSink
+  {
+    void OnClicked ();
+    void OnToggled ();
+  }
+  
+  public enum CheckBoxEvent
+  {
+    Clicked = 1,
+    Toggled = 2
+  }
 }
 

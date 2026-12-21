@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.DefineAZeroValueRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -32,22 +32,22 @@ using Gendarme.Framework;
 
 namespace Gendarme.Rules.Design {
 
-	abstract public class DefineAZeroValueRule : Rule {
+  abstract public class DefineAZeroValueRule : Rule {
 
-		protected static FieldDefinition GetZeroValueField (TypeDefinition type)
-		{
-			if (type == null)
-				return null;
+    protected static FieldDefinition GetZeroValueField (TypeDefinition type)
+    {
+      if (type == null)
+        return null;
 
-			foreach (FieldDefinition field in type.Fields) {
-				// the special __value field is not static like the others (user defined)
-				if (!field.IsStatic)
-					continue;
-				object o = field.Constant;
-				if ((o is int) && ((int) o == 0))
-					return field;
-			}
-			return null;
-		}
-	}
+      foreach (FieldDefinition field in type.Fields) {
+        // the special __value field is not static like the others (user defined)
+        if (!field.IsStatic)
+          continue;
+        object o = field.Constant;
+        if ((o is int) && ((int) o == 0))
+          return field;
+      }
+      return null;
+    }
+  }
 }

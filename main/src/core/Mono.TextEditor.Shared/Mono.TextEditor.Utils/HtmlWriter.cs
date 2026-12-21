@@ -37,71 +37,71 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor.Utils
 {
-	/// <summary>
-	/// This class is used for converting a highlighted document to html.
-	/// </summary>
-	static class HtmlWriter
-	{
-		public static string GenerateHtml (TextEditorData data)
-		{
-			return GenerateHtml (ClipboardColoredText.GetChunks (data, new TextSegment (0, data.Length)).WaitAndGetResult (default (System.Threading.CancellationToken)), data.EditorTheme, data.Options);
-		}
+  /// <summary>
+  /// This class is used for converting a highlighted document to html.
+  /// </summary>
+  static class HtmlWriter
+  {
+    public static string GenerateHtml (TextEditorData data)
+    {
+      return GenerateHtml (ClipboardColoredText.GetChunks (data, new TextSegment (0, data.Length)).WaitAndGetResult (default (System.Threading.CancellationToken)), data.EditorTheme, data.Options);
+    }
 
-		public static string GenerateHtml (List<List<ClipboardColoredText>> chunks, EditorTheme style, ITextEditorOptions options, bool includeBoilerplate = true)
-		{
-			var htmlText = StringBuilderCache.Allocate ();
-			if (includeBoilerplate) {
-				htmlText.AppendLine (@"<!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.0 Transitional//EN"">");
-				htmlText.AppendLine ("<HTML>");
-				htmlText.AppendLine ("<HEAD>");
-				htmlText.AppendLine ("<META HTTP-EQUIV=\"CONTENT-TYPE\" CONTENT=\"text/html; charset=utf-8\">");
-				htmlText.AppendLine ("<META NAME=\"GENERATOR\" CONTENT=\"Mono Text Editor\">");
-				htmlText.AppendLine ("</HEAD>");
-				htmlText.AppendLine ("<BODY>"); 
-			}
+    public static string GenerateHtml (List<List<ClipboardColoredText>> chunks, EditorTheme style, ITextEditorOptions options, bool includeBoilerplate = true)
+    {
+      var htmlText = StringBuilderCache.Allocate ();
+      if (includeBoilerplate) {
+        htmlText.AppendLine (@"<!DOCTYPE HTML PUBLIC ""-//W3C//DTD HTML 4.0 Transitional//EN"">");
+        htmlText.AppendLine ("<HTML>");
+        htmlText.AppendLine ("<HEAD>");
+        htmlText.AppendLine ("<META HTTP-EQUIV=\"CONTENT-TYPE\" CONTENT=\"text/html; charset=utf-8\">");
+        htmlText.AppendLine ("<META NAME=\"GENERATOR\" CONTENT=\"Mono Text Editor\">");
+        htmlText.AppendLine ("</HEAD>");
+        htmlText.AppendLine ("<BODY>"); 
+      }
 
-			htmlText.Append ("<FONT face = '").Append (options.Font.Family).AppendLine ("'>");
-			bool first = true;
+      htmlText.Append ("<FONT face = '").Append (options.Font.Family).AppendLine ("'>");
+      bool first = true;
 
-			foreach (var line in chunks) {
-				if (!first) {
-					htmlText.AppendLine ("<BR>");
-				} else {
-					first = false;
-				}
+      foreach (var line in chunks) {
+        if (!first) {
+          htmlText.AppendLine ("<BR>");
+        } else {
+          first = false;
+        }
 
-				foreach (var chunk in line) {
-					var chunkStyle = style.GetChunkStyle (chunk.ScopeStack);
-					htmlText.Append ("<SPAN style='");
-					if (chunkStyle.FontWeight != Xwt.Drawing.FontWeight.Normal) {
-						htmlText.Append ("font-weight:");
-						htmlText.Append (((int)chunkStyle.FontWeight).ToString ());
-						htmlText.Append (";");
-					}
-					if (chunkStyle.FontStyle != Xwt.Drawing.FontStyle.Normal) {
-						htmlText.Append ("font-style:");
-						htmlText.Append (chunkStyle.FontStyle.ToString ().ToLower ());
-						htmlText.Append (";");
-					}
-					htmlText.Append ("color:");
-					htmlText.Append (((HslColor)chunkStyle.Foreground).ToPangoString ());
-					htmlText.Append (";");
-					htmlText.Append ("'>");
-					AppendHtmlText (htmlText, chunk.Text, options);
-					htmlText.Append ("</SPAN>");
-				}
-			}
-			htmlText.AppendLine ("</FONT>");
+        foreach (var chunk in line) {
+          var chunkStyle = style.GetChunkStyle (chunk.ScopeStack);
+          htmlText.Append ("<SPAN style='");
+          if (chunkStyle.FontWeight != Xwt.Drawing.FontWeight.Normal) {
+            htmlText.Append ("font-weight:");
+            htmlText.Append (((int)chunkStyle.FontWeight).ToString ());
+            htmlText.Append (";");
+          }
+          if (chunkStyle.FontStyle != Xwt.Drawing.FontStyle.Normal) {
+            htmlText.Append ("font-style:");
+            htmlText.Append (chunkStyle.FontStyle.ToString ().ToLower ());
+            htmlText.Append (";");
+          }
+          htmlText.Append ("color:");
+          htmlText.Append (((HslColor)chunkStyle.Foreground).ToPangoString ());
+          htmlText.Append (";");
+          htmlText.Append ("'>");
+          AppendHtmlText (htmlText, chunk.Text, options);
+          htmlText.Append ("</SPAN>");
+        }
+      }
+      htmlText.AppendLine ("</FONT>");
 
-			if (includeBoilerplate) {
-				htmlText.AppendLine ("</BODY></HTML>");
-			}
+      if (includeBoilerplate) {
+        htmlText.AppendLine ("</BODY></HTML>");
+      }
 
-			if (Platform.IsWindows)
+      if (Platform.IsWindows)
                 return GenerateCFHtml (htmlText.ToString ());
 
-			return StringBuilderCache.ReturnAndFree (htmlText);
-		}
+      return StringBuilderCache.ReturnAndFree (htmlText);
+    }
 
         static readonly string emptyCFHtmlHeader = GenerateCFHtmlHeader (0, 0, 0, 0);
 
@@ -127,35 +127,35 @@ namespace Mono.TextEditor.Utils
                     string.Format ("EndFragment: {0:d8}", endFragment) + Environment.NewLine;
         }
 
-		static void AppendHtmlText (StringBuilder htmlText, string text, ITextEditorOptions options)
-		{
-			foreach (char ch in text) {
-				switch (ch) {
-				case ' ':
-					htmlText.Append ("&nbsp;"); // NOTE: &#32; doesn't work in all programs
-					break;
-				case '\t':
-					for (int i2 = 0; i2 < options.TabSize; i2++)
-						htmlText.Append ("&nbsp;");
-					break;
-				case '<':
-					htmlText.Append ("&lt;");
-					break;
-				case '>':
-					htmlText.Append ("&gt;");
-					break;
-				case '&':
-					htmlText.Append ("&amp;");
-					break;
-				case '"':
-					htmlText.Append ("&quot;");
-					break;
-				default:
-					htmlText.Append (ch);
-					break;
-				}
-			}
-		}
-	}
+    static void AppendHtmlText (StringBuilder htmlText, string text, ITextEditorOptions options)
+    {
+      foreach (char ch in text) {
+        switch (ch) {
+        case ' ':
+          htmlText.Append ("&nbsp;"); // NOTE: &#32; doesn't work in all programs
+          break;
+        case '\t':
+          for (int i2 = 0; i2 < options.TabSize; i2++)
+            htmlText.Append ("&nbsp;");
+          break;
+        case '<':
+          htmlText.Append ("&lt;");
+          break;
+        case '>':
+          htmlText.Append ("&gt;");
+          break;
+        case '&':
+          htmlText.Append ("&amp;");
+          break;
+        case '"':
+          htmlText.Append ("&quot;");
+          break;
+        default:
+          htmlText.Append (ch);
+          break;
+        }
+      }
+    }
+  }
 }
 

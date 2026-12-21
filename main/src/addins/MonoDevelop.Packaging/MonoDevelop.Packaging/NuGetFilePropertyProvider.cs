@@ -29,17 +29,17 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	class NuGetFilePropertyProvider : IPropertyProvider
-	{
-		public object CreateProvider (object obj)
-		{
-			return new NuGetFileDescriptor ((ProjectFile)obj);
-		}
+  class NuGetFilePropertyProvider : IPropertyProvider
+  {
+    public object CreateProvider (object obj)
+    {
+      return new NuGetFileDescriptor ((ProjectFile)obj);
+    }
 
-		public bool SupportsObject (object obj)
-		{
-			return obj is ProjectFile;
-		}
-	}
+    public bool SupportsObject (object obj)
+    {
+      return obj is ProjectFile;
+    }
+  }
 }
 

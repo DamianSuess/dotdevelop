@@ -30,53 +30,53 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Core.Execution
 {
-	public class DotNetExecutionCommand: ProcessExecutionCommand
-	{
-		TargetRuntime targetRuntime;
-		
-		public DotNetExecutionCommand()
-		{
-		}
-		
-		public DotNetExecutionCommand (string command)
-			: base (command)
-		{
-		}
-		
-		public DotNetExecutionCommand (string command, string arguments)
-			: base (command, arguments)
-		{
-		}
-		
-		public DotNetExecutionCommand (string command, string arguments, string workingDirectory)
-			: base (command, arguments, workingDirectory)
-		{
-		}
-		
-		public DotNetExecutionCommand (string command, string arguments, string workingDirectory, IDictionary<string, string> environmentVariables)
-			: base (command, arguments, workingDirectory, environmentVariables)
-		{
-		}
-		
-		public TargetRuntime TargetRuntime {
-			get {
-				if (targetRuntime == null)
-					targetRuntime = Runtime.SystemAssemblyService.DefaultRuntime;
-				return targetRuntime;
-			}
-			set {
-				targetRuntime = value;
-			}
-		}
-		
-		public bool DebugMode { get; set; }
-		
-		public string RuntimeArguments { get; set; }
-		
-		public IList<string> UserAssemblyPaths { get; set; }
+  public class DotNetExecutionCommand: ProcessExecutionCommand
+  {
+    TargetRuntime targetRuntime;
+    
+    public DotNetExecutionCommand()
+    {
+    }
+    
+    public DotNetExecutionCommand (string command)
+      : base (command)
+    {
+    }
+    
+    public DotNetExecutionCommand (string command, string arguments)
+      : base (command, arguments)
+    {
+    }
+    
+    public DotNetExecutionCommand (string command, string arguments, string workingDirectory)
+      : base (command, arguments, workingDirectory)
+    {
+    }
+    
+    public DotNetExecutionCommand (string command, string arguments, string workingDirectory, IDictionary<string, string> environmentVariables)
+      : base (command, arguments, workingDirectory, environmentVariables)
+    {
+    }
+    
+    public TargetRuntime TargetRuntime {
+      get {
+        if (targetRuntime == null)
+          targetRuntime = Runtime.SystemAssemblyService.DefaultRuntime;
+        return targetRuntime;
+      }
+      set {
+        targetRuntime = value;
+      }
+    }
+    
+    public bool DebugMode { get; set; }
+    
+    public string RuntimeArguments { get; set; }
+    
+    public IList<string> UserAssemblyPaths { get; set; }
 
-		public bool PauseConsoleOutput { get; set; }
+    public bool PauseConsoleOutput { get; set; }
 
-		public bool ExternalConsole { get; set; }
-	}
+    public bool ExternalConsole { get; set; }
+  }
 }

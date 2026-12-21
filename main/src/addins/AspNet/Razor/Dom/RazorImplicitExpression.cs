@@ -2,7 +2,7 @@
 // RazorImplicitExpression.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,32 +29,32 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Dom
 {
-	public class RazorImplicitExpression : RazorExpression
-	{
-		public RazorImplicitExpression (DocumentRegion region) : base (region)
-		{
-		}
+  public class RazorImplicitExpression : RazorExpression
+  {
+    public RazorImplicitExpression (DocumentRegion region) : base (region)
+    {
+    }
 
-		public RazorImplicitExpression (DocumentLocation start) : base (start)
-		{
-		}
+    public RazorImplicitExpression (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected RazorImplicitExpression ()
-		{
-		}
+    protected RazorImplicitExpression ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new RazorImplicitExpression ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new RazorImplicitExpression ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[RazorImplicitExpression Location='{0}'", this.Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[RazorImplicitExpression Location='{0}'", this.Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "@"; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "@"; }
+    }
+  }
 }

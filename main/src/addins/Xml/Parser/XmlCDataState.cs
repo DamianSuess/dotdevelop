@@ -30,41 +30,41 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Parser
 {
-	public class XmlCDataState : XmlParserState
-	{
-		const int NOMATCH = 0;
-		const int SINGLE_BRACKET = 1;
-		const int DOUBLE_BRACKET = 2;
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				context.Nodes.Push (new XCData (context.LocationMinus ("<![CDATA[".Length + 1)));
-			}
-			
-			if (c == ']') {
-				//make sure we know when there are two ']' chars together
-				if (context.StateTag == NOMATCH)
-					context.StateTag = SINGLE_BRACKET;
-				else
-					context.StateTag = DOUBLE_BRACKET;
-				
-			} else if (c == '>' && context.StateTag == DOUBLE_BRACKET) {
-				// if the ']]' is followed by a '>', the state has ended
-				// so attach a node to the DOM and end the state
-				var cdata = (XCData) context.Nodes.Pop ();
-				
-				if (context.BuildTree) {
-					cdata.End (context.Location);
-					((XContainer) context.Nodes.Peek ()).AddChildNode (cdata); 
-				}
-				return Parent;
-			} else {
-				// not any part of a ']]>', so make sure matching is reset
-				context.StateTag = NOMATCH;
-			}
-			
-			return null;
-		}
-	}
+  public class XmlCDataState : XmlParserState
+  {
+    const int NOMATCH = 0;
+    const int SINGLE_BRACKET = 1;
+    const int DOUBLE_BRACKET = 2;
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        context.Nodes.Push (new XCData (context.LocationMinus ("<![CDATA[".Length + 1)));
+      }
+      
+      if (c == ']') {
+        //make sure we know when there are two ']' chars together
+        if (context.StateTag == NOMATCH)
+          context.StateTag = SINGLE_BRACKET;
+        else
+          context.StateTag = DOUBLE_BRACKET;
+        
+      } else if (c == '>' && context.StateTag == DOUBLE_BRACKET) {
+        // if the ']]' is followed by a '>', the state has ended
+        // so attach a node to the DOM and end the state
+        var cdata = (XCData) context.Nodes.Pop ();
+        
+        if (context.BuildTree) {
+          cdata.End (context.Location);
+          ((XContainer) context.Nodes.Peek ()).AddChildNode (cdata); 
+        }
+        return Parent;
+      } else {
+        // not any part of a ']]>', so make sure matching is reset
+        context.StateTag = NOMATCH;
+      }
+      
+      return null;
+    }
+  }
 }

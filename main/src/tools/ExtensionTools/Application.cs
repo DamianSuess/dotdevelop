@@ -35,63 +35,63 @@ using Xwt;
 
 namespace MonoDevelop.ExtensionTools
 {
-	public class Application: IApplication
-	{
-		// HACK: Make this proper
-		internal static LazyNotebook MainNotebook;
+  public class Application: IApplication
+  {
+    // HACK: Make this proper
+    internal static LazyNotebook MainNotebook;
 
-		public Task<int> Run (string[] arguments)
-		{
-			Xwt.Application.Initialize (ToolkitType.Gtk);
+    public Task<int> Run (string[] arguments)
+    {
+      Xwt.Application.Initialize (ToolkitType.Gtk);
 #if MAC
-			var dir = Path.GetDirectoryName (typeof (Application).Assembly.Location);
-			if (ObjCRuntime.Dlfcn.dlopen (Path.Combine (dir, "libxammac.dylib"), 0) == IntPtr.Zero) {
-				LoggingService.LogFatalError ("Unable to load libxammac");
-				return Task.FromResult (1);
-			}
+      var dir = Path.GetDirectoryName (typeof (Application).Assembly.Location);
+      if (ObjCRuntime.Dlfcn.dlopen (Path.Combine (dir, "libxammac.dylib"), 0) == IntPtr.Zero) {
+        LoggingService.LogFatalError ("Unable to load libxammac");
+        return Task.FromResult (1);
+      }
 #endif
-			LoggingService.LogInfo ("Initialized toolkit");
+      LoggingService.LogInfo ("Initialized toolkit");
 
-			Xwt.Toolkit.NativeEngine.Invoke (() => {
-				using (CreateWindow ()) {
-					LoggingService.LogInfo ("Showing main window");
-					Xwt.Application.Run ();
-				}
-			});
+      Xwt.Toolkit.NativeEngine.Invoke (() => {
+        using (CreateWindow ()) {
+          LoggingService.LogInfo ("Showing main window");
+          Xwt.Application.Run ();
+        }
+      });
 
-			return Task.FromResult (0);
-		}
+      return Task.FromResult (0);
+    }
 
-		static Window CreateWindow ()
-		{
-			var window = new Window {
-				Content = CreateWindowContent (),
-				Width = 800,
-				Height = 800,
-			};
+    static Window CreateWindow ()
+    {
+      var window = new Window {
+        Content = CreateWindowContent (),
+        Width = 800,
+        Height = 800,
+      };
 
-			window.Closed += (_, __) => Xwt.Application.Exit ();
-			window.Show ();
+      window.Closed += (_, __) => Xwt.Application.Exit ();
+      window.Show ();
 
-			return window;
-		}
+      return window;
+    }
 
-		static Widget CreateWindowContent ()
-		{
-			var nb = MainNotebook = new LazyNotebook ();
+    static Widget CreateWindowContent ()
+    {
+      var nb = MainNotebook = new LazyNotebook ();
 
-			foreach (var (widgetFunc, title) in GetTabs ()) {
-				nb.Add (widgetFunc, title);
-			}
+      foreach (var (widgetFunc, title) in GetTabs ()) {
+        nb.Add (widgetFunc, title);
+      }
 
-			return nb;
-		}
+      return nb;
+    }
 
-		static IEnumerable<(Func<Widget> widgetFunc, string title)> GetTabs ()
-		{
-			yield return (() => new AddinListWidget (), "List");
-			yield return (() => new AddinDependencyTreeWidget (), "Dependency Tree");
-			yield return (() => new ExtensionPointsWidget (), "Extension Points");
-		}
-	}
+    static IEnumerable<(Func<Widget> widgetFunc, string title)> GetTabs ()
+    {
+      yield return (() => new AddinListWidget (), "List");
+      yield return (() => new AddinDependencyTreeWidget (), "Dependency Tree");
+      yield return (() => new ExtensionPointsWidget (), "Extension Points");
+    }
+  }
 }

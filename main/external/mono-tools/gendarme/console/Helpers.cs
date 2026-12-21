@@ -2,7 +2,7 @@
 // Gendarme Console Settings
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -32,16 +32,16 @@ using System.Reflection;
 
 namespace Gendarme {
 
-	static class Helpers {
+  static class Helpers {
 
-		public static Stream GetStreamFromResource (string resourceName)
-		{
-			Assembly executing = Assembly.GetExecutingAssembly ();
-			foreach (string resource in executing.GetManifestResourceNames ()) {
-				if (resource.EndsWith (resourceName, StringComparison.Ordinal))
-					return executing.GetManifestResourceStream (resource);
-			}
-			return null;
-		}
-	}
+    public static Stream GetStreamFromResource (string resourceName)
+    {
+      Assembly executing = Assembly.GetExecutingAssembly ();
+      foreach (string resource in executing.GetManifestResourceNames ()) {
+        if (resource.EndsWith (resourceName, StringComparison.Ordinal))
+          return executing.GetManifestResourceStream (resource);
+      }
+      return null;
+    }
+  }
 }

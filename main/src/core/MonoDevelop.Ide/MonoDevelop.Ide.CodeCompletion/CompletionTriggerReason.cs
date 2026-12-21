@@ -28,12 +28,12 @@ using System;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	public enum CompletionTriggerReason
-	{
-		CharTyped,
-		CompletionCommand,
-		BackspaceOrDeleteCommand,
-		RetriggerCommand
-	}
+  public enum CompletionTriggerReason
+  {
+    CharTyped,
+    CompletionCommand,
+    BackspaceOrDeleteCommand,
+    RetriggerCommand
+  }
 }
 

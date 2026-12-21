@@ -26,44 +26,44 @@
 
 namespace MonoDevelop.Projects
 {
-	public sealed class SolutionConfigurationSelector: ConfigurationSelector
-	{
-		public string Id { get; private set; }
-		
-		public SolutionConfigurationSelector (string id)
-		{
-			Id = id;
-		}
-		
-		public override string ToString ()
-		{
-			return Id;
-		}
-		
-		public static explicit operator SolutionConfigurationSelector (string id)
-		{
-			return new SolutionConfigurationSelector (id);
-		}
-		
-		public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
-		{
-			ItemConfiguration sconf;
-			if (target is SolutionItem) {
-				// Get the mapped configuration
-				SolutionItem item = (SolutionItem) target;
-				if (item.ParentSolution != null) {
-					SolutionConfiguration config = item.ParentSolution.Configurations [Id];
-					if (config != null) {
-						string mc = config.GetMappedConfiguration (item);
-						if (mc != null) {
-							sconf = item.Configurations [mc];
-							if (sconf != null)
-								return sconf;
-						}
-					}
-				}
-			}
-			return target.Configurations [Id];
-		}
-	}
+  public sealed class SolutionConfigurationSelector: ConfigurationSelector
+  {
+    public string Id { get; private set; }
+    
+    public SolutionConfigurationSelector (string id)
+    {
+      Id = id;
+    }
+    
+    public override string ToString ()
+    {
+      return Id;
+    }
+    
+    public static explicit operator SolutionConfigurationSelector (string id)
+    {
+      return new SolutionConfigurationSelector (id);
+    }
+    
+    public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
+    {
+      ItemConfiguration sconf;
+      if (target is SolutionItem) {
+        // Get the mapped configuration
+        SolutionItem item = (SolutionItem) target;
+        if (item.ParentSolution != null) {
+          SolutionConfiguration config = item.ParentSolution.Configurations [Id];
+          if (config != null) {
+            string mc = config.GetMappedConfiguration (item);
+            if (mc != null) {
+              sconf = item.Configurations [mc];
+              if (sconf != null)
+                return sconf;
+            }
+          }
+        }
+      }
+      return target.Configurations [Id];
+    }
+  }
 }

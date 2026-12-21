@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class DontUseLinqWhenItsVerboseAndInefficientTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestStringLength()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+  [TestFixture]
+  public class DontUseLinqWhenItsVerboseAndInefficientTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestStringLength()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -55,12 +55,12 @@ class TestClass
 		return x.Length;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArrayCount()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestArrayCount()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -79,12 +79,12 @@ class TestClass
 		return x.Length;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestStaticMethod()
-		{
-			TestWrongContext<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestStaticMethod()
+    {
+      TestWrongContext<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -94,12 +94,12 @@ class TestClass
 		return Enumerable.Count<int> (x);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestListCount()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestListCount()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -120,12 +120,12 @@ class TestClass
 		return x.Count;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestListFirst()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestListFirst()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -146,12 +146,12 @@ class TestClass
 		return x [0];
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestListElementAt()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestListElementAt()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -172,12 +172,12 @@ class TestClass
 		return x [1];
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestListLast()
-		{
-			TestWrongContext<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestListLast()
+    {
+      TestWrongContext<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -188,12 +188,12 @@ class TestClass
 		return x.Last ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestListSkippedReversedLast()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestListSkippedReversedLast()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -214,12 +214,12 @@ class TestClass
 		return x [5];
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestListSkippedLast()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestListSkippedLast()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -240,12 +240,12 @@ class TestClass
 		return x [x.Length - 1 - (5)];
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestListSkip()
-		{
-			Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestListSkip()
+    {
+      Test<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -268,12 +268,12 @@ class TestClass
 		return x [y];
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForNoCount()
-		{
-			TestWrongContext<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
+    [Test]
+    public void TestDisabledForNoCount()
+    {
+      TestWrongContext<DontUseLinqWhenItsVerboseAndInefficientIssue>(@"
 using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
@@ -304,6 +304,6 @@ class TestClass
 		return x.Count ();
 	}
 }");
-		}
-	}
+    }
+  }
 }

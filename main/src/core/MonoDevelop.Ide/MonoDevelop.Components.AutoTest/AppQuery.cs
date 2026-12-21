@@ -37,159 +37,159 @@ using System.Runtime.Remoting;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	public class AppQuery : MarshalByRefObject, IDisposable
-	{
-		List<AppResult> toDispose = new List<AppResult> ();
-		List<Operation> operations = new List<Operation> ();
+  public class AppQuery : MarshalByRefObject, IDisposable
+  {
+    List<AppResult> toDispose = new List<AppResult> ();
+    List<Operation> operations = new List<Operation> ();
 
-		public AutoTestSessionDebug SessionDebug { get; set; }
+    public AutoTestSessionDebug SessionDebug { get; set; }
 
 
-		public AppQuery ()
-		{
-		}
+    public AppQuery ()
+    {
+    }
 
-		public AppResult[] Execute ()
-		{
-			var (rootNode, result) = new AppQueryRunner (operations).Execute ();
-			toDispose.Add (rootNode);
-			return result;
-		}
+    public AppResult[] Execute ()
+    {
+      var (rootNode, result) = new AppQueryRunner (operations).Execute ();
+      toDispose.Add (rootNode);
+      return result;
+    }
 
-		public AppQuery Marked (string mark)
-		{
-			operations.Add (new MarkedOperation (mark));
-			return this;
-		}
+    public AppQuery Marked (string mark)
+    {
+      operations.Add (new MarkedOperation (mark));
+      return this;
+    }
 
-		public AppQuery CheckType (Type desiredType, string name = null)
-		{
-			operations.Add (new TypeOperation (desiredType, name));
-			return this;
-		}
+    public AppQuery CheckType (Type desiredType, string name = null)
+    {
+      operations.Add (new TypeOperation (desiredType, name));
+      return this;
+    }
 
-		public AppQuery Button ()
-		{
-			return CheckType (typeof(Gtk.Button), "Button");
-		}
+    public AppQuery Button ()
+    {
+      return CheckType (typeof(Gtk.Button), "Button");
+    }
 
-		public AppQuery Textfield ()
-		{
-			return CheckType (typeof(Gtk.Entry), "Textfield");
-		}
+    public AppQuery Textfield ()
+    {
+      return CheckType (typeof(Gtk.Entry), "Textfield");
+    }
 
-		public AppQuery CheckButton ()
-		{
-			return CheckType (typeof(Gtk.CheckButton), "CheckButton");
-		}
+    public AppQuery CheckButton ()
+    {
+      return CheckType (typeof(Gtk.CheckButton), "CheckButton");
+    }
 
-		public AppQuery RadioButton ()
-		{
-			return CheckType (typeof(Gtk.RadioButton), "RadioButton");
-		}
+    public AppQuery RadioButton ()
+    {
+      return CheckType (typeof(Gtk.RadioButton), "RadioButton");
+    }
 
-		public AppQuery TreeView ()
-		{
-			return CheckType (typeof(Gtk.TreeView), "TreeView");
-		}
+    public AppQuery TreeView ()
+    {
+      return CheckType (typeof(Gtk.TreeView), "TreeView");
+    }
 
-		public AppQuery Window ()
-		{
-			return CheckType (typeof(Gtk.Window), "Window");
-		}
+    public AppQuery Window ()
+    {
+      return CheckType (typeof(Gtk.Window), "Window");
+    }
 
-		public AppQuery TextView ()
-		{
-			return CheckType (typeof(Gtk.TextView), "TextView");
-		}
+    public AppQuery TextView ()
+    {
+      return CheckType (typeof(Gtk.TextView), "TextView");
+    }
 
-		public AppQuery Notebook ()
-		{
-			return CheckType (typeof(Gtk.Notebook), "Notebook");
-		}
+    public AppQuery Notebook ()
+    {
+      return CheckType (typeof(Gtk.Notebook), "Notebook");
+    }
 
-		public AppQuery Text (string text)
-		{
-			operations.Add (new TextOperation (text));
-			return this;
-		}
+    public AppQuery Text (string text)
+    {
+      operations.Add (new TextOperation (text));
+      return this;
+    }
 
-		public AppQuery Contains (string text)
-		{
-			operations.Add (new TextOperation (text, false));
-			return this;
-		}
+    public AppQuery Contains (string text)
+    {
+      operations.Add (new TextOperation (text, false));
+      return this;
+    }
 
-		public AppQuery Selected ()
-		{
-			operations.Add (new SelectedOperation ());
-			return this;
-		}
+    public AppQuery Selected ()
+    {
+      operations.Add (new SelectedOperation ());
+      return this;
+    }
 
-		public AppQuery Model (string column = null)
-		{
-			operations.Add (new ModelOperation (column));
-			return this;
-		}
+    public AppQuery Model (string column = null)
+    {
+      operations.Add (new ModelOperation (column));
+      return this;
+    }
 
-		public AppQuery Sensitivity (bool sensitivity)
-		{
-			operations.Add (new PropertyOperation ("Sensitive", sensitivity));
-			return this;
-		}
+    public AppQuery Sensitivity (bool sensitivity)
+    {
+      operations.Add (new PropertyOperation ("Sensitive", sensitivity));
+      return this;
+    }
 
-		public AppQuery Visibility (bool visibility)
-		{
-			operations.Add (new PropertyOperation ("Visible", visibility));
-			return this;
-		}
+    public AppQuery Visibility (bool visibility)
+    {
+      operations.Add (new PropertyOperation ("Visible", visibility));
+      return this;
+    }
 
-		public AppQuery Property (string propertyName, object desiredValue)
-		{
-			operations.Add (new PropertyOperation (propertyName, desiredValue));
-			return this;
-		}
+    public AppQuery Property (string propertyName, object desiredValue)
+    {
+      operations.Add (new PropertyOperation (propertyName, desiredValue));
+      return this;
+    }
 
-		public AppQuery Toggled (bool toggled)
-		{
-			operations.Add (new PropertyOperation ("Active", toggled));
-			return this;
-		}
+    public AppQuery Toggled (bool toggled)
+    {
+      operations.Add (new PropertyOperation ("Active", toggled));
+      return this;
+    }
 
-		public AppQuery NextSiblings ()
-		{
-			operations.Add (new NextSiblingsOperation ());
-			return this;
-		}
+    public AppQuery NextSiblings ()
+    {
+      operations.Add (new NextSiblingsOperation ());
+      return this;
+    }
 
-		public AppQuery Index (int index)
-		{
-			operations.Add (new IndexOperation (index));
-			return this;
-		}
+    public AppQuery Index (int index)
+    {
+      operations.Add (new IndexOperation (index));
+      return this;
+    }
 
-		public AppQuery Children (bool recursive = true)
-		{
-			operations.Add (new ChildrenOperation (recursive));
-			return this;
-		}
+    public AppQuery Children (bool recursive = true)
+    {
+      operations.Add (new ChildrenOperation (recursive));
+      return this;
+    }
 
-		public override string ToString ()
-		{
-			return AppQueryRunner.GetQueryString (operations);
-		}
+    public override string ToString ()
+    {
+      return AppQueryRunner.GetQueryString (operations);
+    }
 
-		public void Dispose ()
-		{
-			RemotingServices.Disconnect (this);
+    public void Dispose ()
+    {
+      RemotingServices.Disconnect (this);
 
-			foreach (var node in toDispose) {
-				node.Dispose ();
-			}
-			toDispose = null;
-		}
+      foreach (var node in toDispose) {
+        node.Dispose ();
+      }
+      toDispose = null;
+    }
 
-		public override object InitializeLifetimeService () => null;
-	}
+    public override object InitializeLifetimeService () => null;
+  }
 }
 

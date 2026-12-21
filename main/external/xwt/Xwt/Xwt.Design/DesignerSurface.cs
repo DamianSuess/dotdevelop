@@ -31,34 +31,34 @@ using Xwt.Drawing;
 
 namespace Xwt.Design
 {
-	public class DesignerSurface: Widget
-	{
-		Widget widget;
-		
-		public DesignerSurface ()
-		{
-		}
-		
-		IDesignerSurfaceBackend Backend {
-			get { return (IDesignerSurfaceBackend) BackendHost.Backend; }
-		}
+  public class DesignerSurface: Widget
+  {
+    Widget widget;
+    
+    public DesignerSurface ()
+    {
+    }
+    
+    IDesignerSurfaceBackend Backend {
+      get { return (IDesignerSurfaceBackend) BackendHost.Backend; }
+    }
 
-		[Obsolete("Xaml loading is not supported", error: true)]
-		public void Load (XmlReader r)
-		{
-			throw new InvalidOperationException("This support was removed, due to System.Xaml not being available");
-		}
-		
-		public void Load (Widget widget)
-		{
-			this.widget = widget;
-			Backend.Load (widget);
-		}
-		
-		[Obsolete("Xaml loading is not supported", error: true)]
-		public void Save (XmlWriter w)
-		{
-			throw new InvalidOperationException("This support was removed, due to System.Xaml not being available");
-		}
-	}
+    [Obsolete("Xaml loading is not supported", error: true)]
+    public void Load (XmlReader r)
+    {
+      throw new InvalidOperationException("This support was removed, due to System.Xaml not being available");
+    }
+    
+    public void Load (Widget widget)
+    {
+      this.widget = widget;
+      Backend.Load (widget);
+    }
+    
+    [Obsolete("Xaml loading is not supported", error: true)]
+    public void Save (XmlWriter w)
+    {
+      throw new InvalidOperationException("This support was removed, due to System.Xaml not being available");
+    }
+  }
 }

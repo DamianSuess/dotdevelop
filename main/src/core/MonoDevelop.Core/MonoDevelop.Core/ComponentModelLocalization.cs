@@ -29,40 +29,40 @@ using System.ComponentModel;
 
 namespace MonoDevelop.Core
 {
-	public class LocalizedDisplayNameAttribute : DisplayNameAttribute
-	{
-		public LocalizedDisplayNameAttribute (string displayName) : base (displayName)
-		{
-		}
-		
-		public override string DisplayName {
-			get {
-				return GettextCatalog.GetString (base.DisplayName);
-			}
-		}
-	}
-	
-	public class LocalizedDescriptionAttribute : DescriptionAttribute
-	{
-		public LocalizedDescriptionAttribute (string description) : base (description)
-		{
-		}
-		
-		public override string Description {
-			get {
-				return GettextCatalog.GetString (base.Description);
-			}
-		}
-	}
-	
-	public class LocalizedCategoryAttribute : CategoryAttribute
-	{
-		public LocalizedCategoryAttribute (string category) : base (category)
-		{
-		}
-		protected override string GetLocalizedString (string value)
-		{
-			return GettextCatalog.GetString (value);
-		}
-	}
+  public class LocalizedDisplayNameAttribute : DisplayNameAttribute
+  {
+    public LocalizedDisplayNameAttribute (string displayName) : base (displayName)
+    {
+    }
+    
+    public override string DisplayName {
+      get {
+        return GettextCatalog.GetString (base.DisplayName);
+      }
+    }
+  }
+  
+  public class LocalizedDescriptionAttribute : DescriptionAttribute
+  {
+    public LocalizedDescriptionAttribute (string description) : base (description)
+    {
+    }
+    
+    public override string Description {
+      get {
+        return GettextCatalog.GetString (base.Description);
+      }
+    }
+  }
+  
+  public class LocalizedCategoryAttribute : CategoryAttribute
+  {
+    public LocalizedCategoryAttribute (string category) : base (category)
+    {
+    }
+    protected override string GetLocalizedString (string value)
+    {
+      return GettextCatalog.GetString (value);
+    }
+  }
 }

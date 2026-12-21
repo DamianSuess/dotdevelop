@@ -48,104 +48,104 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	public static class AboutDialogImage
-	{
-		public static string Name =  "AboutImage.png";
-	}
+  public static class AboutDialogImage
+  {
+    public static string Name =  "AboutImage.png";
+  }
 
-	internal class CommonAboutDialog : IdeDialog
-	{
-		public CommonAboutDialog ()
-		{
-			Name = "wizard_dialog";
-			Title = string.Format (GettextCatalog.GetString ("About {0}"), BrandingService.ApplicationLongName);
-			TransientFor = IdeApp.Workbench.RootWindow;
+  internal class CommonAboutDialog : IdeDialog
+  {
+    public CommonAboutDialog ()
+    {
+      Name = "wizard_dialog";
+      Title = string.Format (GettextCatalog.GetString ("About {0}"), BrandingService.ApplicationLongName);
+      TransientFor = IdeApp.Workbench.RootWindow;
 #if GTK3
-			Resizable = false;
-			ActionArea.BorderWidth = 5;
-			ContentArea.Spacing = 6;
+      Resizable = false;
+      ActionArea.BorderWidth = 5;
+      ContentArea.Spacing = 6;
 #else
             AllowGrow = false;
             HasSeparator = false;
 #endif
-			BorderWidth = 0;
+      BorderWidth = 0;
 
-			var notebook = new Notebook { Name = "about-pages" };
-			notebook.ShowTabs = false;
-			notebook.ShowBorder = false;
-			notebook.BorderWidth = 0;
-			notebook.AppendPage (new AboutMonoDevelopTabPage (), new Label (Title));
-			notebook.AppendPage (new VersionInformationTabPage (), new Label (GettextCatalog.GetString ("Version Information")));
-			ContentArea.PackStart (notebook, true, true, 0);
-			var copyButton = new Button () { Label = GettextCatalog.GetString ("Copy Information") };
-			copyButton.Clicked += (sender, e) => CopyBufferToClipboard ();
-			ActionArea.PackEnd (copyButton, false, false, 0);
-			copyButton.NoShowAll = true;
+      var notebook = new Notebook { Name = "about-pages" };
+      notebook.ShowTabs = false;
+      notebook.ShowBorder = false;
+      notebook.BorderWidth = 0;
+      notebook.AppendPage (new AboutMonoDevelopTabPage (), new Label (Title));
+      notebook.AppendPage (new VersionInformationTabPage (), new Label (GettextCatalog.GetString ("Version Information")));
+      ContentArea.PackStart (notebook, true, true, 0);
+      var copyButton = new Button () { Label = GettextCatalog.GetString ("Copy Information") };
+      copyButton.Clicked += (sender, e) => CopyBufferToClipboard ();
+      ActionArea.PackEnd (copyButton, false, false, 0);
+      copyButton.NoShowAll = true;
 
-			var backButton = new Button () { Label = GettextCatalog.GetString ("Show Details") };
-			ActionArea.PackEnd (backButton, false, false, 0);
-			backButton.Clicked += (sender, e) => {
-				if (notebook.Page == 0) {
-					backButton.Label = GettextCatalog.GetString ("Hide Details");
-					copyButton.Show ();
-					notebook.Page = 1;
-				}
-				else {
-					backButton.Label = GettextCatalog.GetString ("Show Details");
-					copyButton.Hide ();
-					notebook.Page = 0;
-				}
-			};
-			backButton.HasDefault = backButton.CanDefault = true;
+      var backButton = new Button () { Label = GettextCatalog.GetString ("Show Details") };
+      ActionArea.PackEnd (backButton, false, false, 0);
+      backButton.Clicked += (sender, e) => {
+        if (notebook.Page == 0) {
+          backButton.Label = GettextCatalog.GetString ("Hide Details");
+          copyButton.Show ();
+          notebook.Page = 1;
+        }
+        else {
+          backButton.Label = GettextCatalog.GetString ("Show Details");
+          copyButton.Hide ();
+          notebook.Page = 0;
+        }
+      };
+      backButton.HasDefault = backButton.CanDefault = true;
 
-			ShowAll ();
-		}
+      ShowAll ();
+    }
 
-		static void CopyBufferToClipboard ()
-		{
-			var text = SystemInformation.GetTextDescription ();
-			var clipboard = Clipboard.Get (Gdk.Atom.Intern ("CLIPBOARD", false));
-			clipboard.Text = text.ToString ();
-			clipboard = Clipboard.Get (Gdk.Atom.Intern ("PRIMARY", false));
-			clipboard.Text = text.ToString ();
-		}
+    static void CopyBufferToClipboard ()
+    {
+      var text = SystemInformation.GetTextDescription ();
+      var clipboard = Clipboard.Get (Gdk.Atom.Intern ("CLIPBOARD", false));
+      clipboard.Text = text.ToString ();
+      clipboard = Clipboard.Get (Gdk.Atom.Intern ("PRIMARY", false));
+      clipboard.Text = text.ToString ();
+    }
 
-		void ChangeColor (Gtk.Widget w)
-		{
-			w.ModifyBg (Gtk.StateType.Normal, new Gdk.Color (69, 69, 94));
-			w.ModifyBg (Gtk.StateType.Active, new Gdk.Color (69, 69, 94));
-			w.ModifyFg (Gtk.StateType.Normal, new Gdk.Color (255, 255, 255));
-			w.ModifyFg (Gtk.StateType.Active, new Gdk.Color (255, 255, 255));
-			w.ModifyFg (Gtk.StateType.Prelight, new Gdk.Color (255, 255, 255));
-			Gtk.Container c = w as Gtk.Container;
-			if (c != null) {
-				foreach (Widget cw in c.Children)
-					ChangeColor (cw);
-			}
-		}
+    void ChangeColor (Gtk.Widget w)
+    {
+      w.ModifyBg (Gtk.StateType.Normal, new Gdk.Color (69, 69, 94));
+      w.ModifyBg (Gtk.StateType.Active, new Gdk.Color (69, 69, 94));
+      w.ModifyFg (Gtk.StateType.Normal, new Gdk.Color (255, 255, 255));
+      w.ModifyFg (Gtk.StateType.Active, new Gdk.Color (255, 255, 255));
+      w.ModifyFg (Gtk.StateType.Prelight, new Gdk.Color (255, 255, 255));
+      Gtk.Container c = w as Gtk.Container;
+      if (c != null) {
+        foreach (Widget cw in c.Children)
+          ChangeColor (cw);
+      }
+    }
 
-		static CommonAboutDialog instance;
+    static CommonAboutDialog instance;
 
-		public static void ShowAboutDialog ()
-		{
-			if (Platform.IsMac) {
-				if (instance == null) {
-					var parent = IdeServices.DesktopService.GetFocusedTopLevelWindow ();
-					instance = new CommonAboutDialog ();
-					instance.ShowAll ();
-					MessageService.PlaceDialog (instance, parent);
-					instance.Response += delegate {
-						instance.Destroy ();
-						instance.Dispose ();
-						instance = null;
-					};
-				}
+    public static void ShowAboutDialog ()
+    {
+      if (Platform.IsMac) {
+        if (instance == null) {
+          var parent = IdeServices.DesktopService.GetFocusedTopLevelWindow ();
+          instance = new CommonAboutDialog ();
+          instance.ShowAll ();
+          MessageService.PlaceDialog (instance, parent);
+          instance.Response += delegate {
+            instance.Destroy ();
+            instance.Dispose ();
+            instance = null;
+          };
+        }
 
-				instance.Present ();
-				return;
-			}
+        instance.Present ();
+        return;
+      }
 
-			MessageService.ShowCustomDialog (new CommonAboutDialog ());
-		}
-	}
+      MessageService.ShowCustomDialog (new CommonAboutDialog ());
+    }
+  }
 }

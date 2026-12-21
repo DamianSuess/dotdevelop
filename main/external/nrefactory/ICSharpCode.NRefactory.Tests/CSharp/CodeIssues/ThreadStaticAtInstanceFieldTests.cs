@@ -30,86 +30,86 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ThreadStaticAtInstanceFieldTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"using System;
+  [TestFixture]
+  public class ThreadStaticAtInstanceFieldTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"using System;
 class Foo
 {
 	[ThreadStatic]
 	int bar;
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
 
-			CheckFix (context, issues [0], @"using System;
+      CheckFix (context, issues [0], @"using System;
 class Foo
 {
 	int bar;
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase2 ()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestInspectorCase2 ()
+    {
+      var input = @"using System;
 class Foo
 {
 	[Serializable, ThreadStatic]
 	int bar;
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
 
-			CheckFix (context, issues [0], @"using System;
+      CheckFix (context, issues [0], @"using System;
 class Foo
 {
 	[Serializable]
 	int bar;
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase3 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCase3 ()
+    {
+      var input = @"class Foo
 {
 	[System.ThreadStatic, System.Serializable]
 	int bar;
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
 
-			CheckFix (context, issues [0], @"class Foo
+      CheckFix (context, issues [0], @"class Foo
 {
 	[System.Serializable]
 	int bar;
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestResharperSuppression ()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperSuppression ()
+    {
+      var input = @"using System;
 class Foo
 {
 // ReSharper disable once ThreadStaticAtInstanceField
 	[ThreadStatic]
 	int bar;
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ThreadStaticAtInstanceFieldIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
 
-		}
+    }
 
 
         [Test]
@@ -175,6 +175,6 @@ class TestClass
             var issues = GetIssues(new ThreadStaticAtInstanceFieldIssue(), input, out context);
             Assert.AreEqual(0, issues.Count);
         }
-	}
+  }
 }
 

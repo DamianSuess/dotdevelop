@@ -30,35 +30,35 @@ using System.Linq;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCoreRuntimeVersions
-	{
-		public static IEnumerable<DotNetCoreVersion> GetInstalledVersions (DotNetCorePath dotNetCorePath)
-		{
-			if (dotNetCorePath.IsMissing)
-				return Enumerable.Empty<DotNetCoreVersion> ();
+  class DotNetCoreRuntimeVersions
+  {
+    public static IEnumerable<DotNetCoreVersion> GetInstalledVersions (DotNetCorePath dotNetCorePath)
+    {
+      if (dotNetCorePath.IsMissing)
+        return Enumerable.Empty<DotNetCoreVersion> ();
 
-			return GetInstalledVersions (dotNetCorePath.FileName);
-		}
+      return GetInstalledVersions (dotNetCorePath.FileName);
+    }
 
-		public static IEnumerable<DotNetCoreVersion> GetInstalledVersions (string dotNetCorePath)
-		{
-			if (string.IsNullOrEmpty (dotNetCorePath))
-				return Enumerable.Empty<DotNetCoreVersion> ();
+    public static IEnumerable<DotNetCoreVersion> GetInstalledVersions (string dotNetCorePath)
+    {
+      if (string.IsNullOrEmpty (dotNetCorePath))
+        return Enumerable.Empty<DotNetCoreVersion> ();
 
-			string runtimePath = GetDotNetCoreRuntimePath (dotNetCorePath);
-			if (!Directory.Exists (runtimePath))
-				return Enumerable.Empty<DotNetCoreVersion> ();
+      string runtimePath = GetDotNetCoreRuntimePath (dotNetCorePath);
+      if (!Directory.Exists (runtimePath))
+        return Enumerable.Empty<DotNetCoreVersion> ();
 
-			return Directory.EnumerateDirectories (runtimePath)
-				.Select (directory => DotNetCoreVersion.GetDotNetCoreVersionFromDirectory (directory))
-				.Where (version => version != null)
-				.OrderByDescending (version => version);
-		}
+      return Directory.EnumerateDirectories (runtimePath)
+        .Select (directory => DotNetCoreVersion.GetDotNetCoreVersionFromDirectory (directory))
+        .Where (version => version != null)
+        .OrderByDescending (version => version);
+    }
 
-		static string GetDotNetCoreRuntimePath (string fileName)
-		{
-			string rootDirectory = Path.GetDirectoryName (fileName);
-			return Path.Combine (rootDirectory, "shared", "Microsoft.NETCore.App");
-		}
-	}
+    static string GetDotNetCoreRuntimePath (string fileName)
+    {
+      string rootDirectory = Path.GetDirectoryName (fileName);
+      return Path.Combine (rootDirectory, "shared", "Microsoft.NETCore.App");
+    }
+  }
 }

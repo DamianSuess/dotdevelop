@@ -29,10 +29,10 @@ using System.Collections.ObjectModel;
 
 namespace MonoDevelop.Components
 {
-	public class ContextMenuItemCollection: Collection<ContextMenuItem>
-	{
-		internal ContextMenuItemCollection ()
-		{
-		}
-	}
+  public class ContextMenuItemCollection: Collection<ContextMenuItem>
+  {
+    internal ContextMenuItemCollection ()
+    {
+    }
+  }
 }

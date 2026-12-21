@@ -27,7 +27,7 @@
 using System;
 using System.Linq;
 using System.Text;
-	
+  
 using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide.Gui.Pads;
@@ -38,31 +38,31 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class AssemblyReferenceFolder
-	{
-		PEFile definition;
-		
-		public IEnumerable<AssemblyReference> AssemblyReferences {
-			get {
-				return definition.AssemblyReferences;
-			}
-		}
+  class AssemblyReferenceFolder
+  {
+    PEFile definition;
+    
+    public IEnumerable<AssemblyReference> AssemblyReferences {
+      get {
+        return definition.AssemblyReferences;
+      }
+    }
 
-		// Ass
-		
-		public IEnumerable<IModule> ModuleReferences {
-			get {
-				// TODO:
-				yield break;
-				//foreach (var reference in definition.Metadata.GetModuleReferences ())
-				//yield return definition.Metadata.GetModuleReference (reference);
-			}
-		}
-		
-		public AssemblyReferenceFolder (PEFile definition)
-		{
-			this.definition = definition ?? throw new ArgumentNullException (nameof (definition));
-		}
-	}
-	
+    // Ass
+    
+    public IEnumerable<IModule> ModuleReferences {
+      get {
+        // TODO:
+        yield break;
+        //foreach (var reference in definition.Metadata.GetModuleReferences ())
+        //yield return definition.Metadata.GetModuleReference (reference);
+      }
+    }
+    
+    public AssemblyReferenceFolder (PEFile definition)
+    {
+      this.definition = definition ?? throw new ArgumentNullException (nameof (definition));
+    }
+  }
+  
 }

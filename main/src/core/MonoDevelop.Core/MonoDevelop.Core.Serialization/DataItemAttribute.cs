@@ -32,29 +32,29 @@ using System.Collections;
 
 namespace MonoDevelop.Core.Serialization
 {
-	[AttributeUsage (AttributeTargets.Class | AttributeTargets.Interface, AllowMultiple = false)]
-	public class DataItemAttribute: Attribute, IDataItemAttribute
-	{
-		string name;
-		Type fallbackType;
-		
-		public DataItemAttribute ()
-		{
-		}
-		
-		public DataItemAttribute (string name)
-		{
-			this.name = name;
-		}
+  [AttributeUsage (AttributeTargets.Class | AttributeTargets.Interface, AllowMultiple = false)]
+  public class DataItemAttribute: Attribute, IDataItemAttribute
+  {
+    string name;
+    Type fallbackType;
+    
+    public DataItemAttribute ()
+    {
+    }
+    
+    public DataItemAttribute (string name)
+    {
+      this.name = name;
+    }
 
-		public string Name {
-			get { return name; }
-			set { name = value; }
-		}
-		
-		public Type FallbackType {
-			get { return fallbackType; }
-			set { fallbackType = value; }
-		}
-	}
+    public string Name {
+      get { return name; }
+      set { name = value; }
+    }
+    
+    public Type FallbackType {
+      get { return fallbackType; }
+      set { fallbackType = value; }
+    }
+  }
 }

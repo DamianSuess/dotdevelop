@@ -26,10 +26,10 @@
 
 namespace Mono.Debugging.Backend
 {
-	public interface IRawValueString: IDebuggerBackendObject
-	{
-		string Substring (int index, int length);
-		string Value { get; }
-		int Length { get; }
-	}
+  public interface IRawValueString: IDebuggerBackendObject
+  {
+    string Substring (int index, int length);
+    string Value { get; }
+    int Length { get; }
+  }
 }

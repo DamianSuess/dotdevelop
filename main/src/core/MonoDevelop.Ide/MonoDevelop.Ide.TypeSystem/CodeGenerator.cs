@@ -38,205 +38,205 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[Obsolete("Use Roslyn APIs")]
-	public abstract class CodeGenerator
-	{
-		static Dictionary<string, MimeTypeExtensionNode> generators = new Dictionary<string, MimeTypeExtensionNode> ();
-		
-		public bool AutoIndent {
-			get;
-			set;
-		}
-		
-		public bool UseSpaceIndent {
-			get;
-			set;
-		}
+  [Obsolete("Use Roslyn APIs")]
+  public abstract class CodeGenerator
+  {
+    static Dictionary<string, MimeTypeExtensionNode> generators = new Dictionary<string, MimeTypeExtensionNode> ();
+    
+    public bool AutoIndent {
+      get;
+      set;
+    }
+    
+    public bool UseSpaceIndent {
+      get;
+      set;
+    }
 
-		public string EolMarker {
-			get;
-			set;
-		}
+    public string EolMarker {
+      get;
+      set;
+    }
 
-		public int TabSize {
-			get;
-			set;
-		}
+    public int TabSize {
+      get;
+      set;
+    }
 
-		public virtual PolicyContainer PolicyParent {
-			get;
-			set;
-		}
+    public virtual PolicyContainer PolicyParent {
+      get;
+      set;
+    }
 
-		public static CodeGenerator CreateGenerator (TextEditor editor, DocumentContext documentContext)
-		{
-			MimeTypeExtensionNode node;
-			if (!generators.TryGetValue (editor.MimeType, out node))
-				return null;
+    public static CodeGenerator CreateGenerator (TextEditor editor, DocumentContext documentContext)
+    {
+      MimeTypeExtensionNode node;
+      if (!generators.TryGetValue (editor.MimeType, out node))
+        return null;
 
-			var result = (CodeGenerator)node.CreateInstance ();
+      var result = (CodeGenerator)node.CreateInstance ();
 
-			result.UseSpaceIndent = editor.Options.TabsToSpaces;
-			result.EolMarker = editor.EolMarker;
-			result.TabSize = editor.Options.TabSize;
+      result.UseSpaceIndent = editor.Options.TabsToSpaces;
+      result.EolMarker = editor.EolMarker;
+      result.TabSize = editor.Options.TabSize;
 
-			return result;
-		}
+      return result;
+    }
 
-		public static CodeGenerator CreateGenerator (Ide.Gui.Document doc)
-		{
-			return CreateGenerator (doc.Editor, doc.DocumentContext);
-		}
+    public static CodeGenerator CreateGenerator (Ide.Gui.Document doc)
+    {
+      return CreateGenerator (doc.Editor, doc.DocumentContext);
+    }
 
-		public static CodeGenerator CreateGenerator (ITextDocument editor, ICompilation compilation)
-		{
-			MimeTypeExtensionNode node;
-			if (!generators.TryGetValue (editor.MimeType, out node))
-				return null;
+    public static CodeGenerator CreateGenerator (ITextDocument editor, ICompilation compilation)
+    {
+      MimeTypeExtensionNode node;
+      if (!generators.TryGetValue (editor.MimeType, out node))
+        return null;
 
-			var result = (CodeGenerator)node.CreateInstance ();
+      var result = (CodeGenerator)node.CreateInstance ();
 
-			//result.UseSpaceIndent = editor.Options.TabsToSpaces;
-			result.EolMarker = editor.GetEolMarker ();
-			//result.TabSize = editor.Options.TabSize;
-			//result.Compilation = compilation;
+      //result.UseSpaceIndent = editor.Options.TabsToSpaces;
+      result.EolMarker = editor.GetEolMarker ();
+      //result.TabSize = editor.Options.TabSize;
+      //result.Compilation = compilation;
 
-			return result;
-		}
+      return result;
+    }
 
-		protected void AppendLine (StringBuilder sb)
-		{
-			sb.Append (EolMarker);
-		}
+    protected void AppendLine (StringBuilder sb)
+    {
+      sb.Append (EolMarker);
+    }
 
-		protected string GetIndent (int indentLevel)
-		{
-			if (UseSpaceIndent) 
-				return new string (' ', indentLevel * TabSize);
+    protected string GetIndent (int indentLevel)
+    {
+      if (UseSpaceIndent) 
+        return new string (' ', indentLevel * TabSize);
 
-			return new string ('\t', indentLevel);
-		}
+      return new string ('\t', indentLevel);
+    }
 
-		public static bool HasGenerator (string mimeType)
-		{
-			return generators.ContainsKey (mimeType);
-		}
+    public static bool HasGenerator (string mimeType)
+    {
+      return generators.ContainsKey (mimeType);
+    }
 
-		static CodeGenerator ()
-		{
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/TypeSystem/CodeGenerators", delegate (object sender, ExtensionNodeEventArgs args) {
-				var node = (MimeTypeExtensionNode)args.ExtensionNode;
-				switch (args.Change) {
-				case ExtensionChange.Add:
-					AddGenerator (node);
-					break;
-				case ExtensionChange.Remove:
-					RemoveGenerator (node);
-					break;
-				}
-			});
-		}
+    static CodeGenerator ()
+    {
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/TypeSystem/CodeGenerators", delegate (object sender, ExtensionNodeEventArgs args) {
+        var node = (MimeTypeExtensionNode)args.ExtensionNode;
+        switch (args.Change) {
+        case ExtensionChange.Add:
+          AddGenerator (node);
+          break;
+        case ExtensionChange.Remove:
+          RemoveGenerator (node);
+          break;
+        }
+      });
+    }
 
-		public int IndentLevel {
-			get;
-			set;
-		}
+    public int IndentLevel {
+      get;
+      set;
+    }
 
-		public CodeGenerator ()
-		{
-			IndentLevel = -1;
-			AutoIndent = true;
-		}
+    public CodeGenerator ()
+    {
+      IndentLevel = -1;
+      AutoIndent = true;
+    }
 
-		public static void AddGenerator (MimeTypeExtensionNode node)
-		{
-			generators [node.MimeType] = node;
-		}
+    public static void AddGenerator (MimeTypeExtensionNode node)
+    {
+      generators [node.MimeType] = node;
+    }
 
-		public static void RemoveGenerator (MimeTypeExtensionNode node)
-		{
-			generators.Remove (node.MimeType);
-		}
+    public static void RemoveGenerator (MimeTypeExtensionNode node)
+    {
+      generators.Remove (node.MimeType);
+    }
 
-		static bool CompareMethods (IMethod interfaceMethod, IMethod typeMethod)
-		{
-			if (typeMethod.IsExplicitInterfaceImplementation)
-				return typeMethod.ImplementedInterfaceMembers.Any (m => m.Equals (interfaceMethod));
-			return SignatureComparer.Ordinal.Equals (interfaceMethod, typeMethod);
-		}
+    static bool CompareMethods (IMethod interfaceMethod, IMethod typeMethod)
+    {
+      if (typeMethod.IsExplicitInterfaceImplementation)
+        return typeMethod.ImplementedInterfaceMembers.Any (m => m.Equals (interfaceMethod));
+      return SignatureComparer.Ordinal.Equals (interfaceMethod, typeMethod);
+    }
 
-		public abstract string WrapInRegions (string regionName, string text);
+    public abstract string WrapInRegions (string regionName, string text);
 
-		public abstract void AddGlobalNamespaceImport (TextEditor editor, DocumentContext context, string nsName);
-		public abstract void AddLocalNamespaceImport (TextEditor editor, DocumentContext context, string nsName, TextLocation caretLocation);
+    public abstract void AddGlobalNamespaceImport (TextEditor editor, DocumentContext context, string nsName);
+    public abstract void AddLocalNamespaceImport (TextEditor editor, DocumentContext context, string nsName, TextLocation caretLocation);
 
-		public void AddGlobalNamespaceImport (MonoDevelop.Ide.Gui.Document doc, string nsName)
-		{
-			if (doc == null)
-				throw new ArgumentNullException ("doc");
-			AddGlobalNamespaceImport (doc.Editor, doc.DocumentContext, nsName);
-		}
+    public void AddGlobalNamespaceImport (MonoDevelop.Ide.Gui.Document doc, string nsName)
+    {
+      if (doc == null)
+        throw new ArgumentNullException ("doc");
+      AddGlobalNamespaceImport (doc.Editor, doc.DocumentContext, nsName);
+    }
 
-		public void AddLocalNamespaceImport (MonoDevelop.Ide.Gui.Document doc, string nsName, TextLocation caretLocation)
-		{
-			if (doc == null)
-				throw new ArgumentNullException ("doc");
-			AddLocalNamespaceImport (doc.Editor, doc.DocumentContext, nsName, caretLocation);
-		}
+    public void AddLocalNamespaceImport (MonoDevelop.Ide.Gui.Document doc, string nsName, TextLocation caretLocation)
+    {
+      if (doc == null)
+        throw new ArgumentNullException ("doc");
+      AddLocalNamespaceImport (doc.Editor, doc.DocumentContext, nsName, caretLocation);
+    }
 
 
-		//public abstract string GetShortTypeString (TextEditor editor, DocumentContext context, IType type);
+    //public abstract string GetShortTypeString (TextEditor editor, DocumentContext context, IType type);
 
-		public abstract void CompleteStatement (MonoDevelop.Ide.Gui.Document doc);
-	}
+    public abstract void CompleteStatement (MonoDevelop.Ide.Gui.Document doc);
+  }
 
-	public class CodeGeneratorMemberResult
-	{
-		public CodeGeneratorMemberResult (string code) : this (code, null)
-		{
-		}
+  public class CodeGeneratorMemberResult
+  {
+    public CodeGeneratorMemberResult (string code) : this (code, null)
+    {
+    }
 
-		public CodeGeneratorMemberResult (string code, int bodyStartOffset, int bodyEndOffset)
-		{
-			this.Code = code;
-			this.BodyRegions = new CodeGeneratorBodyRegion[] {
-				new CodeGeneratorBodyRegion (bodyStartOffset, bodyEndOffset)
-			};
-		}
+    public CodeGeneratorMemberResult (string code, int bodyStartOffset, int bodyEndOffset)
+    {
+      this.Code = code;
+      this.BodyRegions = new CodeGeneratorBodyRegion[] {
+        new CodeGeneratorBodyRegion (bodyStartOffset, bodyEndOffset)
+      };
+    }
 
-		public CodeGeneratorMemberResult (string code, IList<CodeGeneratorBodyRegion> bodyRegions)
-		{
-			this.Code = code;
-			this.BodyRegions = bodyRegions ?? new CodeGeneratorBodyRegion[0];
-		}
+    public CodeGeneratorMemberResult (string code, IList<CodeGeneratorBodyRegion> bodyRegions)
+    {
+      this.Code = code;
+      this.BodyRegions = bodyRegions ?? new CodeGeneratorBodyRegion[0];
+    }
 
-		public string Code { get; private set; }
+    public string Code { get; private set; }
 
-		public IList<CodeGeneratorBodyRegion> BodyRegions { get; private set; }
-	}
+    public IList<CodeGeneratorBodyRegion> BodyRegions { get; private set; }
+  }
 
-	public class CodeGeneratorBodyRegion
-	{
-		public CodeGeneratorBodyRegion (int startOffset, int endOffset)
-		{
-			this.StartOffset = startOffset;
-			this.EndOffset = endOffset;
-		}
+  public class CodeGeneratorBodyRegion
+  {
+    public CodeGeneratorBodyRegion (int startOffset, int endOffset)
+    {
+      this.StartOffset = startOffset;
+      this.EndOffset = endOffset;
+    }
 
-		public int StartOffset { get; private set; }
+    public int StartOffset { get; private set; }
 
-		public int EndOffset { get; private set; }
+    public int EndOffset { get; private set; }
 
-		public int Length {
-			get {
-				return EndOffset - StartOffset;
-			}
-		}
+    public int Length {
+      get {
+        return EndOffset - StartOffset;
+      }
+    }
 
-		public bool IsValid {
-			get {
-				return StartOffset >= 0 && Length >= 0;
-			}
-		}
-	}
+    public bool IsValid {
+      get {
+        return StartOffset >= 0 && Length >= 0;
+      }
+    }
+  }
 }

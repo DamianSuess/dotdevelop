@@ -33,65 +33,65 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	public class CustomCommandCollection: List<CustomCommand>
-	{
-		public CustomCommandCollection Clone ()
-		{
-			CustomCommandCollection col = new CustomCommandCollection ();
-			col.CopyFrom (this);
-			return col;
-		}
-		
-		public void CopyFrom (CustomCommandCollection col)
-		{
-			Clear ();
-			foreach (CustomCommand cmd in col)
-				Add (cmd.Clone ());
-		}
-		
-		public Task<bool> ExecuteCommand (ProgressMonitor monitor, WorkspaceObject entry, CustomCommandType type, ConfigurationSelector configuration)
-		{
-			return ExecuteCommand (monitor, entry, type, null, configuration);
-		}
-		
-		public async Task<bool> ExecuteCommand (ProgressMonitor monitor, WorkspaceObject entry, CustomCommandType type, ExecutionContext context, ConfigurationSelector configuration)
-		{
-			foreach (CustomCommand cmd in this) {
-				if (cmd.Type == type) {
-					if (!await cmd.Execute (monitor, entry, context, configuration))
-						return false;
-				}
-			}
-			return true;
-		}
-		
-		public bool HasCommands (CustomCommandType type)
-		{
-			foreach (CustomCommand cmd in this)
-				if (cmd.Type == type)
-					return true;
-			return false;
-		}
-		
-		public bool CanExecute (WorkspaceObject entry, CustomCommandType type, ExecutionContext context, ConfigurationSelector configuration)
-		{
-			// Note: if this gets changed to return true if *any* of the commands can execute, then
-			// ExecuteCommand() needs to be fixed to only execute commands that can be executed.
-			bool hasCommandType = false;
-			bool canExecute = true;
-			
-			foreach (CustomCommand cmd in this) {
-				if (cmd.Type == type) {
-					hasCommandType = true;
-					
-					if (!cmd.CanExecute (entry, context, configuration)) {
-						canExecute = false;
-						break;
-					}
-				}
-			}
-			
-			return hasCommandType && canExecute;
-		}
-	}
+  public class CustomCommandCollection: List<CustomCommand>
+  {
+    public CustomCommandCollection Clone ()
+    {
+      CustomCommandCollection col = new CustomCommandCollection ();
+      col.CopyFrom (this);
+      return col;
+    }
+    
+    public void CopyFrom (CustomCommandCollection col)
+    {
+      Clear ();
+      foreach (CustomCommand cmd in col)
+        Add (cmd.Clone ());
+    }
+    
+    public Task<bool> ExecuteCommand (ProgressMonitor monitor, WorkspaceObject entry, CustomCommandType type, ConfigurationSelector configuration)
+    {
+      return ExecuteCommand (monitor, entry, type, null, configuration);
+    }
+    
+    public async Task<bool> ExecuteCommand (ProgressMonitor monitor, WorkspaceObject entry, CustomCommandType type, ExecutionContext context, ConfigurationSelector configuration)
+    {
+      foreach (CustomCommand cmd in this) {
+        if (cmd.Type == type) {
+          if (!await cmd.Execute (monitor, entry, context, configuration))
+            return false;
+        }
+      }
+      return true;
+    }
+    
+    public bool HasCommands (CustomCommandType type)
+    {
+      foreach (CustomCommand cmd in this)
+        if (cmd.Type == type)
+          return true;
+      return false;
+    }
+    
+    public bool CanExecute (WorkspaceObject entry, CustomCommandType type, ExecutionContext context, ConfigurationSelector configuration)
+    {
+      // Note: if this gets changed to return true if *any* of the commands can execute, then
+      // ExecuteCommand() needs to be fixed to only execute commands that can be executed.
+      bool hasCommandType = false;
+      bool canExecute = true;
+      
+      foreach (CustomCommand cmd in this) {
+        if (cmd.Type == type) {
+          hasCommandType = true;
+          
+          if (!cmd.CanExecute (entry, context, configuration)) {
+            canExecute = false;
+            break;
+          }
+        }
+      }
+      
+      return hasCommandType && canExecute;
+    }
+  }
 }

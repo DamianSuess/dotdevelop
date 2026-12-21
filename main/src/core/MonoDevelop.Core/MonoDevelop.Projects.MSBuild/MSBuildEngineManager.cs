@@ -27,50 +27,50 @@ using System;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	class MSBuildEngineManager: IDisposable
-	{
-		MSBuildEngine internalEngine;
-		MSBuildEngine msbuildEngine;
-		object localLock = new object ();
-		bool disposed;
+  class MSBuildEngineManager: IDisposable
+  {
+    MSBuildEngine internalEngine;
+    MSBuildEngine msbuildEngine;
+    object localLock = new object ();
+    bool disposed;
 
-		public MSBuildEngine GetEngine (bool supportsMSBuild)
-		{
-/*			if (supportsMSBuild) {
-				lock (localLock) {
-					if (disposed)
-						throw new ObjectDisposedException ("MSBuildEngineManager");
-					if (msbuildEngine == null) {
-						#if !WINDOWS
-						msbuildEngine = new MSBuildEngineV4 (this);
-						#else
-						msbuildEngine = new MSBuildEngineV12 (this);
-						#endif
-					}
-					return msbuildEngine;
-				}
-			}*/
-			lock (localLock) {
-				if (disposed)
-					throw new ObjectDisposedException ("MSBuildEngineManager");
-				if (internalEngine == null)
-					internalEngine = new DefaultMSBuildEngine (this);
-				return internalEngine;
-			}
-		}
+    public MSBuildEngine GetEngine (bool supportsMSBuild)
+    {
+/*      if (supportsMSBuild) {
+        lock (localLock) {
+          if (disposed)
+            throw new ObjectDisposedException ("MSBuildEngineManager");
+          if (msbuildEngine == null) {
+            #if !WINDOWS
+            msbuildEngine = new MSBuildEngineV4 (this);
+            #else
+            msbuildEngine = new MSBuildEngineV12 (this);
+            #endif
+          }
+          return msbuildEngine;
+        }
+      }*/
+      lock (localLock) {
+        if (disposed)
+          throw new ObjectDisposedException ("MSBuildEngineManager");
+        if (internalEngine == null)
+          internalEngine = new DefaultMSBuildEngine (this);
+        return internalEngine;
+      }
+    }
 
-		public void Dispose ()
-		{
-			lock (localLock) {
-				if (internalEngine != null)
-					internalEngine.Dispose ();
-				if (msbuildEngine != null)
-					msbuildEngine.Dispose ();
-				internalEngine = null;
-				msbuildEngine = null;
-				disposed = true;
-			}
-		}
-	}
+    public void Dispose ()
+    {
+      lock (localLock) {
+        if (internalEngine != null)
+          internalEngine.Dispose ();
+        if (msbuildEngine != null)
+          msbuildEngine.Dispose ();
+        internalEngine = null;
+        msbuildEngine = null;
+        disposed = true;
+      }
+    }
+  }
 }
 

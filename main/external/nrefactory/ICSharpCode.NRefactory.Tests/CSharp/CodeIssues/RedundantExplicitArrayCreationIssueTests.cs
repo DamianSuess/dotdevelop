@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantExplicitArrayCreationIssueTests: InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<RedundantExplicitArrayCreationIssue>(@"
+  [TestFixture]
+  public class RedundantExplicitArrayCreationIssueTests: InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<RedundantExplicitArrayCreationIssue>(@"
 class Test
 {
 	void Foo ()
@@ -53,12 +53,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<RedundantExplicitArrayCreationIssue>(@"
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<RedundantExplicitArrayCreationIssue>(@"
 class Test
 {
 	void Foo ()
@@ -67,13 +67,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase2()
-		{
+    [Test]
+    public void TestInvalidCase2()
+    {
 
-			TestWrongContext<RedundantExplicitArrayCreationIssue>(@"
+      TestWrongContext<RedundantExplicitArrayCreationIssue>(@"
 class Test
 {
 	void Foo ()
@@ -82,12 +82,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantExplicitArrayCreationIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantExplicitArrayCreationIssue>(@"
 class Test
 {
 	void Foo ()
@@ -97,7 +97,7 @@ class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

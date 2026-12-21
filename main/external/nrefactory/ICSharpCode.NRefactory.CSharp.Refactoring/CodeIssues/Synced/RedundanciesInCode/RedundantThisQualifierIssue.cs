@@ -38,167 +38,167 @@ using ICSharpCode.NRefactory.CSharp.Analysis;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Finds redundant this usages.
-	/// </summary>
-	[IssueDescription("Redundant 'this.' qualifier",
-	                  Description= "'this.' is redundant and can be removed safely.",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "RedundantThisQualifier")]
-	[SubIssueAttribute(RedundantThisQualifierIssue.InsideConstructors)]
-	[SubIssueAttribute(RedundantThisQualifierIssue.EverywhereElse)]
-	public class RedundantThisQualifierIssue : GatherVisitorCodeIssueProvider
-	{
-		public const string InsideConstructors = "Inside constructors";
-		public const string EverywhereElse = "Everywhere else";
+  /// <summary>
+  /// Finds redundant this usages.
+  /// </summary>
+  [IssueDescription("Redundant 'this.' qualifier",
+                    Description= "'this.' is redundant and can be removed safely.",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "RedundantThisQualifier")]
+  [SubIssueAttribute(RedundantThisQualifierIssue.InsideConstructors)]
+  [SubIssueAttribute(RedundantThisQualifierIssue.EverywhereElse)]
+  public class RedundantThisQualifierIssue : GatherVisitorCodeIssueProvider
+  {
+    public const string InsideConstructors = "Inside constructors";
+    public const string EverywhereElse = "Everywhere else";
 
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			var declarationSpaceVisitor = new LocalDeclarationSpaceVisitor();
-			context.RootNode.AcceptVisitor(declarationSpaceVisitor);
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      var declarationSpaceVisitor = new LocalDeclarationSpaceVisitor();
+      context.RootNode.AcceptVisitor(declarationSpaceVisitor);
 
-			return new GatherVisitor(declarationSpaceVisitor, context, this);
-		}
+      return new GatherVisitor(declarationSpaceVisitor, context, this);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantThisQualifierIssue>
-		{
-			bool InsideConstructors {
-				get {
-					return SubIssue == RedundantThisQualifierIssue.InsideConstructors;
-				}
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantThisQualifierIssue>
+    {
+      bool InsideConstructors {
+        get {
+          return SubIssue == RedundantThisQualifierIssue.InsideConstructors;
+        }
+      }
 
-			LocalDeclarationSpaceVisitor declarationsSpaceVisitor;
+      LocalDeclarationSpaceVisitor declarationsSpaceVisitor;
 
-			public GatherVisitor (LocalDeclarationSpaceVisitor visitor, BaseRefactoringContext ctx, RedundantThisQualifierIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
-			{
-				declarationsSpaceVisitor = visitor;
-			}
+      public GatherVisitor (LocalDeclarationSpaceVisitor visitor, BaseRefactoringContext ctx, RedundantThisQualifierIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
+      {
+        declarationsSpaceVisitor = visitor;
+      }
 
-			static IMember GetMember (ResolveResult result)
-			{
-				if (result is MemberResolveResult) {
-					return ((MemberResolveResult)result).Member;
-				}
-				if (result is MethodGroupResolveResult) {
-					return ((MethodGroupResolveResult)result).Methods.FirstOrDefault();
-				}
-				return null;
-			}
+      static IMember GetMember (ResolveResult result)
+      {
+        if (result is MemberResolveResult) {
+          return ((MemberResolveResult)result).Member;
+        }
+        if (result is MethodGroupResolveResult) {
+          return ((MethodGroupResolveResult)result).Methods.FirstOrDefault();
+        }
+        return null;
+      }
 
-			public override void VisitSyntaxTree(SyntaxTree syntaxTree)
-			{
-				base.VisitSyntaxTree(syntaxTree);
-				AnalyzeAllThisReferences();
-			}
+      public override void VisitSyntaxTree(SyntaxTree syntaxTree)
+      {
+        base.VisitSyntaxTree(syntaxTree);
+        AnalyzeAllThisReferences();
+      }
 
-			public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				if (InsideConstructors)
-					base.VisitConstructorDeclaration(constructorDeclaration);
-			}
+      public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
+      {
+        if (InsideConstructors)
+          base.VisitConstructorDeclaration(constructorDeclaration);
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				if (!InsideConstructors)
-					base.VisitMethodDeclaration(methodDeclaration);
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        if (!InsideConstructors)
+          base.VisitMethodDeclaration(methodDeclaration);
+      }
 
-			public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
-			{
-				if (!InsideConstructors)
-					base.VisitIndexerDeclaration(indexerDeclaration);
-			}
+      public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
+      {
+        if (!InsideConstructors)
+          base.VisitIndexerDeclaration(indexerDeclaration);
+      }
 
-			public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
-			{
-				if (!InsideConstructors)
-					base.VisitCustomEventDeclaration(eventDeclaration);
-			}
+      public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
+      {
+        if (!InsideConstructors)
+          base.VisitCustomEventDeclaration(eventDeclaration);
+      }
 
-			public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
-			{
-				if (!InsideConstructors)
-					base.VisitDestructorDeclaration(destructorDeclaration);
-			}
+      public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
+      {
+        if (!InsideConstructors)
+          base.VisitDestructorDeclaration(destructorDeclaration);
+      }
 
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-				if (!InsideConstructors)
-					base.VisitFieldDeclaration(fieldDeclaration);
-			}
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+        if (!InsideConstructors)
+          base.VisitFieldDeclaration(fieldDeclaration);
+      }
 
-			public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
-			{
-				if (!InsideConstructors)
-					base.VisitOperatorDeclaration(operatorDeclaration);
-			}
+      public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
+      {
+        if (!InsideConstructors)
+          base.VisitOperatorDeclaration(operatorDeclaration);
+      }
 
-			public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
-			{
-				if (!InsideConstructors)
-					base.VisitPropertyDeclaration(propertyDeclaration);
-			}
+      public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
+      {
+        if (!InsideConstructors)
+          base.VisitPropertyDeclaration(propertyDeclaration);
+      }
 
-			IList<ThisReferenceExpression> thisReferences = new List<ThisReferenceExpression> ();
+      IList<ThisReferenceExpression> thisReferences = new List<ThisReferenceExpression> ();
 
-			public override void VisitThisReferenceExpression(ThisReferenceExpression thisReferenceExpression)
-			{
-				base.VisitThisReferenceExpression(thisReferenceExpression);
-				if (!IsSuppressed(thisReferenceExpression.Location))
-					thisReferences.Add(thisReferenceExpression);
-			}
+      public override void VisitThisReferenceExpression(ThisReferenceExpression thisReferenceExpression)
+      {
+        base.VisitThisReferenceExpression(thisReferenceExpression);
+        if (!IsSuppressed(thisReferenceExpression.Location))
+          thisReferences.Add(thisReferenceExpression);
+      }
 
-			void AnalyzeAllThisReferences ()
-			{
-				foreach (var thisReference in thisReferences) {
-					AnalyzeThisReferenceExpression(thisReference);
-				}
-			}
+      void AnalyzeAllThisReferences ()
+      {
+        foreach (var thisReference in thisReferences) {
+          AnalyzeThisReferenceExpression(thisReference);
+        }
+      }
 
-			void AnalyzeThisReferenceExpression (ThisReferenceExpression thisReferenceExpression)
-			{
-				var memberReference = thisReferenceExpression.Parent as MemberReferenceExpression;
-				if (memberReference == null) {
-					return;
-				}
+      void AnalyzeThisReferenceExpression (ThisReferenceExpression thisReferenceExpression)
+      {
+        var memberReference = thisReferenceExpression.Parent as MemberReferenceExpression;
+        if (memberReference == null) {
+          return;
+        }
 
-				var state = ctx.GetResolverStateAfter(thisReferenceExpression);
-				var wholeResult = ctx.Resolve(memberReference);
-			
-				IMember member = GetMember(wholeResult);
-				if (member == null) { 
-					return;
-				}
+        var state = ctx.GetResolverStateAfter(thisReferenceExpression);
+        var wholeResult = ctx.Resolve(memberReference);
+      
+        IMember member = GetMember(wholeResult);
+        if (member == null) { 
+          return;
+        }
 
-				var localDeclarationSpace = declarationsSpaceVisitor.GetDeclarationSpace(thisReferenceExpression);
-				if (localDeclarationSpace == null || localDeclarationSpace.IsNameUsed(member.Name))
-					return;
+        var localDeclarationSpace = declarationsSpaceVisitor.GetDeclarationSpace(thisReferenceExpression);
+        if (localDeclarationSpace == null || localDeclarationSpace.IsNameUsed(member.Name))
+          return;
 
-				var result = state.LookupSimpleNameOrTypeName(memberReference.MemberName, EmptyList<IType>.Instance, NameLookupMode.Expression);
-				var parentResult = ctx.Resolve(memberReference.Parent) as CSharpInvocationResolveResult;
-				
-				bool isRedundant;
-				if (result is MemberResolveResult) {
-					isRedundant = ((MemberResolveResult)result).Member.Region.Equals(member.Region);
-				} else if (parentResult != null && parentResult.IsExtensionMethodInvocation) {
-					// 'this.' is required for extension method invocation
-					isRedundant = false;
-				} else if (result is MethodGroupResolveResult) {
-					isRedundant = ((MethodGroupResolveResult)result).Methods.Any(m => m.Region.Equals(member.Region));
-				} else {
-					return;
-				}
+        var result = state.LookupSimpleNameOrTypeName(memberReference.MemberName, EmptyList<IType>.Instance, NameLookupMode.Expression);
+        var parentResult = ctx.Resolve(memberReference.Parent) as CSharpInvocationResolveResult;
+        
+        bool isRedundant;
+        if (result is MemberResolveResult) {
+          isRedundant = ((MemberResolveResult)result).Member.Region.Equals(member.Region);
+        } else if (parentResult != null && parentResult.IsExtensionMethodInvocation) {
+          // 'this.' is required for extension method invocation
+          isRedundant = false;
+        } else if (result is MethodGroupResolveResult) {
+          isRedundant = ((MethodGroupResolveResult)result).Methods.Any(m => m.Region.Equals(member.Region));
+        } else {
+          return;
+        }
 
-				if (isRedundant) {
-					var issueDescription = ctx.TranslateString("'this.' is redundant and can be removed safely.");
-					var actionDescription = ctx.TranslateString("Remove 'this.'");
-					AddIssue(new CodeIssue(thisReferenceExpression.StartLocation, memberReference.MemberNameToken.StartLocation, issueDescription, actionDescription, script => {
-						script.Replace(memberReference, RefactoringAstHelper.RemoveTarget(memberReference));
-					}) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+        if (isRedundant) {
+          var issueDescription = ctx.TranslateString("'this.' is redundant and can be removed safely.");
+          var actionDescription = ctx.TranslateString("Remove 'this.'");
+          AddIssue(new CodeIssue(thisReferenceExpression.StartLocation, memberReference.MemberNameToken.StartLocation, issueDescription, actionDescription, script => {
+            script.Replace(memberReference, RefactoringAstHelper.RemoveTarget(memberReference));
+          }) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }

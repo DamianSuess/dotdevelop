@@ -30,45 +30,45 @@ using Mono.Debugging.Evaluation;
 
 namespace Mono.Debugging.Win32
 {
-	public class VariableReference: ValueReference
-	{
-		readonly CorValRef var;
-		readonly DC.ObjectValueFlags flags;
-		readonly string name;
+  public class VariableReference: ValueReference
+  {
+    readonly CorValRef var;
+    readonly DC.ObjectValueFlags flags;
+    readonly string name;
 
-		public VariableReference (EvaluationContext ctx, CorValRef var, string name, DC.ObjectValueFlags flags)
-			: base (ctx)
-		{
-			this.flags = flags;
-			this.var = var;
-			this.name = name;
-		}
-		
-		public override object Value {
-			get {
-				return var;
-			}
-			set {
-				var.SetValue (Context, (CorValRef) value);
-			}
-		}
-		
-		public override string Name {
-			get {
-				return name;
-			}
-		}
-		
-		public override object Type {
-			get {
-				return var.Val.ExactType;
-			}
-		}
-		
-		public override DC.ObjectValueFlags Flags {
-			get {
-				return flags;
-			}
-		}
-	}
+    public VariableReference (EvaluationContext ctx, CorValRef var, string name, DC.ObjectValueFlags flags)
+      : base (ctx)
+    {
+      this.flags = flags;
+      this.var = var;
+      this.name = name;
+    }
+    
+    public override object Value {
+      get {
+        return var;
+      }
+      set {
+        var.SetValue (Context, (CorValRef) value);
+      }
+    }
+    
+    public override string Name {
+      get {
+        return name;
+      }
+    }
+    
+    public override object Type {
+      get {
+        return var.Val.ExactType;
+      }
+    }
+    
+    public override DC.ObjectValueFlags Flags {
+      get {
+        return flags;
+      }
+    }
+  }
 }

@@ -28,18 +28,18 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	class PackagingProjectFlavor : DotNetProjectExtension
-	{
-		protected override ProjectFeatures OnGetSupportedFeatures ()
-		{
-			return ProjectFeatures.Build | ProjectFeatures.Configurations;
-		}
+  class PackagingProjectFlavor : DotNetProjectExtension
+  {
+    protected override ProjectFeatures OnGetSupportedFeatures ()
+    {
+      return ProjectFeatures.Build | ProjectFeatures.Configurations;
+    }
 
-		protected override bool OnGetCanReferenceProject (DotNetProject targetProject, out string reason)
-		{
-			reason = null;
-			return true;
-		}
-	}
+    protected override bool OnGetCanReferenceProject (DotNetProject targetProject, out string reason)
+    {
+      reason = null;
+      return true;
+    }
+  }
 }
 

@@ -36,165 +36,165 @@ using TreeModel = Gtk.ITreeModel;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public class PadTreeView : MonoDevelop.Components.ContextMenuTreeView
-	{
-		PadFontChanger changer;
-		CellRendererText textRenderer = new CellRendererText ();
-		readonly List<CellRendererText> renderers = new List<CellRendererText> ();
+  public class PadTreeView : MonoDevelop.Components.ContextMenuTreeView
+  {
+    PadFontChanger changer;
+    CellRendererText textRenderer = new CellRendererText ();
+    readonly List<CellRendererText> renderers = new List<CellRendererText> ();
 
-		static void ResetSearchColumn (object sender, EventArgs args)
-		{
-			// The Gtk documentation is incorrect for SearchColumn.
-			// SearchColumn does not get reset to -1 when the model changes,
-			// it gets reset to the first string column which then reenables the ctrl+f search feature
-			//
-			// This is probably not the behaviour expected so we work around it here.
+    static void ResetSearchColumn (object sender, EventArgs args)
+    {
+      // The Gtk documentation is incorrect for SearchColumn.
+      // SearchColumn does not get reset to -1 when the model changes,
+      // it gets reset to the first string column which then reenables the ctrl+f search feature
+      //
+      // This is probably not the behaviour expected so we work around it here.
 
-			var tree = sender as TreeView;
-			tree.SearchColumn = -1;
-		}
+      var tree = sender as TreeView;
+      tree.SearchColumn = -1;
+    }
 
-		public PadTreeView ()
-		{
-			Init ();
-		}
+    public PadTreeView ()
+    {
+      Init ();
+    }
 
-		public PadTreeView (ITreeModel model) : base (model)
-		{
-			Init ();
-		}
+    public PadTreeView (ITreeModel model) : base (model)
+    {
+      Init ();
+    }
 
-		void Init ()
-		{
-			changer = new PadFontChanger (this,
-				delegate (Pango.FontDescription desc) {
-					textRenderer.FontDesc = desc;
-					foreach (var renderer in renderers)
-						renderer.FontDesc = desc;
-				}, ColumnsAutosize);
-			MonoDevelop.Components.GtkUtil.EnableAutoTooltips (this);
+    void Init ()
+    {
+      changer = new PadFontChanger (this,
+        delegate (Pango.FontDescription desc) {
+          textRenderer.FontDesc = desc;
+          foreach (var renderer in renderers)
+            renderer.FontDesc = desc;
+        }, ColumnsAutosize);
+      MonoDevelop.Components.GtkUtil.EnableAutoTooltips (this);
 
-			EnableSearch = false;
-			SearchColumn = -1;
+      EnableSearch = false;
+      SearchColumn = -1;
 
-			AddNotification ("model", ResetSearchColumn);
-		}
+      AddNotification ("model", ResetSearchColumn);
+    }
 
-		public CellRendererText TextRenderer {
-			get { return textRenderer; }
-		}
+    public CellRendererText TextRenderer {
+      get { return textRenderer; }
+    }
 
-		protected override void OnDestroyed ()
-		{
-			if (changer != null) {
-				changer.Dispose ();
-				changer = null;
-			}
-			renderers.Clear ();
-			base.OnDestroyed ();
-		}
+    protected override void OnDestroyed ()
+    {
+      if (changer != null) {
+        changer.Dispose ();
+        changer = null;
+      }
+      renderers.Clear ();
+      base.OnDestroyed ();
+    }
 
-		// Workaround for Bug 1698 - Error list scroll position doesn't reset when list changes, hides items
-		// If the store of a pad treeview is modified while the pad is unrealized (autohidden), the treeview
-		// doesn't update its internal vertical offset. This can lead to items becoming offset outside the
-		// visible area and therefore becoming unreachable. The only way to force the treeview to recalculate
-		// this offset is by setting the Vadjustment.Value, but it ignores values the same as the current value.
-		// Therefore we simply set it to something slightly different then back again.
+    // Workaround for Bug 1698 - Error list scroll position doesn't reset when list changes, hides items
+    // If the store of a pad treeview is modified while the pad is unrealized (autohidden), the treeview
+    // doesn't update its internal vertical offset. This can lead to items becoming offset outside the
+    // visible area and therefore becoming unreachable. The only way to force the treeview to recalculate
+    // this offset is by setting the Vadjustment.Value, but it ignores values the same as the current value.
+    // Therefore we simply set it to something slightly different then back again.
 
-		bool forceInternalOffsetUpdate;
+    bool forceInternalOffsetUpdate;
 
-		protected override void OnUnrealized ()
-		{
-			base.OnUnrealized ();
-			forceInternalOffsetUpdate = true;
-		}
+    protected override void OnUnrealized ()
+    {
+      base.OnUnrealized ();
+      forceInternalOffsetUpdate = true;
+    }
 
-		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			if (forceInternalOffsetUpdate && IsRealized) {
-				forceInternalOffsetUpdate = false;
-				var v = Vadjustment.Value;
-				int delta = v > 2? 0 : 1;
-				Vadjustment.Value = v + delta;
-				Vadjustment.Value = v;
-			}
-		}
+    protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      if (forceInternalOffsetUpdate && IsRealized) {
+        forceInternalOffsetUpdate = false;
+        var v = Vadjustment.Value;
+        int delta = v > 2? 0 : 1;
+        Vadjustment.Value = v + delta;
+        Vadjustment.Value = v;
+      }
+    }
 
-		internal void RegisterRenderForFontChanges (CellRendererText renderer)
-		{
-			renderer.FontDesc = IdeApp.Preferences.CustomPadFont;
-			renderers.Add (renderer);
-		}
+    internal void RegisterRenderForFontChanges (CellRendererText renderer)
+    {
+      renderer.FontDesc = IdeApp.Preferences.CustomPadFont;
+      renderers.Add (renderer);
+    }
 
-		// Util helper to check for column visibility
-		public bool IsAColumnVisible ()
-		{
-			foreach (var c in Columns) {
-				if (c.Visible) {
-					return true;
-				}
-			}
-			return false;
-		}
-	}
+    // Util helper to check for column visibility
+    public bool IsAColumnVisible ()
+    {
+      foreach (var c in Columns) {
+        if (c.Visible) {
+          return true;
+        }
+      }
+      return false;
+    }
+  }
 
-	// A ContextMenu to hide and show columns.
-	public class ColumnSelectorMenu : ContextMenu
-	{
-		class ColumnSelectorMenuItem : CheckBoxContextMenuItem
-		{
-			TreeViewColumn column;
+  // A ContextMenu to hide and show columns.
+  public class ColumnSelectorMenu : ContextMenu
+  {
+    class ColumnSelectorMenuItem : CheckBoxContextMenuItem
+    {
+      TreeViewColumn column;
 
-			public ColumnSelectorMenuItem (TreeViewColumn column, string label) : base (label)
-			{
-				this.column = column;
+      public ColumnSelectorMenuItem (TreeViewColumn column, string label) : base (label)
+      {
+        this.column = column;
 
-				Checked = column.Visible;
-			}
+        Checked = column.Visible;
+      }
 
-			protected override void DoClick ()
-			{
-				base.DoClick ();
-				column.Visible = Checked;
-				ColumnVisibilityChanged?.Invoke (this, EventArgs.Empty);
-			}
+      protected override void DoClick ()
+      {
+        base.DoClick ();
+        column.Visible = Checked;
+        ColumnVisibilityChanged?.Invoke (this, EventArgs.Empty);
+      }
 
-			public event EventHandler ColumnVisibilityChanged;
-		}
+      public event EventHandler ColumnVisibilityChanged;
+    }
 
-		string id;
+    string id;
 
-		public ColumnSelectorMenu (TreeView treeview, string restoreID, params string[] columnNames)
-		{
-			id = restoreID;
+    public ColumnSelectorMenu (TreeView treeview, string restoreID, params string[] columnNames)
+    {
+      id = restoreID;
 
-			int i = 0;
-			foreach (var column in treeview.Columns) {
-				var name = i < columnNames.Length ? columnNames[i] : null;
+      int i = 0;
+      foreach (var column in treeview.Columns) {
+        var name = i < columnNames.Length ? columnNames[i] : null;
 
-				var item = new ColumnSelectorMenuItem (column, string.IsNullOrEmpty(name) ? column.Title : name);
-				item.ColumnVisibilityChanged += OnColumnVisibilityChanged;
+        var item = new ColumnSelectorMenuItem (column, string.IsNullOrEmpty(name) ? column.Title : name);
+        item.ColumnVisibilityChanged += OnColumnVisibilityChanged;
 
-				Add (item);
+        Add (item);
 
-				i++;
-			}
-		}
+        i++;
+      }
+    }
 
-		void OnColumnVisibilityChanged (object sender, EventArgs args)
-		{
-			StringBuilder builder = new StringBuilder ();
-			foreach (var c in Items) {
-				var item = c as CheckBoxContextMenuItem;
-				if (item == null) {
-					continue;
-				}
-				builder.AppendFormat ("{0};", item.Checked);
-			}
-			builder.Remove (builder.Length - 1, 1);
+    void OnColumnVisibilityChanged (object sender, EventArgs args)
+    {
+      StringBuilder builder = new StringBuilder ();
+      foreach (var c in Items) {
+        var item = c as CheckBoxContextMenuItem;
+        if (item == null) {
+          continue;
+        }
+        builder.AppendFormat ("{0};", item.Checked);
+      }
+      builder.Remove (builder.Length - 1, 1);
 
-			PropertyService.Set (id, builder.ToString ());
-		}
-	}
+      PropertyService.Set (id, builder.ToString ());
+    }
+  }
 }

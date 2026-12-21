@@ -30,23 +30,23 @@ using Xwt.Drawing;
 
 namespace Xwt.GtkBackend
 {
-	public class ImageViewBackend: WidgetBackend, IImageViewBackend
-	{
-		public override void Initialize ()
-		{
-			Widget = new ImageBox (ApplicationContext);
-			Widget.Show ();
-		}
-		
-		protected new ImageBox Widget {
-			get { return (ImageBox)base.Widget; }
-			set { base.Widget = value; }
-		}
-		
-		public void SetImage (ImageDescription image)
-		{
-			Widget.Image = image;
-		}
-	}
+  public class ImageViewBackend: WidgetBackend, IImageViewBackend
+  {
+    public override void Initialize ()
+    {
+      Widget = new ImageBox (ApplicationContext);
+      Widget.Show ();
+    }
+    
+    protected new ImageBox Widget {
+      get { return (ImageBox)base.Widget; }
+      set { base.Widget = value; }
+    }
+    
+    public void SetImage (ImageDescription image)
+    {
+      Widget.Image = image;
+    }
+  }
 }
 

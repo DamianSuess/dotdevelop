@@ -28,10 +28,10 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertInitializerToExplicitIntializationsTests : ContextActionTestBase
-	{
-		string baseText = @"
+  [TestFixture]
+  public class ConvertInitializerToExplicitIntializationsTests : ContextActionTestBase
+  {
+    string baseText = @"
 class TestClass
 {
 	public string Property { get; set; }
@@ -41,11 +41,11 @@ class TestClass
 	void F ()
 	{
 		";
-		
-		[Test]
-		public void SingleLevelObjectIntializer ()
-		{
-			Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
+    
+    [Test]
+    public void SingleLevelObjectIntializer ()
+    {
+      Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
 		var variable = new Test$Class () {
 			Property = ""Value""
 		};
@@ -56,12 +56,12 @@ class TestClass
 		var variable = testClass;
 	}
 }");
-		}
-		
-		[Test]
-		public void ObjectCreateExpressionWithoutObjectInitializer ()
-		{
-			Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
+    }
+    
+    [Test]
+    public void ObjectCreateExpressionWithoutObjectInitializer ()
+    {
+      Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
 		var variable $= new System.Collection.Generic.List<TestClass> () {
 			new TestClass () {
 				Property = ""One"",
@@ -78,12 +78,12 @@ class TestClass
 		var variable = list;
 	}
 }");
-		}
-		
-		[Test]
-		public void SingleLevelObjectIntializerToExistingVariable ()
-		{
-			Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
+    }
+    
+    [Test]
+    public void SingleLevelObjectIntializerToExistingVariable ()
+    {
+      Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
 		var variable = new TestClass ();
 		variable = new Test$Class () {
 			Property = ""Value""
@@ -96,12 +96,12 @@ class TestClass
 		variable = testClass;
 	}
 }");
-		}
-		
-		[Test]
-		public void SingleLevelCollectionIntializer ()
-		{
-			Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
+    }
+    
+    [Test]
+    public void SingleLevelCollectionIntializer ()
+    {
+      Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
 		var variable $= new System.Collection.Generic.Dictionary<string, TestClass> () {
 			{""Key1"", new TestClass { Property = ""Value1"", Nested = { Property = ""Value1b"" }}}
 		};
@@ -115,12 +115,12 @@ class TestClass
 		var variable = dictionary;
 	}
 }");
-		}
-		
-		[Test]
-		public void CollectionOfIntializers ()
-		{
-			Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
+    }
+    
+    [Test]
+    public void CollectionOfIntializers ()
+    {
+      Test<ConvertInitializerToExplicitInitializationsAction>(baseText + @"
 		var variable $= new System.Collection.Generic.Dictionary<string, TestClass> () {
 			{""Key1"", new TestClass { Property = ""Value1"", Nested = { Property = ""Value1b"" }}}
 		};
@@ -134,8 +134,8 @@ class TestClass
 		var variable = dictionary;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

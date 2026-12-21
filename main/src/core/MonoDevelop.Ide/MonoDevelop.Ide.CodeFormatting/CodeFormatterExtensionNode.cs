@@ -26,16 +26,16 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.CodeFormatting
 {
-	[Obsolete]
-	class CodeFormatterExtensionNode : TypeExtensionNode
-	{
-		[NodeAttribute ("mimeType", true, "The mimetype that this formatter can handle.")]
-		public string MimeType { get; private set; }
-		
-		public AbstractCodeFormatter GetFormatter ()
-		{
-			return (AbstractCodeFormatter) GetInstance ();
-		}
-	}
+  [Obsolete]
+  class CodeFormatterExtensionNode : TypeExtensionNode
+  {
+    [NodeAttribute ("mimeType", true, "The mimetype that this formatter can handle.")]
+    public string MimeType { get; private set; }
+    
+    public AbstractCodeFormatter GetFormatter ()
+    {
+      return (AbstractCodeFormatter) GetInstance ();
+    }
+  }
 }
 

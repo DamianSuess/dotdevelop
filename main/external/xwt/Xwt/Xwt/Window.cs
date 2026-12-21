@@ -30,250 +30,250 @@ using Xwt.Drawing;
 
 namespace Xwt
 {
-	[BackendType (typeof(IWindowBackend))]
-	public class Window: WindowFrame
-	{
-		Widget child;
-		WidgetSpacing padding;
-		Menu mainMenu;
-		bool shown;
+  [BackendType (typeof(IWindowBackend))]
+  public class Window: WindowFrame
+  {
+    Widget child;
+    WidgetSpacing padding;
+    Menu mainMenu;
+    bool shown;
 
-		protected new class WindowBackendHost: WindowFrame.WindowBackendHost
-		{
-		}
-		
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WindowBackendHost ();
-		}
+    protected new class WindowBackendHost: WindowFrame.WindowBackendHost
+    {
+    }
+    
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WindowBackendHost ();
+    }
 
-		public Window () : this (12)
-		{
-		}
-		
-		internal Window (WidgetSpacing initialPadding)
-		{
-			if (!initialPadding.IsZero)
-				Padding = initialPadding;
-		}
-		
-		IWindowBackend Backend {
-			get { return (IWindowBackend) BackendHost.Backend; } 
-		}
+    public Window () : this (12)
+    {
+    }
+    
+    internal Window (WidgetSpacing initialPadding)
+    {
+      if (!initialPadding.IsZero)
+        Padding = initialPadding;
+    }
+    
+    IWindowBackend Backend {
+      get { return (IWindowBackend) BackendHost.Backend; } 
+    }
 
-		public WindowLocation InitialLocation {
-			get { return initialLocation; }
-			set { initialLocation = value; }
-		}
+    public WindowLocation InitialLocation {
+      get { return initialLocation; }
+      set { initialLocation = value; }
+    }
 
-		public Color BackgroundColor {
-			get { return Backend.BackgroundColor; }
-			set { Backend.BackgroundColor = value; }
-		}
+    public Color BackgroundColor {
+      get { return Backend.BackgroundColor; }
+      set { Backend.BackgroundColor = value; }
+    }
 
-		public WidgetSpacing Padding {
-			get { return padding; }
-			set {
-				padding = value;
-				UpdatePadding ();
-			}
-		}
+    public WidgetSpacing Padding {
+      get { return padding; }
+      set {
+        padding = value;
+        UpdatePadding ();
+      }
+    }
 
-		public double PaddingLeft {
-			get { return padding.Left; }
-			set {
-				padding.Left = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingLeft {
+      get { return padding.Left; }
+      set {
+        padding.Left = value;
+        UpdatePadding (); 
+      }
+    }
 
-		public double PaddingRight {
-			get { return padding.Right; }
-			set {
-				padding.Right = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingRight {
+      get { return padding.Right; }
+      set {
+        padding.Right = value;
+        UpdatePadding (); 
+      }
+    }
 
-		public double PaddingTop {
-			get { return padding.Top; }
-			set {
-				padding.Top = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingTop {
+      get { return padding.Top; }
+      set {
+        padding.Top = value;
+        UpdatePadding (); 
+      }
+    }
 
-		public double PaddingBottom {
-			get { return padding.Bottom; }
-			set {
-				padding.Bottom = value;
-				UpdatePadding (); 
-			}
-		}
+    public double PaddingBottom {
+      get { return padding.Bottom; }
+      set {
+        padding.Bottom = value;
+        UpdatePadding (); 
+      }
+    }
 
-		void UpdatePadding ()
-		{
-			Backend.SetPadding (padding.Left, padding.Top, padding.Right, padding.Bottom);
-		}
+    void UpdatePadding ()
+    {
+      Backend.SetPadding (padding.Left, padding.Top, padding.Right, padding.Bottom);
+    }
 
-		public Menu MainMenu {
-			get {
-				return mainMenu;
-			}
-			set {
-				mainMenu = value;
-				Backend.SetMainMenu ((IMenuBackend)BackendHost.ToolkitEngine.GetSafeBackend (mainMenu));
-			}
-		}
-		
-		public Widget Content {
-			get {
-				return child;
-			}
-			set {
-				if (child != null)
-					child.SetParentWindow (null);
-				this.child = value;
-				child.SetParentWindow (this);
-				Backend.SetChild ((IWidgetBackend)BackendHost.ToolkitEngine.GetSafeBackend (child));
-				if (!BackendHost.EngineBackend.HandlesSizeNegotiation)
-					Widget.QueueWindowSizeNegotiation (this);
-			}
-		}
+    public Menu MainMenu {
+      get {
+        return mainMenu;
+      }
+      set {
+        mainMenu = value;
+        Backend.SetMainMenu ((IMenuBackend)BackendHost.ToolkitEngine.GetSafeBackend (mainMenu));
+      }
+    }
+    
+    public Widget Content {
+      get {
+        return child;
+      }
+      set {
+        if (child != null)
+          child.SetParentWindow (null);
+        this.child = value;
+        child.SetParentWindow (this);
+        Backend.SetChild ((IWidgetBackend)BackendHost.ToolkitEngine.GetSafeBackend (child));
+        if (!BackendHost.EngineBackend.HandlesSizeNegotiation)
+          Widget.QueueWindowSizeNegotiation (this);
+      }
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing && Content != null)
-				Content.Dispose ();
-			base.Dispose (disposing);
-		}
-		
-		protected override void OnReallocate ()
-		{
-			if (child != null && !BackendHost.EngineBackend.HandlesSizeNegotiation) {
-				child.Surface.Reallocate ();
-			}
-		}
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing && Content != null)
+        Content.Dispose ();
+      base.Dispose (disposing);
+    }
+    
+    protected override void OnReallocate ()
+    {
+      if (child != null && !BackendHost.EngineBackend.HandlesSizeNegotiation) {
+        child.Surface.Reallocate ();
+      }
+    }
 
-		bool widthSet;
-		bool heightSet;
-		bool locationSet;
-		Rectangle initialBounds;
-		WindowLocation initialLocation = WindowLocation.CenterParent;
+    bool widthSet;
+    bool heightSet;
+    bool locationSet;
+    Rectangle initialBounds;
+    WindowLocation initialLocation = WindowLocation.CenterParent;
 
-		internal override void SetBackendSize (double width, double height)
-		{
-			if (shown)
-				base.SetBackendSize (width, height);
-			else {
-				if (width != -1) {
-					initialBounds.Width = width;
-					widthSet = true;
-				}
-				if (height != -1) {
-					heightSet = true;
-					initialBounds.Height = height;
-				}
-			}
-		}
+    internal override void SetBackendSize (double width, double height)
+    {
+      if (shown)
+        base.SetBackendSize (width, height);
+      else {
+        if (width != -1) {
+          initialBounds.Width = width;
+          widthSet = true;
+        }
+        if (height != -1) {
+          heightSet = true;
+          initialBounds.Height = height;
+        }
+      }
+    }
 
-		internal override void SetBackendLocation (double x, double y)
-		{
-			if (shown || BackendHost.EngineBackend.HandlesSizeNegotiation)
-				base.SetBackendLocation (x, y);
-			if (!shown) {
-				locationSet = true;
-				initialBounds.Location = new Point (x, y);
-			}
-		}
+    internal override void SetBackendLocation (double x, double y)
+    {
+      if (shown || BackendHost.EngineBackend.HandlesSizeNegotiation)
+        base.SetBackendLocation (x, y);
+      if (!shown) {
+        locationSet = true;
+        initialBounds.Location = new Point (x, y);
+      }
+    }
 
-		internal override Rectangle BackendBounds
-		{
-			get
-			{
-				return shown || BackendHost.EngineBackend.HandlesSizeNegotiation ? base.BackendBounds : initialBounds;
-			}
-			set
-			{
-				if (shown || BackendHost.EngineBackend.HandlesSizeNegotiation)
-					base.BackendBounds = value;
-				if (!shown) {
-					widthSet = heightSet = locationSet = true;
-					initialBounds = value;
-				}
-			}
-		}
+    internal override Rectangle BackendBounds
+    {
+      get
+      {
+        return shown || BackendHost.EngineBackend.HandlesSizeNegotiation ? base.BackendBounds : initialBounds;
+      }
+      set
+      {
+        if (shown || BackendHost.EngineBackend.HandlesSizeNegotiation)
+          base.BackendBounds = value;
+        if (!shown) {
+          widthSet = heightSet = locationSet = true;
+          initialBounds = value;
+        }
+      }
+    }
 
-		internal void OnChildPlacementChanged (Widget child)
-		{
-			Backend.UpdateChildPlacement (child.GetBackend ());
-			if (!BackendHost.EngineBackend.HandlesSizeNegotiation)
-				Widget.QueueWindowSizeNegotiation (this);
-		}
+    internal void OnChildPlacementChanged (Widget child)
+    {
+      Backend.UpdateChildPlacement (child.GetBackend ());
+      if (!BackendHost.EngineBackend.HandlesSizeNegotiation)
+        Widget.QueueWindowSizeNegotiation (this);
+    }
 
-		internal override void AdjustSize ()
-		{
-			Size mMinSize, mDecorationsSize;
-			Backend.GetMetrics (out mMinSize, out mDecorationsSize);
+    internal override void AdjustSize ()
+    {
+      Size mMinSize, mDecorationsSize;
+      Backend.GetMetrics (out mMinSize, out mDecorationsSize);
 
-			var size = shown ? Size : initialBounds.Size;
+      var size = shown ? Size : initialBounds.Size;
 
-			var wc = (shown || widthSet) ? SizeConstraint.WithSize (Math.Max (size.Width - padding.HorizontalSpacing - mDecorationsSize.Width, mMinSize.Width)) : SizeConstraint.Unconstrained;
-			var hc = (shown || heightSet) ? SizeConstraint.WithSize (Math.Max (size.Height - padding.VerticalSpacing - mDecorationsSize.Height, mMinSize.Height)) : SizeConstraint.Unconstrained;
+      var wc = (shown || widthSet) ? SizeConstraint.WithSize (Math.Max (size.Width - padding.HorizontalSpacing - mDecorationsSize.Width, mMinSize.Width)) : SizeConstraint.Unconstrained;
+      var hc = (shown || heightSet) ? SizeConstraint.WithSize (Math.Max (size.Height - padding.VerticalSpacing - mDecorationsSize.Height, mMinSize.Height)) : SizeConstraint.Unconstrained;
 
-			var ws = mDecorationsSize;
-			if (child != null) {
-				IWidgetSurface s = child.Surface;
-				ws += s.GetPreferredSize (wc, hc, true);
-			}
-			ws.Width += padding.HorizontalSpacing;
-			ws.Height += padding.VerticalSpacing;
+      var ws = mDecorationsSize;
+      if (child != null) {
+        IWidgetSurface s = child.Surface;
+        ws += s.GetPreferredSize (wc, hc, true);
+      }
+      ws.Width += padding.HorizontalSpacing;
+      ws.Height += padding.VerticalSpacing;
 
-			if (!shown) {
-				if (!widthSet)
-					size.Width = ws.Width;
-				if (!heightSet)
-					size.Height = ws.Height;
-			}
+      if (!shown) {
+        if (!widthSet)
+          size.Width = ws.Width;
+        if (!heightSet)
+          size.Height = ws.Height;
+      }
 
-			if (ws.Width < mMinSize.Width)
-				ws.Width = mMinSize.Width;
-			if (ws.Height < mMinSize.Height)
-				ws.Height = mMinSize.Height;
+      if (ws.Width < mMinSize.Width)
+        ws.Width = mMinSize.Width;
+      if (ws.Height < mMinSize.Height)
+        ws.Height = mMinSize.Height;
 
-			if (ws.Width > size.Width)
-				size.Width = ws.Width;
-			if (ws.Height > size.Height)
-				size.Height = ws.Height;
+      if (ws.Width > size.Width)
+        size.Width = ws.Width;
+      if (ws.Height > size.Height)
+        size.Height = ws.Height;
 
-			if (!shown) {
-				shown = true;
+      if (!shown) {
+        shown = true;
 
-				if (!locationSet && initialLocation != WindowLocation.Manual) {
-					Point center;
-					if (initialLocation == WindowLocation.CenterScreen || TransientFor == null)
-						center = Desktop.PrimaryScreen.VisibleBounds.Center;
-					else
-						center = TransientFor.ScreenBounds.Center;
-					initialBounds.X = Math.Round (center.X - size.Width / 2);
-					initialBounds.Y = Math.Round (center.Y - size.Height / 2);
-					locationSet = true;
-				}
-	
-				if (size != Size) {
-					if (locationSet)
-						Backend.Bounds = new Rectangle (initialBounds.X, initialBounds.Y, size.Width, size.Height);
-					else
-						Backend.SetSize (size.Width, size.Height);
-				} else if (locationSet && !shown)
-					Backend.Move (initialBounds.X, initialBounds.Y);
-	
-			} else {
-				if (size != Size)
-					Backend.SetSize (size.Width, size.Height);
-			}
-			Backend.SetMinSize (new Size (ws.Width, ws.Height));
-		}
-	}
+        if (!locationSet && initialLocation != WindowLocation.Manual) {
+          Point center;
+          if (initialLocation == WindowLocation.CenterScreen || TransientFor == null)
+            center = Desktop.PrimaryScreen.VisibleBounds.Center;
+          else
+            center = TransientFor.ScreenBounds.Center;
+          initialBounds.X = Math.Round (center.X - size.Width / 2);
+          initialBounds.Y = Math.Round (center.Y - size.Height / 2);
+          locationSet = true;
+        }
+  
+        if (size != Size) {
+          if (locationSet)
+            Backend.Bounds = new Rectangle (initialBounds.X, initialBounds.Y, size.Width, size.Height);
+          else
+            Backend.SetSize (size.Width, size.Height);
+        } else if (locationSet && !shown)
+          Backend.Move (initialBounds.X, initialBounds.Y);
+  
+      } else {
+        if (size != Size)
+          Backend.SetSize (size.Width, size.Height);
+      }
+      Backend.SetMinSize (new Size (ws.Width, ws.Height));
+    }
+  }
 }
 

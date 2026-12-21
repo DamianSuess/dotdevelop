@@ -21,23 +21,23 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class WhileStatementTests
-	{
-		[Test]
-		public void WhileStatementTest()
-		{
-			WhileStatement loopStmt = ParseUtilCSharp.ParseStatement<WhileStatement>("while (true) { }");
-			Assert.IsTrue(loopStmt.Condition is PrimitiveExpression);
-			Assert.IsTrue(loopStmt.EmbeddedStatement is BlockStatement);
-		}
-		
-		[Test]
-		public void DoWhileStatementTest()
-		{
-			DoWhileStatement loopStmt = ParseUtilCSharp.ParseStatement<DoWhileStatement>("do { } while (true);");
-			Assert.IsTrue(loopStmt.Condition is PrimitiveExpression);
-			Assert.IsTrue(loopStmt.EmbeddedStatement is BlockStatement);
-		}
-	}
+  [TestFixture]
+  public class WhileStatementTests
+  {
+    [Test]
+    public void WhileStatementTest()
+    {
+      WhileStatement loopStmt = ParseUtilCSharp.ParseStatement<WhileStatement>("while (true) { }");
+      Assert.IsTrue(loopStmt.Condition is PrimitiveExpression);
+      Assert.IsTrue(loopStmt.EmbeddedStatement is BlockStatement);
+    }
+    
+    [Test]
+    public void DoWhileStatementTest()
+    {
+      DoWhileStatement loopStmt = ParseUtilCSharp.ParseStatement<DoWhileStatement>("do { } while (true);");
+      Assert.IsTrue(loopStmt.Condition is PrimitiveExpression);
+      Assert.IsTrue(loopStmt.EmbeddedStatement is BlockStatement);
+    }
+  }
 }

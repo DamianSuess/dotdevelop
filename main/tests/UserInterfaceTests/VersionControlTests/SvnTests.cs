@@ -28,16 +28,16 @@ using NUnit.Framework;
 
 namespace UserInterfaceTests
 {
-	[TestFixture]
-	[Category ("Svn")]
-	public class SvnTests : VCSBase
-	{
-		[Test]
-		public void TestSvnClone ()
-		{
-			TestClone ("https://github.com/mono/heap-shot", cvsType: VersionControlType.Subversion, cloneTimeoutSecs: 360);
-			Ide.WaitForSolutionCheckedOut ();
-		}
-	}
+  [TestFixture]
+  [Category ("Svn")]
+  public class SvnTests : VCSBase
+  {
+    [Test]
+    public void TestSvnClone ()
+    {
+      TestClone ("https://github.com/mono/heap-shot", cvsType: VersionControlType.Subversion, cloneTimeoutSecs: 360);
+      Ide.WaitForSolutionCheckedOut ();
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // Test.Rules.Design.EnumeratorsShouldBeStronglyTypedTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -39,91 +39,91 @@ using Test.Rules.Definitions;
 namespace Test.Rules.Design {
 
 
-	[TestFixture]
-	public class EnumeratorsShouldBeStronglyTypedTest : TypeRuleTestFixture<EnumeratorsShouldBeStronglyTypedRule> {
+  [TestFixture]
+  public class EnumeratorsShouldBeStronglyTypedTest : TypeRuleTestFixture<EnumeratorsShouldBeStronglyTypedRule> {
 
 
-		class Case1 : IEnumerator {
-			object IEnumerator.Current
-			{
-				get { return null; }
-			}
+    class Case1 : IEnumerator {
+      object IEnumerator.Current
+      {
+        get { return null; }
+      }
 
-			public bool MoveNext ()
-			{
-				return true;
-			}
+      public bool MoveNext ()
+      {
+        return true;
+      }
 
-			public void Reset ()
-			{
-			}
-		}
+      public void Reset ()
+      {
+      }
+    }
 
-		class Case2 : Case1 {
-		}
+    class Case2 : Case1 {
+    }
 
-		class Case3 : Case2 {
-			public int Current
-			{
-				get { return 0; }
-			}
-		}
+    class Case3 : Case2 {
+      public int Current
+      {
+        get { return 0; }
+      }
+    }
 
-		class Case4 : Case3 {
-		}
+    class Case4 : Case3 {
+    }
 
-		class Case5 : IEnumerator {
-			object IEnumerator.Current
-			{
-				get { return null; }
-			}
+    class Case5 : IEnumerator {
+      object IEnumerator.Current
+      {
+        get { return null; }
+      }
 
-			bool IEnumerator.MoveNext ()
-			{
-				return true;
-			}
+      bool IEnumerator.MoveNext ()
+      {
+        return true;
+      }
 
-			void IEnumerator.Reset ()
-			{
-			}
+      void IEnumerator.Reset ()
+      {
+      }
 
-			int Current
-			{
-				get { return 0; }
-			}
-		}
+      int Current
+      {
+        get { return 0; }
+      }
+    }
 
-		class DerivedFromCollectionBase : CollectionBase {
-		}
+    class DerivedFromCollectionBase : CollectionBase {
+    }
 
-		class DerivedFromDictionaryBase : DictionaryBase {
-		}
+    class DerivedFromDictionaryBase : DictionaryBase {
+    }
 
-		class DerivedFromReadOnlyCollectionBase : ReadOnlyCollectionBase {
-		}
+    class DerivedFromReadOnlyCollectionBase : ReadOnlyCollectionBase {
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<DerivedFromCollectionBase> ();
-			AssertRuleDoesNotApply<DerivedFromDictionaryBase> ();
-			AssertRuleDoesNotApply<DerivedFromReadOnlyCollectionBase> ();
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<DerivedFromCollectionBase> ();
+      AssertRuleDoesNotApply<DerivedFromDictionaryBase> ();
+      AssertRuleDoesNotApply<DerivedFromReadOnlyCollectionBase> ();
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<Case3> ();
-			AssertRuleSuccess<Case4> ();
-			AssertRuleSuccess<Case5> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<Case3> ();
+      AssertRuleSuccess<Case4> ();
+      AssertRuleSuccess<Case5> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<Case1> ();
-			AssertRuleFailure<Case2> ();
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<Case1> ();
+      AssertRuleFailure<Case2> ();
+    }
+  }
 }

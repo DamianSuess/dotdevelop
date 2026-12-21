@@ -34,52 +34,52 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Create enum value", Description = "Creates an enum value for a undefined enum value.")]
-	public class CreateEnumValue : CodeActionProvider
-	{
-		internal static bool IsInvocationTarget(AstNode node)
-		{
-			var invoke = node.Parent as InvocationExpression;
-			return invoke != null && invoke.Target == node;
-		}
-		
-		internal static Expression GetCreatePropertyOrFieldNode(RefactoringContext context)
-		{
-			return context.GetNode(n => n is IdentifierExpression || n is MemberReferenceExpression || n is NamedExpression) as Expression;
-		}
-		
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var expr = GetCreatePropertyOrFieldNode(context);
-			if (expr == null)
-				yield break;
-			if (!(expr is MemberReferenceExpression))
-				yield break;
-			var propertyName = CreatePropertyAction.GetPropertyName(expr);
-			if (propertyName == null)
-				yield break;
-			if (IsInvocationTarget(expr))
-				yield break;
-			var statement = expr.GetParent<Statement>();
-			if (statement == null)
-				yield break;
-			if (!(context.Resolve(expr).IsError))
-				yield break;
-			var guessedType = TypeGuessing.GuessType(context, expr);
-			if (guessedType == null || guessedType.Kind != TypeKind.Enum)
-				yield break;
-			var state = context.GetResolverStateBefore(expr);
-			if (state.CurrentMember == null || state.CurrentTypeDefinition == null)
-				yield break;
+  [ContextAction("Create enum value", Description = "Creates an enum value for a undefined enum value.")]
+  public class CreateEnumValue : CodeActionProvider
+  {
+    internal static bool IsInvocationTarget(AstNode node)
+    {
+      var invoke = node.Parent as InvocationExpression;
+      return invoke != null && invoke.Target == node;
+    }
+    
+    internal static Expression GetCreatePropertyOrFieldNode(RefactoringContext context)
+    {
+      return context.GetNode(n => n is IdentifierExpression || n is MemberReferenceExpression || n is NamedExpression) as Expression;
+    }
+    
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var expr = GetCreatePropertyOrFieldNode(context);
+      if (expr == null)
+        yield break;
+      if (!(expr is MemberReferenceExpression))
+        yield break;
+      var propertyName = CreatePropertyAction.GetPropertyName(expr);
+      if (propertyName == null)
+        yield break;
+      if (IsInvocationTarget(expr))
+        yield break;
+      var statement = expr.GetParent<Statement>();
+      if (statement == null)
+        yield break;
+      if (!(context.Resolve(expr).IsError))
+        yield break;
+      var guessedType = TypeGuessing.GuessType(context, expr);
+      if (guessedType == null || guessedType.Kind != TypeKind.Enum)
+        yield break;
+      var state = context.GetResolverStateBefore(expr);
+      if (state.CurrentMember == null || state.CurrentTypeDefinition == null)
+        yield break;
 
-			yield return new CodeAction(context.TranslateString("Create enum value"), script => {
-				var decl = new EnumMemberDeclaration {
-					Name = propertyName
-				};
-				script.InsertWithCursor(context.TranslateString("Create enum value"), guessedType.GetDefinition (), (s, c) => decl);
-			}, expr) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
-		}
-		
-	}
+      yield return new CodeAction(context.TranslateString("Create enum value"), script => {
+        var decl = new EnumMemberDeclaration {
+          Name = propertyName
+        };
+        script.InsertWithCursor(context.TranslateString("Create enum value"), guessedType.GetDefinition (), (s, c) => decl);
+      }, expr) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
+    }
+    
+  }
 }
 

@@ -28,94 +28,94 @@ using System.Linq;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class AnalysisJobQueue
-	{
-		readonly object _lock = new object();
+  public class AnalysisJobQueue
+  {
+    readonly object _lock = new object();
 
-		/// <summary>
-		/// The list of items in the queue.
-		/// </summary>
-		readonly List<JobSlice> slices = new List<JobSlice>();
+    /// <summary>
+    /// The list of items in the queue.
+    /// </summary>
+    readonly List<JobSlice> slices = new List<JobSlice>();
 
-		/// <summary>
-		/// Indicates whether queueItems is sorted.
-		/// </summary>
-		bool sorted;
+    /// <summary>
+    /// Indicates whether queueItems is sorted.
+    /// </summary>
+    bool sorted;
 
-		/// <summary>
-		/// Adds the specified job to the queue.
-		/// </summary>
-		/// <param name="job">The job.</param>
-		public void Add (IAnalysisJob job)
-		{
-			lock (_lock) {
-				var jobStatus = new JobStatus (job);
-				foreach (var file in job.GetFiles()) {
-					JobSlice slice = slices.FirstOrDefault (j => j.File == file);
-					if (slice == null) {
-						slice = new JobSlice (file);
-						slices.Add (slice);
-					}
-					jobStatus.AddSlice (slice);
-					slice.AddJob (job, jobStatus);
-				}
-				InvalidateSort ();
-			}
-		}
+    /// <summary>
+    /// Adds the specified job to the queue.
+    /// </summary>
+    /// <param name="job">The job.</param>
+    public void Add (IAnalysisJob job)
+    {
+      lock (_lock) {
+        var jobStatus = new JobStatus (job);
+        foreach (var file in job.GetFiles()) {
+          JobSlice slice = slices.FirstOrDefault (j => j.File == file);
+          if (slice == null) {
+            slice = new JobSlice (file);
+            slices.Add (slice);
+          }
+          jobStatus.AddSlice (slice);
+          slice.AddJob (job, jobStatus);
+        }
+        InvalidateSort ();
+      }
+    }
 
-		/// <summary>
-		/// Remove the specified job from the queue.
-		/// </summary>
-		/// <param name="job">The job to remove.</param>
-		public void Remove (IAnalysisJob job)
-		{
-			lock (_lock) {
-				foreach (var file in job.GetFiles()) {
-					JobSlice queueItem = slices.FirstOrDefault (j => j.File == file);
-					if (queueItem == null) 
-						// The file might have been processed already, carry on
-						continue;
-					queueItem.RemoveJob (job);
-					if (!queueItem.GetJobs ().Any ())
-						slices.Remove (queueItem);
-				}
-				InvalidateSort ();
-			}
-		}
+    /// <summary>
+    /// Remove the specified job from the queue.
+    /// </summary>
+    /// <param name="job">The job to remove.</param>
+    public void Remove (IAnalysisJob job)
+    {
+      lock (_lock) {
+        foreach (var file in job.GetFiles()) {
+          JobSlice queueItem = slices.FirstOrDefault (j => j.File == file);
+          if (queueItem == null) 
+            // The file might have been processed already, carry on
+            continue;
+          queueItem.RemoveJob (job);
+          if (!queueItem.GetJobs ().Any ())
+            slices.Remove (queueItem);
+        }
+        InvalidateSort ();
+      }
+    }
 
-		/// <summary>
-		/// Dequeues a number of elements less than or equal to <paramref name="maxNumber"/>.
-		/// </summary>
-		/// <param name="maxNumber">The index.</param>
-		public IEnumerable<JobSlice> Dequeue (int maxNumber)
-		{
-			lock (_lock) {
-				EnsureSorted ();
-				var taken = slices.Take (maxNumber).ToList ();
-				foreach (var item in taken)
-					slices.Remove (item);
-				return taken;
-			}
-		}
+    /// <summary>
+    /// Dequeues a number of elements less than or equal to <paramref name="maxNumber"/>.
+    /// </summary>
+    /// <param name="maxNumber">The index.</param>
+    public IEnumerable<JobSlice> Dequeue (int maxNumber)
+    {
+      lock (_lock) {
+        EnsureSorted ();
+        var taken = slices.Take (maxNumber).ToList ();
+        foreach (var item in taken)
+          slices.Remove (item);
+        return taken;
+      }
+    }
 
-		/// <summary>
-		/// Notifies the rest of the class that <see cref="slices"/> is no longer sorted.
-		/// </summary>
-		void InvalidateSort ()
-		{
-			sorted = false;
-		}
+    /// <summary>
+    /// Notifies the rest of the class that <see cref="slices"/> is no longer sorted.
+    /// </summary>
+    void InvalidateSort ()
+    {
+      sorted = false;
+    }
 
-		/// <summary>
-		/// Ensures that <see cref="slices"/> is sorted.
-		/// </summary>
-		void EnsureSorted ()
-		{
-			if (!sorted) {
-				slices.Sort ();
-				sorted = true;
-			}
-		}
-	}
+    /// <summary>
+    /// Ensures that <see cref="slices"/> is sorted.
+    /// </summary>
+    void EnsureSorted ()
+    {
+      if (!sorted) {
+        slices.Sort ();
+        sorted = true;
+      }
+    }
+  }
 }
 

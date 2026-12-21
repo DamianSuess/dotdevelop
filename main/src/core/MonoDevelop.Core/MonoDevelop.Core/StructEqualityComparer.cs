@@ -28,18 +28,18 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core
 {
-	public class StructEqualityComparer<T> : IEqualityComparer<T> where T : struct, IEquatable<T>
-	{
-		public static readonly StructEqualityComparer<T> Instance = new StructEqualityComparer<T> ();
+  public class StructEqualityComparer<T> : IEqualityComparer<T> where T : struct, IEquatable<T>
+  {
+    public static readonly StructEqualityComparer<T> Instance = new StructEqualityComparer<T> ();
 
-		public bool Equals (T x, T y)
-		{
-			return x.Equals (y);
-		}
+    public bool Equals (T x, T y)
+    {
+      return x.Equals (y);
+    }
 
-		public int GetHashCode (T obj)
-		{
-			return obj.GetHashCode ();
-		}
-	}
+    public int GetHashCode (T obj)
+    {
+      return obj.GetHashCode ();
+    }
+  }
 }

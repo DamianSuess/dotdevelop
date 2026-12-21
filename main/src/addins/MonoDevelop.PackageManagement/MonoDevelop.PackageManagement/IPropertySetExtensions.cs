@@ -30,12 +30,12 @@ using NuGet.LibraryModel;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class IPropertySetExtensions
-	{
-		internal static void SetMetadataValue (this IPropertySet propertySet, string name, LibraryIncludeFlags flags)
-		{
-			string value = MSBuildStringUtility.Convert (LibraryIncludeFlagUtils.GetFlagString (flags));
-			propertySet.SetValue (name, value);
-		}
-	}
+  static class IPropertySetExtensions
+  {
+    internal static void SetMetadataValue (this IPropertySet propertySet, string name, LibraryIncludeFlags flags)
+    {
+      string value = MSBuildStringUtility.Convert (LibraryIncludeFlagUtils.GetFlagString (flags));
+      propertySet.SetValue (name, value);
+    }
+  }
 }

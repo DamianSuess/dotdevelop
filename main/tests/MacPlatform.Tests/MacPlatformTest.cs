@@ -40,200 +40,200 @@ using System.Linq;
 
 namespace MacPlatform.Tests
 {
-	[TestFixture]
-	public class MacPlatformTest : IdeTestBase
-	{
-		[Test]
-		public void TestPartialStaticRegistrar ()
-		{
-			var runtimeType = typeof (ObjCRuntime.Runtime);
-			var optionsField = runtimeType.GetField ("options", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+  [TestFixture]
+  public class MacPlatformTest : IdeTestBase
+  {
+    [Test]
+    public void TestPartialStaticRegistrar ()
+    {
+      var runtimeType = typeof (ObjCRuntime.Runtime);
+      var optionsField = runtimeType.GetField ("options", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
 
-			if (optionsField.GetValue (null) == null) {
-				Assert.Inconclusive ("This may have been run without the stub launcher, abort.");
-			}
-		}
+      if (optionsField.GetValue (null) == null) {
+        Assert.Inconclusive ("This may have been run without the stub launcher, abort.");
+      }
+    }
 
-		[Test]
-		public void TestStaticRegistrar ()
-		{
-			var entryAssembly = System.Reflection.Assembly.GetEntryAssembly ();
-			var mdtoolDirectory = Path.GetDirectoryName (entryAssembly.Location);
-			if (!File.Exists (Path.Combine (mdtoolDirectory, "libvsmregistrar.dylib"))) {
-				// We don't have a full static registrar
-				return;
-			}
+    [Test]
+    public void TestStaticRegistrar ()
+    {
+      var entryAssembly = System.Reflection.Assembly.GetEntryAssembly ();
+      var mdtoolDirectory = Path.GetDirectoryName (entryAssembly.Location);
+      if (!File.Exists (Path.Combine (mdtoolDirectory, "libvsmregistrar.dylib"))) {
+        // We don't have a full static registrar
+        return;
+      }
 
-			var @class = new ObjCRuntime.Class (typeof (MonoDevelop.MacIntegration.MainToolbar.StatusIcon));
+      var @class = new ObjCRuntime.Class (typeof (MonoDevelop.MacIntegration.MainToolbar.StatusIcon));
 
-			var findType = typeof (ObjCRuntime.Class).GetMethod ("FindType", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+      var findType = typeof (ObjCRuntime.Class).GetMethod ("FindType", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
 
-			var result = (Type)findType.Invoke (null, new object [] { @class.Handle, null });
-			Assert.IsNotNull (result);
-		}
+      var result = (Type)findType.Invoke (null, new object [] { @class.Handle, null });
+      Assert.IsNotNull (result);
+    }
 
-		[Test]
-		public void GetMimeType_text ()
-		{
-			// Verify no exception is thrown
-			IdeServices.DesktopService.GetMimeTypeForUri ("test.txt");
-		}
+    [Test]
+    public void GetMimeType_text ()
+    {
+      // Verify no exception is thrown
+      IdeServices.DesktopService.GetMimeTypeForUri ("test.txt");
+    }
 
-		[Test]
-		public void GetMimeType_NoExtension ()
-		{
-			// Verify no exception is thrown
-			IdeServices.DesktopService.GetMimeTypeForUri ("test");
-		}
+    [Test]
+    public void GetMimeType_NoExtension ()
+    {
+      // Verify no exception is thrown
+      IdeServices.DesktopService.GetMimeTypeForUri ("test");
+    }
 
-		[Test]
-		public void GetMimeType_Null ()
-		{
-			// Verify no exception is thrown
-			IdeServices.DesktopService.GetMimeTypeForUri (null);
-		}
+    [Test]
+    public void GetMimeType_Null ()
+    {
+      // Verify no exception is thrown
+      IdeServices.DesktopService.GetMimeTypeForUri (null);
+    }
 
-		[Test]
-		public void MacHasProperMonitor ()
-		{
-			Assert.That (IdeServices.DesktopService.MemoryMonitor, Is.TypeOf<MacPlatformService.MacMemoryMonitor> ());
-		}
+    [Test]
+    public void MacHasProperMonitor ()
+    {
+      Assert.That (IdeServices.DesktopService.MemoryMonitor, Is.TypeOf<MacPlatformService.MacMemoryMonitor> ());
+    }
 
-		[Test, Timeout(20000)]
-		public async Task TestMacMemoryMonitorLifetime ()
-		{
-			var tcs = new TaskCompletionSource<bool> ();
+    [Test, Timeout(20000)]
+    public async Task TestMacMemoryMonitorLifetime ()
+    {
+      var tcs = new TaskCompletionSource<bool> ();
 
-			using (var macMonitor = new MacPlatformService.MacMemoryMonitor ()) {
-				// Cancellation is async.
-				macMonitor.DispatchSource.SetCancelHandler (() => tcs.SetResult (true));
-			}
+      using (var macMonitor = new MacPlatformService.MacMemoryMonitor ()) {
+        // Cancellation is async.
+        macMonitor.DispatchSource.SetCancelHandler (() => tcs.SetResult (true));
+      }
 
-			Assert.AreEqual (true, await tcs.Task, "Expected cancel handler to be called");
-		}
+      Assert.AreEqual (true, await tcs.Task, "Expected cancel handler to be called");
+    }
 
-		[Test]
-		public void TestIOKitPInvokes ()
-		{
-			// Test the pinvokes don't crash. Don't care about the details returned
+    [Test]
+    public void TestIOKitPInvokes ()
+    {
+      // Test the pinvokes don't crash. Don't care about the details returned
 
-			var matchingDict = MacTelemetryDetails.IOServiceMatching ("IOService");
+      var matchingDict = MacTelemetryDetails.IOServiceMatching ("IOService");
 
-			// IOServiceGetMatchingServices takes ownership of matchingDict, so no need to CFRelease it
-			var success = MacTelemetryDetails.IOServiceGetMatchingServices (0, matchingDict, out var iter);
+      // IOServiceGetMatchingServices takes ownership of matchingDict, so no need to CFRelease it
+      var success = MacTelemetryDetails.IOServiceGetMatchingServices (0, matchingDict, out var iter);
 
-			if (MacTelemetryDetails.IOIteratorIsValid (iter) == 0) {
-				// An invalid iter isn't a test failure, but it means we can't really test anything else
-				// so just return
-				return;
-			}
+      if (MacTelemetryDetails.IOIteratorIsValid (iter) == 0) {
+        // An invalid iter isn't a test failure, but it means we can't really test anything else
+        // so just return
+        return;
+      }
 
-			var entry = MacTelemetryDetails.IOIteratorNext (iter);
-			if (entry == 0) {
-				MacTelemetryDetails.IOObjectRelease (iter);
-				return;
-			}
+      var entry = MacTelemetryDetails.IOIteratorNext (iter);
+      if (entry == 0) {
+        MacTelemetryDetails.IOObjectRelease (iter);
+        return;
+      }
 
-			success = MacTelemetryDetails.IORegistryEntryGetChildIterator (entry, "IOService", out var childIter);
-			if (success != 0) {
-				MacTelemetryDetails.IOObjectRelease (entry);
-				return;
-			}
+      success = MacTelemetryDetails.IORegistryEntryGetChildIterator (entry, "IOService", out var childIter);
+      if (success != 0) {
+        MacTelemetryDetails.IOObjectRelease (entry);
+        return;
+      }
 
-			MacTelemetryDetails.IOObjectRelease (childIter);
+      MacTelemetryDetails.IOObjectRelease (childIter);
 
-			var name = new Foundation.NSString ("testService");
-			var namePtr = MacTelemetryDetails.IORegistryEntrySearchCFProperty (entry, "IOService", name.Handle, IntPtr.Zero, 0x0);
+      var name = new Foundation.NSString ("testService");
+      var namePtr = MacTelemetryDetails.IORegistryEntrySearchCFProperty (entry, "IOService", name.Handle, IntPtr.Zero, 0x0);
 
-			MacTelemetryDetails.IOObjectRelease (entry);
-			MacTelemetryDetails.IOObjectRelease (iter);
+      MacTelemetryDetails.IOObjectRelease (entry);
+      MacTelemetryDetails.IOObjectRelease (iter);
 
-			MacTelemetryDetails.CFRelease (namePtr);
-		}
+      MacTelemetryDetails.CFRelease (namePtr);
+    }
 
-		[DllImport (ObjCRuntime.Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
-		static extern void void_objc_msgSend (IntPtr receiver, IntPtr selector);
+    [DllImport (ObjCRuntime.Constants.ObjectiveCLibrary, EntryPoint = "objc_msgSend")]
+    static extern void void_objc_msgSend (IntPtr receiver, IntPtr selector);
 
-		[Test]
-		public void TestNSExceptionLogging ()
-		{
-			var crashReporter = new CapturingCrashReporter ();
+    [Test]
+    public void TestNSExceptionLogging ()
+    {
+      var crashReporter = new CapturingCrashReporter ();
 
-			try {
-				LoggingService.RegisterCrashReporter (crashReporter);
+      try {
+        LoggingService.RegisterCrashReporter (crashReporter);
 
-				var x = new NSException ("Test", "should be captured", null);
-				var selector = ObjCRuntime.Selector.GetHandle ("raise");
+        var x = new NSException ("Test", "should be captured", null);
+        var selector = ObjCRuntime.Selector.GetHandle ("raise");
 
-				Assert.Throws<ObjCException> (() => void_objc_msgSend (x.Handle, selector));
+        Assert.Throws<ObjCException> (() => void_objc_msgSend (x.Handle, selector));
 
-				Assert.That (crashReporter.LastException.Message, Contains.Substring ("should be captured"));
-				Assert.That (crashReporter.LastException.Source, Is.Not.Null);
+        Assert.That (crashReporter.LastException.Message, Contains.Substring ("should be captured"));
+        Assert.That (crashReporter.LastException.Source, Is.Not.Null);
 
-				var stacktrace = crashReporter.LastException.StackTrace;
-				AssertMacPlatformStacktrace (stacktrace);
-			} finally {
-				LoggingService.UnregisterCrashReporter (crashReporter);
-			}
-		}
+        var stacktrace = crashReporter.LastException.StackTrace;
+        AssertMacPlatformStacktrace (stacktrace);
+      } finally {
+        LoggingService.UnregisterCrashReporter (crashReporter);
+      }
+    }
 
-		[Test]
-		public void CriticalErrorsExceptionsHaveFullStacktracesInLog ()
-		{
-			var logger = new CapturingLogger {
-				EnabledLevel = EnabledLoggingLevel.Error,
-			};
+    [Test]
+    public void CriticalErrorsExceptionsHaveFullStacktracesInLog ()
+    {
+      var logger = new CapturingLogger {
+        EnabledLevel = EnabledLoggingLevel.Error,
+      };
 
-			try {
-				LoggingService.AddLogger (logger);
+      try {
+        LoggingService.AddLogger (logger);
 
-				var ex = new NSException ("Test", "should be captured", null);
-				var selector = ObjCRuntime.Selector.GetHandle ("raise");
+        var ex = new NSException ("Test", "should be captured", null);
+        var selector = ObjCRuntime.Selector.GetHandle ("raise");
 
-				Assert.Throws<ObjCException> (() => void_objc_msgSend (ex.Handle, selector));
+        Assert.Throws<ObjCException> (() => void_objc_msgSend (ex.Handle, selector));
 
-				var (_, message) = logger.LogMessages.Single (x => x.Level == LogLevel.Error);
-				AssertMacPlatformStacktrace (message);
-			} finally {
-				LoggingService.RemoveLogger (logger.Name);
-			}
-		}
+        var (_, message) = logger.LogMessages.Single (x => x.Level == LogLevel.Error);
+        AssertMacPlatformStacktrace (message);
+      } finally {
+        LoggingService.RemoveLogger (logger.Name);
+      }
+    }
 
-		static void AssertMacPlatformStacktrace (string stacktrace)
-		{
-			Assert.That (stacktrace, Contains.Substring ("at MonoDevelopProcessHost.Main"));
-			Assert.That (stacktrace, Contains.Substring ("at MacPlatform.Tests.MacPlatformTest.void_objc_msgSend"));
-			Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.MacIntegration.MacPlatformService+MarshalledObjCException..ctor"));
+    static void AssertMacPlatformStacktrace (string stacktrace)
+    {
+      Assert.That (stacktrace, Contains.Substring ("at MonoDevelopProcessHost.Main"));
+      Assert.That (stacktrace, Contains.Substring ("at MacPlatform.Tests.MacPlatformTest.void_objc_msgSend"));
+      Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.MacIntegration.MacPlatformService+MarshalledObjCException..ctor"));
 
-		}
+    }
 
-		[Test]
-		public void GetBrowsers ()
-		{
-			var browsers = IdeServices.DesktopService.GetApplications ("https://localhost", MonoDevelop.Ide.Desktop.DesktopApplicationRole.Viewer);
-			Assert.NotNull (browsers);
-			Assert.That (browsers.Count (), Is.AtLeast (1));
-			if (Directory.Exists ("/Applications/Safari.app"))
-				Assert.True (browsers.Any (x => x.DisplayName.Contains ("Safari")), "Safari is installed but wasn't returned by GetApplications()");
-			if (Directory.Exists ("/Applications/Google Chrome.app"))
-				Assert.True (browsers.Any (x => x.DisplayName.Contains ("Google Chrome")), "Google Chrome is installed but wasn't returned by GetApplications()");
-		}
+    [Test]
+    public void GetBrowsers ()
+    {
+      var browsers = IdeServices.DesktopService.GetApplications ("https://localhost", MonoDevelop.Ide.Desktop.DesktopApplicationRole.Viewer);
+      Assert.NotNull (browsers);
+      Assert.That (browsers.Count (), Is.AtLeast (1));
+      if (Directory.Exists ("/Applications/Safari.app"))
+        Assert.True (browsers.Any (x => x.DisplayName.Contains ("Safari")), "Safari is installed but wasn't returned by GetApplications()");
+      if (Directory.Exists ("/Applications/Google Chrome.app"))
+        Assert.True (browsers.Any (x => x.DisplayName.Contains ("Google Chrome")), "Google Chrome is installed but wasn't returned by GetApplications()");
+    }
 
-		[Test]
-		public void GetApplications ()
-		{
-			if (!Directory.Exists ("/Applications/TextEdit.app")) {
-				Assert.Ignore ("TextEdit.app does not exist");
-				return;
-			}
+    [Test]
+    public void GetApplications ()
+    {
+      if (!Directory.Exists ("/Applications/TextEdit.app")) {
+        Assert.Ignore ("TextEdit.app does not exist");
+        return;
+      }
 
-			FilePath directory = Util.CreateTmpDir ("GetApplicationsTest");
-			FilePath filename = directory.Combine ("test.txt");
-			File.WriteAllText (filename, "test");
+      FilePath directory = Util.CreateTmpDir ("GetApplicationsTest");
+      FilePath filename = directory.Combine ("test.txt");
+      File.WriteAllText (filename, "test");
 
-			var apps = IdeServices.DesktopService.GetApplications (filename);
-			Assert.True (apps.Any (x => x.DisplayName.Contains ("TextEdit")), "TextEdit is installed but wasn't returned by GetApplications()");
-		}
-	}
+      var apps = IdeServices.DesktopService.GetApplications (filename);
+      Assert.True (apps.Any (x => x.DisplayName.Contains ("TextEdit")), "TextEdit is installed but wasn't returned by GetApplications()");
+    }
+  }
 }
 

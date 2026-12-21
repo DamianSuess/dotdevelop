@@ -31,9 +31,9 @@ using System.Xml;
 
 namespace MonoDevelop.Core
 {
-	public interface ICustomXmlSerializer
-	{
-		void WriteTo (XmlWriter writer);
-		ICustomXmlSerializer ReadFrom (XmlReader reader);
-	}
+  public interface ICustomXmlSerializer
+  {
+    void WriteTo (XmlWriter writer);
+    ICustomXmlSerializer ReadFrom (XmlReader reader);
+  }
 }

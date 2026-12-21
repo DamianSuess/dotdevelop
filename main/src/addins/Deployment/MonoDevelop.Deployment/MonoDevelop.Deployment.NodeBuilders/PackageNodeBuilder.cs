@@ -37,101 +37,101 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Deployment.NodeBuilders
 {
-	internal class PackageNodeBuilder: TypeNodeBuilder
-	{
-		public override Type CommandHandlerType {
-			get { return typeof(PackageNodeCommandHandler); }
-		}
-		
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/Deployment/ContextMenu/ProjectPad/Package"; }
-		}
+  internal class PackageNodeBuilder: TypeNodeBuilder
+  {
+    public override Type CommandHandlerType {
+      get { return typeof(PackageNodeCommandHandler); }
+    }
+    
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/Deployment/ContextMenu/ProjectPad/Package"; }
+    }
 
-		public override Type NodeDataType {
-			get { return typeof(Package); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((Package)dataObject).Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			Package package = dataObject as Package;
-			nodeInfo.Label = package.Name;
-			if (package.Name != package.PackageBuilder.Description)
-				nodeInfo.Label += " (" + package.PackageBuilder.Description + ")";
-			
-			if (package.PackageBuilder is UnknownPackageBuilder) {
-				nodeInfo.Icon = Context.GetIcon (Stock.Error);
-			}
-			else {
-				nodeInfo.Icon = Context.GetIcon (package.PackageBuilder.Icon);
-			}
-		}
+    public override Type NodeDataType {
+      get { return typeof(Package); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((Package)dataObject).Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      Package package = dataObject as Package;
+      nodeInfo.Label = package.Name;
+      if (package.Name != package.PackageBuilder.Description)
+        nodeInfo.Label += " (" + package.PackageBuilder.Description + ")";
+      
+      if (package.PackageBuilder is UnknownPackageBuilder) {
+        nodeInfo.Icon = Context.GetIcon (Stock.Error);
+      }
+      else {
+        nodeInfo.Icon = Context.GetIcon (package.PackageBuilder.Icon);
+      }
+    }
 
-		public override void OnNodeAdded (object dataObject)
-		{
-			Package package = dataObject as Package;
-			package.Changed += OnConfigurationsChanged;
-		}
-		
-		public override void OnNodeRemoved (object dataObject)
-		{
-			Package package = dataObject as Package;
-			package.Changed -= OnConfigurationsChanged;
-		}
-		
-		public void OnConfigurationsChanged (object sender, EventArgs args)
-		{
-			ITreeBuilder tb = Context.GetTreeBuilder (sender);
-			if (tb != null) tb.UpdateAll ();
-		}
-	}
-	
-	class PackageNodeCommandHandler: NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			Package package = CurrentNode.DataItem as Package;
-			DeployOperations.ShowPackageSettings (package);
-		}
+    public override void OnNodeAdded (object dataObject)
+    {
+      Package package = dataObject as Package;
+      package.Changed += OnConfigurationsChanged;
+    }
+    
+    public override void OnNodeRemoved (object dataObject)
+    {
+      Package package = dataObject as Package;
+      package.Changed -= OnConfigurationsChanged;
+    }
+    
+    public void OnConfigurationsChanged (object sender, EventArgs args)
+    {
+      ITreeBuilder tb = Context.GetTreeBuilder (sender);
+      if (tb != null) tb.UpdateAll ();
+    }
+  }
+  
+  class PackageNodeCommandHandler: NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      Package package = CurrentNode.DataItem as Package;
+      DeployOperations.ShowPackageSettings (package);
+    }
 
-		[CommandHandler (ProjectCommands.Options)]
-		protected void OnShowOptions ()
-		{
-			ActivateItem ();
-		}
-		
-		[CommandUpdateHandler (ProjectCommands.Build)]
-		protected void OnUpdateShowOptions (CommandInfo info)
-		{
-			Package package = CurrentNode.DataItem as Package;
-			info.Enabled = !(package.PackageBuilder is UnknownPackageBuilder);
-		}
-		
-		public override void DeleteItem ()
-		{
-			Package package = CurrentNode.DataItem as Package;
-			if (MessageService.AskQuestion (GettextCatalog.GetString ("Are you sure you want to delete the package '{0}'?", package.Name), AlertButton.Cancel, AlertButton.Delete) == AlertButton.Delete) {
-				package.ParentProject.Packages.Remove (package);
-				IdeApp.ProjectOperations.SaveAsync (package.ParentProject);
-			}
-		}
-		
-		[CommandHandler (ProjectCommands.Build)]
-		protected void OnBuild ()
-		{
-			Package package = CurrentNode.DataItem as Package;
-			DeployOperations.BuildPackage (package);
-		}
-		
-		[CommandUpdateHandler (ProjectCommands.Build)]
-		protected void OnBuild (CommandInfo info)
-		{
-			Package package = CurrentNode.DataItem as Package;
-			info.Enabled = !(package.PackageBuilder is UnknownPackageBuilder);
-		}
-	}
+    [CommandHandler (ProjectCommands.Options)]
+    protected void OnShowOptions ()
+    {
+      ActivateItem ();
+    }
+    
+    [CommandUpdateHandler (ProjectCommands.Build)]
+    protected void OnUpdateShowOptions (CommandInfo info)
+    {
+      Package package = CurrentNode.DataItem as Package;
+      info.Enabled = !(package.PackageBuilder is UnknownPackageBuilder);
+    }
+    
+    public override void DeleteItem ()
+    {
+      Package package = CurrentNode.DataItem as Package;
+      if (MessageService.AskQuestion (GettextCatalog.GetString ("Are you sure you want to delete the package '{0}'?", package.Name), AlertButton.Cancel, AlertButton.Delete) == AlertButton.Delete) {
+        package.ParentProject.Packages.Remove (package);
+        IdeApp.ProjectOperations.SaveAsync (package.ParentProject);
+      }
+    }
+    
+    [CommandHandler (ProjectCommands.Build)]
+    protected void OnBuild ()
+    {
+      Package package = CurrentNode.DataItem as Package;
+      DeployOperations.BuildPackage (package);
+    }
+    
+    [CommandUpdateHandler (ProjectCommands.Build)]
+    protected void OnBuild (CommandInfo info)
+    {
+      Package package = CurrentNode.DataItem as Package;
+      info.Enabled = !(package.PackageBuilder is UnknownPackageBuilder);
+    }
+  }
 }

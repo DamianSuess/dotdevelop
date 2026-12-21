@@ -2,7 +2,7 @@
 // Unit tests for DoNotLockOnWeakIdentityObjectsRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -39,136 +39,136 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Concurrency {
 
-	[TestFixture]
-	public class DoNotLockOnWeakIdentityObjectsTest : MethodRuleTestFixture<DoNotLockOnWeakIdentityObjectsRule> {
+  [TestFixture]
+  public class DoNotLockOnWeakIdentityObjectsTest : MethodRuleTestFixture<DoNotLockOnWeakIdentityObjectsRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL for p/invokes
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no calls[virt]
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL for p/invokes
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no calls[virt]
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		static Dictionary<string, Type> cache = new Dictionary<string, Type> ();
+    static Dictionary<string, Type> cache = new Dictionary<string, Type> ();
 
-		static object locker = new object ();
+    static object locker = new object ();
 
-		public bool LockObject (string s)
-		{
-			lock (locker) {
-				return cache.ContainsKey (s);
-			}
-		}
+    public bool LockObject (string s)
+    {
+      lock (locker) {
+        return cache.ContainsKey (s);
+      }
+    }
 
-		[Test]
-		public void Object ()
-		{
-			AssertRuleSuccess<DoNotLockOnWeakIdentityObjectsTest> ("LockObject");
-		}
+    [Test]
+    public void Object ()
+    {
+      AssertRuleSuccess<DoNotLockOnWeakIdentityObjectsTest> ("LockObject");
+    }
 
-		public bool LockOnLocalString ()
-		{
-			// sealed type
-			string s = "lock";
-			lock (s) {
-				return cache.ContainsKey (s);
-			}
-		}
+    public bool LockOnLocalString ()
+    {
+      // sealed type
+      string s = "lock";
+      lock (s) {
+        return cache.ContainsKey (s);
+      }
+    }
 
-		// sealed type
-		private static ExecutionEngineException static_eee;
-		// sealed type
-		private StackOverflowException so;
+    // sealed type
+    private static ExecutionEngineException static_eee;
+    // sealed type
+    private StackOverflowException so;
 
-		public bool LocksOnExceptions ()
-		{
-			lock (static_eee) {
-				if (cache.ContainsKey ("a"))
-					return true;
-			}
-			lock (so) {
-				return cache.ContainsKey ("b");
-			}
-		}
+    public bool LocksOnExceptions ()
+    {
+      lock (static_eee) {
+        if (cache.ContainsKey ("a"))
+          return true;
+      }
+      lock (so) {
+        return cache.ContainsKey ("b");
+      }
+    }
 
-		// sealed type
-		private Thread thread;
+    // sealed type
+    private Thread thread;
 
-		public bool LockOnThread (string s)
-		{
-			lock (Thread.CurrentThread) {
-				return cache.ContainsKey (s);
-			}
-		}
+    public bool LockOnThread (string s)
+    {
+      lock (Thread.CurrentThread) {
+        return cache.ContainsKey (s);
+      }
+    }
 
-		[Test]
-		public void WeakIdentity_Sealed ()
-		{
-			AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnLocalString", 1);
-			AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LocksOnExceptions", 2);
-			AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnThread", 1);
-		}
+    [Test]
+    public void WeakIdentity_Sealed ()
+    {
+      AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnLocalString", 1);
+      AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LocksOnExceptions", 2);
+      AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnThread", 1);
+    }
 
-		// abstract type
-		private MarshalByRefObject instance_field = null;
+    // abstract type
+    private MarshalByRefObject instance_field = null;
 
-		public bool LockOnMarshalByRefObject (string s)
-		{
-			lock (instance_field) {
-				return cache.ContainsKey (s);
-			}
-		}
+    public bool LockOnMarshalByRefObject (string s)
+    {
+      lock (instance_field) {
+        return cache.ContainsKey (s);
+      }
+    }
 
-		public bool LockOnAppDomain (string s)
-		{
-			// AppDomain inherits from MBRO
-			lock (AppDomain.CurrentDomain) {
-				return cache.ContainsKey (s);
-			}
-		}
+    public bool LockOnAppDomain (string s)
+    {
+      // AppDomain inherits from MBRO
+      lock (AppDomain.CurrentDomain) {
+        return cache.ContainsKey (s);
+      }
+    }
 
-		// non-sealed type
-		private OutOfMemoryException oom;
+    // non-sealed type
+    private OutOfMemoryException oom;
 
-		public class MyOutOfMemoryException : OutOfMemoryException {
-		}
+    public class MyOutOfMemoryException : OutOfMemoryException {
+    }
 
-		private MyOutOfMemoryException myOom;
+    private MyOutOfMemoryException myOom;
 
-		public bool LocksOnOutOfMemory ()
-		{
-			lock (oom) {
-				if (cache.ContainsKey ("a"))
-					return true;
-			}
-			lock (myOom) {
-				return cache.ContainsKey ("b");
-			}
-		}
+    public bool LocksOnOutOfMemory ()
+    {
+      lock (oom) {
+        if (cache.ContainsKey ("a"))
+          return true;
+      }
+      lock (myOom) {
+        return cache.ContainsKey ("b");
+      }
+    }
 
-		// abstract type
-		private MemberInfo mi;
-		// non-sealed type
-		private ParameterInfo pi;
+    // abstract type
+    private MemberInfo mi;
+    // non-sealed type
+    private ParameterInfo pi;
 
-		public bool LockOnReflectionObjects (string s)
-		{
-			lock (mi) {
-				lock (pi) {
-					return cache.ContainsKey (s);
-				}
-			}
-		}
+    public bool LockOnReflectionObjects (string s)
+    {
+      lock (mi) {
+        lock (pi) {
+          return cache.ContainsKey (s);
+        }
+      }
+    }
 
-		[Test]
-		public void WeakIdentity ()
-		{
-			AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnMarshalByRefObject", 1);
-			AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnAppDomain", 1);
-			AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LocksOnOutOfMemory", 2);
-			AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnReflectionObjects", 2);
-		}
-	}
+    [Test]
+    public void WeakIdentity ()
+    {
+      AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnMarshalByRefObject", 1);
+      AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnAppDomain", 1);
+      AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LocksOnOutOfMemory", 2);
+      AssertRuleFailure<DoNotLockOnWeakIdentityObjectsTest> ("LockOnReflectionObjects", 2);
+    }
+  }
 }

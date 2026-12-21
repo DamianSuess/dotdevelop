@@ -28,42 +28,42 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class ImageViewBackend: ViewBackend<NSView,IWidgetEventSink>, IImageViewBackend
-	{
-		CustomAlignedContainer Container {
-			get { return (CustomAlignedContainer)base.Widget; }
-		}
+  public class ImageViewBackend: ViewBackend<NSView,IWidgetEventSink>, IImageViewBackend
+  {
+    CustomAlignedContainer Container {
+      get { return (CustomAlignedContainer)base.Widget; }
+    }
 
-		public new NSImageView Widget {
-			get { return (NSImageView)Container.Child; }
-		}
+    public new NSImageView Widget {
+      get { return (NSImageView)Container.Child; }
+    }
 
-		public ImageViewBackend ()
-		{
-		}
-		
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			ViewObject = new CustomAlignedContainer (EventSink, ApplicationContext, new NSImageView ());
-		}
+    public ImageViewBackend ()
+    {
+    }
+    
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      ViewObject = new CustomAlignedContainer (EventSink, ApplicationContext, new NSImageView ());
+    }
 
-		protected override Size GetNaturalSize ()
-		{
-			NSImage img = Widget.Image;
-			return img == null ? Size.Zero : img.Size.ToXwtSize ();
-		}
+    protected override Size GetNaturalSize ()
+    {
+      NSImage img = Widget.Image;
+      return img == null ? Size.Zero : img.Size.ToXwtSize ();
+    }
 
-		public void SetImage (ImageDescription image)
-		{
-			if (image.IsNull) {
-				Widget.Image = null;
-				return;
-			}
+    public void SetImage (ImageDescription image)
+    {
+      if (image.IsNull) {
+        Widget.Image = null;
+        return;
+      }
 
-			Widget.Image = image.ToNSImage ();
-			Widget.SetFrameSize (Widget.Image.Size);
-		}
-	}
+      Widget.Image = image.ToNSImage ();
+      Widget.SetFrameSize (Widget.Image.Size);
+    }
+  }
 }
 

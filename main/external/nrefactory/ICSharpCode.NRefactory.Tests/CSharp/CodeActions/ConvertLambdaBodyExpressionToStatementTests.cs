@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertLambdaBodyExpressionToStatementTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestReturn ()
-		{
-			Test<ConvertLambdaBodyExpressionToStatementAction> (@"
+  [TestFixture]
+  public class ConvertLambdaBodyExpressionToStatementTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestReturn ()
+    {
+      Test<ConvertLambdaBodyExpressionToStatementAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -52,12 +52,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExprStatement()
-		{
-			Test<ConvertLambdaBodyExpressionToStatementAction> (@"
+    [Test]
+    public void TestExprStatement()
+    {
+      Test<ConvertLambdaBodyExpressionToStatementAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -74,12 +74,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWrongContext ()
-		{
-			TestWrongContext<ConvertLambdaBodyExpressionToStatementAction> (@"
+    [Test]
+    public void TestWrongContext ()
+    {
+      TestWrongContext<ConvertLambdaBodyExpressionToStatementAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -89,12 +89,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestParenthesis ()
-		{
-			Test<ConvertLambdaBodyExpressionToStatementAction> (@"
+    [Test]
+    public void TestParenthesis ()
+    {
+      Test<ConvertLambdaBodyExpressionToStatementAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -113,12 +113,12 @@ class TestClass
 		});
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvocation ()
-		{
-			Test<ConvertLambdaBodyExpressionToStatementAction> (@"
+    [Test]
+    public void TestInvocation ()
+    {
+      Test<ConvertLambdaBodyExpressionToStatementAction> (@"
 class TestClass
 {
 	void Test (int k, System.Func<int, int> f) { }
@@ -137,7 +137,7 @@ class TestClass
 		});
 	}
 }");
-			Test<ConvertLambdaBodyExpressionToStatementAction> (@"
+      Test<ConvertLambdaBodyExpressionToStatementAction> (@"
 class TestClass
 {
 	void Test2 (System.Action<int> a) { }
@@ -156,6 +156,6 @@ class TestClass
 		});
 	}
 }");
-		}
-	}
+    }
+  }
 }

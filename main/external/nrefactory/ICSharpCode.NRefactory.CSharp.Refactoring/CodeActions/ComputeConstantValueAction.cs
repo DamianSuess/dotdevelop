@@ -28,26 +28,26 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Compute constant value", Description = "Computes the value of the current expression and replaces it.")]
-	public class ComputeConstantValueAction : CodeActionProvider
-	{
-		public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var expression = context.GetNode(i => i is BinaryOperatorExpression || i is UnaryOperatorExpression);
-			if (expression == null)
-				yield break;
-			var node = context.GetNode();
-			if (node == null || !(node is PrimitiveExpression) && node.StartLocation != context.Location)
-				yield break;
+  [ContextAction("Compute constant value", Description = "Computes the value of the current expression and replaces it.")]
+  public class ComputeConstantValueAction : CodeActionProvider
+  {
+    public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var expression = context.GetNode(i => i is BinaryOperatorExpression || i is UnaryOperatorExpression);
+      if (expression == null)
+        yield break;
+      var node = context.GetNode();
+      if (node == null || !(node is PrimitiveExpression) && node.StartLocation != context.Location)
+        yield break;
 
-			var rr = context.Resolve(expression);
-			if (rr.ConstantValue == null)
-				yield break;
-			yield return new CodeAction(
-				context.TranslateString("Compute constant value"),
-				script => script.Replace(expression, new PrimitiveExpression(rr.ConstantValue)), 
-				node
-			);
-		}
-	}
+      var rr = context.Resolve(expression);
+      if (rr.ConstantValue == null)
+        yield break;
+      yield return new CodeAction(
+        context.TranslateString("Compute constant value"),
+        script => script.Replace(expression, new PrimitiveExpression(rr.ConstantValue)), 
+        node
+      );
+    }
+  }
 }

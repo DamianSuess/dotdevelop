@@ -28,75 +28,75 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class CheckBoxBackend : ViewBackend<NSButton, ICheckBoxEventSink>, ICheckBoxBackend
-	{
-		bool realAllowMixed;
-		NSCellStateValue currentState = NSCellStateValue.Off;
+  public class CheckBoxBackend : ViewBackend<NSButton, ICheckBoxEventSink>, ICheckBoxBackend
+  {
+    bool realAllowMixed;
+    NSCellStateValue currentState = NSCellStateValue.Off;
 
-		public CheckBoxBackend ()
-		{
-		}
+    public CheckBoxBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			var button = new MacButton ();
-			ViewObject = button;
-			button.SetButtonType (NSButtonType.Switch);
-			button.Title = "";
-			button.ActivatedInternal += OnActivated;
-		}
+    public override void Initialize ()
+    {
+      var button = new MacButton ();
+      ViewObject = button;
+      button.SetButtonType (NSButtonType.Switch);
+      button.Title = "";
+      button.ActivatedInternal += OnActivated;
+    }
 
-		#region ICheckBoxBackend implementation
-		public void SetContent (IWidgetBackend widget)
-		{
-		}
+    #region ICheckBoxBackend implementation
+    public void SetContent (IWidgetBackend widget)
+    {
+    }
 
-		public void SetContent (string label, bool useMnemonic)
-		{
-			Widget.Title = useMnemonic ? label.RemoveMnemonic () : label;
-			ResetFittingSize ();
-		}
+    public void SetContent (string label, bool useMnemonic)
+    {
+      Widget.Title = useMnemonic ? label.RemoveMnemonic () : label;
+      ResetFittingSize ();
+    }
 
-		void OnActivated (MacButton b)
-		{
-			ApplicationContext.InvokeUserCode (delegate {
-				EventSink.OnClicked ();
-				CheckStateChanged ();
-			});
-		}
+    void OnActivated (MacButton b)
+    {
+      ApplicationContext.InvokeUserCode (delegate {
+        EventSink.OnClicked ();
+        CheckStateChanged ();
+      });
+    }
 
-		public CheckBoxState State {
-			get {
-				return Widget.State.ToXwtState ();
-			}
-			set {
-				if (value == CheckBoxState.Mixed && !Widget.AllowsMixedState)
-					Widget.AllowsMixedState = true;
-				Widget.State = value.ToMacState ();
-				CheckStateChanged ();
-			}
-		}
+    public CheckBoxState State {
+      get {
+        return Widget.State.ToXwtState ();
+      }
+      set {
+        if (value == CheckBoxState.Mixed && !Widget.AllowsMixedState)
+          Widget.AllowsMixedState = true;
+        Widget.State = value.ToMacState ();
+        CheckStateChanged ();
+      }
+    }
 
-		public bool AllowMixed {
-			get {
-				return realAllowMixed;
-			}
-			set {
-				realAllowMixed = value;
-				Widget.AllowsMixedState = value || State == CheckBoxState.Mixed;
-			}
-		}
+    public bool AllowMixed {
+      get {
+        return realAllowMixed;
+      }
+      set {
+        realAllowMixed = value;
+        Widget.AllowsMixedState = value || State == CheckBoxState.Mixed;
+      }
+    }
 
-		void CheckStateChanged ()
-		{
-			if (!realAllowMixed && Widget.State != NSCellStateValue.Mixed)
-				Widget.AllowsMixedState = false;
-			if (currentState != Widget.State) {
-				currentState = Widget.State;
-				ApplicationContext.InvokeUserCode (EventSink.OnToggled);
-			}
-		}
-		#endregion
-	}
+    void CheckStateChanged ()
+    {
+      if (!realAllowMixed && Widget.State != NSCellStateValue.Mixed)
+        Widget.AllowsMixedState = false;
+      if (currentState != Widget.State) {
+        currentState = Widget.State;
+        ApplicationContext.InvokeUserCode (EventSink.OnToggled);
+      }
+    }
+    #endregion
+  }
 }
 

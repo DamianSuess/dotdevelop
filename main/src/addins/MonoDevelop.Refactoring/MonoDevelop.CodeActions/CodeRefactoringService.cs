@@ -40,15 +40,15 @@ using System.Linq;
 
 namespace MonoDevelop.CodeActions
 {
-	static class CodeRefactoringService
-	{
-		public static string MimeTypeToLanguage (string mimeType)
-		{
-			switch (mimeType) {
-			case "text/x-csharp":
-				return LanguageNames.CSharp;
-			}
-			return null;
-		}
-	}
+  static class CodeRefactoringService
+  {
+    public static string MimeTypeToLanguage (string mimeType)
+    {
+      switch (mimeType) {
+      case "text/x-csharp":
+        return LanguageNames.CSharp;
+      }
+      return null;
+    }
+  }
 }

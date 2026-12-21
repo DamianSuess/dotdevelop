@@ -29,11 +29,11 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IInstallNuGetPackageAction
-	{
-		string PackageId { get; }
-		NuGetVersion Version { get; }
-		bool IsForProject (DotNetProject project);
-	}
+  internal interface IInstallNuGetPackageAction
+  {
+    string PackageId { get; }
+    NuGetVersion Version { get; }
+    bool IsForProject (DotNetProject project);
+  }
 }
 

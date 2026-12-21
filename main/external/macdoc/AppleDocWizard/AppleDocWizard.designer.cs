@@ -8,46 +8,46 @@ using MonoMac.Foundation;
 
 namespace macdoc
 {
-	[Register ("AppleDocWizard")]
-	partial class AppleDocWizard
-	{
-		[Outlet]
-		MonoMac.AppKit.NSTextField extraStageInfoLabel { get; set; }
+  [Register ("AppleDocWizard")]
+  partial class AppleDocWizard
+  {
+    [Outlet]
+    MonoMac.AppKit.NSTextField extraStageInfoLabel { get; set; }
 
-		[Outlet]
-		MonoMac.AppKit.NSProgressIndicator progressIndicator { get; set; }
+    [Outlet]
+    MonoMac.AppKit.NSProgressIndicator progressIndicator { get; set; }
 
-		[Outlet]
-		MonoMac.AppKit.NSTextField stageLabel { get; set; }
+    [Outlet]
+    MonoMac.AppKit.NSTextField stageLabel { get; set; }
 
-		[Action ("CancelClicked:")]
-		partial void CancelClicked (MonoMac.AppKit.NSButton sender);
-		
-		void ReleaseDesignerOutlets ()
-		{
-			if (extraStageInfoLabel != null) {
-				extraStageInfoLabel.Dispose ();
-				extraStageInfoLabel = null;
-			}
+    [Action ("CancelClicked:")]
+    partial void CancelClicked (MonoMac.AppKit.NSButton sender);
+    
+    void ReleaseDesignerOutlets ()
+    {
+      if (extraStageInfoLabel != null) {
+        extraStageInfoLabel.Dispose ();
+        extraStageInfoLabel = null;
+      }
 
-			if (progressIndicator != null) {
-				progressIndicator.Dispose ();
-				progressIndicator = null;
-			}
+      if (progressIndicator != null) {
+        progressIndicator.Dispose ();
+        progressIndicator = null;
+      }
 
-			if (stageLabel != null) {
-				stageLabel.Dispose ();
-				stageLabel = null;
-			}
-		}
-	}
+      if (stageLabel != null) {
+        stageLabel.Dispose ();
+        stageLabel = null;
+      }
+    }
+  }
 
-	[Register ("AppleDocWizardController")]
-	partial class AppleDocWizardController
-	{
-		
-		void ReleaseDesignerOutlets ()
-		{
-		}
-	}
+  [Register ("AppleDocWizardController")]
+  partial class AppleDocWizardController
+  {
+    
+    void ReleaseDesignerOutlets ()
+    {
+    }
+  }
 }

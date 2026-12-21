@@ -31,13 +31,13 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public interface IBuildEngine: IDisposable
-	{
-		Task SetCulture (CultureInfo uiCulture);
-		Task SetGlobalProperties (IDictionary<string, string> properties);
-		Task<IProjectBuilder> LoadProject (string projectFile);
-		Task UnloadProject (IProjectBuilder pb);
-		Task Ping ();
-		Task CancelTask (int taskId);
-	}
+  public interface IBuildEngine: IDisposable
+  {
+    Task SetCulture (CultureInfo uiCulture);
+    Task SetGlobalProperties (IDictionary<string, string> properties);
+    Task<IProjectBuilder> LoadProject (string projectFile);
+    Task UnloadProject (IProjectBuilder pb);
+    Task Ping ();
+    Task CancelTask (int taskId);
+  }
 }

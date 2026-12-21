@@ -35,49 +35,49 @@ using System.Diagnostics;
 
 namespace MonoDevelop.Ide.Desktop
 {
-	[Flags]
-	public enum DesktopApplicationRole
-	{
-		None   = 0,
-		Viewer = 1,
-		Editor = 2,
-		Shell  = 4,
-		All    = Viewer | Editor | Shell
-	}
+  [Flags]
+  public enum DesktopApplicationRole
+  {
+    None   = 0,
+    Viewer = 1,
+    Editor = 2,
+    Shell  = 4,
+    All    = Viewer | Editor | Shell
+  }
 
-	public abstract class DesktopApplication
-	{
-		public DesktopApplication (string id, string displayName, bool isDefault)
-		{
-			if (string.IsNullOrEmpty (displayName))
-				throw new ArgumentException ("displayName cannot be empty");
-			if (string.IsNullOrEmpty (id))
-				throw new ArgumentException ("id cannot be empty");
-			this.DisplayName = displayName;
-			this.Id = id;
-			this.IsDefault = isDefault;
-		}
+  public abstract class DesktopApplication
+  {
+    public DesktopApplication (string id, string displayName, bool isDefault)
+    {
+      if (string.IsNullOrEmpty (displayName))
+        throw new ArgumentException ("displayName cannot be empty");
+      if (string.IsNullOrEmpty (id))
+        throw new ArgumentException ("id cannot be empty");
+      this.DisplayName = displayName;
+      this.Id = id;
+      this.IsDefault = isDefault;
+    }
 
-		public string DisplayName { get; private set; }
-		
-		/// <summary>
-		/// Used to uniquely identify the application or command.
-		/// </summary>
-		public string Id { get; private set; }
-		
-		public bool IsDefault { get; private set; }
-		
-		public abstract void Launch (params string[] files);
-		
-		public override int GetHashCode ()
-		{
-			return Id.GetHashCode ();
-		}
-		
-		public override bool Equals (object obj)
-		{
-			var other = obj as DesktopApplication;
-			return other != null && other.Id == Id;
-		}
-	}
+    public string DisplayName { get; private set; }
+    
+    /// <summary>
+    /// Used to uniquely identify the application or command.
+    /// </summary>
+    public string Id { get; private set; }
+    
+    public bool IsDefault { get; private set; }
+    
+    public abstract void Launch (params string[] files);
+    
+    public override int GetHashCode ()
+    {
+      return Id.GetHashCode ();
+    }
+    
+    public override bool Equals (object obj)
+    {
+      var other = obj as DesktopApplication;
+      return other != null && other.Id == Id;
+    }
+  }
 }

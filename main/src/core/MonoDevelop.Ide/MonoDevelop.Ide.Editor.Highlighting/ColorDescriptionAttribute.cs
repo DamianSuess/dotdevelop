@@ -28,21 +28,21 @@ using System;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	sealed class ColorDescriptionAttribute : Attribute
-	{
-		public string Name { get; private set; }
-		public string Description { get; set; }
-		public string VSSetting { get; set; }
-		public bool IsOptional { get; set; }
+  sealed class ColorDescriptionAttribute : Attribute
+  {
+    public string Name { get; private set; }
+    public string Description { get; set; }
+    public string VSSetting { get; set; }
+    public bool IsOptional { get; set; }
 
-		public ColorDescriptionAttribute (string name)
-		{
-			Name = name;
-		}
+    public ColorDescriptionAttribute (string name)
+    {
+      Name = name;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[ColorDescriptionAttribute: Name={0}, Description={1}, VSSetting={2}]", Name, Description, VSSetting);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("[ColorDescriptionAttribute: Name={0}, Description={1}, VSSetting={2}]", Name, Description, VSSetting);
+    }
+  }
 }

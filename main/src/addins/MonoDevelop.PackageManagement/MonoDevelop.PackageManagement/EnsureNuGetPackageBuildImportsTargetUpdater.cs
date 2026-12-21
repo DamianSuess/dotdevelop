@@ -31,82 +31,82 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.PackageManagement
 {
-	/// <summary>
-	/// Visual Studio adds an extra EnsureNuGetPackageBuildImports target to the project when
-	/// a NuGet package uses a custom MSBuild target.
-	/// 
-	/// This EnsureNuGetPackageBuildImports target has a set of Error tasks which will cause
-	/// build errors if the MSBuild target file does not exist.
-	/// 
-	/// This class updates that target so to prevent build errors occurring. When a NuGet
-	/// package is uninstalled the MSBuild import is removed from the 
-	/// EnsureNuGetPackageBuildImports target. If there are Error items left inside the
-	/// EnsureNuGetPackageBuildImports target element then the 
-	/// EnsureNuGetPackageBuildImports is removed.
-	/// </summary>
-	internal class EnsureNuGetPackageBuildImportsTargetUpdater : IDisposable
-	{
-		static readonly string NuGetTargetName = "EnsureNuGetPackageBuildImports";
+  /// <summary>
+  /// Visual Studio adds an extra EnsureNuGetPackageBuildImports target to the project when
+  /// a NuGet package uses a custom MSBuild target.
+  /// 
+  /// This EnsureNuGetPackageBuildImports target has a set of Error tasks which will cause
+  /// build errors if the MSBuild target file does not exist.
+  /// 
+  /// This class updates that target so to prevent build errors occurring. When a NuGet
+  /// package is uninstalled the MSBuild import is removed from the 
+  /// EnsureNuGetPackageBuildImports target. If there are Error items left inside the
+  /// EnsureNuGetPackageBuildImports target element then the 
+  /// EnsureNuGetPackageBuildImports is removed.
+  /// </summary>
+  internal class EnsureNuGetPackageBuildImportsTargetUpdater : IDisposable
+  {
+    static readonly string NuGetTargetName = "EnsureNuGetPackageBuildImports";
 
-		string importToRemove;
+    string importToRemove;
 
-		public EnsureNuGetPackageBuildImportsTargetUpdater ()
-		{
-			PackageManagementMSBuildExtension.Updater = this;
-		}
+    public EnsureNuGetPackageBuildImportsTargetUpdater ()
+    {
+      PackageManagementMSBuildExtension.Updater = this;
+    }
 
-		public void RemoveImport (string import)
-		{
-			importToRemove = import;
-		}
+    public void RemoveImport (string import)
+    {
+      importToRemove = import;
+    }
 
-		public void UpdateProject (MSBuildProject project)
-		{
-			if (importToRemove == null)
-				return;
+    public void UpdateProject (MSBuildProject project)
+    {
+      if (importToRemove == null)
+        return;
 
-			MSBuildTarget nugetImportTarget = FindNuGetImportTarget (project);
-			if (nugetImportTarget == null)
-				return;
+      MSBuildTarget nugetImportTarget = FindNuGetImportTarget (project);
+      if (nugetImportTarget == null)
+        return;
 
-			MSBuildTask msbuildTask = FindErrorTaskForImport (nugetImportTarget, importToRemove);
-			if (msbuildTask == null)
-				return;
+      MSBuildTask msbuildTask = FindErrorTaskForImport (nugetImportTarget, importToRemove);
+      if (msbuildTask == null)
+        return;
 
-			nugetImportTarget.RemoveTask (msbuildTask);
+      nugetImportTarget.RemoveTask (msbuildTask);
 
-			if (nugetImportTarget.Tasks.Count () == 0) {
-				project.Remove (nugetImportTarget);
-			}
-		}
+      if (nugetImportTarget.Tasks.Count () == 0) {
+        project.Remove (nugetImportTarget);
+      }
+    }
 
-		static MSBuildTarget FindNuGetImportTarget (MSBuildProject project)
-		{
-			return project.Targets
-				.FirstOrDefault (target => IsMatchIgnoringCase (target.Name, NuGetTargetName));
-		}
+    static MSBuildTarget FindNuGetImportTarget (MSBuildProject project)
+    {
+      return project.Targets
+        .FirstOrDefault (target => IsMatchIgnoringCase (target.Name, NuGetTargetName));
+    }
 
-		static MSBuildTask FindErrorTaskForImport (MSBuildTarget target, string import)
-		{
-			string condition = String.Format ("!Exists('{0}')", import);
-			return target.Tasks
-				.FirstOrDefault (task => IsMatchIgnoringCase (task.Condition, condition));
-		}
+    static MSBuildTask FindErrorTaskForImport (MSBuildTarget target, string import)
+    {
+      string condition = String.Format ("!Exists('{0}')", import);
+      return target.Tasks
+        .FirstOrDefault (task => IsMatchIgnoringCase (task.Condition, condition));
+    }
 
-		static void RemoveFromProject (XmlElement element)
-		{
-			element.ParentNode.RemoveChild (element);
-		}
+    static void RemoveFromProject (XmlElement element)
+    {
+      element.ParentNode.RemoveChild (element);
+    }
 
-		static bool IsMatchIgnoringCase (string a, string b)
-		{
-			return String.Equals (a, b, StringComparison.OrdinalIgnoreCase);
-		}
+    static bool IsMatchIgnoringCase (string a, string b)
+    {
+      return String.Equals (a, b, StringComparison.OrdinalIgnoreCase);
+    }
 
-		public void Dispose ()
-		{
-			PackageManagementMSBuildExtension.Updater = null;
-		}
-	}
+    public void Dispose ()
+    {
+      PackageManagementMSBuildExtension.Updater = null;
+    }
+  }
 }
 

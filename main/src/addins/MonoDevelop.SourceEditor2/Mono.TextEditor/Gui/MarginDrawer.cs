@@ -26,15 +26,15 @@
 using System;
 namespace Mono.TextEditor
 {
-	abstract class MarginDrawer
-	{
-		public bool IsTransparent {
-			get {
-				return true;
-			}
-		}
-		
-		public abstract void Draw (Cairo.Context cr, Cairo.Rectangle erea);
-	}
+  abstract class MarginDrawer
+  {
+    public bool IsTransparent {
+      get {
+        return true;
+      }
+    }
+    
+    public abstract void Draw (Cairo.Context cr, Cairo.Rectangle erea);
+  }
 }
 

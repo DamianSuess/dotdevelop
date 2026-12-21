@@ -32,92 +32,92 @@ using MonoDevelop.PerformanceTesting;
 
 namespace Mono.Debugging.PerfTests
 {
-	public abstract class SteppingTests : PerfTestBase
-	{
-		protected SteppingTests (string de)
-			: base (de)
-		{
-		}
+  public abstract class SteppingTests : PerfTestBase
+  {
+    protected SteppingTests (string de)
+      : base (de)
+    {
+    }
 
-		[OneTimeSetUp]
-		public override void SetUp ()
-		{
-			base.SetUp ();
-			Start ("BreakpointsAndStepping");
-		}
+    [OneTimeSetUp]
+    public override void SetUp ()
+    {
+      base.SetUp ();
+      Start ("BreakpointsAndStepping");
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.01)]
-		public void DebuggerStartup ()
-		{
-			InitializeTest ();
-			AddBreakpoint ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
+    [Test]
+    [Benchmark (Tolerance = 0.01)]
+    public void DebuggerStartup ()
+    {
+      InitializeTest ();
+      AddBreakpoint ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
 
-			BenchmarkAction (() => {
-				StartTest ("OneLineProperty");
-			});
-		}
+      BenchmarkAction (() => {
+        StartTest ("OneLineProperty");
+      });
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.1)]
-		public void OneLineProperty ()
-		{
-			InitializeTest ();
-			AddBreakpoint ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
-			StartTest ("OneLineProperty");
-			CheckPosition ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
+    [Test]
+    [Benchmark (Tolerance = 0.1)]
+    public void OneLineProperty ()
+    {
+      InitializeTest ();
+      AddBreakpoint ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
+      StartTest ("OneLineProperty");
+      CheckPosition ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
 
-			BenchmarkAction (() => {
-				StepIn ("3722cad3-7da1-4c86-a398-bb2cf6cc65a9", "{");
-				StepIn ("3722cad3-7da1-4c86-a398-bb2cf6cc65a9", "return");
-				StepIn ("3722cad3-7da1-4c86-a398-bb2cf6cc65a9", "}");
-				StepIn ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
-				StepIn ("36c0a44a-44ac-4676-b99b-9a58b73bae9d");
-			});
-		}
+      BenchmarkAction (() => {
+        StepIn ("3722cad3-7da1-4c86-a398-bb2cf6cc65a9", "{");
+        StepIn ("3722cad3-7da1-4c86-a398-bb2cf6cc65a9", "return");
+        StepIn ("3722cad3-7da1-4c86-a398-bb2cf6cc65a9", "}");
+        StepIn ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
+        StepIn ("36c0a44a-44ac-4676-b99b-9a58b73bae9d");
+      });
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.1)]
-		public void StepOverPropertiesAndOperators1 ()
-		{
-			InitializeTest ();
-			Session.Options.StepOverPropertiesAndOperators = true;
-			AddBreakpoint ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
-			StartTest ("OneLineProperty");
-			CheckPosition ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
+    [Test]
+    [Benchmark (Tolerance = 0.1)]
+    public void StepOverPropertiesAndOperators1 ()
+    {
+      InitializeTest ();
+      Session.Options.StepOverPropertiesAndOperators = true;
+      AddBreakpoint ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
+      StartTest ("OneLineProperty");
+      CheckPosition ("8e7787ed-699f-4512-b52a-5a0629a0b9eb");
 
-			BenchmarkAction (() => {
-				StepIn ("36c0a44a-44ac-4676-b99b-9a58b73bae9d");
-			});
-		}
+      BenchmarkAction (() => {
+        StepIn ("36c0a44a-44ac-4676-b99b-9a58b73bae9d");
+      });
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.1)]
-		public void StepOverPropertiesAndOperators2 ()
-		{
-			InitializeTest ();
-			Session.Options.StepOverPropertiesAndOperators = true;
-			AddBreakpoint ("6049ea77-e04a-43ba-907a-5d198727c448");
-			StartTest ("TestOperators");
-			CheckPosition ("6049ea77-e04a-43ba-907a-5d198727c448");
+    [Test]
+    [Benchmark (Tolerance = 0.1)]
+    public void StepOverPropertiesAndOperators2 ()
+    {
+      InitializeTest ();
+      Session.Options.StepOverPropertiesAndOperators = true;
+      AddBreakpoint ("6049ea77-e04a-43ba-907a-5d198727c448");
+      StartTest ("TestOperators");
+      CheckPosition ("6049ea77-e04a-43ba-907a-5d198727c448");
 
-			BenchmarkAction (() => {
-				StepIn ("49737db6-e62b-4c5e-8758-1a9d655be11a");
-			});
-		}
+      BenchmarkAction (() => {
+        StepIn ("49737db6-e62b-4c5e-8758-1a9d655be11a");
+      });
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.1)]
-		public void StaticConstructorStepping ()
-		{
-			InitializeTest ();
-			AddBreakpoint ("6c42f31b-ca4f-4963-bca1-7d7c163087f1");
-			StartTest ("StaticConstructorStepping");
-			CheckPosition ("6c42f31b-ca4f-4963-bca1-7d7c163087f1");
+    [Test]
+    [Benchmark (Tolerance = 0.1)]
+    public void StaticConstructorStepping ()
+    {
+      InitializeTest ();
+      AddBreakpoint ("6c42f31b-ca4f-4963-bca1-7d7c163087f1");
+      StartTest ("StaticConstructorStepping");
+      CheckPosition ("6c42f31b-ca4f-4963-bca1-7d7c163087f1");
 
-			BenchmarkAction (() => {
-				StepOver ("7e6862cd-bf31-486c-94fe-19933ae46094");
-			});
-		}
-	}
+      BenchmarkAction (() => {
+        StepOver ("7e6862cd-bf31-486c-94fe-19933ae46094");
+      });
+    }
+  }
 }

@@ -31,20 +31,20 @@ using NUnit.Framework;
 
 namespace MonoDevelop.AspNet.Tests.Html
 {
-	[TestFixture]
-	class HtmlParsingTests : ParsingTests
-	{
-		public override XmlRootState CreateRootState ()
-		{
-			return new XmlRootState (new HtmlTagState (), new HtmlClosingTagState (true));
-		}
-		
-		
-		[Test]
-		public void TestAutoClosing ()
-		{
-			var parser = new TestXmlParser (CreateRootState ());
-			parser.Parse (@"
+  [TestFixture]
+  class HtmlParsingTests : ParsingTests
+  {
+    public override XmlRootState CreateRootState ()
+    {
+      return new XmlRootState (new HtmlTagState (), new HtmlClosingTagState (true));
+    }
+    
+    
+    [Test]
+    public void TestAutoClosing ()
+    {
+      var parser = new TestXmlParser (CreateRootState ());
+      parser.Parse (@"
 <html>
 	<body>
 		<p><img>$
@@ -57,25 +57,25 @@ namespace MonoDevelop.AspNet.Tests.Html
 	</body>
 </html>
 ",
-				delegate {
-					parser.AssertPath ("//html/body/p");
-				},
-				delegate {
-					parser.AssertPath ("//html/body/div");
-				},
-				delegate {
-					parser.AssertPath ("//html/body/p/a/b");
-				},
-				delegate {
-					parser.AssertPath ("//html/body/p");
-				},
-				delegate {
-					parser.AssertPath ("//html/body/div/div");
-				}
-			);
-			parser.AssertEmpty ();
-			parser.AssertErrorCount (1);
-		}
-		
-	}
+        delegate {
+          parser.AssertPath ("//html/body/p");
+        },
+        delegate {
+          parser.AssertPath ("//html/body/div");
+        },
+        delegate {
+          parser.AssertPath ("//html/body/p/a/b");
+        },
+        delegate {
+          parser.AssertPath ("//html/body/p");
+        },
+        delegate {
+          parser.AssertPath ("//html/body/div/div");
+        }
+      );
+      parser.AssertEmpty ();
+      parser.AssertErrorCount (1);
+    }
+    
+  }
 }

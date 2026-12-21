@@ -29,14 +29,14 @@ using System;
 
 namespace CompletionDbTest
 {
-	[SomeTest]
-	public partial class PartialTest
-	{
-		public string Field3;
-		public string Property3 { get { return ""; } }
-		public event EventHandler Event3;
-		public void Method3 () { }
-		public class Inner3 {
-		}
-	}
+  [SomeTest]
+  public partial class PartialTest
+  {
+    public string Field3;
+    public string Property3 { get { return ""; } }
+    public event EventHandler Event3;
+    public void Method3 () { }
+    public class Inner3 {
+    }
+  }
 }

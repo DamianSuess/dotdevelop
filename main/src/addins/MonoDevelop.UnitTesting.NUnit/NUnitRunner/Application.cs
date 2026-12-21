@@ -30,16 +30,16 @@ using MonoDevelop.UnitTesting.NUnit;
 
 namespace NUnitRunner
 {
-	public class Application
-	{
-		static RemoteProcessServer server;
+  public class Application
+  {
+    static RemoteProcessServer server;
 
-		public static void Main (string [] args)
-		{
-			NUnitTestRunner.PreloadAssemblies ();
-			server = new RemoteProcessServer ();
-			server.Connect (args, new RemoteNUnitTestRunner (server));
-		}
-	}
+    public static void Main (string [] args)
+    {
+      NUnitTestRunner.PreloadAssemblies ();
+      server = new RemoteProcessServer ();
+      server.Connect (args, new RemoteNUnitTestRunner (server));
+    }
+  }
 }
 

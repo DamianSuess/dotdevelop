@@ -36,274 +36,274 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging.Gui
 {
-	[System.ComponentModel.ToolboxItem (true)]
-	public partial class GtkNuGetPackageMetadataOptionsPanelWidget : Gtk.Bin
-	{
-		NuGetPackageMetadata metadata;
-		bool projectOriginallyHadMetadata;
-		bool hasPackageId;
-		List<CultureInfo> languages;
-		ListStore languagesListStore;
+  [System.ComponentModel.ToolboxItem (true)]
+  public partial class GtkNuGetPackageMetadataOptionsPanelWidget : Gtk.Bin
+  {
+    NuGetPackageMetadata metadata;
+    bool projectOriginallyHadMetadata;
+    bool hasPackageId;
+    List<CultureInfo> languages;
+    ListStore languagesListStore;
 
-		public GtkNuGetPackageMetadataOptionsPanelWidget ()
-		{
-			this.Build ();
+    public GtkNuGetPackageMetadataOptionsPanelWidget ()
+    {
+      this.Build ();
 
-			PopulateLanguages ();
+      PopulateLanguages ();
 
-			SetupAccessibility ();
-		}
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			packageDescriptionPaddingLabel.Accessible.Role = Atk.Role.Filler;
-			packageReleaseNotesPaddingLabel.Accessible.Role = Atk.Role.Filler;
+    void SetupAccessibility ()
+    {
+      packageDescriptionPaddingLabel.Accessible.Role = Atk.Role.Filler;
+      packageReleaseNotesPaddingLabel.Accessible.Role = Atk.Role.Filler;
 
-			packageIdTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.ID",
-				packageIdLabel,
-				GettextCatalog.GetString ("Enter the ID of the NuGet package"));
+      packageIdTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.ID",
+        packageIdLabel,
+        GettextCatalog.GetString ("Enter the ID of the NuGet package"));
 
-			packageVersionTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Version",
-				packageVersionLabel,
-				GettextCatalog.GetString ("Enter the version of the NuGet package"));
+      packageVersionTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Version",
+        packageVersionLabel,
+        GettextCatalog.GetString ("Enter the version of the NuGet package"));
 
-			packageAuthorsTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Authors",
-				packageAuthorsLabel,
-				GettextCatalog.GetString ("Enter the authors of the NuGet package"));
+      packageAuthorsTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Authors",
+        packageAuthorsLabel,
+        GettextCatalog.GetString ("Enter the authors of the NuGet package"));
 
-			packageDescriptionTextView.SetCommonAccessibilityAttributes ("NuGetMetadata.Description",
-				packageDescriptionLabel,
-				GettextCatalog.GetString ("Enter the description of the NuGet package"));
+      packageDescriptionTextView.SetCommonAccessibilityAttributes ("NuGetMetadata.Description",
+        packageDescriptionLabel,
+        GettextCatalog.GetString ("Enter the description of the NuGet package"));
 
-			packageOwnersTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Owners",
-				packageOwnersLabel,
-				GettextCatalog.GetString ("Enter the owners of the NuGet package"));
+      packageOwnersTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Owners",
+        packageOwnersLabel,
+        GettextCatalog.GetString ("Enter the owners of the NuGet package"));
 
-			packageCopyrightTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Copyright",
-				packageCopyrightLabel,
-				GettextCatalog.GetString ("Enter the copyright statement for the NuGet package"));
+      packageCopyrightTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Copyright",
+        packageCopyrightLabel,
+        GettextCatalog.GetString ("Enter the copyright statement for the NuGet package"));
 
-			packageTitleTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Title",
-				packageTitleLabel,
-				GettextCatalog.GetString ("Enter the title of the NuGet package"));
+      packageTitleTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Title",
+        packageTitleLabel,
+        GettextCatalog.GetString ("Enter the title of the NuGet package"));
 
-			packageSummaryTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Summary",
-				packageSummaryLabel,
-				GettextCatalog.GetString ("Enter the summary for the NuGet package"));
+      packageSummaryTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Summary",
+        packageSummaryLabel,
+        GettextCatalog.GetString ("Enter the summary for the NuGet package"));
 
-			packageProjectUrlTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.URL",
-				packageProjectUrlLabel,
-				GettextCatalog.GetString ("Enter the project URL for the NuGet package"));
+      packageProjectUrlTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.URL",
+        packageProjectUrlLabel,
+        GettextCatalog.GetString ("Enter the project URL for the NuGet package"));
 
-			packageIconUrlTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Icon",
-				packageIconUrlLabel,
-				GettextCatalog.GetString ("Enter the URL for the NuGet package's icon"));
+      packageIconUrlTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Icon",
+        packageIconUrlLabel,
+        GettextCatalog.GetString ("Enter the URL for the NuGet package's icon"));
 
-			packageLicenseUrlTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.licence",
-				packageLicenseUrlLabel,
-				GettextCatalog.GetString ("Enter the URL for the NuGet package's license"));
+      packageLicenseUrlTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.licence",
+        packageLicenseUrlLabel,
+        GettextCatalog.GetString ("Enter the URL for the NuGet package's license"));
 
-			packageRequireLicenseAcceptanceCheckBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Acceptance",
-				packageRequireLicenseAcceptanceLabel,
-				GettextCatalog.GetString ("Check to require the user to accept the NuGet package's license"));
+      packageRequireLicenseAcceptanceCheckBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Acceptance",
+        packageRequireLicenseAcceptanceLabel,
+        GettextCatalog.GetString ("Check to require the user to accept the NuGet package's license"));
 
-			packageDevelopmentDependencyCheckBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Development",
-				packageDevelopmentDependencyLabel,
-				GettextCatalog.GetString ("Check to indicate that this is a development dependency"));
+      packageDevelopmentDependencyCheckBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Development",
+        packageDevelopmentDependencyLabel,
+        GettextCatalog.GetString ("Check to indicate that this is a development dependency"));
 
-			packageTagsTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Tags",
-				packageTagsLabel,
-				GettextCatalog.GetString ("Enter the tags for this NuGet package"));
+      packageTagsTextBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Tags",
+        packageTagsLabel,
+        GettextCatalog.GetString ("Enter the tags for this NuGet package"));
 
-			packageLanguageComboBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Language",
-				packageLanguageLabel,
-				GettextCatalog.GetString ("Select the language for this NuGet package"));
+      packageLanguageComboBox.SetCommonAccessibilityAttributes ("NuGetMetadata.Language",
+        packageLanguageLabel,
+        GettextCatalog.GetString ("Select the language for this NuGet package"));
 
-			packageReleaseNotesTextView.SetCommonAccessibilityAttributes ("NuGetMetadata.ReleaseNotes",
-				packageReleaseNotesLabel,
-				GettextCatalog.GetString ("Enter the release notes for this NuGet package"));
-		}
+      packageReleaseNotesTextView.SetCommonAccessibilityAttributes ("NuGetMetadata.ReleaseNotes",
+        packageReleaseNotesLabel,
+        GettextCatalog.GetString ("Enter the release notes for this NuGet package"));
+    }
 
-		internal static System.Action<bool> OnProjectHasMetadataChanged;
+    internal static System.Action<bool> OnProjectHasMetadataChanged;
 
-		internal void Load (PackagingProject project)
-		{
-			metadata = project.GetPackageMetadata ();
-			LoadMetadata ();
-		}
+    internal void Load (PackagingProject project)
+    {
+      metadata = project.GetPackageMetadata ();
+      LoadMetadata ();
+    }
 
-		internal void Load (DotNetProject project)
-		{
-			metadata = new NuGetPackageMetadata ();
-			metadata.Load (project);
-			LoadMetadata ();
+    internal void Load (DotNetProject project)
+    {
+      metadata = new NuGetPackageMetadata ();
+      metadata.Load (project);
+      LoadMetadata ();
 
-			projectOriginallyHadMetadata = ProjectHasMetadata ();
-			hasPackageId = projectOriginallyHadMetadata;
-			packageIdTextBox.Changed += PackageIdTextBoxChanged;
-		}
+      projectOriginallyHadMetadata = ProjectHasMetadata ();
+      hasPackageId = projectOriginallyHadMetadata;
+      packageIdTextBox.Changed += PackageIdTextBoxChanged;
+    }
 
-		void LoadMetadata ()
-		{
-			packageIdTextBox.Text = GetTextBoxText (metadata.Id);
-			packageVersionTextBox.Text = GetTextBoxText (metadata.Version);
-			packageAuthorsTextBox.Text = GetTextBoxText (metadata.Authors);
-			packageDescriptionTextView.Buffer.Text = GetTextBoxText (metadata.Description);
+    void LoadMetadata ()
+    {
+      packageIdTextBox.Text = GetTextBoxText (metadata.Id);
+      packageVersionTextBox.Text = GetTextBoxText (metadata.Version);
+      packageAuthorsTextBox.Text = GetTextBoxText (metadata.Authors);
+      packageDescriptionTextView.Buffer.Text = GetTextBoxText (metadata.Description);
 
-			packageCopyrightTextBox.Text = GetTextBoxText (metadata.Copyright);
-			packageDevelopmentDependencyCheckBox.Active = metadata.DevelopmentDependency;
-			packageIconUrlTextBox.Text = GetTextBoxText (metadata.IconUrl);
-			LoadLanguage (metadata.Language);
-			packageLicenseUrlTextBox.Text = GetTextBoxText (metadata.LicenseUrl);
-			packageOwnersTextBox.Text = GetTextBoxText (metadata.Owners);
-			packageProjectUrlTextBox.Text = GetTextBoxText (metadata.ProjectUrl);
-			packageReleaseNotesTextView.Buffer.Text = GetTextBoxText (metadata.ReleaseNotes);
-			packageRequireLicenseAcceptanceCheckBox.Active = metadata.RequireLicenseAcceptance;
-			packageSummaryTextBox.Text = GetTextBoxText (metadata.Summary);
-			packageTagsTextBox.Text = GetTextBoxText (metadata.Tags);
-			packageTitleTextBox.Text = GetTextBoxText (metadata.Title);
-		}
+      packageCopyrightTextBox.Text = GetTextBoxText (metadata.Copyright);
+      packageDevelopmentDependencyCheckBox.Active = metadata.DevelopmentDependency;
+      packageIconUrlTextBox.Text = GetTextBoxText (metadata.IconUrl);
+      LoadLanguage (metadata.Language);
+      packageLicenseUrlTextBox.Text = GetTextBoxText (metadata.LicenseUrl);
+      packageOwnersTextBox.Text = GetTextBoxText (metadata.Owners);
+      packageProjectUrlTextBox.Text = GetTextBoxText (metadata.ProjectUrl);
+      packageReleaseNotesTextView.Buffer.Text = GetTextBoxText (metadata.ReleaseNotes);
+      packageRequireLicenseAcceptanceCheckBox.Active = metadata.RequireLicenseAcceptance;
+      packageSummaryTextBox.Text = GetTextBoxText (metadata.Summary);
+      packageTagsTextBox.Text = GetTextBoxText (metadata.Tags);
+      packageTitleTextBox.Text = GetTextBoxText (metadata.Title);
+    }
 
-		static string GetTextBoxText (string text)
-		{
-			return text ?? string.Empty;
-		}
+    static string GetTextBoxText (string text)
+    {
+      return text ?? string.Empty;
+    }
 
-		void LoadLanguage (string language)
-		{
-			if (string.IsNullOrEmpty (language)) {
-				packageLanguageComboBox.Active = 0;
-				return;
-			}
+    void LoadLanguage (string language)
+    {
+      if (string.IsNullOrEmpty (language)) {
+        packageLanguageComboBox.Active = 0;
+        return;
+      }
 
-			int index = GetLanguageIndex (language);
-			if (index >= 0) {
-				packageLanguageComboBox.Active = index + 1;
-				return;
-			}
+      int index = GetLanguageIndex (language);
+      if (index >= 0) {
+        packageLanguageComboBox.Active = index + 1;
+        return;
+      }
 
-			// Language does not match so we need to add it to the combo box.
-			TreeIter iter = languagesListStore.AppendValues (language);
-			packageLanguageComboBox.SetActiveIter (iter);
-		}
+      // Language does not match so we need to add it to the combo box.
+      TreeIter iter = languagesListStore.AppendValues (language);
+      packageLanguageComboBox.SetActiveIter (iter);
+    }
 
-		int GetLanguageIndex (string language)
-		{
-			for (int i = 0; i < languages.Count; ++i) {
-				CultureInfo culture = languages [i];
-				if (string.Equals (culture.Name, language, StringComparison.OrdinalIgnoreCase)) {
-					return i;
-				}
-			}
-			return -1;
-		}
+    int GetLanguageIndex (string language)
+    {
+      for (int i = 0; i < languages.Count; ++i) {
+        CultureInfo culture = languages [i];
+        if (string.Equals (culture.Name, language, StringComparison.OrdinalIgnoreCase)) {
+          return i;
+        }
+      }
+      return -1;
+    }
 
-		internal void Save (PackagingProject project)
-		{
-			UpdateMetadata ();
-			project.UpdatePackageMetadata (metadata);
-		}
+    internal void Save (PackagingProject project)
+    {
+      UpdateMetadata ();
+      project.UpdatePackageMetadata (metadata);
+    }
 
-		internal void Save (DotNetProject project)
-		{
-			UpdateMetadata ();
-			metadata.UpdateProject (project);
+    internal void Save (DotNetProject project)
+    {
+      UpdateMetadata ();
+      metadata.UpdateProject (project);
 
-			if (!projectOriginallyHadMetadata && ProjectHasMetadata ()) {
-				project.ReloadProjectBuilder ();
+      if (!projectOriginallyHadMetadata && ProjectHasMetadata ()) {
+        project.ReloadProjectBuilder ();
 
-				EnsureBuildPackagingNuGetPackageIsInstalled (project);
-			}
-		}
+        EnsureBuildPackagingNuGetPackageIsInstalled (project);
+      }
+    }
 
-		void EnsureBuildPackagingNuGetPackageIsInstalled (DotNetProject project)
-		{
-			if (!project.IsBuildPackagingNuGetPackageInstalled ()) {
-				var extension = project.GetFlavor<DotNetProjectPackagingExtension> ();
-				extension.InstallBuildPackagingNuGetAfterWrite = true;
-			}
-		}
+    void EnsureBuildPackagingNuGetPackageIsInstalled (DotNetProject project)
+    {
+      if (!project.IsBuildPackagingNuGetPackageInstalled ()) {
+        var extension = project.GetFlavor<DotNetProjectPackagingExtension> ();
+        extension.InstallBuildPackagingNuGetAfterWrite = true;
+      }
+    }
 
-		void UpdateMetadata ()
-		{
-			metadata.Id = packageIdTextBox.Text;
-			metadata.Version = packageVersionTextBox.Text;
-			metadata.Authors = packageAuthorsTextBox.Text;
-			metadata.Description = packageDescriptionTextView.Buffer.Text;
+    void UpdateMetadata ()
+    {
+      metadata.Id = packageIdTextBox.Text;
+      metadata.Version = packageVersionTextBox.Text;
+      metadata.Authors = packageAuthorsTextBox.Text;
+      metadata.Description = packageDescriptionTextView.Buffer.Text;
 
-			metadata.Copyright = packageCopyrightTextBox.Text;
-			metadata.DevelopmentDependency = packageDevelopmentDependencyCheckBox.Active;
-			metadata.IconUrl = packageIconUrlTextBox.Text;
-			//metadata.Language = GetSelectedLanguage ();
-			metadata.LicenseUrl = packageLicenseUrlTextBox.Text;
-			metadata.Owners = packageOwnersTextBox.Text;
-			metadata.ProjectUrl = packageProjectUrlTextBox.Text;
-			metadata.ReleaseNotes = packageReleaseNotesTextView.Buffer.Text;
-			metadata.RequireLicenseAcceptance = packageRequireLicenseAcceptanceCheckBox.Active;
-			metadata.Summary = packageSummaryTextBox.Text;
-			metadata.Tags = packageTagsTextBox.Text;
-			metadata.Title = packageTitleTextBox.Text;
-		}
+      metadata.Copyright = packageCopyrightTextBox.Text;
+      metadata.DevelopmentDependency = packageDevelopmentDependencyCheckBox.Active;
+      metadata.IconUrl = packageIconUrlTextBox.Text;
+      //metadata.Language = GetSelectedLanguage ();
+      metadata.LicenseUrl = packageLicenseUrlTextBox.Text;
+      metadata.Owners = packageOwnersTextBox.Text;
+      metadata.ProjectUrl = packageProjectUrlTextBox.Text;
+      metadata.ReleaseNotes = packageReleaseNotesTextView.Buffer.Text;
+      metadata.RequireLicenseAcceptance = packageRequireLicenseAcceptanceCheckBox.Active;
+      metadata.Summary = packageSummaryTextBox.Text;
+      metadata.Tags = packageTagsTextBox.Text;
+      metadata.Title = packageTitleTextBox.Text;
+    }
 
-		// string GetSelectedLanguage ()
-		// {
-		// 	if (packageLanguageComboBox.Active == 0) {
-		// 		// 'None' selected.
-		// 		return string.Empty;
-		// 	}
+    // string GetSelectedLanguage ()
+    // {
+    //   if (packageLanguageComboBox.Active == 0) {
+    //     // 'None' selected.
+    //     return string.Empty;
+    //   }
 
-		// 	int languageIndex = packageLanguageComboBox.Active - 1;
-		// 	if (languageIndex < languages.Count) {
-		// 		return languages [languageIndex].Name;
-		// 	}
+    //   int languageIndex = packageLanguageComboBox.Active - 1;
+    //   if (languageIndex < languages.Count) {
+    //     return languages [languageIndex].Name;
+    //   }
 
-			// No match for language so just return the combo box text.
-			//return packageLanguageComboBox.ActiveText;
-		//}
+      // No match for language so just return the combo box text.
+      //return packageLanguageComboBox.ActiveText;
+    //}
 
-		void PopulateLanguages ()
-		{
-			languagesListStore = new ListStore (typeof (string));
-			packageLanguageComboBox.Model = languagesListStore;
+    void PopulateLanguages ()
+    {
+      languagesListStore = new ListStore (typeof (string));
+      packageLanguageComboBox.Model = languagesListStore;
 
-			languages = new List<CultureInfo> ();
+      languages = new List<CultureInfo> ();
 
-			foreach (CultureInfo culture in CultureInfo.GetCultures (CultureTypes.AllCultures)) {
-				if (!string.IsNullOrEmpty (culture.Name)) {
-					languages.Add (culture);
-				}
-			}
+      foreach (CultureInfo culture in CultureInfo.GetCultures (CultureTypes.AllCultures)) {
+        if (!string.IsNullOrEmpty (culture.Name)) {
+          languages.Add (culture);
+        }
+      }
 
-			languages.Sort (CompareLanguages);
+      languages.Sort (CompareLanguages);
 
-			languagesListStore.AppendValues (GettextCatalog.GetString ("None"));
+      languagesListStore.AppendValues (GettextCatalog.GetString ("None"));
 
-			foreach (CultureInfo language in languages) {
-				languagesListStore.AppendValues (language.DisplayName);
-			}
+      foreach (CultureInfo language in languages) {
+        languagesListStore.AppendValues (language.DisplayName);
+      }
 
-			packageLanguageComboBox.Active = 0;
-		}
+      packageLanguageComboBox.Active = 0;
+    }
 
-		static int CompareLanguages (CultureInfo x, CultureInfo y)
-		{
-			return string.Compare (x.DisplayName, y.DisplayName, StringComparison.CurrentCulture);
-		}
+    static int CompareLanguages (CultureInfo x, CultureInfo y)
+    {
+      return string.Compare (x.DisplayName, y.DisplayName, StringComparison.CurrentCulture);
+    }
 
-		bool ProjectHasMetadata ()
-		{
-			return !string.IsNullOrEmpty (metadata.Id);
-		}
+    bool ProjectHasMetadata ()
+    {
+      return !string.IsNullOrEmpty (metadata.Id);
+    }
 
-		void PackageIdTextBoxChanged (object sender, EventArgs e)
-		{
-			bool anyPackageIdText = !string.IsNullOrEmpty (packageIdTextBox.Text);
+    void PackageIdTextBoxChanged (object sender, EventArgs e)
+    {
+      bool anyPackageIdText = !string.IsNullOrEmpty (packageIdTextBox.Text);
 
-			if (anyPackageIdText != hasPackageId) {
-				hasPackageId = anyPackageIdText;
-				OnProjectHasMetadataChanged?.Invoke (hasPackageId);
-			}
-		}
-	}
+      if (anyPackageIdText != hasPackageId) {
+        hasPackageId = anyPackageIdText;
+        OnProjectHasMetadataChanged?.Invoke (hasPackageId);
+      }
+    }
+  }
 }
 

@@ -29,8 +29,8 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components
 {
-	public class RadioButtonContextMenuItemGroup
-	{
-		internal List<object> Items = new List<object> ();
-	}
+  public class RadioButtonContextMenuItemGroup
+  {
+    internal List<object> Items = new List<object> ();
+  }
 }

@@ -28,68 +28,68 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.Ide.Editor.TextMate
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public class TextMateIndentationTextEditorExtension : TextEditorExtension
-	{
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public class TextMateIndentationTextEditorExtension : TextEditorExtension
+  {
         protected override void Initialize ()
-		{
-			base.Initialize ();
+    {
+      base.Initialize ();
 
             Editor.MimeTypeChanged += Editor_MimeTypeChanged;
-			Editor_MimeTypeChanged (this, EventArgs.Empty);
-		}
+      Editor_MimeTypeChanged (this, EventArgs.Empty);
+    }
 
-		void Editor_MimeTypeChanged (object sender, EventArgs e)
-		{
-			var engine = new TextMateIndentationTracker (Editor);
+    void Editor_MimeTypeChanged (object sender, EventArgs e)
+    {
+      var engine = new TextMateIndentationTracker (Editor);
             if (engine.DocumentIndentEngine.IsValid) {
                 Editor.IndentationTracker = engine;
             }
         }
 
         public override void Dispose ()
-		{
-			Editor.MimeTypeChanged -= Editor_MimeTypeChanged;
+    {
+      Editor.MimeTypeChanged -= Editor_MimeTypeChanged;
 
-			base.Dispose ();
-		}
+      base.Dispose ();
+    }
 
-		public override bool KeyPress (KeyDescriptor descriptor)
-		{
-			var indentationTracker = Editor?.IndentationTracker;
-			if (indentationTracker == null || !DefaultSourceEditorOptions.Instance.OnTheFlyFormatting)
-				return base.KeyPress (descriptor);
-			bool isActive = (indentationTracker.SupportedFeatures & IndentationTrackerFeatures.CustomIndentationEngine) != IndentationTrackerFeatures.CustomIndentationEngine;
-			if (isActive && descriptor.SpecialKey == SpecialKey.Return) {
-				if (Editor.Options.IndentStyle == IndentStyle.Virtual) {
-					if (Editor.GetLine (Editor.CaretLine).Length == 0)
-						Editor.CaretColumn = Editor.GetVirtualIndentationColumn (Editor.CaretLine);
-				} else {
-					using (var undo = Editor.OpenUndoGroup ()) {
-						DoReSmartIndent ();
-						var result = base.KeyPress (descriptor);
-						DoReSmartIndent ();
-						return result;
-					}
-				}
-			}
-			return base.KeyPress (descriptor);
-		}
+    public override bool KeyPress (KeyDescriptor descriptor)
+    {
+      var indentationTracker = Editor?.IndentationTracker;
+      if (indentationTracker == null || !DefaultSourceEditorOptions.Instance.OnTheFlyFormatting)
+        return base.KeyPress (descriptor);
+      bool isActive = (indentationTracker.SupportedFeatures & IndentationTrackerFeatures.CustomIndentationEngine) != IndentationTrackerFeatures.CustomIndentationEngine;
+      if (isActive && descriptor.SpecialKey == SpecialKey.Return) {
+        if (Editor.Options.IndentStyle == IndentStyle.Virtual) {
+          if (Editor.GetLine (Editor.CaretLine).Length == 0)
+            Editor.CaretColumn = Editor.GetVirtualIndentationColumn (Editor.CaretLine);
+        } else {
+          using (var undo = Editor.OpenUndoGroup ()) {
+            DoReSmartIndent ();
+            var result = base.KeyPress (descriptor);
+            DoReSmartIndent ();
+            return result;
+          }
+        }
+      }
+      return base.KeyPress (descriptor);
+    }
 
-		void DoReSmartIndent ()
-		{
-			if (DefaultSourceEditorOptions.Instance.IndentStyle == IndentStyle.Auto) {
-				Editor.FixVirtualIndentation ();
-				return;
-			}
-			Editor.EnsureCaretIsNotVirtual ();
-			var indent = Editor.GetVirtualIndentationString (Editor.CaretLine);
-			var line = Editor.GetLine (Editor.CaretLine);
-			var actualIndent = line.GetIndentation (Editor);
-			if (actualIndent != indent) {
-				Editor.ReplaceText (line.Offset, actualIndent.Length, indent);
-			}
-			Editor.FixVirtualIndentation ();
-		}
-	}
+    void DoReSmartIndent ()
+    {
+      if (DefaultSourceEditorOptions.Instance.IndentStyle == IndentStyle.Auto) {
+        Editor.FixVirtualIndentation ();
+        return;
+      }
+      Editor.EnsureCaretIsNotVirtual ();
+      var indent = Editor.GetVirtualIndentationString (Editor.CaretLine);
+      var line = Editor.GetLine (Editor.CaretLine);
+      var actualIndent = line.GetIndentation (Editor);
+      if (actualIndent != indent) {
+        Editor.ReplaceText (line.Offset, actualIndent.Length, indent);
+      }
+      Editor.FixVirtualIndentation ();
+    }
+  }
 }

@@ -29,58 +29,58 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableInstallNuGetPackageAction : InstallNuGetPackageAction
-	{
-		public FakeNuGetProjectContext ProjectContext;
-		public FakeNuGetPackageManager PackageManager;
-		public PackageManagementEvents PackageManagementEvents;
-		public FakeLicenseAcceptanceService LicenseAcceptanceService = new FakeLicenseAcceptanceService ();
-		public FakeFileRemover FileRemover = new FakeFileRemover ();
+  class TestableInstallNuGetPackageAction : InstallNuGetPackageAction
+  {
+    public FakeNuGetProjectContext ProjectContext;
+    public FakeNuGetPackageManager PackageManager;
+    public PackageManagementEvents PackageManagementEvents;
+    public FakeLicenseAcceptanceService LicenseAcceptanceService = new FakeLicenseAcceptanceService ();
+    public FakeFileRemover FileRemover = new FakeFileRemover ();
 
-		public TestableInstallNuGetPackageAction (
-			IEnumerable<SourceRepository> primarySources,
-			FakeSolutionManager solutionManager,
-			FakeDotNetProject project)
-			: this (
-				primarySources,
-				solutionManager,
-				project,
-				new FakeNuGetProjectContext (),
-				new FakeNuGetPackageManager (),
-				new PackageManagementEvents ())
-		{
-		}
-		public TestableInstallNuGetPackageAction (
-			IEnumerable<SourceRepository> primarySources,
-			FakeSolutionManager solutionManager,
-			FakeDotNetProject dotNetProject,
-			FakeNuGetProjectContext projectContext,
-			FakeNuGetPackageManager packageManager,
-			PackageManagementEvents packageManagementEvents)
-			: base (
-				primarySources,
-				null,
-				solutionManager,
-				dotNetProject,
-				projectContext,
-				packageManager,
-				packageManagementEvents)
-		{
-			ProjectContext = projectContext;
-			PackageManager = packageManager;
+    public TestableInstallNuGetPackageAction (
+      IEnumerable<SourceRepository> primarySources,
+      FakeSolutionManager solutionManager,
+      FakeDotNetProject project)
+      : this (
+        primarySources,
+        solutionManager,
+        project,
+        new FakeNuGetProjectContext (),
+        new FakeNuGetPackageManager (),
+        new PackageManagementEvents ())
+    {
+    }
+    public TestableInstallNuGetPackageAction (
+      IEnumerable<SourceRepository> primarySources,
+      FakeSolutionManager solutionManager,
+      FakeDotNetProject dotNetProject,
+      FakeNuGetProjectContext projectContext,
+      FakeNuGetPackageManager packageManager,
+      PackageManagementEvents packageManagementEvents)
+      : base (
+        primarySources,
+        null,
+        solutionManager,
+        dotNetProject,
+        projectContext,
+        packageManager,
+        packageManagementEvents)
+    {
+      ProjectContext = projectContext;
+      PackageManager = packageManager;
 
-			PackageManagementEvents = packageManagementEvents;
-		}
+      PackageManagementEvents = packageManagementEvents;
+    }
 
-		protected override ILicenseAcceptanceService GetLicenseAcceptanceService ()
-		{
-			return LicenseAcceptanceService;
-		}
+    protected override ILicenseAcceptanceService GetLicenseAcceptanceService ()
+    {
+      return LicenseAcceptanceService;
+    }
 
-		protected override IFileRemover GetFileRemover ()
-		{
-			return FileRemover;
-		}
-	}
+    protected override IFileRemover GetFileRemover ()
+    {
+      return FileRemover;
+    }
+  }
 }
 

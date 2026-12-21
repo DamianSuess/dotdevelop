@@ -34,48 +34,48 @@ using UnitTests;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class AssemblyReferenceWithConditionTests : RestoreTestBase
-	{
-		[Test]
-		public async Task UpdatePackage_ReferenceInsideItemGroupWithCondition_ReferenceRemainsInsideItemGroupAfterUpdate ()
-		{
-			string solutionFileName = Util.GetSampleProject ("ReferenceCondition", "PackageAssemblyReferenceCondition.sln");
-			using (solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
-				CreateNuGetConfigFile (solution.BaseDirectory);
-				var project = (DotNetProject)solution.FindProjectByName ("PackageAssemblyReferenceCondition");
+  [TestFixture]
+  public class AssemblyReferenceWithConditionTests : RestoreTestBase
+  {
+    [Test]
+    public async Task UpdatePackage_ReferenceInsideItemGroupWithCondition_ReferenceRemainsInsideItemGroupAfterUpdate ()
+    {
+      string solutionFileName = Util.GetSampleProject ("ReferenceCondition", "PackageAssemblyReferenceCondition.sln");
+      using (solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
+        CreateNuGetConfigFile (solution.BaseDirectory);
+        var project = (DotNetProject)solution.FindProjectByName ("PackageAssemblyReferenceCondition");
 
-				var restoreResult = await RestorePackagesConfigNuGetPackages (solution);
-				Assert.IsTrue (restoreResult.Restored);
-				Assert.AreEqual (1, restoreResult.RestoredPackages.Count ());
+        var restoreResult = await RestorePackagesConfigNuGetPackages (solution);
+        Assert.IsTrue (restoreResult.Restored);
+        Assert.AreEqual (1, restoreResult.RestoredPackages.Count ());
 
-				// Update NuGet package
-				await UpdateNuGetPackage (project, "Test.Xam.NetStandard");
+        // Update NuGet package
+        await UpdateNuGetPackage (project, "Test.Xam.NetStandard");
 
-				string expectedXml = Util.ToSystemEndings (File.ReadAllText (project.FileName.ChangeExtension (".csproj-saved")));
-				string actualXml = File.ReadAllText (project.FileName);
-				Assert.AreEqual (expectedXml, actualXml);
-			}
-		}
+        string expectedXml = Util.ToSystemEndings (File.ReadAllText (project.FileName.ChangeExtension (".csproj-saved")));
+        string actualXml = File.ReadAllText (project.FileName);
+        Assert.AreEqual (expectedXml, actualXml);
+      }
+    }
 
-		Task UpdateNuGetPackage (DotNetProject project, string packageId)
-		{
-			var solutionManager = new MonoDevelopSolutionManager (project.ParentSolution);
-			var context = CreateNuGetProjectContext (solutionManager.Settings);
-			var packageManager = new MonoDevelopNuGetPackageManager (solutionManager);
+    Task UpdateNuGetPackage (DotNetProject project, string packageId)
+    {
+      var solutionManager = new MonoDevelopSolutionManager (project.ParentSolution);
+      var context = CreateNuGetProjectContext (solutionManager.Settings);
+      var packageManager = new MonoDevelopNuGetPackageManager (solutionManager);
 
-			var action = new UpdateNuGetPackageAction (
-				solutionManager,
-				new DotNetProjectProxy (project),
-				context,
-				packageManager,
-				PackageManagementServices.PackageManagementEvents) {
-				PackageId = packageId
-			};
+      var action = new UpdateNuGetPackageAction (
+        solutionManager,
+        new DotNetProjectProxy (project),
+        context,
+        packageManager,
+        PackageManagementServices.PackageManagementEvents) {
+        PackageId = packageId
+      };
 
-			return Task.Run (() => {
-				action.Execute ();
-			});
-		}
-	}
+      return Task.Run (() => {
+        action.Execute ();
+      });
+    }
+  }
 }

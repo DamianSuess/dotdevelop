@@ -33,62 +33,62 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	class NuGetProjectServices : INuGetProjectServices, IProjectSystemService, IProjectScriptHostService
-	{
-		IProjectSystemReferencesReader referencesReader;
+  class NuGetProjectServices : INuGetProjectServices, IProjectSystemService, IProjectScriptHostService
+  {
+    IProjectSystemReferencesReader referencesReader;
 
-		public NuGetProjectServices (DotNetProject project)
-		{
-			referencesReader = new ProjectSystemReferencesReader (project);
-		}
+    public NuGetProjectServices (DotNetProject project)
+    {
+      referencesReader = new ProjectSystemReferencesReader (project);
+    }
 
-		public IProjectBuildProperties BuildProperties => throw new NotImplementedException ();
+    public IProjectBuildProperties BuildProperties => throw new NotImplementedException ();
 
-		public IProjectSystemCapabilities Capabilities => throw new NotImplementedException ();
+    public IProjectSystemCapabilities Capabilities => throw new NotImplementedException ();
 
-		public IProjectSystemReferencesReader ReferencesReader {
-			get { return referencesReader; }
-		}
+    public IProjectSystemReferencesReader ReferencesReader {
+      get { return referencesReader; }
+    }
 
-		public IProjectSystemReferencesService References => throw new NotImplementedException ();
+    public IProjectSystemReferencesService References => throw new NotImplementedException ();
 
-		public IProjectSystemService ProjectSystem {
-			get { return this; }
-		}
+    public IProjectSystemService ProjectSystem {
+      get { return this; }
+    }
 
-		public IProjectScriptHostService ScriptService {
-			get { return this; }
-		}
+    public IProjectScriptHostService ScriptService {
+      get { return this; }
+    }
 
-		public T GetGlobalService<T> () where T : class
-		{
-			return null;
-		}
+    public T GetGlobalService<T> () where T : class
+    {
+      return null;
+    }
 
-		public Task SaveProjectAsync (CancellationToken token)
-		{
-			return Task.CompletedTask;
-		}
+    public Task SaveProjectAsync (CancellationToken token)
+    {
+      return Task.CompletedTask;
+    }
 
-		public Task<bool> ExecutePackageInitScriptAsync (
-			PackageIdentity packageIdentity,
-			string packageInstallPath,
-			INuGetProjectContext projectContext,
-			bool throwOnFailure,
-			CancellationToken token)
-		{
-			return Task.FromResult (false);
-		}
+    public Task<bool> ExecutePackageInitScriptAsync (
+      PackageIdentity packageIdentity,
+      string packageInstallPath,
+      INuGetProjectContext projectContext,
+      bool throwOnFailure,
+      CancellationToken token)
+    {
+      return Task.FromResult (false);
+    }
 
-		public Task ExecutePackageScriptAsync (
-			PackageIdentity packageIdentity,
-			string packageInstallPath,
-			string scriptRelativePath,
-			INuGetProjectContext projectContext,
-			bool throwOnFailure,
-			CancellationToken token)
-		{
-			return Task.CompletedTask;
-		}
-	}
+    public Task ExecutePackageScriptAsync (
+      PackageIdentity packageIdentity,
+      string packageInstallPath,
+      string scriptRelativePath,
+      INuGetProjectContext projectContext,
+      bool throwOnFailure,
+      CancellationToken token)
+    {
+      return Task.CompletedTask;
+    }
+  }
 }

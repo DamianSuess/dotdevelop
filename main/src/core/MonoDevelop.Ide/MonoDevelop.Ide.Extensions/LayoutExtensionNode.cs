@@ -30,36 +30,36 @@ using MonoDevelop.Components.Docking;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	[ExtensionNodeChild (typeof(LayoutPadExtensionNode), "LayoutPad")]
-	class LayoutExtensionNode: ExtensionNode
-	{
-		[NodeAttribute (Required=true)]
-		protected string _name;
-		
-		public string Name {
-			get { return _name; }
-		}
-	}
-	
-	class LayoutPadExtensionNode: ExtensionNode
-	{
-		[NodeAttribute]
-		protected string placement;
-		
-		[NodeAttribute]
-		protected DockItemStatus status = (DockItemStatus) (-1);
-		
-		public string Placement {
-			get { return this.placement; }
-		}
+  [ExtensionNodeChild (typeof(LayoutPadExtensionNode), "LayoutPad")]
+  class LayoutExtensionNode: ExtensionNode
+  {
+    [NodeAttribute (Required=true)]
+    protected string _name;
+    
+    public string Name {
+      get { return _name; }
+    }
+  }
+  
+  class LayoutPadExtensionNode: ExtensionNode
+  {
+    [NodeAttribute]
+    protected string placement;
+    
+    [NodeAttribute]
+    protected DockItemStatus status = (DockItemStatus) (-1);
+    
+    public string Placement {
+      get { return this.placement; }
+    }
 
-		public DockItemStatus Status {
-			get { return this.status; }
-		}
-		
-		public bool StatusSet {
-			get { return status != (DockItemStatus) (-1); }
-		}
-	}
+    public DockItemStatus Status {
+      get { return this.status; }
+    }
+    
+    public bool StatusSet {
+      get { return status != (DockItemStatus) (-1); }
+    }
+  }
 }
 

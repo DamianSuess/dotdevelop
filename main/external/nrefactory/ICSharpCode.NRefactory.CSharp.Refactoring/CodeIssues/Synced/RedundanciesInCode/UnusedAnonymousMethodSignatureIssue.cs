@@ -35,60 +35,60 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Anonymous method signature is not required",
-		Description = "Detects when no delegate parameter is used in the anonymous method body.",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "UnusedAnonymousMethodSignature")]
-	public class UnusedAnonymousMethodSignatureIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Anonymous method signature is not required",
+    Description = "Detects when no delegate parameter is used in the anonymous method body.",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "UnusedAnonymousMethodSignature")]
+  public class UnusedAnonymousMethodSignatureIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<UnusedAnonymousMethodSignatureIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<UnusedAnonymousMethodSignatureIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
+      {
+      }
 
-			bool IsParameterListRedundant(Expression expression)
-			{
-				var validTypes = TypeGuessing.GetValidTypes(ctx.Resolver, expression);
-				return validTypes.Count(t => t.Kind == TypeKind.Delegate) == 1;
-			}
+      bool IsParameterListRedundant(Expression expression)
+      {
+        var validTypes = TypeGuessing.GetValidTypes(ctx.Resolver, expression);
+        return validTypes.Count(t => t.Kind == TypeKind.Delegate) == 1;
+      }
 
-			public override void VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
-			{
-				base.VisitAnonymousMethodExpression(anonymousMethodExpression);
-				if (!anonymousMethodExpression.HasParameterList || !IsParameterListRedundant(anonymousMethodExpression))
-					return;
+      public override void VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
+      {
+        base.VisitAnonymousMethodExpression(anonymousMethodExpression);
+        if (!anonymousMethodExpression.HasParameterList || !IsParameterListRedundant(anonymousMethodExpression))
+          return;
 
-				var parameters = anonymousMethodExpression.Parameters.ToList();
-				if (parameters.Count > 0) {
-					var usageAnalysis = new ConvertToConstantIssue.VariableUsageAnalyzation(ctx);
-					anonymousMethodExpression.Body.AcceptVisitor(usageAnalysis); 
-					foreach (var parameter in parameters) {
-						var rr = ctx.Resolve(parameter) as LocalResolveResult;
-						if (rr == null)
-							continue;
-						if (usageAnalysis.GetStatus(rr.Variable) != ICSharpCode.NRefactory.CSharp.Refactoring.ExtractMethod.VariableState.None)
-							return;
-					}
-				}
+        var parameters = anonymousMethodExpression.Parameters.ToList();
+        if (parameters.Count > 0) {
+          var usageAnalysis = new ConvertToConstantIssue.VariableUsageAnalyzation(ctx);
+          anonymousMethodExpression.Body.AcceptVisitor(usageAnalysis); 
+          foreach (var parameter in parameters) {
+            var rr = ctx.Resolve(parameter) as LocalResolveResult;
+            if (rr == null)
+              continue;
+            if (usageAnalysis.GetStatus(rr.Variable) != ICSharpCode.NRefactory.CSharp.Refactoring.ExtractMethod.VariableState.None)
+              return;
+          }
+        }
 
-				AddIssue(new CodeIssue(anonymousMethodExpression.LParToken.StartLocation,
-					anonymousMethodExpression.RParToken.EndLocation,
-					ctx.TranslateString("Specifying signature is redundant because no parameter is used"),
-					ctx.TranslateString("Remove redundant signature"),
-					script => {
-						int start = script.GetCurrentOffset(anonymousMethodExpression.DelegateToken.EndLocation);
-						int end = script.GetCurrentOffset(anonymousMethodExpression.Body.StartLocation);
+        AddIssue(new CodeIssue(anonymousMethodExpression.LParToken.StartLocation,
+          anonymousMethodExpression.RParToken.EndLocation,
+          ctx.TranslateString("Specifying signature is redundant because no parameter is used"),
+          ctx.TranslateString("Remove redundant signature"),
+          script => {
+            int start = script.GetCurrentOffset(anonymousMethodExpression.DelegateToken.EndLocation);
+            int end = script.GetCurrentOffset(anonymousMethodExpression.Body.StartLocation);
 
-						script.Replace(start, end - start, " ");
-					}) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+            script.Replace(start, end - start, " ");
+          }) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

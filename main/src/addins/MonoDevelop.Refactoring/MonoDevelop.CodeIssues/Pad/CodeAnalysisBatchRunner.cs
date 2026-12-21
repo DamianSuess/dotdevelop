@@ -46,117 +46,117 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class CodeAnalysisBatchRunner
-	{
-		private readonly object _lock = new object ();
+  public class CodeAnalysisBatchRunner
+  {
+    private readonly object _lock = new object ();
 
-		private int workerCount;
+    private int workerCount;
 
-		private readonly AnalysisJobQueue jobQueue = new AnalysisJobQueue ();
+    private readonly AnalysisJobQueue jobQueue = new AnalysisJobQueue ();
 
-		public IJobContext QueueJob (IAnalysisJob job)
-		{
-			jobQueue.Add (job);
-			EnsureRunning ();
-			return new JobContext (job, jobQueue, this);
-		}
+    public IJobContext QueueJob (IAnalysisJob job)
+    {
+      jobQueue.Add (job);
+      EnsureRunning ();
+      return new JobContext (job, jobQueue, this);
+    }
 
-		private void EnsureRunning ()
-		{
-			for (; Interlocked.Add (ref workerCount, 1) < Environment.ProcessorCount;) {
-				new Thread (() => {
-					try {
-						ProcessQueue ();
-					}
-					finally {
-						Interlocked.Add (ref workerCount, -1);
-					}
-				}).Start ();
-			}
-		}
+    private void EnsureRunning ()
+    {
+      for (; Interlocked.Add (ref workerCount, 1) < Environment.ProcessorCount;) {
+        new Thread (() => {
+          try {
+            ProcessQueue ();
+          }
+          finally {
+            Interlocked.Add (ref workerCount, -1);
+          }
+        }).Start ();
+      }
+    }
 
-		private void ProcessQueue ()
-		{
-			while (true) {
-				try {
-					using (var slice = GetSlice ()) {
-						if (slice == null)
-							// TODO: Do something smarter if the queue is empty
-							return;
-						AnalyzeFile (slice, slice.GetJobs ().SelectMany (job => job.GetIssueProviders (slice.File)));
-					}
-				} catch (Exception e) {
-					LoggingService.LogError ("Unhandled exception", e);
-				}
-			}
-		}
+    private void ProcessQueue ()
+    {
+      while (true) {
+        try {
+          using (var slice = GetSlice ()) {
+            if (slice == null)
+              // TODO: Do something smarter if the queue is empty
+              return;
+            AnalyzeFile (slice, slice.GetJobs ().SelectMany (job => job.GetIssueProviders (slice.File)));
+          }
+        } catch (Exception e) {
+          LoggingService.LogError ("Unhandled exception", e);
+        }
+      }
+    }
 
-		private JobSlice GetSlice ()
-		{
-			lock (_lock) {
-				return jobQueue.Dequeue (1).FirstOrDefault ();
-			}
-		}
+    private JobSlice GetSlice ()
+    {
+      lock (_lock) {
+        return jobQueue.Dequeue (1).FirstOrDefault ();
+      }
+    }
 
-		void AnalyzeFile (JobSlice item, IEnumerable<BaseCodeIssueProvider> codeIssueProviders)
-		{
-//			var file = item.File;
+    void AnalyzeFile (JobSlice item, IEnumerable<BaseCodeIssueProvider> codeIssueProviders)
+    {
+//      var file = item.File;
 //
-//			if (file.BuildAction != BuildAction.Compile)
-//				return;
+//      if (file.BuildAction != BuildAction.Compile)
+//        return;
 //
-//			if (!(file.Project is DotNetProject))
-//				return;
+//      if (!(file.Project is DotNetProject))
+//        return;
 //
-//			TextEditorData editor;
-//			try {
-//				editor = TextFileProvider.Instance.GetReadOnlyTextEditorData (file.FilePath);
-//			} catch (FileNotFoundException) {
-//				// Swallow exception and ignore this file
-//				return;
-//			}
-//			var document = IdeApp.TypeSystemService.ParseFile (file.Project, editor);
-//			if (document == null)
-//				return;
+//      TextEditorData editor;
+//      try {
+//        editor = TextFileProvider.Instance.GetReadOnlyTextEditorData (file.FilePath);
+//      } catch (FileNotFoundException) {
+//        // Swallow exception and ignore this file
+//        return;
+//      }
+//      var document = IdeApp.TypeSystemService.ParseFile (file.Project, editor);
+//      if (document == null)
+//        return;
 //
-//			var content = IdeApp.TypeSystemService.GetProjectContext (file.Project);
-//			var compilation = content.AddOrUpdateFiles (document.ParsedFile).CreateCompilation ();
+//      var content = IdeApp.TypeSystemService.GetProjectContext (file.Project);
+//      var compilation = content.AddOrUpdateFiles (document.ParsedFile).CreateCompilation ();
 //
-//			CSharpAstResolver resolver;
-//			using (var timer = ExtensionMethods.ResolveCounter.BeginTiming ()) {
-//				resolver = new CSharpAstResolver (compilation, document.GetAst<SyntaxTree> (), document.ParsedFile as ICSharpCode.NRefactory.CSharp.TypeSystem.CSharpUnresolvedFile);
-//				try {
-//					resolver.ApplyNavigator (new ExtensionMethods.ConstantModeResolveVisitorNavigator (ResolveVisitorNavigationMode.Resolve, null));
-//				} catch (Exception e) {
-//					LoggingService.LogError ("Error while applying navigator", e);
-//				}
-//			}
-//			var context = document.CreateRefactoringContextWithEditor (editor, resolver, CancellationToken.None);
+//      CSharpAstResolver resolver;
+//      using (var timer = ExtensionMethods.ResolveCounter.BeginTiming ()) {
+//        resolver = new CSharpAstResolver (compilation, document.GetAst<SyntaxTree> (), document.ParsedFile as ICSharpCode.NRefactory.CSharp.TypeSystem.CSharpUnresolvedFile);
+//        try {
+//          resolver.ApplyNavigator (new ExtensionMethods.ConstantModeResolveVisitorNavigator (ResolveVisitorNavigationMode.Resolve, null));
+//        } catch (Exception e) {
+//          LoggingService.LogError ("Error while applying navigator", e);
+//        }
+//      }
+//      var context = document.CreateRefactoringContextWithEditor (editor, resolver, CancellationToken.None);
 //
-//			foreach (var provider in codeIssueProviders) {
-//				if (item.CancellationToken.IsCancellationRequested)
-//					break;
-//				IList<IAnalysisJob> jobs;
-//				lock (_lock)
-//					jobs = item.GetJobs ().ToList ();
-//				var jobsForProvider = jobs.Where (j => j.GetIssueProviders (file).Contains (provider)).ToList();
-//				try {
-//					var issues = provider.GetIssues (context, CancellationToken.None).ToList ();
-//					foreach (var job in jobsForProvider) {
-//						// Call AddResult even if issues.Count == 0, to enable a job implementation to keep
-//						// track of progress information.
-//						job.AddResult (file, provider, issues);
-//					}
-//				} catch (OperationCanceledException) {
-//					// The operation was cancelled, no-op as the user-visible parts are
-//					// handled elsewhere
-//				} catch (Exception e) {
-//					foreach (var job in jobsForProvider) {
-//						job.AddError (file, provider);
-//					}
-//				}
-//			}
-		}
-	}
+//      foreach (var provider in codeIssueProviders) {
+//        if (item.CancellationToken.IsCancellationRequested)
+//          break;
+//        IList<IAnalysisJob> jobs;
+//        lock (_lock)
+//          jobs = item.GetJobs ().ToList ();
+//        var jobsForProvider = jobs.Where (j => j.GetIssueProviders (file).Contains (provider)).ToList();
+//        try {
+//          var issues = provider.GetIssues (context, CancellationToken.None).ToList ();
+//          foreach (var job in jobsForProvider) {
+//            // Call AddResult even if issues.Count == 0, to enable a job implementation to keep
+//            // track of progress information.
+//            job.AddResult (file, provider, issues);
+//          }
+//        } catch (OperationCanceledException) {
+//          // The operation was cancelled, no-op as the user-visible parts are
+//          // handled elsewhere
+//        } catch (Exception e) {
+//          foreach (var job in jobsForProvider) {
+//            job.AddError (file, provider);
+//          }
+//        }
+//      }
+    }
+  }
 }
 

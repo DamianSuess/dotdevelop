@@ -27,11 +27,11 @@ using System;
 
 namespace MonoDevelop.UserInterfaceTesting
 {
-	public class TemplateSelectionException : Exception
-	{
-		public TemplateSelectionException (string message) : base (message)
-		{
-		}
-	}
+  public class TemplateSelectionException : Exception
+  {
+    public TemplateSelectionException (string message) : base (message)
+    {
+    }
+  }
 }
 

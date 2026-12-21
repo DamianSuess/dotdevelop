@@ -28,9 +28,9 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IDesignerSurfaceBackend: IWidgetBackend
-	{
-		void Load (Widget w);
-	}
+  public interface IDesignerSurfaceBackend: IWidgetBackend
+  {
+    void Load (Widget w);
+  }
 }
 

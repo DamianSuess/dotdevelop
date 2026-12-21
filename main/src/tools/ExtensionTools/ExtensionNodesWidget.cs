@@ -32,89 +32,89 @@ using Xwt;
 
 namespace MonoDevelop.ExtensionTools
 {
-	class ExtensionNodesWidget : Widget
-	{
-		readonly TreeStore treeStore;
-		readonly TreeView treeView;
-		readonly DataField<string> labelField = new DataField<string> ();
-		readonly Label summary = new Label ();
+  class ExtensionNodesWidget : Widget
+  {
+    readonly TreeStore treeStore;
+    readonly TreeView treeView;
+    readonly DataField<string> labelField = new DataField<string> ();
+    readonly Label summary = new Label ();
 
-		public ExtensionNodesWidget (string path, Addin[] addins = null)
-		{
-			addins = addins ?? AddinManager.Registry.GetAllAddins ();
+    public ExtensionNodesWidget (string path, Addin[] addins = null)
+    {
+      addins = addins ?? AddinManager.Registry.GetAllAddins ();
 
-			treeStore = new TreeStore (labelField);
-			treeView = new TreeView (treeStore);
+      treeStore = new TreeStore (labelField);
+      treeView = new TreeView (treeStore);
 
-			var col = treeView.Columns.Add ("Name", labelField);
-			col.Expands = true;
+      var col = treeView.Columns.Add ("Name", labelField);
+      col.Expands = true;
 
-			FillData (path, addins);
-			treeView.ExpandAll ();
+      FillData (path, addins);
+      treeView.ExpandAll ();
 
-			var vbox = new VBox ();
-			vbox.PackStart (summary, false);
-			vbox.PackStart (treeView, true);
-			Content = vbox;
-		}
+      var vbox = new VBox ();
+      vbox.PackStart (summary, false);
+      vbox.PackStart (treeView, true);
+      Content = vbox;
+    }
 
-		void FillData (string path, Addin[] addins)
-		{
-			// TODO: add group by addin support.
-			var allNodes = addins
-				.SelectMany (x => x.Description.AllModules)
-				.SelectMany (x => x.Extensions)
-				.Where (x => x.Path == path)
-				.Select (x => x.ExtensionNodes);
+    void FillData (string path, Addin[] addins)
+    {
+      // TODO: add group by addin support.
+      var allNodes = addins
+        .SelectMany (x => x.Description.AllModules)
+        .SelectMany (x => x.Extensions)
+        .Where (x => x.Path == path)
+        .Select (x => x.ExtensionNodes);
 
-			var nav = treeStore.AddNode ();
+      var nav = treeStore.AddNode ();
 
-			int maxDepth = 0;
-			int count = 0;
-			foreach (var node in allNodes) {
-				int depth = BuildTree (nav, node, 1, ref count);
-				maxDepth = Math.Max (maxDepth, depth);
-			}
+      int maxDepth = 0;
+      int count = 0;
+      foreach (var node in allNodes) {
+        int depth = BuildTree (nav, node, 1, ref count);
+        maxDepth = Math.Max (maxDepth, depth);
+      }
 
-			summary.Text = $"'{path}' Count: {count} Depth: {maxDepth}";
-		}
+      summary.Text = $"'{path}' Count: {count} Depth: {maxDepth}";
+    }
 
-		int BuildTree (TreeNavigator currentPosition, ExtensionNodeDescriptionCollection nodes, int currentDepth, ref int count)
-		{
-			int maxDepth = currentDepth;
+    int BuildTree (TreeNavigator currentPosition, ExtensionNodeDescriptionCollection nodes, int currentDepth, ref int count)
+    {
+      int maxDepth = currentDepth;
 
-			// TODO: insertbefore/after
+      // TODO: insertbefore/after
 
-			foreach (ExtensionNodeDescription node in nodes) {
-				count++;
-				var pos = currentPosition.Clone ().AddChild ();
+      foreach (ExtensionNodeDescription node in nodes) {
+        count++;
+        var pos = currentPosition.Clone ().AddChild ();
 
-				var label = GetLabelForNode (node);
-				pos.SetValue (labelField, label);
+        var label = GetLabelForNode (node);
+        pos.SetValue (labelField, label);
 
-				var childDepth = BuildTree (pos, node.ChildNodes, currentDepth + 1, ref count);
-				maxDepth = Math.Max (maxDepth, childDepth);
-			}
+        var childDepth = BuildTree (pos, node.ChildNodes, currentDepth + 1, ref count);
+        maxDepth = Math.Max (maxDepth, childDepth);
+      }
 
-			return maxDepth;
-		}
+      return maxDepth;
+    }
 
-		string GetLabelForNode (ExtensionNodeDescription node)
-		{
-			if (node.IsCondition) {
-				var value = node.GetAttribute ("value");
-				if (!string.IsNullOrEmpty (value))
-					return $"Condition: {node.Id} == {value}";
-				return $"Condition: {node.Id}";
-			}
+    string GetLabelForNode (ExtensionNodeDescription node)
+    {
+      if (node.IsCondition) {
+        var value = node.GetAttribute ("value");
+        if (!string.IsNullOrEmpty (value))
+          return $"Condition: {node.Id} == {value}";
+        return $"Condition: {node.Id}";
+      }
 
-			var type = node.GetAttribute ("class");
-			if (!string.IsNullOrEmpty (type))
-				return type;
+      var type = node.GetAttribute ("class");
+      if (!string.IsNullOrEmpty (type))
+        return type;
 
-			return node.Id;
-		}
+      return node.Id;
+    }
 
-		// TODO: add full attribute visualization
-	}
+    // TODO: add full attribute visualization
+  }
 }

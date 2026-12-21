@@ -17,7 +17,7 @@ namespace MonoDevelop.SourceEditor
         #region Private Members
         internal Dictionary<string, int> _orderedManagerDefinitions;
 
-		internal readonly Mono.TextEditor.MonoTextEditor _view;
+    internal readonly Mono.TextEditor.MonoTextEditor _view;
         internal readonly List<SpaceReservationManager> _managers = new List<SpaceReservationManager>();
         bool _hasAggregateFocus;
 
@@ -44,7 +44,7 @@ namespace MonoDevelop.SourceEditor
 
         #endregion // Private Members
 
-		public MDSpaceReservationStack(Dictionary<string, int> orderedManagerDefinitions, Mono.TextEditor.MonoTextEditor view)
+    public MDSpaceReservationStack(Dictionary<string, int> orderedManagerDefinitions, Mono.TextEditor.MonoTextEditor view)
         {
             _orderedManagerDefinitions = orderedManagerDefinitions;
             _view = view;

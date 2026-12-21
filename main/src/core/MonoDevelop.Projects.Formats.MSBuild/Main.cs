@@ -37,98 +37,98 @@ using System.Diagnostics;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	class MainClass
-	{
-		static readonly ManualResetEvent exitEvent = new ManualResetEvent (false);
-		static string msbuildBinDir = null;
+  class MainClass
+  {
+    static readonly ManualResetEvent exitEvent = new ManualResetEvent (false);
+    static string msbuildBinDir = null;
 
-		[STAThread]
-		public static void Main (string [] args)
-		{
-			try {
-				msbuildBinDir = Console.ReadLine ().Trim ();
-				AppDomain.CurrentDomain.AssemblyResolve += MSBuildAssemblyResolver;
+    [STAThread]
+    public static void Main (string [] args)
+    {
+      try {
+        msbuildBinDir = Console.ReadLine ().Trim ();
+        AppDomain.CurrentDomain.AssemblyResolve += MSBuildAssemblyResolver;
 
-				Start ();
-			} catch (Exception ex) {
-				Console.WriteLine (ex);
-			}
-		}
+        Start ();
+      } catch (Exception ex) {
+        Console.WriteLine (ex);
+      }
+    }
 
-		static void Start()
-		{
-			RegisterRemotingChannel ();
-			WatchProcess (Console.ReadLine ());
+    static void Start()
+    {
+      RegisterRemotingChannel ();
+      WatchProcess (Console.ReadLine ());
 
-			var builderEngine = new BuildEngine ();
-			var bf = new BinaryFormatter ();
-			ObjRef oref = RemotingServices.Marshal (builderEngine);
-			var ms = new MemoryStream ();
-			bf.Serialize (ms, oref);
-			Console.Error.WriteLine ("[MonoDevelop]" + Convert.ToBase64String (ms.ToArray ()));
+      var builderEngine = new BuildEngine ();
+      var bf = new BinaryFormatter ();
+      ObjRef oref = RemotingServices.Marshal (builderEngine);
+      var ms = new MemoryStream ();
+      bf.Serialize (ms, oref);
+      Console.Error.WriteLine ("[MonoDevelop]" + Convert.ToBase64String (ms.ToArray ()));
 
-			if (WaitHandle.WaitAny (new WaitHandle[] { builderEngine.WaitHandle, exitEvent }) == 0) {
-				// Wait before exiting, so that the remote call that disposed the builder can be completed
-				Thread.Sleep (400);
-			}
-		}
-		
-		public static void RegisterRemotingChannel ()
-		{
-			IDictionary dict = new Hashtable ();
-			var clientProvider = new BinaryClientFormatterSinkProvider();
-			var serverProvider = new BinaryServerFormatterSinkProvider();
-			dict ["port"] = 0;
-			dict ["rejectRemoteRequests"] = true;
-			serverProvider.TypeFilterLevel = System.Runtime.Serialization.Formatters.TypeFilterLevel.Full;
-			ChannelServices.RegisterChannel (new TcpChannel (dict, clientProvider, serverProvider), false);
-		}
-		
-		public static void WatchProcess (string procId)
-		{
-			int id = int.Parse (procId);
-			var t = new Thread (delegate () {
-				while (true) {
-					Thread.Sleep (1000);
-					try {
-						// Throws exception if process is not running.
-						// When watching a .NET process from Mono, GetProcessById may
-						// return the process with HasExited=true
-						Process p = Process.GetProcessById (id);
-						if (p.HasExited)
-							break;
-					}
-					catch {
-						break;
-					}
-				}
-				exitEvent.Set ();
-			});
-			t.IsBackground = true;
-			t.Start ();
-		}
+      if (WaitHandle.WaitAny (new WaitHandle[] { builderEngine.WaitHandle, exitEvent }) == 0) {
+        // Wait before exiting, so that the remote call that disposed the builder can be completed
+        Thread.Sleep (400);
+      }
+    }
+    
+    public static void RegisterRemotingChannel ()
+    {
+      IDictionary dict = new Hashtable ();
+      var clientProvider = new BinaryClientFormatterSinkProvider();
+      var serverProvider = new BinaryServerFormatterSinkProvider();
+      dict ["port"] = 0;
+      dict ["rejectRemoteRequests"] = true;
+      serverProvider.TypeFilterLevel = System.Runtime.Serialization.Formatters.TypeFilterLevel.Full;
+      ChannelServices.RegisterChannel (new TcpChannel (dict, clientProvider, serverProvider), false);
+    }
+    
+    public static void WatchProcess (string procId)
+    {
+      int id = int.Parse (procId);
+      var t = new Thread (delegate () {
+        while (true) {
+          Thread.Sleep (1000);
+          try {
+            // Throws exception if process is not running.
+            // When watching a .NET process from Mono, GetProcessById may
+            // return the process with HasExited=true
+            Process p = Process.GetProcessById (id);
+            if (p.HasExited)
+              break;
+          }
+          catch {
+            break;
+          }
+        }
+        exitEvent.Set ();
+      });
+      t.IsBackground = true;
+      t.Start ();
+    }
 
-		static Assembly MSBuildAssemblyResolver (object sender, ResolveEventArgs args)
-		{
-			var msbuildAssemblies = new string[] {
-							"Microsoft.Build",
-							"Microsoft.Build.Engine",
-							"Microsoft.Build.Framework",
-							"Microsoft.Build.Tasks.Core",
-							"Microsoft.Build.Utilities.Core" };
+    static Assembly MSBuildAssemblyResolver (object sender, ResolveEventArgs args)
+    {
+      var msbuildAssemblies = new string[] {
+              "Microsoft.Build",
+              "Microsoft.Build.Engine",
+              "Microsoft.Build.Framework",
+              "Microsoft.Build.Tasks.Core",
+              "Microsoft.Build.Utilities.Core" };
 
-			var asmName = new AssemblyName (args.Name);
-			if (!msbuildAssemblies.Any (n => string.Compare (n, asmName.Name, StringComparison.OrdinalIgnoreCase) == 0))
-				return null;
+      var asmName = new AssemblyName (args.Name);
+      if (!msbuildAssemblies.Any (n => string.Compare (n, asmName.Name, StringComparison.OrdinalIgnoreCase) == 0))
+        return null;
 
-			string fullPath = Path.Combine (msbuildBinDir, asmName.Name + ".dll");
-			if (File.Exists (fullPath)) {
-				// If the file exists under the msbuild bin dir, then we need
-				// to load it only from there. If that fails, then let that exception
-				// escape
-				return Assembly.LoadFrom (fullPath);
-			} else
-				return null;
-		}
-	}
+      string fullPath = Path.Combine (msbuildBinDir, asmName.Name + ".dll");
+      if (File.Exists (fullPath)) {
+        // If the file exists under the msbuild bin dir, then we need
+        // to load it only from there. If that fails, then let that exception
+        // escape
+        return Assembly.LoadFrom (fullPath);
+      } else
+        return null;
+    }
+  }
 }

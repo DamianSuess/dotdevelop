@@ -33,143 +33,143 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCoreProjectSupportedTargetFrameworks
-	{
-		const int HighestNetStandard1xMinorVersionSupported = 6;
-		const int HighestNetCoreApp1xMinorVersionSupported = 1;
+  class DotNetCoreProjectSupportedTargetFrameworks
+  {
+    const int HighestNetStandard1xMinorVersionSupported = 6;
+    const int HighestNetCoreApp1xMinorVersionSupported = 1;
 
-		DotNetProject project;
-		TargetFramework framework;
+    DotNetProject project;
+    TargetFramework framework;
 
-		public DotNetCoreProjectSupportedTargetFrameworks (DotNetProject project)
-		{
-			this.project = project;
-			framework = project.TargetFramework;
-		}
+    public DotNetCoreProjectSupportedTargetFrameworks (DotNetProject project)
+    {
+      this.project = project;
+      framework = project.TargetFramework;
+    }
 
-		public IEnumerable<TargetFramework> GetFrameworks ()
-		{
-			if (framework.IsNetStandard ()) {
-				return GetNetStandardTargetFrameworks ();
-			} else if (framework.IsNetCoreApp ()) {
-				return GetNetCoreAppTargetFrameworksWithSdkSupport ();
-			} else if (framework.IsNetFramework ()) {
-				return GetNetFrameworkTargetFrameworks ();
-			}
+    public IEnumerable<TargetFramework> GetFrameworks ()
+    {
+      if (framework.IsNetStandard ()) {
+        return GetNetStandardTargetFrameworks ();
+      } else if (framework.IsNetCoreApp ()) {
+        return GetNetCoreAppTargetFrameworksWithSdkSupport ();
+      } else if (framework.IsNetFramework ()) {
+        return GetNetFrameworkTargetFrameworks ();
+      }
 
-			return new TargetFramework [0];
-		}
+      return new TargetFramework [0];
+    }
 
-		static string [] supportedNetStandardVersions = {
-			"2.1", "2.0", "1.6", "1.5", "1.4", "1.3", "1.2", "1.1", "1.0"
-		};
-		static string [] supportedNetCoreAppVersions = {
-			"6.0", "5.0", "3.1", "3.0", "2.2", "2.1", "2.0", "1.1", "1.0"
-		};
+    static string [] supportedNetStandardVersions = {
+      "2.1", "2.0", "1.6", "1.5", "1.4", "1.3", "1.2", "1.1", "1.0"
+    };
+    static string [] supportedNetCoreAppVersions = {
+      "6.0", "5.0", "3.1", "3.0", "2.2", "2.1", "2.0", "1.1", "1.0"
+    };
 
-		public IEnumerable<TargetFramework> GetKnownFrameworks ()
-		{
-			static IEnumerable<TargetFramework> GetKnownNetStandardFrameworks ()
-			{
-				foreach (var v in supportedNetStandardVersions) {
-					yield return CreateTargetFramework (".NETStandard", v);
-				}
-			}
+    public IEnumerable<TargetFramework> GetKnownFrameworks ()
+    {
+      static IEnumerable<TargetFramework> GetKnownNetStandardFrameworks ()
+      {
+        foreach (var v in supportedNetStandardVersions) {
+          yield return CreateTargetFramework (".NETStandard", v);
+        }
+      }
 
-			static IEnumerable<TargetFramework> GetKnownNetCoreAppFrameworks ()
-			{
-				foreach (var v in supportedNetCoreAppVersions) {
-					yield return CreateTargetFramework (".NETCoreApp", v);
-				}
-			}
+      static IEnumerable<TargetFramework> GetKnownNetCoreAppFrameworks ()
+      {
+        foreach (var v in supportedNetCoreAppVersions) {
+          yield return CreateTargetFramework (".NETCoreApp", v);
+        }
+      }
 
-			if (framework.IsNetStandard ()) {
-				return GetKnownNetStandardFrameworks ();
-			} else if (framework.IsNetCoreApp ()) {
-				return GetKnownNetCoreAppFrameworks ();
-			} else if (framework.IsNetFramework ()) {
-				return GetNetFrameworkTargetFrameworks ();
-			}
+      if (framework.IsNetStandard ()) {
+        return GetKnownNetStandardFrameworks ();
+      } else if (framework.IsNetCoreApp ()) {
+        return GetKnownNetCoreAppFrameworks ();
+      } else if (framework.IsNetFramework ()) {
+        return GetNetFrameworkTargetFrameworks ();
+      }
 
-			return new TargetFramework [0];
-		}
+      return new TargetFramework [0];
+    }
 
-		public static IEnumerable<TargetFramework> GetNetStandardTargetFrameworks ()
-		{
-			if (DotNetCoreRuntime.IsNetCore3xOrHigherInstalled () || MonoRuntimeInfoExtensions.CurrentRuntimeVersion.SupportsNetStandard21 ())
-				yield return CreateTargetFramework (".NETStandard", "2.1");
-				
-			if (DotNetCoreRuntime.IsNetCore2xInstalled () || MonoRuntimeInfoExtensions.CurrentRuntimeVersion.SupportsNetStandard20 ())
-				yield return CreateTargetFramework (".NETStandard", "2.0");
+    public static IEnumerable<TargetFramework> GetNetStandardTargetFrameworks ()
+    {
+      if (DotNetCoreRuntime.IsNetCore3xOrHigherInstalled () || MonoRuntimeInfoExtensions.CurrentRuntimeVersion.SupportsNetStandard21 ())
+        yield return CreateTargetFramework (".NETStandard", "2.1");
+        
+      if (DotNetCoreRuntime.IsNetCore2xInstalled () || MonoRuntimeInfoExtensions.CurrentRuntimeVersion.SupportsNetStandard20 ())
+        yield return CreateTargetFramework (".NETStandard", "2.0");
 
-			foreach (var targetFramework in GetTargetFrameworksVersion1x (".NETStandard", HighestNetStandard1xMinorVersionSupported).Reverse ())
-				yield return targetFramework;
-		}
+      foreach (var targetFramework in GetTargetFrameworksVersion1x (".NETStandard", HighestNetStandard1xMinorVersionSupported).Reverse ())
+        yield return targetFramework;
+    }
 
-		/// <summary>
-		/// These are the .NET Standard target frameworks that the sdks that ship with 
-		/// Mono's MSBuild support.
-		/// </summary>
-		public static IEnumerable<TargetFramework> GetDefaultNetStandard1xTargetFrameworks ()
-		{
-			foreach (var targetFramework in GetTargetFrameworksVersion1x (".NETStandard", HighestNetStandard1xMinorVersionSupported).Reverse ())
-				yield return targetFramework;
-		}
+    /// <summary>
+    /// These are the .NET Standard target frameworks that the sdks that ship with 
+    /// Mono's MSBuild support.
+    /// </summary>
+    public static IEnumerable<TargetFramework> GetDefaultNetStandard1xTargetFrameworks ()
+    {
+      foreach (var targetFramework in GetTargetFrameworksVersion1x (".NETStandard", HighestNetStandard1xMinorVersionSupported).Reverse ())
+        yield return targetFramework;
+    }
 
-		static IEnumerable<TargetFramework> GetTargetFrameworksVersion1x (string identifier, int maxMinorVersion)
-		{
-			for (int minorVersion = 0; minorVersion <= maxMinorVersion; ++minorVersion) {
-				string version = string.Format ($"1.{minorVersion}");
-				yield return CreateTargetFramework (identifier, version);
-			}
-		}
+    static IEnumerable<TargetFramework> GetTargetFrameworksVersion1x (string identifier, int maxMinorVersion)
+    {
+      for (int minorVersion = 0; minorVersion <= maxMinorVersion; ++minorVersion) {
+        string version = string.Format ($"1.{minorVersion}");
+        yield return CreateTargetFramework (identifier, version);
+      }
+    }
 
-		public static IEnumerable<TargetFramework> GetNetCoreAppTargetFrameworks ()
-		{
-			foreach (var runtimeVersion in GetMajorRuntimeVersions ()) {
-				yield return CreateTargetFramework (".NETCoreApp", runtimeVersion.ToString (2));
-			}
-		}
+    public static IEnumerable<TargetFramework> GetNetCoreAppTargetFrameworks ()
+    {
+      foreach (var runtimeVersion in GetMajorRuntimeVersions ()) {
+        yield return CreateTargetFramework (".NETCoreApp", runtimeVersion.ToString (2));
+      }
+    }
 
-		public static IEnumerable<TargetFramework> GetNetCoreAppTargetFrameworksWithSdkSupport ()
-		{
-			// explicitly evaluate runtimes list for help during debugging
-			var runtimes = GetMajorRuntimeVersions ();
-			foreach (var runtimeVersion in runtimes) {
-				// In DotNetCore version 2.1 and above the Runtime always ships in an Sdk with the same Major.Minor version. For older versions, this 
-				// rule does not apply, but as these versions have been deprecated we will not worry about explicit filtering support here as this
-				// may cause regressions.
-				if ((runtimeVersion.Major == 2 && runtimeVersion.Minor >= 1) || runtimeVersion.Major >= 3) {
-					if (DotNetCoreSdk.Versions.Any (sdkVersion => runtimeVersion.Major == sdkVersion.Major && runtimeVersion.Minor == sdkVersion.Minor))
-						yield return CreateTargetFramework (".NETCoreApp", runtimeVersion.ToString (2));
-				} else {
-					yield return CreateTargetFramework (".NETCoreApp", runtimeVersion.ToString (2));
-				}
-			}
-		}
+    public static IEnumerable<TargetFramework> GetNetCoreAppTargetFrameworksWithSdkSupport ()
+    {
+      // explicitly evaluate runtimes list for help during debugging
+      var runtimes = GetMajorRuntimeVersions ();
+      foreach (var runtimeVersion in runtimes) {
+        // In DotNetCore version 2.1 and above the Runtime always ships in an Sdk with the same Major.Minor version. For older versions, this 
+        // rule does not apply, but as these versions have been deprecated we will not worry about explicit filtering support here as this
+        // may cause regressions.
+        if ((runtimeVersion.Major == 2 && runtimeVersion.Minor >= 1) || runtimeVersion.Major >= 3) {
+          if (DotNetCoreSdk.Versions.Any (sdkVersion => runtimeVersion.Major == sdkVersion.Major && runtimeVersion.Minor == sdkVersion.Minor))
+            yield return CreateTargetFramework (".NETCoreApp", runtimeVersion.ToString (2));
+        } else {
+          yield return CreateTargetFramework (".NETCoreApp", runtimeVersion.ToString (2));
+        }
+      }
+    }
 
-		static IEnumerable<Version> GetMajorRuntimeVersions ()
-		{
-			return DotNetCoreRuntime.Versions
-				.Select (version => new Version (version.Major, version.Minor))
-				.Distinct ();
-		}
+    static IEnumerable<Version> GetMajorRuntimeVersions ()
+    {
+      return DotNetCoreRuntime.Versions
+        .Select (version => new Version (version.Major, version.Minor))
+        .Distinct ();
+    }
 
-		static TargetFramework CreateTargetFramework (string identifier, string version)
-		{
-			// evaluate moniker explicitly to help with debugging
-			var moniker = new TargetFrameworkMoniker (identifier, version);
-			var targetFramework = Runtime.SystemAssemblyService.GetTargetFramework (moniker);
-			return targetFramework;
-		}
+    static TargetFramework CreateTargetFramework (string identifier, string version)
+    {
+      // evaluate moniker explicitly to help with debugging
+      var moniker = new TargetFrameworkMoniker (identifier, version);
+      var targetFramework = Runtime.SystemAssemblyService.GetTargetFramework (moniker);
+      return targetFramework;
+    }
 
-		IEnumerable<TargetFramework> GetNetFrameworkTargetFrameworks ()
-		{
-			foreach (var targetFramework in Runtime.SystemAssemblyService.GetTargetFrameworks ()) {
-				if (targetFramework.IsNetFramework () &&
-					project.TargetRuntime.IsInstalled (targetFramework))
-					yield return targetFramework;
-			}
-		}
-	}
+    IEnumerable<TargetFramework> GetNetFrameworkTargetFrameworks ()
+    {
+      foreach (var targetFramework in Runtime.SystemAssemblyService.GetTargetFrameworks ()) {
+        if (targetFramework.IsNetFramework () &&
+          project.TargetRuntime.IsInstalled (targetFramework))
+          yield return targetFramework;
+      }
+    }
+  }
 }

@@ -2,9 +2,9 @@
 // Gendarme.Rules.Smells.AvoidCodeDuplicatedInSameClassRule class
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2007 Néstor Salceda
+//   (C) 2007 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -34,98 +34,98 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Smells {
 
-	/// <summary>
-	/// This rule checks for duplicated code in the same class.  
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class MyClass {
-	///	private IList myList;
-	///
-	///	public MyClass () {
-	///	        myList = new ArrayList ();
-	///	        myList.Add ("Foo");
-	///	        myList.Add ("Bar");
-	///	        myList.Add ("Baz");
-	///	}
-	///
-	///	public void MakeStuff () {
-	///	        foreach (string value in myList) {
-	///	                Console.WriteLine (value);
-	///	        }
-	///	        myList.Add ("FooReplied");
-	///	}
-	///
-	///	public void MakeMoreStuff () {
-	///	        foreach (string value in myList) {
-	///	                Console.WriteLine (value);              
-	///	        }
-	///	        myList.Remove ("FooReplied");
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class MyClass {
-	/// 	private IList myList;
-	///
-	/// 	public MyClass () {
-	/// 		myList = new ArrayList ();
-	///		myList.Add ("Foo");
-	///		myList.Add ("Bar");
-	///		myList.Add ("Baz");
-	///	}	
-	///
-	/// 	private void PrintValuesInList () {
-	/// 		foreach (string value in myList) {
-	/// 			Console.WriteLine (value);
-	/// 		}      
-	///	}
-	///
-	/// 	public void MakeStuff () {
-	/// 		PrintValuesInList ();
-	///	        myList.Add ("FooReplied");
-	/// 	}
-	///
-	/// 	public void MakeMoreStuff () {
-	///		PrintValuesInList ();
-	/// 		myList.Remove ("FooReplied");
-	/// 	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for duplicated code in the same class.  
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class MyClass {
+  ///  private IList myList;
+  ///
+  ///  public MyClass () {
+  ///          myList = new ArrayList ();
+  ///          myList.Add ("Foo");
+  ///          myList.Add ("Bar");
+  ///          myList.Add ("Baz");
+  ///  }
+  ///
+  ///  public void MakeStuff () {
+  ///          foreach (string value in myList) {
+  ///                  Console.WriteLine (value);
+  ///          }
+  ///          myList.Add ("FooReplied");
+  ///  }
+  ///
+  ///  public void MakeMoreStuff () {
+  ///          foreach (string value in myList) {
+  ///                  Console.WriteLine (value);              
+  ///          }
+  ///          myList.Remove ("FooReplied");
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class MyClass {
+  ///   private IList myList;
+  ///
+  ///   public MyClass () {
+  ///     myList = new ArrayList ();
+  ///    myList.Add ("Foo");
+  ///    myList.Add ("Bar");
+  ///    myList.Add ("Baz");
+  ///  }  
+  ///
+  ///   private void PrintValuesInList () {
+  ///     foreach (string value in myList) {
+  ///       Console.WriteLine (value);
+  ///     }      
+  ///  }
+  ///
+  ///   public void MakeStuff () {
+  ///     PrintValuesInList ();
+  ///          myList.Add ("FooReplied");
+  ///   }
+  ///
+  ///   public void MakeMoreStuff () {
+  ///    PrintValuesInList ();
+  ///     myList.Remove ("FooReplied");
+  ///   }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("There is similar code in various methods in the same class.  Your code will be better if you can unify them.")]
-	[Solution ("You should apply the Extract Method refactoring and have a single implementation of the code.")]
-	public class AvoidCodeDuplicatedInSameClassRule : Rule, ITypeRule {
+  [Problem ("There is similar code in various methods in the same class.  Your code will be better if you can unify them.")]
+  [Solution ("You should apply the Extract Method refactoring and have a single implementation of the code.")]
+  public class AvoidCodeDuplicatedInSameClassRule : Rule, ITypeRule {
 
-		private CodeDuplicatedLocator locator;
+    private CodeDuplicatedLocator locator;
 
-		public AvoidCodeDuplicatedInSameClassRule ()
-		{
-			locator = new CodeDuplicatedLocator (this);
-		}
+    public AvoidCodeDuplicatedInSameClassRule ()
+    {
+      locator = new CodeDuplicatedLocator (this);
+    }
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// don't analyze cases where no methods (or body) are available
-			if (type.IsEnum || type.IsInterface || !type.HasMethods)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // don't analyze cases where no methods (or body) are available
+      if (type.IsEnum || type.IsInterface || !type.HasMethods)
+        return RuleResult.DoesNotApply;
 
-			// ignore code generated by compiler/tools, since they can generate some amount of duplicated code
-			if (type.IsGeneratedCode ())
-				return RuleResult.DoesNotApply;
+      // ignore code generated by compiler/tools, since they can generate some amount of duplicated code
+      if (type.IsGeneratedCode ())
+        return RuleResult.DoesNotApply;
 
-			locator.Clear ();
-			foreach (MethodDefinition current in type.Methods) {
-				locator.CompareMethodAgainstTypeMethods (current, type);
-				locator.CheckedMethods.AddIfNew (current.Name);
-			}
+      locator.Clear ();
+      foreach (MethodDefinition current in type.Methods) {
+        locator.CompareMethodAgainstTypeMethods (current, type);
+        locator.CheckedMethods.AddIfNew (current.Name);
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

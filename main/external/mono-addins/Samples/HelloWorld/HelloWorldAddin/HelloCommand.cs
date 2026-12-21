@@ -36,17 +36,17 @@ using Mono.Addins;
 
 namespace HelloWorldAddin
 {
-	// The Extension attribute must be applied to declare that this class is extending
-	// and extension point of the host
-	
-	[Extension]
-	public class HelloCommand: ICommand
-	{
-		public void Run ()
-		{
-			Console.WriteLine ("Hello World!");
-		}
+  // The Extension attribute must be applied to declare that this class is extending
+  // and extension point of the host
+  
+  [Extension]
+  public class HelloCommand: ICommand
+  {
+    public void Run ()
+    {
+      Console.WriteLine ("Hello World!");
+    }
 
-	}
+  }
 }
 

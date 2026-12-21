@@ -23,99 +23,99 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Resolver
 {
-	[TestFixture]
-	public class AttributeTests : ResolverTestBase
-	{
-		[Test]
-		public void NamespaceInAttributeContext()
-		{
-			string program = "using System; [$System.Runtime$.CompilerServices.IndexerName(\"bla\")] class Test { }";
-			NamespaceResolveResult result = Resolve<NamespaceResolveResult>(program);
-			Assert.AreEqual("System.Runtime", result.NamespaceName);
-		}
-		
-		[Test]
-		public void AttributeWithShortName()
-		{
-			string program = "using System; [$Obsolete$()] class Test {}";
-			
-			TypeResolveResult result = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.ObsoleteAttribute", result.Type.FullName);
-		}
-		
-		[Test]
-		public void QualifiedAttributeWithShortName()
-		{
-			string program = "using System; [$System.Obsolete$()] class Test {}";
-			
-			TypeResolveResult result = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("System.ObsoleteAttribute", result.Type.FullName);
-		}
-		
-		[Test]
-		public void AttributeConstructor1()
-		{
-			string program = "using System; [$LoaderOptimization(3)$] class Test { }";
-			var mrr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.AreEqual("System.LoaderOptimizationAttribute..ctor", mrr.Member.FullName);
-			Assert.AreEqual("System.Byte", mrr.Member.Parameters[0].Type.FullName);
-		}
-		
-		[Test]
-		public void AttributeConstructor2()
-		{
-			string program = "using System; [$LoaderOptimization(LoaderOptimization.NotSpecified)$] class Test { }";
-			var mrr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.AreEqual("System.LoaderOptimizationAttribute..ctor", mrr.Member.FullName);
-			Assert.AreEqual("System.LoaderOptimization", mrr.Member.Parameters[0].Type.FullName);
-		}
-		
-		[Test]
-		public void AttributeWithoutArgumentListRefersToConstructor()
-		{
-			string program = "using System; [$Obsolete$] class Test {}";
-			
-			var result = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.AreEqual("System.ObsoleteAttribute..ctor", result.Member.FullName);
-		}
-		
-		[Test]
-		public void AttributeArgumentInClassContext1()
-		{
-			string program = @"using System;
+  [TestFixture]
+  public class AttributeTests : ResolverTestBase
+  {
+    [Test]
+    public void NamespaceInAttributeContext()
+    {
+      string program = "using System; [$System.Runtime$.CompilerServices.IndexerName(\"bla\")] class Test { }";
+      NamespaceResolveResult result = Resolve<NamespaceResolveResult>(program);
+      Assert.AreEqual("System.Runtime", result.NamespaceName);
+    }
+    
+    [Test]
+    public void AttributeWithShortName()
+    {
+      string program = "using System; [$Obsolete$()] class Test {}";
+      
+      TypeResolveResult result = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.ObsoleteAttribute", result.Type.FullName);
+    }
+    
+    [Test]
+    public void QualifiedAttributeWithShortName()
+    {
+      string program = "using System; [$System.Obsolete$()] class Test {}";
+      
+      TypeResolveResult result = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("System.ObsoleteAttribute", result.Type.FullName);
+    }
+    
+    [Test]
+    public void AttributeConstructor1()
+    {
+      string program = "using System; [$LoaderOptimization(3)$] class Test { }";
+      var mrr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.AreEqual("System.LoaderOptimizationAttribute..ctor", mrr.Member.FullName);
+      Assert.AreEqual("System.Byte", mrr.Member.Parameters[0].Type.FullName);
+    }
+    
+    [Test]
+    public void AttributeConstructor2()
+    {
+      string program = "using System; [$LoaderOptimization(LoaderOptimization.NotSpecified)$] class Test { }";
+      var mrr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.AreEqual("System.LoaderOptimizationAttribute..ctor", mrr.Member.FullName);
+      Assert.AreEqual("System.LoaderOptimization", mrr.Member.Parameters[0].Type.FullName);
+    }
+    
+    [Test]
+    public void AttributeWithoutArgumentListRefersToConstructor()
+    {
+      string program = "using System; [$Obsolete$] class Test {}";
+      
+      var result = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.AreEqual("System.ObsoleteAttribute..ctor", result.Member.FullName);
+    }
+    
+    [Test]
+    public void AttributeArgumentInClassContext1()
+    {
+      string program = @"using System;
 [AttributeUsage($XXX$)] class MyAttribute : Attribute {
 	public const AttributeTargets XXX = AttributeTargets.All;
 }
 ";
-			var result = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("MyAttribute.XXX", result.Member.FullName);
-		}
-		
-		[Test]
-		public void AttributeArgumentInClassContext2()
-		{
-			string program = @"using System; namespace MyNamespace {
+      var result = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("MyAttribute.XXX", result.Member.FullName);
+    }
+    
+    [Test]
+    public void AttributeArgumentInClassContext2()
+    {
+      string program = @"using System; namespace MyNamespace {
 [SomeAttribute($E.A$)] class Test { }
 enum E { A, B }
 }
 ";
-			var result = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("MyNamespace.E.A", result.Member.FullName);
-		}
-		
-		[Test]
-		public void SD_1384()
-		{
-			string program = @"using System;
+      var result = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("MyNamespace.E.A", result.Member.FullName);
+    }
+    
+    [Test]
+    public void SD_1384()
+    {
+      string program = @"using System;
 class Flags {
 	$[Flags]
 	enum Test { }$
 }";
-			TypeResolveResult result = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("Flags.Test", result.Type.FullName);
-			
-			var rt = result.Type.GetDefinition().Attributes[0].AttributeType;
-			Assert.AreEqual("System.FlagsAttribute", rt.FullName);
-		}
-	}
+      TypeResolveResult result = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("Flags.Test", result.Type.FullName);
+      
+      var rt = result.Type.GetDefinition().Attributes[0].AttributeType;
+      Assert.AreEqual("System.FlagsAttribute", rt.FullName);
+    }
+  }
 }

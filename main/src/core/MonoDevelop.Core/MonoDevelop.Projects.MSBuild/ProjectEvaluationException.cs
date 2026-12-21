@@ -27,18 +27,18 @@ using System;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class ProjectEvaluationException: ApplicationException
-	{
-		internal ProjectEvaluationException (MSBuildProject project, string message, Exception innerException) : base (message, innerException)
-		{
-			Project = project;
-		}
+  public class ProjectEvaluationException: ApplicationException
+  {
+    internal ProjectEvaluationException (MSBuildProject project, string message, Exception innerException) : base (message, innerException)
+    {
+      Project = project;
+    }
 
-		public ProjectEvaluationException (MSBuildProject project, string message): this (project, message, null)
-		{
-		}
+    public ProjectEvaluationException (MSBuildProject project, string message): this (project, message, null)
+    {
+    }
 
-		public MSBuildProject Project { get; }
-	}
+    public MSBuildProject Project { get; }
+  }
 }
 

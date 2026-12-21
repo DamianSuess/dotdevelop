@@ -5,13 +5,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 {
-	[TestFixture]
-	public class AddUsingActionAlphabeticalTests : ContextActionTestBase
-	{
-		[Test]
-		public void ShouldAddUsingAtStartIfItIsTheFirstAlphabetically()
-		{
-			string testCode =
+  [TestFixture]
+  public class AddUsingActionAlphabeticalTests : ContextActionTestBase
+  {
+    [Test]
+    public void ShouldAddUsingAtStartIfItIsTheFirstAlphabetically()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	using System.IO;
@@ -22,7 +22,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	using System.Collections.Generic;
@@ -34,13 +34,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
-		
-		[Test]
-		public void ShouldInsertUsingBetweenExistingUsings()
-		{
-			string testCode =
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
+    
+    [Test]
+    public void ShouldInsertUsingBetweenExistingUsings()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	using System;
@@ -52,7 +52,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	using System;
@@ -65,13 +65,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
-		
-		[Test]
-		public void ShouldInsertUsingAfterExistingUsings()
-		{
-			string testCode =
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
+    
+    [Test]
+    public void ShouldInsertUsingAfterExistingUsings()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	using System;
@@ -83,7 +83,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	using System;
@@ -96,14 +96,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
-		
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddBlankLinesAfterUsingsWhenAddingAtEnd()
-		{
-			string testCode =
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
+    
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddBlankLinesAfterUsingsWhenAddingAtEnd()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	using System;
@@ -114,7 +114,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	using System;
@@ -127,15 +127,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		#region System Namespaces
-		
-		[Test]
-		public void ShouldBeAbleToPlaceSystemNamespacesFirst()
-		{
-			string testCode =
+    #region System Namespaces
+    
+    [Test]
+    public void ShouldBeAbleToPlaceSystemNamespacesFirst()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	using ANamespace;
@@ -146,7 +146,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	using System.IO;
@@ -157,13 +157,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 		private TextWriter writer;
 	}
 }";
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		public void ShouldNotPlaceNonSystemNamespacesStartingWithSystemFirst()
-		{
-			string testCode =
+    [Test]
+    public void ShouldNotPlaceNonSystemNamespacesStartingWithSystemFirst()
+    {
+      string testCode =
 @"namespace A { class B { } }
 namespace OuterNamespace
 {
@@ -175,7 +175,7 @@ namespace OuterNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace A { class B { } }
 namespace OuterNamespace
 {
@@ -188,13 +188,13 @@ namespace OuterNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		public void ShouldPlaceSystemBeforeOtherNamespaces()
-		{
-			string testCode =
+    [Test]
+    public void ShouldPlaceSystemBeforeOtherNamespaces()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	using System.Collections.Generic;
@@ -205,7 +205,7 @@ namespace OuterNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	using System;
@@ -217,10 +217,10 @@ namespace OuterNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

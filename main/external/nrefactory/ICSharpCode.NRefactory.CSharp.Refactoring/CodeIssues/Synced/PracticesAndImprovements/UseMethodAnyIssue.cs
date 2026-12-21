@@ -34,130 +34,130 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Use method 'Any()'",
-	                  Description = "Replace usages of 'Count()' with call to 'Any()'",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "UseMethodAny")]
-	public class UseMethodAnyIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Use method 'Any()'",
+                    Description = "Replace usages of 'Count()' with call to 'Any()'",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "UseMethodAny")]
+  public class UseMethodAnyIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<UseMethodAnyIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<UseMethodAnyIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			void AddIssue2(BinaryOperatorExpression binaryOperatorExpression, Expression expr)
-			{
-			}
+      void AddIssue2(BinaryOperatorExpression binaryOperatorExpression, Expression expr)
+      {
+      }
 
-			readonly AstNode anyPattern =
-				new Choice {
-					PatternHelper.CommutativeOperatorWithOptionalParentheses(
-						new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))),
-						BinaryOperatorType.InEquality,
-						new PrimitiveExpression(0)
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
-						BinaryOperatorType.GreaterThan,
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(0))
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(0)),
-						BinaryOperatorType.LessThan,
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
-						BinaryOperatorType.GreaterThanOrEqual,
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(1))
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(1)),
-						BinaryOperatorType.LessThanOrEqual,
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
-					)
-			};
+      readonly AstNode anyPattern =
+        new Choice {
+          PatternHelper.CommutativeOperatorWithOptionalParentheses(
+            new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))),
+            BinaryOperatorType.InEquality,
+            new PrimitiveExpression(0)
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
+            BinaryOperatorType.GreaterThan,
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(0))
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(0)),
+            BinaryOperatorType.LessThan,
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
+            BinaryOperatorType.GreaterThanOrEqual,
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(1))
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(1)),
+            BinaryOperatorType.LessThanOrEqual,
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
+          )
+      };
 
-			readonly AstNode notAnyPattern =
-				new Choice {
-					PatternHelper.CommutativeOperatorWithOptionalParentheses(
-						new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))),
-						BinaryOperatorType.Equality,
-						new PrimitiveExpression(0)
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
-						BinaryOperatorType.LessThan,
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(1))
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(1)),
-						BinaryOperatorType.GreaterThan,
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
-						BinaryOperatorType.LessThanOrEqual,
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(0))
-					),
-					new BinaryOperatorExpression (
-						PatternHelper.OptionalParentheses(new PrimitiveExpression(0)),
-						BinaryOperatorType.GreaterThanOrEqual,
-						PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
-					)
-				};
+      readonly AstNode notAnyPattern =
+        new Choice {
+          PatternHelper.CommutativeOperatorWithOptionalParentheses(
+            new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))),
+            BinaryOperatorType.Equality,
+            new PrimitiveExpression(0)
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
+            BinaryOperatorType.LessThan,
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(1))
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(1)),
+            BinaryOperatorType.GreaterThan,
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count")))),
+            BinaryOperatorType.LessThanOrEqual,
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(0))
+          ),
+          new BinaryOperatorExpression (
+            PatternHelper.OptionalParentheses(new PrimitiveExpression(0)),
+            BinaryOperatorType.GreaterThanOrEqual,
+            PatternHelper.OptionalParentheses(new NamedNode ("invocation", new InvocationExpression(new MemberReferenceExpression(new AnyNode("expr"), "Count"))))
+          )
+        };
 
-			void AddMatch(BinaryOperatorExpression binaryOperatorExpression, Match match, bool negateAny)
-			{
-				AddIssue(new CodeIssue(
-					binaryOperatorExpression,
-					ctx.TranslateString("Use 'Any()' for increased performance."), 
-					negateAny ? ctx.TranslateString("Replace with call to '!Any()'") : ctx.TranslateString("Replace with call to 'Any()'"), 
-					script =>  {
-						Expression expr = new InvocationExpression(new MemberReferenceExpression(match.Get<Expression>("expr").First().Clone(), "Any"));
-						if (negateAny)
-							expr = new UnaryOperatorExpression(UnaryOperatorType.Not, expr);
-						script.Replace(binaryOperatorExpression, expr);
-					}
-				));
-			}
+      void AddMatch(BinaryOperatorExpression binaryOperatorExpression, Match match, bool negateAny)
+      {
+        AddIssue(new CodeIssue(
+          binaryOperatorExpression,
+          ctx.TranslateString("Use 'Any()' for increased performance."), 
+          negateAny ? ctx.TranslateString("Replace with call to '!Any()'") : ctx.TranslateString("Replace with call to 'Any()'"), 
+          script =>  {
+            Expression expr = new InvocationExpression(new MemberReferenceExpression(match.Get<Expression>("expr").First().Clone(), "Any"));
+            if (negateAny)
+              expr = new UnaryOperatorExpression(UnaryOperatorType.Not, expr);
+            script.Replace(binaryOperatorExpression, expr);
+          }
+        ));
+      }
 
-			bool CheckMethod(Match match)
-			{
-				var invocation = match.Get<Expression>("invocation").First();
-				var rr = ctx.Resolve(invocation) as CSharpInvocationResolveResult;
-				if (rr == null || rr.IsError)
-					return false;
-				var method = rr.Member as IMethod;
-				return 
-					method != null &&
-					method.IsExtensionMethod &&
-					method.DeclaringTypeDefinition.Namespace == "System.Linq" && 
-					method.DeclaringTypeDefinition.Name == "Enumerable";
-			}
+      bool CheckMethod(Match match)
+      {
+        var invocation = match.Get<Expression>("invocation").First();
+        var rr = ctx.Resolve(invocation) as CSharpInvocationResolveResult;
+        if (rr == null || rr.IsError)
+          return false;
+        var method = rr.Member as IMethod;
+        return 
+          method != null &&
+          method.IsExtensionMethod &&
+          method.DeclaringTypeDefinition.Namespace == "System.Linq" && 
+          method.DeclaringTypeDefinition.Name == "Enumerable";
+      }
 
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
-				var match = anyPattern.Match(binaryOperatorExpression);
-				if (match.Success && CheckMethod (match)) {
-					AddMatch(binaryOperatorExpression, match, false);
-					return;
-				}
-				match = notAnyPattern.Match(binaryOperatorExpression);
-				if (match.Success && CheckMethod (match)) {
-					AddMatch(binaryOperatorExpression, match, true);
-					return;
-				}
-			}
-		}
-	}
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+        var match = anyPattern.Match(binaryOperatorExpression);
+        if (match.Success && CheckMethod (match)) {
+          AddMatch(binaryOperatorExpression, match, false);
+          return;
+        }
+        match = notAnyPattern.Match(binaryOperatorExpression);
+        if (match.Success && CheckMethod (match)) {
+          AddMatch(binaryOperatorExpression, match, true);
+          return;
+        }
+      }
+    }
+  }
 }
 

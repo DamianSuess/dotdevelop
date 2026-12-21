@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CallToObjectEqualsViaBaseTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class CallToObjectEqualsViaBaseTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void SimpleCase()
-		{
-			var input = @"
+    [Test]
+    public void SimpleCase()
+    {
+      var input = @"
 class Foo
 {
 	Foo()
@@ -45,11 +45,11 @@ class Foo
 		bool b = base.Equals (""blah"");
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new CallToObjectEqualsViaBaseIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new CallToObjectEqualsViaBaseIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			CheckFix(context, issues, @"
+      CheckFix(context, issues, @"
 class Foo
 {
 	Foo()
@@ -57,12 +57,12 @@ class Foo
 		bool b = object.ReferenceEquals (this, ""blah"");
 	}
 }");
-		}
-		
-		[Test]
-		public void NonObjectBase()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void NonObjectBase()
+    {
+      var input = @"
 class Foo
 {
 }
@@ -73,11 +73,11 @@ class Bar : Foo
 		bool b = base.Equals (""blah"");
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new CallToObjectEqualsViaBaseIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			
-			CheckFix(context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new CallToObjectEqualsViaBaseIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      
+      CheckFix(context, issues, @"
 class Foo
 {
 }
@@ -88,12 +88,12 @@ class Bar : Foo
 		bool b = object.ReferenceEquals (this, ""blah"");
 	}
 }");
-		}
-		
-		[Test]
-		public void IgnoresCallsToOtherObjects()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void IgnoresCallsToOtherObjects()
+    {
+      var input = @"
 class Foo
 {
 }
@@ -106,10 +106,10 @@ class Bar : Foo
 		bool b = foo1.Equals(foo2);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new CallToObjectEqualsViaBaseIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+      TestRefactoringContext context;
+      var issues = GetIssues(new CallToObjectEqualsViaBaseIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }
 

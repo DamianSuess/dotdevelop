@@ -34,57 +34,57 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	public class SystemFile: IFileItem
-	{
-		FilePath absolutePath;
-		WorkspaceObject parent;
-		bool showTransparent;
-		
-		public SystemFile (FilePath absolutePath, WorkspaceObject parent): this (absolutePath, parent, true)
-		{
-		}
+  public class SystemFile: IFileItem
+  {
+    FilePath absolutePath;
+    WorkspaceObject parent;
+    bool showTransparent;
+    
+    public SystemFile (FilePath absolutePath, WorkspaceObject parent): this (absolutePath, parent, true)
+    {
+    }
 
-		public SystemFile (FilePath absolutePath, WorkspaceObject parent, bool showTransparent)
-		{
-			this.parent = parent;
-			this.absolutePath = absolutePath;
-			this.showTransparent = showTransparent;
-		}
-		
-		public FilePath Path {
-			get { return absolutePath; }
-			internal set { absolutePath = value; }
-		}
-		
-		FilePath IFileItem.FileName {
-			get { return Path; }
-		}
-		
-		public string Name {
-			get { return System.IO.Path.GetFileName (absolutePath); }
-		}
+    public SystemFile (FilePath absolutePath, WorkspaceObject parent, bool showTransparent)
+    {
+      this.parent = parent;
+      this.absolutePath = absolutePath;
+      this.showTransparent = showTransparent;
+    }
+    
+    public FilePath Path {
+      get { return absolutePath; }
+      internal set { absolutePath = value; }
+    }
+    
+    FilePath IFileItem.FileName {
+      get { return Path; }
+    }
+    
+    public string Name {
+      get { return System.IO.Path.GetFileName (absolutePath); }
+    }
 
-		public WorkspaceObject ParentWorkspaceObject {
-			get { return parent; }
-		}
-		
-		public bool ShowTransparent {
-			get { return showTransparent; }
-			set { showTransparent = value; }
-		}
+    public WorkspaceObject ParentWorkspaceObject {
+      get { return parent; }
+    }
+    
+    public bool ShowTransparent {
+      get { return showTransparent; }
+      set { showTransparent = value; }
+    }
 
-		public override bool Equals (object other)
-		{
-			SystemFile f = other as SystemFile;
-			return f != null && absolutePath == f.absolutePath && parent == f.parent;
-		}
-		
-		public override int GetHashCode ()
-		{
-			if (parent != null)
-				return (absolutePath + parent.Name).GetHashCode ();
-			else
-				return absolutePath.GetHashCode ();
-		}
-	}
+    public override bool Equals (object other)
+    {
+      SystemFile f = other as SystemFile;
+      return f != null && absolutePath == f.absolutePath && parent == f.parent;
+    }
+    
+    public override int GetHashCode ()
+    {
+      if (parent != null)
+        return (absolutePath + parent.Name).GetHashCode ();
+      else
+        return absolutePath.GetHashCode ();
+    }
+  }
 }

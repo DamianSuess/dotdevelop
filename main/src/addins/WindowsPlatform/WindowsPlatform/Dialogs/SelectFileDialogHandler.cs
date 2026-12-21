@@ -37,26 +37,26 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Platform
 {
-	class SelectFileDialogHandler : ISelectFileDialogHandler
-	{
-		public bool Run (SelectFileDialogData data)
-		{
-			var parent = data.TransientFor ?? MessageService.RootWindow;
+  class SelectFileDialogHandler : ISelectFileDialogHandler
+  {
+    public bool Run (SelectFileDialogData data)
+    {
+      var parent = data.TransientFor ?? MessageService.RootWindow;
 
-			CommonFileDialog dialog;
-			if ((data.Action & (FileChooserAction.Open | FileChooserAction.SelectFolder)) != 0)
-				dialog = new CustomCommonOpenFileDialog ();
-			else
-				dialog = new CommonSaveFileDialog ();
+      CommonFileDialog dialog;
+      if ((data.Action & (FileChooserAction.Open | FileChooserAction.SelectFolder)) != 0)
+        dialog = new CustomCommonOpenFileDialog ();
+      else
+        dialog = new CommonSaveFileDialog ();
 
-			dialog.SetCommonFormProperties (data);
+      dialog.SetCommonFormProperties (data);
 
-			if (!GdkWin32.RunModalWin32Dialog (dialog, parent))
-				return false;
+      if (!GdkWin32.RunModalWin32Dialog (dialog, parent))
+        return false;
 
-			dialog.GetCommonFormProperties (data);
+      dialog.GetCommonFormProperties (data);
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }

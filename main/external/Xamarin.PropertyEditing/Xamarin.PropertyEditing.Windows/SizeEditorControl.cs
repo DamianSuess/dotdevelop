@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	class SizeEditorControl : PropertyEditorControl
-	{
-	}
+  class SizeEditorControl : PropertyEditorControl
+  {
+  }
 }

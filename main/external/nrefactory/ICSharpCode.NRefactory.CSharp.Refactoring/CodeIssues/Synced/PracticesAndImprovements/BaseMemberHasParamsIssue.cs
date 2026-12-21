@@ -30,54 +30,54 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Base parameter has 'params' modifier, but missing in overrider",
-	                  Description = "Base parameter has 'params' modifier, but missing in overrider",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "BaseMemberHasParams")]
-	public class BaseMemberHasParamsIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Base parameter has 'params' modifier, but missing in overrider",
+                    Description = "Base parameter has 'params' modifier, but missing in overrider",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "BaseMemberHasParams")]
+  public class BaseMemberHasParamsIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<BaseMemberHasParamsIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<BaseMemberHasParamsIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				if (!methodDeclaration.HasModifier(Modifiers.Override))
-					return;
-				var lastParam = methodDeclaration.Parameters.LastOrDefault();
-				if (lastParam == null || lastParam.ParameterModifier == ParameterModifier.Params)
-					return;
-				var type = lastParam.Type as ComposedType;
-				if (type == null || !type.ArraySpecifiers.Any())
-					return;
-				var rr = ctx.Resolve(methodDeclaration) as MemberResolveResult;
-				if (rr == null)
-					return;
-				var baseMember = InheritanceHelper.GetBaseMember(rr.Member) as IMethod;
-				if (baseMember == null || baseMember.Parameters.Count == 0 || !baseMember.Parameters.Last().IsParams)
-					return;
-				AddIssue(new CodeIssue(
-					lastParam.NameToken,
-					string.Format(ctx.TranslateString("Base method '{0}' has a 'params' modifier"), baseMember.FullName),
-					ctx.TranslateString("Add 'params' modifier"),
-					script => {
-						script.ChangeModifier(lastParam, ParameterModifier.Params);
-					}
-				));
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        if (!methodDeclaration.HasModifier(Modifiers.Override))
+          return;
+        var lastParam = methodDeclaration.Parameters.LastOrDefault();
+        if (lastParam == null || lastParam.ParameterModifier == ParameterModifier.Params)
+          return;
+        var type = lastParam.Type as ComposedType;
+        if (type == null || !type.ArraySpecifiers.Any())
+          return;
+        var rr = ctx.Resolve(methodDeclaration) as MemberResolveResult;
+        if (rr == null)
+          return;
+        var baseMember = InheritanceHelper.GetBaseMember(rr.Member) as IMethod;
+        if (baseMember == null || baseMember.Parameters.Count == 0 || !baseMember.Parameters.Last().IsParams)
+          return;
+        AddIssue(new CodeIssue(
+          lastParam.NameToken,
+          string.Format(ctx.TranslateString("Base method '{0}' has a 'params' modifier"), baseMember.FullName),
+          ctx.TranslateString("Add 'params' modifier"),
+          script => {
+            script.ChangeModifier(lastParam, ParameterModifier.Params);
+          }
+        ));
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// SKIP
-			}
-		}
-	}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // SKIP
+      }
+    }
+  }
 }

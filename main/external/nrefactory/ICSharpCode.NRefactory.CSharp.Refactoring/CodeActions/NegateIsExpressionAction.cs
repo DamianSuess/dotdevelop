@@ -25,34 +25,34 @@
 // THE SOFTWARE.
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Negate 'is' expression", Description = "Negate an is expression.")]
-	public class NegateIsExpressionAction : SpecializedCodeAction<IsExpression>
-	{
-		protected override CodeAction GetAction (RefactoringContext context, IsExpression node)
-		{
-			if (!node.IsToken.Contains(context.Location))
-				return null;
-			var pExpr = node.Parent as ParenthesizedExpression;
-			if (pExpr != null) {
-				var uOp = pExpr.Parent as UnaryOperatorExpression;
-				if (uOp != null && uOp.Operator == UnaryOperatorType.Not) {
-					return new CodeAction(
-						string.Format(context.TranslateString("Negate '{0}'"), uOp),
-						script => {
-							script.Replace(uOp, node.Clone());
-						}, 
-						node.IsToken
-					);
-				}
-			}
+  [ContextAction ("Negate 'is' expression", Description = "Negate an is expression.")]
+  public class NegateIsExpressionAction : SpecializedCodeAction<IsExpression>
+  {
+    protected override CodeAction GetAction (RefactoringContext context, IsExpression node)
+    {
+      if (!node.IsToken.Contains(context.Location))
+        return null;
+      var pExpr = node.Parent as ParenthesizedExpression;
+      if (pExpr != null) {
+        var uOp = pExpr.Parent as UnaryOperatorExpression;
+        if (uOp != null && uOp.Operator == UnaryOperatorType.Not) {
+          return new CodeAction(
+            string.Format(context.TranslateString("Negate '{0}'"), uOp),
+            script => {
+              script.Replace(uOp, node.Clone());
+            }, 
+            node.IsToken
+          );
+        }
+      }
 
-			return new CodeAction (
-				string.Format (context.TranslateString ("Negate '{0}'"), node),
-				script => {
-					script.Replace (node, new UnaryOperatorExpression(UnaryOperatorType.Not, new ParenthesizedExpression(node.Clone())));
-				}, 
-				node.IsToken
-			);
-		}
-	}
+      return new CodeAction (
+        string.Format (context.TranslateString ("Negate '{0}'"), node),
+        script => {
+          script.Replace (node, new UnaryOperatorExpression(UnaryOperatorType.Not, new ParenthesizedExpression(node.Clone())));
+        }, 
+        node.IsToken
+      );
+    }
+  }
 }

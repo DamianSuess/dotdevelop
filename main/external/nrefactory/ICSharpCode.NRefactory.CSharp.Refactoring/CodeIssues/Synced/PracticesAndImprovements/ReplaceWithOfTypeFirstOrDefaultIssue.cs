@@ -27,17 +27,17 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Replace with OfType<T>().FirstOrDefault()",
-	                  Description = "Replace with call to OfType<T>().FirstOrDefault()",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "ReplaceWithOfType.FirstOrDefault")]
-	public class ReplaceWithOfTypeFirstOrDefaultIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new ReplaceWithOfTypeAnyIssue.GatherVisitor<ReplaceWithOfTypeFirstOrDefaultIssue>(context, "FirstOrDefault");
-		}
-	}
+  [IssueDescription("Replace with OfType<T>().FirstOrDefault()",
+                    Description = "Replace with call to OfType<T>().FirstOrDefault()",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "ReplaceWithOfType.FirstOrDefault")]
+  public class ReplaceWithOfTypeFirstOrDefaultIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new ReplaceWithOfTypeAnyIssue.GatherVisitor<ReplaceWithOfTypeFirstOrDefaultIssue>(context, "FirstOrDefault");
+    }
+  }
 }
 

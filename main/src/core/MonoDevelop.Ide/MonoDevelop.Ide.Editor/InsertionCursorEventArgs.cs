@@ -27,26 +27,26 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Serializable]
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public sealed class InsertionCursorEventArgs : EventArgs
-	{
-		public bool Success {
-			get;
-			private set;
-		}
+  [Serializable]
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public sealed class InsertionCursorEventArgs : EventArgs
+  {
+    public bool Success {
+      get;
+      private set;
+    }
 
-		public InsertionPoint InsertionPoint {
-			get;
-			private set;
-		}
+    public InsertionPoint InsertionPoint {
+      get;
+      private set;
+    }
 
-		public InsertionCursorEventArgs (bool success, InsertionPoint insertionPoint)
-		{
-			Success = success;
-			InsertionPoint = insertionPoint;
-		}
-	}
+    public InsertionCursorEventArgs (bool success, InsertionPoint insertionPoint)
+    {
+      Success = success;
+      InsertionPoint = insertionPoint;
+    }
+  }
 
 }
 

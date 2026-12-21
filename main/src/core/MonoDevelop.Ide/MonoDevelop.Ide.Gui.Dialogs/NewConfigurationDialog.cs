@@ -33,165 +33,165 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	class NewConfigurationDialog : Xwt.Dialog
-	{
-		ItemConfigurationCollection<ItemConfiguration> configurations;
-		ComboBoxEntry comboName;
-		ComboBoxEntry comboPlatform;
-		CheckBox createChildrenCheck;
-		DialogButton okButton;
-		InformationPopoverWidget popover;
+  class NewConfigurationDialog : Xwt.Dialog
+  {
+    ItemConfigurationCollection<ItemConfiguration> configurations;
+    ComboBoxEntry comboName;
+    ComboBoxEntry comboPlatform;
+    CheckBox createChildrenCheck;
+    DialogButton okButton;
+    InformationPopoverWidget popover;
 
-		public string ConfigName {
-			get {
-				string plat = MultiConfigItemOptionsPanel.GetPlatformId (comboPlatform.TextEntry.Text.Trim ());
-				if (string.IsNullOrEmpty (plat))
-					return comboName.TextEntry.Text.Trim ();
-				else
-					return comboName.TextEntry.Text.Trim () + "|" + plat;
-			}
-			set {
-				int i = value.LastIndexOf ('|');
-				if (i == -1) {
-					comboName.TextEntry.Text = value;
-					comboPlatform.TextEntry.Text = string.Empty;
-				} else {
-					comboName.TextEntry.Text = value.Substring (0, i);
-					comboPlatform.TextEntry.Text = MultiConfigItemOptionsPanel.GetPlatformName (value.Substring (i + 1));
-				}
-			}
-		}
+    public string ConfigName {
+      get {
+        string plat = MultiConfigItemOptionsPanel.GetPlatformId (comboPlatform.TextEntry.Text.Trim ());
+        if (string.IsNullOrEmpty (plat))
+          return comboName.TextEntry.Text.Trim ();
+        else
+          return comboName.TextEntry.Text.Trim () + "|" + plat;
+      }
+      set {
+        int i = value.LastIndexOf ('|');
+        if (i == -1) {
+          comboName.TextEntry.Text = value;
+          comboPlatform.TextEntry.Text = string.Empty;
+        } else {
+          comboName.TextEntry.Text = value.Substring (0, i);
+          comboPlatform.TextEntry.Text = MultiConfigItemOptionsPanel.GetPlatformName (value.Substring (i + 1));
+        }
+      }
+    }
 
-		public bool CreateChildren {
-			get => createChildrenCheck.Active;
-		}
+    public bool CreateChildren {
+      get => createChildrenCheck.Active;
+    }
 
-		public NewConfigurationDialog (ItemConfigurationCollection<ItemConfiguration> configurations)
-			: this (null, configurations)
-		{
-		}
+    public NewConfigurationDialog (ItemConfigurationCollection<ItemConfiguration> configurations)
+      : this (null, configurations)
+    {
+    }
 
-		public NewConfigurationDialog (IConfigurationTarget item, ItemConfigurationCollection<ItemConfiguration> configurations)
-		{
-			Build ();
+    public NewConfigurationDialog (IConfigurationTarget item, ItemConfigurationCollection<ItemConfiguration> configurations)
+    {
+      Build ();
 
-			this.configurations = configurations;
+      this.configurations = configurations;
 
-			SetupConfigs (item);
+      SetupConfigs (item);
 
-			comboName.SetFocus ();
-		}
+      comboName.SetFocus ();
+    }
 
-		void Build ()
-		{
-			Padding = 6;
-			Resizable = false;
-			Title = GettextCatalog.GetString ("New Configuration");
+    void Build ()
+    {
+      Padding = 6;
+      Resizable = false;
+      Title = GettextCatalog.GetString ("New Configuration");
 
-			var mainVBox = new VBox () { Spacing = 6 };
-			var table = new Table { DefaultColumnSpacing = 6, DefaultRowSpacing = 6 };
+      var mainVBox = new VBox () { Spacing = 6 };
+      var table = new Table { DefaultColumnSpacing = 6, DefaultRowSpacing = 6 };
 
-			var label = new Label { Text = GettextCatalog.GetString ("Name:") };
-			comboName = new ComboBoxEntry ();
-			comboName.TextEntry.Changed += ComboTextChanged;
-			comboName.Accessible.LabelWidget = label;
-			table.Add (label, 0, 0);
-			table.Add (comboName, 1, 0);
+      var label = new Label { Text = GettextCatalog.GetString ("Name:") };
+      comboName = new ComboBoxEntry ();
+      comboName.TextEntry.Changed += ComboTextChanged;
+      comboName.Accessible.LabelWidget = label;
+      table.Add (label, 0, 0);
+      table.Add (comboName, 1, 0);
 
-			popover = new InformationPopoverWidget ();
-			popover.Severity = Tasks.TaskSeverity.Warning;
-			popover.Accessible.LabelWidget = label;
-			popover.Visible = false;
-			popover.CanGetFocus = true;
-			table.Add (popover, 2, 0);
+      popover = new InformationPopoverWidget ();
+      popover.Severity = Tasks.TaskSeverity.Warning;
+      popover.Accessible.LabelWidget = label;
+      popover.Visible = false;
+      popover.CanGetFocus = true;
+      table.Add (popover, 2, 0);
 
-			label = new Label { Text = GettextCatalog.GetString ("Platform:") };
-			comboPlatform = new ComboBoxEntry ();
-			comboPlatform.TextEntry.Changed += ComboTextChanged;
-			comboPlatform.Accessible.LabelWidget = label;
-			comboPlatform.WidthRequest = 250;
-			table.Add (label, 0, 1);
-			table.Add (comboPlatform, 1, 1);
+      label = new Label { Text = GettextCatalog.GetString ("Platform:") };
+      comboPlatform = new ComboBoxEntry ();
+      comboPlatform.TextEntry.Changed += ComboTextChanged;
+      comboPlatform.Accessible.LabelWidget = label;
+      comboPlatform.WidthRequest = 250;
+      table.Add (label, 0, 1);
+      table.Add (comboPlatform, 1, 1);
 
-			createChildrenCheck = new CheckBox { Label = GettextCatalog.GetString ("Create configurations for all solution items") };
+      createChildrenCheck = new CheckBox { Label = GettextCatalog.GetString ("Create configurations for all solution items") };
 
-			mainVBox.PackStart (table, true, true);
-			mainVBox.PackStart (createChildrenCheck, true);
+      mainVBox.PackStart (table, true, true);
+      mainVBox.PackStart (createChildrenCheck, true);
 
-			var cancelButton = new DialogButton (Command.Cancel);
-			Buttons.Add (cancelButton);
+      var cancelButton = new DialogButton (Command.Cancel);
+      Buttons.Add (cancelButton);
 
-			okButton = new DialogButton (Command.Ok);
-			Buttons.Add (okButton);
+      okButton = new DialogButton (Command.Ok);
+      Buttons.Add (okButton);
 
-			DefaultCommand = okButton.Command;
+      DefaultCommand = okButton.Command;
 
-			Content = mainVBox;
+      Content = mainVBox;
 
-			ValidateText ();
-		}
+      ValidateText ();
+    }
 
-		void ComboTextChanged (object sender, EventArgs e)
-		{
-			ValidateText ();
-		}
+    void ComboTextChanged (object sender, EventArgs e)
+    {
+      ValidateText ();
+    }
 
-		void ValidateText ()
-		{
-			var name = comboName.TextEntry.Text.Trim ();
-			var isOk = false;
+    void ValidateText ()
+    {
+      var name = comboName.TextEntry.Text.Trim ();
+      var isOk = false;
 
-			if (name.Length == 0 || name.IndexOf ('|') != -1) {
-				isOk = false;
-				popover.Message = GettextCatalog.GetString ("Please enter a valid configuration name.");
-				popover.Show ();
-			} else if (configurations[ConfigName] != null) {
-				isOk = false;
-				popover.Message = GettextCatalog.GetString ("A configuration with the name '{0}' already exists.", ConfigName);
-				popover.Show ();
-			} else {
-				isOk = true;
-				popover.Hide ();
-			}
+      if (name.Length == 0 || name.IndexOf ('|') != -1) {
+        isOk = false;
+        popover.Message = GettextCatalog.GetString ("Please enter a valid configuration name.");
+        popover.Show ();
+      } else if (configurations[ConfigName] != null) {
+        isOk = false;
+        popover.Message = GettextCatalog.GetString ("A configuration with the name '{0}' already exists.", ConfigName);
+        popover.Show ();
+      } else {
+        isOk = true;
+        popover.Hide ();
+      }
 
-			okButton.Sensitive = isOk;
-		}
+      okButton.Sensitive = isOk;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			base.Dispose (disposing);
+    protected override void Dispose (bool disposing)
+    {
+      base.Dispose (disposing);
 
-			if (disposing) {
-				comboName.TextEntry.Changed -= ComboTextChanged;
-				comboPlatform.TextEntry.Changed -= ComboTextChanged;
+      if (disposing) {
+        comboName.TextEntry.Changed -= ComboTextChanged;
+        comboPlatform.TextEntry.Changed -= ComboTextChanged;
 
-				configurations = null;
-				comboName = null;
-				comboPlatform = null;
-				createChildrenCheck = null;
-				okButton = null;
-				popover = null;
-			}
-		}
+        configurations = null;
+        comboName = null;
+        comboPlatform = null;
+        createChildrenCheck = null;
+        okButton = null;
+        popover = null;
+      }
+    }
 
-		void SetupConfigs (IConfigurationTarget item)
-		{
-			var configs = new HashSet<string> ();
-			var platforms = new HashSet<string> ();
+    void SetupConfigs (IConfigurationTarget item)
+    {
+      var configs = new HashSet<string> ();
+      var platforms = new HashSet<string> ();
 
-			foreach (var conf in configurations) {
-				if (configs.Add (conf.Name))
-					comboName.Items.Add (conf.Name);
-				var plat = MultiConfigItemOptionsPanel.GetPlatformName (conf.Platform);
-				if (platforms.Add (plat))
-					comboPlatform.Items.Add (plat);
-			}
+      foreach (var conf in configurations) {
+        if (configs.Add (conf.Name))
+          comboName.Items.Add (conf.Name);
+        var plat = MultiConfigItemOptionsPanel.GetPlatformName (conf.Platform);
+        if (platforms.Add (plat))
+          comboPlatform.Items.Add (plat);
+      }
 
-			comboPlatform.TextEntry.Text = MultiConfigItemOptionsPanel.GetPlatformName ("");
-			if (!(item is Solution)) {
-				createChildrenCheck.Active = false;
-				createChildrenCheck.Visible = false;
-			}
-		}
-	}
+      comboPlatform.TextEntry.Text = MultiConfigItemOptionsPanel.GetPlatformName ("");
+      if (!(item is Solution)) {
+        createChildrenCheck.Active = false;
+        createChildrenCheck.Visible = false;
+      }
+    }
+  }
 }

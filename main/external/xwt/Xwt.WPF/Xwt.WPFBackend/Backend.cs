@@ -27,29 +27,29 @@
 using Xwt.Backends;
 namespace Xwt.WPFBackend
 {
-	public abstract class Backend
-		: IBackend
-	{
-		protected object frontend;
+  public abstract class Backend
+    : IBackend
+  {
+    protected object frontend;
 
-		public virtual void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			this.frontend = frontend;
-			Context = context;
-		}
+    public virtual void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      this.frontend = frontend;
+      Context = context;
+    }
 
-		public virtual void EnableEvent (object eventId)
-		{
-		}
+    public virtual void EnableEvent (object eventId)
+    {
+    }
 
-		public virtual void DisableEvent (object eventId)
-		{
-		}
+    public virtual void DisableEvent (object eventId)
+    {
+    }
 
-		public object Frontend {
-			get { return frontend; }
-		}
+    public object Frontend {
+      get { return frontend; }
+    }
 
-		public ApplicationContext Context { get; private set; }
-	}
+    public ApplicationContext Context { get; private set; }
+  }
 }

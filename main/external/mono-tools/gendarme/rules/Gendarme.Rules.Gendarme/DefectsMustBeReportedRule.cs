@@ -2,7 +2,7 @@
 // Gendarme.Rules.Gendarme.DefectsMustBeReportedRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,68 +36,68 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Gendarme {
 
-	/// <summary>
-	/// This rule checks if at least one method in types implementing
-	/// IRule is calling Runner.Report.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class BadRule : Rule, ITypeRule 
-	/// {
-	///	public RuleResult CheckType (TypeDefinition type) 
-	///	{
-	///		return RuleResult.Failure;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class BadRule : Rule, ITypeRule 
-	/// {
-	///	public RuleResult CheckType (TypeDefinition type) 
-	///	{
-	///		Runner.Report(type, Severity.Low, Confidence.Total);
-	///		return RuleResult.Failure;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>
-	/// This rule checks if Runner.Report is called directly anywhere in rules' methods but it does not 
-	/// check if it being called in the base type or somewhere else, so some false positives are possible.</remarks>
+  /// <summary>
+  /// This rule checks if at least one method in types implementing
+  /// IRule is calling Runner.Report.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class BadRule : Rule, ITypeRule 
+  /// {
+  ///  public RuleResult CheckType (TypeDefinition type) 
+  ///  {
+  ///    return RuleResult.Failure;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class BadRule : Rule, ITypeRule 
+  /// {
+  ///  public RuleResult CheckType (TypeDefinition type) 
+  ///  {
+  ///    Runner.Report(type, Severity.Low, Confidence.Total);
+  ///    return RuleResult.Failure;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>
+  /// This rule checks if Runner.Report is called directly anywhere in rules' methods but it does not 
+  /// check if it being called in the base type or somewhere else, so some false positives are possible.</remarks>
 
-	[Problem ("Gendarme rule does not call Runner.Report, so found failures will not appear in Gendarme report.")]
-	[Solution ("Add Runner.Report call")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class DefectsMustBeReportedRule : GendarmeRule, ITypeRule {
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (type.IsAbstract || !type.HasMethods || !type.Implements ("Gendarme.Framework", "IRule"))
-				return RuleResult.DoesNotApply;
+  [Problem ("Gendarme rule does not call Runner.Report, so found failures will not appear in Gendarme report.")]
+  [Solution ("Add Runner.Report call")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class DefectsMustBeReportedRule : GendarmeRule, ITypeRule {
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (type.IsAbstract || !type.HasMethods || !type.Implements ("Gendarme.Framework", "IRule"))
+        return RuleResult.DoesNotApply;
 
-			foreach (MethodDefinition method in type.Methods) {
-				if (method.IsConstructor || !method.HasBody || !OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-					continue;
+      foreach (MethodDefinition method in type.Methods) {
+        if (method.IsConstructor || !method.HasBody || !OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+          continue;
 
-				foreach (Instruction instruction in method.Body.Instructions) {
-					if (instruction.OpCode.FlowControl != FlowControl.Call)
-						continue;
-					
-					MethodReference m = (instruction.Operand as MethodReference);
-					if (m == null || (m.Name != "Report"))
-						continue;
-					if (m.DeclaringType.IsNamed ("Gendarme.Framework", "IRunner"))
-						return RuleResult.Success;
-				}
-				
-			}
-			
-			// we have not found a call, so report failure
-			Runner.Report (type, Severity.High, Confidence.Normal);
-			return RuleResult.Failure;
-		}
-	}
+        foreach (Instruction instruction in method.Body.Instructions) {
+          if (instruction.OpCode.FlowControl != FlowControl.Call)
+            continue;
+          
+          MethodReference m = (instruction.Operand as MethodReference);
+          if (m == null || (m.Name != "Report"))
+            continue;
+          if (m.DeclaringType.IsNamed ("Gendarme.Framework", "IRunner"))
+            return RuleResult.Success;
+        }
+        
+      }
+      
+      // we have not found a call, so report failure
+      Runner.Report (type, Severity.High, Confidence.Normal);
+      return RuleResult.Failure;
+    }
+  }
 }

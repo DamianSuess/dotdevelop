@@ -24,45 +24,45 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("Result of async call is ignored",
-//	                  Description = "Warns when the task returned by an async call is ignored, which causes exceptions" +
-//	                  " thrown by the call to be silently ignored.",
-//	                  Category = IssueCategories.CodeQualityIssues,
-//	                  Severity = Severity.Warning)]
-	public class ResultOfAsyncCallShouldNotBeIgnoredIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		sealed class GatherVisitor : GatherVisitorBase<ResultOfAsyncCallShouldNotBeIgnoredIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+//  [IssueDescription("Result of async call is ignored",
+//                    Description = "Warns when the task returned by an async call is ignored, which causes exceptions" +
+//                    " thrown by the call to be silently ignored.",
+//                    Category = IssueCategories.CodeQualityIssues,
+//                    Severity = Severity.Warning)]
+  public class ResultOfAsyncCallShouldNotBeIgnoredIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    sealed class GatherVisitor : GatherVisitorBase<ResultOfAsyncCallShouldNotBeIgnoredIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			AstNode GetNodeToUnderline(Expression target)
-			{
-				if (target is IdentifierExpression)
-					return target;
-				if (target is MemberReferenceExpression)
-					return ((MemberReferenceExpression)target).MemberNameToken;
-				return target;
-			}
-			
-			public override void VisitExpressionStatement(ExpressionStatement expressionStatement)
-			{
-				base.VisitExpressionStatement(expressionStatement);
-				var invocation = expressionStatement.Expression as InvocationExpression;
-				if (invocation == null)
-					return;
-				var rr = ctx.Resolve(invocation) as InvocationResolveResult;
-				if (rr != null && (rr.Type.IsKnownType(KnownTypeCode.Task) || rr.Type.IsKnownType(KnownTypeCode.TaskOfT))) {
-					AddIssue(new CodeIssue(GetNodeToUnderline (invocation.Target), ctx.TranslateString("Exceptions in async call will be silently ignored because the returned task is unused")));
-				}
-			}
-		}
-	}
+      AstNode GetNodeToUnderline(Expression target)
+      {
+        if (target is IdentifierExpression)
+          return target;
+        if (target is MemberReferenceExpression)
+          return ((MemberReferenceExpression)target).MemberNameToken;
+        return target;
+      }
+      
+      public override void VisitExpressionStatement(ExpressionStatement expressionStatement)
+      {
+        base.VisitExpressionStatement(expressionStatement);
+        var invocation = expressionStatement.Expression as InvocationExpression;
+        if (invocation == null)
+          return;
+        var rr = ctx.Resolve(invocation) as InvocationResolveResult;
+        if (rr != null && (rr.Type.IsKnownType(KnownTypeCode.Task) || rr.Type.IsKnownType(KnownTypeCode.TaskOfT))) {
+          AddIssue(new CodeIssue(GetNodeToUnderline (invocation.Target), ctx.TranslateString("Exceptions in async call will be silently ignored because the returned task is unused")));
+        }
+      }
+    }
+  }
 }

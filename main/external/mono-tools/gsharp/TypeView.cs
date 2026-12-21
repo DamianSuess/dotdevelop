@@ -31,105 +31,105 @@ using Gdk;
 
 namespace Mono.CSharp.Gui
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	public class TypeView : TextView
-	{
-		MainWindow container;
-		
-		public TypeView(MainWindow container) : base ()
-		{
-			WrapMode = Gtk.WrapMode.None;
-			CreateTags ();
+  [System.ComponentModel.ToolboxItem(true)]
+  public class TypeView : TextView
+  {
+    MainWindow container;
+    
+    public TypeView(MainWindow container) : base ()
+    {
+      WrapMode = Gtk.WrapMode.None;
+      CreateTags ();
 
-			Pango.FontDescription font_description = new Pango.FontDescription();
-			font_description.Family = "Monospace";
-			ModifyFont(font_description);
-			this.container = container;
-		}
+      Pango.FontDescription font_description = new Pango.FontDescription();
+      font_description.Family = "Monospace";
+      ModifyFont(font_description);
+      this.container = container;
+    }
 
-		double  press_x = -1, press_y = -1;
-		
-		void CreateTags ()
-		{
-			TextTag keyword = new TextTag ("keyword") {
-				Weight = Pango.Weight.Bold
-			};
+    double  press_x = -1, press_y = -1;
+    
+    void CreateTags ()
+    {
+      TextTag keyword = new TextTag ("keyword") {
+        Weight = Pango.Weight.Bold
+      };
 
-			TextTag deftag = new TextTag ("default"){
-			};
+      TextTag deftag = new TextTag ("default"){
+      };
 
-			Buffer.TagTable.Add (keyword);
-			Buffer.TagTable.Add (deftag);
-		}
+      Buffer.TagTable.Add (keyword);
+      Buffer.TagTable.Add (deftag);
+    }
 
-		string current_tag;
+    string current_tag;
 
-		Dictionary<Type,TextTag> typetags = new Dictionary<Type,TextTag> ();
-		static int typec;
-		
-		string GetTypeTag (Type t)
-		{
-			if (typetags.ContainsKey (t)){
-				return typetags [t].Name;
-			}
-			
-			TextTag typetag = new TextTag ("t" + (typec++)){
-				Foreground = "blue",
-				Weight = Pango.Weight.Bold
-			};
-			
-			typetag.TextEvent += delegate (object o, TextEventArgs e){
-				EventButton eb = e.Event as EventButton;
-				
-				if (eb != null && eb.Button == 1){
-					if (eb.Type == EventType.ButtonPress){
-						press_x = eb.X;
-						press_y = eb.Y;
-					} else if (eb.Type == EventType.ButtonRelease){
-						if (press_x != -1){
-							int dx = System.Math.Abs ((int)(eb.X - press_x));
-							int dy = System.Math.Abs ((int)(eb.Y - press_y));
+    Dictionary<Type,TextTag> typetags = new Dictionary<Type,TextTag> ();
+    static int typec;
+    
+    string GetTypeTag (Type t)
+    {
+      if (typetags.ContainsKey (t)){
+        return typetags [t].Name;
+      }
+      
+      TextTag typetag = new TextTag ("t" + (typec++)){
+        Foreground = "blue",
+        Weight = Pango.Weight.Bold
+      };
+      
+      typetag.TextEvent += delegate (object o, TextEventArgs e){
+        EventButton eb = e.Event as EventButton;
+        
+        if (eb != null && eb.Button == 1){
+          if (eb.Type == EventType.ButtonPress){
+            press_x = eb.X;
+            press_y = eb.Y;
+          } else if (eb.Type == EventType.ButtonRelease){
+            if (press_x != -1){
+              int dx = System.Math.Abs ((int)(eb.X - press_x));
+              int dy = System.Math.Abs ((int)(eb.Y - press_y));
 
-							if (dx < 8 && dy < 8){
-								container.Describe (t);
-							}
-						}
-						press_x = -1;
-					}
-				}
-			};
+              if (dx < 8 && dy < 8){
+                container.Describe (t);
+              }
+            }
+            press_x = -1;
+          }
+        }
+      };
 
-			Buffer.TagTable.Add (typetag);
+      Buffer.TagTable.Add (typetag);
 
-			return typetag.Name;
-		}
-		
-		public void ShowType (Type t)
-		{
-			Buffer.Clear ();
-			
-			current_tag = "default";
+      return typetag.Name;
+    }
+    
+    public void ShowType (Type t)
+    {
+      Buffer.Clear ();
+      
+      current_tag = "default";
 
-			GuiStream guistream = new GuiStream (null, (x,y) => {
-				TextIter end = Buffer.EndIter;
-				Buffer.InsertWithTagsByName (ref end, y, current_tag);
-			});
+      GuiStream guistream = new GuiStream (null, (x,y) => {
+        TextIter end = Buffer.EndIter;
+        Buffer.InsertWithTagsByName (ref end, y, current_tag);
+      });
 
-			StreamWriter writer = new StreamWriter (guistream);
-			Outline outliner = new Outline (t, writer, true, false, false);
+      StreamWriter writer = new StreamWriter (guistream);
+      Outline outliner = new Outline (t, writer, true, false, false);
 
-			outliner.OutlineNotificationEvent += delegate (int kind, object value) {
-				switch (kind){
-				case 0:
-					current_tag = "default";
-					break;
-				case 1:
-					current_tag = GetTypeTag ((Type) value);
-					break;
-				}
-			};
-			outliner.OutlineType ();
-			writer.Flush ();
-		}
-	}
+      outliner.OutlineNotificationEvent += delegate (int kind, object value) {
+        switch (kind){
+        case 0:
+          current_tag = "default";
+          break;
+        case 1:
+          current_tag = GetTypeTag ((Type) value);
+          break;
+        }
+      };
+      outliner.OutlineType ();
+      writer.Flush ();
+    }
+  }
 }

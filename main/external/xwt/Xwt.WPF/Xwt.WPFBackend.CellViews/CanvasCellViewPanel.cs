@@ -28,81 +28,81 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	class CanvasCellViewPanel : CustomPanel
-	{
-		public CanvasCellViewPanel()
-		{
-			DataContextChanged += OnDataChanged;
-		}
+  class CanvasCellViewPanel : CustomPanel
+  {
+    public CanvasCellViewPanel()
+    {
+      DataContextChanged += OnDataChanged;
+    }
 
-		void OnDataChanged(object sender, DependencyPropertyChangedEventArgs e)
-		{
-			if (e.OldValue != null && e.OldValue is ValuesContainer)
-				((ValuesContainer)e.OldValue).PropertyChanged -= CanvasCellRenderer_PropertyChanged;
+    void OnDataChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+      if (e.OldValue != null && e.OldValue is ValuesContainer)
+        ((ValuesContainer)e.OldValue).PropertyChanged -= CanvasCellRenderer_PropertyChanged;
 
-			if (e.NewValue is ValuesContainer)
-			{
-				((ValuesContainer)DataContext).PropertyChanged += CanvasCellRenderer_PropertyChanged;
-			}
-		}
+      if (e.NewValue is ValuesContainer)
+      {
+        ((ValuesContainer)DataContext).PropertyChanged += CanvasCellRenderer_PropertyChanged;
+      }
+    }
 
-		void CanvasCellRenderer_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
-		{
-			InvalidateMeasure();
-			InvalidateVisual();
-		}
+    void CanvasCellRenderer_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+      InvalidateMeasure();
+      InvalidateVisual();
+    }
 
-		public event DependencyPropertyChangedEventHandler CellViewChanged;
+    public event DependencyPropertyChangedEventHandler CellViewChanged;
 
-		public static readonly DependencyProperty CellViewBackendProperty =
+    public static readonly DependencyProperty CellViewBackendProperty =
             DependencyProperty.Register("CellViewBackend", typeof(CellViewBackend),
             typeof(CanvasCellViewPanel), new FrameworkPropertyMetadata(new PropertyChangedCallback(OnCellViewChanged)));
 
         public CellViewBackend CellViewBackend
-		{
+    {
             get { return (CellViewBackend)GetValue(CellViewBackendProperty); }
             set { SetValue(CellViewBackendProperty, value); }
-		}
+    }
 
-		public static void OnCellViewChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
-		{
-			var sl = sender as CanvasCellViewPanel;
-			if (sl != null)
-				sl.RaiseCellViewChangedEvent(e);
-		}
+    public static void OnCellViewChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+      var sl = sender as CanvasCellViewPanel;
+      if (sl != null)
+        sl.RaiseCellViewChangedEvent(e);
+    }
 
-		private void RaiseCellViewChangedEvent(DependencyPropertyChangedEventArgs e)
-		{
-			if (this.CellViewChanged != null)
-				this.CellViewChanged(this, e);
-		}
-		
-		protected override void OnRender(System.Windows.Media.DrawingContext dc)
-		{
-			base.OnRender(dc);
+    private void RaiseCellViewChangedEvent(DependencyPropertyChangedEventArgs e)
+    {
+      if (this.CellViewChanged != null)
+        this.CellViewChanged(this, e);
+    }
+    
+    protected override void OnRender(System.Windows.Media.DrawingContext dc)
+    {
+      base.OnRender(dc);
             CellViewBackend.Load (this);
             CellViewBackend.ApplicationContext.InvokeUserCode(delegate
-			{
-				DrawingContext ctx = new DrawingContext(dc, 1);
+      {
+        DrawingContext ctx = new DrawingContext(dc, 1);
                 ((ICanvasCellViewFrontend)CellViewBackend.CellView).Draw(ctx, new Rectangle(this.RenderTransform.Value.OffsetX, this.RenderTransform.Value.OffsetY, this.RenderSize.Width, this.RenderSize.Height));
-			});
-		}
+      });
+    }
 
-		protected override System.Windows.Size MeasureOverride(System.Windows.Size constraint)
-		{
-			var size = new System.Windows.Size();
+    protected override System.Windows.Size MeasureOverride(System.Windows.Size constraint)
+    {
+      var size = new System.Windows.Size();
             CellViewBackend.Load(this);
             CellViewBackend.ApplicationContext.InvokeUserCode(delegate
-			{
+      {
                 var s = ((ICanvasCellViewFrontend)CellViewBackend.CellView).GetRequiredSize();
-				size = new System.Windows.Size(s.Width, s.Height);
-			});
-			if (size.Width > constraint.Width)
-				size.Width = constraint.Width;
-			if (size.Height > constraint.Height)
-				size.Height = constraint.Height;
-			return size;
-		}
-	}
+        size = new System.Windows.Size(s.Width, s.Height);
+      });
+      if (size.Width > constraint.Width)
+        size.Width = constraint.Width;
+      if (size.Height > constraint.Height)
+        size.Height = constraint.Height;
+      return size;
+    }
+  }
 }
 

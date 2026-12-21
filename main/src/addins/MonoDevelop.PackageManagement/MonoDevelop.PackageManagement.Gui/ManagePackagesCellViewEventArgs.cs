@@ -28,13 +28,13 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ManagePackagesCellViewEventArgs : EventArgs
-	{
-		public ManagePackagesCellViewEventArgs (ManagePackagesSearchResultViewModel packageViewModel)
-		{
-			PackageViewModel = packageViewModel;
-		}
+  internal class ManagePackagesCellViewEventArgs : EventArgs
+  {
+    public ManagePackagesCellViewEventArgs (ManagePackagesSearchResultViewModel packageViewModel)
+    {
+      PackageViewModel = packageViewModel;
+    }
 
-		public ManagePackagesSearchResultViewModel PackageViewModel { get; }
-	}
+    public ManagePackagesSearchResultViewModel PackageViewModel { get; }
+  }
 }

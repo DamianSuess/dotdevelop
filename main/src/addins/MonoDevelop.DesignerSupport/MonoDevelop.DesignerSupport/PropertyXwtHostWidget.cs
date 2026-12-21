@@ -1,6 +1,6 @@
 // Authors:
 //   Michael Hutchinson <m.j.hutchinson@gmail.com>
-//	 Lytico (http://www.limada.org)
+//   Lytico (http://www.limada.org)
 //
 // Copyright (C) 2006 Michael Hutchinson
 //
@@ -33,78 +33,78 @@ using Gtk;
 namespace MonoDevelop.DesignerSupport
 {
 
-	class PropertyXwtHostWidget : IPropertyGrid
-	{
-		public event EventHandler PropertyGridChanged;
+  class PropertyXwtHostWidget : IPropertyGrid
+  {
+    public event EventHandler PropertyGridChanged;
 
-		Components.PropertyGrid.PropertyGrid view;
+    Components.PropertyGrid.PropertyGrid view;
 
-		public string Name { get; set; }
+    public string Name { get; set; }
 
-		public bool ShowHelp {
-			get => view.ShowHelp;
-			set => view.ShowHelp = value;
-		}
+    public bool ShowHelp {
+      get => view.ShowHelp;
+      set => view.ShowHelp = value;
+    }
 
-		public ShadowType ShadowType {
-			get => view.ShadowType;
-			set => view.ShadowType = value;
-		}
+    public ShadowType ShadowType {
+      get => view.ShadowType;
+      set => view.ShadowType = value;
+    }
 
-		public Widget Widget => view;
+    public Widget Widget => view;
 
-		public bool IsGridEditing => view.IsEditing;
+    public bool IsGridEditing => view.IsEditing;
 
-		public bool ShowToolbar {
-			get => view.ShowToolbar;
-			set => view.ShowToolbar = value;
-		}
+    public bool ShowToolbar {
+      get => view.ShowToolbar;
+      set => view.ShowToolbar = value;
+    }
 
-		public bool Sensitive {
-			get => view.Sensitive;
-			set => view.Sensitive = value;
-		}
+    public bool Sensitive {
+      get => view.Sensitive;
+      set => view.Sensitive = value;
+    }
 
-		public object CurrentObject {
-			get => view.CurrentObject;
-			set { view.SetCurrentObject (value, new object[] {value}); }
-		}
+    public object CurrentObject {
+      get => view.CurrentObject;
+      set { view.SetCurrentObject (value, new object[] {value}); }
+    }
 
-		public PropertyXwtHostWidget ()
-		{
-			view = new Components.PropertyGrid.PropertyGrid ();
-			view.Changed += View_PropertyGridChanged;
-		}
+    public PropertyXwtHostWidget ()
+    {
+      view = new Components.PropertyGrid.PropertyGrid ();
+      view.Changed += View_PropertyGridChanged;
+    }
 
-		void View_PropertyGridChanged (object sender, EventArgs e)
-			=> PropertyGridChanged?.Invoke (this, e);
+    void View_PropertyGridChanged (object sender, EventArgs e)
+      => PropertyGridChanged?.Invoke (this, e);
 
-		public void SetCurrentObject (object obj, object[] propertyProviders)
-			=> view.SetCurrentObject (obj, propertyProviders);
+    public void SetCurrentObject (object obj, object[] propertyProviders)
+      => view.SetCurrentObject (obj, propertyProviders);
 
-		public void BlankPad () => view.BlankPad ();
-		public void Hide () => view.Hide ();
-		public void Show () => view.Show ();
+    public void BlankPad () => view.BlankPad ();
+    public void Hide () => view.Hide ();
+    public void Show () => view.Show ();
 
-		public void OnPadContentShown () => view.OnPadContentShown ();
+    public void OnPadContentShown () => view.OnPadContentShown ();
 
-		public void PopulateGrid (bool saveEditSession) => view.Populate (saveEditSession);
+    public void PopulateGrid (bool saveEditSession) => view.Populate (saveEditSession);
 
-		public void SetToolbarProvider (object toolbarProvider)
-		{
-			if (toolbarProvider is MonoDevelop.Components.PropertyGrid.PropertyGrid.IToolbarProvider tbP)
-				view.SetToolbarProvider (tbP);
-		}
+    public void SetToolbarProvider (object toolbarProvider)
+    {
+      if (toolbarProvider is MonoDevelop.Components.PropertyGrid.PropertyGrid.IToolbarProvider tbP)
+        view.SetToolbarProvider (tbP);
+    }
 
-		public void CommitPendingChanges () => view.CommitPendingChanges ();
+    public void CommitPendingChanges () => view.CommitPendingChanges ();
 
-		public void Dispose ()
-		{
-			if (view == null) return;
-			view.Changed -= View_PropertyGridChanged;
-			view.Dispose ();
-			view = null;
-		}
-	}
+    public void Dispose ()
+    {
+      if (view == null) return;
+      view.Changed -= View_PropertyGridChanged;
+      view.Dispose ();
+      view = null;
+    }
+  }
 
 }

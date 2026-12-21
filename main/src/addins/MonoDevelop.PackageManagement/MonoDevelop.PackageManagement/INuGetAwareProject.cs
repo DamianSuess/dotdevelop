@@ -30,16 +30,16 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface INuGetAwareProject
-	{
-		NuGetProject CreateNuGetProject ();
-		bool HasPackages ();
-		Task<bool> HasMissingPackages (IMonoDevelopSolutionManager solutionManager);
+  internal interface INuGetAwareProject
+  {
+    NuGetProject CreateNuGetProject ();
+    bool HasPackages ();
+    Task<bool> HasMissingPackages (IMonoDevelopSolutionManager solutionManager);
 
-		Task RestorePackagesAsync (
-			IMonoDevelopSolutionManager solutionManager,
-			INuGetProjectContext context,
-			CancellationToken token);
-	}
+    Task RestorePackagesAsync (
+      IMonoDevelopSolutionManager solutionManager,
+      INuGetProjectContext context,
+      CancellationToken token);
+  }
 }
 

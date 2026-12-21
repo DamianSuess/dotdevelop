@@ -29,61 +29,61 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Packaging.Gui
 {
-	partial class AddPlatformImplementationDialog : Dialog
-	{
-		DialogButton okButton;
-		CheckBox androidCheckBox;
-		CheckBox iosCheckBox;
-		CheckBox useSharedProjectCheckBox;
+  partial class AddPlatformImplementationDialog : Dialog
+  {
+    DialogButton okButton;
+    CheckBox androidCheckBox;
+    CheckBox iosCheckBox;
+    CheckBox useSharedProjectCheckBox;
 
-		void Build ()
-		{
-			Title = GettextCatalog.GetString ("Add Platform Implementation");
-			Width = 420;
-			Height = 220;
-			Padding = new WidgetSpacing (20, 20, 20, 20);
+    void Build ()
+    {
+      Title = GettextCatalog.GetString ("Add Platform Implementation");
+      Width = 420;
+      Height = 220;
+      Padding = new WidgetSpacing (20, 20, 20, 20);
 
-			var mainVBox = new VBox ();
-			Content = mainVBox;
+      var mainVBox = new VBox ();
+      Content = mainVBox;
 
-			// Platforms selection.
-			var platformsVBox = new VBox ();
-			platformsVBox.Spacing = 0;
-			mainVBox.PackStart (platformsVBox);
+      // Platforms selection.
+      var platformsVBox = new VBox ();
+      platformsVBox.Spacing = 0;
+      mainVBox.PackStart (platformsVBox);
 
-			var platformsLabel = new Label ();
-			platformsLabel.Text = GettextCatalog.GetString ("Select the platform implementations you would like to add:");
-			platformsLabel.MarginBottom = 6;
-			platformsVBox.PackStart (platformsLabel);
+      var platformsLabel = new Label ();
+      platformsLabel.Text = GettextCatalog.GetString ("Select the platform implementations you would like to add:");
+      platformsLabel.MarginBottom = 6;
+      platformsVBox.PackStart (platformsLabel);
 
-			androidCheckBox = new CheckBox ();
-			androidCheckBox.Label = "Android";
-			platformsVBox.PackStart (androidCheckBox);
+      androidCheckBox = new CheckBox ();
+      androidCheckBox.Label = "Android";
+      platformsVBox.PackStart (androidCheckBox);
 
-			iosCheckBox = new CheckBox ();
-			iosCheckBox.Label = "iOS";
-			platformsVBox.PackStart (iosCheckBox);
+      iosCheckBox = new CheckBox ();
+      iosCheckBox.Label = "iOS";
+      platformsVBox.PackStart (iosCheckBox);
 
-			// Use shared project.
-			var sharedProjectVBox = new VBox ();
-			sharedProjectVBox.Spacing = 0;
-			sharedProjectVBox.MarginTop = 20;
-			mainVBox.PackStart (sharedProjectVBox);
+      // Use shared project.
+      var sharedProjectVBox = new VBox ();
+      sharedProjectVBox.Spacing = 0;
+      sharedProjectVBox.MarginTop = 20;
+      mainVBox.PackStart (sharedProjectVBox);
 
-			var useSharedProjectLabel = new Label ();
-			useSharedProjectLabel.Text = GettextCatalog.GetString ("Create a Shared Project from the Portable Class Library:");
-			useSharedProjectLabel.MarginBottom = 6;
-			sharedProjectVBox.PackStart (useSharedProjectLabel);
+      var useSharedProjectLabel = new Label ();
+      useSharedProjectLabel.Text = GettextCatalog.GetString ("Create a Shared Project from the Portable Class Library:");
+      useSharedProjectLabel.MarginBottom = 6;
+      sharedProjectVBox.PackStart (useSharedProjectLabel);
 
-			useSharedProjectCheckBox = new CheckBox ();
-			useSharedProjectCheckBox.Label = GettextCatalog.GetString ("Create Shared Project");
-			sharedProjectVBox.PackStart (useSharedProjectCheckBox);
+      useSharedProjectCheckBox = new CheckBox ();
+      useSharedProjectCheckBox.Label = GettextCatalog.GetString ("Create Shared Project");
+      sharedProjectVBox.PackStart (useSharedProjectCheckBox);
 
-			var cancelButton = new DialogButton (Command.Cancel);
-			Buttons.Add (cancelButton);
+      var cancelButton = new DialogButton (Command.Cancel);
+      Buttons.Add (cancelButton);
 
-			okButton = new DialogButton (Command.Ok);
-			Buttons.Add (okButton);
-		}
-	}
+      okButton = new DialogButton (Command.Ok);
+      Buttons.Add (okButton);
+    }
+  }
 }

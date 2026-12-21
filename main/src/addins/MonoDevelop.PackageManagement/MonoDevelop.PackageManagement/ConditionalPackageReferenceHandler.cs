@@ -34,93 +34,93 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	class ConditionalPackageReferenceHandler : IDisposable
-	{
-		PackageIdentity packageIdentity;
-		INuGetProjectContext context;
-		BuildIntegratedInstallationContext installationContext;
+  class ConditionalPackageReferenceHandler : IDisposable
+  {
+    PackageIdentity packageIdentity;
+    INuGetProjectContext context;
+    BuildIntegratedInstallationContext installationContext;
 
-		public ConditionalPackageReferenceHandler ()
-		{
-			PackageManagementMSBuildExtension.ConditionalPackageReferenceHandler = this;
-		}
+    public ConditionalPackageReferenceHandler ()
+    {
+      PackageManagementMSBuildExtension.ConditionalPackageReferenceHandler = this;
+    }
 
-		public void Dispose ()
-		{
-			PackageManagementMSBuildExtension.ConditionalPackageReferenceHandler = null;
-		}
+    public void Dispose ()
+    {
+      PackageManagementMSBuildExtension.ConditionalPackageReferenceHandler = null;
+    }
 
-		public void AddConditionalPackageReference (
-			PackageIdentity packageIdentity,
-			INuGetProjectContext context,
-			BuildIntegratedInstallationContext installationContext)
-		{
-			this.packageIdentity = packageIdentity;
-			this.context = context;
-			this.installationContext = installationContext;
-		}
+    public void AddConditionalPackageReference (
+      PackageIdentity packageIdentity,
+      INuGetProjectContext context,
+      BuildIntegratedInstallationContext installationContext)
+    {
+      this.packageIdentity = packageIdentity;
+      this.context = context;
+      this.installationContext = installationContext;
+    }
 
-		public void UpdateProject (MSBuildProject project)
-		{
-			foreach (NuGetFramework framework in installationContext.SuccessfulFrameworks) {
+    public void UpdateProject (MSBuildProject project)
+    {
+      foreach (NuGetFramework framework in installationContext.SuccessfulFrameworks) {
 
-				MSBuildItem packageReference = AddPackageReference (project, framework);
+        MSBuildItem packageReference = AddPackageReference (project, framework);
 
-				if (installationContext.IncludeType != LibraryIncludeFlags.All &&
-					installationContext.SuppressParent != LibraryIncludeFlagUtils.DefaultSuppressParent) {
-					packageReference.Metadata.SetMetadataValue (ProjectItemProperties.IncludeAssets, installationContext.IncludeType);
-					packageReference.Metadata.SetMetadataValue (ProjectItemProperties.PrivateAssets, installationContext.SuppressParent);
-				}
-			}
-		}
+        if (installationContext.IncludeType != LibraryIncludeFlags.All &&
+          installationContext.SuppressParent != LibraryIncludeFlagUtils.DefaultSuppressParent) {
+          packageReference.Metadata.SetMetadataValue (ProjectItemProperties.IncludeAssets, installationContext.IncludeType);
+          packageReference.Metadata.SetMetadataValue (ProjectItemProperties.PrivateAssets, installationContext.SuppressParent);
+        }
+      }
+    }
 
-		MSBuildItem AddPackageReference (MSBuildProject project, NuGetFramework framework)
-		{
-			string originalFramework;
-			if (!installationContext.OriginalFrameworks.TryGetValue (framework, out originalFramework)) {
-				originalFramework = framework.GetShortFolderName ();
-			}
+    MSBuildItem AddPackageReference (MSBuildProject project, NuGetFramework framework)
+    {
+      string originalFramework;
+      if (!installationContext.OriginalFrameworks.TryGetValue (framework, out originalFramework)) {
+        originalFramework = framework.GetShortFolderName ();
+      }
 
-			MSBuildItemGroup itemGroup = GetOrAddItemGroup (project, originalFramework);
-			MSBuildItem packageReference = GetOrAddPackageReference (itemGroup);
+      MSBuildItemGroup itemGroup = GetOrAddItemGroup (project, originalFramework);
+      MSBuildItem packageReference = GetOrAddPackageReference (itemGroup);
 
-			packageReference.Metadata.SetValue ("Version", packageIdentity.Version.ToNormalizedString ());
+      packageReference.Metadata.SetValue ("Version", packageIdentity.Version.ToNormalizedString ());
 
-			return packageReference;
-		}
+      return packageReference;
+    }
 
-		static MSBuildItemGroup GetOrAddItemGroup (MSBuildProject project, string originalFramework)
-		{
-			string condition = string.Format ("'$(TargetFramework)' == '{0}'", originalFramework);
+    static MSBuildItemGroup GetOrAddItemGroup (MSBuildProject project, string originalFramework)
+    {
+      string condition = string.Format ("'$(TargetFramework)' == '{0}'", originalFramework);
 
-			MSBuildItemGroup itemGroup = project
-				.ItemGroups
-				.FirstOrDefault (item => StringComparer.OrdinalIgnoreCase.Equals (item.Condition, condition));
+      MSBuildItemGroup itemGroup = project
+        .ItemGroups
+        .FirstOrDefault (item => StringComparer.OrdinalIgnoreCase.Equals (item.Condition, condition));
 
-			if (itemGroup == null) {
-				itemGroup = project.AddNewItemGroup ();
-				itemGroup.Condition = condition;
-			}
+      if (itemGroup == null) {
+        itemGroup = project.AddNewItemGroup ();
+        itemGroup.Condition = condition;
+      }
 
-			return itemGroup;
-		}
+      return itemGroup;
+    }
 
-		MSBuildItem GetOrAddPackageReference (MSBuildItemGroup itemGroup)
-		{
-			MSBuildItem packageReference = itemGroup
-				.Items
-				.FirstOrDefault (item => IsPackageReferenceMatch (item));
+    MSBuildItem GetOrAddPackageReference (MSBuildItemGroup itemGroup)
+    {
+      MSBuildItem packageReference = itemGroup
+        .Items
+        .FirstOrDefault (item => IsPackageReferenceMatch (item));
 
-			if (packageReference == null)
-				packageReference = itemGroup.AddNewItem ("PackageReference", packageIdentity.Id);
+      if (packageReference == null)
+        packageReference = itemGroup.AddNewItem ("PackageReference", packageIdentity.Id);
 
-			return packageReference;
-		}
+      return packageReference;
+    }
 
-		bool IsPackageReferenceMatch (MSBuildItem item)
-		{
-			return item.Name == "PackageReference" &&
-				StringComparer.OrdinalIgnoreCase.Equals (item.Include, packageIdentity.Id);
-		}
-	}
+    bool IsPackageReferenceMatch (MSBuildItem item)
+    {
+      return item.Name == "PackageReference" &&
+        StringComparer.OrdinalIgnoreCase.Equals (item.Include, packageIdentity.Id);
+    }
+  }
 }

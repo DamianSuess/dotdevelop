@@ -30,35 +30,35 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	public class PropertyChangedEventArgs : EventArgs
-	{
-		string key;
-		object newValue;
-		object oldValue;
-		
-		public string Key {
-			get {
-				return key;
-			}
-		}
-		
-		public object NewValue {
-			get {
-				return newValue;
-			}
-		}
-		
-		public object OldValue {
-			get {
-				return oldValue;
-			}
-		}
-		
-		public PropertyChangedEventArgs (string key, object oldValue, object newValue)
-		{
-			this.key        = key;
-			this.oldValue   = oldValue;
-			this.newValue   = newValue;
-		}
-	}
+  public class PropertyChangedEventArgs : EventArgs
+  {
+    string key;
+    object newValue;
+    object oldValue;
+    
+    public string Key {
+      get {
+        return key;
+      }
+    }
+    
+    public object NewValue {
+      get {
+        return newValue;
+      }
+    }
+    
+    public object OldValue {
+      get {
+        return oldValue;
+      }
+    }
+    
+    public PropertyChangedEventArgs (string key, object oldValue, object newValue)
+    {
+      this.key        = key;
+      this.oldValue   = oldValue;
+      this.newValue   = newValue;
+    }
+  }
 }

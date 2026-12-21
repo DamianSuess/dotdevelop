@@ -34,25 +34,25 @@ using System.Threading;
 
 namespace MonoDevelop.Debugger
 {
-	public struct DebugDataTipInfo
-	{
-		public readonly TextSpan Span;
-		public readonly string Text;
+  public struct DebugDataTipInfo
+  {
+    public readonly TextSpan Span;
+    public readonly string Text;
 
-		public DebugDataTipInfo (TextSpan span, string text)
-		{
-			this.Span = span;
-			this.Text = text;
-		}
+    public DebugDataTipInfo (TextSpan span, string text)
+    {
+      this.Span = span;
+      this.Text = text;
+    }
 
-		public bool IsDefault
-		{
-			get { return Span.Length == 0 && Span.Start == 0 && Text == null; }
-		}
-	}
+    public bool IsDefault
+    {
+      get { return Span.Length == 0 && Span.Start == 0 && Text == null; }
+    }
+  }
 
-	public interface IDebuggerExpressionResolver
-	{
-		Task<DebugDataTipInfo> ResolveExpressionAsync (IReadonlyTextDocument editor, DocumentContext doc, int offset, CancellationToken cancellationToken);
-	}
+  public interface IDebuggerExpressionResolver
+  {
+    Task<DebugDataTipInfo> ResolveExpressionAsync (IReadonlyTextDocument editor, DocumentContext doc, int offset, CancellationToken cancellationToken);
+  }
 }

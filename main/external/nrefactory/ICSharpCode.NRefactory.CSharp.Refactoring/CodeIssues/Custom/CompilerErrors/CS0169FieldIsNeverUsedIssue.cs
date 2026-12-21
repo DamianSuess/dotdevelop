@@ -33,89 +33,89 @@ using ICSharpCode.NRefactory.CSharp.Refactoring.ExtractMethod;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("CS0169: Field is never used",
-		Description = "CS0169: Field is never used",
-		Category = IssueCategories.CompilerWarnings,
-		Severity = Severity.Warning,
-		PragmaWarning = 169)]
-	public class CS0169FieldIsNeverUsedIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("CS0169: Field is never used",
+    Description = "CS0169: Field is never used",
+    Category = IssueCategories.CompilerWarnings,
+    Severity = Severity.Warning,
+    PragmaWarning = 169)]
+  public class CS0169FieldIsNeverUsedIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<CS0169FieldIsNeverUsedIssue>
-		{
-			readonly Stack<List<Tuple<VariableInitializer, IVariable>>> fieldStack = new Stack<List<Tuple<VariableInitializer, IVariable>>>();
+    class GatherVisitor : GatherVisitorBase<CS0169FieldIsNeverUsedIssue>
+    {
+      readonly Stack<List<Tuple<VariableInitializer, IVariable>>> fieldStack = new Stack<List<Tuple<VariableInitializer, IVariable>>>();
 
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			void Collect()
-			{
-				foreach (var varDecl in fieldStack.Peek()) {
-					AddIssue(new CodeIssue(
-						varDecl.Item1.NameToken,
-						string.Format(ctx.TranslateString("The private field '{0}' is never assigned"), varDecl.Item2.Name)
-					));
-				}
-			}
+      void Collect()
+      {
+        foreach (var varDecl in fieldStack.Peek()) {
+          AddIssue(new CodeIssue(
+            varDecl.Item1.NameToken,
+            string.Format(ctx.TranslateString("The private field '{0}' is never assigned"), varDecl.Item2.Name)
+          ));
+        }
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{	
-				if (typeDeclaration.HasModifier(Modifiers.Partial))
-					return;
-				var list = new List<Tuple<VariableInitializer, IVariable>>();
-				fieldStack.Push(list);
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {  
+        if (typeDeclaration.HasModifier(Modifiers.Partial))
+          return;
+        var list = new List<Tuple<VariableInitializer, IVariable>>();
+        fieldStack.Push(list);
 
-				foreach (var fieldDeclaration in ConvertToConstantIssue.CollectFields (this, typeDeclaration)) {
-					if (fieldDeclaration.HasModifier(Modifiers.Const))
-						continue;
-					if (fieldDeclaration.HasModifier(Modifiers.Public) || fieldDeclaration.HasModifier(Modifiers.Protected) || fieldDeclaration.HasModifier(Modifiers.Internal))
-						continue;
-					if (fieldDeclaration.Variables.Count() > 1)
-						continue;
-					var variable = fieldDeclaration.Variables.First();
-					if (!variable.Initializer.IsNull)
-						continue;
-					var rr = ctx.Resolve(fieldDeclaration.ReturnType);
-					if (rr.Type.IsReferenceType == false) {
-						// Value type:
-						var def = rr.Type.GetDefinition();
-						if (def != null && def.KnownTypeCode == KnownTypeCode.None) {
-							// user-defined value type -- might be mutable
-							continue;
-						} else if (ctx.Resolve (variable.Initializer).IsCompileTimeConstant) {
-							// handled by ConvertToConstantIssue
-							continue;
-						}
-					}
+        foreach (var fieldDeclaration in ConvertToConstantIssue.CollectFields (this, typeDeclaration)) {
+          if (fieldDeclaration.HasModifier(Modifiers.Const))
+            continue;
+          if (fieldDeclaration.HasModifier(Modifiers.Public) || fieldDeclaration.HasModifier(Modifiers.Protected) || fieldDeclaration.HasModifier(Modifiers.Internal))
+            continue;
+          if (fieldDeclaration.Variables.Count() > 1)
+            continue;
+          var variable = fieldDeclaration.Variables.First();
+          if (!variable.Initializer.IsNull)
+            continue;
+          var rr = ctx.Resolve(fieldDeclaration.ReturnType);
+          if (rr.Type.IsReferenceType == false) {
+            // Value type:
+            var def = rr.Type.GetDefinition();
+            if (def != null && def.KnownTypeCode == KnownTypeCode.None) {
+              // user-defined value type -- might be mutable
+              continue;
+            } else if (ctx.Resolve (variable.Initializer).IsCompileTimeConstant) {
+              // handled by ConvertToConstantIssue
+              continue;
+            }
+          }
 
-					var mr = ctx.Resolve(variable) as MemberResolveResult;
-					if (mr == null || !(mr.Member is IVariable))
-						continue;
-					list.Add(Tuple.Create(variable, (IVariable)mr.Member)); 
-				}
-				base.VisitTypeDeclaration(typeDeclaration);
-				Collect();
-				fieldStack.Pop();
-			}
+          var mr = ctx.Resolve(variable) as MemberResolveResult;
+          if (mr == null || !(mr.Member is IVariable))
+            continue;
+          list.Add(Tuple.Create(variable, (IVariable)mr.Member)); 
+        }
+        base.VisitTypeDeclaration(typeDeclaration);
+        Collect();
+        fieldStack.Pop();
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				var assignmentAnalysis = new ConvertToConstantIssue.VariableUsageAnalyzation (ctx);
-				var newVars = new List<Tuple<VariableInitializer, IVariable>>();
-				blockStatement.AcceptVisitor(assignmentAnalysis); 
-				foreach (var variable in fieldStack.Pop()) {
-					if (assignmentAnalysis.GetStatus(variable.Item2) == VariableState.Changed)
-						continue;
-					newVars.Add(variable);
-				}
-				fieldStack.Push(newVars);
-			}
-		}
-	}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        var assignmentAnalysis = new ConvertToConstantIssue.VariableUsageAnalyzation (ctx);
+        var newVars = new List<Tuple<VariableInitializer, IVariable>>();
+        blockStatement.AcceptVisitor(assignmentAnalysis); 
+        foreach (var variable in fieldStack.Pop()) {
+          if (assignmentAnalysis.GetStatus(variable.Item2) == VariableState.Changed)
+            continue;
+          newVars.Add(variable);
+        }
+        fieldStack.Push(newVars);
+      }
+    }
+  }
 }
 

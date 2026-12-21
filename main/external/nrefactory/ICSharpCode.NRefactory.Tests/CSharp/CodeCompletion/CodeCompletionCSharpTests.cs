@@ -32,13 +32,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture()]
-	public class CodeCompletionCSharpTests : TestBase
-	{
-		[Test()]
-		public void TestUsingDeclaration ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+  [TestFixture()]
+  public class CodeCompletionCSharpTests : TestBase
+  {
+    [Test()]
+    public void TestUsingDeclaration ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"namespace Test {
 	class Class
 	{
@@ -47,14 +47,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 
 $using $
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "namespace 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestLocalVariableDeclaration ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "namespace 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestLocalVariableDeclaration ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class Test
 {
 	void Test ()
@@ -63,14 +63,14 @@ $using $
 		$t.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestObjectCreationExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestObjectCreationExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class Test
 {
 	void Test ()
@@ -78,14 +78,14 @@ $using $
 		$new Test ().$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestCastExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestCastExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class Test
 {
 	void Test ()
@@ -94,14 +94,14 @@ $using $
 		$((Test)o).$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestThisReferenceExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestThisReferenceExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class Test
 {
 	void Test ()
@@ -109,14 +109,14 @@ $using $
 		$this.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestBaseReferenceExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestBaseReferenceExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -132,15 +132,15 @@ class Test2 : Test
 		$base.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-			Assert.IsNull (provider.Find ("Test2"), "method 'Test2' found but shouldn't.");
-		}
-		
-		[Test()]
-		public void TestConditionalExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+      Assert.IsNull (provider.Find ("Test2"), "method 'Test2' found but shouldn't.");
+    }
+    
+    [Test()]
+    public void TestConditionalExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -150,14 +150,14 @@ class Test
 		$(1 == 1 ? a : b).$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
 
-		[Test()]
-		public void TestIndexerExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestIndexerExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -167,14 +167,14 @@ class Test
 		$a[0].$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestInvocationExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestInvocationExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -185,14 +185,14 @@ class Test
 		$GetTest ().$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestParenthesizedExpression ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestParenthesizedExpression ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -201,14 +201,14 @@ class Test
 		$(this).$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestForeachLoopVariable ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestForeachLoopVariable ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -218,14 +218,14 @@ class Test
 			$t.$;
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestMethodAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestMethodAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class AClass
 {
@@ -242,14 +242,14 @@ class Test
 		$a.TestMethod().$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod ' not found.");
-		}
-		
-		[Test()]
-		public void TestFieldAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod ' not found.");
+    }
+    
+    [Test()]
+    public void TestFieldAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class AClass
 {
@@ -264,14 +264,14 @@ class Test
 		$a.TestField.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestField"), "field 'TestField' not found.");
-		}
-		
-		[Test()]
-		public void TestPropertyAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestField"), "field 'TestField' not found.");
+    }
+    
+    [Test()]
+    public void TestPropertyAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class AClass
 {
@@ -286,14 +286,14 @@ class Test
 		$a.TestProperty.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestProperty"), "property 'TestProperty' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestProperty"), "property 'TestProperty' not found.");
+    }
 
-		[Test()]
-		public void TestAsCompletionContext ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestAsCompletionContext ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class A
 {
@@ -315,19 +315,19 @@ class Test
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("A"), "class 'A' not found.");
-			Assert.IsNotNull (provider.Find ("C"), "class 'C' not found.");
-			Assert.IsNull (provider.Find ("B"), "class 'B' found, but shouldn't.");
-			Assert.IsNull (provider.Find ("Test"), "class 'Test' found, but shouldn't.");
-		}
-		
-		
-			
-		[Test()]
-		public void TestLocalVariableNameContext ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("A"), "class 'A' not found.");
+      Assert.IsNotNull (provider.Find ("C"), "class 'C' not found.");
+      Assert.IsNull (provider.Find ("B"), "class 'B' found, but shouldn't.");
+      Assert.IsNull (provider.Find ("Test"), "class 'Test' found, but shouldn't.");
+    }
+    
+    
+      
+    [Test()]
+    public void TestLocalVariableNameContext ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 public class TestMyLongName
 {
@@ -336,17 +336,17 @@ public class TestMyLongName
 		$TestMyLongName $
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("testMyLongName"), "name 'testMyLongName' not found.");
-			Assert.IsNotNull (provider.Find ("myLongName"), "name 'myLongName' not found.");
-			Assert.IsNotNull (provider.Find ("longName"), "name 'longName' not found.");
-			Assert.IsNotNull (provider.Find ("name"), "name 'name' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("testMyLongName"), "name 'testMyLongName' not found.");
+      Assert.IsNotNull (provider.Find ("myLongName"), "name 'myLongName' not found.");
+      Assert.IsNotNull (provider.Find ("longName"), "name 'longName' not found.");
+      Assert.IsNotNull (provider.Find ("name"), "name 'name' not found.");
+    }
 
-		[Test()]
-		public void TestMethodCreationCompletionWithLambda ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestMethodCreationCompletionWithLambda ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 using System;
 using System.Collections.Generic;
@@ -360,11 +360,11 @@ class Test
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("delegate"), "completion item 'delegate' not found!");
-			Assert.IsNotNull (provider.Find ("async delegate"), "completion item 'async delegate' not found!");
-			Assert.IsNotNull (provider.Find ("(string arg)"), "completion item '(string arg)' not found!");
-			Assert.IsNotNull (provider.Find ("HandleFunc"), "completion item 'HandleFuncpredicate' not found!");
-		}
-	}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("delegate"), "completion item 'delegate' not found!");
+      Assert.IsNotNull (provider.Find ("async delegate"), "completion item 'async delegate' not found!");
+      Assert.IsNotNull (provider.Find ("(string arg)"), "completion item '(string arg)' not found!");
+      Assert.IsNotNull (provider.Find ("HandleFunc"), "completion item 'HandleFuncpredicate' not found!");
+    }
+  }
 }

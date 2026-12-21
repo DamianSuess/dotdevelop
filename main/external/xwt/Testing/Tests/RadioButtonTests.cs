@@ -28,190 +28,190 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public class RadioButtonTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new RadioButton ();
-		}
+  public class RadioButtonTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new RadioButton ();
+    }
 
-		[Test]
-		public void DefaultValues ()
-		{
-			var r = new RadioButton ();
-			Assert.IsTrue (r.Active);
-			Assert.NotNull (r.Group);
-		}
+    [Test]
+    public void DefaultValues ()
+    {
+      var r = new RadioButton ();
+      Assert.IsTrue (r.Active);
+      Assert.NotNull (r.Group);
+    }
 
-		[Test]
-		public void ActiveProperty ()
-		{
-			var r = new RadioButton ();
-			Assert.IsTrue (r.Active);
-			r.Active = false;
-			Assert.IsFalse (r.Active);
-			r.Active = true;
-			Assert.IsTrue (r.Active);
-		}
+    [Test]
+    public void ActiveProperty ()
+    {
+      var r = new RadioButton ();
+      Assert.IsTrue (r.Active);
+      r.Active = false;
+      Assert.IsFalse (r.Active);
+      r.Active = true;
+      Assert.IsTrue (r.Active);
+    }
 
-		[Test]
-		public void DefaultGroupSelection ()
-		{
-			// The first item added to a group is active by default
-			// Adding a radio to the group, doesn't change the active radio
-			var r1 = new RadioButton ();
-			var r2 = new RadioButton ();
-			var r3 = new RadioButton ();
+    [Test]
+    public void DefaultGroupSelection ()
+    {
+      // The first item added to a group is active by default
+      // Adding a radio to the group, doesn't change the active radio
+      var r1 = new RadioButton ();
+      var r2 = new RadioButton ();
+      var r3 = new RadioButton ();
 
-			Assert.IsTrue (r1.Active);
-			Assert.IsTrue (r2.Active);
-			Assert.IsTrue (r3.Active);
+      Assert.IsTrue (r1.Active);
+      Assert.IsTrue (r2.Active);
+      Assert.IsTrue (r3.Active);
 
-			r2.Group = r3.Group = r1.Group;
+      r2.Group = r3.Group = r1.Group;
 
-			Assert.IsTrue (r1.Active);
-			Assert.IsFalse (r2.Active);
-			Assert.IsFalse (r3.Active);
-		}
-		
-		[Test]
-		public void GroupSwitching ()
-		{
-			var r1 = new RadioButton ();
-			var r2 = new RadioButton ();
-			var r3 = new RadioButton ();
-			r2.Group = r3.Group = r1.Group;
-			Assert.IsTrue (r1.Active);
-			Assert.IsFalse (r2.Active);
-			Assert.IsFalse (r3.Active);
+      Assert.IsTrue (r1.Active);
+      Assert.IsFalse (r2.Active);
+      Assert.IsFalse (r3.Active);
+    }
+    
+    [Test]
+    public void GroupSwitching ()
+    {
+      var r1 = new RadioButton ();
+      var r2 = new RadioButton ();
+      var r3 = new RadioButton ();
+      r2.Group = r3.Group = r1.Group;
+      Assert.IsTrue (r1.Active);
+      Assert.IsFalse (r2.Active);
+      Assert.IsFalse (r3.Active);
 
-			r2.Active = true;
-			Assert.IsFalse (r1.Active);
-			Assert.IsTrue (r2.Active);
-			Assert.IsFalse (r3.Active);
-			
-			r3.Active = true;
-			Assert.IsFalse (r1.Active);
-			Assert.IsFalse (r2.Active);
-			Assert.IsTrue (r3.Active);
-			
-			r1.Active = true;
-			Assert.IsTrue (r1.Active);
-			Assert.IsFalse (r2.Active);
-			Assert.IsFalse (r3.Active);
-		}
-		
-		[Test]
-		public void AllRadiosDisabled ()
-		{
-			var r1 = new RadioButton ();
-			var r2 = new RadioButton ();
-			var r3 = new RadioButton ();
-			r2.Group = r3.Group = r1.Group;
-			Assert.IsTrue (r1.Active);
-			Assert.IsFalse (r2.Active);
-			Assert.IsFalse (r3.Active);
+      r2.Active = true;
+      Assert.IsFalse (r1.Active);
+      Assert.IsTrue (r2.Active);
+      Assert.IsFalse (r3.Active);
+      
+      r3.Active = true;
+      Assert.IsFalse (r1.Active);
+      Assert.IsFalse (r2.Active);
+      Assert.IsTrue (r3.Active);
+      
+      r1.Active = true;
+      Assert.IsTrue (r1.Active);
+      Assert.IsFalse (r2.Active);
+      Assert.IsFalse (r3.Active);
+    }
+    
+    [Test]
+    public void AllRadiosDisabled ()
+    {
+      var r1 = new RadioButton ();
+      var r2 = new RadioButton ();
+      var r3 = new RadioButton ();
+      r2.Group = r3.Group = r1.Group;
+      Assert.IsTrue (r1.Active);
+      Assert.IsFalse (r2.Active);
+      Assert.IsFalse (r3.Active);
 
-			r1.Active = false;
-			Assert.IsFalse (r1.Active);
-			Assert.IsFalse (r2.Active);
-			Assert.IsFalse (r3.Active);
-		}
-		
-		[Test]
-		public void ToggleEvent ()
-		{
-			var r1 = new RadioButton ();
-			var r2 = new RadioButton ();
-			var r3 = new RadioButton ();
-			r2.Group = r3.Group = r1.Group;
+      r1.Active = false;
+      Assert.IsFalse (r1.Active);
+      Assert.IsFalse (r2.Active);
+      Assert.IsFalse (r3.Active);
+    }
+    
+    [Test]
+    public void ToggleEvent ()
+    {
+      var r1 = new RadioButton ();
+      var r2 = new RadioButton ();
+      var r3 = new RadioButton ();
+      r2.Group = r3.Group = r1.Group;
 
-			int changed1 = 0;
-			int changed2 = 0;
-			int ev = 1;
+      int changed1 = 0;
+      int changed2 = 0;
+      int ev = 1;
 
-			r1.ActiveChanged += delegate {
-				changed1 = ev++;
-			};
+      r1.ActiveChanged += delegate {
+        changed1 = ev++;
+      };
 
-			r2.ActiveChanged += delegate {
-				changed2 = ev++;
-			};
+      r2.ActiveChanged += delegate {
+        changed2 = ev++;
+      };
 
-			r2.Active = true;
+      r2.Active = true;
 
-			Assert.IsFalse (r1.Active);
-			Assert.IsTrue (r2.Active);
-			Assert.AreEqual (1, changed1);
-			Assert.AreEqual (2, changed2);
-		}
-		
-		[Test]
-		public void GroupActiveRadioButton ()
-		{
-			var r1 = new RadioButton ();
-			var r2 = new RadioButton ();
-			var r3 = new RadioButton ();
-			r2.Group = r3.Group = r1.Group;
-			r2.Active = true;
-			Assert.IsFalse (r1.Active);
-			Assert.IsTrue (r2.Active);
-			Assert.IsFalse (r3.Active);
-			Assert.AreSame (r2, r1.Group.ActiveRadioButton);
-		}
+      Assert.IsFalse (r1.Active);
+      Assert.IsTrue (r2.Active);
+      Assert.AreEqual (1, changed1);
+      Assert.AreEqual (2, changed2);
+    }
+    
+    [Test]
+    public void GroupActiveRadioButton ()
+    {
+      var r1 = new RadioButton ();
+      var r2 = new RadioButton ();
+      var r3 = new RadioButton ();
+      r2.Group = r3.Group = r1.Group;
+      r2.Active = true;
+      Assert.IsFalse (r1.Active);
+      Assert.IsTrue (r2.Active);
+      Assert.IsFalse (r3.Active);
+      Assert.AreSame (r2, r1.Group.ActiveRadioButton);
+    }
 
-		[Test]
-		public void GroupActiveChangeEvent ()
-		{
-			var r1 = new RadioButton ();
-			var r2 = new RadioButton ();
-			var r3 = new RadioButton ();
-			r2.Group = r3.Group = r1.Group;
+    [Test]
+    public void GroupActiveChangeEvent ()
+    {
+      var r1 = new RadioButton ();
+      var r2 = new RadioButton ();
+      var r3 = new RadioButton ();
+      r2.Group = r3.Group = r1.Group;
 
-			int ev = 0;
-			RadioButton activeRadio = null;
+      int ev = 0;
+      RadioButton activeRadio = null;
 
-			r1.Group.ActiveRadioButtonChanged += delegate(object sender, EventArgs e) {
-				ev++;
-				activeRadio = r1.Group.ActiveRadioButton;
-			};
+      r1.Group.ActiveRadioButtonChanged += delegate(object sender, EventArgs e) {
+        ev++;
+        activeRadio = r1.Group.ActiveRadioButton;
+      };
 
-			r1.Active = true;
-			Assert.AreEqual (0, ev);
+      r1.Active = true;
+      Assert.AreEqual (0, ev);
 
-			ev = 0;
-			activeRadio = null;
-			r2.Active = true;
-			Assert.AreEqual (1, ev);
-			Assert.AreSame (r2, activeRadio);
-			Assert.AreSame (r2, r1.Group.ActiveRadioButton);
-			
-			ev = 0;
-			activeRadio = null;
-			r3.Active = true;
-			Assert.AreEqual (1, ev);
-			Assert.AreSame (r3, activeRadio);
-			Assert.AreSame (r3, r1.Group.ActiveRadioButton);
-		}
-		
-		[Test]
-		public void GroupClearActive ()
-		{
-			var r1 = new RadioButton ();
-			var r2 = new RadioButton ();
-			var r3 = new RadioButton ();
-			r2.Group = r3.Group = r1.Group;
-			r2.Active = true;
-			Assert.IsFalse (r1.Active);
-			Assert.IsTrue (r2.Active);
-			Assert.IsFalse (r3.Active);
+      ev = 0;
+      activeRadio = null;
+      r2.Active = true;
+      Assert.AreEqual (1, ev);
+      Assert.AreSame (r2, activeRadio);
+      Assert.AreSame (r2, r1.Group.ActiveRadioButton);
+      
+      ev = 0;
+      activeRadio = null;
+      r3.Active = true;
+      Assert.AreEqual (1, ev);
+      Assert.AreSame (r3, activeRadio);
+      Assert.AreSame (r3, r1.Group.ActiveRadioButton);
+    }
+    
+    [Test]
+    public void GroupClearActive ()
+    {
+      var r1 = new RadioButton ();
+      var r2 = new RadioButton ();
+      var r3 = new RadioButton ();
+      r2.Group = r3.Group = r1.Group;
+      r2.Active = true;
+      Assert.IsFalse (r1.Active);
+      Assert.IsTrue (r2.Active);
+      Assert.IsFalse (r3.Active);
 
-			r1.Group.ClearActive ();
-			Assert.IsFalse (r1.Active);
-			Assert.IsFalse (r2.Active);
-			Assert.IsFalse (r3.Active);
-			Assert.IsNull (r1.Group.ActiveRadioButton);
-		}
-	}
+      r1.Group.ClearActive ();
+      Assert.IsFalse (r1.Active);
+      Assert.IsFalse (r2.Active);
+      Assert.IsFalse (r3.Active);
+      Assert.IsNull (r1.Group.ActiveRadioButton);
+    }
+  }
 }
 

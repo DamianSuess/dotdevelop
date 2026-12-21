@@ -30,51 +30,51 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Empty namespace declaration",
-	                   Description = "Empty namespace declaration is redundant",
-	                   Category = IssueCategories.RedundanciesInDeclarations,
-	                   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "EmptyNamespace")]
-	public class EmptyNamespaceIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Empty namespace declaration",
+                     Description = "Empty namespace declaration is redundant",
+                     Category = IssueCategories.RedundanciesInDeclarations,
+                     Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "EmptyNamespace")]
+  public class EmptyNamespaceIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<EmptyNamespaceIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<EmptyNamespaceIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitNamespaceDeclaration(NamespaceDeclaration namespaceDeclaration)
-			{
-				bool hasContents = false;
-				foreach (var member in namespaceDeclaration.Members) {
-					if (member is TypeDeclaration || member is DelegateDeclaration) {
-						hasContents = true;
-					}
-					else if (member is NamespaceDeclaration) {
-						hasContents = true;
-						member.AcceptVisitor(this);
-					}
-				}
+      public override void VisitNamespaceDeclaration(NamespaceDeclaration namespaceDeclaration)
+      {
+        bool hasContents = false;
+        foreach (var member in namespaceDeclaration.Members) {
+          if (member is TypeDeclaration || member is DelegateDeclaration) {
+            hasContents = true;
+          }
+          else if (member is NamespaceDeclaration) {
+            hasContents = true;
+            member.AcceptVisitor(this);
+          }
+        }
 
-				if (!hasContents) {
-					AddIssue(new CodeIssue(namespaceDeclaration.NamespaceToken, ctx.TranslateString("Empty namespace declaration is redundant"),
-						GetFixAction(namespaceDeclaration)) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
+        if (!hasContents) {
+          AddIssue(new CodeIssue(namespaceDeclaration.NamespaceToken, ctx.TranslateString("Empty namespace declaration is redundant"),
+            GetFixAction(namespaceDeclaration)) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
 
-			CodeAction GetFixAction(NamespaceDeclaration namespaceDeclaration)
-			{
-				return new CodeAction(ctx.TranslateString("Remove empty namespace"),
-				                      script => script.Remove(namespaceDeclaration),
-				                      namespaceDeclaration);
-			}
-		}
-	}
+      CodeAction GetFixAction(NamespaceDeclaration namespaceDeclaration)
+      {
+        return new CodeAction(ctx.TranslateString("Remove empty namespace"),
+                              script => script.Remove(namespaceDeclaration),
+                              namespaceDeclaration);
+      }
+    }
+  }
 }
 

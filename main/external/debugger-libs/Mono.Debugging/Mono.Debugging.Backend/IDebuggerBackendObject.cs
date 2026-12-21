@@ -27,8 +27,8 @@ using System;
 
 namespace Mono.Debugging.Backend
 {
-	public interface IDebuggerBackendObject
-	{
-	}
+  public interface IDebuggerBackendObject
+  {
+  }
 }
 

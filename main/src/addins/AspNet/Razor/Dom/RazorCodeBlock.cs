@@ -2,7 +2,7 @@
 // RazorCodeBlock.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,28 +30,28 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Dom
 {
-	public class RazorCodeBlock : RazorCodeFragment
-	{
-		public RazorCodeBlock (DocumentLocation start) : base (start)
-		{
-		}
+  public class RazorCodeBlock : RazorCodeFragment
+  {
+    public RazorCodeBlock (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected RazorCodeBlock ()
-		{
-		}
+    protected RazorCodeBlock ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new RazorCodeBlock ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new RazorCodeBlock ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[RazorCodeBlock Location='{0}'", this.Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[RazorCodeBlock Location='{0}'", this.Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "@{ }"; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "@{ }"; }
+    }
+  }
 }

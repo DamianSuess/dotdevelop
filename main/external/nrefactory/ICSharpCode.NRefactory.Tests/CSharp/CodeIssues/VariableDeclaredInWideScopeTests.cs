@@ -30,11 +30,11 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	public class VariableDeclaredInWideScopeTests : InspectionActionTestBase
-	{
-		static void TestStatements (string statements, int expectedIssueCount = 0, string fixedStatements = null)
-		{	
-			var skeleton = @"
+  public class VariableDeclaredInWideScopeTests : InspectionActionTestBase
+  {
+    static void TestStatements (string statements, int expectedIssueCount = 0, string fixedStatements = null)
+    {  
+      var skeleton = @"
 using System;
 class A
 {
@@ -44,25 +44,25 @@ class A
 	void F (int a, int b)
 	{";
 
-			var input = skeleton + statements + @"
+      var input = skeleton + statements + @"
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new VariableDeclaredInWideScopeIssue(), input, out context);
-			Assert.AreEqual(expectedIssueCount, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new VariableDeclaredInWideScopeIssue(), input, out context);
+      Assert.AreEqual(expectedIssueCount, issues.Count);
 
-			if (expectedIssueCount == 0)
-				return;
+      if (expectedIssueCount == 0)
+        return;
 
-			CheckFix(context, issues [0], skeleton + fixedStatements + @"
+      CheckFix(context, issues [0], skeleton + fixedStatements + @"
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIf()
-		{
-			TestStatements(@"
+    [Test]
+    public void TestIf()
+    {
+      TestStatements(@"
 		int val = 2;
 		if (true) {
 			System.Console.WriteLine(val);
@@ -73,12 +73,12 @@ class A
 			System.Console.WriteLine(val);
 		}
 ");
-		}
+    }
 
-		[Test]
-		public void TestIfWithMultipleVariables()
-		{
-			TestStatements(@"
+    [Test]
+    public void TestIfWithMultipleVariables()
+    {
+      TestStatements(@"
 		int val = 2;
 		int val2;
 		if (true) {
@@ -97,12 +97,12 @@ class A
 			System.Console.WriteLine(val);
 		}
 ");
-		}
-		
-		[Test]
-		public void TestLoopNestedInIf()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void TestLoopNestedInIf()
+    {
+      TestStatements(@"
 		int val = 2;
 		if (true) {
 			while (true) {
@@ -117,12 +117,12 @@ class A
 			}
 		}
 ");
-		}
+    }
 
-		[Test]
-		public void IgnoresMultiBranchIf()
-		{
-			TestStatements(@"
+    [Test]
+    public void IgnoresMultiBranchIf()
+    {
+      TestStatements(@"
 		int val = 2;
 		if (true) {
 			System.Console.WriteLine(val);
@@ -130,63 +130,63 @@ class A
 			System.Console.WriteLine(val);
 		}
 ");
-		}
-		
-		[Test]
-		public void IgnoresMultiVariableDeclaration()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void IgnoresMultiVariableDeclaration()
+    {
+      TestStatements(@"
 		int val = 2, val2 = 3;
 		if (true) {
 			System.Console.WriteLine(val);
 		}
 ");
-		}
-		
-		[Test]
-		public void IgnoresUnusedVariables()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void IgnoresUnusedVariables()
+    {
+      TestStatements(@"
 		int val = 2;
 ");
-		}
-		
-		[Test]
-		public void IgnoresVariablesOnlyUsedInOneScope()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void IgnoresVariablesOnlyUsedInOneScope()
+    {
+      TestStatements(@"
 		var sb = new System.Text.StringBuilder();
 		sb.Append ("""");
 		sb.Append ("""");
 ");
-		}
-		
-		[Test]
-		public void DoesNotSuggestMovingIntoLoop()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotSuggestMovingIntoLoop()
+    {
+      TestStatements(@"
 		int val = 2;
 		while (true) {
 			val = 3;
 		}
 ");
-		}
-		
-		[Test]
-		public void DoesNotSuggestMovingPastDependentCondition()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotSuggestMovingPastDependentCondition()
+    {
+      TestStatements(@"
 		int val = 2;
 		if (val == 2 || val == 1) {
 			val = 3;
 		}
 ");
-		}
-		
-		[Test]
-		public void IfElseIf()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void IfElseIf()
+    {
+      TestStatements(@"
 		int val = 12;
 		if (condition) {
 			int val2 = GetValue ();
@@ -203,12 +203,12 @@ class A
 			Console.WriteLine(val);
 		}
 ");
-		}
-		
-		[Test]
-		public void DoesNotSuggestMovingIntoTryCatch()
-		{
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotSuggestMovingIntoTryCatch()
+    {
+      TestStatements(@"
 		int val = 2;
 		try {
 			System.Console.WriteLine(val);
@@ -216,12 +216,12 @@ class A
 			throw;
 		}
 ");
-		}
-		
-		[Test]
-		public void DoesNotSuggestMovingIntoBodyOfUsing()
-		{	
-			var input = @"
+    }
+    
+    [Test]
+    public void DoesNotSuggestMovingIntoBodyOfUsing()
+    {  
+      var input = @"
 using System.IO;
 class A
 {
@@ -232,15 +232,15 @@ class A
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new VariableDeclaredInWideScopeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new VariableDeclaredInWideScopeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void DoesNotSuggestMovingIntoClosure ()
-		{	
-			TestStatements(@"
+    [Test]
+    public void DoesNotSuggestMovingIntoClosure ()
+    {  
+      TestStatements(@"
 		int val1 = 2;
 		Action a1 = () => Console.WriteLine(val1);
 
@@ -250,23 +250,23 @@ class A
 		int val3 = 2;
 		Action a3 = delegate() { Console.WriteLine(val3); };
 ");
-		}
-		
-		[Test]
-		public void DoesNotSuggestMovingIntoLockStatement ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotSuggestMovingIntoLockStatement ()
+    {  
+      TestStatements(@"
 		int i = 1;
 		lock (this) {
 			Console.WriteLine(i);
 		}
 ");
-		}
+    }
 
-		[Test]
-		public void TestEmbeddedNonBlockStatement ()
-		{
-			TestStatements(@"
+    [Test]
+    public void TestEmbeddedNonBlockStatement ()
+    {
+      TestStatements(@"
 		int val = 2;
 		if (true)
 			System.Console.WriteLine (val);
@@ -276,12 +276,12 @@ class A
 			System.Console.WriteLine (val);
 		}
 ");
-		}
-		
-		[Test]
-		public void DoesNotSuggestMovingPastChangeOfInitializingExpression1 ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotSuggestMovingPastChangeOfInitializingExpression1 ()
+    {  
+      TestStatements(@"
 		int i = 1;
 		int j = i;
 		i = 2;
@@ -289,23 +289,23 @@ class A
 			Console.WriteLine(j);
 		Console.WriteLine(i);
 ");
-		}
-		
-		[Test]
-		public void DoesNotSuggestMovingPastChangeOfInitializingExpression2 ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotSuggestMovingPastChangeOfInitializingExpression2 ()
+    {  
+      TestStatements(@"
 		int j = GetValue();
 		SetValue(2);
 		if (true)
 			Console.WriteLine(j);
 ");
-		}
-		
-		[Test]
-		public void CommonParentStatement ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void CommonParentStatement ()
+    {  
+      TestStatements(@"
 		int k = 12;
 		{
 			SetValue (k);
@@ -318,12 +318,12 @@ class A
 			SetValue (k);
 		}
 ");
-		}
-		
-		[Test]
-		public void CaseTarget ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void CaseTarget ()
+    {  
+      TestStatements(@"
 		int j = 12;
 		switch (a) {
 		case 2:
@@ -338,23 +338,23 @@ class A
 			break;
 		}
 ");
-		}
-		
-		[Test]
-		public void DoesNotExpandElseClause ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotExpandElseClause ()
+    {  
+      TestStatements(@"
 		string o = ""Hello World !"";
 		if (false) {
 		} else if (!o.Contains (""Foo"")) {
 		}
 ", 0);
-		}
-		
-		[Test]
-		public void DoesNotExpandForStatement ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotExpandForStatement ()
+    {  
+      TestStatements(@"
 		var val = 12;
 		if (false) {
 			for (var i = GetValue (); ; i++)
@@ -367,23 +367,23 @@ class A
 				System.Console.WriteLine (val);
 		}
 ");
-		}
-		
-		[Test]
-		public void DoesNotInsertBlockStatementInResourceAquisition ()
-		{	
-			TestStatements(@"
+    }
+    
+    [Test]
+    public void DoesNotInsertBlockStatementInResourceAquisition ()
+    {  
+      TestStatements(@"
 		string o = ""Hello World !"";
 		using (var file = File.Open(o, FileMode.Open))
 			return;
 ", 0);
-		}
+    }
 
-		[Ignore("FIXME")]
-		[Test]
-		public void DoesNotSuggestMovingIntoBodyAfterMethodCall()
-		{	
-			var input = @"
+    [Ignore("FIXME")]
+    [Test]
+    public void DoesNotSuggestMovingIntoBodyAfterMethodCall()
+    {  
+      var input = @"
 using System.IO;
 
 class FooBar
@@ -408,25 +408,25 @@ class A
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new VariableDeclaredInWideScopeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new VariableDeclaredInWideScopeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		
-		[Test]
-		public void DoesNotSuggestMovingMethodCallInitializer()
-		{
-			// Method calls can have side effects therefore it's generally not possible to move them.
-			TestStatements(@"
+    
+    [Test]
+    public void DoesNotSuggestMovingMethodCallInitializer()
+    {
+      // Method calls can have side effects therefore it's generally not possible to move them.
+      TestStatements(@"
 		int val = GetValue ();
 		if (true) {
 			System.Console.WriteLine(val);
 		}
 ");
-		}
+    }
 
 
-	}
+  }
 }
 

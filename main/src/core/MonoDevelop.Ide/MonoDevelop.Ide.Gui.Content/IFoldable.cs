@@ -30,10 +30,10 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	interface IFoldable
-	{
-		void ToggleAllFoldings ();
-		void FoldDefinitions ();
-		void ToggleFolding ();
-	}
+  interface IFoldable
+  {
+    void ToggleAllFoldings ();
+    void FoldDefinitions ();
+    void ToggleFolding ();
+  }
 }

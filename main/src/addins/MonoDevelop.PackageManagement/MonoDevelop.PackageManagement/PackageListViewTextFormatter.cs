@@ -29,27 +29,27 @@ using System.Text;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class PackageListViewTextFormatter
-	{
-		public static string Format (string text)
-		{
-			if (text == null) {
-				return String.Empty;
-			}
+  internal static class PackageListViewTextFormatter
+  {
+    public static string Format (string text)
+    {
+      if (text == null) {
+        return String.Empty;
+      }
 
-			string[] lines = text.Split (new [] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-			if (lines.Length == 1) {
-				return text;
-			}
+      string[] lines = text.Split (new [] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+      if (lines.Length == 1) {
+        return text;
+      }
 
-			var updatedText = new StringBuilder ();
-			foreach (string line in lines) {
-				updatedText.Append (line.Trim ());
-				updatedText.Append (' ');
-			}
+      var updatedText = new StringBuilder ();
+      foreach (string line in lines) {
+        updatedText.Append (line.Trim ());
+        updatedText.Append (' ');
+      }
 
-			return updatedText.ToString ().TrimEnd ();
-		}
-	}
+      return updatedText.ToString ().TrimEnd ();
+    }
+  }
 }
 

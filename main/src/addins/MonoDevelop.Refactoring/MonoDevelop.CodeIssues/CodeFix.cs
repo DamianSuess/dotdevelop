@@ -35,59 +35,59 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class CodeFix
-	{
-		readonly static Type typeInfo;
-		readonly static FieldInfo projectField;
-		readonly static FieldInfo actionField;
-		readonly static FieldInfo diagnosticsField;
+  public class CodeFix
+  {
+    readonly static Type typeInfo;
+    readonly static FieldInfo projectField;
+    readonly static FieldInfo actionField;
+    readonly static FieldInfo diagnosticsField;
 
-		object codeFixInstance;
+    object codeFixInstance;
 
-		static CodeFix ()
-		{
-			typeInfo = Type.GetType ("Microsoft.CodeAnalysis.CodeFixes.CodeFix, Microsoft.CodeAnalysis.Workspaces", true);
-			if (typeInfo == null) 
-				LoggingService.LogError ("CodeFix not found.");
+    static CodeFix ()
+    {
+      typeInfo = Type.GetType ("Microsoft.CodeAnalysis.CodeFixes.CodeFix, Microsoft.CodeAnalysis.Workspaces", true);
+      if (typeInfo == null) 
+        LoggingService.LogError ("CodeFix not found.");
 
-			projectField = typeInfo.GetField ("Project", BindingFlags.NonPublic | BindingFlags.Instance);
-			if (projectField == null) 
-				LoggingService.LogError ("Project field not found.");
+      projectField = typeInfo.GetField ("Project", BindingFlags.NonPublic | BindingFlags.Instance);
+      if (projectField == null) 
+        LoggingService.LogError ("Project field not found.");
 
-			actionField = typeInfo.GetField ("Action", BindingFlags.NonPublic | BindingFlags.Instance);
-			if (actionField == null) 
-				LoggingService.LogError ("Action field not found.");
-			
-			diagnosticsField = typeInfo.GetField ("Diagnostics", BindingFlags.NonPublic | BindingFlags.Instance);
-			if (diagnosticsField == null) 
-				LoggingService.LogError ("Diagnostics field not found.");
-			
+      actionField = typeInfo.GetField ("Action", BindingFlags.NonPublic | BindingFlags.Instance);
+      if (actionField == null) 
+        LoggingService.LogError ("Action field not found.");
+      
+      diagnosticsField = typeInfo.GetField ("Diagnostics", BindingFlags.NonPublic | BindingFlags.Instance);
+      if (diagnosticsField == null) 
+        LoggingService.LogError ("Diagnostics field not found.");
+      
 
-		}
+    }
 
-		public Diagnostic PrimaryDiagnostic {
-			get {
-				return Diagnostics [0];
-			}
-		}
+    public Diagnostic PrimaryDiagnostic {
+      get {
+        return Diagnostics [0];
+      }
+    }
 
-		public Project Project { get { return (Project)projectField.GetValue (codeFixInstance); } }
-		public CodeAction Action { get { return (CodeAction)actionField.GetValue (codeFixInstance); } }
-		public ImmutableArray<Diagnostic> Diagnostics { get { return (ImmutableArray<Diagnostic>)diagnosticsField.GetValue (codeFixInstance); } }
+    public Project Project { get { return (Project)projectField.GetValue (codeFixInstance); } }
+    public CodeAction Action { get { return (CodeAction)actionField.GetValue (codeFixInstance); } }
+    public ImmutableArray<Diagnostic> Diagnostics { get { return (ImmutableArray<Diagnostic>)diagnosticsField.GetValue (codeFixInstance); } }
 
-		public CodeFix (object codeFixInstance)
-		{
-			this.codeFixInstance = codeFixInstance;
-		}
+    public CodeFix (object codeFixInstance)
+    {
+      this.codeFixInstance = codeFixInstance;
+    }
 
-		public CodeFix (Project project, CodeAction action, Diagnostic diagnostic)
-		{
-			codeFixInstance = Activator.CreateInstance (typeInfo, project, action, diagnostic); 
-		}
+    public CodeFix (Project project, CodeAction action, Diagnostic diagnostic)
+    {
+      codeFixInstance = Activator.CreateInstance (typeInfo, project, action, diagnostic); 
+    }
 
-		public CodeFix (Project project, CodeAction action, ImmutableArray<Diagnostic> diagnostics)
-		{
-			codeFixInstance = Activator.CreateInstance (typeInfo, project, action, diagnostics); 
-		}
-	}
+    public CodeFix (Project project, CodeAction action, ImmutableArray<Diagnostic> diagnostics)
+    {
+      codeFixInstance = Activator.CreateInstance (typeInfo, project, action, diagnostics); 
+    }
+  }
 }

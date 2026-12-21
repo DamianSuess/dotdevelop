@@ -28,79 +28,79 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Merge nested 'if'", Description = "Merge two nested 'if' statements.")]
-	public class MergeNestedIfAction : SpecializedCodeAction<IfElseStatement>
-	{
-		static readonly InsertParenthesesVisitor insertParenthesesVisitor = new InsertParenthesesVisitor ();
+  [ContextAction ("Merge nested 'if'", Description = "Merge two nested 'if' statements.")]
+  public class MergeNestedIfAction : SpecializedCodeAction<IfElseStatement>
+  {
+    static readonly InsertParenthesesVisitor insertParenthesesVisitor = new InsertParenthesesVisitor ();
 
-		protected override CodeAction GetAction (RefactoringContext context, IfElseStatement node)
-		{
-			if (!node.IfToken.Contains (context.Location))
-				return null;
+    protected override CodeAction GetAction (RefactoringContext context, IfElseStatement node)
+    {
+      if (!node.IfToken.Contains (context.Location))
+        return null;
 
-			IfElseStatement outerIfStatement;
-			IfElseStatement innerIfStatement = GetInnerIfStatement (node);
-			if (innerIfStatement != null) {
-				if (!innerIfStatement.FalseStatement.IsNull)
-					return null;
-				outerIfStatement = node;
-			} else {
-				outerIfStatement = GetOuterIfStatement (node);
-				if (outerIfStatement == null || !outerIfStatement.FalseStatement.IsNull)
-					return null;
-				innerIfStatement = node;
-			}
+      IfElseStatement outerIfStatement;
+      IfElseStatement innerIfStatement = GetInnerIfStatement (node);
+      if (innerIfStatement != null) {
+        if (!innerIfStatement.FalseStatement.IsNull)
+          return null;
+        outerIfStatement = node;
+      } else {
+        outerIfStatement = GetOuterIfStatement (node);
+        if (outerIfStatement == null || !outerIfStatement.FalseStatement.IsNull)
+          return null;
+        innerIfStatement = node;
+      }
 
-			return new CodeAction (context.TranslateString ("Merge nested 'if's"),
-				script =>
-				{
-					var mergedIfStatement = new IfElseStatement
-					{
-						Condition = new BinaryOperatorExpression (outerIfStatement.Condition.Clone (),
-																  BinaryOperatorType.ConditionalAnd, 
-																  innerIfStatement.Condition.Clone ()),
-						TrueStatement = innerIfStatement.TrueStatement.Clone ()
-					};
-					mergedIfStatement.Condition.AcceptVisitor (insertParenthesesVisitor);
-					script.Replace (outerIfStatement, mergedIfStatement);
-				}, node);
-		}
+      return new CodeAction (context.TranslateString ("Merge nested 'if's"),
+        script =>
+        {
+          var mergedIfStatement = new IfElseStatement
+          {
+            Condition = new BinaryOperatorExpression (outerIfStatement.Condition.Clone (),
+                                  BinaryOperatorType.ConditionalAnd, 
+                                  innerIfStatement.Condition.Clone ()),
+            TrueStatement = innerIfStatement.TrueStatement.Clone ()
+          };
+          mergedIfStatement.Condition.AcceptVisitor (insertParenthesesVisitor);
+          script.Replace (outerIfStatement, mergedIfStatement);
+        }, node);
+    }
 
-		static IfElseStatement GetOuterIfStatement (IfElseStatement node)
-		{
-			var outerIf = node.Parent as IfElseStatement;
-			if (outerIf != null)
-				return outerIf;
+    static IfElseStatement GetOuterIfStatement (IfElseStatement node)
+    {
+      var outerIf = node.Parent as IfElseStatement;
+      if (outerIf != null)
+        return outerIf;
 
-			var blockStatement = node.Parent as BlockStatement;
-			while (blockStatement != null && blockStatement.Statements.Count == 1) {
-				outerIf = blockStatement.Parent as IfElseStatement;
-				if (outerIf != null)
-					return outerIf;
-				blockStatement = blockStatement.Parent as BlockStatement;
-			}
+      var blockStatement = node.Parent as BlockStatement;
+      while (blockStatement != null && blockStatement.Statements.Count == 1) {
+        outerIf = blockStatement.Parent as IfElseStatement;
+        if (outerIf != null)
+          return outerIf;
+        blockStatement = blockStatement.Parent as BlockStatement;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		static IfElseStatement GetInnerIfStatement (IfElseStatement node)
-		{
-			if (!node.FalseStatement.IsNull)
-				return null;
+    static IfElseStatement GetInnerIfStatement (IfElseStatement node)
+    {
+      if (!node.FalseStatement.IsNull)
+        return null;
 
-			var innerIf = node.TrueStatement as IfElseStatement;
-			if (innerIf != null)
-				return innerIf;
+      var innerIf = node.TrueStatement as IfElseStatement;
+      if (innerIf != null)
+        return innerIf;
 
-			var blockStatement = node.TrueStatement as BlockStatement;
-			while (blockStatement != null && blockStatement.Statements.Count == 1) {
-				innerIf = blockStatement.Statements.First () as IfElseStatement;
-				if (innerIf != null)
-					return innerIf;
-				blockStatement = blockStatement.Statements.First () as BlockStatement;
-			}
+      var blockStatement = node.TrueStatement as BlockStatement;
+      while (blockStatement != null && blockStatement.Statements.Count == 1) {
+        innerIf = blockStatement.Statements.First () as IfElseStatement;
+        if (innerIf != null)
+          return innerIf;
+        blockStatement = blockStatement.Statements.First () as BlockStatement;
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

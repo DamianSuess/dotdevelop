@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public enum EllipsizeMode
-	{
-		None,
-		Start,
-		Middle,
-		End
-	}
+  public enum EllipsizeMode
+  {
+    None,
+    Start,
+    Middle,
+    End
+  }
 }
 

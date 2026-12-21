@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReferenceEqualsWithValueTypeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestValueTypeCase1 ()
-		{
-			Test<ReferenceEqualsWithValueTypeIssue> (@"
+  [TestFixture]
+  public class ReferenceEqualsWithValueTypeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestValueTypeCase1 ()
+    {
+      Test<ReferenceEqualsWithValueTypeIssue> (@"
 class TestClass
 {
 	void TestMethod (int i, int j)
@@ -50,13 +50,13 @@ class TestClass
 		var x = false;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestValueTypeCase2 ()
-		{
-			Test<ReferenceEqualsWithValueTypeIssue> (@"
+    [Test]
+    public void TestValueTypeCase2 ()
+    {
+      Test<ReferenceEqualsWithValueTypeIssue> (@"
 class TestClass
 {
 	void TestMethod (int i, int j)
@@ -71,12 +71,12 @@ class TestClass
 		var x2 = object.Equals (i, j);
 	}
 }", 1);
-		}
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod<T> (object i, T j)
@@ -85,13 +85,13 @@ class TestClass
 		var x2 = object.ReferenceEquals (j, j);
 	}
 }";
-			Test<ReferenceEqualsWithValueTypeIssue> (input, 0);
-		}
-	
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ReferenceEqualsWithValueTypeIssue> (@"
+      Test<ReferenceEqualsWithValueTypeIssue> (input, 0);
+    }
+  
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ReferenceEqualsWithValueTypeIssue> (@"
 class TestClass
 {
 	void TestMethod (int i, int j)
@@ -100,8 +100,8 @@ class TestClass
 		var x2 = ReferenceEquals (i, j);
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }

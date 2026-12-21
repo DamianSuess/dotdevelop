@@ -15,9 +15,9 @@ using MonoDevelop.Core.Text;
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
     using System;
-	using System.Text;
-	using System.Collections;
-	using System.Collections.Generic;
+  using System.Text;
+  using System.Collections;
+  using System.Collections.Generic;
     using System.Threading;
     using System.Reflection;
     using System.Reflection.Emit;
@@ -39,7 +39,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
      * While we're at it, we just create one RegexCompiler per thread
      * as well, and have RegexCompiler inherit from RegexDynamicModule.
      */
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal abstract class RegexCompiler {
         // fields that never change (making them saves about 6% overall running time)
 
@@ -166,7 +166,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                 _checkTimeoutM  = RegexRunnerMethod("CheckTimeout");
 
                 _chartolowerM   = typeof(Char).GetMethod("ToLower", new Type[] {typeof(Char), typeof(CultureInfo)});
-				_getcharM       = typeof(ITextSource).GetMethod("get_Item", new Type[] {typeof(int)});
+        _getcharM       = typeof(ITextSource).GetMethod("get_Item", new Type[] {typeof(int)});
                 _getCurrentCulture   = typeof(CultureInfo).GetMethod("get_CurrentCulture");
                 _getInvariantCulture = typeof(CultureInfo).GetMethod("get_InvariantCulture");
                 
@@ -1536,7 +1536,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
          * Declares a local string
          */
         internal LocalBuilder DeclareString() {
-			return _ilg.DeclareLocal(typeof(ITextSource));
+      return _ilg.DeclareLocal(typeof(ITextSource));
         }
         
         /*
@@ -1905,7 +1905,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                         // else
                             MarkLabel(l1);
                             ReadyPushStack();                   // push the current textPos on the stack. 
-							        // May be ignored by 'back2' or used by a true empty match.
+                      // May be ignored by 'back2' or used by a true empty match.
                             Ldloc(mark);                        
 
                             DoPush();
@@ -3024,12 +3024,12 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     break;
 
                 default:
-				throw new NotImplementedException();
+        throw new NotImplementedException();
             }
         }
     }
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal class RegexTypeCompiler : RegexCompiler {
         private static int _typeCount = 0;
         private static LocalDataStoreSlot _moduleSlot = Thread.AllocateDataSlot();
@@ -3066,7 +3066,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     new CustomAttributeBuilder(securityRulesCtor, new object[] { SecurityRuleSet.Level2 });
                 assemblyAttributes.Add(securityRulesAttribute);
 #endif
-	
+  
                 _assembly = AppDomain.CurrentDomain.DefineDynamicAssembly(an, AssemblyBuilderAccess.RunAndSave, assemblyAttributes);
                 _module = _assembly.DefineDynamicModule(an.Name + ".dll");
 
@@ -3375,7 +3375,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
         
     }
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal class RegexLWCGCompiler : RegexCompiler {
         private static int _regexCount = 0;
         private static Type[] _paramTypes = new Type[] {typeof(RegexRunner)};

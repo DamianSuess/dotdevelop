@@ -30,11 +30,11 @@ using System.Threading;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IPackageAction
-	{
-		void Execute ();
-		void Execute (CancellationToken cancellationToken);
-		bool HasPackageScriptsToRun();
-		PackageActionType ActionType { get; }
-	}
+  internal interface IPackageAction
+  {
+    void Execute ();
+    void Execute (CancellationToken cancellationToken);
+    bool HasPackageScriptsToRun();
+    PackageActionType ActionType { get; }
+  }
 }

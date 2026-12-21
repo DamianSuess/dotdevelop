@@ -32,154 +32,154 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	class GtkShellDocumentViewContainerTabs: IGtkShellDocumentViewContainer
-	{
-		EventBox notebook;
-		Tabstrip tabstrip;
-		VBox rootTabsBox;
+  class GtkShellDocumentViewContainerTabs: IGtkShellDocumentViewContainer
+  {
+    EventBox notebook;
+    Tabstrip tabstrip;
+    VBox rootTabsBox;
 
-		public GtkShellDocumentViewContainerTabs ()
-		{
-			rootTabsBox = new VBox ();
-			rootTabsBox.Accessible.SetShouldIgnore (true);
+    public GtkShellDocumentViewContainerTabs ()
+    {
+      rootTabsBox = new VBox ();
+      rootTabsBox.Accessible.SetShouldIgnore (true);
 
-			var bottomBarBox = new HBox (false, 0);
-			bottomBarBox.Show ();
-			rootTabsBox.PackEnd (bottomBarBox, false, false, 0);
+      var bottomBarBox = new HBox (false, 0);
+      bottomBarBox.Show ();
+      rootTabsBox.PackEnd (bottomBarBox, false, false, 0);
 
-			notebook = new EventBox ();
-			notebook.Show ();
-			rootTabsBox.PackStart (notebook, true, true, 0);
+      notebook = new EventBox ();
+      notebook.Show ();
+      rootTabsBox.PackStart (notebook, true, true, 0);
 
-			tabstrip = new Tabstrip ();
-			//tabstrip.Show ();
-			bottomBarBox.PackStart (tabstrip, true, true, 0);
+      tabstrip = new Tabstrip ();
+      //tabstrip.Show ();
+      bottomBarBox.PackStart (tabstrip, true, true, 0);
 
-			rootTabsBox.Show ();
-		}
+      rootTabsBox.Show ();
+    }
 
-		public Widget Widget => rootTabsBox;
+    public Widget Widget => rootTabsBox;
 
-		public GtkShellDocumentViewItem ActiveView {
-			get {
-				if (tabstrip.Tabs.Count > 0 && tabstrip.ActiveTab != -1)
-					return (GtkShellDocumentViewItem) tabstrip.Tabs [tabstrip.ActiveTab].Tag;
-				return null;
-			}
-			set {
-				var i = tabstrip.Tabs.FindIndex (t => t.Tag == value);
-				if (i != -1) {
-					tabstrip.ActiveTab = i;
-					ShowActiveContent ();
-				}
-			}
-		}
+    public GtkShellDocumentViewItem ActiveView {
+      get {
+        if (tabstrip.Tabs.Count > 0 && tabstrip.ActiveTab != -1)
+          return (GtkShellDocumentViewItem) tabstrip.Tabs [tabstrip.ActiveTab].Tag;
+        return null;
+      }
+      set {
+        var i = tabstrip.Tabs.FindIndex (t => t.Tag == value);
+        if (i != -1) {
+          tabstrip.ActiveTab = i;
+          ShowActiveContent ();
+        }
+      }
+    }
 
-		public event EventHandler ActiveViewChanged;
+    public event EventHandler ActiveViewChanged;
 
-		public void InsertView (int position, GtkShellDocumentViewItem view)
-		{
-			tabstrip.InsertTab (position, CreateTab (view));
-		}
+    public void InsertView (int position, GtkShellDocumentViewItem view)
+    {
+      tabstrip.InsertTab (position, CreateTab (view));
+    }
 
-		Tab CreateTab (GtkShellDocumentViewItem view)
-		{
-			var tab = CreateTab (tabstrip, view);
-			tab.Activated += TabActivated;
-			return tab;
-		}
+    Tab CreateTab (GtkShellDocumentViewItem view)
+    {
+      var tab = CreateTab (tabstrip, view);
+      tab.Activated += TabActivated;
+      return tab;
+    }
 
-		internal static Tab CreateTab (Tabstrip tabstrip, GtkShellDocumentViewItem view)
-		{
-			var tab = new GtkShellDocumentTab (tabstrip, view.Title) { Tag = view };
-			if (tab.Accessible != null)
-				tab.Accessible.Help = view.AccessibilityDescription;
-			return tab;
-		}
+    internal static Tab CreateTab (Tabstrip tabstrip, GtkShellDocumentViewItem view)
+    {
+      var tab = new GtkShellDocumentTab (tabstrip, view.Title) { Tag = view };
+      if (tab.Accessible != null)
+        tab.Accessible.Help = view.AccessibilityDescription;
+      return tab;
+    }
 
-		sealed class GtkShellDocumentTab : Tab
-		{
-			public GtkShellDocumentTab (Tabstrip parent, string label) : base (parent, label)
-			{
-			}
-		}
+    sealed class GtkShellDocumentTab : Tab
+    {
+      public GtkShellDocumentTab (Tabstrip parent, string label) : base (parent, label)
+      {
+      }
+    }
 
-		internal static void UpdateTab (Tab tab, string label, Xwt.Drawing.Image icon, string accessibilityDescription)
-		{
-			tab.Label = label;
-			if (tab.Accessible != null) {
-				tab.Accessible.Help = accessibilityDescription;
-				tab.Accessible.Label = label ?? "";
-			}
-		}
+    internal static void UpdateTab (Tab tab, string label, Xwt.Drawing.Image icon, string accessibilityDescription)
+    {
+      tab.Label = label;
+      if (tab.Accessible != null) {
+        tab.Accessible.Help = accessibilityDescription;
+        tab.Accessible.Label = label ?? "";
+      }
+    }
 
-		void TabActivated (object s, EventArgs args)
-		{
-			ShowActiveContent ();
-			ActiveViewChanged?.Invoke (this, EventArgs.Empty);
-		}
+    void TabActivated (object s, EventArgs args)
+    {
+      ShowActiveContent ();
+      ActiveViewChanged?.Invoke (this, EventArgs.Empty);
+    }
 
-		public void RemoveAllViews ()
-		{
-			while (tabstrip.Tabs.Count > 0)
-				tabstrip.RemoveTab (0);
-			ShowActiveContent ();
-		}
+    public void RemoveAllViews ()
+    {
+      while (tabstrip.Tabs.Count > 0)
+        tabstrip.RemoveTab (0);
+      ShowActiveContent ();
+    }
 
-		public void RemoveView (int tabPos)
-		{
-			tabstrip.RemoveTab (tabPos);
-		}
+    public void RemoveView (int tabPos)
+    {
+      tabstrip.RemoveTab (tabPos);
+    }
 
-		public void ReorderView (int currentIndex, int newIndex)
-		{
-			var child = (GtkShellDocumentViewItem)notebook.Children [currentIndex];
-			tabstrip.ReorderTabs (currentIndex, newIndex);
-			ShowActiveContent ();
-		}
+    public void ReorderView (int currentIndex, int newIndex)
+    {
+      var child = (GtkShellDocumentViewItem)notebook.Children [currentIndex];
+      tabstrip.ReorderTabs (currentIndex, newIndex);
+      ShowActiveContent ();
+    }
 
-		void ShowActiveContent ()
-		{
-			if (tabstrip.ActiveTab != -1) {
-				var newChild = (GtkShellDocumentViewItem)tabstrip.Tabs [tabstrip.ActiveTab].Tag;
-				if (newChild != notebook.Child) {
-					if (notebook.Child != null)
-						notebook.Remove (notebook.Child);
-					notebook.Add (newChild);
-				}
-			} else if (notebook.Child != null)
-				notebook.Remove (notebook.Child);
-		}
+    void ShowActiveContent ()
+    {
+      if (tabstrip.ActiveTab != -1) {
+        var newChild = (GtkShellDocumentViewItem)tabstrip.Tabs [tabstrip.ActiveTab].Tag;
+        if (newChild != notebook.Child) {
+          if (notebook.Child != null)
+            notebook.Remove (notebook.Child);
+          notebook.Add (newChild);
+        }
+      } else if (notebook.Child != null)
+        notebook.Remove (notebook.Child);
+    }
 
-		public void ReplaceView (int position, GtkShellDocumentViewItem view)
-		{
-			tabstrip.ReplaceTab (position, CreateTab (view));
-			ShowActiveContent ();
-		}
+    public void ReplaceView (int position, GtkShellDocumentViewItem view)
+    {
+      tabstrip.ReplaceTab (position, CreateTab (view));
+      ShowActiveContent ();
+    }
 
-		public IEnumerable<GtkShellDocumentViewItem> GetAllViews ()
-		{
-			return tabstrip.Tabs.Select (t => t.Tag).Cast<GtkShellDocumentViewItem> ();
-		}
+    public IEnumerable<GtkShellDocumentViewItem> GetAllViews ()
+    {
+      return tabstrip.Tabs.Select (t => t.Tag).Cast<GtkShellDocumentViewItem> ();
+    }
 
-		public GtkShellDocumentViewItem GetChild (int index)
-		{
-			return (GtkShellDocumentViewItem)tabstrip.Tabs [index].Tag;
-		}
+    public GtkShellDocumentViewItem GetChild (int index)
+    {
+      return (GtkShellDocumentViewItem)tabstrip.Tabs [index].Tag;
+    }
 
-		public void SetViewTitle (GtkShellDocumentViewItem view, string label, Xwt.Drawing.Image icon, string accessibilityDescription)
-		{
-			var tab = tabstrip.Tabs.FirstOrDefault (t => t.Tag == view);
-			if (tab != null) {
-				UpdateTab (tab, label, icon, accessibilityDescription);
-			}
-		}
+    public void SetViewTitle (GtkShellDocumentViewItem view, string label, Xwt.Drawing.Image icon, string accessibilityDescription)
+    {
+      var tab = tabstrip.Tabs.FirstOrDefault (t => t.Tag == view);
+      if (tab != null) {
+        UpdateTab (tab, label, icon, accessibilityDescription);
+      }
+    }
 
-		public void AddViews (IEnumerable<GtkShellDocumentViewItem> views)
-		{
-			foreach (var view in views)
-				tabstrip.AddTab (CreateTab (view));
-			ShowActiveContent ();
-		}
-	}
+    public void AddViews (IEnumerable<GtkShellDocumentViewItem> views)
+    {
+      foreach (var view in views)
+        tabstrip.AddTab (CreateTab (view));
+      ShowActiveContent ();
+    }
+  }
 }

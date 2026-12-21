@@ -35,130 +35,130 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Gettext
 {
-	class Translation: IFileItem
-	{
-		TranslationProject parentProject;
-		
-		[ItemProperty]
-		string isoCode;
-		
-		internal Translation ()
-		{
-		}
-			
-		internal Translation (TranslationProject prj, string isoCode)
-		{
-			this.parentProject = prj;
-			this.isoCode = isoCode;
-		}
-		
-		public string IsoCode {
-			get { return isoCode; }
-			set { isoCode = value; }
-		}
-		
-		public FilePath FileName {
-			get {
-				return isoCode + ".po";
-			}
-		}
+  class Translation: IFileItem
+  {
+    TranslationProject parentProject;
+    
+    [ItemProperty]
+    string isoCode;
+    
+    internal Translation ()
+    {
+    }
+      
+    internal Translation (TranslationProject prj, string isoCode)
+    {
+      this.parentProject = prj;
+      this.isoCode = isoCode;
+    }
+    
+    public string IsoCode {
+      get { return isoCode; }
+      set { isoCode = value; }
+    }
+    
+    public FilePath FileName {
+      get {
+        return isoCode + ".po";
+      }
+    }
 
-		public TranslationProject ParentProject {
-			get {
-				return parentProject;
-			}
-			internal set {
-				parentProject = value;
-			}
-		}
-		
-		public FilePath PoFile {
-			get {
-				return parentProject.BaseDirectory.Combine (isoCode + ".po");
-			}
-		}
-		
-		public string GetOutFile (ConfigurationSelector configuration)
-		{
-			string moDirectory = Path.Combine (Path.Combine (parentProject.GetOutputDirectory (configuration), isoCode), "LC_MESSAGES");
-			return Path.Combine (moDirectory, parentProject.PackageName + ".mo");
-		}
-		
-		public BuildResult Build (ProgressMonitor monitor, ConfigurationSelector configuration)
-		{
-			BuildResult results = new BuildResult ("", 0, 0);
-			
-			string moFileName  = GetOutFile (configuration);
-			string moDirectory = Path.GetDirectoryName (moFileName);
-			if (!Directory.Exists (moDirectory))
-				Directory.CreateDirectory (moDirectory);
-			
-			var pb = new ProcessArgumentBuilder ();
-			pb.AddQuoted (PoFile);
-			pb.Add ("-o");
-			pb.AddQuoted (moFileName);
-			
-			ProcessWrapper process = null;
-			try {
-				process = Runtime.ProcessService.StartProcess (GetTool ("msgfmt"), pb.ToString (),
-					parentProject.BaseDirectory, monitor.Log, monitor.Log, null);
-			} catch (System.ComponentModel.Win32Exception) {
-				var msg = GettextCatalog.GetString ("Did not find msgfmt. Please ensure that gettext tools are installed.");
-				monitor.ReportError (msg, null);
-				results.AddError (msg);
-				return results;
-			}
-			
-			process.WaitForOutput ();
+    public TranslationProject ParentProject {
+      get {
+        return parentProject;
+      }
+      internal set {
+        parentProject = value;
+      }
+    }
+    
+    public FilePath PoFile {
+      get {
+        return parentProject.BaseDirectory.Combine (isoCode + ".po");
+      }
+    }
+    
+    public string GetOutFile (ConfigurationSelector configuration)
+    {
+      string moDirectory = Path.Combine (Path.Combine (parentProject.GetOutputDirectory (configuration), isoCode), "LC_MESSAGES");
+      return Path.Combine (moDirectory, parentProject.PackageName + ".mo");
+    }
+    
+    public BuildResult Build (ProgressMonitor monitor, ConfigurationSelector configuration)
+    {
+      BuildResult results = new BuildResult ("", 0, 0);
+      
+      string moFileName  = GetOutFile (configuration);
+      string moDirectory = Path.GetDirectoryName (moFileName);
+      if (!Directory.Exists (moDirectory))
+        Directory.CreateDirectory (moDirectory);
+      
+      var pb = new ProcessArgumentBuilder ();
+      pb.AddQuoted (PoFile);
+      pb.Add ("-o");
+      pb.AddQuoted (moFileName);
+      
+      ProcessWrapper process = null;
+      try {
+        process = Runtime.ProcessService.StartProcess (GetTool ("msgfmt"), pb.ToString (),
+          parentProject.BaseDirectory, monitor.Log, monitor.Log, null);
+      } catch (System.ComponentModel.Win32Exception) {
+        var msg = GettextCatalog.GetString ("Did not find msgfmt. Please ensure that gettext tools are installed.");
+        monitor.ReportError (msg, null);
+        results.AddError (msg);
+        return results;
+      }
+      
+      process.WaitForOutput ();
 
-			if (process.ExitCode == 0) {
-				monitor.Log.WriteLine (GettextCatalog.GetString ("Translation {0}: Compilation succeeded.", IsoCode));
-			} else {
-				string message = GettextCatalog.GetString ("Translation {0}: Compilation failed. See log for details.", IsoCode);
-				monitor.Log.WriteLine (message);
-				results.AddError (PoFile, 1, 1, "", message);
-				results.FailedBuildCount = 1;
-			}
-			return results;
-		}
-		
-		public bool NeedsBuilding (ConfigurationSelector configuration)
-		{
-			if (!File.Exists (PoFile))
-				return false;
-			string moFileName = GetOutFile (configuration);
-			if (!File.Exists (moFileName))
-				return true;
-			return File.GetLastWriteTime (PoFile) > File.GetLastWriteTime (moFileName);
-		}
-		
-		// on Windows, we support using gettext from http://gnuwin32.sourceforge.net/packages/gettext.htm
-		static FilePath overrideToolsLocation = FilePath.Null;
+      if (process.ExitCode == 0) {
+        monitor.Log.WriteLine (GettextCatalog.GetString ("Translation {0}: Compilation succeeded.", IsoCode));
+      } else {
+        string message = GettextCatalog.GetString ("Translation {0}: Compilation failed. See log for details.", IsoCode);
+        monitor.Log.WriteLine (message);
+        results.AddError (PoFile, 1, 1, "", message);
+        results.FailedBuildCount = 1;
+      }
+      return results;
+    }
+    
+    public bool NeedsBuilding (ConfigurationSelector configuration)
+    {
+      if (!File.Exists (PoFile))
+        return false;
+      string moFileName = GetOutFile (configuration);
+      if (!File.Exists (moFileName))
+        return true;
+      return File.GetLastWriteTime (PoFile) > File.GetLastWriteTime (moFileName);
+    }
+    
+    // on Windows, we support using gettext from http://gnuwin32.sourceforge.net/packages/gettext.htm
+    static FilePath overrideToolsLocation = FilePath.Null;
 
-		// ProgramFilesX86 is broken on 32-bit WinXP, this is a workaround
-		static string GetProgramFilesX86 ()
-		{
-			return Environment.GetFolderPath (IntPtr.Size == 8?
-				Environment.SpecialFolder.ProgramFilesX86 : Environment.SpecialFolder.ProgramFiles);
-		}
+    // ProgramFilesX86 is broken on 32-bit WinXP, this is a workaround
+    static string GetProgramFilesX86 ()
+    {
+      return Environment.GetFolderPath (IntPtr.Size == 8?
+        Environment.SpecialFolder.ProgramFilesX86 : Environment.SpecialFolder.ProgramFiles);
+    }
 
-		static Translation ()
-		{
-			if (Platform.IsWindows) {
-				FilePath toolsBin = Path.Combine (GetProgramFilesX86 (), "GnuWin32", "bin");
-				if (File.Exists (toolsBin.Combine ("msgfmt.exe"))) {
-					overrideToolsLocation = toolsBin;
-				}
-			}
-		}
-		
-		public static string GetTool (string name)
-		{
-			if (Platform.IsWindows)
-				name = name + ".exe";
-			if (overrideToolsLocation.IsNull)
-				return name;
-			return overrideToolsLocation.Combine (name);
-		}
-	}
+    static Translation ()
+    {
+      if (Platform.IsWindows) {
+        FilePath toolsBin = Path.Combine (GetProgramFilesX86 (), "GnuWin32", "bin");
+        if (File.Exists (toolsBin.Combine ("msgfmt.exe"))) {
+          overrideToolsLocation = toolsBin;
+        }
+      }
+    }
+    
+    public static string GetTool (string name)
+    {
+      if (Platform.IsWindows)
+        name = name + ".exe";
+      if (overrideToolsLocation.IsNull)
+        return name;
+      return overrideToolsLocation.Combine (name);
+    }
+  }
 }

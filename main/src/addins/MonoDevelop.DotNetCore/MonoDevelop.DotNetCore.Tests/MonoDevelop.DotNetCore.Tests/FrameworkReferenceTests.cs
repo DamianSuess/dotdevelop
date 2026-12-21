@@ -35,35 +35,35 @@ using UnitTests;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	[TestFixture]
-	class FrameworkReferenceTests : DotNetCoreTestBase
-	{
-		static bool IsDotNetCoreSdk30OrLaterInstalled ()
-		{
-			return DotNetCoreSdk.Versions.Any (version => version.Major >= 3);
-		}
+  [TestFixture]
+  class FrameworkReferenceTests : DotNetCoreTestBase
+  {
+    static bool IsDotNetCoreSdk30OrLaterInstalled ()
+    {
+      return DotNetCoreSdk.Versions.Any (version => version.Major >= 3);
+    }
 
-		[Test]
-		public async Task UnknownNuGetPackageReferenceId_DesignTimeBuilds ()
-		{
-			if (!IsDotNetCoreSdk30OrLaterInstalled ()) {
-				Assert.Ignore (".NET Core 3 SDK is not installed.");
-			}
+    [Test]
+    public async Task UnknownNuGetPackageReferenceId_DesignTimeBuilds ()
+    {
+      if (!IsDotNetCoreSdk30OrLaterInstalled ()) {
+        Assert.Ignore (".NET Core 3 SDK is not installed.");
+      }
 
-			FilePath solutionFileName = Util.GetSampleProject ("UnknownPackageReference", "NetStandard21.sln");
-			CreateNuGetConfigFile (solutionFileName.ParentDirectory);
+      FilePath solutionFileName = Util.GetSampleProject ("UnknownPackageReference", "NetStandard21.sln");
+      CreateNuGetConfigFile (solutionFileName.ParentDirectory);
 
-			// Run restore but do not check result since this will fail.
-			var process = Process.Start ("msbuild", $"/t:Restore /p:RestoreDisableParallel=true \"{solutionFileName}\"");
-			Assert.IsTrue (process.WaitForExit (120000), "Timeout restoring NuGet packages.");
+      // Run restore but do not check result since this will fail.
+      var process = Process.Start ("msbuild", $"/t:Restore /p:RestoreDisableParallel=true \"{solutionFileName}\"");
+      Assert.IsTrue (process.WaitForExit (120000), "Timeout restoring NuGet packages.");
 
-			using (var sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
-				var project = sol.GetAllProjects ().Single () as DotNetProject;
-				var references = (await project.GetFrameworkReferences (ConfigurationSelector.Default, CancellationToken.None)).ToArray ();
+      using (var sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
+        var project = sol.GetAllProjects ().Single () as DotNetProject;
+        var references = (await project.GetFrameworkReferences (ConfigurationSelector.Default, CancellationToken.None)).ToArray ();
 
-				Assert.IsTrue (references.Any ());
-				Assert.IsTrue (references.Any (r => r.Include == "NETStandard.Library"));
-			}
-		}
-	}
+        Assert.IsTrue (references.Any ());
+        Assert.IsTrue (references.Any (r => r.Include == "NETStandard.Library"));
+      }
+    }
+  }
 }

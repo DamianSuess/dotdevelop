@@ -35,12 +35,12 @@ using NUnit.TestUtilities;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// Summary description for TestExecutionContextTests.
-	/// </summary>
-	[TestFixture][Property("Question", "Why?")]
-	public class TestExecutionContextTests
-	{
+  /// <summary>
+  /// Summary description for TestExecutionContextTests.
+  /// </summary>
+  [TestFixture][Property("Question", "Why?")]
+  public class TestExecutionContextTests
+  {
         TestExecutionContext fixtureContext;
         TestExecutionContext setupContext;
 
@@ -74,13 +74,13 @@ namespace NUnit.Framework.Internal
             Assert.That(fixtureContext.CurrentTest.Properties.Get("Question"), Is.EqualTo("Why?"));
         }
 
-		/// <summary>
-		/// Since we are testing the mechanism that saves and
-		/// restores contexts, we save manually here
-		/// </summary>
-		[SetUp]
-		public void Initialize()
-		{
+    /// <summary>
+    /// Since we are testing the mechanism that saves and
+    /// restores contexts, we save manually here
+    /// </summary>
+    [SetUp]
+    public void Initialize()
+    {
             setupContext = new TestExecutionContext(TestExecutionContext.CurrentContext);
 #if !NETCF
             currentCulture = CultureInfo.CurrentCulture;
@@ -88,21 +88,21 @@ namespace NUnit.Framework.Internal
 #endif
 
 #if !NETCF && !SILVERLIGHT
-			currentDirectory = Environment.CurrentDirectory;
+      currentDirectory = Environment.CurrentDirectory;
             currentPrincipal = Thread.CurrentPrincipal;
 #endif
         }
 
-		[TearDown]
-		public void Cleanup()
-		{
+    [TearDown]
+    public void Cleanup()
+    {
 #if !NETCF
-			Thread.CurrentThread.CurrentCulture = currentCulture;
+      Thread.CurrentThread.CurrentCulture = currentCulture;
             Thread.CurrentThread.CurrentUICulture = currentUICulture;
 #endif
 
 #if !NETCF && !SILVERLIGHT
-			Environment.CurrentDirectory = currentDirectory;
+      Environment.CurrentDirectory = currentDirectory;
             Thread.CurrentPrincipal = currentPrincipal;
 #endif
 

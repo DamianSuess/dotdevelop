@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt
 {
-	public class HScrollbar: Scrollbar
-	{
-		public HScrollbar (): base (Xwt.Backends.Orientation.Horizontal)
-		{
-		}
-	}
+  public class HScrollbar: Scrollbar
+  {
+    public HScrollbar (): base (Xwt.Backends.Orientation.Horizontal)
+    {
+    }
+  }
 }
 

@@ -31,14 +31,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture()]
-	public class CodeCompletionOperatorTests : TestBase
-	{
+  [TestFixture()]
+  public class CodeCompletionOperatorTests : TestBase
+  {
 
-		[Test()]
-		public void TestAddOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestAddOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator+(A left, A right)
@@ -63,14 +63,14 @@ class TestClass
 		$(a + b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
 
-		[Test()]
-		public void TestSubtractOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestSubtractOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator-(A left, A right)
@@ -95,14 +95,14 @@ class TestClass
 		$(a - b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestMultiplyOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestMultiplyOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator*(A left, A right)
@@ -127,14 +127,14 @@ class TestClass
 		$(a * b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestDivideOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestDivideOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator/(A left, A right)
@@ -159,14 +159,14 @@ class TestClass
 		$(a / b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
 
-		[Test()]
-		public void TestModulusOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestModulusOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator%(A left, A right)
@@ -191,14 +191,14 @@ class TestClass
 		$(a % b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestBitwiseAndOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestBitwiseAndOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator&(A left, A right)
@@ -223,14 +223,14 @@ class TestClass
 		$(a & b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestBitwiseOrOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestBitwiseOrOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator|(A left, A right)
@@ -255,14 +255,14 @@ class TestClass
 		$(a | b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestExclusiveOrOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestExclusiveOrOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator^(A left, A right)
@@ -287,14 +287,14 @@ class TestClass
 		$(a ^ b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestShiftLeftOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestShiftLeftOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator<<(A left, A right)
@@ -319,14 +319,14 @@ class TestClass
 		$(a << b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestShiftRightOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestShiftRightOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator>>(A left, A right)
@@ -351,14 +351,14 @@ class TestClass
 		$(a >> b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestGreaterThanOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestGreaterThanOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator>(A left, A right)
@@ -383,14 +383,14 @@ class TestClass
 		$(a > b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestGreaterThanOrEqualOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestGreaterThanOrEqualOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator>=(A left, A right)
@@ -415,14 +415,14 @@ class TestClass
 		$(a >= b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestEqualityOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestEqualityOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator==(A left, A right)
@@ -447,14 +447,14 @@ class TestClass
 		$(a == b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestInEqualityOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestInEqualityOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator!=(A left, A right)
@@ -479,14 +479,14 @@ class TestClass
 		$(a != b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestLessThanOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestLessThanOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator<(A left, A right)
@@ -511,14 +511,14 @@ class TestClass
 		$(a < b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestLessThanOrEqualOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestLessThanOrEqualOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator<=(A left, A right)
@@ -543,14 +543,14 @@ class TestClass
 		$(a <= b).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestUnaryPlusOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestUnaryPlusOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator+(A left)
@@ -574,14 +574,14 @@ class TestClass
 		$(+a).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestUnaryMinusOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestUnaryMinusOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator-(A left)
@@ -605,14 +605,14 @@ class TestClass
 		$(-a).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestUnaryNotOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestUnaryNotOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator!(A left)
@@ -636,14 +636,14 @@ class TestClass
 		$(!a).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-		
-		[Test()]
-		public void TestUnaryBitwiseNotOperator ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+    
+    [Test()]
+    public void TestUnaryBitwiseNotOperator ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"class A
 {
 	public static B operator~(A left)
@@ -667,8 +667,8 @@ class TestClass
 		$(~a).$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.IsNotNull (provider.Find ("BMethod"));
-		}
-	}
+      Assert.IsNotNull (provider);
+      Assert.IsNotNull (provider.Find ("BMethod"));
+    }
+  }
 }

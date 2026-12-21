@@ -37,20 +37,20 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.UnitTesting
 {
-	class UnitTestSelection : UnitTestGroup
-	{
-		IEnumerable<UnitTest> tests;
+  class UnitTestSelection : UnitTestGroup
+  {
+    IEnumerable<UnitTest> tests;
 
-		public UnitTestSelection (IEnumerable<UnitTest> tests, WorkspaceObject ownerSolutionItem)
-			: base ("Test selection", ownerSolutionItem)
-		{
-			this.tests = tests;
-		}
+    public UnitTestSelection (IEnumerable<UnitTest> tests, WorkspaceObject ownerSolutionItem)
+      : base ("Test selection", ownerSolutionItem)
+    {
+      this.tests = tests;
+    }
 
-		protected override void OnCreateTests ()
-		{
-			foreach (var test in tests)
-				Tests.Add (test);
-		}
-	}
+    protected override void OnCreateTests ()
+    {
+      foreach (var test in tests)
+        Tests.Add (test);
+    }
+  }
 }

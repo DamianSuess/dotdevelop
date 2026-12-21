@@ -28,9 +28,9 @@ using MonoDevelop.Ide.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public interface IVersionControlProjectTemplateHandler
-	{
-		void Run (NewProjectConfiguration config);
-	}
+  public interface IVersionControlProjectTemplateHandler
+  {
+    void Run (NewProjectConfiguration config);
+  }
 }
 

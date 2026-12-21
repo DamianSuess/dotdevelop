@@ -35,70 +35,70 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests
 {
-	[TestFixture]
-	public class SourceLocationTests
-	{
-		static void TestCheckFileHash (string algorithm, string text, string mode)
-		{
-			var buffer = Encoding.ASCII.GetBytes (text);
+  [TestFixture]
+  public class SourceLocationTests
+  {
+    static void TestCheckFileHash (string algorithm, string text, string mode)
+    {
+      var buffer = Encoding.ASCII.GetBytes (text);
 
-			using (var hash = HashAlgorithm.Create (algorithm)) {
-				var checksum = hash.ComputeHash (buffer);
-				string tmp;
+      using (var hash = HashAlgorithm.Create (algorithm)) {
+        var checksum = hash.ComputeHash (buffer);
+        string tmp;
 
-				tmp = Path.GetTempFileName ();
+        tmp = Path.GetTempFileName ();
 
-				try {
-					File.WriteAllBytes (tmp, buffer);
+        try {
+          File.WriteAllBytes (tmp, buffer);
 
-					Assert.IsTrue (SourceLocation.CheckFileHash (tmp, checksum), "CheckFileHash {0} ({1})", algorithm, mode);
+          Assert.IsTrue (SourceLocation.CheckFileHash (tmp, checksum), "CheckFileHash {0} ({1})", algorithm, mode);
 
-					if (checksum.Length > 16) {
-						var roslyn = new byte [16];
+          if (checksum.Length > 16) {
+            var roslyn = new byte [16];
 
-						roslyn [0] = (byte)checksum.Length;
-						for (int i = 1; i < 16; i++)
-							roslyn [i] = checksum [i - 1];
+            roslyn [0] = (byte)checksum.Length;
+            for (int i = 1; i < 16; i++)
+              roslyn [i] = checksum [i - 1];
 
-						Assert.IsTrue (SourceLocation.CheckFileHash (tmp, checksum), "CheckFileHash Roslyn {0} ({1})", algorithm, mode);
-					}
-				} finally {
-					File.Delete (tmp);
-				}
-			}
-		}
+            Assert.IsTrue (SourceLocation.CheckFileHash (tmp, checksum), "CheckFileHash Roslyn {0} ({1})", algorithm, mode);
+          }
+        } finally {
+          File.Delete (tmp);
+        }
+      }
+    }
 
-		static void TestCheckFileHash (string algorithm)
-		{
-			string text = "This is line 1.\nThis is line 2.\r\nThis is line 3.\r\nThis is line 4.\nThis is line 5.\n";
+    static void TestCheckFileHash (string algorithm)
+    {
+      string text = "This is line 1.\nThis is line 2.\r\nThis is line 3.\r\nThis is line 4.\nThis is line 5.\n";
 
-			TestCheckFileHash (algorithm, text, "MIXED");
+      TestCheckFileHash (algorithm, text, "MIXED");
 
-			text = text.Replace ("\r\n", "\n");
+      text = text.Replace ("\r\n", "\n");
 
-			TestCheckFileHash (algorithm, text, "UNIX");
+      TestCheckFileHash (algorithm, text, "UNIX");
 
-			text = text.Replace ("\n", "\r\n");
+      text = text.Replace ("\n", "\r\n");
 
-			TestCheckFileHash (algorithm, text, "DOS");
-		}
+      TestCheckFileHash (algorithm, text, "DOS");
+    }
 
-		[Test]
-		public void TestCheckFileHashSha1 ()
-		{
-			TestCheckFileHash ("SHA1");
-		}
+    [Test]
+    public void TestCheckFileHashSha1 ()
+    {
+      TestCheckFileHash ("SHA1");
+    }
 
-		[Test]
-		public void TestCheckFileHashSha256 ()
-		{
-			TestCheckFileHash ("SHA256");
-		}
+    [Test]
+    public void TestCheckFileHashSha256 ()
+    {
+      TestCheckFileHash ("SHA256");
+    }
 
-		[Test]
-		public void TestCheckFileHashMd5 ()
-		{
-			TestCheckFileHash ("MD5");
-		}
-	}
+    [Test]
+    public void TestCheckFileHashMd5 ()
+    {
+      TestCheckFileHash ("MD5");
+    }
+  }
 }

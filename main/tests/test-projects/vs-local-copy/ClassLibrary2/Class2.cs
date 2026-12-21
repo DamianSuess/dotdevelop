@@ -4,11 +4,11 @@ using System.Text;
 
 namespace ClassLibrary2
 {
-	public class Class2
-	{
-		public static void Foo ()
-		{
-			Console.WriteLine ("foo");
-		}
-	}
+  public class Class2
+  {
+    public static void Foo ()
+    {
+      Console.WriteLine ("foo");
+    }
+  }
 }

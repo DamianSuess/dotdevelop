@@ -2,7 +2,7 @@
 // RazorUtils.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,25 +29,25 @@ using System.Web.Razor.Parser.SyntaxTree;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public static class RazorUtils
-	{
-		public static  string GetShortName (Block block)
-		{
-			string name = "Razor code...";
-			if (block.Children.Count () > 1) {
-				var node = block.Children.ElementAt (1) as Span;
-				if (node != null) {
-					string sym = node.Symbols.ElementAt (0).Content;
-					name = "@" + sym + "";
-					if (sym == "{")
-						name += "}";
-					else if (sym == "(")
-						name += ")";
-					else if (sym == "*")
-						name = "@* comment";
-				}
-			}
-			return name;
-		}
-	}
+  public static class RazorUtils
+  {
+    public static  string GetShortName (Block block)
+    {
+      string name = "Razor code...";
+      if (block.Children.Count () > 1) {
+        var node = block.Children.ElementAt (1) as Span;
+        if (node != null) {
+          string sym = node.Symbols.ElementAt (0).Content;
+          name = "@" + sym + "";
+          if (sym == "{")
+            name += "}";
+          else if (sym == "(")
+            name += ")";
+          else if (sym == "*")
+            name = "@* comment";
+        }
+      }
+      return name;
+    }
+  }
 }

@@ -43,170 +43,170 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.GtkCore.GuiBuilder
 {
-	public class CombinedDesignView : FileDocumentController
-	{
-		DocumentController content;
-		DocumentViewContainer container;
-		Dictionary<Gtk.Widget, DocumentViewContent> pages = new Dictionary<Widget, DocumentViewContent> ();
-		FileDescriptor fileDescriptor;
+  public class CombinedDesignView : FileDocumentController
+  {
+    DocumentController content;
+    DocumentViewContainer container;
+    Dictionary<Gtk.Widget, DocumentViewContent> pages = new Dictionary<Widget, DocumentViewContent> ();
+    FileDescriptor fileDescriptor;
 
-		public CombinedDesignView ()
-		{
-			IdeApp.Workbench.ActiveDocumentChanged += OnActiveDocumentChanged;
-		}
+    public CombinedDesignView ()
+    {
+      IdeApp.Workbench.ActiveDocumentChanged += OnActiveDocumentChanged;
+    }
 
-		protected override async Task OnInitialize (ModelDescriptor modelDescriptor, Properties status)
-		{
-			await base.OnInitialize (modelDescriptor, status);
-			fileDescriptor = (FileDescriptor)modelDescriptor;
-		}
+    protected override async Task OnInitialize (ModelDescriptor modelDescriptor, Properties status)
+    {
+      await base.OnInitialize (modelDescriptor, status);
+      fileDescriptor = (FileDescriptor)modelDescriptor;
+    }
 
-		protected override async Task<DocumentView> OnInitializeView ()
-		{
-			container = new DocumentViewContainer ();
-			container.SupportedModes = DocumentViewContainerMode.Tabs | DocumentViewContainerMode.VerticalSplit;
-			container.ActiveViewChanged += Container_ActiveViewChanged;
+    protected override async Task<DocumentView> OnInitializeView ()
+    {
+      container = new DocumentViewContainer ();
+      container.SupportedModes = DocumentViewContainerMode.Tabs | DocumentViewContainerMode.VerticalSplit;
+      container.ActiveViewChanged += Container_ActiveViewChanged;
 
-			content = await IdeServices.DocumentControllerService.CreateTextEditorController (fileDescriptor);
-			await content.Initialize (fileDescriptor);
-			content.HasUnsavedChangesChanged += OnTextDirtyChanged;
-			var sourceView = await content.GetDocumentView ();
-			sourceView.Title = GettextCatalog.GetString ("Source");
-			container.Views.Add (sourceView);
+      content = await IdeServices.DocumentControllerService.CreateTextEditorController (fileDescriptor);
+      await content.Initialize (fileDescriptor);
+      content.HasUnsavedChangesChanged += OnTextDirtyChanged;
+      var sourceView = await content.GetDocumentView ();
+      sourceView.Title = GettextCatalog.GetString ("Source");
+      container.Views.Add (sourceView);
 
-			return container;
-		}
+      return container;
+    }
 
-		public virtual Stetic.Designer Designer {
-			get { return null; }
-		}
-		
-		protected void AddButton (string label, Gtk.Widget page)
-		{
-			var sourceView = new DocumentViewContent (() => page) {
-				Title = label
-			};
-			container.Views.Add (sourceView);
-			pages [page] = sourceView;
-		}
-		
-		public bool HasPage (Gtk.Widget page)
-		{
-			return pages.ContainsKey (page);
-		}
-		
-		public void RemoveButton (Gtk.Widget page)
-		{
-/*			int i = notebook.PageNum (page);
-			if (i != -1)
-				RemoveButton (i);*/
-		}
-		
-		public void RemoveButton (int npage)
-		{
-/*			if (npage >= toolbar.Children.Length)
-				return;
-			notebook.RemovePage (npage);
-			Gtk.Widget cw = toolbar.Children [npage];
-			toolbar.Remove (cw);
-			cw.Destroy ();
-			ShowPage (0);*/
-		}
+    public virtual Stetic.Designer Designer {
+      get { return null; }
+    }
+    
+    protected void AddButton (string label, Gtk.Widget page)
+    {
+      var sourceView = new DocumentViewContent (() => page) {
+        Title = label
+      };
+      container.Views.Add (sourceView);
+      pages [page] = sourceView;
+    }
+    
+    public bool HasPage (Gtk.Widget page)
+    {
+      return pages.ContainsKey (page);
+    }
+    
+    public void RemoveButton (Gtk.Widget page)
+    {
+/*      int i = notebook.PageNum (page);
+      if (i != -1)
+        RemoveButton (i);*/
+    }
+    
+    public void RemoveButton (int npage)
+    {
+/*      if (npage >= toolbar.Children.Length)
+        return;
+      notebook.RemovePage (npage);
+      Gtk.Widget cw = toolbar.Children [npage];
+      toolbar.Remove (cw);
+      cw.Destroy ();
+      ShowPage (0);*/
+    }
 
-		protected override void OnOwnerChanged ()
-		{
-			base.OnOwnerChanged ();
-			if (content != null)
-				content.Owner = Owner;
-		}
+    protected override void OnOwnerChanged ()
+    {
+      base.OnOwnerChanged ();
+      if (content != null)
+        content.Owner = Owner;
+    }
 
-		internal protected override ProjectReloadCapability OnGetProjectReloadCapability ()
-		{
-			return content.ProjectReloadCapability;
-		}
+    internal protected override ProjectReloadCapability OnGetProjectReloadCapability ()
+    {
+      return content.ProjectReloadCapability;
+    }
 
-		void Container_ActiveViewChanged (object sender, EventArgs e)
-		{
-			if (container.ActiveView != null)
-				OnPageShown (container.Views.IndexOf (container.ActiveView));
-		}
+    void Container_ActiveViewChanged (object sender, EventArgs e)
+    {
+      if (container.ActiveView != null)
+        OnPageShown (container.Views.IndexOf (container.ActiveView));
+    }
 
-		public void ShowPage (int npage)
-		{
-			if (container != null)
-				container.ActiveView = container.Views [npage];
-		}
-		
-		protected virtual void OnPageShown (int npage)
-		{
-		}
-		
-		protected override void OnDispose ()
-		{
-			if (content == null)
-				return;
+    public void ShowPage (int npage)
+    {
+      if (container != null)
+        container.ActiveView = container.Views [npage];
+    }
+    
+    protected virtual void OnPageShown (int npage)
+    {
+    }
+    
+    protected override void OnDispose ()
+    {
+      if (content == null)
+        return;
 
-			content.HasUnsavedChangesChanged -= OnTextDirtyChanged;
-			IdeApp.Workbench.ActiveDocumentChanged -= OnActiveDocumentChanged;
+      content.HasUnsavedChangesChanged -= OnTextDirtyChanged;
+      IdeApp.Workbench.ActiveDocumentChanged -= OnActiveDocumentChanged;
 
-			content = null;
+      content = null;
 
-			base.OnDispose ();
-		}
-		
-		protected override Task OnSave ()
-		{
-			return content.Save ();
-		}
+      base.OnDispose ();
+    }
+    
+    protected override Task OnSave ()
+    {
+      return content.Save ();
+    }
 
-		public virtual void AddCurrentWidgetToClass ()
-		{
-		}
-		
-		public virtual void JumpToSignalHandler (Stetic.Signal signal)
-		{
-		}
-		
-		void OnTextDirtyChanged (object s, EventArgs args)
-		{
-			OnCombinedDirtyChanged ();
-		}
+    public virtual void AddCurrentWidgetToClass ()
+    {
+    }
+    
+    public virtual void JumpToSignalHandler (Stetic.Signal signal)
+    {
+    }
+    
+    void OnTextDirtyChanged (object s, EventArgs args)
+    {
+      OnCombinedDirtyChanged ();
+    }
 
-		protected virtual bool IsDirtyCombined { get => content.HasUnsavedChanges; set => content.HasUnsavedChanges = value; }
+    protected virtual bool IsDirtyCombined { get => content.HasUnsavedChanges; set => content.HasUnsavedChanges = value; }
 
-		protected void OnCombinedDirtyChanged ()
-		{
-			HasUnsavedChanges = IsDirtyCombined;
-		}
+    protected void OnCombinedDirtyChanged ()
+    {
+      HasUnsavedChanges = IsDirtyCombined;
+    }
 
-		void OnActiveDocumentChanged (object s, EventArgs args)
-		{
-			if (IdeApp.Workbench.ActiveDocument != null && IdeApp.Workbench.ActiveDocument.GetContent<CombinedDesignView>() == this)
-				OnDocumentActivated ();
-		}
-		
-		protected virtual void OnDocumentActivated ()
-		{
-		}
-		
-		public void JumpTo (int line, int column)
-		{
-			var ip = (TextEditor) content.GetContent (typeof(TextEditor));
-			if (ip != null) {
-				ShowPage (0);
-				ip.SetCaretLocation (line, column);
-			}
-		}
+    void OnActiveDocumentChanged (object s, EventArgs args)
+    {
+      if (IdeApp.Workbench.ActiveDocument != null && IdeApp.Workbench.ActiveDocument.GetContent<CombinedDesignView>() == this)
+        OnDocumentActivated ();
+    }
+    
+    protected virtual void OnDocumentActivated ()
+    {
+    }
+    
+    public void JumpTo (int line, int column)
+    {
+      var ip = (TextEditor) content.GetContent (typeof(TextEditor));
+      if (ip != null) {
+        ShowPage (0);
+        ip.SetCaretLocation (line, column);
+      }
+    }
 
-		protected bool IsActiveView (Widget widget)
-		{
-			if (widget == null)
-				return false;
+    protected bool IsActiveView (Widget widget)
+    {
+      if (widget == null)
+        return false;
 
-			if (pages.TryGetValue (widget, out DocumentViewContent view))
-				return container.ActiveView == view;
-			return false;
-		}
-	}
+      if (pages.TryGetValue (widget, out DocumentViewContent view))
+        return container.ActiveView == view;
+      return false;
+    }
+  }
 }
 

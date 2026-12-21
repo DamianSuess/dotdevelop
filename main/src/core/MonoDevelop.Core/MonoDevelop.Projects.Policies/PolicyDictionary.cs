@@ -29,80 +29,80 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects.Policies
 {
-	internal struct PolicyKey : IEquatable<PolicyKey>
-	{
-		public Type PolicyType { get; private set; }
-		public string Scope { get; private set; }
-		
-		public PolicyKey (Type policyType, string scope): this ()
-		{
-			this.PolicyType = policyType;
-			this.Scope = scope;
-		}
-		
-		public override bool Equals (object obj)
-		{
-			return obj is PolicyKey && Equals ((PolicyKey)obj);
-		}
-		
-		public bool Equals (PolicyKey other)
-		{
-			return other.PolicyType.AssemblyQualifiedName == PolicyType.AssemblyQualifiedName && other.Scope == Scope;
-		}
-		
-		public override int GetHashCode ()
-		{
-			int code = PolicyType.AssemblyQualifiedName.GetHashCode ();
-			unchecked {
-				if (Scope != null)
-					code += Scope.GetHashCode ();
-			}
-			return code;
-		}
-		
-		public override string ToString ()
-		{
-			if (Scope != null)
-				return string.Format("[Policy: Type={0}, scope={1}]", PolicyType, Scope);
-			else
-				return string.Format("[Policy: Type={0}]", PolicyType);
-		}
-	}
-	
-	internal class PolicyDictionary : Dictionary<PolicyKey, object>
-	{
-		public PolicyDictionary ()
-		{
-		}
-		
-		public object this [Type policyType] {
-			get { return this [new PolicyKey (policyType, null)]; }
-			set { this [new PolicyKey (policyType, null)] = value; }
-		}
-		
-		public object this [Type policyType, string scope] {
-			get { return this [new PolicyKey (policyType, scope)]; }
-			set { this [new PolicyKey (policyType, scope)] = value; }
-		}
-		
-		public bool TryGetValue (Type policyTypeKey, string scopeKey, out object value)
-		{
-			return TryGetValue (new PolicyKey (policyTypeKey, scopeKey), out value);
-		}
-		
-		public bool TryGetValue (Type policyTypeKey, out object value)
-		{
-			return TryGetValue (new PolicyKey (policyTypeKey, null), out value);
-		}
-		
-		public void Add (ScopedPolicy scopedPolicy)
-		{
-			this[new PolicyKey (scopedPolicy.PolicyType, scopedPolicy.Scope)] = scopedPolicy.Policy;
-		}
-		
-		public bool ContainsKey (Type policyType, string scope)
-		{
-			return ContainsKey (new PolicyKey (policyType, scope));
-		}
-	}
+  internal struct PolicyKey : IEquatable<PolicyKey>
+  {
+    public Type PolicyType { get; private set; }
+    public string Scope { get; private set; }
+    
+    public PolicyKey (Type policyType, string scope): this ()
+    {
+      this.PolicyType = policyType;
+      this.Scope = scope;
+    }
+    
+    public override bool Equals (object obj)
+    {
+      return obj is PolicyKey && Equals ((PolicyKey)obj);
+    }
+    
+    public bool Equals (PolicyKey other)
+    {
+      return other.PolicyType.AssemblyQualifiedName == PolicyType.AssemblyQualifiedName && other.Scope == Scope;
+    }
+    
+    public override int GetHashCode ()
+    {
+      int code = PolicyType.AssemblyQualifiedName.GetHashCode ();
+      unchecked {
+        if (Scope != null)
+          code += Scope.GetHashCode ();
+      }
+      return code;
+    }
+    
+    public override string ToString ()
+    {
+      if (Scope != null)
+        return string.Format("[Policy: Type={0}, scope={1}]", PolicyType, Scope);
+      else
+        return string.Format("[Policy: Type={0}]", PolicyType);
+    }
+  }
+  
+  internal class PolicyDictionary : Dictionary<PolicyKey, object>
+  {
+    public PolicyDictionary ()
+    {
+    }
+    
+    public object this [Type policyType] {
+      get { return this [new PolicyKey (policyType, null)]; }
+      set { this [new PolicyKey (policyType, null)] = value; }
+    }
+    
+    public object this [Type policyType, string scope] {
+      get { return this [new PolicyKey (policyType, scope)]; }
+      set { this [new PolicyKey (policyType, scope)] = value; }
+    }
+    
+    public bool TryGetValue (Type policyTypeKey, string scopeKey, out object value)
+    {
+      return TryGetValue (new PolicyKey (policyTypeKey, scopeKey), out value);
+    }
+    
+    public bool TryGetValue (Type policyTypeKey, out object value)
+    {
+      return TryGetValue (new PolicyKey (policyTypeKey, null), out value);
+    }
+    
+    public void Add (ScopedPolicy scopedPolicy)
+    {
+      this[new PolicyKey (scopedPolicy.PolicyType, scopedPolicy.Scope)] = scopedPolicy.Policy;
+    }
+    
+    public bool ContainsKey (Type policyType, string scope)
+    {
+      return ContainsKey (new PolicyKey (policyType, scope));
+    }
+  }
 }

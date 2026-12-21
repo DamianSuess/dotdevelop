@@ -29,17 +29,17 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class UnitTestingRunConfiguration: SolutionItemRunConfiguration
-	{
-		public UnitTestingRunConfiguration (): base (GettextCatalog.GetString ("Unit Tests"))
-		{
-		}
+  public class UnitTestingRunConfiguration: SolutionItemRunConfiguration
+  {
+    public UnitTestingRunConfiguration (): base (GettextCatalog.GetString ("Unit Tests"))
+    {
+    }
 
-		public override string Summary {
-			get {
-				return GettextCatalog.GetString ("Runs the unit tests of the project");
-			}
-		}
-	}
+    public override string Summary {
+      get {
+        return GettextCatalog.GetString ("Runs the unit tests of the project");
+      }
+    }
+  }
 }
 

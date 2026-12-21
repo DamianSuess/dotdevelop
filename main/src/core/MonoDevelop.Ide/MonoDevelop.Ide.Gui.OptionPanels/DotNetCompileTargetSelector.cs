@@ -30,24 +30,24 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	public class DotNetCompileTargetSelector : ComboBox
-	{
-		public DotNetCompileTargetSelector ()
-		{
-			var store = new ListStore (typeof (string));
-			store.AppendValues (GettextCatalog.GetString ("Executable"));
-			store.AppendValues (GettextCatalog.GetString ("Library"));
-			store.AppendValues (GettextCatalog.GetString ("Executable with GUI"));
-			store.AppendValues (GettextCatalog.GetString ("Module"));
-			this.Model = store;
-			var cr = new CellRendererText ();
-			this.PackStart (cr, true);
-			this.AddAttribute (cr, "text", 0);
-		}
+  public class DotNetCompileTargetSelector : ComboBox
+  {
+    public DotNetCompileTargetSelector ()
+    {
+      var store = new ListStore (typeof (string));
+      store.AppendValues (GettextCatalog.GetString ("Executable"));
+      store.AppendValues (GettextCatalog.GetString ("Library"));
+      store.AppendValues (GettextCatalog.GetString ("Executable with GUI"));
+      store.AppendValues (GettextCatalog.GetString ("Module"));
+      this.Model = store;
+      var cr = new CellRendererText ();
+      this.PackStart (cr, true);
+      this.AddAttribute (cr, "text", 0);
+    }
 
-		public CompileTarget CompileTarget {
-			get { return (CompileTarget)this.Active; }
-			set { this.Active = (int)value; }
-		}
-	}
+    public CompileTarget CompileTarget {
+      get { return (CompileTarget)this.Active; }
+      set { this.Active = (int)value; }
+    }
+  }
 }

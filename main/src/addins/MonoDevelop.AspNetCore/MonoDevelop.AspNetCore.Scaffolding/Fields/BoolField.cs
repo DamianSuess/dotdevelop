@@ -26,22 +26,22 @@
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class BoolField : ScaffolderField
-	{
-		public BoolField (
-			string commandLineName,
-			string displayName,
-			bool isChecked = false,
-			bool enabled = true,
-			bool isInverted = false) : base (commandLineName, displayName)
-		{
-			Selected = isChecked;
-			Enabled = enabled;
-			IsInverted = isInverted;
-		}
+  class BoolField : ScaffolderField
+  {
+    public BoolField (
+      string commandLineName,
+      string displayName,
+      bool isChecked = false,
+      bool enabled = true,
+      bool isInverted = false) : base (commandLineName, displayName)
+    {
+      Selected = isChecked;
+      Enabled = enabled;
+      IsInverted = isInverted;
+    }
 
-		public bool Selected { get; set; }
-		public bool Enabled { get; set; }
-		public bool IsInverted { get; }
-	}
+    public bool Selected { get; set; }
+    public bool Enabled { get; set; }
+    public bool IsInverted { get; }
+  }
 }

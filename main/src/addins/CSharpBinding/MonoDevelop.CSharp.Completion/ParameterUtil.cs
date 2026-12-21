@@ -35,89 +35,89 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace ICSharpCode.NRefactory6.CSharp
 {
-	class ParameterIndexResult
-	{
-		public readonly static ParameterIndexResult Invalid = new ParameterIndexResult (null, -1);
-		public readonly static ParameterIndexResult First   = new ParameterIndexResult (null, 0);
-		
-		public readonly string[] UsedNamespaceParameters;
-		public readonly int      ParameterIndex;
-		
-		
-		internal ParameterIndexResult(string[] usedNamespaceParameters, int parameterIndex)
-		{
-			UsedNamespaceParameters = usedNamespaceParameters;
-			ParameterIndex = parameterIndex;
-		}
-	}
-		
-	static class ParameterUtil
-	{
-		public static async Task<ParameterIndexResult> GetCurrentParameterIndex (Document document, int startOffset, int caretOffset, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			List<string> usedNamedParameters = null;
-			if (startOffset < 0)
-				return ParameterIndexResult.Invalid;
+  class ParameterIndexResult
+  {
+    public readonly static ParameterIndexResult Invalid = new ParameterIndexResult (null, -1);
+    public readonly static ParameterIndexResult First   = new ParameterIndexResult (null, 0);
+    
+    public readonly string[] UsedNamespaceParameters;
+    public readonly int      ParameterIndex;
+    
+    
+    internal ParameterIndexResult(string[] usedNamespaceParameters, int parameterIndex)
+    {
+      UsedNamespaceParameters = usedNamespaceParameters;
+      ParameterIndex = parameterIndex;
+    }
+  }
+    
+  static class ParameterUtil
+  {
+    public static async Task<ParameterIndexResult> GetCurrentParameterIndex (Document document, int startOffset, int caretOffset, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      List<string> usedNamedParameters = null;
+      if (startOffset < 0)
+        return ParameterIndexResult.Invalid;
 
-			var tree = await document.GetSyntaxTreeAsync (cancellationToken).ConfigureAwait (false);
-			var root = await tree.GetRootAsync (cancellationToken).ConfigureAwait (false);
-			if (startOffset >= root.FullSpan.Length)
-				return ParameterIndexResult.Invalid;
-			var token = root.FindToken (startOffset);
-			if (token.Parent == null)
-				return ParameterIndexResult.Invalid;
+      var tree = await document.GetSyntaxTreeAsync (cancellationToken).ConfigureAwait (false);
+      var root = await tree.GetRootAsync (cancellationToken).ConfigureAwait (false);
+      if (startOffset >= root.FullSpan.Length)
+        return ParameterIndexResult.Invalid;
+      var token = root.FindToken (startOffset);
+      if (token.Parent == null)
+        return ParameterIndexResult.Invalid;
 
-			SyntaxNode argList = null;
+      SyntaxNode argList = null;
 
-			var invocation = token.Parent.AncestorsAndSelf ().FirstOrDefault (n =>
-				n is InvocationExpressionSyntax ||
-			                 n is ObjectCreationExpressionSyntax ||
-			                 n is ElementAccessExpressionSyntax ||
-			                 n is ConstructorInitializerSyntax ||
-			                 n is AttributeSyntax);
-			if (invocation is InvocationExpressionSyntax) {
-				argList = ((InvocationExpressionSyntax)invocation).ArgumentList;
-			} else if (invocation is ObjectCreationExpressionSyntax) {
-				argList = ((ObjectCreationExpressionSyntax)invocation).ArgumentList;
-			} else if (invocation is ElementAccessExpressionSyntax) {
-				argList = ((ElementAccessExpressionSyntax)invocation).ArgumentList;
-			} else if (invocation is ConstructorInitializerSyntax) {
-				argList = ((ConstructorInitializerSyntax)invocation).ArgumentList;
-			} else if (invocation is AttributeSyntax) {
-				argList = ((AttributeSyntax)invocation).ArgumentList;
-			}
-			if (argList == null)
-				return ParameterIndexResult.Invalid;
-			int i = 0;
-			int j = 0;
-			if (caretOffset <= argList.SpanStart || caretOffset >= argList.Span.End) {
-				return ParameterIndexResult.Invalid;
-			}
-			
-			foreach (var child in argList.ChildNodesAndTokens ()) {
-				if (child.Span.End > caretOffset) {
-					if (i == 0 && j <= 1)
-						return ParameterIndexResult.First;
-					return new ParameterIndexResult (usedNamedParameters != null ? usedNamedParameters.ToArray () : null, i + 1);
-				}
+      var invocation = token.Parent.AncestorsAndSelf ().FirstOrDefault (n =>
+        n is InvocationExpressionSyntax ||
+                       n is ObjectCreationExpressionSyntax ||
+                       n is ElementAccessExpressionSyntax ||
+                       n is ConstructorInitializerSyntax ||
+                       n is AttributeSyntax);
+      if (invocation is InvocationExpressionSyntax) {
+        argList = ((InvocationExpressionSyntax)invocation).ArgumentList;
+      } else if (invocation is ObjectCreationExpressionSyntax) {
+        argList = ((ObjectCreationExpressionSyntax)invocation).ArgumentList;
+      } else if (invocation is ElementAccessExpressionSyntax) {
+        argList = ((ElementAccessExpressionSyntax)invocation).ArgumentList;
+      } else if (invocation is ConstructorInitializerSyntax) {
+        argList = ((ConstructorInitializerSyntax)invocation).ArgumentList;
+      } else if (invocation is AttributeSyntax) {
+        argList = ((AttributeSyntax)invocation).ArgumentList;
+      }
+      if (argList == null)
+        return ParameterIndexResult.Invalid;
+      int i = 0;
+      int j = 0;
+      if (caretOffset <= argList.SpanStart || caretOffset >= argList.Span.End) {
+        return ParameterIndexResult.Invalid;
+      }
+      
+      foreach (var child in argList.ChildNodesAndTokens ()) {
+        if (child.Span.End > caretOffset) {
+          if (i == 0 && j <= 1)
+            return ParameterIndexResult.First;
+          return new ParameterIndexResult (usedNamedParameters != null ? usedNamedParameters.ToArray () : null, i + 1);
+        }
 
-				if (child.IsToken) {
-					if (child.IsKind (Microsoft.CodeAnalysis.CSharp.SyntaxKind.CommaToken))
-						i++;
-				} else {
-					var node = child.AsNode () as ArgumentSyntax;
-					if (node != null && node.NameColon != null) {
-						if (usedNamedParameters == null)
-							usedNamedParameters = new List<string> ();
-						usedNamedParameters.Add (node.NameColon.Name.Identifier.Text);
-					}
-				}
-				j++;
-			}
-			if (j > 0) {
-				return new ParameterIndexResult (usedNamedParameters != null ? usedNamedParameters.ToArray () : null, i + 1);
-			}
-			return ParameterIndexResult.Invalid;
-		}
-	}
+        if (child.IsToken) {
+          if (child.IsKind (Microsoft.CodeAnalysis.CSharp.SyntaxKind.CommaToken))
+            i++;
+        } else {
+          var node = child.AsNode () as ArgumentSyntax;
+          if (node != null && node.NameColon != null) {
+            if (usedNamedParameters == null)
+              usedNamedParameters = new List<string> ();
+            usedNamedParameters.Add (node.NameColon.Name.Identifier.Text);
+          }
+        }
+        j++;
+      }
+      if (j > 0) {
+        return new ParameterIndexResult (usedNamedParameters != null ? usedNamedParameters.ToArray () : null, i + 1);
+      }
+      return ParameterIndexResult.Invalid;
+    }
+  }
 }

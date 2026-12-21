@@ -34,258 +34,258 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	public class CodeCommentTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  public class CodeCommentTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
-		{
-			foreach (var ext in base.GetEditorExtensions ())
-				yield return ext;
-			yield return new DefaultCommandTextEditorExtension ();
-		}
+    protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
+    {
+      foreach (var ext in base.GetEditorExtensions ())
+        yield return ext;
+      yield return new DefaultCommandTextEditorExtension ();
+    }
 
-		internal static void SetupInput (TextEditor editor, string input)
-		{
-			editor.Options = new CustomEditorOptions ();
+    internal static void SetupInput (TextEditor editor, string input)
+    {
+      editor.Options = new CustomEditorOptions ();
 
-			var sb = new StringBuilder ();
-			int cursorPosition = 0, selectionStart = -1, selectionEnd = -1;
+      var sb = new StringBuilder ();
+      int cursorPosition = 0, selectionStart = -1, selectionEnd = -1;
 
-			for (int i = 0; i < input.Length; i++) {
-				var ch = input [i];
-				switch (ch) {
-				case '$':
-					cursorPosition = sb.Length;
-					break;
-				case '<':
-					if (i + 1 < input.Length) {
-						if (input [i + 1] == '-') {
-							selectionStart = sb.Length;
-							i++;
-							break;
-						}
-					}
-					goto default;
-				case '-':
-					if (i + 1 < input.Length) {
-						var next = input [i + 1];
-						if (next == '>') {
-							selectionEnd = sb.Length;
-							i++;
-							break;
-						}
-					}
-					goto default;
-				default:
-					sb.Append (ch);
-					break;
-				}
-			}
-			editor.Text = sb.ToString ();
-			editor.CaretOffset = cursorPosition;
-			if (selectionStart >= 0 && selectionEnd >= 0)
-				editor.SetSelection (selectionStart, selectionEnd);
-		}
+      for (int i = 0; i < input.Length; i++) {
+        var ch = input [i];
+        switch (ch) {
+        case '$':
+          cursorPosition = sb.Length;
+          break;
+        case '<':
+          if (i + 1 < input.Length) {
+            if (input [i + 1] == '-') {
+              selectionStart = sb.Length;
+              i++;
+              break;
+            }
+          }
+          goto default;
+        case '-':
+          if (i + 1 < input.Length) {
+            var next = input [i + 1];
+            if (next == '>') {
+              selectionEnd = sb.Length;
+              i++;
+              break;
+            }
+          }
+          goto default;
+        default:
+          sb.Append (ch);
+          break;
+        }
+      }
+      editor.Text = sb.ToString ();
+      editor.CaretOffset = cursorPosition;
+      if (selectionStart >= 0 && selectionEnd >= 0)
+        editor.SetSelection (selectionStart, selectionEnd);
+    }
 
-		static void AssertEditorState (TextEditor editor, string input)
-		{
-			var sb = new StringBuilder ();
-			int cursorPosition = -1, selectionStart = -1, selectionEnd = -1;
+    static void AssertEditorState (TextEditor editor, string input)
+    {
+      var sb = new StringBuilder ();
+      int cursorPosition = -1, selectionStart = -1, selectionEnd = -1;
 
-			for (int i = 0; i < input.Length; i++) {
-				var ch = input [i];
-				switch (ch) {
-				case '$':
-					cursorPosition = sb.Length;
-					break;
-				case '<':
-					if (i + 1 < input.Length) {
-						if (input [i + 1] == '-') {
-							selectionStart = sb.Length;
-							i++;
-							break;
-						}
-					}
-					goto default;
-				case '-':
-					if (i + 1 < input.Length) {
-						var next = input [i + 1];
-						if (next == '>') {
-							selectionEnd = sb.Length;
-							i++;
-							break;
-						}
-					}
-					goto default;
-				default:
-					sb.Append (ch);
-					break;
-				}
-			}
-			if (cursorPosition >= 0)
-				Assert.AreEqual (cursorPosition, editor.CaretOffset, "Cursor position mismatch.");
-			if (selectionStart >= 0) {
-				Assert.AreEqual (selectionStart, editor.SelectionRange.Offset, "Selection start mismatch.");
-				Assert.AreEqual (selectionEnd, editor.SelectionRange.EndOffset, "Selection end mismatch.");
-			}
-			Assert.AreEqual (sb.ToString (), editor.Text, "Editor text doesn't match.");
-		}
+      for (int i = 0; i < input.Length; i++) {
+        var ch = input [i];
+        switch (ch) {
+        case '$':
+          cursorPosition = sb.Length;
+          break;
+        case '<':
+          if (i + 1 < input.Length) {
+            if (input [i + 1] == '-') {
+              selectionStart = sb.Length;
+              i++;
+              break;
+            }
+          }
+          goto default;
+        case '-':
+          if (i + 1 < input.Length) {
+            var next = input [i + 1];
+            if (next == '>') {
+              selectionEnd = sb.Length;
+              i++;
+              break;
+            }
+          }
+          goto default;
+        default:
+          sb.Append (ch);
+          break;
+        }
+      }
+      if (cursorPosition >= 0)
+        Assert.AreEqual (cursorPosition, editor.CaretOffset, "Cursor position mismatch.");
+      if (selectionStart >= 0) {
+        Assert.AreEqual (selectionStart, editor.SelectionRange.Offset, "Selection start mismatch.");
+        Assert.AreEqual (selectionEnd, editor.SelectionRange.EndOffset, "Selection end mismatch.");
+      }
+      Assert.AreEqual (sb.ToString (), editor.Text, "Editor text doesn't match.");
+    }
 
-		async Task Run (string input, string expected, Action<DefaultCommandTextEditorExtension> cb)
-		{
-			using (var testCase = await SetupTestCase ("")) {
-				var editor = testCase.Document.Editor;
-				SetupInput (editor, input);
-				cb (testCase.GetContent<DefaultCommandTextEditorExtension> ());
-				AssertEditorState (editor, expected);
-			}
-		}
+    async Task Run (string input, string expected, Action<DefaultCommandTextEditorExtension> cb)
+    {
+      using (var testCase = await SetupTestCase ("")) {
+        var editor = testCase.Document.Editor;
+        SetupInput (editor, input);
+        cb (testCase.GetContent<DefaultCommandTextEditorExtension> ());
+        AssertEditorState (editor, expected);
+      }
+    }
 
-		[Test]
-		public async Task TestAddComment()
-		{
-			const string input = @"class Foo
+    [Test]
+    public async Task TestAddComment()
+    {
+      const string input = @"class Foo
 {
 	<-void Bar ()
 	{
 
 	}->
 }";
-			const string expected = @"class Foo
+      const string expected = @"class Foo
 {
 	//<-void Bar ()
 	//{
 
 	//}->
 }";
-			await Run (input, expected, ext => ext.AddCodeComment ());
-		}
+      await Run (input, expected, ext => ext.AddCodeComment ());
+    }
 
-		[Test]
-		public async Task TestRemoveComment()
-		{
-			const string input = @"class Foo
+    [Test]
+    public async Task TestRemoveComment()
+    {
+      const string input = @"class Foo
 {
 	//<-void Bar ()
 	//{
 
 	//}->
 }";
-			const string expected = @"class Foo
+      const string expected = @"class Foo
 {
 	<-void Bar ()
 	{
 
 	}->
 }";
-			await Run (input, expected, ext => ext.RemoveCodeComment ());
-		}
+      await Run (input, expected, ext => ext.RemoveCodeComment ());
+    }
 
-		[Test]
-		public async Task TestToggle_Visible ()
-		{
-			//We need to create full document and not just editor
-			//so extensions are initialized which set custom C#
-			//tagger based syntax highligthing
-			const string input = @"class Foo
+    [Test]
+    public async Task TestToggle_Visible ()
+    {
+      //We need to create full document and not just editor
+      //so extensions are initialized which set custom C#
+      //tagger based syntax highligthing
+      const string input = @"class Foo
 {
 	void Bar ()
 	{
 		//$test
 	}
 }";
-			using (var testCase = await SetupTestCase ("", wrap: true)) {
-				var editor = testCase.Document.Editor;
-				SetupInput (editor, input);
+      using (var testCase = await SetupTestCase ("", wrap: true)) {
+        var editor = testCase.Document.Editor;
+        SetupInput (editor, input);
 
-				//Call UpdateParseDocument so AdHock Roslyn Workspace is created for file
-				await testCase.Document.DocumentContext.UpdateParseDocument ();
-			
-				//Finnaly call command Update so it sets values which we assert
-				var info = new Components.Commands.CommandInfo ();
-				testCase.GetContent<DefaultCommandTextEditorExtension> ().OnUpdateToggleComment (info);
-				Assert.AreEqual (true, info.Visible);
-				Assert.AreEqual (true, info.Enabled);
-			}
-		}
+        //Call UpdateParseDocument so AdHock Roslyn Workspace is created for file
+        await testCase.Document.DocumentContext.UpdateParseDocument ();
+      
+        //Finnaly call command Update so it sets values which we assert
+        var info = new Components.Commands.CommandInfo ();
+        testCase.GetContent<DefaultCommandTextEditorExtension> ().OnUpdateToggleComment (info);
+        Assert.AreEqual (true, info.Visible);
+        Assert.AreEqual (true, info.Enabled);
+      }
+    }
 
 
 
-		[Test]
-		public async Task TestToggle_Visible_StartOfLine ()
-		{
-			//We need to create full document and not just editor
-			//so extensions are initialized which set custom C#
-			//tagger based syntax highligthing
-			const string input = @"class Foo
+    [Test]
+    public async Task TestToggle_Visible_StartOfLine ()
+    {
+      //We need to create full document and not just editor
+      //so extensions are initialized which set custom C#
+      //tagger based syntax highligthing
+      const string input = @"class Foo
 {
 	void Bar ()
 $	{
 		//test
 	}
 }";
-			using (var testCase = await SetupTestCase ("", wrap: true)) {
-				var editor = testCase.Document.Editor;
-				SetupInput (editor, input);
+      using (var testCase = await SetupTestCase ("", wrap: true)) {
+        var editor = testCase.Document.Editor;
+        SetupInput (editor, input);
 
-				//Call UpdateParseDocument so AdHock Roslyn Workspace is created for file
-				await testCase.Document.DocumentContext.UpdateParseDocument ();
+        //Call UpdateParseDocument so AdHock Roslyn Workspace is created for file
+        await testCase.Document.DocumentContext.UpdateParseDocument ();
 
-				//Finnaly call command Update so it sets values which we assert
-				var info = new Components.Commands.CommandInfo ();
-				testCase.GetContent<DefaultCommandTextEditorExtension> ().OnUpdateToggleComment (info);
-				Assert.AreEqual (true, info.Visible);
-				Assert.AreEqual (true, info.Enabled);
-			}
-		}
+        //Finnaly call command Update so it sets values which we assert
+        var info = new Components.Commands.CommandInfo ();
+        testCase.GetContent<DefaultCommandTextEditorExtension> ().OnUpdateToggleComment (info);
+        Assert.AreEqual (true, info.Visible);
+        Assert.AreEqual (true, info.Enabled);
+      }
+    }
 
-		[Test]
-		public async Task TestToggle_AddAsync ()
-		{
-			const string input = @"class Foo
+    [Test]
+    public async Task TestToggle_AddAsync ()
+    {
+      const string input = @"class Foo
 {
 	<-void Bar ()
 	{
 
 	}->
 }";
-			const string expected = @"class Foo
+      const string expected = @"class Foo
 {
 	//<-void Bar ()
 	//{
 
 	//}->
 }";
-			await Run (input, expected, ext => ext.ToggleCodeComment ());
-		}
-	
-		[Test]
-		public async Task TestToggle_RemoveAsync ()
-		{
-			const string input = @"class Foo
+      await Run (input, expected, ext => ext.ToggleCodeComment ());
+    }
+  
+    [Test]
+    public async Task TestToggle_RemoveAsync ()
+    {
+      const string input = @"class Foo
 {
 	//<-void Bar ()
 	//{
 
 	//}->
 }";
-			const string expected = @"class Foo
+      const string expected = @"class Foo
 {
 	<-void Bar ()
 	{
 
 	}->
 }";
-			await Run (input, expected, ext => ext.ToggleCodeComment ());
-		}
+      await Run (input, expected, ext => ext.ToggleCodeComment ());
+    }
 
 
-		[Test]
-		public async Task TestToggle_BugAsync ()
-		{
-			const string input = @"<-class Foo
+    [Test]
+    public async Task TestToggle_BugAsync ()
+    {
+      const string input = @"<-class Foo
 {
 	void Bar ()
 	{
@@ -293,7 +293,7 @@ $	{
 	}
 }
 ->";
-			const string expected = @"//class Foo
+      const string expected = @"//class Foo
 //{
 //	void Bar ()
 //	{
@@ -301,43 +301,43 @@ $	{
 //	}
 //}
 ";
-			await Run (input, expected, ext => ext.ToggleCodeComment ());
-		}
+      await Run (input, expected, ext => ext.ToggleCodeComment ());
+    }
 
-		[Test]
-		public async Task TestToggleWithoutSelectionAsync ()
-		{
-			const string input = @"class Foo
+    [Test]
+    public async Task TestToggleWithoutSelectionAsync ()
+    {
+      const string input = @"class Foo
 {
 	$void Bar ()
 	{
 	}
 }";
-			const string expected = @"class Foo
+      const string expected = @"class Foo
 {
 	//void Bar ()
 	{
 	}
 }";
 
-			await Run (input, expected, ext => ext.ToggleCodeComment ());
-		}
+      await Run (input, expected, ext => ext.ToggleCodeComment ());
+    }
 
 
-		/// <summary>
-		/// Bug 38355 - comment selected lines puts a comment on too many lines! 
-		/// </summary>
-		[Test]
-		public async Task TestBug38355Async ()
-		{
-			const string input = @"class Foo
+    /// <summary>
+    /// Bug 38355 - comment selected lines puts a comment on too many lines! 
+    /// </summary>
+    [Test]
+    public async Task TestBug38355Async ()
+    {
+      const string input = @"class Foo
 {
 <-	void Bar ()
 	{
 ->		Bar();
 	}
 }";
-			const string expected = @"class Foo
+      const string expected = @"class Foo
 {
 	//void Bar ()
 	//{
@@ -345,8 +345,8 @@ $	{
 	}
 }";
 
-			await Run (input, expected, ext => ext.ToggleCodeComment ());
-		}
-	}
+      await Run (input, expected, ext => ext.ToggleCodeComment ());
+    }
+  }
 }
 

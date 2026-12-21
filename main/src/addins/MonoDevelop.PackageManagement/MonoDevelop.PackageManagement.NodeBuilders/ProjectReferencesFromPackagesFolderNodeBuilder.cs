@@ -33,43 +33,43 @@ using System.Linq;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class ProjectReferencesFromPackagesFolderNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(ProjectReferencesFromPackagesFolderNode); }
-		}
+  internal class ProjectReferencesFromPackagesFolderNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(ProjectReferencesFromPackagesFolderNode); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ProjectReferencesFromPackagesFolderNode.NodeName;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ProjectReferencesFromPackagesFolderNode.NodeName;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			nodeInfo.Label = GettextCatalog.GetString ("From Packages");
-			nodeInfo.Icon = Context.GetIcon ("md-reference-package");
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      nodeInfo.Label = GettextCatalog.GetString ("From Packages");
+      nodeInfo.Icon = Context.GetIcon ("md-reference-package");
+    }
 
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			return -500;
-		}
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      return -500;
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return GetReferencesFromPackages (dataObject).Any ();
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return GetReferencesFromPackages (dataObject).Any ();
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			treeBuilder.AddChildren (GetReferencesFromPackages (dataObject));
-		}
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      treeBuilder.AddChildren (GetReferencesFromPackages (dataObject));
+    }
 
-		IEnumerable<ProjectReference> GetReferencesFromPackages (object dataObject)
-		{
-			var projectReferencesNode = (ProjectReferencesFromPackagesFolderNode)dataObject;
-			return projectReferencesNode.GetReferencesFromPackages ();
-		}
-	}
+    IEnumerable<ProjectReference> GetReferencesFromPackages (object dataObject)
+    {
+      var projectReferencesNode = (ProjectReferencesFromPackagesFolderNode)dataObject;
+      return projectReferencesNode.GetReferencesFromPackages ();
+    }
+  }
 }
 

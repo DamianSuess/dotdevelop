@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class MissingInterfaceMemberImplementationIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestUnimplementedInterface ()
-		{
-			TestIssue<MissingInterfaceMemberImplementationIssue>(@"
+  [TestFixture]
+  public class MissingInterfaceMemberImplementationIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestUnimplementedInterface ()
+    {
+      TestIssue<MissingInterfaceMemberImplementationIssue>(@"
 interface IF
 {
 	void Foo();
@@ -44,12 +44,12 @@ class Test : IF
 {
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPartiallyImplementedInterface ()
-		{
-			TestIssue<MissingInterfaceMemberImplementationIssue>(@"
+    [Test]
+    public void TestPartiallyImplementedInterface ()
+    {
+      TestIssue<MissingInterfaceMemberImplementationIssue>(@"
 interface IF
 {
 	void Foo();
@@ -63,12 +63,12 @@ class Test : IF
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMultiple ()
-		{
-			TestIssue<MissingInterfaceMemberImplementationIssue>(@"
+    [Test]
+    public void TestMultiple ()
+    {
+      TestIssue<MissingInterfaceMemberImplementationIssue>(@"
 interface IF
 {
 	void Foo();
@@ -88,12 +88,12 @@ class Test : IF, IB
 	}
 }
 ", 2);
-		}
+    }
 
-		[Test]
-		public void TestImplementedInterface ()
-		{
-			TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
+    [Test]
+    public void TestImplementedInterface ()
+    {
+      TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
 interface IF
 {
 	void Foo();
@@ -106,13 +106,13 @@ class Test : IF
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestInterfaceInheritance ()
-		{
-			TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
+    [Test]
+    public void TestInterfaceInheritance ()
+    {
+      TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
 	public interface IService
 	{
 		string ServiceName { get; }
@@ -123,16 +123,16 @@ class Test : IF
 		void Initialize ();
 	}
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 14944 - Incorrect issue context for Interface not implemented 
-		/// </summary>
-		[Test]
-		public void TestBug14944 ()
-		{
-			TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
+    /// <summary>
+    /// Bug 14944 - Incorrect issue context for Interface not implemented 
+    /// </summary>
+    [Test]
+    public void TestBug14944 ()
+    {
+      TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
 using System.Collections;
 using System.Collections.Generic;
 using System;
@@ -157,13 +157,13 @@ abstract class Test<T> : IEnumerable, IEnumerable<T>
 	#endregion
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestAlreadyImplementedByInheritance ()
-		{
-			TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
+    [Test]
+    public void TestAlreadyImplementedByInheritance ()
+    {
+      TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -185,12 +185,12 @@ public class Foo<T> : FooBase<T>, IEnumerable, IEnumerable<T>
 {
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestIdenticallyImplementedByBaseClass ()
-		{
-			TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
+    [Test]
+    public void TestIdenticallyImplementedByBaseClass ()
+    {
+      TestWrongContext<MissingInterfaceMemberImplementationIssue>(@"
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -211,7 +211,7 @@ public class Foo : FooBase, IF
 {
 }
 ");
-		}
-	}
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // Gendarme.Framework.Rocks.AssemblyRocks
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -30,28 +30,28 @@ using Mono.Cecil;
 
 namespace Gendarme.Framework.Rocks {
 
-	public static class AssemblyRocks {
+  public static class AssemblyRocks {
 
-		/// <summary>
-		/// Check if the AssemblyName is reference by the assembly.
-		/// </summary>
-		/// <param name="self">The AssemblyDefinition on which the extension method can be called.</param>
-		/// <param name="assemblyName">AssemblyName of the reference</param>
-		/// <returns>True if any of the assembly's modules reference the assembly name, false otherwise.</returns>
-		public static bool References (this AssemblyDefinition self, string assemblyName)
-		{
-			if (assemblyName == null)
-				throw new ArgumentNullException ("assemblyName");
-			if (self == null)
-				return false;
+    /// <summary>
+    /// Check if the AssemblyName is reference by the assembly.
+    /// </summary>
+    /// <param name="self">The AssemblyDefinition on which the extension method can be called.</param>
+    /// <param name="assemblyName">AssemblyName of the reference</param>
+    /// <returns>True if any of the assembly's modules reference the assembly name, false otherwise.</returns>
+    public static bool References (this AssemblyDefinition self, string assemblyName)
+    {
+      if (assemblyName == null)
+        throw new ArgumentNullException ("assemblyName");
+      if (self == null)
+        return false;
 
-			foreach (ModuleDefinition module in self.Modules) {
-				foreach (AssemblyNameReference r in module.AssemblyReferences) {
-					if (r.Name == assemblyName)
-						return true;
-				}
-			}
-			return false;
-		}
-	}
+      foreach (ModuleDefinition module in self.Modules) {
+        foreach (AssemblyNameReference r in module.AssemblyReferences) {
+          if (r.Name == assemblyName)
+            return true;
+        }
+      }
+      return false;
+    }
+  }
 }

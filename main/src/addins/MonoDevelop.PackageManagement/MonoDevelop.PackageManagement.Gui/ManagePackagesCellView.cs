@@ -31,153 +31,153 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ManagePackagesCellView : CanvasCellView
-	{
-		int packageIdFontSize;
-		int packageDescriptionFontSize;
+  internal class ManagePackagesCellView : CanvasCellView
+  {
+    int packageIdFontSize;
+    int packageDescriptionFontSize;
 
-		public ManagePackagesCellView ()
-		{
-			CellWidth = 260;
+    public ManagePackagesCellView ()
+    {
+      CellWidth = 260;
 
-			if (Platform.IsWindows) {
-				packageIdFontSize = 10;
-				packageDescriptionFontSize = 9;
-			} else {
-				packageIdFontSize = 12;
-				packageDescriptionFontSize = 11;
-			}
-		}
+      if (Platform.IsWindows) {
+        packageIdFontSize = 10;
+        packageDescriptionFontSize = 9;
+      } else {
+        packageIdFontSize = 12;
+        packageDescriptionFontSize = 11;
+      }
+    }
 
-		public IDataField<ManagePackagesSearchResultViewModel> PackageField { get; set; }
-		public IDataField<Image> ImageField { get; set; }
+    public IDataField<ManagePackagesSearchResultViewModel> PackageField { get; set; }
+    public IDataField<Image> ImageField { get; set; }
 
-		public double CellWidth { get; set; }
+    public double CellWidth { get; set; }
 
-		protected override void OnDraw (Context ctx, Rectangle cellArea)
-		{
-			ManagePackagesSearchResultViewModel packageViewModel = GetValue (PackageField);
-			if (packageViewModel == null) {
-				return;
-			}
+    protected override void OnDraw (Context ctx, Rectangle cellArea)
+    {
+      ManagePackagesSearchResultViewModel packageViewModel = GetValue (PackageField);
+      if (packageViewModel == null) {
+        return;
+      }
 
-			UpdateTextColor (ctx);
+      UpdateTextColor (ctx);
 
-			DrawPackageImage (ctx, cellArea);
+      DrawPackageImage (ctx, cellArea);
 
-			double packageIdWidth = cellArea.Width - packageDescriptionPadding.HorizontalSpacing - packageDescriptionLeftOffset;
+      double packageIdWidth = cellArea.Width - packageDescriptionPadding.HorizontalSpacing - packageDescriptionLeftOffset;
 
-			// Package download count.
-			if (packageViewModel.HasDownloadCount) {
-				var downloadCountTextLayout = new TextLayout ();
-				downloadCountTextLayout.Text = packageViewModel.GetDownloadCountOrVersionDisplayText ();
-				Size size = downloadCountTextLayout.GetSize ();
-				Point location = new Point (cellArea.Right - packageDescriptionPadding.Right, cellArea.Top + packageDescriptionPadding.Top);
-				Point downloadLocation = location.Offset (-size.Width, 0);
-				ctx.DrawTextLayout (downloadCountTextLayout, downloadLocation);
+      // Package download count.
+      if (packageViewModel.HasDownloadCount) {
+        var downloadCountTextLayout = new TextLayout ();
+        downloadCountTextLayout.Text = packageViewModel.GetDownloadCountOrVersionDisplayText ();
+        Size size = downloadCountTextLayout.GetSize ();
+        Point location = new Point (cellArea.Right - packageDescriptionPadding.Right, cellArea.Top + packageDescriptionPadding.Top);
+        Point downloadLocation = location.Offset (-size.Width, 0);
+        ctx.DrawTextLayout (downloadCountTextLayout, downloadLocation);
 
-				packageIdWidth = downloadLocation.X - cellArea.Left - packageIdRightHandPaddingWidth - packageDescriptionPadding.HorizontalSpacing - packageDescriptionLeftOffset;
-			}
+        packageIdWidth = downloadLocation.X - cellArea.Left - packageIdRightHandPaddingWidth - packageDescriptionPadding.HorizontalSpacing - packageDescriptionLeftOffset;
+      }
 
-			// Package Id.
-			// Use the package id and not the package title to prevent a pango crash if the title
-			// contains Chinese characters.
-			var packageIdTextLayout = new TextLayout ();
-			packageIdTextLayout.Font = packageIdTextLayout.Font.WithSize (packageIdFontSize);
-			packageIdTextLayout.Markup = packageViewModel.GetIdMarkup ();
-			packageIdTextLayout.Trimming = TextTrimming.WordElipsis;
-			Size packageIdTextSize = packageIdTextLayout.GetSize ();
-			packageIdTextLayout.Width = packageIdWidth;
-			ctx.DrawTextLayout (
-				packageIdTextLayout,
-				cellArea.Left + packageDescriptionPadding.Left + packageDescriptionLeftOffset,
-				cellArea.Top + packageDescriptionPadding.Top);
+      // Package Id.
+      // Use the package id and not the package title to prevent a pango crash if the title
+      // contains Chinese characters.
+      var packageIdTextLayout = new TextLayout ();
+      packageIdTextLayout.Font = packageIdTextLayout.Font.WithSize (packageIdFontSize);
+      packageIdTextLayout.Markup = packageViewModel.GetIdMarkup ();
+      packageIdTextLayout.Trimming = TextTrimming.WordElipsis;
+      Size packageIdTextSize = packageIdTextLayout.GetSize ();
+      packageIdTextLayout.Width = packageIdWidth;
+      ctx.DrawTextLayout (
+        packageIdTextLayout,
+        cellArea.Left + packageDescriptionPadding.Left + packageDescriptionLeftOffset,
+        cellArea.Top + packageDescriptionPadding.Top);
 
-			// Package description.
-			var descriptionTextLayout = new TextLayout ();
-			descriptionTextLayout.Font = descriptionTextLayout.Font.WithSize (packageDescriptionFontSize);
-			descriptionTextLayout.Width = cellArea.Width - packageDescriptionPadding.HorizontalSpacing - packageDescriptionLeftOffset;
-			descriptionTextLayout.Height = cellArea.Height - packageIdTextSize.Height - packageDescriptionPadding.VerticalSpacing;
-			descriptionTextLayout.Text = packageViewModel.Summary;
-			descriptionTextLayout.Trimming = TextTrimming.Word;
+      // Package description.
+      var descriptionTextLayout = new TextLayout ();
+      descriptionTextLayout.Font = descriptionTextLayout.Font.WithSize (packageDescriptionFontSize);
+      descriptionTextLayout.Width = cellArea.Width - packageDescriptionPadding.HorizontalSpacing - packageDescriptionLeftOffset;
+      descriptionTextLayout.Height = cellArea.Height - packageIdTextSize.Height - packageDescriptionPadding.VerticalSpacing;
+      descriptionTextLayout.Text = packageViewModel.Summary;
+      descriptionTextLayout.Trimming = TextTrimming.Word;
 
-			ctx.DrawTextLayout (
-				descriptionTextLayout,
-				cellArea.Left + packageDescriptionPadding.Left + packageDescriptionLeftOffset,
-				cellArea.Top + packageIdTextSize.Height + packageDescriptionPaddingHeight + packageDescriptionPadding.Top);
-		}
+      ctx.DrawTextLayout (
+        descriptionTextLayout,
+        cellArea.Left + packageDescriptionPadding.Left + packageDescriptionLeftOffset,
+        cellArea.Top + packageIdTextSize.Height + packageDescriptionPaddingHeight + packageDescriptionPadding.Top);
+    }
 
-		void UpdateTextColor (Context ctx)
-		{
-			if (Selected) {
-				ctx.SetColor (Styles.CellTextSelectionColor);
-			} else {
-				ctx.SetColor (Styles.CellTextColor);
-			}
-		}
+    void UpdateTextColor (Context ctx)
+    {
+      if (Selected) {
+        ctx.SetColor (Styles.CellTextSelectionColor);
+      } else {
+        ctx.SetColor (Styles.CellTextColor);
+      }
+    }
 
-		void DrawPackageImage (Context ctx, Rectangle cellArea)
-		{
-			Image image = GetValue (ImageField);
+    void DrawPackageImage (Context ctx, Rectangle cellArea)
+    {
+      Image image = GetValue (ImageField);
 
-			if (image == null) {
-				image = defaultPackageImage;
-			}
+      if (image == null) {
+        image = defaultPackageImage;
+      }
 
-			if (Selected)
-				image = image.WithStyles ("sel");
+      if (Selected)
+        image = image.WithStyles ("sel");
 
-			if (PackageImageNeedsResizing (image)) {
-				Point imageLocation = GetPackageImageLocation (maxPackageImageSize, cellArea);
-				ctx.DrawImage (
-					image,
-					cellArea.Left + packageImagePadding.Left + imageLocation.X,
-					Math.Round( cellArea.Top + packageImagePadding.Top + imageLocation.Y),
-					maxPackageImageSize.Width,
-					maxPackageImageSize.Height);
-			} else {
-				Point imageLocation = GetPackageImageLocation (image.Size, cellArea);
-				ctx.DrawImage (
-					image,
-					cellArea.Left + packageImagePadding.Left + imageLocation.X,
-					Math.Round (cellArea.Top + packageImagePadding.Top + imageLocation.Y));
-			}
-		}
+      if (PackageImageNeedsResizing (image)) {
+        Point imageLocation = GetPackageImageLocation (maxPackageImageSize, cellArea);
+        ctx.DrawImage (
+          image,
+          cellArea.Left + packageImagePadding.Left + imageLocation.X,
+          Math.Round( cellArea.Top + packageImagePadding.Top + imageLocation.Y),
+          maxPackageImageSize.Width,
+          maxPackageImageSize.Height);
+      } else {
+        Point imageLocation = GetPackageImageLocation (image.Size, cellArea);
+        ctx.DrawImage (
+          image,
+          cellArea.Left + packageImagePadding.Left + imageLocation.X,
+          Math.Round (cellArea.Top + packageImagePadding.Top + imageLocation.Y));
+      }
+    }
 
-		bool PackageImageNeedsResizing (Image image)
-		{
-			return (image.Width > maxPackageImageSize.Width) || (image.Height > maxPackageImageSize.Height);
-		}
+    bool PackageImageNeedsResizing (Image image)
+    {
+      return (image.Width > maxPackageImageSize.Width) || (image.Height > maxPackageImageSize.Height);
+    }
 
-		Point GetPackageImageLocation (Size imageSize, Rectangle cellArea)
-		{
-			double width = (packageImageAreaWidth - imageSize.Width) / 2;
-			double height = (cellArea.Height - imageSize.Height - packageImagePadding.Bottom) / 2;
-			return new Point (width, height);
-		}
+    Point GetPackageImageLocation (Size imageSize, Rectangle cellArea)
+    {
+      double width = (packageImageAreaWidth - imageSize.Width) / 2;
+      double height = (cellArea.Height - imageSize.Height - packageImagePadding.Bottom) / 2;
+      return new Point (width, height);
+    }
 
-		protected override Size OnGetRequiredSize (SizeConstraint widthConstraint)
-		{
-			var layout = new TextLayout ();
-			layout.Text = "W";
-			layout.Font = layout.Font.WithSize (packageDescriptionFontSize);
-			Size size = layout.GetSize ();
-			return new Size (CellWidth, size.Height * linesDisplayedCount + packageDescriptionPaddingHeight + packageDescriptionPadding.VerticalSpacing);
-		}
+    protected override Size OnGetRequiredSize (SizeConstraint widthConstraint)
+    {
+      var layout = new TextLayout ();
+      layout.Text = "W";
+      layout.Font = layout.Font.WithSize (packageDescriptionFontSize);
+      Size size = layout.GetSize ();
+      return new Size (CellWidth, size.Height * linesDisplayedCount + packageDescriptionPaddingHeight + packageDescriptionPadding.VerticalSpacing);
+    }
 
-		const int packageDescriptionPaddingHeight = 5;
-		const int packageIdRightHandPaddingWidth = 5;
-		const int linesDisplayedCount = 4;
+    const int packageDescriptionPaddingHeight = 5;
+    const int packageIdRightHandPaddingWidth = 5;
+    const int linesDisplayedCount = 4;
 
-		const int packageImageAreaWidth = 54;
-		const int packageDescriptionLeftOffset = packageImageAreaWidth + 8;
+    const int packageImageAreaWidth = 54;
+    const int packageDescriptionLeftOffset = packageImageAreaWidth + 8;
 
-		WidgetSpacing packageDescriptionPadding = new WidgetSpacing (5, 5, 5, 5);
-		WidgetSpacing packageImagePadding = new WidgetSpacing (0, 0, 0, 0);
+    WidgetSpacing packageDescriptionPadding = new WidgetSpacing (5, 5, 5, 5);
+    WidgetSpacing packageImagePadding = new WidgetSpacing (0, 0, 0, 0);
 
-		Size maxPackageImageSize = new Size (48, 48);
+    Size maxPackageImageSize = new Size (48, 48);
 
-		static readonly Image defaultPackageImage = Image.FromResource (typeof(ManagePackagesCellView), "package-48.png");
-	}
+    static readonly Image defaultPackageImage = Image.FromResource (typeof(ManagePackagesCellView), "package-48.png");
+  }
 }
 

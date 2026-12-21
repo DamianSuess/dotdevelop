@@ -30,37 +30,37 @@ using System.Collections.Generic;
 
 namespace UserInterfaceTests
 {
-	public static class TestService
-	{
-		public static AutoTestClientSession Session { get; private set; }
+  public static class TestService
+  {
+    public static AutoTestClientSession Session { get; private set; }
 
-		public static void StartSession (string file = null, string profilePath = null, string logFile = null, string args = null, bool useNewEditor = true)
-		{
-			Session = new AutoTestClientSession ();
+    public static void StartSession (string file = null, string profilePath = null, string logFile = null, string args = null, bool useNewEditor = true)
+    {
+      Session = new AutoTestClientSession ();
 
-			profilePath = profilePath ?? Util.CreateTmpDir ("profile");
+      profilePath = profilePath ?? Util.CreateTmpDir ("profile");
 
-			var env = new Dictionary<string, string> {
-				{ "MONODEVELOP_PROFILE", profilePath },
-				{ "VISUALSTUDIO_PROFILE", profilePath },
-				{ "MONODEVELOP_LOG_FILE", logFile },
-				{ "MONODEVELOP_FILE_LOG_LEVEL", "UpToInfo" },
-			};
+      var env = new Dictionary<string, string> {
+        { "MONODEVELOP_PROFILE", profilePath },
+        { "VISUALSTUDIO_PROFILE", profilePath },
+        { "MONODEVELOP_LOG_FILE", logFile },
+        { "MONODEVELOP_FILE_LOG_LEVEL", "UpToInfo" },
+      };
 
-			if (!useNewEditor) {
-				Console.WriteLine ("Using legacy editor");
-				env.Add ("MD_FEATURES_ENABLED", "AlwaysUseLegacyEditor");
-			}
+      if (!useNewEditor) {
+        Console.WriteLine ("Using legacy editor");
+        env.Add ("MD_FEATURES_ENABLED", "AlwaysUseLegacyEditor");
+      }
 
-			Session.StartApplication (file: file, args: args, environment: env);
+      Session.StartApplication (file: file, args: args, environment: env);
 
-			Session.SetGlobalValue ("MonoDevelop.Core.Instrumentation.InstrumentationService.Enabled", true);
-			Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.GrabDesktopFocus");
-		}
+      Session.SetGlobalValue ("MonoDevelop.Core.Instrumentation.InstrumentationService.Enabled", true);
+      Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.GrabDesktopFocus");
+    }
 
-		public static void EndSession ()
-		{
-			Session.Stop ();
-		}
-	}
+    public static void EndSession ()
+    {
+      Session.Stop ();
+    }
+  }
 }

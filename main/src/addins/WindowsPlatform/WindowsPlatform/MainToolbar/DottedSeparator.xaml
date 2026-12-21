@@ -9,8 +9,8 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Style>
         <Style TargetType="{x:Type local:DottedSeparator}">
-        	<Setter Property="Foreground" Value="{Binding Path=(platform:Styles.MainToolbarSeparatorBrush), Mode=OneWay}" />
-		</Style>
+          <Setter Property="Foreground" Value="{Binding Path=(platform:Styles.MainToolbarSeparatorBrush), Mode=OneWay}" />
+    </Style>
     </UserControl.Style>
     <StackPanel x:Name="DotPanel">
     </StackPanel>

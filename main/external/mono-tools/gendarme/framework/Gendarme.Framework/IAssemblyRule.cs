@@ -2,7 +2,7 @@
 // Gendarme.Framework.IAssemblyRule interface
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -30,7 +30,7 @@ using Mono.Cecil;
 
 namespace Gendarme.Framework {
 
-	public interface IAssemblyRule : IRule {
-		RuleResult CheckAssembly (AssemblyDefinition assembly);
-	}
+  public interface IAssemblyRule : IRule {
+    RuleResult CheckAssembly (AssemblyDefinition assembly);
+  }
 }

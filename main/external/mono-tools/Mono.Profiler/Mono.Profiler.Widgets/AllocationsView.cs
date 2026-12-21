@@ -25,18 +25,18 @@ using Gtk;
 using Mono.Profiler;
 
 namespace Mono.Profiler.Widgets {
-	
-	internal class AllocationsView : ScrolledWindow {
-		
-		public AllocationsView (ProfilerEventHandler data, DisplayOptions options) : base ()
-		{
-			TreeView view = new TreeView (new TreeModelAdapter (new AllocationsStore (data, options)));
-			view.AppendColumn ("Cost", new CellRendererText (), "text", 1);
-			TreeViewColumn col = new TreeViewColumn ("Class/Allocator", new CellRendererText (), "text", 0);
-			view.AppendColumn (col);
-			view.ExpanderColumn = col;
-			view.Show ();
-			Add (view);
-		}
-	}
+  
+  internal class AllocationsView : ScrolledWindow {
+    
+    public AllocationsView (ProfilerEventHandler data, DisplayOptions options) : base ()
+    {
+      TreeView view = new TreeView (new TreeModelAdapter (new AllocationsStore (data, options)));
+      view.AppendColumn ("Cost", new CellRendererText (), "text", 1);
+      TreeViewColumn col = new TreeViewColumn ("Class/Allocator", new CellRendererText (), "text", 0);
+      view.AppendColumn (col);
+      view.ExpanderColumn = col;
+      view.Show ();
+      Add (view);
+    }
+  }
 }

@@ -36,119 +36,119 @@ using System.Linq;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	public class WebServiceEngineWCF: WebServiceEngine
-	{
-		readonly ClientOptions defaultOptions = new ClientOptions ();
+  public class WebServiceEngineWCF: WebServiceEngine
+  {
+    readonly ClientOptions defaultOptions = new ClientOptions ();
 
-		public ClientOptions DefaultClientOptions {
-			get { return defaultOptions; }
-		}
-		
-		public override WebServiceDiscoveryResult Discover (string url)
-		{
-			DiscoveryClientProtocol prot;
-			try {
-				prot = DiscoResolve (url);
-				if (prot != null)
-					return new WebServiceDiscoveryResultWCF (prot, null, null, null, DefaultClientOptions);
-			} catch {
-				// Ignore when MEX resolver is enabled
-				throw;
-			}
-/*			
-			MetadataSet metadata = ResolveWithWSMex (url);
-			if (metadata != null)
-				return new WebServiceDiscoveryResultWCF (null, metadata, null, null);
+    public ClientOptions DefaultClientOptions {
+      get { return defaultOptions; }
+    }
+    
+    public override WebServiceDiscoveryResult Discover (string url)
+    {
+      DiscoveryClientProtocol prot;
+      try {
+        prot = DiscoResolve (url);
+        if (prot != null)
+          return new WebServiceDiscoveryResultWCF (prot, null, null, null, DefaultClientOptions);
+      } catch {
+        // Ignore when MEX resolver is enabled
+        throw;
+      }
+/*      
+      MetadataSet metadata = ResolveWithWSMex (url);
+      if (metadata != null)
+        return new WebServiceDiscoveryResultWCF (null, metadata, null, null);
 */
-			return null;
-		}
-		
-		static MetadataSet ResolveWithWSMex (string url)
-		{
-			MetadataSet metadata = null;
-			try {
-				var client = new MetadataExchangeClient (new EndpointAddress (url));
+      return null;
+    }
+    
+    static MetadataSet ResolveWithWSMex (string url)
+    {
+      MetadataSet metadata = null;
+      try {
+        var client = new MetadataExchangeClient (new EndpointAddress (url));
 
-				Console.WriteLine ("\nAttempting to download metadata from {0} using WS-MetadataExchange..", url);
-				metadata = client.GetMetadata ();
-			} catch (InvalidOperationException e) {
-				//MetadataExchangeClient wraps exceptions, thrown while
-				//fetching the metadata, in an InvalidOperationException
-				string msg;
-				msg = e.InnerException == null ? e.Message : e.InnerException.ToString ();
+        Console.WriteLine ("\nAttempting to download metadata from {0} using WS-MetadataExchange..", url);
+        metadata = client.GetMetadata ();
+      } catch (InvalidOperationException e) {
+        //MetadataExchangeClient wraps exceptions, thrown while
+        //fetching the metadata, in an InvalidOperationException
+        string msg;
+        msg = e.InnerException == null ? e.Message : e.InnerException.ToString ();
 
-				Console.WriteLine ("WS-MetadataExchange query failed for the url '{0}' with exception :\n {1}",
-					url, msg);
-			}
+        Console.WriteLine ("WS-MetadataExchange query failed for the url '{0}' with exception :\n {1}",
+          url, msg);
+      }
 
-			return metadata;
-		}
-		
-		public override IEnumerable<WebReferenceItem> GetReferenceItems (DotNetProject project)
-		{
-			foreach (WCFMetadataStorage mds in project.Items.GetAll<WCFMetadataStorage> ()) {
-				ProjectFile mapFile = null;
-				foreach (ProjectFile file in project.Files.GetFilesInPath (mds.Path)) {
-					if (file.FilePath.Extension == ".svcmap") {
-						mapFile = file;
-						break;
-					}
-				}
-				if (mapFile != null)
-					yield return new WebReferenceItem (this, project, mds.Path.CanonicalPath.FileName, mapFile.FilePath.ParentDirectory, mapFile);
-			}
-		}
-		
-		
-		public override WebServiceDiscoveryResult Load (WebReferenceItem item)
-		{
-			FilePath basePath = item.MapFile.FilePath.ParentDirectory;
-			ReferenceGroup resfile = ReferenceGroup.Read (item.MapFile.FilePath);
-			
-			// TODO: Read as MetadataSet
-			
-			var protocol = new DiscoveryClientProtocol ();
-			
-			foreach (MetadataFile dcr in resfile.Metadata)
-			{
-				DiscoveryReference dr;
-				switch (dcr.MetadataType) {
-					case "Wsdl":
-						dr = new ContractReference ();
-						break;
-					case "Disco":
-						dr = new DiscoveryDocumentReference ();
-						break;
-					case "Schema":
-						dr = new SchemaReference ();
-						break;
-					default:
-						continue;
-				}
+      return metadata;
+    }
+    
+    public override IEnumerable<WebReferenceItem> GetReferenceItems (DotNetProject project)
+    {
+      foreach (WCFMetadataStorage mds in project.Items.GetAll<WCFMetadataStorage> ()) {
+        ProjectFile mapFile = null;
+        foreach (ProjectFile file in project.Files.GetFilesInPath (mds.Path)) {
+          if (file.FilePath.Extension == ".svcmap") {
+            mapFile = file;
+            break;
+          }
+        }
+        if (mapFile != null)
+          yield return new WebReferenceItem (this, project, mds.Path.CanonicalPath.FileName, mapFile.FilePath.ParentDirectory, mapFile);
+      }
+    }
+    
+    
+    public override WebServiceDiscoveryResult Load (WebReferenceItem item)
+    {
+      FilePath basePath = item.MapFile.FilePath.ParentDirectory;
+      ReferenceGroup resfile = ReferenceGroup.Read (item.MapFile.FilePath);
+      
+      // TODO: Read as MetadataSet
+      
+      var protocol = new DiscoveryClientProtocol ();
+      
+      foreach (MetadataFile dcr in resfile.Metadata)
+      {
+        DiscoveryReference dr;
+        switch (dcr.MetadataType) {
+          case "Wsdl":
+            dr = new ContractReference ();
+            break;
+          case "Disco":
+            dr = new DiscoveryDocumentReference ();
+            break;
+          case "Schema":
+            dr = new SchemaReference ();
+            break;
+          default:
+            continue;
+        }
 
-				dr.Url = dcr.SourceUrl;
-				var fs = new FileStream (basePath.Combine (dcr.FileName), FileMode.Open, FileAccess.Read);
-				protocol.Documents.Add (dr.Url, dr.ReadDocument (fs));
-				fs.Close ();
-				protocol.References.Add (dr.Url, dr);
-			}
-			return new WebServiceDiscoveryResultWCF (protocol, null, item, resfile, DefaultClientOptions);
-		}
-		
-		public override void Delete (WebReferenceItem item)
-		{
-			base.Delete (item);
-			DotNetProject project = item.Project;
-			WCFMetadataStorage metStor = project.Items.GetAll<WCFMetadataStorage> ().FirstOrDefault (m => m.Path.CanonicalPath == item.BasePath);
-			if (metStor != null) {
-				project.Items.Remove (metStor);
-				if (!project.Items.GetAll<WCFMetadataStorage> ().Any ()) {
-					WCFMetadata dir = project.Items.GetAll<WCFMetadata> ().FirstOrDefault ();
-					if (dir != null)
-						project.Items.Remove (dir);
-				}
-			}
-		}
-	}
+        dr.Url = dcr.SourceUrl;
+        var fs = new FileStream (basePath.Combine (dcr.FileName), FileMode.Open, FileAccess.Read);
+        protocol.Documents.Add (dr.Url, dr.ReadDocument (fs));
+        fs.Close ();
+        protocol.References.Add (dr.Url, dr);
+      }
+      return new WebServiceDiscoveryResultWCF (protocol, null, item, resfile, DefaultClientOptions);
+    }
+    
+    public override void Delete (WebReferenceItem item)
+    {
+      base.Delete (item);
+      DotNetProject project = item.Project;
+      WCFMetadataStorage metStor = project.Items.GetAll<WCFMetadataStorage> ().FirstOrDefault (m => m.Path.CanonicalPath == item.BasePath);
+      if (metStor != null) {
+        project.Items.Remove (metStor);
+        if (!project.Items.GetAll<WCFMetadataStorage> ().Any ()) {
+          WCFMetadata dir = project.Items.GetAll<WCFMetadata> ().FirstOrDefault ();
+          if (dir != null)
+            project.Items.Remove (dir);
+        }
+      }
+    }
+  }
 }
 

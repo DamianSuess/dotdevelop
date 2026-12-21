@@ -31,21 +31,21 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	public class SerializationMapNode: ExtensionNode
-	{
-		[NodeAttribute]
-		protected string resource;
-		
-		public string FileContent {
-			get {
-				using (StreamReader sr = new StreamReader (Addin.GetResource (resource, true))) {
-					return sr.ReadToEnd ();
-				}
-			}
-		}
-		
-		public string FileId {
-			get { return Addin.Id + " v" + Addin.Version + " - " + resource; }
-		}
-	}
+  public class SerializationMapNode: ExtensionNode
+  {
+    [NodeAttribute]
+    protected string resource;
+    
+    public string FileContent {
+      get {
+        using (StreamReader sr = new StreamReader (Addin.GetResource (resource, true))) {
+          return sr.ReadToEnd ();
+        }
+      }
+    }
+    
+    public string FileId {
+      get { return Addin.Id + " v" + Addin.Version + " - " + resource; }
+    }
+  }
 }

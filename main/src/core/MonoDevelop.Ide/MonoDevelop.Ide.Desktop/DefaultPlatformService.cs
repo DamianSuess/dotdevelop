@@ -29,14 +29,14 @@ using System;
 
 namespace MonoDevelop.Ide.Desktop
 {
-	public class DefaultPlatformService: PlatformService
-	{
-		public override string DefaultMonospaceFont {
-			get { return string.Empty; }
-		}
+  public class DefaultPlatformService: PlatformService
+  {
+    public override string DefaultMonospaceFont {
+      get { return string.Empty; }
+    }
 
-		public override string Name {
-			get { return "Default"; }
-		}
-	}
+    public override string Name {
+      get { return "Default"; }
+    }
+  }
 }

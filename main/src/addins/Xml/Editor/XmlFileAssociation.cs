@@ -26,50 +26,50 @@ using System.Xml;
 
 namespace MonoDevelop.Xml.Editor
 {
-	/// <summary>Represents an file extension that can be handled by the editor.</summary>
-	public class XmlFileAssociation : ICustomXmlSerializer
-	{
-		static readonly string schemaAssociationElementName = "SchemaAssociation";
-		static readonly string extensionAttributeName = "extension";
-		static readonly string namespaceAttributeName = "namespace";
-		static readonly string prefixAttributeName = "prefix";
-		
-		//deserialization ctor
-		public XmlFileAssociation ()
-		{
-		}
-		
-		public XmlFileAssociation (string extension, string namespaceUri, string namespacePrefix)
-		{
-			this.Extension = extension == null? "" : extension.ToLower ();
-			this.NamespaceUri = namespaceUri ?? "";
-			this.NamespacePrefix = namespacePrefix ?? "";
-		}
-		
-		public string NamespaceUri { get; private set; }
-		public string Extension { get; private set; }
-		public string NamespacePrefix { get; private set; }
-		
-		public ICustomXmlSerializer ReadFrom (XmlReader reader)
-		{
-			while (reader.Read ()) {
-				if (reader.NodeType == XmlNodeType.Element && reader.Name == schemaAssociationElementName) {
-					Extension = reader.GetAttribute (extensionAttributeName);
-					NamespaceUri = reader.GetAttribute (namespaceAttributeName);
-					NamespacePrefix = reader.GetAttribute (prefixAttributeName);
-					return this;
-				}
-			}
-			return null;
-		}
-		
-		public void WriteTo (XmlWriter writer)
-		{
-			writer.WriteStartElement (schemaAssociationElementName);
-			writer.WriteAttributeString (extensionAttributeName, Extension);
-			writer.WriteAttributeString (namespaceAttributeName, NamespaceUri);
-			writer.WriteAttributeString (prefixAttributeName, NamespacePrefix);
-			writer.WriteEndElement ();
-		}		
-	}
+  /// <summary>Represents an file extension that can be handled by the editor.</summary>
+  public class XmlFileAssociation : ICustomXmlSerializer
+  {
+    static readonly string schemaAssociationElementName = "SchemaAssociation";
+    static readonly string extensionAttributeName = "extension";
+    static readonly string namespaceAttributeName = "namespace";
+    static readonly string prefixAttributeName = "prefix";
+    
+    //deserialization ctor
+    public XmlFileAssociation ()
+    {
+    }
+    
+    public XmlFileAssociation (string extension, string namespaceUri, string namespacePrefix)
+    {
+      this.Extension = extension == null? "" : extension.ToLower ();
+      this.NamespaceUri = namespaceUri ?? "";
+      this.NamespacePrefix = namespacePrefix ?? "";
+    }
+    
+    public string NamespaceUri { get; private set; }
+    public string Extension { get; private set; }
+    public string NamespacePrefix { get; private set; }
+    
+    public ICustomXmlSerializer ReadFrom (XmlReader reader)
+    {
+      while (reader.Read ()) {
+        if (reader.NodeType == XmlNodeType.Element && reader.Name == schemaAssociationElementName) {
+          Extension = reader.GetAttribute (extensionAttributeName);
+          NamespaceUri = reader.GetAttribute (namespaceAttributeName);
+          NamespacePrefix = reader.GetAttribute (prefixAttributeName);
+          return this;
+        }
+      }
+      return null;
+    }
+    
+    public void WriteTo (XmlWriter writer)
+    {
+      writer.WriteStartElement (schemaAssociationElementName);
+      writer.WriteAttributeString (extensionAttributeName, Extension);
+      writer.WriteAttributeString (namespaceAttributeName, NamespaceUri);
+      writer.WriteAttributeString (prefixAttributeName, NamespacePrefix);
+      writer.WriteEndElement ();
+    }    
+  }
 }

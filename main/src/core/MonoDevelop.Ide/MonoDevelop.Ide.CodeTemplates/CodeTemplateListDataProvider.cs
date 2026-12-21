@@ -28,47 +28,47 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.CodeTemplates
 {
-	class CodeTemplateListDataProvider : IListDataProvider<string>
-	{
-		List<CodeTemplateVariableValue> itemList;
-		
-		public CodeTemplateListDataProvider (List<CodeTemplateVariableValue> itemList)
-		{
-			this.itemList = itemList;
-		}
-		
-		public CodeTemplateListDataProvider (string s)
-		{
-			itemList = new List<CodeTemplateVariableValue> ();
-			itemList.Add (new CodeTemplateVariableValue (s, null));
-		}
+  class CodeTemplateListDataProvider : IListDataProvider<string>
+  {
+    List<CodeTemplateVariableValue> itemList;
+    
+    public CodeTemplateListDataProvider (List<CodeTemplateVariableValue> itemList)
+    {
+      this.itemList = itemList;
+    }
+    
+    public CodeTemplateListDataProvider (string s)
+    {
+      itemList = new List<CodeTemplateVariableValue> ();
+      itemList.Add (new CodeTemplateVariableValue (s, null));
+    }
 
-		#region IListDataProvider implementation
-		public string GetText (int index)
-		{
-			return itemList[index].Text;
-		}
-		
-		public string this [int index] {
-			get {
-				return GetText (index);
-			}
-		}
-		
-		public Xwt.Drawing.Image GetIcon (int index)
-		{
-			string iconName = itemList[index].IconName;
-			if (string.IsNullOrEmpty (iconName))
-				return null;
-			return ImageService.GetIcon (iconName, Gtk.IconSize.Menu);
-		}
-		
-		public int Count {
-			get {
-				return itemList.Count;
-			}
-		}
-		#endregion
-		
-	}
+    #region IListDataProvider implementation
+    public string GetText (int index)
+    {
+      return itemList[index].Text;
+    }
+    
+    public string this [int index] {
+      get {
+        return GetText (index);
+      }
+    }
+    
+    public Xwt.Drawing.Image GetIcon (int index)
+    {
+      string iconName = itemList[index].IconName;
+      if (string.IsNullOrEmpty (iconName))
+        return null;
+      return ImageService.GetIcon (iconName, Gtk.IconSize.Menu);
+    }
+    
+    public int Count {
+      get {
+        return itemList.Count;
+      }
+    }
+    #endregion
+    
+  }
 }

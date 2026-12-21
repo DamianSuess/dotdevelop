@@ -30,65 +30,65 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// Declares a file document controller. It is mandatory to provide a
-	/// file filter using the FileExtension, MimeType or FileName properties
-	/// </summary>
-	public class ExportFileDocumentControllerAttribute: ExportDocumentControllerBaseAttribute
-	{
-		DocumentControllerFactory factory;
+  /// <summary>
+  /// Declares a file document controller. It is mandatory to provide a
+  /// file filter using the FileExtension, MimeType or FileName properties
+  /// </summary>
+  public class ExportFileDocumentControllerAttribute: ExportDocumentControllerBaseAttribute
+  {
+    DocumentControllerFactory factory;
 
-		public DocumentControllerFactory Factory {
-			get {
-				if (factory == null)
-					factory = new DefaultDocumentControllerFactory (this);
-				return factory;
-			}
-		}
+    public DocumentControllerFactory Factory {
+      get {
+        if (factory == null)
+          factory = new DefaultDocumentControllerFactory (this);
+        return factory;
+      }
+    }
 
-		[NodeAttribute ("canUseAsDefault")]
-		public bool CanUseAsDefault { get; set; }
+    [NodeAttribute ("canUseAsDefault")]
+    public bool CanUseAsDefault { get; set; }
 
-		/// <summary>
-		/// Role that the new controller will have
-		/// </summary>
-		[NodeAttribute ("role")]
-		public DocumentControllerRole Role { get; set; }
+    /// <summary>
+    /// Role that the new controller will have
+    /// </summary>
+    [NodeAttribute ("role")]
+    public DocumentControllerRole Role { get; set; }
 
-		/// <summary>
-		/// Name to show in visualizer selectors
-		/// </summary>
-		/// <value>The display name.</value>
-		[NodeAttribute ("name", Localizable = true)]
-		public string Name { get; set; }
-	}
+    /// <summary>
+    /// Name to show in visualizer selectors
+    /// </summary>
+    /// <value>The display name.</value>
+    [NodeAttribute ("name", Localizable = true)]
+    public string Name { get; set; }
+  }
 
-	class DefaultDocumentControllerFactory : FileDocumentControllerFactory
-	{
-		ExportFileDocumentControllerAttribute attribute;
+  class DefaultDocumentControllerFactory : FileDocumentControllerFactory
+  {
+    ExportFileDocumentControllerAttribute attribute;
 
-		public DefaultDocumentControllerFactory (ExportFileDocumentControllerAttribute attribute)
-		{
-			this.attribute = attribute;
-		}
+    public DefaultDocumentControllerFactory (ExportFileDocumentControllerAttribute attribute)
+    {
+      this.attribute = attribute;
+    }
 
-		public override string Id => attribute.Id;
+    public override string Id => attribute.Id;
 
-		public override Task<DocumentController> CreateController (FileDescriptor file, DocumentControllerDescription controllerDescription)
-		{
-			var node = (InstanceExtensionNode) attribute.ExtensionNode;
-			return Task.FromResult ((DocumentController) node.CreateInstance (typeof (DocumentController)));
-		}
+    public override Task<DocumentController> CreateController (FileDescriptor file, DocumentControllerDescription controllerDescription)
+    {
+      var node = (InstanceExtensionNode) attribute.ExtensionNode;
+      return Task.FromResult ((DocumentController) node.CreateInstance (typeof (DocumentController)));
+    }
 
-		protected override IEnumerable<DocumentControllerDescription> GetSupportedControllers (FileDescriptor file)
-		{
-			if (attribute.CanHandle (file.FilePath, file.MimeType)) {
-				yield return new DocumentControllerDescription {
-					CanUseAsDefault = attribute.CanUseAsDefault,
-					Role = attribute.Role,
-					Name = attribute.Name
-				};
-			}
-		}
-	}
+    protected override IEnumerable<DocumentControllerDescription> GetSupportedControllers (FileDescriptor file)
+    {
+      if (attribute.CanHandle (file.FilePath, file.MimeType)) {
+        yield return new DocumentControllerDescription {
+          CanUseAsDefault = attribute.CanUseAsDefault,
+          Role = attribute.Role,
+          Name = attribute.Name
+        };
+      }
+    }
+  }
 }

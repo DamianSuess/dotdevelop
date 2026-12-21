@@ -29,53 +29,53 @@ using MonoDevelop.Projects.Extensions;
 
 namespace MonoDevelop.Ide.Gui
 {
-	class GtkProjectLoadProgressMonitor : ProjectLoadProgressMonitor
-	{
-		MigrationType? Migration {
-			get; set;
-		}
-		
-		public GtkProjectLoadProgressMonitor (ProgressMonitor monitor): base (Runtime.MainSynchronizationContext)
-		{
-			AddFollowerMonitor (monitor);
-		}
+  class GtkProjectLoadProgressMonitor : ProjectLoadProgressMonitor
+  {
+    MigrationType? Migration {
+      get; set;
+    }
+    
+    public GtkProjectLoadProgressMonitor (ProgressMonitor monitor): base (Runtime.MainSynchronizationContext)
+    {
+      AddFollowerMonitor (monitor);
+    }
 
-		protected override void OnDispose (bool disposing)
-		{
-			CurrentSolution = null;
-			base.OnDispose (disposing);
-		}
-		
-		public override MigrationType ShouldMigrateProject ()
-		{
-			if (!IdeApp.IsInitialized)
-				return MigrationType.Ignore;
+    protected override void OnDispose (bool disposing)
+    {
+      CurrentSolution = null;
+      base.OnDispose (disposing);
+    }
+    
+    public override MigrationType ShouldMigrateProject ()
+    {
+      if (!IdeApp.IsInitialized)
+        return MigrationType.Ignore;
 
-			if (Migration.HasValue)
-				return Migration.Value;
+      if (Migration.HasValue)
+        return Migration.Value;
 
-			var buttonBackupAndMigrate = new AlertButton (GettextCatalog.GetString ("Back up and migrate"));
-			var buttonMigrate = new AlertButton (GettextCatalog.GetString ("Migrate"));
-			var buttonIgnore = new AlertButton (GettextCatalog.GetString ("Ignore"));
-			var response = MessageService.AskQuestion (
-				GettextCatalog.GetString ("Migrate Project?"),
-				BrandingService.BrandApplicationName (GettextCatalog.GetString (
-					"One or more projects must be migrated to a new format. " +
-					"After migration, it will not be able to be opened in " +
-					"older versions of MonoDevelop.\n\n" +
-					"If you choose to back up the project before migration, a copy of the project " +
-					"file will be saved in a 'backup' directory in the project directory.")),
-				buttonIgnore, buttonMigrate, buttonBackupAndMigrate);
+      var buttonBackupAndMigrate = new AlertButton (GettextCatalog.GetString ("Back up and migrate"));
+      var buttonMigrate = new AlertButton (GettextCatalog.GetString ("Migrate"));
+      var buttonIgnore = new AlertButton (GettextCatalog.GetString ("Ignore"));
+      var response = MessageService.AskQuestion (
+        GettextCatalog.GetString ("Migrate Project?"),
+        BrandingService.BrandApplicationName (GettextCatalog.GetString (
+          "One or more projects must be migrated to a new format. " +
+          "After migration, it will not be able to be opened in " +
+          "older versions of MonoDevelop.\n\n" +
+          "If you choose to back up the project before migration, a copy of the project " +
+          "file will be saved in a 'backup' directory in the project directory.")),
+        buttonIgnore, buttonMigrate, buttonBackupAndMigrate);
 
-			// If we get an unexpected response, the default should be to *not* migrate
-			if (response == buttonBackupAndMigrate)
-				Migration = MigrationType.BackupAndMigrate;
-			else if (response == buttonMigrate)
-				Migration = MigrationType.Migrate;
-			else 
-				Migration = MigrationType.Ignore;
+      // If we get an unexpected response, the default should be to *not* migrate
+      if (response == buttonBackupAndMigrate)
+        Migration = MigrationType.BackupAndMigrate;
+      else if (response == buttonMigrate)
+        Migration = MigrationType.Migrate;
+      else 
+        Migration = MigrationType.Ignore;
 
-			return Migration.Value;
-		}
-	}
+      return Migration.Value;
+    }
+  }
 }

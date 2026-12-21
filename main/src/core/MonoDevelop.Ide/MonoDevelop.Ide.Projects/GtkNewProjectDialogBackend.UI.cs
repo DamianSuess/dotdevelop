@@ -34,347 +34,347 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.Ide.Projects
 {
-	partial class GtkNewProjectDialogBackend : IdeDialog
-	{
-		Color bannerBackgroundColor = Styles.NewProjectDialog.BannerBackgroundColor.ToGdkColor ();
-		Color bannerLineColor = Styles.NewProjectDialog.BannerLineColor.ToGdkColor ();
-		Color whiteColor = Styles.NewProjectDialog.BannerForegroundColor.ToGdkColor ();
-		Color categoriesBackgroundColor = Styles.NewProjectDialog.CategoriesBackgroundColor.ToGdkColor ();
-		Color templateListBackgroundColor = Styles.NewProjectDialog.TemplateListBackgroundColor.ToGdkColor ();
-		Color templateBackgroundColor = Styles.NewProjectDialog.TemplateBackgroundColor.ToGdkColor ();
-		Color templateSectionSeparatorColor = Styles.NewProjectDialog.TemplateSectionSeparatorColor.ToGdkColor ();
+  partial class GtkNewProjectDialogBackend : IdeDialog
+  {
+    Color bannerBackgroundColor = Styles.NewProjectDialog.BannerBackgroundColor.ToGdkColor ();
+    Color bannerLineColor = Styles.NewProjectDialog.BannerLineColor.ToGdkColor ();
+    Color whiteColor = Styles.NewProjectDialog.BannerForegroundColor.ToGdkColor ();
+    Color categoriesBackgroundColor = Styles.NewProjectDialog.CategoriesBackgroundColor.ToGdkColor ();
+    Color templateListBackgroundColor = Styles.NewProjectDialog.TemplateListBackgroundColor.ToGdkColor ();
+    Color templateBackgroundColor = Styles.NewProjectDialog.TemplateBackgroundColor.ToGdkColor ();
+    Color templateSectionSeparatorColor = Styles.NewProjectDialog.TemplateSectionSeparatorColor.ToGdkColor ();
 
-		VBox centreVBox;
-		HBox templatesHBox;
-		Button cancelButton;
-		Button previousButton;
-		Button nextButton;
-		Label topBannerLabel;
+    VBox centreVBox;
+    HBox templatesHBox;
+    Button cancelButton;
+    Button previousButton;
+    Button nextButton;
+    Label topBannerLabel;
 
-		TreeView templateCategoriesTreeView;
-		const int TemplateCategoryNameColumn = 0;
-		const int TemplateCategoryIconColumn = 1;
-		const int TemplateCategoryColumn = 2;
-		TreeStore templateCategoriesTreeStore =
-			new TreeStore(typeof (string), typeof (Xwt.Drawing.Image), typeof(TemplateCategory));
-		TreeView templatesTreeView;
-		// DO NOT REMOVE
-		// This column is not used here, but is required for
-		// external UI tests which need a plain string name inside the model
-		// This is a reminder to not remove or abuse this column for other purposes
-		const int TemplateNameColumn = 0;
-		// DO NOT REMOVE
-		const int TemplateIconColumn = 1;
-		const int TemplateColumn = 2;
-		const int TemplateOwnCategoryNameColumn = 3;
-		const int TemplateA11yLanguageNameColumn = 4;
-		TreeStore templatesTreeStore =
-			new TreeStore(typeof (string), typeof (Xwt.Drawing.Image), typeof(SolutionTemplate), typeof (string), typeof (string));
-		VBox templateVBox;
-		ImageView templateImage;
-		Label templateNameLabel;
-		Label templateDescriptionLabel;
-		GtkProjectConfigurationWidget projectConfigurationWidget;
-		GtkTemplateCellRenderer templateTextRenderer;
-		GtkTemplateCategoryCellRenderer categoryTextRenderer;
-		LanguageCellRenderer languageCellRenderer;
+    TreeView templateCategoriesTreeView;
+    const int TemplateCategoryNameColumn = 0;
+    const int TemplateCategoryIconColumn = 1;
+    const int TemplateCategoryColumn = 2;
+    TreeStore templateCategoriesTreeStore =
+      new TreeStore(typeof (string), typeof (Xwt.Drawing.Image), typeof(TemplateCategory));
+    TreeView templatesTreeView;
+    // DO NOT REMOVE
+    // This column is not used here, but is required for
+    // external UI tests which need a plain string name inside the model
+    // This is a reminder to not remove or abuse this column for other purposes
+    const int TemplateNameColumn = 0;
+    // DO NOT REMOVE
+    const int TemplateIconColumn = 1;
+    const int TemplateColumn = 2;
+    const int TemplateOwnCategoryNameColumn = 3;
+    const int TemplateA11yLanguageNameColumn = 4;
+    TreeStore templatesTreeStore =
+      new TreeStore(typeof (string), typeof (Xwt.Drawing.Image), typeof(SolutionTemplate), typeof (string), typeof (string));
+    VBox templateVBox;
+    ImageView templateImage;
+    Label templateNameLabel;
+    Label templateDescriptionLabel;
+    GtkProjectConfigurationWidget projectConfigurationWidget;
+    GtkTemplateCellRenderer templateTextRenderer;
+    GtkTemplateCategoryCellRenderer categoryTextRenderer;
+    LanguageCellRenderer languageCellRenderer;
 
-		void Build ()
-		{
-			BorderWidth = 0;
-			DefaultWidth = 901;
-			DefaultHeight = 632;
+    void Build ()
+    {
+      BorderWidth = 0;
+      DefaultWidth = 901;
+      DefaultHeight = 632;
 
-			Name = "wizard_dialog";
-			Title = GettextCatalog.GetString ("New Project");
+      Name = "wizard_dialog";
+      Title = GettextCatalog.GetString ("New Project");
 
-			projectConfigurationWidget = new GtkProjectConfigurationWidget ();
-			projectConfigurationWidget.Name = "projectConfigurationWidget";
+      projectConfigurationWidget = new GtkProjectConfigurationWidget ();
+      projectConfigurationWidget.Name = "projectConfigurationWidget";
 
-			// Top banner of dialog.
-			var topLabelEventBox = new EventBox ();
-			topLabelEventBox.Accessible.SetShouldIgnore (true);
-			topLabelEventBox.Name = "topLabelEventBox";
-			topLabelEventBox.HeightRequest = 52;
-			topLabelEventBox.ModifyBg (StateType.Normal, bannerBackgroundColor);
-			topLabelEventBox.ModifyFg (StateType.Normal, whiteColor);
-			topLabelEventBox.BorderWidth = 0;
+      // Top banner of dialog.
+      var topLabelEventBox = new EventBox ();
+      topLabelEventBox.Accessible.SetShouldIgnore (true);
+      topLabelEventBox.Name = "topLabelEventBox";
+      topLabelEventBox.HeightRequest = 52;
+      topLabelEventBox.ModifyBg (StateType.Normal, bannerBackgroundColor);
+      topLabelEventBox.ModifyFg (StateType.Normal, whiteColor);
+      topLabelEventBox.BorderWidth = 0;
 
-			var topBannerBottomEdgeLineEventBox = new EventBox ();
-			topBannerBottomEdgeLineEventBox.Accessible.SetShouldIgnore (true);
-			topBannerBottomEdgeLineEventBox.Name = "topBannerBottomEdgeLineEventBox";
-			topBannerBottomEdgeLineEventBox.HeightRequest = 1;
-			topBannerBottomEdgeLineEventBox.ModifyBg (StateType.Normal, bannerLineColor);
-			topBannerBottomEdgeLineEventBox.BorderWidth = 0;
+      var topBannerBottomEdgeLineEventBox = new EventBox ();
+      topBannerBottomEdgeLineEventBox.Accessible.SetShouldIgnore (true);
+      topBannerBottomEdgeLineEventBox.Name = "topBannerBottomEdgeLineEventBox";
+      topBannerBottomEdgeLineEventBox.HeightRequest = 1;
+      topBannerBottomEdgeLineEventBox.ModifyBg (StateType.Normal, bannerLineColor);
+      topBannerBottomEdgeLineEventBox.BorderWidth = 0;
 
-			topBannerLabel = new Label ();
-			topBannerLabel.Name = "topBannerLabel";
-			topBannerLabel.Accessible.Name = "topBannerLabel";
-			//Pango.FontDescription font = topBannerLabel.Style.FontDescription.Copy (); // UNDONE: VV: Use FontService?
-			//font.Size = (int)(font.Size * 2.0);
-			//font.Weight = Pango.Weight.Bold;
-			//topBannerLabel.ModifyFont (font);
-			topBannerLabel.ModifyFg (StateType.Normal, whiteColor);
-			var topLabelHBox = new HBox ();
-			topLabelHBox.Accessible.SetShouldIgnore (true);
-			topLabelHBox.Name = "topLabelHBox";
-			topLabelHBox.PackStart (topBannerLabel, false, false, 20);
-			topLabelEventBox.Add (topLabelHBox);
-			ContentArea.PackStart (topLabelEventBox, false, false, 0);
-			ContentArea.PackStart (topBannerBottomEdgeLineEventBox, false, false, 0);
-			// Main templates section.
-			centreVBox = new VBox ();
-			centreVBox.Accessible.SetShouldIgnore (true);
-			centreVBox.Name = "centreVBox";
-			ContentArea.PackStart (centreVBox, true, true, 0);
-			templatesHBox = new HBox ();
-			templatesHBox.Accessible.SetShouldIgnore (true);
-			templatesHBox.Name = "templatesHBox";
-			centreVBox.PackEnd (templatesHBox, true, true, 0);
+      topBannerLabel = new Label ();
+      topBannerLabel.Name = "topBannerLabel";
+      topBannerLabel.Accessible.Name = "topBannerLabel";
+      //Pango.FontDescription font = topBannerLabel.Style.FontDescription.Copy (); // UNDONE: VV: Use FontService?
+      //font.Size = (int)(font.Size * 2.0);
+      //font.Weight = Pango.Weight.Bold;
+      //topBannerLabel.ModifyFont (font);
+      topBannerLabel.ModifyFg (StateType.Normal, whiteColor);
+      var topLabelHBox = new HBox ();
+      topLabelHBox.Accessible.SetShouldIgnore (true);
+      topLabelHBox.Name = "topLabelHBox";
+      topLabelHBox.PackStart (topBannerLabel, false, false, 20);
+      topLabelEventBox.Add (topLabelHBox);
+      ContentArea.PackStart (topLabelEventBox, false, false, 0);
+      ContentArea.PackStart (topBannerBottomEdgeLineEventBox, false, false, 0);
+      // Main templates section.
+      centreVBox = new VBox ();
+      centreVBox.Accessible.SetShouldIgnore (true);
+      centreVBox.Name = "centreVBox";
+      ContentArea.PackStart (centreVBox, true, true, 0);
+      templatesHBox = new HBox ();
+      templatesHBox.Accessible.SetShouldIgnore (true);
+      templatesHBox.Name = "templatesHBox";
+      centreVBox.PackEnd (templatesHBox, true, true, 0);
 
-			// Template categories.
-			var templateCategoriesBgBox = new EventBox ();
-			templateCategoriesBgBox.Accessible.SetShouldIgnore (true);
-			templateCategoriesBgBox.Name = "templateCategoriesVBox";
-			templateCategoriesBgBox.BorderWidth = 0;
-			templateCategoriesBgBox.ModifyBg (StateType.Normal, categoriesBackgroundColor);
-			templateCategoriesBgBox.WidthRequest = 220;
-			var templateCategoriesScrolledWindow = new ScrolledWindow ();
-			templateCategoriesScrolledWindow.Name = "templateCategoriesScrolledWindow";
-			templateCategoriesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
+      // Template categories.
+      var templateCategoriesBgBox = new EventBox ();
+      templateCategoriesBgBox.Accessible.SetShouldIgnore (true);
+      templateCategoriesBgBox.Name = "templateCategoriesVBox";
+      templateCategoriesBgBox.BorderWidth = 0;
+      templateCategoriesBgBox.ModifyBg (StateType.Normal, categoriesBackgroundColor);
+      templateCategoriesBgBox.WidthRequest = 220;
+      var templateCategoriesScrolledWindow = new ScrolledWindow ();
+      templateCategoriesScrolledWindow.Name = "templateCategoriesScrolledWindow";
+      templateCategoriesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
 
-			// Template categories tree view.
-			templateCategoriesTreeView = new TreeView ();
-			templateCategoriesTreeView.Name = "templateCategoriesTreeView";
-			templateCategoriesTreeView.Accessible.Name = "templateCategoriesTreeView";
-			templateCategoriesTreeView.Accessible.SetTitle (GettextCatalog.GetString ("Project Categories"));
-			templateCategoriesTreeView.Accessible.Description = GettextCatalog.GetString ("Select the project category to see all possible project templates");
-			templateCategoriesTreeView.BorderWidth = 0;
-			templateCategoriesTreeView.HeadersVisible = false;
-			templateCategoriesTreeView.Model = templateCategoriesTreeStore;
-			templateCategoriesTreeView.SearchColumn = -1; // disable the interactive search
-			templateCategoriesTreeView.ShowExpanders = false;
-			templateCategoriesTreeView.AppendColumn (CreateTemplateCategoriesTreeViewColumn ());
-			templateCategoriesScrolledWindow.Add (templateCategoriesTreeView);
-			templateCategoriesBgBox.Add (templateCategoriesScrolledWindow);
-			templatesHBox.PackStart (templateCategoriesBgBox, false, false, 0);
+      // Template categories tree view.
+      templateCategoriesTreeView = new TreeView ();
+      templateCategoriesTreeView.Name = "templateCategoriesTreeView";
+      templateCategoriesTreeView.Accessible.Name = "templateCategoriesTreeView";
+      templateCategoriesTreeView.Accessible.SetTitle (GettextCatalog.GetString ("Project Categories"));
+      templateCategoriesTreeView.Accessible.Description = GettextCatalog.GetString ("Select the project category to see all possible project templates");
+      templateCategoriesTreeView.BorderWidth = 0;
+      templateCategoriesTreeView.HeadersVisible = false;
+      templateCategoriesTreeView.Model = templateCategoriesTreeStore;
+      templateCategoriesTreeView.SearchColumn = -1; // disable the interactive search
+      templateCategoriesTreeView.ShowExpanders = false;
+      templateCategoriesTreeView.AppendColumn (CreateTemplateCategoriesTreeViewColumn ());
+      templateCategoriesScrolledWindow.Add (templateCategoriesTreeView);
+      templateCategoriesBgBox.Add (templateCategoriesScrolledWindow);
+      templatesHBox.PackStart (templateCategoriesBgBox, false, false, 0);
 
-			// Templates.
-			var templatesBgBox = new EventBox ();
-			templatesBgBox.Accessible.SetShouldIgnore (true);
-			templatesBgBox.ModifyBg (StateType.Normal, templateListBackgroundColor);
-			templatesBgBox.Name = "templatesVBox";
-			templatesBgBox.WidthRequest = 400;
-			templatesHBox.PackStart (templatesBgBox, false, false, 0);
-			var templatesScrolledWindow = new ScrolledWindow ();
-			templatesScrolledWindow.Name = "templatesScrolledWindow";
-			templatesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
+      // Templates.
+      var templatesBgBox = new EventBox ();
+      templatesBgBox.Accessible.SetShouldIgnore (true);
+      templatesBgBox.ModifyBg (StateType.Normal, templateListBackgroundColor);
+      templatesBgBox.Name = "templatesVBox";
+      templatesBgBox.WidthRequest = 400;
+      templatesHBox.PackStart (templatesBgBox, false, false, 0);
+      var templatesScrolledWindow = new ScrolledWindow ();
+      templatesScrolledWindow.Name = "templatesScrolledWindow";
+      templatesScrolledWindow.HscrollbarPolicy = PolicyType.Automatic;
 
-			// Templates tree view.
-			templatesTreeView = new TreeView ();
-			templatesTreeView.Name = "templatesTreeView";
-			templatesTreeView.Accessible.Name = "templatesTreeView";
-			templatesTreeView.Accessible.SetTitle (GettextCatalog.GetString ("Project Templates"));
-			templatesTreeView.Accessible.Description = GettextCatalog.GetString ("Select the project template");
-			templatesTreeView.HeadersVisible = false;
-			templatesTreeView.Model = templatesTreeStore;
-			templatesTreeView.SearchColumn = -1; // disable the interactive search
-			templatesTreeView.ShowExpanders = false;
-			templatesTreeView.AppendColumn (CreateTemplateListTreeViewColumn ());
-			templatesScrolledWindow.Add (templatesTreeView);
-			templatesBgBox.Add (templatesScrolledWindow);
+      // Templates tree view.
+      templatesTreeView = new TreeView ();
+      templatesTreeView.Name = "templatesTreeView";
+      templatesTreeView.Accessible.Name = "templatesTreeView";
+      templatesTreeView.Accessible.SetTitle (GettextCatalog.GetString ("Project Templates"));
+      templatesTreeView.Accessible.Description = GettextCatalog.GetString ("Select the project template");
+      templatesTreeView.HeadersVisible = false;
+      templatesTreeView.Model = templatesTreeStore;
+      templatesTreeView.SearchColumn = -1; // disable the interactive search
+      templatesTreeView.ShowExpanders = false;
+      templatesTreeView.AppendColumn (CreateTemplateListTreeViewColumn ());
+      templatesScrolledWindow.Add (templatesTreeView);
+      templatesBgBox.Add (templatesScrolledWindow);
 
-			// Accessibilityy
-			templateCategoriesTreeView.Accessible.AddLinkedUIElement (templatesTreeView.Accessible);
+      // Accessibilityy
+      templateCategoriesTreeView.Accessible.AddLinkedUIElement (templatesTreeView.Accessible);
 
-			// Template
-			var templateEventBox = new EventBox ();
-			templateEventBox.Accessible.SetShouldIgnore (true);
-			templateEventBox.Name = "templateEventBox";
-			templateEventBox.ModifyBg (StateType.Normal, templateBackgroundColor);
-			templatesHBox.PackStart (templateEventBox, true, true, 0);
-			templateVBox = new VBox ();
-			templateVBox.Accessible.SetShouldIgnore (true);
-			templateVBox.Visible = false;
-			templateVBox.BorderWidth = 20;
-			templateVBox.Spacing = 10;
-			// A wrapped description can request a different height when this page is
-			// reattached. Keep the preview scrollable within the wizard's allocation.
-			var preview = new ScrolledWindow {
-				ShadowType = ShadowType.None,
-				HscrollbarPolicy = PolicyType.Never,
-				VscrollbarPolicy = PolicyType.Automatic
-			};
-			preview.AddWithViewport (templateVBox);
-			((Viewport)preview.Child).ShadowType = ShadowType.None;
-			templateEventBox.Add (preview);
+      // Template
+      var templateEventBox = new EventBox ();
+      templateEventBox.Accessible.SetShouldIgnore (true);
+      templateEventBox.Name = "templateEventBox";
+      templateEventBox.ModifyBg (StateType.Normal, templateBackgroundColor);
+      templatesHBox.PackStart (templateEventBox, true, true, 0);
+      templateVBox = new VBox ();
+      templateVBox.Accessible.SetShouldIgnore (true);
+      templateVBox.Visible = false;
+      templateVBox.BorderWidth = 20;
+      templateVBox.Spacing = 10;
+      // A wrapped description can request a different height when this page is
+      // reattached. Keep the preview scrollable within the wizard's allocation.
+      var preview = new ScrolledWindow {
+        ShadowType = ShadowType.None,
+        HscrollbarPolicy = PolicyType.Never,
+        VscrollbarPolicy = PolicyType.Automatic
+      };
+      preview.AddWithViewport (templateVBox);
+      ((Viewport)preview.Child).ShadowType = ShadowType.None;
+      templateEventBox.Add (preview);
 
-			// Template large image.
-			templateImage = new ImageView ();
-			templateImage.Accessible.SetShouldIgnore (true);
-			templateImage.Name = "templateImage";
-			templateImage.HeightRequest = 140;
-			templateImage.WidthRequest = 240;
-			templateVBox.PackStart (templateImage, false, false, 10);
+      // Template large image.
+      templateImage = new ImageView ();
+      templateImage.Accessible.SetShouldIgnore (true);
+      templateImage.Name = "templateImage";
+      templateImage.HeightRequest = 140;
+      templateImage.WidthRequest = 240;
+      templateVBox.PackStart (templateImage, false, false, 10);
 
-			// Template description.
-			templateNameLabel = new Label ();
-			templateNameLabel.Name = "templateNameLabel";
-			templateNameLabel.Accessible.Name = "templateNameLabel";
-			templateNameLabel.Accessible.Description = GettextCatalog.GetString ("The name of the selected template");
-			templateNameLabel.WidthRequest = 240;
-			templateNameLabel.Wrap = true;
-			templateNameLabel.MaxWidthChars = 1;
-			templateNameLabel.LineWrapMode = Pango.WrapMode.WordChar;
-			templateNameLabel.Xalign = 0;
-			templateNameLabel.Markup = MarkupTemplateName ("TemplateName");
-			templateVBox.PackStart (templateNameLabel, false, false, 0);
-			templateDescriptionLabel = new Label ();
-			templateDescriptionLabel.Name = "templateDescriptionLabel";
-			templateDescriptionLabel.Accessible.Name = "templateDescriptionLabel";
-			templateDescriptionLabel.Accessible.SetLabel (GettextCatalog.GetString ("The description of the selected template"));
-			templateDescriptionLabel.WidthRequest = 240;
-			templateDescriptionLabel.Wrap = true;
-			templateDescriptionLabel.MaxWidthChars = 1;
-			templateDescriptionLabel.LineWrapMode = Pango.WrapMode.WordChar;
-			templateDescriptionLabel.Xalign = 0;
-			templateVBox.PackStart (templateDescriptionLabel, false, false, 0);
+      // Template description.
+      templateNameLabel = new Label ();
+      templateNameLabel.Name = "templateNameLabel";
+      templateNameLabel.Accessible.Name = "templateNameLabel";
+      templateNameLabel.Accessible.Description = GettextCatalog.GetString ("The name of the selected template");
+      templateNameLabel.WidthRequest = 240;
+      templateNameLabel.Wrap = true;
+      templateNameLabel.MaxWidthChars = 1;
+      templateNameLabel.LineWrapMode = Pango.WrapMode.WordChar;
+      templateNameLabel.Xalign = 0;
+      templateNameLabel.Markup = MarkupTemplateName ("TemplateName");
+      templateVBox.PackStart (templateNameLabel, false, false, 0);
+      templateDescriptionLabel = new Label ();
+      templateDescriptionLabel.Name = "templateDescriptionLabel";
+      templateDescriptionLabel.Accessible.Name = "templateDescriptionLabel";
+      templateDescriptionLabel.Accessible.SetLabel (GettextCatalog.GetString ("The description of the selected template"));
+      templateDescriptionLabel.WidthRequest = 240;
+      templateDescriptionLabel.Wrap = true;
+      templateDescriptionLabel.MaxWidthChars = 1;
+      templateDescriptionLabel.LineWrapMode = Pango.WrapMode.WordChar;
+      templateDescriptionLabel.Xalign = 0;
+      templateVBox.PackStart (templateDescriptionLabel, false, false, 0);
 
-			var tempLabel = new Label ();
-			tempLabel.Accessible.SetShouldIgnore (true);
-			templateVBox.PackStart (tempLabel, true, true, 0);
+      var tempLabel = new Label ();
+      tempLabel.Accessible.SetShouldIgnore (true);
+      templateVBox.PackStart (tempLabel, true, true, 0);
 
-			templatesTreeView.Accessible.AddLinkedUIElement (templateNameLabel.Accessible);
-			templatesTreeView.Accessible.AddLinkedUIElement (templateDescriptionLabel.Accessible);
+      templatesTreeView.Accessible.AddLinkedUIElement (templateNameLabel.Accessible);
+      templatesTreeView.Accessible.AddLinkedUIElement (templateDescriptionLabel.Accessible);
 
-			// Template - button separator.
-			var templateSectionSeparatorEventBox = new EventBox ();
-			templateSectionSeparatorEventBox.Accessible.SetShouldIgnore (true);
-			templateSectionSeparatorEventBox.Name = "templateSectionSeparatorEventBox";
-			templateSectionSeparatorEventBox.HeightRequest = 1;
-			templateSectionSeparatorEventBox.ModifyBg (StateType.Normal, templateSectionSeparatorColor);
-			ContentArea.PackStart (templateSectionSeparatorEventBox, false, false, 0);
+      // Template - button separator.
+      var templateSectionSeparatorEventBox = new EventBox ();
+      templateSectionSeparatorEventBox.Accessible.SetShouldIgnore (true);
+      templateSectionSeparatorEventBox.Name = "templateSectionSeparatorEventBox";
+      templateSectionSeparatorEventBox.HeightRequest = 1;
+      templateSectionSeparatorEventBox.ModifyBg (StateType.Normal, templateSectionSeparatorColor);
+      ContentArea.PackStart (templateSectionSeparatorEventBox, false, false, 0);
 
-			// Buttons at bottom of dialog.
-			var bottomHBox = new HBox ();
-			bottomHBox.Accessible.SetShouldIgnore (true);
-			bottomHBox.Name = "bottomHBox";
-			bottomHBox.HeightRequest = 65;
-			ContentArea.PackStart (bottomHBox, false, false, 0);
+      // Buttons at bottom of dialog.
+      var bottomHBox = new HBox ();
+      bottomHBox.Accessible.SetShouldIgnore (true);
+      bottomHBox.Name = "bottomHBox";
+      bottomHBox.HeightRequest = 65;
+      ContentArea.PackStart (bottomHBox, false, false, 0);
 
-			// Cancel button - bottom left.
-			var cancelButtonBox = new HButtonBox ();
-			cancelButtonBox.Accessible.SetShouldIgnore (true);
-			cancelButtonBox.Name = "cancelButtonBox";
-			cancelButtonBox.BorderWidth = 16;
-			cancelButton = new Button ();
-			cancelButton.Name = "cancelButton";
-			cancelButton.Accessible.Name = "cancelButton";
-			cancelButton.Accessible.Description = GettextCatalog.GetString ("Cancel the dialog");
-			cancelButton.Label = GettextCatalog.GetString ("Cancel");
-			cancelButton.UseStock = true;
-			cancelButtonBox.PackStart (cancelButton, false, false, 0);
-			bottomHBox.PackStart (cancelButtonBox, false, false, 0);
+      // Cancel button - bottom left.
+      var cancelButtonBox = new HButtonBox ();
+      cancelButtonBox.Accessible.SetShouldIgnore (true);
+      cancelButtonBox.Name = "cancelButtonBox";
+      cancelButtonBox.BorderWidth = 16;
+      cancelButton = new Button ();
+      cancelButton.Name = "cancelButton";
+      cancelButton.Accessible.Name = "cancelButton";
+      cancelButton.Accessible.Description = GettextCatalog.GetString ("Cancel the dialog");
+      cancelButton.Label = GettextCatalog.GetString ("Cancel");
+      cancelButton.UseStock = true;
+      cancelButtonBox.PackStart (cancelButton, false, false, 0);
+      bottomHBox.PackStart (cancelButtonBox, false, false, 0);
 
-			// Previous button - bottom right.
-			var previousNextButtonBox = new HButtonBox ();
-			previousNextButtonBox.Accessible.SetShouldIgnore (true);
-			previousNextButtonBox.Name = "previousNextButtonBox";
-			previousNextButtonBox.BorderWidth = 16;
-			previousNextButtonBox.Spacing = 9;
-			bottomHBox.PackStart (previousNextButtonBox, true, true, 0);
-			previousNextButtonBox.Layout = ButtonBoxStyle.End;
+      // Previous button - bottom right.
+      var previousNextButtonBox = new HButtonBox ();
+      previousNextButtonBox.Accessible.SetShouldIgnore (true);
+      previousNextButtonBox.Name = "previousNextButtonBox";
+      previousNextButtonBox.BorderWidth = 16;
+      previousNextButtonBox.Spacing = 9;
+      bottomHBox.PackStart (previousNextButtonBox, true, true, 0);
+      previousNextButtonBox.Layout = ButtonBoxStyle.End;
 
-			previousButton = new Button ();
-			previousButton.Name = "previousButton";
-			previousButton.Accessible.Name = "previousButton";
-			previousButton.Accessible.Description = GettextCatalog.GetString ("Return to the previous page");
-			previousButton.Label = GettextCatalog.GetString ("Previous");
-			previousButton.Sensitive = false;
-			previousNextButtonBox.PackEnd (previousButton, false, true, 0);
+      previousButton = new Button ();
+      previousButton.Name = "previousButton";
+      previousButton.Accessible.Name = "previousButton";
+      previousButton.Accessible.Description = GettextCatalog.GetString ("Return to the previous page");
+      previousButton.Label = GettextCatalog.GetString ("Previous");
+      previousButton.Sensitive = false;
+      previousNextButtonBox.PackEnd (previousButton, false, true, 0);
 
-			// Next button - bottom right.
-			nextButton = new Button ();
-			nextButton.Name = "nextButton";
-			nextButton.Accessible.Name = "nextButton";
-			nextButton.Accessible.Description = GettextCatalog.GetString ("Move to the next page");
-			nextButton.Label = GettextCatalog.GetString ("Next");
-			previousNextButtonBox.PackEnd (nextButton, false, true, 0);
+      // Next button - bottom right.
+      nextButton = new Button ();
+      nextButton.Name = "nextButton";
+      nextButton.Accessible.Name = "nextButton";
+      nextButton.Accessible.Description = GettextCatalog.GetString ("Move to the next page");
+      nextButton.Label = GettextCatalog.GetString ("Next");
+      previousNextButtonBox.PackEnd (nextButton, false, true, 0);
 
-			// Remove default button action area.
-			ContentArea.Remove (ActionArea);
+      // Remove default button action area.
+      ContentArea.Remove (ActionArea);
 
-			if (Child != null) {
-				Child.ShowAll ();
-			}
+      if (Child != null) {
+        Child.ShowAll ();
+      }
 
-			templatesTreeView.HasFocus = true;
-			Resizable = false;
-		}
+      templatesTreeView.HasFocus = true;
+      Resizable = false;
+    }
 
-		TreeViewColumn CreateTemplateCategoriesTreeViewColumn ()
-		{
-			var column = new TreeViewColumn ();
+    TreeViewColumn CreateTemplateCategoriesTreeViewColumn ()
+    {
+      var column = new TreeViewColumn ();
 
-			categoryTextRenderer = new GtkTemplateCategoryCellRenderer ();
-			categoryTextRenderer.Xpad = 17;
-			categoryTextRenderer.Ypad = 0;
-			categoryTextRenderer.CellBackgroundGdk = categoriesBackgroundColor;
+      categoryTextRenderer = new GtkTemplateCategoryCellRenderer ();
+      categoryTextRenderer.Xpad = 17;
+      categoryTextRenderer.Ypad = 0;
+      categoryTextRenderer.CellBackgroundGdk = categoriesBackgroundColor;
 
-			column.PackStart (categoryTextRenderer, true);
-			column.AddAttribute (categoryTextRenderer, "markup", column: 0);
+      column.PackStart (categoryTextRenderer, true);
+      column.AddAttribute (categoryTextRenderer, "markup", column: 0);
 
-			column.SetCellDataFunc (categoryTextRenderer, SetTemplateCategoryCellData);
+      column.SetCellDataFunc (categoryTextRenderer, SetTemplateCategoryCellData);
 
-			return column;
-		}
+      return column;
+    }
 
-		TreeViewColumn CreateTemplateListTreeViewColumn ()
-		{
-			var column = new TreeViewColumn ();
+    TreeViewColumn CreateTemplateListTreeViewColumn ()
+    {
+      var column = new TreeViewColumn ();
 
-			templateTextRenderer = new GtkTemplateCellRenderer ();
-			templateTextRenderer.Xpad = 14;
-			templateTextRenderer.Ypad = 0;
-			templateTextRenderer.Ellipsize = Pango.EllipsizeMode.End;
-			templateTextRenderer.CellBackgroundGdk = templateListBackgroundColor;
+      templateTextRenderer = new GtkTemplateCellRenderer ();
+      templateTextRenderer.Xpad = 14;
+      templateTextRenderer.Ypad = 0;
+      templateTextRenderer.Ellipsize = Pango.EllipsizeMode.End;
+      templateTextRenderer.CellBackgroundGdk = templateListBackgroundColor;
 
-			column.PackStart (templateTextRenderer, true);
-			column.AddAttribute (templateTextRenderer, "markup", column: 0);
+      column.PackStart (templateTextRenderer, true);
+      column.AddAttribute (templateTextRenderer, "markup", column: 0);
 
-			column.SetCellDataFunc (templateTextRenderer, SetTemplateTextCellData);
+      column.SetCellDataFunc (templateTextRenderer, SetTemplateTextCellData);
 
-			languageCellRenderer = new LanguageCellRenderer ();
-			languageCellRenderer.CellBackgroundGdk = templateListBackgroundColor;
+      languageCellRenderer = new LanguageCellRenderer ();
+      languageCellRenderer.CellBackgroundGdk = templateListBackgroundColor;
 
-			column.PackEnd (languageCellRenderer, false);
-			column.SetCellDataFunc (languageCellRenderer, SetLanguageCellData);
-			return column;
-		}
+      column.PackEnd (languageCellRenderer, false);
+      column.SetCellDataFunc (languageCellRenderer, SetLanguageCellData);
+      return column;
+    }
 
-		/// <summary>
-		/// When the dialog has Resizable set to false then the DefaultHeight and
-		/// DefaultWidth are ignored and the size for the dialog changes to fit the
-		/// widgets which will sometimes shrink the dialog. The size also changes
-		/// on moving from page to page so override the requisition if it is too small.
-		/// </summary>
-		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
-		{
-			base.OnGetPreferredHeight (out min_height, out natural_height);
+    /// <summary>
+    /// When the dialog has Resizable set to false then the DefaultHeight and
+    /// DefaultWidth are ignored and the size for the dialog changes to fit the
+    /// widgets which will sometimes shrink the dialog. The size also changes
+    /// on moving from page to page so override the requisition if it is too small.
+    /// </summary>
+    protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
+    {
+      base.OnGetPreferredHeight (out min_height, out natural_height);
 
-			if (min_height < DefaultHeight)
-				min_height = DefaultHeight;
-			natural_height = min_height;
-		}
+      if (min_height < DefaultHeight)
+        min_height = DefaultHeight;
+      natural_height = min_height;
+    }
 
-		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
-		{
-			base.OnGetPreferredWidth (out min_width, out natural_width);
+    protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
+    {
+      base.OnGetPreferredWidth (out min_width, out natural_width);
 
-			if (min_width < DefaultWidth)
-				min_width = DefaultWidth;
-			natural_width = min_width;
-		}
-	}
+      if (min_width < DefaultWidth)
+        min_width = DefaultWidth;
+      natural_width = min_width;
+    }
+  }
 }
 

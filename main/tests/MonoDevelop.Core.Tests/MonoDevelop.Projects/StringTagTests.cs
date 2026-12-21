@@ -34,158 +34,158 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class StringTagTests: TestBase
-	{
-		[Test]
-		public async Task ProjectTags ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution sol = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var p = (DotNetProject) sol.Items [0];
-			sol.LocalAuthorInformation = new AuthorInformation ("test name", "test email", "test copy", "test company", "test trademark");
+  [TestFixture]
+  public class StringTagTests: TestBase
+  {
+    [Test]
+    public async Task ProjectTags ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution sol = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var p = (DotNetProject) sol.Items [0];
+      sol.LocalAuthorInformation = new AuthorInformation ("test name", "test email", "test copy", "test company", "test trademark");
 
-			var model = p.GetStringTagModel (ConfigurationSelector.Default);
+      var model = p.GetStringTagModel (ConfigurationSelector.Default);
 
-			Assert.AreEqual ("ConsoleProject", model.GetValue ("ProjectName"));
-			Assert.AreEqual ("test copy", model.GetValue ("AUTHORCOPYRIGHT"));
-			Assert.AreEqual ("test company", model.GetValue ("AUTHORCOMPANY"));
-			Assert.AreEqual ("test trademark", model.GetValue ("AUTHORTRADEMARK"));
-			Assert.AreEqual ("test email", model.GetValue ("AUTHOREMAIL"));
-			Assert.AreEqual ("test name", model.GetValue ("AUTHORNAME"));
-			Assert.AreEqual (p.BaseDirectory, model.GetValue ("PROJECTDIR"));
-			Assert.AreEqual (p.FileName, model.GetValue ("PROJECTFILE"));
+      Assert.AreEqual ("ConsoleProject", model.GetValue ("ProjectName"));
+      Assert.AreEqual ("test copy", model.GetValue ("AUTHORCOPYRIGHT"));
+      Assert.AreEqual ("test company", model.GetValue ("AUTHORCOMPANY"));
+      Assert.AreEqual ("test trademark", model.GetValue ("AUTHORTRADEMARK"));
+      Assert.AreEqual ("test email", model.GetValue ("AUTHOREMAIL"));
+      Assert.AreEqual ("test name", model.GetValue ("AUTHORNAME"));
+      Assert.AreEqual (p.BaseDirectory, model.GetValue ("PROJECTDIR"));
+      Assert.AreEqual (p.FileName, model.GetValue ("PROJECTFILE"));
 
-			Assert.AreEqual (sol.FileName, model.GetValue ("SolutionFile"));
-			Assert.AreEqual ("ConsoleProject", model.GetValue ("SolutionName"));
-			Assert.AreEqual (sol.ItemDirectory, model.GetValue ("SolutionDir"));
-			Assert.AreEqual ("Debug", model.GetValue ("ProjectConfig"));
-			Assert.AreEqual ("Debug", model.GetValue ("ProjectConfigName"));
-			Assert.AreEqual ("", model.GetValue ("ProjectConfigPlat"));
-			Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default), model.GetValue ("TargetFile"));
-			Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default), model.GetValue ("TargetPath"));
-			Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default).FileName, model.GetValue ("TargetName"));
-			Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default).ParentDirectory, model.GetValue ("TargetDir"));
-			Assert.AreEqual (".exe", model.GetValue ("TargetExt"));
+      Assert.AreEqual (sol.FileName, model.GetValue ("SolutionFile"));
+      Assert.AreEqual ("ConsoleProject", model.GetValue ("SolutionName"));
+      Assert.AreEqual (sol.ItemDirectory, model.GetValue ("SolutionDir"));
+      Assert.AreEqual ("Debug", model.GetValue ("ProjectConfig"));
+      Assert.AreEqual ("Debug", model.GetValue ("ProjectConfigName"));
+      Assert.AreEqual ("", model.GetValue ("ProjectConfigPlat"));
+      Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default), model.GetValue ("TargetFile"));
+      Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default), model.GetValue ("TargetPath"));
+      Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default).FileName, model.GetValue ("TargetName"));
+      Assert.AreEqual (p.GetOutputFileName (ConfigurationSelector.Default).ParentDirectory, model.GetValue ("TargetDir"));
+      Assert.AreEqual (".exe", model.GetValue ("TargetExt"));
 
-			var mdesc = p.GetStringTagModelDescription (ConfigurationSelector.Default);
-			var tt = mdesc.GetTags ().Select (t => t.Name).ToArray ();
+      var mdesc = p.GetStringTagModelDescription (ConfigurationSelector.Default);
+      var tt = mdesc.GetTags ().Select (t => t.Name).ToArray ();
 
-			Assert.That (tt.Contains ("ProjectName"));
-			Assert.That (tt.Contains ("AuthorCopyright"));
-			Assert.That (tt.Contains ("AuthorCompany"));
-			Assert.That (tt.Contains ("AuthorTrademark"));
-			Assert.That (tt.Contains ("AuthorEmail"));
-			Assert.That (tt.Contains ("AuthorName"));
-			Assert.That (tt.Contains ("ProjectDir"));
-			Assert.That (tt.Contains ("SolutionFile"));
-			Assert.That (tt.Contains ("SolutionName"));
-			Assert.That (tt.Contains ("SolutionDir"));
-			Assert.That (tt.Contains ("ProjectConfig"));
-			Assert.That (tt.Contains ("ProjectConfigName"));
-			Assert.That (tt.Contains ("ProjectConfigPlat"));
-			Assert.That (tt.Contains ("TargetFile"));
-			Assert.That (tt.Contains ("TargetPath"));
-			Assert.That (tt.Contains ("TargetName"));
-			Assert.That (tt.Contains ("TargetDir"));
+      Assert.That (tt.Contains ("ProjectName"));
+      Assert.That (tt.Contains ("AuthorCopyright"));
+      Assert.That (tt.Contains ("AuthorCompany"));
+      Assert.That (tt.Contains ("AuthorTrademark"));
+      Assert.That (tt.Contains ("AuthorEmail"));
+      Assert.That (tt.Contains ("AuthorName"));
+      Assert.That (tt.Contains ("ProjectDir"));
+      Assert.That (tt.Contains ("SolutionFile"));
+      Assert.That (tt.Contains ("SolutionName"));
+      Assert.That (tt.Contains ("SolutionDir"));
+      Assert.That (tt.Contains ("ProjectConfig"));
+      Assert.That (tt.Contains ("ProjectConfigName"));
+      Assert.That (tt.Contains ("ProjectConfigPlat"));
+      Assert.That (tt.Contains ("TargetFile"));
+      Assert.That (tt.Contains ("TargetPath"));
+      Assert.That (tt.Contains ("TargetName"));
+      Assert.That (tt.Contains ("TargetDir"));
 
-			sol.Dispose ();
-		}
+      sol.Dispose ();
+    }
 
-		[Test]
-		public async Task SolutionTags ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution sol = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var p = (DotNetProject) sol.Items [0];
-			sol.LocalAuthorInformation = new AuthorInformation ("test name", "test email", "test copy", "test company", "test trademark");
+    [Test]
+    public async Task SolutionTags ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution sol = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var p = (DotNetProject) sol.Items [0];
+      sol.LocalAuthorInformation = new AuthorInformation ("test name", "test email", "test copy", "test company", "test trademark");
 
-			var model = sol.GetStringTagModel (ConfigurationSelector.Default);
+      var model = sol.GetStringTagModel (ConfigurationSelector.Default);
 
-			Assert.AreEqual (sol.FileName, model.GetValue ("SolutionFile"));
-			Assert.AreEqual ("ConsoleProject", model.GetValue ("SolutionName"));
-			Assert.AreEqual (sol.ItemDirectory, model.GetValue ("SolutionDir"));
+      Assert.AreEqual (sol.FileName, model.GetValue ("SolutionFile"));
+      Assert.AreEqual ("ConsoleProject", model.GetValue ("SolutionName"));
+      Assert.AreEqual (sol.ItemDirectory, model.GetValue ("SolutionDir"));
 
-			var mdesc = sol.GetStringTagModelDescription (ConfigurationSelector.Default);
-			var tt = mdesc.GetTags ().Select (t => t.Name).ToArray ();
+      var mdesc = sol.GetStringTagModelDescription (ConfigurationSelector.Default);
+      var tt = mdesc.GetTags ().Select (t => t.Name).ToArray ();
 
-			Assert.That (tt.Contains ("SolutionFile"));
-			Assert.That (tt.Contains ("SolutionName"));
-			Assert.That (tt.Contains ("SolutionDir"));
+      Assert.That (tt.Contains ("SolutionFile"));
+      Assert.That (tt.Contains ("SolutionName"));
+      Assert.That (tt.Contains ("SolutionDir"));
 
-			sol.Dispose ();
-		}
+      sol.Dispose ();
+    }
 
-		[Test]
-		public async Task SolutionFolderTags ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution sol = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+    [Test]
+    public async Task SolutionFolderTags ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution sol = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
 
-			var model = sol.RootFolder.GetStringTagModel (ConfigurationSelector.Default);
+      var model = sol.RootFolder.GetStringTagModel (ConfigurationSelector.Default);
 
-			Assert.AreEqual (sol.FileName, model.GetValue ("SolutionFile"));
-			Assert.AreEqual ("ConsoleProject", model.GetValue ("SolutionName"));
-			Assert.AreEqual (sol.ItemDirectory, model.GetValue ("SolutionDir"));
+      Assert.AreEqual (sol.FileName, model.GetValue ("SolutionFile"));
+      Assert.AreEqual ("ConsoleProject", model.GetValue ("SolutionName"));
+      Assert.AreEqual (sol.ItemDirectory, model.GetValue ("SolutionDir"));
 
-			var mdesc = sol.GetStringTagModelDescription (ConfigurationSelector.Default);
-			var tt = mdesc.GetTags ().Select (t => t.Name).ToArray ();
+      var mdesc = sol.GetStringTagModelDescription (ConfigurationSelector.Default);
+      var tt = mdesc.GetTags ().Select (t => t.Name).ToArray ();
 
-			Assert.That (tt.Contains ("SolutionFile"));
-			Assert.That (tt.Contains ("SolutionName"));
-			Assert.That (tt.Contains ("SolutionDir"));
+      Assert.That (tt.Contains ("SolutionFile"));
+      Assert.That (tt.Contains ("SolutionName"));
+      Assert.That (tt.Contains ("SolutionDir"));
 
-			sol.Dispose ();
-		}
+      sol.Dispose ();
+    }
 
-		[Test]
-		public void TagsInItemExtension ()
-		{
-			var p = new TestTagProvider ();
-			StringParserService.RegisterStringTagProvider (p);
+    [Test]
+    public void TagsInItemExtension ()
+    {
+      var p = new TestTagProvider ();
+      StringParserService.RegisterStringTagProvider (p);
 
-			var node = new CustomItemNode<StringTagTestExtension> ();
-			WorkspaceObject.RegisterCustomExtension (node);
+      var node = new CustomItemNode<StringTagTestExtension> ();
+      WorkspaceObject.RegisterCustomExtension (node);
 
-			try {
-				var project = Services.ProjectService.CreateDotNetProject ("C#");
+      try {
+        var project = Services.ProjectService.CreateDotNetProject ("C#");
 
-				var modeld = project.GetStringTagModelDescription (ConfigurationSelector.Default);
-				Assert.IsTrue (modeld.GetTags ().Any (t => t.Name == "foo"));
+        var modeld = project.GetStringTagModelDescription (ConfigurationSelector.Default);
+        Assert.IsTrue (modeld.GetTags ().Any (t => t.Name == "foo"));
 
-				var model = project.GetStringTagModel (ConfigurationSelector.Default);
-				Assert.AreEqual ("bar", model.GetValue ("foo"));
+        var model = project.GetStringTagModel (ConfigurationSelector.Default);
+        Assert.AreEqual ("bar", model.GetValue ("foo"));
 
-				project.Dispose ();
-			}
-			finally {
-				StringParserService.UnregisterStringTagProvider (p);
-				WorkspaceObject.UnregisterCustomExtension (node);
-			}
-		}
-	}
+        project.Dispose ();
+      }
+      finally {
+        StringParserService.UnregisterStringTagProvider (p);
+        WorkspaceObject.UnregisterCustomExtension (node);
+      }
+    }
+  }
 
-	class StringTagTestExtension: SolutionItemExtension
-	{
-	}
+  class StringTagTestExtension: SolutionItemExtension
+  {
+  }
 
-	class TestTagProvider: StringTagProvider<StringTagTestExtension>
-	{
-		#region implemented abstract members of StringTagProvider
+  class TestTagProvider: StringTagProvider<StringTagTestExtension>
+  {
+    #region implemented abstract members of StringTagProvider
 
-		public override object GetTagValue (StringTagTestExtension instance, string tag)
-		{
-			if (tag == "FOO")
-				return "bar";
-			return null;
-		}
+    public override object GetTagValue (StringTagTestExtension instance, string tag)
+    {
+      if (tag == "FOO")
+        return "bar";
+      return null;
+    }
 
-		public override IEnumerable<StringTagDescription> GetTags ()
-		{
-			yield return new StringTagDescription ("foo", "desc");
-		}
+    public override IEnumerable<StringTagDescription> GetTags ()
+    {
+      yield return new StringTagDescription ("foo", "desc");
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

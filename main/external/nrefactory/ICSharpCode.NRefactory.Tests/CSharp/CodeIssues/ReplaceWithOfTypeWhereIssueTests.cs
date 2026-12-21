@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReplaceWithOfTypeWhereIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestCaseBasicWithFollowUpExpresison ()
-		{
-			Test<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
+  [TestFixture]
+  public class ReplaceWithOfTypeWhereIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestCaseBasicWithFollowUpExpresison ()
+    {
+      Test<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -51,12 +51,12 @@ class Test
 		obj.OfType<Test> ().Where (q => Foo (q));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -65,12 +65,12 @@ class Test
 		obj.Select (q => q as Test).Where (q => q != null);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestJunk ()
-		{
-			TestWrongContext<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
+    [Test]
+    public void TestJunk ()
+    {
+      TestWrongContext<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -78,7 +78,7 @@ class Test
 		obj.Select (x => q as Test).Where (q => q != null && true);
 	}
 }");
-			TestWrongContext<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
+      TestWrongContext<ReplaceWithOfTypeWhereIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -87,8 +87,8 @@ class Test
 	}
 }");
 
-		}
+    }
 
-	}
+  }
 }
 

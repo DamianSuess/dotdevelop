@@ -31,16 +31,16 @@ using ICSharpCode.NRefactory.Refactoring;
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
 //    [IssueDescription("Expression has some redundant items",
-//		                   Description = "Expression has some redundant items",
-//		                   Category = IssueCategories.CodeQualityIssues,
-//		                   Severity = Severity.Warning,
-//		                   AnalysisDisableKeyword = "ConditionalTernaryEqualBranch")]
-	public class DuplicateExpressionsInConditionsIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+//                       Description = "Expression has some redundant items",
+//                       Category = IssueCategories.CodeQualityIssues,
+//                       Severity = Severity.Warning,
+//                       AnalysisDisableKeyword = "ConditionalTernaryEqualBranch")]
+  public class DuplicateExpressionsInConditionsIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
         static readonly List<BinaryOperatorType> SupportedOperators = new List<BinaryOperatorType>();
         static DuplicateExpressionsInConditionsIssue()
@@ -50,13 +50,13 @@ namespace ICSharpCode.NRefactory.CSharp.Refactoring
             SupportedOperators.Add(BinaryOperatorType.ConditionalAnd);
             SupportedOperators.Add(BinaryOperatorType.ConditionalOr);
         }
-		
-		class GatherVisitor : GatherVisitorBase<DuplicateExpressionsInConditionsIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    
+    class GatherVisitor : GatherVisitorBase<DuplicateExpressionsInConditionsIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
             public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
             {
@@ -83,43 +83,43 @@ namespace ICSharpCode.NRefactory.CSharp.Refactoring
                                                     script => RemoveRedundantExpression(script, expressionRight),
                                                     expressionRight);
                     
-						AddIssue(
-							new CodeIssue(expressionRight, 
-								ctx.TranslateString(string.Format("The expression '{0}' is identical in the left branch", expressionRight)), 
-								action
-							) { IssueMarker = IssueMarker.GrayOut }
-						);
+            AddIssue(
+              new CodeIssue(expressionRight, 
+                ctx.TranslateString(string.Format("The expression '{0}' is identical in the left branch", expressionRight)), 
+                action
+              ) { IssueMarker = IssueMarker.GrayOut }
+            );
 
 
                     }
                 }
             }
 
-		    private static void RemoveRedundantExpression(Script script, AstNode expressionRight)
-		    {
+        private static void RemoveRedundantExpression(Script script, AstNode expressionRight)
+        {
                 var parent = expressionRight.Parent as BinaryOperatorExpression;
                 if(parent==null) //should never happen!
                     return;
                 script.Replace(parent, parent.Left.Clone());
-		    }
+        }
 
-		    private static List<Expression> GetExpressions(BinaryOperatorExpression binaryOperatorExpression,
-		                                       BinaryOperatorExpression expression)
-		    {
-		        var baseExpression = expression;
-		        var leftExpression = baseExpression.FirstChild as BinaryOperatorExpression;
-		        var expressions = new List<Expression>();
-		        while (leftExpression != null && binaryOperatorExpression.Operator == leftExpression.Operator)
-		        {
-		            expressions.Add(baseExpression.Right);
-		            baseExpression = leftExpression;
-		            leftExpression = leftExpression.Left as BinaryOperatorExpression;
-		        }
-		        expressions.Add(baseExpression.Right);
-		        expressions.Add(baseExpression.Left);
-		        expressions.Reverse();
-		        return expressions;
-		    }
-		}
-	}	
+        private static List<Expression> GetExpressions(BinaryOperatorExpression binaryOperatorExpression,
+                                           BinaryOperatorExpression expression)
+        {
+            var baseExpression = expression;
+            var leftExpression = baseExpression.FirstChild as BinaryOperatorExpression;
+            var expressions = new List<Expression>();
+            while (leftExpression != null && binaryOperatorExpression.Operator == leftExpression.Operator)
+            {
+                expressions.Add(baseExpression.Right);
+                baseExpression = leftExpression;
+                leftExpression = leftExpression.Left as BinaryOperatorExpression;
+            }
+            expressions.Add(baseExpression.Right);
+            expressions.Add(baseExpression.Left);
+            expressions.Reverse();
+            return expressions;
+        }
+    }
+  }  
 }

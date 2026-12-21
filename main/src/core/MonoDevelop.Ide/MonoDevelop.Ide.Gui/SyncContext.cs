@@ -36,31 +36,31 @@ using System.Runtime.Remoting.Activation;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class SyncContext
-	{
-		[ThreadStatic]
-		static SyncContext context;
-		
-		public static void SetContext (SyncContext ctx)
-		{
-			context = ctx;
-		}
-		
-		public static SyncContext GetContext ()
-		{
-			return context;
-		}
-		
-		public virtual void Dispatch (StatefulMessageHandler cb, object ob)
-		{
-			cb (ob);
-		}
-		
-		public virtual void AsyncDispatch (StatefulMessageHandler cb, object ob)
-		{
-			cb.BeginInvoke (ob, null, null);
-		}
-	}
+  public class SyncContext
+  {
+    [ThreadStatic]
+    static SyncContext context;
+    
+    public static void SetContext (SyncContext ctx)
+    {
+      context = ctx;
+    }
+    
+    public static SyncContext GetContext ()
+    {
+      return context;
+    }
+    
+    public virtual void Dispatch (StatefulMessageHandler cb, object ob)
+    {
+      cb (ob);
+    }
+    
+    public virtual void AsyncDispatch (StatefulMessageHandler cb, object ob)
+    {
+      cb.BeginInvoke (ob, null, null);
+    }
+  }
 
-	public delegate void StatefulMessageHandler (object state);
+  public delegate void StatefulMessageHandler (object state);
 }

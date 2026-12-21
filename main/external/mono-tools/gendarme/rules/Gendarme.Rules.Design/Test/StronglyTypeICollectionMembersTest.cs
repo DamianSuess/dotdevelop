@@ -2,7 +2,7 @@
 // Test.Rules.Design.StronglyTypeICollectionMembersTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -38,103 +38,103 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class StronglyTypeICollectionMembersTest : TypeRuleTestFixture<StronglyTypeICollectionMembersRule> {
+  [TestFixture]
+  public class StronglyTypeICollectionMembersTest : TypeRuleTestFixture<StronglyTypeICollectionMembersRule> {
 
-		class Case1 : ICollection {
+    class Case1 : ICollection {
 
-			public void CopyTo (Array array, int index)
-			{
-			}
+      public void CopyTo (Array array, int index)
+      {
+      }
 
-			public int Count
-			{
-				get { return 0; }
-			}
+      public int Count
+      {
+        get { return 0; }
+      }
 
-			public bool IsSynchronized
-			{
-				get { return true; }
-			}
+      public bool IsSynchronized
+      {
+        get { return true; }
+      }
 
-			public object SyncRoot
-			{
-				get { return null; }
-			}
+      public object SyncRoot
+      {
+        get { return null; }
+      }
 
-			public IEnumerator GetEnumerator ()
-			{
-				return String.Empty.GetEnumerator ();
-			}
-		}
+      public IEnumerator GetEnumerator ()
+      {
+        return String.Empty.GetEnumerator ();
+      }
+    }
 
-		class Case2 : Case1 {
-			public void CopyTo (object [] array, int index)
-			{
-			}
-		}
+    class Case2 : Case1 {
+      public void CopyTo (object [] array, int index)
+      {
+      }
+    }
 
-		class Case3 : Case2 {
-			public void CopyTo (Exception [] array, int index)
-			{
-			}
-		}
+    class Case3 : Case2 {
+      public void CopyTo (Exception [] array, int index)
+      {
+      }
+    }
 
-		class Case4 : Case3 {
-		}
+    class Case4 : Case3 {
+    }
 
-		class Case5 : ICollection {
-			void ICollection.CopyTo (Array array, int index)
-			{
-			}
+    class Case5 : ICollection {
+      void ICollection.CopyTo (Array array, int index)
+      {
+      }
 
-			int ICollection.Count
-			{
-				get { return 0; }
-			}
+      int ICollection.Count
+      {
+        get { return 0; }
+      }
 
-			bool ICollection.IsSynchronized
-			{
-				get { return false; }
-			}
+      bool ICollection.IsSynchronized
+      {
+        get { return false; }
+      }
 
-			object ICollection.SyncRoot
-			{
-				get { return null; }
-			}
+      object ICollection.SyncRoot
+      {
+        get { return null; }
+      }
 
-			IEnumerator IEnumerable.GetEnumerator ()
-			{
-				return String.Empty.GetEnumerator ();
-			}
+      IEnumerator IEnumerable.GetEnumerator ()
+      {
+        return String.Empty.GetEnumerator ();
+      }
 
-			void CopyTo (Exception [] array, int index)
-			{
-			}
-		}
+      void CopyTo (Exception [] array, int index)
+      {
+      }
+    }
 
 
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// TODO: Write tests that don't apply.
-			// AssertRuleDoesNotApply<type> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // TODO: Write tests that don't apply.
+      // AssertRuleDoesNotApply<type> ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<Case3> ();
-			AssertRuleSuccess<Case4> ();
-			AssertRuleSuccess<Case5> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<Case3> ();
+      AssertRuleSuccess<Case4> ();
+      AssertRuleSuccess<Case5> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<Case1> ();
-			AssertRuleFailure<Case2> ();
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<Case1> ();
+      AssertRuleFailure<Case2> ();
+    }
+  }
 }

@@ -32,81 +32,81 @@ using System.Text;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture]
-	public class DiffTrackerTests
-	{
-		static TextDocument GetDocument ()
-		{
-			TextDocument doc = new TextDocument ();
-			StringBuilder sb = new StringBuilder ();
-			for (int i = 0; i < 10; i++)
-				sb.AppendLine ("1234567890");
-			doc.Text = sb.ToString ();
-			doc.DiffTracker.SetBaseDocument (doc.CreateDocumentSnapshot ());
+  [TestFixture]
+  public class DiffTrackerTests
+  {
+    static TextDocument GetDocument ()
+    {
+      TextDocument doc = new TextDocument ();
+      StringBuilder sb = new StringBuilder ();
+      for (int i = 0; i < 10; i++)
+        sb.AppendLine ("1234567890");
+      doc.Text = sb.ToString ();
+      doc.DiffTracker.SetBaseDocument (doc.CreateDocumentSnapshot ());
 
-			return doc;
-		}
+      return doc;
+    }
 
-		[Test]
-		public void TestInsertChanged ()
-		{
-			var doc = GetDocument ();
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			doc.InsertText (doc.GetLine (5).Offset, "Hello");
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-		}
+    [Test]
+    public void TestInsertChanged ()
+    {
+      var doc = GetDocument ();
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      doc.InsertText (doc.GetLine (5).Offset, "Hello");
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+    }
 
-		[Test]
-		public void TestRemoveChanged ()
-		{
-			var doc = GetDocument ();
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			doc.RemoveText (doc.GetLine (5).Offset, 1);
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-		}
+    [Test]
+    public void TestRemoveChanged ()
+    {
+      var doc = GetDocument ();
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      doc.RemoveText (doc.GetLine (5).Offset, 1);
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+    }
 
-		[Test]
-		public void TestInsertLine ()
-		{
-			var doc = GetDocument ();
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			doc.InsertText (doc.GetLine (5).Offset, "Hello\n");
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-		}
+    [Test]
+    public void TestInsertLine ()
+    {
+      var doc = GetDocument ();
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      doc.InsertText (doc.GetLine (5).Offset, "Hello\n");
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+    }
 
-		[Test]
-		public void TestRemoveLine ()
-		{
-			var doc = GetDocument ();
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			doc.RemoveText (doc.GetLine (5).Offset, doc.GetLine (5).LengthIncludingDelimiter);
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-		}
+    [Test]
+    public void TestRemoveLine ()
+    {
+      var doc = GetDocument ();
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      doc.RemoveText (doc.GetLine (5).Offset, doc.GetLine (5).LengthIncludingDelimiter);
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+    }
 
-		[Test]
-		public void TestLowerLineChangeOnInsert ()
-		{
-			var doc = GetDocument ();
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			doc.InsertText (doc.GetLine (7).Offset, "Hello\n");
-			doc.InsertText (doc.GetLine (5).Offset, "Hello\n");
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (7)));
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (8)));
-		}
+    [Test]
+    public void TestLowerLineChangeOnInsert ()
+    {
+      var doc = GetDocument ();
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      doc.InsertText (doc.GetLine (7).Offset, "Hello\n");
+      doc.InsertText (doc.GetLine (5).Offset, "Hello\n");
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (7)));
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (8)));
+    }
 
 
-		[Test]
-		public void TestLowerLineChangeOnRemove ()
-		{
-			var doc = GetDocument ();
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			doc.InsertText (doc.GetLine (7).Offset, "Hello\n");
-			doc.RemoveText (doc.GetLine (5).Offset, doc.GetLine (5).LengthIncludingDelimiter);
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
-			Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (7)));
-			Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (6)));
-		}
+    [Test]
+    public void TestLowerLineChangeOnRemove ()
+    {
+      var doc = GetDocument ();
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      doc.InsertText (doc.GetLine (7).Offset, "Hello\n");
+      doc.RemoveText (doc.GetLine (5).Offset, doc.GetLine (5).LengthIncludingDelimiter);
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (5)));
+      Assert.AreEqual (TextDocument.LineState.Unchanged, doc.DiffTracker.GetLineState (doc.GetLine (7)));
+      Assert.AreEqual (TextDocument.LineState.Dirty, doc.DiffTracker.GetLineState (doc.GetLine (6)));
+    }
 
-	}
+  }
 }

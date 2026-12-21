@@ -30,58 +30,58 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Debugger
 {
-	/// <summary>
-	/// Special node used as the root of the treeview. 
-	/// </summary>
-	sealed class RootObjectValueNode : ObjectValueNode, ISupportChildObjectValueNodeReplacement
-	{
-		public RootObjectValueNode () : base (string.Empty)
-		{
-			IsExpanded = true;
-		}
+  /// <summary>
+  /// Special node used as the root of the treeview. 
+  /// </summary>
+  sealed class RootObjectValueNode : ObjectValueNode, ISupportChildObjectValueNodeReplacement
+  {
+    public RootObjectValueNode () : base (string.Empty)
+    {
+      IsExpanded = true;
+    }
 
-		public override bool HasChildren => true;
+    public override bool HasChildren => true;
 
-		public void AddValue (ObjectValueNode value)
-		{
-			AddChild (value);
-		}
+    public void AddValue (ObjectValueNode value)
+    {
+      AddChild (value);
+    }
 
-		public void AddValues (IEnumerable<ObjectValueNode> values)
-		{
-			AddChildren (values);
-		}
+    public void AddValues (IEnumerable<ObjectValueNode> values)
+    {
+      AddChildren (values);
+    }
 
-		public void RemoveValueAt (int index)
-		{
-			RemoveChildAt (index);
-		}
+    public void RemoveValueAt (int index)
+    {
+      RemoveChildAt (index);
+    }
 
-		public void ReplaceValueAt (int index, ObjectValueNode value)
-		{
-			ReplaceChildAt (index, value);
-		}
+    public void ReplaceValueAt (int index, ObjectValueNode value)
+    {
+      ReplaceChildAt (index, value);
+    }
 
-		public void Clear ()
-		{
-			ClearChildren ();
-		}
+    public void Clear ()
+    {
+      ClearChildren ();
+    }
 
-		void ISupportChildObjectValueNodeReplacement.ReplaceChildNode (ObjectValueNode node, ObjectValueNode[] newNodes)
-		{
-			var index = Children.IndexOf (node);
+    void ISupportChildObjectValueNodeReplacement.ReplaceChildNode (ObjectValueNode node, ObjectValueNode[] newNodes)
+    {
+      var index = Children.IndexOf (node);
 
-			Debug.Assert (index >= 0, "The node being replaced should be a child of this node");
+      Debug.Assert (index >= 0, "The node being replaced should be a child of this node");
 
-			if (newNodes.Length == 0) {
-				RemoveChildAt (index);
-				return;
-			}
+      if (newNodes.Length == 0) {
+        RemoveChildAt (index);
+        return;
+      }
 
-			ReplaceChildAt (index, newNodes [0]);
+      ReplaceChildAt (index, newNodes [0]);
 
-			for (int i = 1; i < newNodes.Length; i++)
-				InsertChildAt (++index, newNodes[i]);
-		}
-	}
+      for (int i = 1; i < newNodes.Length; i++)
+        InsertChildAt (++index, newNodes[i]);
+    }
+  }
 }

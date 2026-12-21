@@ -2,7 +2,7 @@
 // Unit tests for AvoidUnusedPrivateFieldsRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -39,169 +39,169 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class AvoidUnusedPrivateFieldsTest : TypeRuleTestFixture<AvoidUnusedPrivateFieldsRule> {
+  [TestFixture]
+  public class AvoidUnusedPrivateFieldsTest : TypeRuleTestFixture<AvoidUnusedPrivateFieldsRule> {
 
-		[Test]
-		public void Simple ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);	// no fields
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleSuccess (SimpleTypes.Structure);	// a few public fields
-		}
+    [Test]
+    public void Simple ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);  // no fields
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleSuccess (SimpleTypes.Structure);  // a few public fields
+    }
 
-		class ClassUnusedStaticPrivateField {
-			private static int x;
+    class ClassUnusedStaticPrivateField {
+      private static int x;
 
-			[DllImport ("libc.so")]
-			private static extern void strncpy (StringBuilder dest, string src, uint n);
-		}
+      [DllImport ("libc.so")]
+      private static extern void strncpy (StringBuilder dest, string src, uint n);
+    }
 
-		[Test]
-		public void Class ()
-		{
-			AssertRuleFailure<ClassUnusedStaticPrivateField> (1);
-		}
+    [Test]
+    public void Class ()
+    {
+      AssertRuleFailure<ClassUnusedStaticPrivateField> (1);
+    }
 
-		class ClassUnusedPrivateField {
-			private int x;
-			public int X {
-				get { return 0; }
-				set { ; }
-			}
-		}
+    class ClassUnusedPrivateField {
+      private int x;
+      public int X {
+        get { return 0; }
+        set { ; }
+      }
+    }
 
-		class ClassPrivateField {
-			private int x;
-			public int X {
-				get { return x; }
-				set { x = value; }
-			}
-		}
+    class ClassPrivateField {
+      private int x;
+      public int X {
+        get { return x; }
+        set { x = value; }
+      }
+    }
 
-		[Test]
-		public void StaticFields ()
-		{
-			AssertRuleFailure<ClassUnusedPrivateField> (1);
-			AssertRuleSuccess<ClassPrivateField> ();
-		}
+    [Test]
+    public void StaticFields ()
+    {
+      AssertRuleFailure<ClassUnusedPrivateField> (1);
+      AssertRuleSuccess<ClassPrivateField> ();
+    }
 
-		class ClassConstUnused {
-			private const string DefaultRulesFile = "rules.xml";
-			private const int PdbHiddenLine = 0xFEEFEE;
-		}
+    class ClassConstUnused {
+      private const string DefaultRulesFile = "rules.xml";
+      private const int PdbHiddenLine = 0xFEEFEE;
+    }
 
-		class ClassConstString {
-			private const string DefaultRulesFile = "rules.xml";
+    class ClassConstString {
+      private const string DefaultRulesFile = "rules.xml";
 
-			public void Show ()
-			{
-				Console.WriteLine (DefaultRulesFile);
-			}
-		}
+      public void Show ()
+      {
+        Console.WriteLine (DefaultRulesFile);
+      }
+    }
 
-		class ClassConstInt {
-			private const int PdbHiddenLine = 0xFEEFEE;
+    class ClassConstInt {
+      private const int PdbHiddenLine = 0xFEEFEE;
 
-			public void Show ()
-			{
-				Console.WriteLine (PdbHiddenLine);
-			}
-		}
+      public void Show ()
+      {
+        Console.WriteLine (PdbHiddenLine);
+      }
+    }
 
-		class ClassConstSmallInt {
-			// small enough to be changed into Ldc_I4_S
-			const int DefaultAmountOfElements = 13;
+    class ClassConstSmallInt {
+      // small enough to be changed into Ldc_I4_S
+      const int DefaultAmountOfElements = 13;
 
-			public void Show ()
-			{
-				Console.WriteLine (DefaultAmountOfElements);
-			}
-		}
+      public void Show ()
+      {
+        Console.WriteLine (DefaultAmountOfElements);
+      }
+    }
 
-		class ClassConstSmallerInt {
-			// small enough to be changed into Ldc_I4_7
-			const int AssignationRatio = 7;
+    class ClassConstSmallerInt {
+      // small enough to be changed into Ldc_I4_7
+      const int AssignationRatio = 7;
 
-			public void Show ()
-			{
-				Console.WriteLine (AssignationRatio);
-			}
-		}
+      public void Show ()
+      {
+        Console.WriteLine (AssignationRatio);
+      }
+    }
 
-		[Test]
-		public void ConstantFields ()
-		{
-			// constant (literals) are ignored since their value is copied
-			// into IL (i.e. the field itself is not used)
-			AssertRuleSuccess<ClassConstUnused> ();
-			AssertRuleSuccess<ClassConstString> ();
-			AssertRuleSuccess<ClassConstInt> ();
-			AssertRuleSuccess<ClassConstSmallInt> ();
-			AssertRuleSuccess<ClassConstSmallerInt> ();
-		}
+    [Test]
+    public void ConstantFields ()
+    {
+      // constant (literals) are ignored since their value is copied
+      // into IL (i.e. the field itself is not used)
+      AssertRuleSuccess<ClassConstUnused> ();
+      AssertRuleSuccess<ClassConstString> ();
+      AssertRuleSuccess<ClassConstInt> ();
+      AssertRuleSuccess<ClassConstSmallInt> ();
+      AssertRuleSuccess<ClassConstSmallerInt> ();
+    }
 
-		class GenericUnused<T> {
-			IList<T> list;
-		}
+    class GenericUnused<T> {
+      IList<T> list;
+    }
 
-		class GenericUsed<T> {
-			IList<T> list;
+    class GenericUsed<T> {
+      IList<T> list;
 
-			public void Show ()
-			{
-				foreach (T t in list)
-					Console.WriteLine (t);
-			}
-		}
+      public void Show ()
+      {
+        foreach (T t in list)
+          Console.WriteLine (t);
+      }
+    }
 
-		[Test]
-		public void GenericsFields ()
-		{
-			AssertRuleFailure<GenericUnused<int>> (1);
-			AssertRuleSuccess<GenericUsed<int>> ();
-		}
+    [Test]
+    public void GenericsFields ()
+    {
+      AssertRuleFailure<GenericUnused<int>> (1);
+      AssertRuleSuccess<GenericUsed<int>> ();
+    }
 
-		class FieldsUsedInNested {
-			private bool field;
+    class FieldsUsedInNested {
+      private bool field;
 
-			private static string staticField;
+      private static string staticField;
 
-			class Nested {
-				public void Foo (FieldsUsedInNested parent)
-				{
-					FieldsUsedInNested.staticField = "bar";
-					parent.field = true;
-				}
-			}
-		}
+      class Nested {
+        public void Foo (FieldsUsedInNested parent)
+        {
+          FieldsUsedInNested.staticField = "bar";
+          parent.field = true;
+        }
+      }
+    }
 
-		[Test]
-		public void FieldsUsedInNestedType ()
-		{
-			AssertRuleSuccess<FieldsUsedInNested> ();
-		}
-		
-		class CompilerGenerated {
-			public string Name { get; set; }
-		}
-		
-		[Test]
-		public void ClassWithCompilerGeneratedFields ()
-		{
-			AssertRuleSuccess<CompilerGenerated> ();
-		}
-		
-		class CompilerGeneratedAndUnused {
-			private int number;
-			public string Name { get; set; }
-		}
-		
-		[Test]
-		public void ClassWithCompilerGeneratedFieldsAndUnusedPrivate ()
-		{
-			AssertRuleFailure<CompilerGeneratedAndUnused> (1);
-		}
-	}
+    [Test]
+    public void FieldsUsedInNestedType ()
+    {
+      AssertRuleSuccess<FieldsUsedInNested> ();
+    }
+    
+    class CompilerGenerated {
+      public string Name { get; set; }
+    }
+    
+    [Test]
+    public void ClassWithCompilerGeneratedFields ()
+    {
+      AssertRuleSuccess<CompilerGenerated> ();
+    }
+    
+    class CompilerGeneratedAndUnused {
+      private int number;
+      public string Name { get; set; }
+    }
+    
+    [Test]
+    public void ClassWithCompilerGeneratedFieldsAndUnusedPrivate ()
+    {
+      AssertRuleFailure<CompilerGeneratedAndUnused> (1);
+    }
+  }
 }

@@ -28,74 +28,74 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class ColorPickerBackend: ViewBackend<NSColorWell,IColorPickerEventSink>, IColorPickerBackend
-	{
-		public override void Initialize ()
-		{
-			ViewObject = new MacColorWell (EventSink, ApplicationContext);
-		}
+  public class ColorPickerBackend: ViewBackend<NSColorWell,IColorPickerEventSink>, IColorPickerBackend
+  {
+    public override void Initialize ()
+    {
+      ViewObject = new MacColorWell (EventSink, ApplicationContext);
+    }
 
-		public Xwt.Drawing.Color Color {
-			get { return Widget.Color.ToXwtColor (); }
-			set { Widget.Color = value.ToNSColor (); }
-		}
+    public Xwt.Drawing.Color Color {
+      get { return Widget.Color.ToXwtColor (); }
+      set { Widget.Color = value.ToNSColor (); }
+    }
 
-		public bool SupportsAlpha { get; set; }
+    public bool SupportsAlpha { get; set; }
 
-		public string Title { get; set; }
+    public string Title { get; set; }
 
-		public void SetButtonStyle (ButtonStyle style)
-		{
-			// The Borderless property can't be used because when set the NSColorPanel popup
-			// is not shown when the picker is clicked.
-		}
+    public void SetButtonStyle (ButtonStyle style)
+    {
+      // The Borderless property can't be used because when set the NSColorPanel popup
+      // is not shown when the picker is clicked.
+    }
 
-		public override Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
-		{
-			return new Size (35, 20);
-		}
-	}
+    public override Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
+    {
+      return new Size (35, 20);
+    }
+  }
 
-	class MacColorWell: NSColorWell, IViewObject
-	{
-		IColorPickerEventSink eventSink;
-		ApplicationContext context;
+  class MacColorWell: NSColorWell, IViewObject
+  {
+    IColorPickerEventSink eventSink;
+    ApplicationContext context;
 
-		public MacColorWell (IColorPickerEventSink eventSink, ApplicationContext context)
-		{
-			this.eventSink = eventSink;
-			this.context = context;
-		}
+    public MacColorWell (IColorPickerEventSink eventSink, ApplicationContext context)
+    {
+      this.eventSink = eventSink;
+      this.context = context;
+    }
 
-		static string defaultTitle;
+    static string defaultTitle;
 
-		public override void Activate (bool exclusive)
-		{
-			NSColorPanel.SharedColorPanel.ShowsAlpha = ((ColorPickerBackend)Backend).SupportsAlpha;
-			if (defaultTitle == null)
-				defaultTitle = NSColorPanel.SharedColorPanel.Title;
-			NSColorPanel.SharedColorPanel.Title = ((ColorPickerBackend)Backend).Title ?? defaultTitle;
-			base.Activate (exclusive);
-		}
+    public override void Activate (bool exclusive)
+    {
+      NSColorPanel.SharedColorPanel.ShowsAlpha = ((ColorPickerBackend)Backend).SupportsAlpha;
+      if (defaultTitle == null)
+        defaultTitle = NSColorPanel.SharedColorPanel.Title;
+      NSColorPanel.SharedColorPanel.Title = ((ColorPickerBackend)Backend).Title ?? defaultTitle;
+      base.Activate (exclusive);
+    }
 
-		public bool SupportsAlpha { get; set; }
+    public bool SupportsAlpha { get; set; }
 
-		public ViewBackend Backend { get; set; }
+    public ViewBackend Backend { get; set; }
 
-		public NSView View {
-			get { return this; }
-		}
+    public NSView View {
+      get { return this; }
+    }
 
-		public override NSColor Color {
-			get {
-				return base.Color;
-			}
-			set {
-				base.Color = value;
-				if (context != null)
-					context.InvokeUserCode (eventSink.OnColorChanged);
-			}
-		}
-	}
+    public override NSColor Color {
+      get {
+        return base.Color;
+      }
+      set {
+        base.Color = value;
+        if (context != null)
+          context.InvokeUserCode (eventSink.OnColorChanged);
+      }
+    }
+  }
 }
 

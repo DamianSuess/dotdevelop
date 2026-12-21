@@ -24,10 +24,10 @@
 using System;
 namespace Mono.Addins.Description
 {
-	public enum PackageFormat
-	{
-		Mpack,
-		Vsix,
-		NuGet
-	}
+  public enum PackageFormat
+  {
+    Mpack,
+    Vsix,
+    NuGet
+  }
 }

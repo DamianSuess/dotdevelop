@@ -27,35 +27,35 @@ using NUnit.Framework;
 
 namespace NUnit.Framework.Assertions
 {
-	[TestFixture]
-	public class SameFixture : MessageChecker
-	{
-		[Test]
-		public void Same()
-		{
-			string s1 = "S1";
-			Assert.AreSame(s1, s1);
-		}
+  [TestFixture]
+  public class SameFixture : MessageChecker
+  {
+    [Test]
+    public void Same()
+    {
+      string s1 = "S1";
+      Assert.AreSame(s1, s1);
+    }
 
-		[Test,ExpectedException(typeof(AssertionException))]
-		public void SameFails()
-		{
-			Exception ex1 = new Exception( "one" );
-			Exception ex2 = new Exception( "two" );
-			expectedMessage =
-				"  Expected: same as <System.Exception: one>" + Env.NewLine +
-				"  But was:  <System.Exception: two>" + Env.NewLine;
-			Assert.AreSame(ex1, ex2);
-		}
+    [Test,ExpectedException(typeof(AssertionException))]
+    public void SameFails()
+    {
+      Exception ex1 = new Exception( "one" );
+      Exception ex2 = new Exception( "two" );
+      expectedMessage =
+        "  Expected: same as <System.Exception: one>" + Env.NewLine +
+        "  But was:  <System.Exception: two>" + Env.NewLine;
+      Assert.AreSame(ex1, ex2);
+    }
 
-		[Test,ExpectedException(typeof(AssertionException))]
-		public void SameValueTypes()
-		{
-			int index = 2;
-			expectedMessage =
-				"  Expected: same as 2" + Env.NewLine +
-				"  But was:  2" + Env.NewLine;
-			Assert.AreSame(index, index);
-		}
-	}
+    [Test,ExpectedException(typeof(AssertionException))]
+    public void SameValueTypes()
+    {
+      int index = 2;
+      expectedMessage =
+        "  Expected: same as 2" + Env.NewLine +
+        "  But was:  2" + Env.NewLine;
+      Assert.AreSame(index, index);
+    }
+  }
 }

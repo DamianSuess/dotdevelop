@@ -28,33 +28,33 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class PopupWindowBackend : WindowBackend, IPopupWindowBackend
-	{
-		PopupWindow.PopupType windowType;
+  public class PopupWindowBackend : WindowBackend, IPopupWindowBackend
+  {
+    PopupWindow.PopupType windowType;
 
-		public override void Initialize ()
-		{
-			Window = new GtkPopoverWindow (windowType == PopupWindow.PopupType.Tooltip ? Gtk.WindowType.Popup : Gtk.WindowType.Toplevel);
+    public override void Initialize ()
+    {
+      Window = new GtkPopoverWindow (windowType == PopupWindow.PopupType.Tooltip ? Gtk.WindowType.Popup : Gtk.WindowType.Toplevel);
 
-			switch (windowType) {
-			case PopupWindow.PopupType.Tooltip:
-				Window.TypeHint = Gdk.WindowTypeHint.Tooltip;
-				Window.Decorated = false;
-				break;
-			case PopupWindow.PopupType.Menu:
-				Window.TypeHint = Gdk.WindowTypeHint.PopupMenu;
-				Window.Decorated = false;
-				break;
-			}
+      switch (windowType) {
+      case PopupWindow.PopupType.Tooltip:
+        Window.TypeHint = Gdk.WindowTypeHint.Tooltip;
+        Window.Decorated = false;
+        break;
+      case PopupWindow.PopupType.Menu:
+        Window.TypeHint = Gdk.WindowTypeHint.PopupMenu;
+        Window.Decorated = false;
+        break;
+      }
 
-			Window.SkipPagerHint = true;
-			Window.SkipTaskbarHint = true;
-			Window.Add (CreateMainLayout ());
-		}
+      Window.SkipPagerHint = true;
+      Window.SkipTaskbarHint = true;
+      Window.Add (CreateMainLayout ());
+    }
 
-		void IPopupWindowBackend.Initialize (IWindowFrameEventSink sink, PopupWindow.PopupType type)
-		{
-			windowType = type;
-		}
-	}
+    void IPopupWindowBackend.Initialize (IWindowFrameEventSink sink, PopupWindow.PopupType type)
+    {
+      windowType = type;
+    }
+  }
 }

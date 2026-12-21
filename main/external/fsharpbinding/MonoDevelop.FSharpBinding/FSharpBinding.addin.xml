@@ -9,7 +9,7 @@
     <Import assembly="FSharp.Compiler.CodeDom.dll" />
     <Import assembly="ExtCore.dll" />
     <Import file="MonoDevelop.FSharpInteractive.Service.exe" />
-    <Import assembly="FSharp.Compiler.Interactive.Settings.dll" />	
+    <Import assembly="FSharp.Compiler.Interactive.Settings.dll" />  
     <Import file = "Templates/EmptyFSharpSource.xft.xml" />
     <Import file = "Templates/EmptyFSharpScript.xft.xml" />
     <Import file = "Templates/EmptyFSharpSignature.xft.xml" />
@@ -163,7 +163,7 @@
   </Extension>
 
   <Extension path = "/MonoDevelop/Ide/BraceMatcher">
-	<Matcher class="MonoDevelop.FSharp.FSharpBraceMatcher" mimeType="text/x-fsharp"/>
+  <Matcher class="MonoDevelop.FSharp.FSharpBraceMatcher" mimeType="text/x-fsharp"/>
   </Extension>
 
   <Extension path = "/MonoDevelop/Ide/TextEditorExtensions">
@@ -318,12 +318,12 @@
         <Command _description="Toggle type signature help"
                  _label="Toggle type signature help"
                  id="MonoDevelop.FSharp.SignatureHelp.Toggle" />
-				
+        
         <Command _description="Quick Fix Menu"
                  id="MonoDevelop.FSharp.QuickFixMenu" 
                  _label="Quick Fix"
-				 type = "array"
-		         defaultHandler = "MonoDevelop.FSharp.QuickFixMenuHandler" />
+         type = "array"
+             defaultHandler = "MonoDevelop.FSharp.QuickFixMenuHandler" />
       </Category>
     </ComplexCondition>
   </Extension>
@@ -331,8 +331,8 @@
   <Extension path = "/MonoDevelop/SourceEditor2/ContextMenu/Editor">
     <CommandItem id = "MonoDevelop.FSharp.CurrentRefactoringOperations" insertafter="MonoDevelop.SourceEditor.SourceEditorCommands.MarkerOperations" insertbefore="MonoDevelop.Debugger.DebugCommands.ExpressionEvaluator"/>
     <Condition id="FileType" fileExtensions=".fs,.fsi,.fsx,.fsscript">
-	  <ItemSet id = "MonoDevelop.FSharp.QuickFixMenu" _label = "Quick Fix" autohide = "true" insertafter="MonoDevelop.SourceEditor.SourceEditorCommands.MarkerOperations" insertbefore="MonoDevelop.Debugger.DebugCommands.ExpressionEvaluator">
-  	    <CommandItem id = "MonoDevelop.FSharp.QuickFixMenu" />
+    <ItemSet id = "MonoDevelop.FSharp.QuickFixMenu" _label = "Quick Fix" autohide = "true" insertafter="MonoDevelop.SourceEditor.SourceEditorCommands.MarkerOperations" insertbefore="MonoDevelop.Debugger.DebugCommands.ExpressionEvaluator">
+        <CommandItem id = "MonoDevelop.FSharp.QuickFixMenu" />
       </ItemSet>
       <SeparatorItem id = "FSharpScriptDebug" />
       <CommandItem id = "MonoDevelop.FSharp.Editor.DebugScriptInternal" />
@@ -372,14 +372,14 @@
       <CommandItem id = "MonoDevelop.FSharp.FSharpCommands.SendReferences" />
     </ComplexCondition>
   </Extension>
-	
-	<Module>
-		<!-- The GTK# template should only be available if the GTK add-in is enabled -->
-		<Dependencies>
-			<Addin id="GtkCore" version="$(Version)" />
-		</Dependencies>
-		<Extension path = "/MonoDevelop/Ide/ProjectTemplates">
-		    <ProjectTemplate id="FSharpGtkProject" file="Templates/FSharpGtkProject.xpt.xml"/>
-		</Extension>
-	</Module>
+  
+  <Module>
+    <!-- The GTK# template should only be available if the GTK add-in is enabled -->
+    <Dependencies>
+      <Addin id="GtkCore" version="$(Version)" />
+    </Dependencies>
+    <Extension path = "/MonoDevelop/Ide/ProjectTemplates">
+        <ProjectTemplate id="FSharpGtkProject" file="Templates/FSharpGtkProject.xpt.xml"/>
+    </Extension>
+  </Module>
 </ExtensionModel>

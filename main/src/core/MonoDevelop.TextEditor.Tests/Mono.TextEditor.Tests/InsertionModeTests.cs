@@ -30,29 +30,29 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture ()]
-	class InsertionModeTests : TextEditorTestBase
-	{
-		string CreateInsertionPoint (string input, string text, NewLineInsertion before, NewLineInsertion after)
-		{
-			int idx = input.IndexOf ('$');
-			Assert.Greater (idx, -1);
-			TextEditorData data = new TextEditorData (new TextDocument (input.Substring (0, idx) + input.Substring (idx + 1)));
-			InsertionPoint point = new InsertionPoint (data.Document.OffsetToLocation (idx), before, after);
-			point.Insert (data, text);
-			return data.Document.Text;
-		}
+  [TestFixture ()]
+  class InsertionModeTests : TextEditorTestBase
+  {
+    string CreateInsertionPoint (string input, string text, NewLineInsertion before, NewLineInsertion after)
+    {
+      int idx = input.IndexOf ('$');
+      Assert.Greater (idx, -1);
+      TextEditorData data = new TextEditorData (new TextDocument (input.Substring (0, idx) + input.Substring (idx + 1)));
+      InsertionPoint point = new InsertionPoint (data.Document.OffsetToLocation (idx), before, after);
+      point.Insert (data, text);
+      return data.Document.Text;
+    }
 
-		[Test ()]
-		public void TestInsertionPointClassStart ()
-		{
-			string test = CreateInsertionPoint (@"class Test
+    [Test ()]
+    public void TestInsertionPointClassStart ()
+    {
+      string test = CreateInsertionPoint (@"class Test
 {
 $	void TestMethod ()
 	{
 	}
 }", "\tint a;", NewLineInsertion.None, NewLineInsertion.BlankLine);
-			Assert.AreEqual (@"class Test
+      Assert.AreEqual (@"class Test
 {
 	int a;
 
@@ -60,18 +60,18 @@ $	void TestMethod ()
 	{
 	}
 }", test);
-		}
-		
-		[Test()]
-		public void TestInsertionPointClassEnd ()
-		{
-			string test = CreateInsertionPoint (@"class Test
+    }
+    
+    [Test()]
+    public void TestInsertionPointClassEnd ()
+    {
+      string test = CreateInsertionPoint (@"class Test
 {
 	void TestMethod ()
 	{
 	}
 $}", "\tint a;", NewLineInsertion.Eol, NewLineInsertion.Eol);
-			Assert.AreEqual (@"class Test
+      Assert.AreEqual (@"class Test
 {
 	void TestMethod ()
 	{
@@ -79,12 +79,12 @@ $}", "\tint a;", NewLineInsertion.Eol, NewLineInsertion.Eol);
 
 	int a;
 }", test);
-		}
-		
-		[Test()]
-		public void TestInsertionPointClassMiddle ()
-		{
-			string test = CreateInsertionPoint (@"class Test
+    }
+    
+    [Test()]
+    public void TestInsertionPointClassMiddle ()
+    {
+      string test = CreateInsertionPoint (@"class Test
 {
 	void TestMethod1 ()
 	{
@@ -93,7 +93,7 @@ $	void TestMethod2 ()
 	{
 	}
 }", "\tint a;", NewLineInsertion.Eol, NewLineInsertion.BlankLine);
-			Assert.AreEqual (@"class Test
+      Assert.AreEqual (@"class Test
 {
 	void TestMethod1 ()
 	{
@@ -105,22 +105,22 @@ $	void TestMethod2 ()
 	{
 	}
 }", test);
-		}
-		
-		/// <summary>
-		/// Bug 683011 - Implement interface may insert region in the wrong spot
-		/// </summary>
-		[Test()]
-		public void TestBug683011 ()
-		{
-			string test = CreateInsertionPoint (@"class Test
+    }
+    
+    /// <summary>
+    /// Bug 683011 - Implement interface may insert region in the wrong spot
+    /// </summary>
+    [Test()]
+    public void TestBug683011 ()
+    {
+      string test = CreateInsertionPoint (@"class Test
 {$}", "\tint a;", NewLineInsertion.Eol, NewLineInsertion.Eol);
-			Assert.AreEqual (@"class Test
+      Assert.AreEqual (@"class Test
 {
 	int a;
 }", test);
-		}
-		
-	}
+    }
+    
+  }
 }
 

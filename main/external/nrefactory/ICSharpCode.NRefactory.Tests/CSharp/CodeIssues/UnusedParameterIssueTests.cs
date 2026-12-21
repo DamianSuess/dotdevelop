@@ -29,38 +29,38 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UnusedParameterIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestUnusedParameter ()
-		{
-			var input = @"
+  [TestFixture]
+  public class UnusedParameterIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestUnusedParameter ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod (int i)
 	{
 	}
 }";
-			Test<UnusedParameterIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestUnusedParameterMethodGetsCalled ()
-		{
-			var input = @"
+      Test<UnusedParameterIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestUnusedParameterMethodGetsCalled ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod (int i)
 	{
 		TestMethod(0);
 	}
 }";
-			Test<UnusedParameterIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestInterfaceImplementation ()
-		{
-			var input = @"
+      Test<UnusedParameterIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestInterfaceImplementation ()
+    {
+      var input = @"
 interface ITestClass {
 	void TestMethod (int i);
 }
@@ -69,13 +69,13 @@ class TestClass : ITestClass {
 	{
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestAbstractMethodImplementation ()
-		{
-			var input = @"
+      Test<UnusedParameterIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestAbstractMethodImplementation ()
+    {
+      var input = @"
 abstract class TestBase {
 	public abstract void TestMethod (int i);
 }
@@ -84,26 +84,26 @@ class TestClass : TestBase {
 	{
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
+      Test<UnusedParameterIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestUsedParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestUsedParameter ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod (int i)
 	{
 		i = 1;
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
+      Test<UnusedParameterIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestLambda ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambda ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod ()
 	{
@@ -111,13 +111,13 @@ class TestClass {
 		};
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
+      Test<UnusedParameterIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestAnonymousMethod ()
-		{
-			var input = @"
+    [Test]
+    public void TestAnonymousMethod ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod ()
 	{
@@ -125,14 +125,14 @@ class TestClass {
 		};
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
+      Test<UnusedParameterIssue> (input, 0);
+    }
 
 
-		[Test]
-		public void TestMethodUsedAsDelegateMethod ()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestMethodUsedAsDelegateMethod ()
+    {
+      var input = @"using System;
 class TestClass {
 	public event EventHandler FooEvt;
 	void TestMethod ()
@@ -141,85 +141,85 @@ class TestClass {
 	}
 	void FooBar (object sender, EventArgs e) {}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestMethodLooksLikeEventHandlerButNotUsedAsSuch ()
-		{
-			var input = @"using System;
+      Test<UnusedParameterIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestMethodLooksLikeEventHandlerButNotUsedAsSuch ()
+    {
+      var input = @"using System;
 class TestClass {
 	void FooBar (object sender, EventArgs e) {}
 }";
-			Test<UnusedParameterIssue> (input, 2);
-		}
-		
-		[Test]
-		public void TestMethodUsedAsDelegateInOtherPart ()
-		{
-			// This test doesn't add the second part;
-			// but the issue doesn't look at other files after all;
-			// we just rely on heuristics if the class is partial
-			var input = @"using System;
+      Test<UnusedParameterIssue> (input, 2);
+    }
+    
+    [Test]
+    public void TestMethodUsedAsDelegateInOtherPart ()
+    {
+      // This test doesn't add the second part;
+      // but the issue doesn't look at other files after all;
+      // we just rely on heuristics if the class is partial
+      var input = @"using System;
 partial class TestClass {
 	void FooBar (object sender, EventArgs e) {}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
-		
-		[Test]
-		public void UnusedParameterInConstructor()
-		{
-			var input = @"
+      Test<UnusedParameterIssue> (input, 0);
+    }
+    
+    [Test]
+    public void UnusedParameterInConstructor()
+    {
+      var input = @"
 class TestClass {
 	public TestClass(int i)
 	{
 	}
 }";
-			Test<UnusedParameterIssue> (input, 1);
-		}
+      Test<UnusedParameterIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestUnusedParameterInVirtualMethod ()
-		{
-			var input = @"
+    [Test]
+    public void TestUnusedParameterInVirtualMethod ()
+    {
+      var input = @"
 class TestClass {
 	public virtual void TestMethod (int i)
 	{
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestUnusedParameterInShadowedMethod ()
-		{
-			var input = @"
+      Test<UnusedParameterIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestUnusedParameterInShadowedMethod ()
+    {
+      var input = @"
 class TestClass {
 	public new void TestMethod (int i)
 	{
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
+      Test<UnusedParameterIssue> (input, 0);
+    }
 
-		
-		[Test]
-		public void TestUnusedParameterInPartialMethod ()
-		{
-			var input = @"
+    
+    [Test]
+    public void TestUnusedParameterInPartialMethod ()
+    {
+      var input = @"
 partial class TestClass {
 	partial void TestMethod (int i)
 	{
 	}
 }";
-			Test<UnusedParameterIssue> (input, 0);
-		}
+      Test<UnusedParameterIssue> (input, 0);
+    }
 
-		[Test]
-		public void SerializationConstructor ()
-		{
-			var input = @"using System;
+    [Test]
+    public void SerializationConstructor ()
+    {
+      var input = @"using System;
 using System.Runtime.Serialization;
 class TestClass : ISerializable {
 	string text;
@@ -228,7 +228,7 @@ class TestClass : ISerializable {
 		this.text = info.GetString(""Text"");
 	}
 }";
-			TestWrongContext<UnusedParameterIssue> (input);
-		}
-	}
+      TestWrongContext<UnusedParameterIssue> (input);
+    }
+  }
 }

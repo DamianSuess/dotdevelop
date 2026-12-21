@@ -30,10 +30,10 @@ using MonoDevelop.Core.Logging;
 
 namespace MonoDevelop.Core.Execution
 {
-	public interface IProcessHostController
-	{
-		ILogger GetLogger ();
-		void RegisterHost (IProcessHost processHost);
-		void WaitForExit ();
-	}
+  public interface IProcessHostController
+  {
+    ILogger GetLogger ();
+    void RegisterHost (IProcessHost processHost);
+    void WaitForExit ();
+  }
 }

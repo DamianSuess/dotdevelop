@@ -31,119 +31,119 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class MonoDevelopPackageSourceProvider : IPackageSourceProvider
-	{
-		readonly PackageSourceProvider packageSourceProvider;
+  internal class MonoDevelopPackageSourceProvider : IPackageSourceProvider
+  {
+    readonly PackageSourceProvider packageSourceProvider;
 
-		public MonoDevelopPackageSourceProvider (ISettings settings)
-		{
-			packageSourceProvider = new PackageSourceProvider (settings);
-		}
+    public MonoDevelopPackageSourceProvider (ISettings settings)
+    {
+      packageSourceProvider = new PackageSourceProvider (settings);
+    }
 
-		public string ActivePackageSourceName {
-			get { return packageSourceProvider.ActivePackageSourceName; }
-		}
+    public string ActivePackageSourceName {
+      get { return packageSourceProvider.ActivePackageSourceName; }
+    }
 
-		public string DefaultPushSource {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
-		public event EventHandler PackageSourcesChanged {
-			add {
-				packageSourceProvider.PackageSourcesChanged += value;
-			}
+    public string DefaultPushSource {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
+    public event EventHandler PackageSourcesChanged {
+      add {
+        packageSourceProvider.PackageSourcesChanged += value;
+      }
 
-			remove {
-				packageSourceProvider.PackageSourcesChanged -= value;
-			}
-		}
+      remove {
+        packageSourceProvider.PackageSourcesChanged -= value;
+      }
+    }
 
-		[Obsolete ("DisablePackageSource(PackageSource source) is deprecated. Please use DisablePackageSource(string name) instead.")]
-		public void DisablePackageSource (PackageSource source)
-		{
-			packageSourceProvider.DisablePackageSource (source);
-		}
+    [Obsolete ("DisablePackageSource(PackageSource source) is deprecated. Please use DisablePackageSource(string name) instead.")]
+    public void DisablePackageSource (PackageSource source)
+    {
+      packageSourceProvider.DisablePackageSource (source);
+    }
 
-		[Obsolete ("IsPackageSourceEnabled(PackageSource source) is deprecated. Please use IsPackageSourceEnabled(string name) instead.")]
-		public bool IsPackageSourceEnabled (PackageSource source)
-		{
-			return packageSourceProvider.IsPackageSourceEnabled (source);
-		}
+    [Obsolete ("IsPackageSourceEnabled(PackageSource source) is deprecated. Please use IsPackageSourceEnabled(string name) instead.")]
+    public bool IsPackageSourceEnabled (PackageSource source)
+    {
+      return packageSourceProvider.IsPackageSourceEnabled (source);
+    }
 
-		public IEnumerable<PackageSource> LoadPackageSources ()
-		{
-			bool atLeastOnePackageSource = false;
+    public IEnumerable<PackageSource> LoadPackageSources ()
+    {
+      bool atLeastOnePackageSource = false;
 
-			foreach (PackageSource source in packageSourceProvider.LoadPackageSources ()) {
-				atLeastOnePackageSource = true;
-				yield return source;
-			}
+      foreach (PackageSource source in packageSourceProvider.LoadPackageSources ()) {
+        atLeastOnePackageSource = true;
+        yield return source;
+      }
 
-			if (!atLeastOnePackageSource) {
-				yield return GetDefaultPackageSource ();
-			}
-		}
+      if (!atLeastOnePackageSource) {
+        yield return GetDefaultPackageSource ();
+      }
+    }
 
-		public void SaveActivePackageSource (PackageSource source)
-		{
-			packageSourceProvider.SaveActivePackageSource (source);
-		}
+    public void SaveActivePackageSource (PackageSource source)
+    {
+      packageSourceProvider.SaveActivePackageSource (source);
+    }
 
-		public void SavePackageSources (IEnumerable<PackageSource> sources)
-		{
-			packageSourceProvider.SavePackageSources (sources);
-		}
+    public void SavePackageSources (IEnumerable<PackageSource> sources)
+    {
+      packageSourceProvider.SavePackageSources (sources);
+    }
 
-		static PackageSource GetDefaultPackageSource ()
-		{
-			return new PackageSource (
-				NuGetConstants.V3FeedUrl,
-				GettextCatalog.GetString ("Official NuGet Gallery")
-			) {
-				ProtocolVersion = 3
-			};
-		}
+    static PackageSource GetDefaultPackageSource ()
+    {
+      return new PackageSource (
+        NuGetConstants.V3FeedUrl,
+        GettextCatalog.GetString ("Official NuGet Gallery")
+      ) {
+        ProtocolVersion = 3
+      };
+    }
 
-		public PackageSource GetPackageSourceByName (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public PackageSource GetPackageSourceByName (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public PackageSource GetPackageSourceBySource (string source)
-		{
-			throw new NotImplementedException ();
-		}
+    public PackageSource GetPackageSourceBySource (string source)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void RemovePackageSource (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public void RemovePackageSource (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void EnablePackageSource (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public void EnablePackageSource (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void DisablePackageSource (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public void DisablePackageSource (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void UpdatePackageSource (PackageSource source, bool updateCredentials, bool updateEnabled)
-		{
-			throw new NotImplementedException ();
-		}
+    public void UpdatePackageSource (PackageSource source, bool updateCredentials, bool updateEnabled)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void AddPackageSource (PackageSource source)
-		{
-			throw new NotImplementedException ();
-		}
+    public void AddPackageSource (PackageSource source)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool IsPackageSourceEnabled (string name)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public bool IsPackageSourceEnabled (string name)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }
 

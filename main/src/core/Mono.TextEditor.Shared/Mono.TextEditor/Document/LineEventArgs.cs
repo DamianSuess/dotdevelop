@@ -29,24 +29,24 @@ using System;
 
 namespace Mono.TextEditor
 {
-	class LineEventArgs : System.EventArgs 
-	{
-		readonly DocumentLine line;
-		public DocumentLine Line {
-			get {
-				return line;
-			}
-		}
+  class LineEventArgs : System.EventArgs 
+  {
+    readonly DocumentLine line;
+    public DocumentLine Line {
+      get {
+        return line;
+      }
+    }
 
-		public int LineNumber {
-			get;
-			private set;
-		}
-		
-		public LineEventArgs (DocumentLine line, int lineNumber = -1)
-		{
-			this.line = line;
-			this.LineNumber = lineNumber;
-		}
-	}
+    public int LineNumber {
+      get;
+      private set;
+    }
+    
+    public LineEventArgs (DocumentLine line, int lineNumber = -1)
+    {
+      this.line = line;
+      this.LineNumber = lineNumber;
+    }
+  }
 }

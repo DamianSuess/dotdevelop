@@ -34,130 +34,130 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Editor.Projection
 {
-	[Obsolete]
-	class ProjectedDocumentContext : DocumentContext
-	{
-		DocumentContext originalContext;
-		TextEditor projectedEditor;
-		ParsedDocument parsedDocument;
+  [Obsolete]
+  class ProjectedDocumentContext : DocumentContext
+  {
+    DocumentContext originalContext;
+    TextEditor projectedEditor;
+    ParsedDocument parsedDocument;
 
-		public TextEditor ProjectedEditor {
-			get {
-				return projectedEditor;
-			}
-		}
+    public TextEditor ProjectedEditor {
+      get {
+        return projectedEditor;
+      }
+    }
 
-		public DocumentContext OriginalContext {
-			get {
-				return originalContext;
-			}
-		}
+    public DocumentContext OriginalContext {
+      get {
+        return originalContext;
+      }
+    }
 
-		public override bool IsUntitled {
-			get {
-				return originalContext.IsUntitled;
-			}
-		}
+    public override bool IsUntitled {
+      get {
+        return originalContext.IsUntitled;
+      }
+    }
 
-		Microsoft.CodeAnalysis.Document projectedDocument;
+    Microsoft.CodeAnalysis.Document projectedDocument;
 
-		public ProjectedDocumentContext (TextEditor projectedEditor, DocumentContext originalContext)
-		{
-			if (projectedEditor == null)
-				throw new ArgumentNullException ("projectedEditor");
-			if (originalContext == null)
-				throw new ArgumentNullException ("originalContext");
-			this.projectedEditor = projectedEditor;
-			this.originalContext = originalContext;
+    public ProjectedDocumentContext (TextEditor projectedEditor, DocumentContext originalContext)
+    {
+      if (projectedEditor == null)
+        throw new ArgumentNullException ("projectedEditor");
+      if (originalContext == null)
+        throw new ArgumentNullException ("originalContext");
+      this.projectedEditor = projectedEditor;
+      this.originalContext = originalContext;
 
-			if (originalContext.Project != null) {
-				var originalProjectId = IdeApp.TypeSystemService.GetProjectId (originalContext.Project);
-				if (originalProjectId != null) {
-					var originalProject = IdeApp.TypeSystemService.Workspace.CurrentSolution.GetProject (originalProjectId);
-					if (originalProject != null) {
-						projectedDocument = originalProject.AddDocument (
-							projectedEditor.FileName,
-							projectedEditor
-						);
-					}
-				}
-			}
+      if (originalContext.Project != null) {
+        var originalProjectId = IdeApp.TypeSystemService.GetProjectId (originalContext.Project);
+        if (originalProjectId != null) {
+          var originalProject = IdeApp.TypeSystemService.Workspace.CurrentSolution.GetProject (originalProjectId);
+          if (originalProject != null) {
+            projectedDocument = originalProject.AddDocument (
+              projectedEditor.FileName,
+              projectedEditor
+            );
+          }
+        }
+      }
 
-			projectedEditor.TextChanged += delegate(object sender, TextChangeEventArgs e) {
-				if (projectedDocument != null)
-					projectedDocument = projectedDocument.WithText (projectedEditor);
-				ReparseDocument ();
-			};
+      projectedEditor.TextChanged += delegate(object sender, TextChangeEventArgs e) {
+        if (projectedDocument != null)
+          projectedDocument = projectedDocument.WithText (projectedEditor);
+        ReparseDocument ();
+      };
 
-			ReparseDocument ();
-		}
+      ReparseDocument ();
+    }
 
-		#region implemented abstract members of DocumentContext
-		public override void AttachToProject (MonoDevelop.Projects.Project project)
-		{
-		}
+    #region implemented abstract members of DocumentContext
+    public override void AttachToProject (MonoDevelop.Projects.Project project)
+    {
+    }
 
-		[Obsolete]
-		public override void ReparseDocument ()
-		{
-			ReparseDocumentInternal ().Ignore ();
-		}
+    [Obsolete]
+    public override void ReparseDocument ()
+    {
+      ReparseDocumentInternal ().Ignore ();
+    }
 
-		async Task ReparseDocumentInternal ()
-		{
-			var options = new ParseOptions {
-				FileName = projectedEditor.FileName,
-				Content = projectedEditor,
-				Project = Project,
-				RoslynDocument = projectedDocument,
-				OldParsedDocument = parsedDocument
-			}; 
-			var result = await IdeApp.TypeSystemService.ParseFile (options, projectedEditor.MimeType).ConfigureAwait (false);
-			await Runtime.RunInMainThread (delegate {
-				parsedDocument = result;
-				base.OnDocumentParsed (EventArgs.Empty);
-			});
-		}
+    async Task ReparseDocumentInternal ()
+    {
+      var options = new ParseOptions {
+        FileName = projectedEditor.FileName,
+        Content = projectedEditor,
+        Project = Project,
+        RoslynDocument = projectedDocument,
+        OldParsedDocument = parsedDocument
+      }; 
+      var result = await IdeApp.TypeSystemService.ParseFile (options, projectedEditor.MimeType).ConfigureAwait (false);
+      await Runtime.RunInMainThread (delegate {
+        parsedDocument = result;
+        base.OnDocumentParsed (EventArgs.Empty);
+      });
+    }
 
-		public override Microsoft.CodeAnalysis.Options.OptionSet GetOptionSet ()
-		{
-			return originalContext.GetOptionSet ();
-		}
+    public override Microsoft.CodeAnalysis.Options.OptionSet GetOptionSet ()
+    {
+      return originalContext.GetOptionSet ();
+    }
 
-		[Obsolete]
-		public override async Task<MonoDevelop.Ide.TypeSystem.ParsedDocument> UpdateParseDocument ()
-		{
-			await ReparseDocumentInternal ();
-			return parsedDocument;
-		}
+    [Obsolete]
+    public override async Task<MonoDevelop.Ide.TypeSystem.ParsedDocument> UpdateParseDocument ()
+    {
+      await ReparseDocumentInternal ();
+      return parsedDocument;
+    }
 
-		public override string Name {
-			get {
-				return projectedEditor.FileName;
-			}
-		}
+    public override string Name {
+      get {
+        return projectedEditor.FileName;
+      }
+    }
 
-		public override MonoDevelop.Projects.Project Project {
-			get {
-				return originalContext.Project;
-			}
-		}
+    public override MonoDevelop.Projects.Project Project {
+      get {
+        return originalContext.Project;
+      }
+    }
 
-		[Obsolete]
-		public override Microsoft.CodeAnalysis.Document AnalysisDocument {
-			get {
+    [Obsolete]
+    public override Microsoft.CodeAnalysis.Document AnalysisDocument {
+      get {
 
-				return projectedDocument;
-			}
-		}
+        return projectedDocument;
+      }
+    }
 
-		[Obsolete]
-		public override MonoDevelop.Ide.TypeSystem.ParsedDocument ParsedDocument {
-			get {
-				return parsedDocument;
-			}
-		}
-		#endregion
-	}
+    [Obsolete]
+    public override MonoDevelop.Ide.TypeSystem.ParsedDocument ParsedDocument {
+      get {
+        return parsedDocument;
+      }
+    }
+    #endregion
+  }
 }
 

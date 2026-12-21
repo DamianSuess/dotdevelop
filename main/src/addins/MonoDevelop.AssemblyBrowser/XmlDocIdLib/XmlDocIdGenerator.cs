@@ -7,7 +7,7 @@
 //namespace XmlDocIdLib
 //{
 //    #region XmlDocIdGenerator
-//	class XmlDocIdGenerator
+//  class XmlDocIdGenerator
 //    {
 //        #region Constructors
 //        public XmlDocIdGenerator()
@@ -257,9 +257,9 @@
 //                    CurrPath.Add("}");
 //                }
 //            }
-//			else if (Member is MethodReference)
+//      else if (Member is MethodReference)
 //            {
-//				var thisMethodDef = Member as MethodReference;
+//        var thisMethodDef = Member as MethodReference;
 
 //                // method, get type's path firstAppend
 //                CurrPath.Add("M:");
@@ -270,19 +270,19 @@
 //                // check whether this is constructor method, or explicitly implemented method
 //                strExplicitPath = GetXmlDocExplicitIfaceImplPath(Member);
 
-//				//if (thisMethodDef.IsStatic && thisMethodDef.IsConstructor)
-//				//    stbTempPath.Append(".#cctor");
-//				//if (!thisMethodDef.IsStatic && thisMethodDef.IsConstructor)
-//				//    stbTempPath.Append(".#ctor");
-//				stbTempPath.Append (".");
-//				if (strExplicitPath.Length > 0)
-//					stbTempPath.Append (strExplicitPath);
+//        //if (thisMethodDef.IsStatic && thisMethodDef.IsConstructor)
+//        //    stbTempPath.Append(".#cctor");
+//        //if (!thisMethodDef.IsStatic && thisMethodDef.IsConstructor)
+//        //    stbTempPath.Append(".#ctor");
+//        stbTempPath.Append (".");
+//        if (strExplicitPath.Length > 0)
+//          stbTempPath.Append (strExplicitPath);
 //                else
-//					stbTempPath.Append (thisMethodDef.Name);
+//          stbTempPath.Append (thisMethodDef.Name);
 
 //                // check whether this method is generic
 //                if (thisMethodDef.GenericParameters.Count > 0)
-//					stbTempPath.Append("``").Append (thisMethodDef.GenericParameters.Count);
+//          stbTempPath.Append("``").Append (thisMethodDef.GenericParameters.Count);
 
 //                if (thisMethodDef.Parameters.Count > 0)
 //                    stbTempPath.Append("(");
@@ -316,7 +316,7 @@
 //                // add to path
 //                CurrPath.Add(stbTempPath.ToString());
 //            }
-//			else if (Member is FieldReference)
+//      else if (Member is FieldReference)
 //            {
 //                // field, get type's path name
 //                CurrPath.Add("F:");
@@ -326,7 +326,7 @@
 //                // field's path
 //                CurrPath.Add("." + Member.Name);
 //            }
-//			else if (Member is PropertyReference)
+//      else if (Member is PropertyReference)
 //            {
 //                // property or indexer, get declaring type's path 
 //                CurrPath.Add("P:");
@@ -336,7 +336,7 @@
 //                // property's path
 //                // check whether this is explicitly implemented property
 //                strExplicitPath = GetXmlDocExplicitIfaceImplPath(Member);
-//				stbTempPath.Append (".");
+//        stbTempPath.Append (".");
 //                if (strExplicitPath.Length > 0)
 //                    stbTempPath.Append (strExplicitPath);
 //                else
@@ -362,7 +362,7 @@
 
 //                CurrPath.Add(stbTempPath.ToString());
 //            }
-//			else if (Member is EventReference)
+//      else if (Member is EventReference)
 //            {
 //                // event, get type's path firstAppend
 //                CurrPath.Add("E:");
@@ -396,8 +396,8 @@
 //            if (tpType.GenericParameters.Count > 0)
 //            {
 //                CurrPath.Append(tpType.Namespace)
-//					.Append ((CanAppendSpecialExplicitChar () && ExplicitMode) ? "#" : ".")
-//					.Append(StripGenericName(tpType.Name));
+//          .Append ((CanAppendSpecialExplicitChar () && ExplicitMode) ? "#" : ".")
+//          .Append(StripGenericName(tpType.Name));
 
 //                // list parameters or types
 //                bool firstAppend = true;
@@ -428,7 +428,7 @@
 //                        ((CanAppendSpecialExplicitChar() && ExplicitMode) ? "#" : ".");
 //                }
 
-//				CurrPath.Append(strNamespace).Append (StripGenericName(thisGenericType.Name));
+//        CurrPath.Append(strNamespace).Append (StripGenericName(thisGenericType.Name));
 
 //                // list parameters or types
 //                bool firstAppend = true;
@@ -467,9 +467,9 @@
 //                        }
 //                    }
 //                    if (thisGenParam.Owner is MethodReference)
-//						CurrPath.Append("``").Append (paramOrder);
+//            CurrPath.Append("``").Append (paramOrder);
 //                    else
-//						CurrPath.Append("`").Append (paramOrder);
+//            CurrPath.Append("`").Append (paramOrder);
 //                }
 //            }
 //            else if (tpType is PointerType)
@@ -592,7 +592,7 @@
 //                }
 
 //                // concrete type
-//				CurrPath.Append(strNamespace).Append (
+//        CurrPath.Append(strNamespace).Append (
 //                    ((CanAppendSpecialExplicitChar() && ExplicitMode) ? tpType.Name.Replace(".", "#") : tpType.Name));
 //            }
 //        }

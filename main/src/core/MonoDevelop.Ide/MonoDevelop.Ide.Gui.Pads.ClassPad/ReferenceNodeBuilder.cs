@@ -36,95 +36,95 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public class ReferenceNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(ProjectReference); }
-		}
+  public class ReferenceNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(ProjectReference); }
+    }
 
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/References"; }
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof(ReferenceNodeCommandHandler); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((ProjectReference)dataObject).Reference;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			ProjectReference pref = (ProjectReference) dataObject;
-			
-			switch (pref.ReferenceType) {
-				case ReferenceType.Project:
-					nodeInfo.Label = pref.Reference;
-					break;
-				case ReferenceType.Assembly:
-					nodeInfo.Label = Path.GetFileName(pref.Reference);
-					break;
-				case ReferenceType.Package:
-					nodeInfo.Label = pref.Reference.Split(',')[0];
-					break;
-				default:
-					nodeInfo.Label = pref.Reference;
-					break;
-			}
-			
-			nodeInfo.Icon = Context.GetIcon (Stock.Reference);
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			// TODO: Type system conversion.
-/*			ProjectReference pref = (ProjectReference) dataObject;
-			Dictionary<string, bool> namespaces = new Dictionary<string, bool> ();
-			bool nestedNs = builder.Options ["NestedNamespaces"];
-			foreach (string fileName in pref.GetReferencedFileNames (IdeApp.Workspace.ActiveConfiguration)) {
-				var unit = new CecilLoader ().LoadAssemblyFile (fileName);
-				if (unit == null)
-					continue;
-				foreach (var type in unit.GetTypes ()) {
-					if (type.IsSynthetic)
-						continue;
-					if (String.IsNullOrEmpty (type.Namespace)) {
-						builder.AddChild (new ClassData (unit, null, type));
-						continue;
-					}
-					string ns = type.Namespace;
-					if (nestedNs) {
-						int idx = ns.IndexOf ('.');
-						if (idx >= 0)
-							ns = ns.Substring (0, idx);
-					}
-					if (namespaces.ContainsKey (ns))
-						continue;
-					namespaces[ns] = true;
-					builder.AddChild (new CompilationUnitNamespaceData (null, ns));
-				}
-			}*/
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return false;
-			//ProjectReference pref = (ProjectReference)dataObject;
-			//return pref.ReferenceType != ReferenceType.Project;
-		}
-	}
-	
-	public class ReferenceNodeCommandHandler : NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			ProjectReference pref = CurrentNode.DataItem as ProjectReference;
-			if (pref != null) {
-				foreach (string fileName in pref.GetReferencedFileNames (IdeApp.Workspace.ActiveConfiguration))
-					IdeApp.Workbench.OpenDocument (fileName, project: null);
-			}
-		}
-	}
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/References"; }
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof(ReferenceNodeCommandHandler); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((ProjectReference)dataObject).Reference;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      ProjectReference pref = (ProjectReference) dataObject;
+      
+      switch (pref.ReferenceType) {
+        case ReferenceType.Project:
+          nodeInfo.Label = pref.Reference;
+          break;
+        case ReferenceType.Assembly:
+          nodeInfo.Label = Path.GetFileName(pref.Reference);
+          break;
+        case ReferenceType.Package:
+          nodeInfo.Label = pref.Reference.Split(',')[0];
+          break;
+        default:
+          nodeInfo.Label = pref.Reference;
+          break;
+      }
+      
+      nodeInfo.Icon = Context.GetIcon (Stock.Reference);
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      // TODO: Type system conversion.
+/*      ProjectReference pref = (ProjectReference) dataObject;
+      Dictionary<string, bool> namespaces = new Dictionary<string, bool> ();
+      bool nestedNs = builder.Options ["NestedNamespaces"];
+      foreach (string fileName in pref.GetReferencedFileNames (IdeApp.Workspace.ActiveConfiguration)) {
+        var unit = new CecilLoader ().LoadAssemblyFile (fileName);
+        if (unit == null)
+          continue;
+        foreach (var type in unit.GetTypes ()) {
+          if (type.IsSynthetic)
+            continue;
+          if (String.IsNullOrEmpty (type.Namespace)) {
+            builder.AddChild (new ClassData (unit, null, type));
+            continue;
+          }
+          string ns = type.Namespace;
+          if (nestedNs) {
+            int idx = ns.IndexOf ('.');
+            if (idx >= 0)
+              ns = ns.Substring (0, idx);
+          }
+          if (namespaces.ContainsKey (ns))
+            continue;
+          namespaces[ns] = true;
+          builder.AddChild (new CompilationUnitNamespaceData (null, ns));
+        }
+      }*/
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return false;
+      //ProjectReference pref = (ProjectReference)dataObject;
+      //return pref.ReferenceType != ReferenceType.Project;
+    }
+  }
+  
+  public class ReferenceNodeCommandHandler : NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      ProjectReference pref = CurrentNode.DataItem as ProjectReference;
+      if (pref != null) {
+        foreach (string fileName in pref.GetReferencedFileNames (IdeApp.Workspace.ActiveConfiguration))
+          IdeApp.Workbench.OpenDocument (fileName, project: null);
+      }
+    }
+  }
 }

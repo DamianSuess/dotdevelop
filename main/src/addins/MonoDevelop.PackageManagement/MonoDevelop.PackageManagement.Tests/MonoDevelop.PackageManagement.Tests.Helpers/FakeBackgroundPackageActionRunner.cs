@@ -31,92 +31,92 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeBackgroundPackageActionRunner : IBackgroundPackageActionRunner
-	{
-		public IEnumerable<IInstallNuGetPackageAction> PendingInstallActionsForProject (DotNetProject project)
-		{
-			throw new NotImplementedException ();
-		}
+  class FakeBackgroundPackageActionRunner : IBackgroundPackageActionRunner
+  {
+    public IEnumerable<IInstallNuGetPackageAction> PendingInstallActionsForProject (DotNetProject project)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public ProgressMonitorStatusMessage RunProgressMessage;
-		public IPackageAction ActionRun;
+    public ProgressMonitorStatusMessage RunProgressMessage;
+    public IPackageAction ActionRun;
 
-		public Action<ProgressMonitorStatusMessage, IPackageAction> RunAction = 
-			(progressMessage, action) => { };
+    public Action<ProgressMonitorStatusMessage, IPackageAction> RunAction = 
+      (progressMessage, action) => { };
 
-		public void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action)
-		{
-			Run (progressMessage, action, true);
-		}
+    public void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action)
+    {
+      Run (progressMessage, action, true);
+    }
 
-		public void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action, bool clearConsole)
-		{
-			RunProgressMessage = progressMessage;
-			ActionRun = action;
+    public void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action, bool clearConsole)
+    {
+      RunProgressMessage = progressMessage;
+      ActionRun = action;
 
-			RunAction (progressMessage, action);
-		}
+      RunAction (progressMessage, action);
+    }
 
-		public Action<ProgressMonitorStatusMessage, IEnumerable<IPackageAction>, bool> RunActions =
-			(progressMessage, action, clearConsole) => { };
+    public Action<ProgressMonitorStatusMessage, IEnumerable<IPackageAction>, bool> RunActions =
+      (progressMessage, action, clearConsole) => { };
 
-		public void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions)
-		{
-			Run (progressMessage, actions, true);
-		}
+    public void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions)
+    {
+      Run (progressMessage, actions, true);
+    }
 
-		public void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole)
-		{
-			RunProgressMessage = progressMessage;
-			RunActions (progressMessage, actions, clearConsole);
-		}
+    public void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole)
+    {
+      RunProgressMessage = progressMessage;
+      RunActions (progressMessage, actions, clearConsole);
+    }
 
-		public void ShowError (ProgressMonitorStatusMessage progressMessage, Exception exception)
-		{
-			ShowErrorProgressMessage = progressMessage;
-			ShowErrorException = exception;
-		}
+    public void ShowError (ProgressMonitorStatusMessage progressMessage, Exception exception)
+    {
+      ShowErrorProgressMessage = progressMessage;
+      ShowErrorException = exception;
+    }
 
-		public void ShowError (ProgressMonitorStatusMessage progressMessage, string message)
-		{
-			ShowErrorProgressMessage = progressMessage;
-			ShowErrorMessage = message;
-		}
+    public void ShowError (ProgressMonitorStatusMessage progressMessage, string message)
+    {
+      ShowErrorProgressMessage = progressMessage;
+      ShowErrorMessage = message;
+    }
 
-		public Action<ProgressMonitorStatusMessage, IEnumerable<IPackageAction>> RunAsyncAction =
-			(progressMessage, actions) => { };
+    public Action<ProgressMonitorStatusMessage, IEnumerable<IPackageAction>> RunAsyncAction =
+      (progressMessage, actions) => { };
 
-		public Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions)
-		{
-			RunAsyncAction (progressMessage, actions);
-			return Task.FromResult (0);
-		}
+    public Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions)
+    {
+      RunAsyncAction (progressMessage, actions);
+      return Task.FromResult (0);
+    }
 
-		public Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole)
-		{
-			throw new NotImplementedException ();
-		}
+    public Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void Cancel ()
-		{
-		}
+    public void Cancel ()
+    {
+    }
 
-		public PendingPackageActionsInformation GetPendingActionsInfo ()
-		{
-			throw new NotImplementedException ();
-		}
+    public PendingPackageActionsInformation GetPendingActionsInfo ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public ProgressMonitorStatusMessage ShowErrorProgressMessage;
-		public string ShowErrorMessage;
-		public Exception ShowErrorException;
+    public ProgressMonitorStatusMessage ShowErrorProgressMessage;
+    public string ShowErrorMessage;
+    public Exception ShowErrorException;
 
-		public IEnumerable<IInstallNuGetPackageAction> PendingInstallActions {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
+    public IEnumerable<IInstallNuGetPackageAction> PendingInstallActions {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public bool IsRunning { get; set; }
-	}
+    public bool IsRunning { get; set; }
+  }
 }
 

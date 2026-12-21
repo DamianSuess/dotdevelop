@@ -31,44 +31,44 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementEventArgs : EventArgs
-	{
-		public PackageManagementEventArgs (
-			IDotNetProject project,
-			PackageEventArgs e)
-			: this (project, e.Identity, e.InstallPath)
-		{
-			PackageFilePath = GetPackageFilePath (e);
-		}
+  internal class PackageManagementEventArgs : EventArgs
+  {
+    public PackageManagementEventArgs (
+      IDotNetProject project,
+      PackageEventArgs e)
+      : this (project, e.Identity, e.InstallPath)
+    {
+      PackageFilePath = GetPackageFilePath (e);
+    }
 
-		public PackageManagementEventArgs (
-			IDotNetProject project,
-			PackageIdentity package,
-			string installPath)
-		{
-			Project = project;
-			Package = package;
-			InstallPath = installPath;
-		}
+    public PackageManagementEventArgs (
+      IDotNetProject project,
+      PackageIdentity package,
+      string installPath)
+    {
+      Project = project;
+      Package = package;
+      InstallPath = installPath;
+    }
 
-		public IDotNetProject Project { get; private set; }
-		public PackageIdentity Package { get; private set; }
-		public string InstallPath { get; private set; }
-		public string PackageFilePath { get; private set; }
+    public IDotNetProject Project { get; private set; }
+    public PackageIdentity Package { get; private set; }
+    public string InstallPath { get; private set; }
+    public string PackageFilePath { get; private set; }
 
-		public string Id {
-			get { return Package.Id; }
-		}
+    public string Id {
+      get { return Package.Id; }
+    }
 
-		public NuGetVersion Version {
-			get { return Package.Version; }
-		}
+    public NuGetVersion Version {
+      get { return Package.Version; }
+    }
 
-		static string GetPackageFilePath (PackageEventArgs e)
-		{
-			var folderNuGetProject = e.Project as FolderNuGetProject;
-			return folderNuGetProject?.GetInstalledPackageFilePath (e.Identity);
-		}
-	}
+    static string GetPackageFilePath (PackageEventArgs e)
+    {
+      var folderNuGetProject = e.Project as FolderNuGetProject;
+      return folderNuGetProject?.GetInstalledPackageFilePath (e.Identity);
+    }
+  }
 }
 

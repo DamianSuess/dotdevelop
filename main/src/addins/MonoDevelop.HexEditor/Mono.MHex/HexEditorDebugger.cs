@@ -32,68 +32,68 @@ using MonoDevelop.Core;
 
 namespace Mono.MHex
 {
-	class HexEditorDebugger : VBox
-	{
-		public HexEditorData HexEditorData {
-			get {
-				return editor.HexEditorData;
-			}
-			set {
-				editor.HexEditorData = value;
-			}
-		}
+  class HexEditorDebugger : VBox
+  {
+    public HexEditorData HexEditorData {
+      get {
+        return editor.HexEditorData;
+      }
+      set {
+        editor.HexEditorData = value;
+      }
+    }
 
-		public IHexEditorOptions Options {
-			get {
-				return editor.Options;
-			}
-		}
+    public IHexEditorOptions Options {
+      get {
+        return editor.Options;
+      }
+    }
 
-		public void PurgeLayoutCaches ()
-		{
-			editor.PurgeLayoutCaches ();
-		}
+    public void PurgeLayoutCaches ()
+    {
+      editor.PurgeLayoutCaches ();
+    }
 
-		public HexEditor Editor {
-			get {
-				return editor;
-			}
-		}
+    public HexEditor Editor {
+      get {
+        return editor;
+      }
+    }
 
-		HexEditor editor = new HexEditor ();
+    HexEditor editor = new HexEditor ();
 
-		public void Repaint ()
-		{
-			editor.Repaint ();
-		}
+    public void Repaint ()
+    {
+      editor.Repaint ();
+    }
 
-		public HexEditorDebugger ()
-		{
-			editor.HexEditorStyle = new MonoDevelopHexEditorStyle (editor);
-			var comboBox = new ComboBox ();
-			comboBox.Accessible.SetCommonAttributes ("HexEditor.BitCombo", GettextCatalog.GetString ("Group Width"),
-													 GettextCatalog.GetString ("Select how the hex data is grouped"));
-			comboBox.Items.Add ("Hex 8");
-			comboBox.Items.Add ("Hex 16");
-			comboBox.SelectedIndex = 0;
-			editor.Options.StringRepresentationType = StringRepresentationTypes.ASCII;
-			editor.Accessible.Label = GettextCatalog.GetString ("Hexadecimal Text Editor");
+    public HexEditorDebugger ()
+    {
+      editor.HexEditorStyle = new MonoDevelopHexEditorStyle (editor);
+      var comboBox = new ComboBox ();
+      comboBox.Accessible.SetCommonAttributes ("HexEditor.BitCombo", GettextCatalog.GetString ("Group Width"),
+                           GettextCatalog.GetString ("Select how the hex data is grouped"));
+      comboBox.Items.Add ("Hex 8");
+      comboBox.Items.Add ("Hex 16");
+      comboBox.SelectedIndex = 0;
+      editor.Options.StringRepresentationType = StringRepresentationTypes.ASCII;
+      editor.Accessible.Label = GettextCatalog.GetString ("Hexadecimal Text Editor");
 
-			comboBox.SelectionChanged += delegate {
-				switch (comboBox.SelectedIndex) {
-				case 0:
-					editor.Options.StringRepresentationType = StringRepresentationTypes.ASCII;
-					break;
-				case 1:
-					editor.Options.StringRepresentationType = StringRepresentationTypes.UTF16;
-					break;
-				}
-			};
-			comboBox.HorizontalPlacement = WidgetPlacement.End;
-			Spacing = 0;
-			PackStart (comboBox);
-			PackStart (new ScrollView (editor), true);
-		}
-	}
+      comboBox.SelectionChanged += delegate {
+        switch (comboBox.SelectedIndex) {
+        case 0:
+          editor.Options.StringRepresentationType = StringRepresentationTypes.ASCII;
+          break;
+        case 1:
+          editor.Options.StringRepresentationType = StringRepresentationTypes.UTF16;
+          break;
+        }
+      };
+      comboBox.HorizontalPlacement = WidgetPlacement.End;
+      Spacing = 0;
+      PackStart (comboBox);
+      PackStart (new ScrollView (editor), true);
+    }
+  }
 }
 

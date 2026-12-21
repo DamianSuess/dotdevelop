@@ -29,17 +29,17 @@ using System.Threading;
 
 namespace MonoDevelop.Core.Execution
 {
-	public abstract class OutputProgressMonitor: ProgressMonitor
-	{
-		public OutputProgressMonitor ()
-		{
-		}
+  public abstract class OutputProgressMonitor: ProgressMonitor
+  {
+    public OutputProgressMonitor ()
+    {
+    }
 
-		public OutputProgressMonitor (SynchronizationContext context): base (context)
-		{
-		}
+    public OutputProgressMonitor (SynchronizationContext context): base (context)
+    {
+    }
 
-		public abstract OperationConsole Console { get; }
-	}
+    public abstract OperationConsole Console { get; }
+  }
 }
 

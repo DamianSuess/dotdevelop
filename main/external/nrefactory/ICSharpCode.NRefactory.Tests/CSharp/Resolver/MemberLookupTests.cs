@@ -27,31 +27,31 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Resolver
 {
-	[TestFixture]
-	public class MemberLookupTests : ResolverTestBase
-	{
-		MemberLookup lookup;
-		
-		public override void SetUp()
-		{
-			base.SetUp();
-			lookup = new MemberLookup(null, compilation.MainAssembly);
-		}
-		
-		CSharpUnresolvedFile Parse(string program)
-		{
-			SyntaxTree syntaxTree = SyntaxTree.Parse(program, "test.cs");
-			CSharpUnresolvedFile unresolvedFile = syntaxTree.ToTypeSystem();
-			project = project.AddOrUpdateFiles(unresolvedFile);
-			compilation = project.CreateCompilation();
-			lookup = new MemberLookup(null, compilation.MainAssembly);
-			return unresolvedFile;
-		}
-		
-		[Test]
-		public void GroupMethodsByDeclaringType()
-		{
-			string program = @"
+  [TestFixture]
+  public class MemberLookupTests : ResolverTestBase
+  {
+    MemberLookup lookup;
+    
+    public override void SetUp()
+    {
+      base.SetUp();
+      lookup = new MemberLookup(null, compilation.MainAssembly);
+    }
+    
+    CSharpUnresolvedFile Parse(string program)
+    {
+      SyntaxTree syntaxTree = SyntaxTree.Parse(program, "test.cs");
+      CSharpUnresolvedFile unresolvedFile = syntaxTree.ToTypeSystem();
+      project = project.AddOrUpdateFiles(unresolvedFile);
+      compilation = project.CreateCompilation();
+      lookup = new MemberLookup(null, compilation.MainAssembly);
+      return unresolvedFile;
+    }
+    
+    [Test]
+    public void GroupMethodsByDeclaringType()
+    {
+      string program = @"
 class Base {
 	public virtual void Method() {}
 }
@@ -61,26 +61,26 @@ class Middle : Base {
 class Derived : Middle {
 	public override void Method() {}
 }";
-			Parse(program);
-			ITypeDefinition derived = compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName("Derived"));
-			var rr = lookup.Lookup(new ResolveResult(derived), "Method", EmptyList<IType>.Instance, true) as MethodGroupResolveResult;
-			Assert.AreEqual(2, rr.MethodsGroupedByDeclaringType.Count());
-			
-			var baseGroup = rr.MethodsGroupedByDeclaringType.ElementAt(0);
-			Assert.AreEqual("Base", baseGroup.DeclaringType.ReflectionName);
-			Assert.AreEqual(1, baseGroup.Count);
-			Assert.AreEqual("Derived.Method", baseGroup[0].FullName);
-			
-			var middleGroup = rr.MethodsGroupedByDeclaringType.ElementAt(1);
-			Assert.AreEqual("Middle", middleGroup.DeclaringType.ReflectionName);
-			Assert.AreEqual(1, middleGroup.Count);
-			Assert.AreEqual("Middle.Method", middleGroup[0].FullName);
-		}
-		
-		[Test]
-		public void MethodInGenericClassOverriddenByConcreteMethod()
-		{
-			string program = @"
+      Parse(program);
+      ITypeDefinition derived = compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName("Derived"));
+      var rr = lookup.Lookup(new ResolveResult(derived), "Method", EmptyList<IType>.Instance, true) as MethodGroupResolveResult;
+      Assert.AreEqual(2, rr.MethodsGroupedByDeclaringType.Count());
+      
+      var baseGroup = rr.MethodsGroupedByDeclaringType.ElementAt(0);
+      Assert.AreEqual("Base", baseGroup.DeclaringType.ReflectionName);
+      Assert.AreEqual(1, baseGroup.Count);
+      Assert.AreEqual("Derived.Method", baseGroup[0].FullName);
+      
+      var middleGroup = rr.MethodsGroupedByDeclaringType.ElementAt(1);
+      Assert.AreEqual("Middle", middleGroup.DeclaringType.ReflectionName);
+      Assert.AreEqual(1, middleGroup.Count);
+      Assert.AreEqual("Middle.Method", middleGroup[0].FullName);
+    }
+    
+    [Test]
+    public void MethodInGenericClassOverriddenByConcreteMethod()
+    {
+      string program = @"
 class Base<T> {
 	public virtual void Method(T a) {}
 }
@@ -88,131 +88,131 @@ class Derived : Base<int> {
 	public override void Method(int a) {}
 	public override void Method(string a) {}
 }";
-			Parse(program);
-			ITypeDefinition derived = compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName("Derived"));
-			var rr = lookup.Lookup(new ResolveResult(derived), "Method", EmptyList<IType>.Instance, true) as MethodGroupResolveResult;
-			Assert.AreEqual(2, rr.MethodsGroupedByDeclaringType.Count());
-			
-			var baseGroup = rr.MethodsGroupedByDeclaringType.ElementAt(0);
-			Assert.AreEqual("Base`1[[System.Int32]]", baseGroup.DeclaringType.ReflectionName);
-			Assert.AreEqual(1, baseGroup.Count);
-			Assert.AreEqual("Derived.Method", baseGroup[0].FullName);
-			Assert.AreEqual("System.Int32", baseGroup[0].Parameters[0].Type.ReflectionName);
-			
-			var derivedGroup = rr.MethodsGroupedByDeclaringType.ElementAt(1);
-			Assert.AreEqual("Derived", derivedGroup.DeclaringType.ReflectionName);
-			Assert.AreEqual(1, derivedGroup.Count);
-			Assert.AreEqual("Derived.Method", derivedGroup[0].FullName);
-			Assert.AreEqual("System.String", derivedGroup[0].Parameters[0].Type.ReflectionName);
-		}
-		
-		[Test]
-		public void GenericMethod()
-		{
-			string program = @"
+      Parse(program);
+      ITypeDefinition derived = compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName("Derived"));
+      var rr = lookup.Lookup(new ResolveResult(derived), "Method", EmptyList<IType>.Instance, true) as MethodGroupResolveResult;
+      Assert.AreEqual(2, rr.MethodsGroupedByDeclaringType.Count());
+      
+      var baseGroup = rr.MethodsGroupedByDeclaringType.ElementAt(0);
+      Assert.AreEqual("Base`1[[System.Int32]]", baseGroup.DeclaringType.ReflectionName);
+      Assert.AreEqual(1, baseGroup.Count);
+      Assert.AreEqual("Derived.Method", baseGroup[0].FullName);
+      Assert.AreEqual("System.Int32", baseGroup[0].Parameters[0].Type.ReflectionName);
+      
+      var derivedGroup = rr.MethodsGroupedByDeclaringType.ElementAt(1);
+      Assert.AreEqual("Derived", derivedGroup.DeclaringType.ReflectionName);
+      Assert.AreEqual(1, derivedGroup.Count);
+      Assert.AreEqual("Derived.Method", derivedGroup[0].FullName);
+      Assert.AreEqual("System.String", derivedGroup[0].Parameters[0].Type.ReflectionName);
+    }
+    
+    [Test]
+    public void GenericMethod()
+    {
+      string program = @"
 class Base {
 	public virtual void Method<T>(T a) {}
 }
 class Derived : Base {
 	public override void Method<S>(S a) {}
 }";
-			Parse(program);
-			ITypeDefinition derived = compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName("Derived"));
-			var rr = lookup.Lookup(new ResolveResult(derived), "Method", EmptyList<IType>.Instance, true) as MethodGroupResolveResult;
-			Assert.AreEqual(1, rr.MethodsGroupedByDeclaringType.Count());
-			
-			var baseGroup = rr.MethodsGroupedByDeclaringType.ElementAt(0);
-			Assert.AreEqual("Base", baseGroup.DeclaringType.ReflectionName);
-			Assert.AreEqual(1, baseGroup.Count);
-			Assert.AreEqual("Derived.Method", baseGroup[0].FullName);
-			Assert.AreEqual("``0", baseGroup[0].Parameters[0].Type.ReflectionName);
-		}
-		
-		[Test]
-		public void InstanceFieldImplicitThis()
-		{
-			string program = @"class Test {
+      Parse(program);
+      ITypeDefinition derived = compilation.MainAssembly.GetTypeDefinition(new TopLevelTypeName("Derived"));
+      var rr = lookup.Lookup(new ResolveResult(derived), "Method", EmptyList<IType>.Instance, true) as MethodGroupResolveResult;
+      Assert.AreEqual(1, rr.MethodsGroupedByDeclaringType.Count());
+      
+      var baseGroup = rr.MethodsGroupedByDeclaringType.ElementAt(0);
+      Assert.AreEqual("Base", baseGroup.DeclaringType.ReflectionName);
+      Assert.AreEqual(1, baseGroup.Count);
+      Assert.AreEqual("Derived.Method", baseGroup[0].FullName);
+      Assert.AreEqual("``0", baseGroup[0].Parameters[0].Type.ReflectionName);
+    }
+    
+    [Test]
+    public void InstanceFieldImplicitThis()
+    {
+      string program = @"class Test {
 	public int Field;
 	int M() { return $Field$; }
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Test.Field", rr.Member.FullName);
-			Assert.IsTrue(rr.TargetResult is ThisResolveResult);
-		}
-		
-		[Test]
-		public void InstanceFieldExplicitThis()
-		{
-			string program = @"class Test {
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Test.Field", rr.Member.FullName);
+      Assert.IsTrue(rr.TargetResult is ThisResolveResult);
+    }
+    
+    [Test]
+    public void InstanceFieldExplicitThis()
+    {
+      string program = @"class Test {
 	public int Field;
 	int M() { return $this.Field$; }
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Test.Field", rr.Member.FullName);
-			Assert.IsTrue(rr.TargetResult is ThisResolveResult);
-		}
-		
-		[Test]
-		public void StaticField()
-		{
-			string program = @"class Test {
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Test.Field", rr.Member.FullName);
+      Assert.IsTrue(rr.TargetResult is ThisResolveResult);
+    }
+    
+    [Test]
+    public void StaticField()
+    {
+      string program = @"class Test {
 	public static int Field;
 	int M() { return $Field$; }
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Test.Field", rr.Member.FullName);
-			Assert.IsTrue(rr.TargetResult is TypeResolveResult);
-		}
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Test.Field", rr.Member.FullName);
+      Assert.IsTrue(rr.TargetResult is TypeResolveResult);
+    }
 
-		[Test]
-		public void InstanceMethodImplicitThis()
-		{
-			string program = @"using System;
+    [Test]
+    public void InstanceMethodImplicitThis()
+    {
+      string program = @"using System;
 class Test {
 	void F() {}
 	public void M() {
 		$F()$;
 	}
 }";
-			var rr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.AreEqual("Test.F", rr.Member.FullName);
-			Assert.IsInstanceOf<ThisResolveResult>(rr.TargetResult);
-		}
-		
-		[Test]
-		public void InstanceMethodExplicitThis()
-		{
-			string program = @"using System;
+      var rr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.AreEqual("Test.F", rr.Member.FullName);
+      Assert.IsInstanceOf<ThisResolveResult>(rr.TargetResult);
+    }
+    
+    [Test]
+    public void InstanceMethodExplicitThis()
+    {
+      string program = @"using System;
 class Test {
 	void F() {}
 	public void M() {
 		$this.F()$;
 	}
 }";
-			var rr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.AreEqual("Test.F", rr.Member.FullName);
-			Assert.IsInstanceOf<ThisResolveResult>(rr.TargetResult);
-		}
-		
-		[Test]
-		public void StaticMethod()
-		{
-			string program = @"using System;
+      var rr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.AreEqual("Test.F", rr.Member.FullName);
+      Assert.IsInstanceOf<ThisResolveResult>(rr.TargetResult);
+    }
+    
+    [Test]
+    public void StaticMethod()
+    {
+      string program = @"using System;
 class Test {
 	static void F() {}
 	public void M() {
 		$F()$;
 	}
 }";
-			var rr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.AreEqual("Test.F", rr.Member.FullName);
-			Assert.IsInstanceOf<TypeResolveResult>(rr.TargetResult);
-		}
-		
-		[Test]
-		public void TestOuterTemplateParameter()
-		{
-			string program = @"public class A<T>
+      var rr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.AreEqual("Test.F", rr.Member.FullName);
+      Assert.IsInstanceOf<TypeResolveResult>(rr.TargetResult);
+    }
+    
+    [Test]
+    public void TestOuterTemplateParameter()
+    {
+      string program = @"public class A<T>
 {
 	public class B
 	{
@@ -228,14 +228,14 @@ public class Foo
 		$baz.field$.ToString ();
 	}
 }";
-			var lrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("System.Int32", lrr.Type.FullName);
-		}
-		
-		[Test]
-		public void TestOuterTemplateParameterInDerivedClass()
-		{
-			string program = @"public class A<T>
+      var lrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("System.Int32", lrr.Type.FullName);
+    }
+    
+    [Test]
+    public void TestOuterTemplateParameterInDerivedClass()
+    {
+      string program = @"public class A<T>
 {
 	public class B
 	{
@@ -250,14 +250,14 @@ public class Foo : A<int>.B
 		$field$.ToString ();
 	}
 }";
-			var lrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("System.Int32", lrr.Type.FullName);
-		}
-		
-		[Test]
-		public void TestOuterTemplateParameterInDerivedClass2()
-		{
-			string program = @"public class A<T>
+      var lrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("System.Int32", lrr.Type.FullName);
+    }
+    
+    [Test]
+    public void TestOuterTemplateParameterInDerivedClass2()
+    {
+      string program = @"public class A<T>
 {
 	public class B
 	{
@@ -272,14 +272,14 @@ public class Foo : A<int>
 		$v.field$.ToString ();
 	}
 }";
-			var lrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("System.Int32", lrr.Type.FullName);
-		}
-		
-		[Test]
-		public void MemberInGenericClassReferringToInnerClass()
-		{
-			string program = @"public class Foo<T> {
+      var lrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("System.Int32", lrr.Type.FullName);
+    }
+    
+    [Test]
+    public void MemberInGenericClassReferringToInnerClass()
+    {
+      string program = @"public class Foo<T> {
 	public class TestFoo { }
 	public TestFoo Bar = new TestFoo ();
 }
@@ -288,14 +288,14 @@ public class Test {
 		var f = $foo.Bar$;
 	}
 }";
-			var mrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Foo`1+TestFoo[[Test]]", mrr.Type.ReflectionName);
-		}
-		
-		[Test]
-		public void ProtectedBaseMethodCall()
-		{
-			string program = @"using System;
+      var mrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Foo`1+TestFoo[[Test]]", mrr.Type.ReflectionName);
+    }
+    
+    [Test]
+    public void ProtectedBaseMethodCall()
+    {
+      string program = @"using System;
 public class Base {
 	protected virtual void M() {}
 }
@@ -304,15 +304,15 @@ public class Test : Base {
 		$base.M()$;
 	}
 }";
-			var rr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual("Base.M", rr.Member.FullName);
-		}
-		
-		[Test]
-		public void ProtectedBaseFieldAccess()
-		{
-			string program = @"using System;
+      var rr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual("Base.M", rr.Member.FullName);
+    }
+    
+    [Test]
+    public void ProtectedBaseFieldAccess()
+    {
+      string program = @"using System;
 public class Base {
 	protected int Field;
 }
@@ -322,15 +322,15 @@ public class Test : Base {
 		$base.Field$ = 1;
 	}
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual("Base.Field", rr.Member.FullName);
-		}
-		
-		[Test]
-		public void ProtectedBaseIndexer()
-		{
-			string program = @"using System;
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual("Base.Field", rr.Member.FullName);
+    }
+    
+    [Test]
+    public void ProtectedBaseIndexer()
+    {
+      string program = @"using System;
 class X {
 	protected int this[int index] { get; }
 }
@@ -339,15 +339,15 @@ class Y : X {
 		return $base[0]$;
 	}
 }";
-			var rr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.AreEqual(OverloadResolutionErrors.None, rr.OverloadResolutionErrors);
-			Assert.AreEqual("X.Item", rr.Member.FullName);
-		}
-		
-		[Test]
-		public void ProtectedBaseIndexerError()
-		{
-			string program = @"using System;
+      var rr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.AreEqual(OverloadResolutionErrors.None, rr.OverloadResolutionErrors);
+      Assert.AreEqual("X.Item", rr.Member.FullName);
+    }
+    
+    [Test]
+    public void ProtectedBaseIndexerError()
+    {
+      string program = @"using System;
 class X {
 	protected int this[int index] { get; }
 }
@@ -356,14 +356,14 @@ class Y : X {
 		return $x[0]$;
 	}
 }";
-			var rr = Resolve(program);
-			Assert.IsTrue(rr.IsError);
-		}
-		
-		[Test]
-		public void ThisHasSameTypeAsFieldInGenericClass()
-		{
-			string program = @"using System;
+      var rr = Resolve(program);
+      Assert.IsTrue(rr.IsError);
+    }
+    
+    [Test]
+    public void ThisHasSameTypeAsFieldInGenericClass()
+    {
+      string program = @"using System;
 public struct C<T> {
 	public C(C<T> other) {
 		$M(this, other)$;
@@ -371,16 +371,16 @@ public struct C<T> {
 	static void M<T>(T a, T b) {}
 }
 ";
-			var rr = Resolve<CSharpInvocationResolveResult>(program);
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual("C`1[[`0]]", rr.Arguments[0].Type.ReflectionName);
-			Assert.AreEqual("C`1[[`0]]", rr.Arguments[1].Type.ReflectionName);
-		}
-		
-		[Test]
-		public void ProtectedFieldInOuterClass()
-		{
-			string program = @"using System;
+      var rr = Resolve<CSharpInvocationResolveResult>(program);
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual("C`1[[`0]]", rr.Arguments[0].Type.ReflectionName);
+      Assert.AreEqual("C`1[[`0]]", rr.Arguments[1].Type.ReflectionName);
+    }
+    
+    [Test]
+    public void ProtectedFieldInOuterClass()
+    {
+      string program = @"using System;
 class Base {
   protected int X;
 }
@@ -388,15 +388,15 @@ class Derived : Base {
   class Inner {
      public int M(Derived d) { return $d.X$; }
 }}";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual("Base.X", rr.Member.FullName);
-		}
-		
-		[Test]
-		public void ProtectedMemberViaTypeParameter()
-		{
-			string program = @"using System;
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual("Base.X", rr.Member.FullName);
+    }
+    
+    [Test]
+    public void ProtectedMemberViaTypeParameter()
+    {
+      string program = @"using System;
 class Base
 {
 	protected void Test() {}
@@ -410,23 +410,23 @@ class Derived<T> : Base where T : Derived<T>
 		c.Test(); // calls Test()
 	}
 }";
-			var rr = Resolve<CSharpInvocationResolveResult>(program.Replace("a.Test()", "$a.Test()$"));
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual(0, rr.Member.Parameters.Count);
-			
-			rr = Resolve<CSharpInvocationResolveResult>(program.Replace("b.Test()", "$b.Test()$"));
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual(1, rr.Member.Parameters.Count);
-			
-			rr = Resolve<CSharpInvocationResolveResult>(program.Replace("c.Test()", "$c.Test()$"));
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual(0, rr.Member.Parameters.Count);
-		}
-		
-		[Test]
-		public void MethodGroupConversionForGenericMethodHasSpecializedMethod()
-		{
-			string program = @"using System;
+      var rr = Resolve<CSharpInvocationResolveResult>(program.Replace("a.Test()", "$a.Test()$"));
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual(0, rr.Member.Parameters.Count);
+      
+      rr = Resolve<CSharpInvocationResolveResult>(program.Replace("b.Test()", "$b.Test()$"));
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual(1, rr.Member.Parameters.Count);
+      
+      rr = Resolve<CSharpInvocationResolveResult>(program.Replace("c.Test()", "$c.Test()$"));
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual(0, rr.Member.Parameters.Count);
+    }
+    
+    [Test]
+    public void MethodGroupConversionForGenericMethodHasSpecializedMethod()
+    {
+      string program = @"using System;
 class TestClass {
 	void F<T>(T x) {}
 	public void M() {
@@ -434,67 +434,67 @@ class TestClass {
 		f = $F$;
 	}
 }";
-			var conversion = GetConversion(program);
-			Assert.IsTrue(conversion.IsValid);
-			Assert.IsTrue(conversion.IsMethodGroupConversion);
-			Assert.IsTrue(conversion.Method.IsParameterized);
-			Assert.AreEqual(
-				new[] { "System.Int32" },
-				conversion.Method.TypeArguments.Select(t => t.ReflectionName).ToArray());
-		}
-		
-		[Test]
-		public void PartialMethod_WithoutImplementation()
-		{
-			string program = @"using System;
+      var conversion = GetConversion(program);
+      Assert.IsTrue(conversion.IsValid);
+      Assert.IsTrue(conversion.IsMethodGroupConversion);
+      Assert.IsTrue(conversion.Method.IsParameterized);
+      Assert.AreEqual(
+        new[] { "System.Int32" },
+        conversion.Method.TypeArguments.Select(t => t.ReflectionName).ToArray());
+    }
+    
+    [Test]
+    public void PartialMethod_WithoutImplementation()
+    {
+      string program = @"using System;
 class TestClass {
 	$partial void M();$
 }";
-			var mrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("TestClass.M", mrr.Member.FullName);
-		}
-		
-		[Test]
-		public void PartialMethod_Declaration()
-		{
-			string program = @"using System;
+      var mrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("TestClass.M", mrr.Member.FullName);
+    }
+    
+    [Test]
+    public void PartialMethod_Declaration()
+    {
+      string program = @"using System;
 class TestClass {
 	$partial void M();$
 	
 	partial void M() {}
 }";
-			var mrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("TestClass.M", mrr.Member.FullName);
-		}
-		
-		[Test]
-		public void PartialMethod_Implementation()
-		{
-			string program = @"using System;
+      var mrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("TestClass.M", mrr.Member.FullName);
+    }
+    
+    [Test]
+    public void PartialMethod_Implementation()
+    {
+      string program = @"using System;
 class TestClass {
 	partial void M();
 	
 	$partial void M() {}$
 }";
-			var mrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("TestClass.M", mrr.Member.FullName);
-		}
-		
-		[Test]
-		public void MembersWithoutWhitespace()
-		{
-			string program = @"using System;
+      var mrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("TestClass.M", mrr.Member.FullName);
+    }
+    
+    [Test]
+    public void MembersWithoutWhitespace()
+    {
+      string program = @"using System;
 class TestClass {
 	void A();$void B();$void C();
 }";
-			var mrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("TestClass.B", mrr.Member.FullName);
-		}
-		
-		[Test]
-		public void GenericClassDoesNotHideField()
-		{
-			string program = @"using System;
+      var mrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("TestClass.B", mrr.Member.FullName);
+    }
+    
+    [Test]
+    public void GenericClassDoesNotHideField()
+    {
+      string program = @"using System;
 class A { public int F; }
 class B : A { public class F<T> {} }
 class C : B {
@@ -503,14 +503,14 @@ class C : B {
 		$F$ = 1;
 	}
 }";
-			var mrr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("A.F", mrr.Member.FullName);
-		}
-		
-		[Test]
-		public void NonGenericClassHidesField_WithExplicitThisAccess()
-		{
-			string program = @"using System;
+      var mrr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("A.F", mrr.Member.FullName);
+    }
+    
+    [Test]
+    public void NonGenericClassHidesField_WithExplicitThisAccess()
+    {
+      string program = @"using System;
 class A { public int F; }
 class B : A { public class F {} }
 class C : B {
@@ -519,17 +519,17 @@ class C : B {
 		$this.F$ = 1;
 	}
 }";
-			var trr = Resolve<TypeResolveResult>(program);
-			Assert.AreEqual("B+F", trr.Type.ReflectionName);
-		}
+      var trr = Resolve<TypeResolveResult>(program);
+      Assert.AreEqual("B+F", trr.Type.ReflectionName);
+    }
 
-		/// <summary>
-		/// Bug 9604 - Completion problem with indexers
-		/// </summary>
-		[Test]
-		public void TestBug9604()
-		{
-			string program = @"class Item
+    /// <summary>
+    /// Bug 9604 - Completion problem with indexers
+    /// </summary>
+    [Test]
+    public void TestBug9604()
+    {
+      string program = @"class Item
 {
     public static int Foo = 42;
 
@@ -547,14 +547,14 @@ class C : B {
     }
 }
 ";
-			var result = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Item.Foo", result.Member.FullName);
-		}
+      var result = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Item.Foo", result.Member.FullName);
+    }
 
-		[Test]
-		public void Test9604OperatorCase()
-		{
-			string program = @"class op_Addition
+    [Test]
+    public void Test9604OperatorCase()
+    {
+      string program = @"class op_Addition
 {
     public static int Foo = 42;
 
@@ -572,80 +572,80 @@ class C : B {
     }
 }
 ";
-			var result = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("op_Addition.Foo", result.Member.FullName);
-		}
+      var result = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("op_Addition.Foo", result.Member.FullName);
+    }
 
-		/// <summary>
-		/// Bug 10201 - Wrong generics expansion for base recursive types
-		/// </summary>
-		[Test]
-		public void TestBug10201()
-		{
-			string program = @"public interface IA<T>
+    /// <summary>
+    /// Bug 10201 - Wrong generics expansion for base recursive types
+    /// </summary>
+    [Test]
+    public void TestBug10201()
+    {
+      string program = @"public interface IA<T>
 {
 }
 public class G<U, V> : IA<$G<V, string>$> 
 {}
 ";
-			var rr = Resolve<TypeResolveResult>(program);
-			var baseType = rr.Type.DirectBaseTypes.First().TypeArguments.First () as ParameterizedType;
-			Assert.AreEqual("G", baseType.Name);
-			
-			Assert.AreEqual(2, baseType.TypeParameterCount);
-			Assert.AreEqual("System.String", baseType.TypeArguments [0].FullName);
-			Assert.AreEqual("System.String", baseType.TypeArguments [1].FullName);
-		}
+      var rr = Resolve<TypeResolveResult>(program);
+      var baseType = rr.Type.DirectBaseTypes.First().TypeArguments.First () as ParameterizedType;
+      Assert.AreEqual("G", baseType.Name);
+      
+      Assert.AreEqual(2, baseType.TypeParameterCount);
+      Assert.AreEqual("System.String", baseType.TypeArguments [0].FullName);
+      Assert.AreEqual("System.String", baseType.TypeArguments [1].FullName);
+    }
 
-		[Test]
-		public void FixedFieldTest()
-		{
-			string program = @"unsafe struct Test {
+    [Test]
+    public void FixedFieldTest()
+    {
+      string program = @"unsafe struct Test {
 	fixed int Field[8];
 	int* M() { return $Field$; }
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Test.Field", rr.Member.FullName);
-			Assert.AreEqual("System.Int32*", rr.Type.ToString());
-		}
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Test.Field", rr.Member.FullName);
+      Assert.AreEqual("System.Int32*", rr.Type.ToString());
+    }
 
-		[Test]
-		public void FixedFieldTest2()
-		{
-			string program = @"unsafe struct Test {
+    [Test]
+    public void FixedFieldTest2()
+    {
+      string program = @"unsafe struct Test {
 	fixed int Field[8];
 	int* M() { return $this.Field$; }
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Test.Field", rr.Member.FullName);
-			Assert.AreEqual("System.Int32*", rr.Type.ToString());
-		}
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Test.Field", rr.Member.FullName);
+      Assert.AreEqual("System.Int32*", rr.Type.ToString());
+    }
 
-		[Test]
-		public void FixedFieldDeclarationTest()
-		{
-			string program = @"unsafe struct Test {
+    [Test]
+    public void FixedFieldDeclarationTest()
+    {
+      string program = @"unsafe struct Test {
 	fixed int $Field[8]$;
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Test.Field", rr.Member.FullName);
-		}
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Test.Field", rr.Member.FullName);
+    }
 
 
-		[Test]
-		public void FixedFieldDeclarationTestCase2()
-		{
-			string program = @"unsafe struct Test {
+    [Test]
+    public void FixedFieldDeclarationTestCase2()
+    {
+      string program = @"unsafe struct Test {
 	fixed int foo[12], $Field[8]$;
 }";
-			var rr = Resolve<MemberResolveResult>(program);
-			Assert.AreEqual("Test.Field", rr.Member.FullName);
-		}
-		
-		[Test]
-		public void CrossTypeParametersInheritance()
-		{
-			string program = @"using System;
+      var rr = Resolve<MemberResolveResult>(program);
+      Assert.AreEqual("Test.Field", rr.Member.FullName);
+    }
+    
+    [Test]
+    public void CrossTypeParametersInheritance()
+    {
+      string program = @"using System;
 class BaseClass<A,B> {
 	public A a;
 	public B b;
@@ -653,11 +653,11 @@ class BaseClass<A,B> {
 class DerivedClass<A,B> : BaseClass<B,A> {
 	object Test() { return $; }
 }";
-			var mrr = Resolve<MemberResolveResult>(program.Replace("$", "$a$"));
-			Assert.AreEqual("B", mrr.Type.Name);
-			
-			mrr = Resolve<MemberResolveResult>(program.Replace("$", "$b$"));
-			Assert.AreEqual("A", mrr.Type.Name);
-		}
-	}
+      var mrr = Resolve<MemberResolveResult>(program.Replace("$", "$a$"));
+      Assert.AreEqual("B", mrr.Type.Name);
+      
+      mrr = Resolve<MemberResolveResult>(program.Replace("$", "$b$"));
+      Assert.AreEqual("A", mrr.Type.Name);
+    }
+  }
 }

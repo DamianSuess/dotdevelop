@@ -30,24 +30,24 @@ using Mono.Addins;
 
 namespace MonoDevelop.Components.Commands.ExtensionNodes
 {
-	[ExtensionNode (Description="A menu or toolbar item that opens an URL when activated")]
-	class LinkItemCodon : InstanceExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A menu or toolbar item that opens an URL when activated")]
+  class LinkItemCodon : InstanceExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("_label", "Label of the item.", Localizable=true)]
-		string label;
-		
-		[NodeAttribute ("link", "URL to open.")]
-		string link;
+    [NodeAttribute ("_label", "Label of the item.", Localizable=true)]
+    string label;
+    
+    [NodeAttribute ("link", "URL to open.")]
+    string link;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public override object CreateInstance ()
-		{
-			// FIXME: Use internal resource
-			return new LinkCommandEntry (label, link, "md-web-search");
-		}
-	}
+    public override object CreateInstance ()
+    {
+      // FIXME: Use internal resource
+      return new LinkCommandEntry (label, link, "md-web-search");
+    }
+  }
 }

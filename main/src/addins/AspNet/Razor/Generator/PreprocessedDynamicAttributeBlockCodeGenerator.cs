@@ -31,67 +31,67 @@ using System.Linq;
 
 namespace MonoDevelop.AspNet.Razor.Generator
 {
-	// based on base implementation
-	// Copyright (c) Microsoft Open Technologies, Inc.
-	// Licensed under the Apache License, Version 2.0
-	class PreprocessedDynamicAttributeBlockCodeGenerator : DynamicAttributeBlockCodeGenerator
-	{
-		const string ValueWriterName = "__razor_attribute_value_writer";
+  // based on base implementation
+  // Copyright (c) Microsoft Open Technologies, Inc.
+  // Licensed under the Apache License, Version 2.0
+  class PreprocessedDynamicAttributeBlockCodeGenerator : DynamicAttributeBlockCodeGenerator
+  {
+    const string ValueWriterName = "__razor_attribute_value_writer";
 
-		ExpressionRenderingMode oldRenderingMode;
-		string oldTargetWriter;
-		bool isExpression;
+    ExpressionRenderingMode oldRenderingMode;
+    string oldTargetWriter;
+    bool isExpression;
 
-		public PreprocessedDynamicAttributeBlockCodeGenerator (DynamicAttributeBlockCodeGenerator old)
-				: base (old.Prefix, old.ValueStart)
-		{
-		}
+    public PreprocessedDynamicAttributeBlockCodeGenerator (DynamicAttributeBlockCodeGenerator old)
+        : base (old.Prefix, old.ValueStart)
+    {
+    }
 
-		public override void GenerateStartBlockCode (Block target, CodeGeneratorContext context)
-		{
-			if (context.Host.DesignTimeMode)
-				return;
+    public override void GenerateStartBlockCode (Block target, CodeGeneratorContext context)
+    {
+      if (context.Host.DesignTimeMode)
+        return;
 
-			Block child = target.Children.Where (n => n.IsBlock).Cast<Block> ().FirstOrDefault ();
-			isExpression = child != null && child.Type == BlockType.Expression;
+      Block child = target.Children.Where (n => n.IsBlock).Cast<Block> ().FirstOrDefault ();
+      isExpression = child != null && child.Type == BlockType.Expression;
 
-			var sb = new StringBuilder ();
-			sb.Append (", Tuple.Create<string,object,bool> (");
-			sb.WriteCStyleStringLiteral (Prefix.Value);
-			sb.Append (", ");
+      var sb = new StringBuilder ();
+      sb.Append (", Tuple.Create<string,object,bool> (");
+      sb.WriteCStyleStringLiteral (Prefix.Value);
+      sb.Append (", ");
 
-			if (isExpression) {
-				oldRenderingMode = context.GetExpressionRenderingMode ();
-				context.SetExpressionRenderingMode (ExpressionRenderingMode.InjectCode);
-			} else {
-				sb.AppendFormat (
-					"new {0} ({1} => {{",
-					context.Host.GeneratedClassContext.TemplateTypeName,
-					ValueWriterName);
-			}
+      if (isExpression) {
+        oldRenderingMode = context.GetExpressionRenderingMode ();
+        context.SetExpressionRenderingMode (ExpressionRenderingMode.InjectCode);
+      } else {
+        sb.AppendFormat (
+          "new {0} ({1} => {{",
+          context.Host.GeneratedClassContext.TemplateTypeName,
+          ValueWriterName);
+      }
 
-			context.MarkEndOfGeneratedCode ();
-			context.BufferStatementFragment (sb.ToString ());
+      context.MarkEndOfGeneratedCode ();
+      context.BufferStatementFragment (sb.ToString ());
 
-			oldTargetWriter = context.TargetWriterName;
-			context.TargetWriterName = ValueWriterName;
-		}
+      oldTargetWriter = context.TargetWriterName;
+      context.TargetWriterName = ValueWriterName;
+    }
 
-		public override void GenerateEndBlockCode (Block target, CodeGeneratorContext context)
-		{
-			if (context.Host.DesignTimeMode)
-				return;
+    public override void GenerateEndBlockCode (Block target, CodeGeneratorContext context)
+    {
+      if (context.Host.DesignTimeMode)
+        return;
 
-			var sb = new StringBuilder ();
-			if (isExpression) {
-				sb.Append (", false)");
-				context.SetExpressionRenderingMode (oldRenderingMode);
-			} else {
-				sb.Append ("}), false)");
-			}
+      var sb = new StringBuilder ();
+      if (isExpression) {
+        sb.Append (", false)");
+        context.SetExpressionRenderingMode (oldRenderingMode);
+      } else {
+        sb.Append ("}), false)");
+      }
 
-			context.AddStatement (sb.ToString ());
-			context.TargetWriterName = oldTargetWriter;
-		}
-	}
+      context.AddStatement (sb.ToString ());
+      context.TargetWriterName = oldTargetWriter;
+    }
+  }
 }

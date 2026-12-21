@@ -34,17 +34,17 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	/// <summary>
-	/// Tests for the test APIs.
-	/// </summary>
-	[TestFixture]
-	public class MetaTests
-	{
-		[Test]
-		public void TestGlobalOperation ()
-		{
-			List<string> contents = new List<string>() {
-				@"class Test1
+  /// <summary>
+  /// Tests for the test APIs.
+  /// </summary>
+  [TestFixture]
+  public class MetaTests
+  {
+    [Test]
+    public void TestGlobalOperation ()
+    {
+      List<string> contents = new List<string>() {
+        @"class Test1
 {
 	public int $x;
 }", @"class Test2
@@ -55,25 +55,25 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		test1.x = 2;
 	}
 }"
-			};
-			var context = TestRefactoringContext.Create(contents, 0);
-			using (var script = context.StartScript()) {
-				var variable = context.GetNode<VariableInitializer>();
-				script.DoGlobalOperationOn(new List<IEntity>() {
-					((MemberResolveResult) context.Resolve(variable)).Member
-				}, (rCtx, rScript, nodes) => {
-					foreach (var node in nodes) {
-						rScript.Replace(node, new IdentifierExpression("replacement"));
-					}
-				});
-			}
+      };
+      var context = TestRefactoringContext.Create(contents, 0);
+      using (var script = context.StartScript()) {
+        var variable = context.GetNode<VariableInitializer>();
+        script.DoGlobalOperationOn(new List<IEntity>() {
+          ((MemberResolveResult) context.Resolve(variable)).Member
+        }, (rCtx, rScript, nodes) => {
+          foreach (var node in nodes) {
+            rScript.Replace(node, new IdentifierExpression("replacement"));
+          }
+        });
+      }
 
-			Assert.AreEqual(@"class Test1
+      Assert.AreEqual(@"class Test1
 {
 	public int replacement;
 }", context.GetSideDocumentText(0));
 
-			Assert.AreEqual(@"class Test2
+      Assert.AreEqual(@"class Test2
 {
 	public void Foo(Test1 test1)
 	{
@@ -81,13 +81,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		replacement = 2;
 	}
 }", context.GetSideDocumentText(1));
-		}
+    }
 
-		[Test]
-		public void TestRename ()
-		{
-			List<string> contents = new List<string>() {
-				@"class Test1
+    [Test]
+    public void TestRename ()
+    {
+      List<string> contents = new List<string>() {
+        @"class Test1
 {
 	public int $x;
 }", @"class Test2
@@ -98,19 +98,19 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		test1.x = 2;
 	}
 }"
-			};
-			var context = TestRefactoringContext.Create(contents, 0);
-			using (var script = context.StartScript()) {
-				var variable = context.GetNode<VariableInitializer>();
-				script.Rename(((MemberResolveResult)context.Resolve(variable)).Member, "newName");
-			}
+      };
+      var context = TestRefactoringContext.Create(contents, 0);
+      using (var script = context.StartScript()) {
+        var variable = context.GetNode<VariableInitializer>();
+        script.Rename(((MemberResolveResult)context.Resolve(variable)).Member, "newName");
+      }
 
-			Assert.AreEqual(@"class Test1
+      Assert.AreEqual(@"class Test1
 {
 	public int newName;
 }", context.GetSideDocumentText(0));
 
-			Assert.AreEqual(@"class Test2
+      Assert.AreEqual(@"class Test2
 {
 	public void Foo(Test1 test1)
 	{
@@ -118,14 +118,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		test1.newName = 2;
 	}
 }", context.GetSideDocumentText(1));
-		}
+    }
 
-		[Ignore]
-		[Test]
-		public void TestRenameInterfaceMethod ()
-		{
-			List<string> contents = new List<string>() {
-				@"interface ITest1
+    [Ignore]
+    [Test]
+    public void TestRenameInterfaceMethod ()
+    {
+      List<string> contents = new List<string>() {
+        @"interface ITest1
 {
 	int $method ();
 }
@@ -140,14 +140,14 @@ class Test2 : ITest1
 	{
 	}
 }"
-			};
-			var context = TestRefactoringContext.Create(contents, 0);
-			using (var script = context.StartScript()) {
-				var method = context.GetNode<MethodDeclaration>();
-				script.Rename(((MemberResolveResult)context.Resolve(method)).Member, "newName");
-			}
+      };
+      var context = TestRefactoringContext.Create(contents, 0);
+      using (var script = context.StartScript()) {
+        var method = context.GetNode<MethodDeclaration>();
+        script.Rename(((MemberResolveResult)context.Resolve(method)).Member, "newName");
+      }
 
-			Assert.AreEqual(@"interface ITest1
+      Assert.AreEqual(@"interface ITest1
 {
 	int newName ();
 }
@@ -158,126 +158,126 @@ class Test2 : ITest1
 	}
 }", context.GetSideDocumentText(0));
 
-			Assert.AreEqual(@"class Test3 : ITest1
+      Assert.AreEqual(@"class Test3 : ITest1
 {
 	int newName ()
 	{
 	}
 }", context.GetSideDocumentText(1));
-		}
+    }
 
-		[Test]
-		public void TestRemoveBaseType()
-		{
-			var context = TestRefactoringContext.Create(@"
+    [Test]
+    public void TestRemoveBaseType()
+    {
+      var context = TestRefactoringContext.Create(@"
 public class $Foo : System.IDisposable
 {
 }");
-			using (var script = context.StartScript()) {
-				var type = context.GetNode<TypeDeclaration>();
-				script.ChangeBaseTypes(type, Enumerable.Empty<AstType>());
-			}
+      using (var script = context.StartScript()) {
+        var type = context.GetNode<TypeDeclaration>();
+        script.ChangeBaseTypes(type, Enumerable.Empty<AstType>());
+      }
 
-			Assert.AreEqual(@"
+      Assert.AreEqual(@"
 public class Foo
 {
 }", context.Text);
-		}
+    }
 
-		[Test]
-		public void TestRemoveBaseTypeInNested()
-		{
-			var context = TestRefactoringContext.Create(@"
+    [Test]
+    public void TestRemoveBaseTypeInNested()
+    {
+      var context = TestRefactoringContext.Create(@"
 public class X
 {
 	public class $Foo : System.IDisposable
 	{
 	}
 }");
-			using (var script = context.StartScript()) {
-				var type = context.GetNode<TypeDeclaration>();
-				script.ChangeBaseTypes(type, Enumerable.Empty<AstType>());
-			}
+      using (var script = context.StartScript()) {
+        var type = context.GetNode<TypeDeclaration>();
+        script.ChangeBaseTypes(type, Enumerable.Empty<AstType>());
+      }
 
-			Assert.AreEqual(@"
+      Assert.AreEqual(@"
 public class X
 {
 	public class Foo
 	{
 	}
 }", context.Text);
-		}
+    }
 
-		[Test]
-		public void TestReplaceBaseType()
-		{
-			var context = TestRefactoringContext.Create(@"
+    [Test]
+    public void TestReplaceBaseType()
+    {
+      var context = TestRefactoringContext.Create(@"
 public class $Foo : System.IDisposable
 {
 }");
-			using (var script = context.StartScript()) {
-				var type = context.GetNode<TypeDeclaration>();
-				script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
-			}
+      using (var script = context.StartScript()) {
+        var type = context.GetNode<TypeDeclaration>();
+        script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
+      }
 
-			Assert.AreEqual(@"
+      Assert.AreEqual(@"
 public class Foo : System.Test
 {
 }", context.Text);
-		}
+    }
 
-		[Test]
-		public void TestChangeBaseTypeGenerics()
-		{
-			var context = TestRefactoringContext.Create(@"
+    [Test]
+    public void TestChangeBaseTypeGenerics()
+    {
+      var context = TestRefactoringContext.Create(@"
 public class $Foo<T> : System.IDisposable where T : new()
 {
 }");
-			using (var script = context.StartScript()) {
-				var type = context.GetNode<TypeDeclaration>();
-				script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
-			}
+      using (var script = context.StartScript()) {
+        var type = context.GetNode<TypeDeclaration>();
+        script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
+      }
 
-			Assert.AreEqual(@"
+      Assert.AreEqual(@"
 public class Foo<T> : System.Test where T : new()
 {
 }", context.Text);
-		}
+    }
 
-		[Test]
-		public void TestAddBaseType()
-		{
-			var context = TestRefactoringContext.Create(@"
+    [Test]
+    public void TestAddBaseType()
+    {
+      var context = TestRefactoringContext.Create(@"
 public class $Foo
 {
 }");
-			using (var script = context.StartScript()) {
-				var type = context.GetNode<TypeDeclaration>();
-				script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
-			}
+      using (var script = context.StartScript()) {
+        var type = context.GetNode<TypeDeclaration>();
+        script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
+      }
 
-			Assert.AreEqual(@"
+      Assert.AreEqual(@"
 public class Foo : System.Test
 {
 }", context.Text);
-		}
+    }
 
-		[Test]
-		public void TestAddBaseTypeGenerics()
-		{
-			var context = TestRefactoringContext.Create(@"
+    [Test]
+    public void TestAddBaseTypeGenerics()
+    {
+      var context = TestRefactoringContext.Create(@"
 public class $Foo<T> where T : new()
 {
 }");
-			using (var script = context.StartScript()) {
-				var type = context.GetNode<TypeDeclaration>();
-				script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
-			}
+      using (var script = context.StartScript()) {
+        var type = context.GetNode<TypeDeclaration>();
+        script.ChangeBaseTypes(type, new AstType[] { AstType.Create("System.Test") });
+      }
 
-			Assert.AreEqual(@"
+      Assert.AreEqual(@"
 public class Foo<T> : System.Test where T : new()
 {
 }", context.Text);
-		}
-	}
+    }
+  }
 }

@@ -29,20 +29,20 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.Fonts
 {
-	public class FontChooserPanel : OptionsPanel
-	{
-		FontChooserPanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			
-			return widget = new FontChooserPanelWidget ();
-		}
-		
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
+  public class FontChooserPanel : OptionsPanel
+  {
+    FontChooserPanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      
+      return widget = new FontChooserPanelWidget ();
+    }
+    
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
 }
 

@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class EmptyStatementIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase()
-		{
-			Test<EmptyStatementIssue>(@"
+  [TestFixture]
+  public class EmptyStatementIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase()
+    {
+      Test<EmptyStatementIssue>(@"
 class Test
 {
 	public void Foo ()
@@ -52,12 +52,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<EmptyStatementIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<EmptyStatementIssue>(@"
 class Test
 {
 	public void Foo ()
@@ -67,11 +67,11 @@ class Test
 	}
 }
 ");
-		}
-		[Test]
-		public void TestEmbeddedStatements()
-		{
-			TestWrongContext<EmptyStatementIssue>(@"
+    }
+    [Test]
+    public void TestEmbeddedStatements()
+    {
+      TestWrongContext<EmptyStatementIssue>(@"
 class Test
 {
 	public void Foo ()
@@ -83,12 +83,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase()
-		{
-			TestWrongContext<EmptyStatementIssue>(@"
+    [Test]
+    public void TestInvalidCase()
+    {
+      TestWrongContext<EmptyStatementIssue>(@"
 class Test
 {
 	public void Foo ()
@@ -98,8 +98,8 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

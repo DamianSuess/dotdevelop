@@ -33,63 +33,63 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	[ExtensionNode (Description="A stock icon. It is possible to register several icons with the same 'id' and different sizes.")]
-	internal class StockIconCodon : ExtensionNode
-	{
-		[NodeAttribute ("stockid", true, "Id of the stock icon.")]
-		public string StockId { get; private set; }
-		
-		[NodeAttribute ("size", "Size of the icon.")]
-		public Gtk.IconSize IconSize { get; private set; }
+  [ExtensionNode (Description="A stock icon. It is possible to register several icons with the same 'id' and different sizes.")]
+  internal class StockIconCodon : ExtensionNode
+  {
+    [NodeAttribute ("stockid", true, "Id of the stock icon.")]
+    public string StockId { get; private set; }
+    
+    [NodeAttribute ("size", "Size of the icon.")]
+    public Gtk.IconSize IconSize { get; private set; }
 
-		[NodeAttribute ("resource", "Name of the resource where the icon is stored.")]
-		public string Resource { get; private set; }
+    [NodeAttribute ("resource", "Name of the resource where the icon is stored.")]
+    public string Resource { get; private set; }
 
-		[NodeAttribute ("file", "Name of the file where the icon is stored.")]
-		public string File { get; private set; }
+    [NodeAttribute ("file", "Name of the file where the icon is stored.")]
+    public string File { get; private set; }
 
-		[NodeAttribute ("icon", "Id of another icon or combination of icons to assign to this stock id.")]
-		public string IconId { get; private set; }
+    [NodeAttribute ("icon", "Id of another icon or combination of icons to assign to this stock id.")]
+    public string IconId { get; private set; }
 
-		[NodeAttribute ("animation", "An animation specification.")]
-		public string Animation { get; private set; }
+    [NodeAttribute ("animation", "An animation specification.")]
+    public string Animation { get; private set; }
 
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("imageid", "One or more semicolon-separated Visual Studio ImageIds, in format `{guid}#454;{guid}#7832;...`. The KnownImages GUID may be omitted.")]
-		string imageid;
+    [NodeAttribute ("imageid", "One or more semicolon-separated Visual Studio ImageIds, in format `{guid}#454;{guid}#7832;...`. The KnownImages GUID may be omitted.")]
+    string imageid;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public IEnumerable<ImageId> GetImageIds() {
-			if (imageid == null)
-				yield break;
+    public IEnumerable<ImageId> GetImageIds() {
+      if (imageid == null)
+        yield break;
 
-			int start = 0;
+      int start = 0;
 
-			do {
-				int end = imageid.IndexOf (';', start);
-				if (end < 0) {
-					end = imageid.Length;
-				}
+      do {
+        int end = imageid.IndexOf (';', start);
+        if (end < 0) {
+          end = imageid.Length;
+        }
 
-				Guid guid = KnownImagesGuid;
-				int hashIdx = imageid.IndexOf ('#', start, end - start);
-				if (hashIdx > -1) {
-					guid = Guid.Parse (imageid.Substring (start, hashIdx - start));
-					start = hashIdx + 1;
-				}
+        Guid guid = KnownImagesGuid;
+        int hashIdx = imageid.IndexOf ('#', start, end - start);
+        if (hashIdx > -1) {
+          guid = Guid.Parse (imageid.Substring (start, hashIdx - start));
+          start = hashIdx + 1;
+        }
 
-				int id = int.Parse (imageid.Substring (start, end - start));
+        int id = int.Parse (imageid.Substring (start, end - start));
 
-				yield return new ImageId (guid, id);
+        yield return new ImageId (guid, id);
 
-				start = end + 1;
-			}
-			while (start < imageid.Length);
-		}
+        start = end + 1;
+      }
+      while (start < imageid.Length);
+    }
 
-		static readonly Guid KnownImagesGuid = Guid.Parse ("{ae27a6b0-e345-4288-96df-5eaf394ee369}");
-	}
+    static readonly Guid KnownImagesGuid = Guid.Parse ("{ae27a6b0-e345-4288-96df-5eaf394ee369}");
+  }
 }

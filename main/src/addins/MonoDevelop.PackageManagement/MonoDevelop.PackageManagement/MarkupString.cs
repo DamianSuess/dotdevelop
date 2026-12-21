@@ -32,12 +32,12 @@ using GLib;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class MarkupString
-	{
-		public static string Format (string format, params string[] args)
-		{
-			string[] escapedArgs = args.Select (Markup.EscapeText).ToArray();
-			return String.Format (format, escapedArgs);
-		}
-	}
+  internal static class MarkupString
+  {
+    public static string Format (string format, params string[] args)
+    {
+      string[] escapedArgs = args.Select (Markup.EscapeText).ToArray();
+      return String.Format (format, escapedArgs);
+    }
+  }
 }

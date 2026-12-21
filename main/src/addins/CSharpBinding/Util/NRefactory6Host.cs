@@ -27,13 +27,13 @@ using System;
 
 namespace ICSharpCode.NRefactory6.CSharp
 {
-	/// <summary>
-	/// Needs to be implemented from IDE/host side.
-	/// </summary>
-	static class NRefactory6Host
-	{
-		public static Func<string, string> GetLocalizedString = s => s;
-		public static Func<string, string> GetHelpLinkForDiagnostic = id => null;
-	}
+  /// <summary>
+  /// Needs to be implemented from IDE/host side.
+  /// </summary>
+  static class NRefactory6Host
+  {
+    public static Func<string, string> GetLocalizedString = s => s;
+    public static Func<string, string> GetHelpLinkForDiagnostic = id => null;
+  }
 }
 

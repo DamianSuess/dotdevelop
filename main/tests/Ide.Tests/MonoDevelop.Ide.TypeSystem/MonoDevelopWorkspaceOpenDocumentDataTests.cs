@@ -29,24 +29,24 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[TestFixture]
-	public class MonoDevelopWorkspaceOpenDocumentDataTests
-	{
-		[Test]
-		public void TestFunctionality ()
-		{
-			var map = new MonoDevelopWorkspace.OpenDocumentsData ();
+  [TestFixture]
+  public class MonoDevelopWorkspaceOpenDocumentDataTests
+  {
+    [Test]
+    public void TestFunctionality ()
+    {
+      var map = new MonoDevelopWorkspace.OpenDocumentsData ();
 
-			var pid = ProjectId.CreateNewId ();
-			var docId = DocumentId.CreateNewId (pid);
+      var pid = ProjectId.CreateNewId ();
+      var docId = DocumentId.CreateNewId (pid);
 
-			Assert.IsFalse (map.Contains (docId));
+      Assert.IsFalse (map.Contains (docId));
 
-			map.Add (docId, null);
-			Assert.IsTrue (map.Contains (docId));
+      map.Add (docId, null);
+      Assert.IsTrue (map.Contains (docId));
 
-			map.Remove (docId);
-			Assert.IsFalse (map.Contains (docId));
-		}
-	}
+      map.Remove (docId);
+      Assert.IsFalse (map.Contains (docId));
+    }
+  }
 }

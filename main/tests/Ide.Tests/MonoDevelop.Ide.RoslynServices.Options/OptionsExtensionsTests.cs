@@ -27,16 +27,16 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.RoslynServices.Options
 {
-	public class OptionsExtensionsTests : OptionsTestBase
-	{
-		[TestCaseSource (nameof(allKinds))]
-		public void TestToPropertyNameOption (StorageLocationKind kind)
-		{
-			var optionKeys = GetOptionKeys<bool> (kind);
-			foreach (var option in optionKeys) {
-				string expected = GetExpectedPropertyName (kind, option.Language);
-				Assert.AreEqual (expected, option.GetPropertyName ());
-			}
-		}
-	}
+  public class OptionsExtensionsTests : OptionsTestBase
+  {
+    [TestCaseSource (nameof(allKinds))]
+    public void TestToPropertyNameOption (StorageLocationKind kind)
+    {
+      var optionKeys = GetOptionKeys<bool> (kind);
+      foreach (var option in optionKeys) {
+        string expected = GetExpectedPropertyName (kind, option.Language);
+        Assert.AreEqual (expected, option.GetPropertyName ());
+      }
+    }
+  }
 }

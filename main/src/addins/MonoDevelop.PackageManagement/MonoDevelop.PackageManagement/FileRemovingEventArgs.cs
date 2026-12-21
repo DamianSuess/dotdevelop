@@ -29,19 +29,19 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class FileRemovingEventArgs : EventArgs
-	{
-		public FileRemovingEventArgs (string fileName)
-		{
-			FileName = new FilePath (fileName);
-		}
+  internal class FileRemovingEventArgs : EventArgs
+  {
+    public FileRemovingEventArgs (string fileName)
+    {
+      FileName = new FilePath (fileName);
+    }
 
-		public FilePath FileName { get; private set; }
+    public FilePath FileName { get; private set; }
 
-		/// <summary>
-		///  Stops the file from being removed.
-		/// </summary>
-		public bool IsCancelled { get; set; }
-	}
+    /// <summary>
+    ///  Stops the file from being removed.
+    /// </summary>
+    public bool IsCancelled { get; set; }
+  }
 }
 

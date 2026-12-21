@@ -1,17 +1,17 @@
 <?xml version="1.0"?>
 <Template>
-	<TemplateConfiguration>
-		<_Name>App Manifest</_Name>
-		<Icon>md-xml-file-icon</Icon>
-		<_Category>General</_Category>
-		<LanguageName>*</LanguageName>
-		<_Description>Creates a Windows app manifest.</_Description>
-		<DefaultFilename>app</DefaultFilename>
-	</TemplateConfiguration>
+  <TemplateConfiguration>
+    <_Name>App Manifest</_Name>
+    <Icon>md-xml-file-icon</Icon>
+    <_Category>General</_Category>
+    <LanguageName>*</LanguageName>
+    <_Description>Creates a Windows app manifest.</_Description>
+    <DefaultFilename>app</DefaultFilename>
+  </TemplateConfiguration>
 
-	<TemplateFiles>
-		<File name="${Name}" SuppressAutoOpen="False" BuildAction="None" DefaultExtension=".manifest">
-			<![CDATA[<?xml version="1.0" encoding="utf-8"?>
+  <TemplateFiles>
+    <File name="${Name}" SuppressAutoOpen="False" BuildAction="None" DefaultExtension=".manifest">
+      <![CDATA[<?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
   <assemblyIdentity version="1.0.0.0" name="${ProjectName}.app"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
@@ -75,8 +75,8 @@
   </dependency>
   -->
 </assembly>]]>
-		</File>
-		<Property type="ApplicationManifest" extension=".manifest">${Name}</Property>
-	</TemplateFiles>
+    </File>
+    <Property type="ApplicationManifest" extension=".manifest">${Name}</Property>
+  </TemplateFiles>
 
 </Template>

@@ -30,22 +30,22 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// Arguments for the document close event
-	/// </summary>
-	public class DocumentCloseEventArgs : CancelEventArgs
-	{
-		public Document Document { get; set; }
-		public bool Forced { get; }
-		public bool WasActive { get; }
+  /// <summary>
+  /// Arguments for the document close event
+  /// </summary>
+  public class DocumentCloseEventArgs : CancelEventArgs
+  {
+    public Document Document { get; set; }
+    public bool Forced { get; }
+    public bool WasActive { get; }
 
-		public DocumentCloseEventArgs (Document document, bool forced, bool wasActive)
-		{
-			Document = document;
-			Forced = forced;
-			WasActive = wasActive;
-		}
-	}
+    public DocumentCloseEventArgs (Document document, bool forced, bool wasActive)
+    {
+      Document = document;
+      Forced = forced;
+      WasActive = wasActive;
+    }
+  }
 
-	public delegate Task DocumentCloseAsyncEventHandler (object o, DocumentCloseEventArgs e);
+  public delegate Task DocumentCloseAsyncEventHandler (object o, DocumentCloseEventArgs e);
 }

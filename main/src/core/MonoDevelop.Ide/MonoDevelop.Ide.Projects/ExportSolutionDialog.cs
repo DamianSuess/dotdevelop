@@ -35,62 +35,62 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Projects
 {
-	partial class ExportSolutionDialog : Gtk.Dialog
-	{
-		MSBuildFileFormat[] formats;
-		
-		public ExportSolutionDialog (IMSBuildFileObject item, MSBuildFileFormat selectedFormat)
-		{
-			this.Build();
-			
-			labelNewFormat.Text = selectedFormat?.ProductDescription ?? item.FileFormat.ProductDescription;
-			
-			formats = MSBuildFileFormat.GetSupportedFormats (item).ToArray ();
-			foreach (var format in formats) {
-				comboFormat.AppendText (format.ProductDescription);
-			}
+  partial class ExportSolutionDialog : Gtk.Dialog
+  {
+    MSBuildFileFormat[] formats;
+    
+    public ExportSolutionDialog (IMSBuildFileObject item, MSBuildFileFormat selectedFormat)
+    {
+      this.Build();
+      
+      labelNewFormat.Text = selectedFormat?.ProductDescription ?? item.FileFormat.ProductDescription;
+      
+      formats = MSBuildFileFormat.GetSupportedFormats (item).ToArray ();
+      foreach (var format in formats) {
+        comboFormat.AppendText (format.ProductDescription);
+      }
 
-			int sel = Array.IndexOf (formats, selectedFormat);
-			if (sel == -1) sel = 0;
-			comboFormat.Active = sel;
-			
-			if (formats.Length < 2) {
-				table.Remove (newFormatLabel);
-				newFormatLabel.Destroy ();
-				newFormatLabel = null;
-				table.Remove (comboFormat);
-				comboFormat.Destroy ();
-				comboFormat = null;
-			}
-			
-			//auto height
-			folderEntry.WidthRequest = 380;
-			Resize (1, 1);
-			
-			folderEntry.Path = item.ItemDirectory;
-			UpdateControls ();
-		}
-		
-		public MSBuildFileFormat Format {
-			get {
-				if (comboFormat == null)
-					return formats[0];
-				return formats [comboFormat.Active];
-			}
-		}
-		
-		public string TargetFolder {
-			get { return folderEntry.Path; }
-		}
-		
-		void UpdateControls ()
-		{
-			buttonOk.Sensitive = folderEntry.Path.Length > 0;
-		}
+      int sel = Array.IndexOf (formats, selectedFormat);
+      if (sel == -1) sel = 0;
+      comboFormat.Active = sel;
+      
+      if (formats.Length < 2) {
+        table.Remove (newFormatLabel);
+        newFormatLabel.Destroy ();
+        newFormatLabel = null;
+        table.Remove (comboFormat);
+        comboFormat.Destroy ();
+        comboFormat = null;
+      }
+      
+      //auto height
+      folderEntry.WidthRequest = 380;
+      Resize (1, 1);
+      
+      folderEntry.Path = item.ItemDirectory;
+      UpdateControls ();
+    }
+    
+    public MSBuildFileFormat Format {
+      get {
+        if (comboFormat == null)
+          return formats[0];
+        return formats [comboFormat.Active];
+      }
+    }
+    
+    public string TargetFolder {
+      get { return folderEntry.Path; }
+    }
+    
+    void UpdateControls ()
+    {
+      buttonOk.Sensitive = folderEntry.Path.Length > 0;
+    }
 
-		protected virtual void OnFolderEntryPathChanged(object sender, System.EventArgs e)
-		{
-			UpdateControls ();
-		}
-	}
+    protected virtual void OnFolderEntryPathChanged(object sender, System.EventArgs e)
+    {
+      UpdateControls ();
+    }
+  }
 }

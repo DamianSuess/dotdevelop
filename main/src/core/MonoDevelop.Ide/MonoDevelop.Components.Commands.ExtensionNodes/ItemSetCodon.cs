@@ -32,46 +32,46 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.Commands.ExtensionNodes
 {
-	[ExtensionNode (Description="A submenu")]
-	class ItemSetCodon : InstanceExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A submenu")]
+  class ItemSetCodon : InstanceExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("_label", "Label of the submenu", Localizable=true)]
-		string label;
+    [NodeAttribute ("_label", "Label of the submenu", Localizable=true)]
+    string label;
 
-		[NodeAttribute("icon", "Icon of the submenu. The provided value must be a registered stock icon. A resource icon can also be specified using 'res:' as prefix for the name, for example: 'res:customIcon.png'")]
-		string icon;
-		
-		[NodeAttribute("autohide", "Whether the submenu should be hidden when it contains no items.")]
-		bool autohide;
+    [NodeAttribute("icon", "Icon of the submenu. The provided value must be a registered stock icon. A resource icon can also be specified using 'res:' as prefix for the name, for example: 'res:customIcon.png'")]
+    string icon;
+    
+    [NodeAttribute("autohide", "Whether the submenu should be hidden when it contains no items.")]
+    bool autohide;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public string Label {
-			get => label ?? Id;
-			private set => label = value;
-		}
-		
-		public override object CreateInstance ()
-		{
-			if (label == null) label = Id;
+    public string Label {
+      get => label ?? Id;
+      private set => label = value;
+    }
+    
+    public override object CreateInstance ()
+    {
+      if (label == null) label = Id;
 
-			label = StringParserService.Parse (label);
-			if (icon != null) icon = CommandCodon.GetStockId (Addin, icon);
-			var cset = new CommandEntrySet (label, icon) {
-				CommandId = Id,
-				AutoHide = autohide
-			};
-			foreach (InstanceExtensionNode e in ChildNodes) {
-				var ce = e.CreateInstance () as CommandEntry;
-				if (ce != null)
-					cset.Add (ce);
-				else
-					throw new InvalidOperationException ("Invalid ItemSet child: " + e);
-			}
-			return cset;
-		}
-	}
+      label = StringParserService.Parse (label);
+      if (icon != null) icon = CommandCodon.GetStockId (Addin, icon);
+      var cset = new CommandEntrySet (label, icon) {
+        CommandId = Id,
+        AutoHide = autohide
+      };
+      foreach (InstanceExtensionNode e in ChildNodes) {
+        var ce = e.CreateInstance () as CommandEntry;
+        if (ce != null)
+          cset.Add (ce);
+        else
+          throw new InvalidOperationException ("Invalid ItemSet child: " + e);
+      }
+      return cset;
+    }
+  }
 }

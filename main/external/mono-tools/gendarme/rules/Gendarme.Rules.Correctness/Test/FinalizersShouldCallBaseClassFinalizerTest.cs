@@ -2,7 +2,7 @@
 // Unit tests for FinalizersShouldCallBaseClassFinalizerRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) Daniel Abramov
 //
@@ -34,78 +34,78 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Correctness {
 
-	internal class NoFinalizerDefinedClass {
-	}
+  internal class NoFinalizerDefinedClass {
+  }
 
-	internal class FinalizerCallingBaseFinalizerClass {
-		~FinalizerCallingBaseFinalizerClass ()
-		{
-			// do some stuff
-			int x = 2 + 2;
-			object o = x.ToString ();
-			int y = o.GetHashCode ();
-			x = y;
+  internal class FinalizerCallingBaseFinalizerClass {
+    ~FinalizerCallingBaseFinalizerClass ()
+    {
+      // do some stuff
+      int x = 2 + 2;
+      object o = x.ToString ();
+      int y = o.GetHashCode ();
+      x = y;
 
-			// compiler generates here base.Finalize () call that looks like this:
+      // compiler generates here base.Finalize () call that looks like this:
 
-			// call System.Void System.Object::Finalize()
-			// endfinally 
-			// ret 
-		}
-	}
+      // call System.Void System.Object::Finalize()
+      // endfinally 
+      // ret 
+    }
+  }
 
-	[TestFixture]
-	public class FinalizersShouldCallBaseClassFinalizerTest : TypeRuleTestFixture<FinalizersShouldCallBaseClassFinalizerRule> {
+  [TestFixture]
+  public class FinalizersShouldCallBaseClassFinalizerTest : TypeRuleTestFixture<FinalizersShouldCallBaseClassFinalizerRule> {
 
-		TypeDefinition finalizer_not_calling_base_class; 
+    TypeDefinition finalizer_not_calling_base_class; 
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = System.Reflection.Assembly.GetExecutingAssembly ().Location;
-			AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (unit);
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = System.Reflection.Assembly.GetExecutingAssembly ().Location;
+      AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (unit);
 
-			finalizer_not_calling_base_class = new TypeDefinition (
-				"Test.Rules.Correctness",
-				"FinalizerNotCallingBaseClass",
-				TypeAttributes.NotPublic,
-				assembly.MainModule.TypeSystem.Object);
+      finalizer_not_calling_base_class = new TypeDefinition (
+        "Test.Rules.Correctness",
+        "FinalizerNotCallingBaseClass",
+        TypeAttributes.NotPublic,
+        assembly.MainModule.TypeSystem.Object);
 
-			assembly.MainModule.Types.Add (finalizer_not_calling_base_class);
+      assembly.MainModule.Types.Add (finalizer_not_calling_base_class);
 
-			var finalizer = new MethodDefinition (
-				"Finalize",
-				MethodAttributes.Public | MethodAttributes.Virtual,
-				assembly.MainModule.TypeSystem.Void);
+      var finalizer = new MethodDefinition (
+        "Finalize",
+        MethodAttributes.Public | MethodAttributes.Virtual,
+        assembly.MainModule.TypeSystem.Void);
 
-			finalizer_not_calling_base_class.Methods.Add (finalizer);
+      finalizer_not_calling_base_class.Methods.Add (finalizer);
 
-			var il = finalizer.Body.GetILProcessor ();
-			il.Emit (OpCodes.Ret);
-		}
+      var il = finalizer.Body.GetILProcessor ();
+      il.Emit (OpCodes.Ret);
+    }
 
-		[Test]
-		public void TestNoFinalizerDefinedClass ()
-		{
-			AssertRuleDoesNotApply<NoFinalizerDefinedClass> ();
-		}
+    [Test]
+    public void TestNoFinalizerDefinedClass ()
+    {
+      AssertRuleDoesNotApply<NoFinalizerDefinedClass> ();
+    }
 
-		[Test]
-		public void TestFinalizerCallingBaseFinalizerClass ()
-		{
-			AssertRuleSuccess<FinalizerCallingBaseFinalizerClass> ();
-		}
+    [Test]
+    public void TestFinalizerCallingBaseFinalizerClass ()
+    {
+      AssertRuleSuccess<FinalizerCallingBaseFinalizerClass> ();
+    }
 
-		[Test]
-		public void TestFinalizerNotCallingBaseFinalizerClass ()
-		{
-			AssertRuleFailure (finalizer_not_calling_base_class, 1);
-		}
+    [Test]
+    public void TestFinalizerNotCallingBaseFinalizerClass ()
+    {
+      AssertRuleFailure (finalizer_not_calling_base_class, 1);
+    }
 
-		[Test]
-		public void NoBaseType ()
-		{
-			AssertRuleDoesNotApply<object> ();
-		}
-	}
+    [Test]
+    public void NoBaseType ()
+    {
+      AssertRuleDoesNotApply<object> ();
+    }
+  }
 }

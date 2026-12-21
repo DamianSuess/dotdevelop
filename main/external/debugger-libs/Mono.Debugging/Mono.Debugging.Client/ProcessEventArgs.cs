@@ -29,15 +29,15 @@ using System;
 
 namespace Mono.Debugging.Client
 {
-	public class ProcessEventArgs : EventArgs
-	{
-		public ProcessEventArgs (int processId)
-		{
-			ProcessId = processId;
-		}
+  public class ProcessEventArgs : EventArgs
+  {
+    public ProcessEventArgs (int processId)
+    {
+      ProcessId = processId;
+    }
 
-		public int ProcessId {
-			get; private set;
-		}
-	}
+    public int ProcessId {
+      get; private set;
+    }
+  }
 }

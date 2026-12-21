@@ -31,45 +31,45 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class PackageDependenciesNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(PackageDependenciesNode); }
-		}
+  class PackageDependenciesNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(PackageDependenciesNode); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return PackageDependenciesNode.NodeName;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return PackageDependenciesNode.NodeName;
+    }
 
-		public override Type CommandHandlerType {
-			get { return typeof(PackageDependenciesNodeCommandHandler); }
-		}
+    public override Type CommandHandlerType {
+      get { return typeof(PackageDependenciesNodeCommandHandler); }
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var node = (PackageDependenciesNode)dataObject;
-			nodeInfo.Label = node.GetLabel ();
-			nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
-			nodeInfo.Icon = Context.GetIcon (node.Icon);
-			nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var node = (PackageDependenciesNode)dataObject;
+      nodeInfo.Label = node.GetLabel ();
+      nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
+      nodeInfo.Icon = Context.GetIcon (node.Icon);
+      nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			var node = (PackageDependenciesNode)dataObject;
-			return node.HasChildNodes ();
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      var node = (PackageDependenciesNode)dataObject;
+      return node.HasChildNodes ();
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			var dependenciesNode = (PackageDependenciesNode)dataObject;
-			AddChildren (treeBuilder, dependenciesNode.GetChildNodes ());
-		}
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      var dependenciesNode = (PackageDependenciesNode)dataObject;
+      AddChildren (treeBuilder, dependenciesNode.GetChildNodes ());
+    }
 
-		protected virtual void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
-		{
-			treeBuilder.AddChildren (dataObjects);
-		}
-	}
+    protected virtual void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
+    {
+      treeBuilder.AddChildren (dataObjects);
+    }
+  }
 }

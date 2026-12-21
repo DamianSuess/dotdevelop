@@ -28,26 +28,26 @@ using Xwt.CairoBackend;
 
 namespace Xwt.GtkBackend
 {
-	public partial class ButtonBackend
-	{
-		void SetMiniModeGtk (bool miniMode)
-		{
-			if (miniMode) {
-				Widget.Drawn += HandleDrawn;
-				int w, h;
-				Widget.Child.GetSizeRequest (out w, out h);
-				Widget.SetSizeRequest (w, h);
-			}
-		}
+  public partial class ButtonBackend
+  {
+    void SetMiniModeGtk (bool miniMode)
+    {
+      if (miniMode) {
+        Widget.Drawn += HandleDrawn;
+        int w, h;
+        Widget.Child.GetSizeRequest (out w, out h);
+        Widget.SetSizeRequest (w, h);
+      }
+    }
 
-		[GLib.ConnectBefore]
-		void HandleDrawn (object o, Gtk.DrawnArgs args)
-		{
-			var gc = Widget.StyleContext.GetBackgroundColor (Widget.StateFlags);
-			args.Cr.Rectangle (0, 0, Widget.Allocation.Width, Widget.Allocation.Height);
-			args.Cr.SetSourceColor (gc.ToCairoColor ());
-			args.Cr.Fill ();
-		}
-	}
+    [GLib.ConnectBefore]
+    void HandleDrawn (object o, Gtk.DrawnArgs args)
+    {
+      var gc = Widget.StyleContext.GetBackgroundColor (Widget.StateFlags);
+      args.Cr.Rectangle (0, 0, Widget.Allocation.Width, Widget.Allocation.Height);
+      args.Cr.SetSourceColor (gc.ToCairoColor ());
+      args.Cr.Fill ();
+    }
+  }
 }
 

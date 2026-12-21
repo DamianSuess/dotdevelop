@@ -30,38 +30,38 @@ using System.Diagnostics;
 
 namespace MonoDevelop.Xml.Parser
 {
-	public abstract class XmlParserState
-	{
-		XmlParserState parent;
+  public abstract class XmlParserState
+  {
+    XmlParserState parent;
 
-		/// <summary>
-		/// When the <see cref="Parser"/> advances by one character, it calls this method 
-		/// on the currently active <see cref="XmlParserState"/> to determine the next state.
-		/// </summary>
-		/// <param name="c">The current character.</param>
-		/// <param name = "context">The parser context.</param>
-		/// <param name="rollback"> If set non-null, the parser will be rolled back that number 
-		/// of characters (empty string means replay current char to the next state.
-		/// Note that this will not change the DOM state.</param>
-		/// <returns>
-		/// The next state. A new or parent <see cref="XmlParserState"/> will change the parser state; 
-		/// the current state or null will not.
-		/// </returns>
-		public abstract XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback);
+    /// <summary>
+    /// When the <see cref="Parser"/> advances by one character, it calls this method 
+    /// on the currently active <see cref="XmlParserState"/> to determine the next state.
+    /// </summary>
+    /// <param name="c">The current character.</param>
+    /// <param name = "context">The parser context.</param>
+    /// <param name="rollback"> If set non-null, the parser will be rolled back that number 
+    /// of characters (empty string means replay current char to the next state.
+    /// Note that this will not change the DOM state.</param>
+    /// <returns>
+    /// The next state. A new or parent <see cref="XmlParserState"/> will change the parser state; 
+    /// the current state or null will not.
+    /// </returns>
+    public abstract XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback);
 
-		public XmlParserState Parent { get { return parent; } }
-		
-		protected void Adopt (XmlParserState child)
-		{
-			Debug.Assert (child.parent == null);
-			child.parent = this;
-		}
-		
-		public XmlRootState RootState {
-			get {
-				return (this as XmlRootState) ?? parent.RootState;
-			}
-		}
-	}
-	
+    public XmlParserState Parent { get { return parent; } }
+    
+    protected void Adopt (XmlParserState child)
+    {
+      Debug.Assert (child.parent == null);
+      child.parent = this;
+    }
+    
+    public XmlRootState RootState {
+      get {
+        return (this as XmlRootState) ?? parent.RootState;
+      }
+    }
+  }
+  
 }

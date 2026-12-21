@@ -2,7 +2,7 @@
 // Unit test for AvoidExtensionMethodOnSystemObjectRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,64 +37,64 @@ using Test.Rules.Fixtures;
 
 namespace Tests.Rules.Design.Linq {
 
-	public static class Extensions {
+  public static class Extensions {
 
-		public static string NotAnExtension (object self)
-		{
-			return String.Empty;
-		}
+    public static string NotAnExtension (object self)
+    {
+      return String.Empty;
+    }
 
-		public static string ExtendObject (this object self)
-		{
-			return String.Format ("'{0}', type '{1}', hashcode: {2}", 
-				self.ToString (), self.GetType (), self.GetHashCode ());
-		}
+    public static string ExtendObject (this object self)
+    {
+      return String.Format ("'{0}', type '{1}', hashcode: {2}", 
+        self.ToString (), self.GetType (), self.GetHashCode ());
+    }
 
-		public static string ExtendValueType (this int self)
-		{
-			return self.ToString ();
-		}
+    public static string ExtendValueType (this int self)
+    {
+      return self.ToString ();
+    }
 
-		public static string ExtendInterface (this ICloneable self)
-		{
-			return self.ToString ();
-		}
+    public static string ExtendInterface (this ICloneable self)
+    {
+      return self.ToString ();
+    }
 
-		public static string ExtendEnum (this DateTimeKind self)
-		{
-			return self.ToString ();
-		}
+    public static string ExtendEnum (this DateTimeKind self)
+    {
+      return self.ToString ();
+    }
 
-		public static string ExtendType (this OperatingSystem self)
-		{
-			return self.ToString ();
-		}
-	}
+    public static string ExtendType (this OperatingSystem self)
+    {
+      return self.ToString ();
+    }
+  }
 
-	[TestFixture]
-	public class AvoidExtensionMethodOnSystemObjectTest : MethodRuleTestFixture<AvoidExtensionMethodOnSystemObjectRule> {
+  [TestFixture]
+  public class AvoidExtensionMethodOnSystemObjectTest : MethodRuleTestFixture<AvoidExtensionMethodOnSystemObjectRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			AssertRuleDoesNotApply (typeof (Extensions), "NotAnExtension");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      AssertRuleDoesNotApply (typeof (Extensions), "NotAnExtension");
+    }
 
-		[Test]
-		public void ExtendingSystemObject ()
-		{
-			AssertRuleFailure (typeof (Extensions), "ExtendObject", 1);
-		}
+    [Test]
+    public void ExtendingSystemObject ()
+    {
+      AssertRuleFailure (typeof (Extensions), "ExtendObject", 1);
+    }
 
-		[Test]
-		public void Extending ()
-		{
-			AssertRuleSuccess (typeof (Extensions), "ExtendValueType");
-			AssertRuleSuccess (typeof (Extensions), "ExtendInterface");
-			AssertRuleSuccess (typeof (Extensions), "ExtendEnum");
-			AssertRuleSuccess (typeof (Extensions), "ExtendType");
-		}
-	}
+    [Test]
+    public void Extending ()
+    {
+      AssertRuleSuccess (typeof (Extensions), "ExtendValueType");
+      AssertRuleSuccess (typeof (Extensions), "ExtendInterface");
+      AssertRuleSuccess (typeof (Extensions), "ExtendEnum");
+      AssertRuleSuccess (typeof (Extensions), "ExtendType");
+    }
+  }
 }

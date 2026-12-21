@@ -2,7 +2,7 @@
 // Test.Rules.Gendarme.MissingEngineDependencyTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -40,103 +40,103 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Gendarme {
 
-	[TestFixture]
-	public class MissingEngineDependencyTest : TypeRuleTestFixture<MissingEngineDependencyRule> {
+  [TestFixture]
+  public class MissingEngineDependencyTest : TypeRuleTestFixture<MissingEngineDependencyRule> {
 
-		class GoodNoEngines : Rule, IMethodRule {
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				int a = 0;
-				Console.WriteLine (a.ToString ());
-				return RuleResult.Success;
-			}
-		}
+    class GoodNoEngines : Rule, IMethodRule {
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        int a = 0;
+        Console.WriteLine (a.ToString ());
+        return RuleResult.Success;
+      }
+    }
 
-		[EngineDependency (typeof (OpCodeEngine))]
-		class GoodEngineType : Rule, IMethodRule { 
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
-				return RuleResult.Success;
-			}
-		}
+    [EngineDependency (typeof (OpCodeEngine))]
+    class GoodEngineType : Rule, IMethodRule { 
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
+        return RuleResult.Success;
+      }
+    }
 
-		[EngineDependency ("Gendarme.Framework.Engines.OpCodeEngine")]
-		class GoodEngineString : Rule, IMethodRule {
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
-				return RuleResult.Success;
-			}
-		}
+    [EngineDependency ("Gendarme.Framework.Engines.OpCodeEngine")]
+    class GoodEngineString : Rule, IMethodRule {
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
+        return RuleResult.Success;
+      }
+    }
 
-		[EngineDependency ("Gendarme.Framework.Engines.OpCodeEngine")]
-		[EngineDependency (typeof (NamespaceEngine))]
-		class GoodOpCodeAndNamespaceEngines : Rule, IMethodRule {
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
-				var b = NamespaceEngine.Exists ("TestNamespace");
-				return RuleResult.Success;
-			}
-		}
+    [EngineDependency ("Gendarme.Framework.Engines.OpCodeEngine")]
+    [EngineDependency (typeof (NamespaceEngine))]
+    class GoodOpCodeAndNamespaceEngines : Rule, IMethodRule {
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
+        var b = NamespaceEngine.Exists ("TestNamespace");
+        return RuleResult.Success;
+      }
+    }
 
-		class BadNoEngineDefined {
-			public void DoSomething ()
-			{
-				var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
-				var b = NamespaceEngine.Exists ("TestNamespace");
-			}
-		}
+    class BadNoEngineDefined {
+      public void DoSomething ()
+      {
+        var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
+        var b = NamespaceEngine.Exists ("TestNamespace");
+      }
+    }
 
-		[EngineDependency (typeof (OpCodeEngine))]
-		class BadOnlyOneEngine {
-			public void DoSomething ()
-			{
-				var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
-				var b = NamespaceEngine.Exists ("TestNamespace");
-			}
-		}
+    [EngineDependency (typeof (OpCodeEngine))]
+    class BadOnlyOneEngine {
+      public void DoSomething ()
+      {
+        var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
+        var b = NamespaceEngine.Exists ("TestNamespace");
+      }
+    }
 
-		class GoodInherited : GoodEngineType {
-			public void DoSomethingNew ()
-			{
-				var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
-			}
-		}
+    class GoodInherited : GoodEngineType {
+      public void DoSomethingNew ()
+      {
+        var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
+      }
+    }
 
-		class BadOnlyOneInherited : GoodEngineType {
-			public void DoSomethingNew ()
-			{
-				var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
-				var b = NamespaceEngine.Exists ("TestNamespace");
-			}
-		}
+    class BadOnlyOneInherited : GoodEngineType {
+      public void DoSomethingNew ()
+      {
+        var a = OpCodeEngine.GetBitmask (SimpleMethods.EmptyMethod);
+        var b = NamespaceEngine.Exists ("TestNamespace");
+      }
+    }
 
 
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Enum); // no methods
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Enum); // no methods
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodEngineType> ();
-			AssertRuleSuccess<GoodEngineString> ();
-			AssertRuleSuccess<GoodNoEngines> ();
-			AssertRuleSuccess<GoodOpCodeAndNamespaceEngines> ();
-			AssertRuleSuccess<GoodInherited> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodEngineType> ();
+      AssertRuleSuccess<GoodEngineString> ();
+      AssertRuleSuccess<GoodNoEngines> ();
+      AssertRuleSuccess<GoodOpCodeAndNamespaceEngines> ();
+      AssertRuleSuccess<GoodInherited> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadNoEngineDefined> (2);
-			AssertRuleFailure<BadOnlyOneEngine> (1);
-			AssertRuleFailure<BadOnlyOneInherited> (1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadNoEngineDefined> (2);
+      AssertRuleFailure<BadOnlyOneEngine> (1);
+      AssertRuleFailure<BadOnlyOneInherited> (1);
+    }
+  }
 }

@@ -32,57 +32,57 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("CS0183:Given expression is always of the provided type",
-		Description = "CS0183:Given expression is always of the provided type.",
-		Category = IssueCategories.CompilerWarnings,
-		Severity = Severity.Warning,
-		PragmaWarning = 183,
-		AnalysisDisableKeyword = "CSharpWarnings::CS0183"
-	)]
-	public class CS0183ExpressionIsAlwaysOfProvidedTypeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("CS0183:Given expression is always of the provided type",
+    Description = "CS0183:Given expression is always of the provided type.",
+    Category = IssueCategories.CompilerWarnings,
+    Severity = Severity.Warning,
+    PragmaWarning = 183,
+    AnalysisDisableKeyword = "CSharpWarnings::CS0183"
+  )]
+  public class CS0183ExpressionIsAlwaysOfProvidedTypeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<CS0183ExpressionIsAlwaysOfProvidedTypeIssue>
-		{
-			readonly CSharpConversions conversions;
+    class GatherVisitor : GatherVisitorBase<CS0183ExpressionIsAlwaysOfProvidedTypeIssue>
+    {
+      readonly CSharpConversions conversions;
 
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-				conversions = CSharpConversions.Get(ctx.Compilation);
-			}
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+        conversions = CSharpConversions.Get(ctx.Compilation);
+      }
 
-			public override void VisitIsExpression(IsExpression isExpression)
-			{
-				base.VisitIsExpression(isExpression);
+      public override void VisitIsExpression(IsExpression isExpression)
+      {
+        base.VisitIsExpression(isExpression);
 
-				var type = ctx.Resolve(isExpression.Expression).Type;
-				var providedType = ctx.ResolveType(isExpression.Type);
+        var type = ctx.Resolve(isExpression.Expression).Type;
+        var providedType = ctx.ResolveType(isExpression.Type);
 
-				if (type.Kind == TypeKind.Unknown || providedType.Kind == TypeKind.Unknown)
-					return;
-//				var foundConversion = conversions.ImplicitConversion(type, providedType);
-				if (!IsValidReferenceOrBoxingConversion(type, providedType))
-					return;
+        if (type.Kind == TypeKind.Unknown || providedType.Kind == TypeKind.Unknown)
+          return;
+//        var foundConversion = conversions.ImplicitConversion(type, providedType);
+        if (!IsValidReferenceOrBoxingConversion(type, providedType))
+          return;
 
-				var action = new CodeAction(
-					             ctx.TranslateString("Compare with 'null'"), 
-					             script => script.Replace(isExpression, new BinaryOperatorExpression(
-						             isExpression.Expression.Clone(), BinaryOperatorType.InEquality, new PrimitiveExpression(null))),
-					             isExpression
-				             );
-				AddIssue(new CodeIssue(isExpression, ctx.TranslateString("Given expression is always of the provided type. Consider comparing with 'null' instead"), new [] { action }));
-			}
+        var action = new CodeAction(
+                       ctx.TranslateString("Compare with 'null'"), 
+                       script => script.Replace(isExpression, new BinaryOperatorExpression(
+                         isExpression.Expression.Clone(), BinaryOperatorType.InEquality, new PrimitiveExpression(null))),
+                       isExpression
+                     );
+        AddIssue(new CodeIssue(isExpression, ctx.TranslateString("Given expression is always of the provided type. Consider comparing with 'null' instead"), new [] { action }));
+      }
 
-			bool IsValidReferenceOrBoxingConversion(IType fromType, IType toType)
-			{
-				Conversion c = conversions.ImplicitConversion(fromType, toType);
-				return c.IsValid && (c.IsIdentityConversion || c.IsReferenceConversion || c.IsBoxingConversion);
-			}
-		}
-	}
+      bool IsValidReferenceOrBoxingConversion(IType fromType, IType toType)
+      {
+        Conversion c = conversions.ImplicitConversion(fromType, toType);
+        return c.IsValid && (c.IsIdentityConversion || c.IsReferenceConversion || c.IsBoxingConversion);
+      }
+    }
+  }
 }

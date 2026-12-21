@@ -30,92 +30,92 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects
 {
-	public class ChainedExtension: IDisposable
-	{
-		ChainedExtension nextInChain;
-		ExtensionChain chain;
+  public class ChainedExtension: IDisposable
+  {
+    ChainedExtension nextInChain;
+    ExtensionChain chain;
 
-		internal static T CreateChain<T> (ChainedExtension next) where T:ChainedExtension, new()
-		{
-			var first = new T ();
-			first.nextInChain = ChainedExtension.FindNextImplementation<T> (next);
-			return first;
-		}
+    internal static T CreateChain<T> (ChainedExtension next) where T:ChainedExtension, new()
+    {
+      var first = new T ();
+      first.nextInChain = ChainedExtension.FindNextImplementation<T> (next);
+      return first;
+    }
 
-		internal protected static T FindNextImplementation<T> (ChainedExtension next) where T : ChainedExtension
-		{
-			return (T)FindNextImplementation(typeof (T), next, out _);
-		}
+    internal protected static T FindNextImplementation<T> (ChainedExtension next) where T : ChainedExtension
+    {
+      return (T)FindNextImplementation(typeof (T), next, out _);
+    }
 
-		internal static ChainedExtension FindNextImplementation (Type type, ChainedExtension next, out int position)
-		{
-			position = -1;
-			return FindNextImplementation_Internal (type, next, ref position);
-		}
+    internal static ChainedExtension FindNextImplementation (Type type, ChainedExtension next, out int position)
+    {
+      position = -1;
+      return FindNextImplementation_Internal (type, next, ref position);
+    }
 
-		static ChainedExtension FindNextImplementation_Internal (Type type, ChainedExtension next, ref int position)
-		{
-			if (next == null) {
-				return null;
-			}
+    static ChainedExtension FindNextImplementation_Internal (Type type, ChainedExtension next, ref int position)
+    {
+      if (next == null) {
+        return null;
+      }
 
-			position++;
-			if (!type.IsInstanceOfType (next))
-				return FindNextImplementation_Internal (type, next.nextInChain, ref position);
+      position++;
+      if (!type.IsInstanceOfType (next))
+        return FindNextImplementation_Internal (type, next.nextInChain, ref position);
 
-			// Maybe it would make sense to cache these, but not sure if we should.
-			foreach (var method in type.GetMethods (BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)) {
-				if (method != null && method.IsVirtual && method.Name != "InitializeChain") {
-					var paramArray = method.GetParameters ();
-					var paramTypeArray = new Type [paramArray.Length];
-					for (int i = 0; i < paramArray.Length; ++i)
-						paramTypeArray [i] = paramArray [i].ParameterType;
+      // Maybe it would make sense to cache these, but not sure if we should.
+      foreach (var method in type.GetMethods (BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)) {
+        if (method != null && method.IsVirtual && method.Name != "InitializeChain") {
+          var paramArray = method.GetParameters ();
+          var paramTypeArray = new Type [paramArray.Length];
+          for (int i = 0; i < paramArray.Length; ++i)
+            paramTypeArray [i] = paramArray [i].ParameterType;
 
-					var tm = next.GetType ().GetMethod (method.Name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, paramTypeArray, null);
-					if (tm == null)
-						continue;
-					if (tm.DeclaringType != type)
-						return next;
-				}
-			}
+          var tm = next.GetType ().GetMethod (method.Name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, paramTypeArray, null);
+          if (tm == null)
+            continue;
+          if (tm.DeclaringType != type)
+            return next;
+        }
+      }
 
-			// Serializable fields and properties
-			foreach (var m in next.GetType ().GetMembers (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)) {
-				if (m.IsDefined (typeof (MonoDevelop.Core.Serialization.ItemPropertyAttribute)))
-					return next;
-			}
+      // Serializable fields and properties
+      foreach (var m in next.GetType ().GetMembers (BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)) {
+        if (m.IsDefined (typeof (MonoDevelop.Core.Serialization.ItemPropertyAttribute)))
+          return next;
+      }
 
-			return FindNextImplementation_Internal (type, next.nextInChain, ref position);
-		}
+      return FindNextImplementation_Internal (type, next.nextInChain, ref position);
+    }
 
-		internal void InitChain (ExtensionChain chain, ChainedExtension next)
-		{
-			this.chain = chain;
-			nextInChain = next;
+    internal void InitChain (ExtensionChain chain, ChainedExtension next)
+    {
+      this.chain = chain;
+      nextInChain = next;
 
-			InitializeChain (next);
-		}
+      InitializeChain (next);
+    }
 
-		internal protected virtual void InitializeChain (ChainedExtension next)
-		{
-		}
+    internal protected virtual void InitializeChain (ChainedExtension next)
+    {
+    }
 
-		internal ChainedExtension Next {
-			get { return nextInChain; }
-		}
+    internal ChainedExtension Next {
+      get { return nextInChain; }
+    }
 
-		internal void DisposeChain ()
-		{
-			Dispose ();
-			if (nextInChain != null)
-				nextInChain.DisposeChain ();
-		}
+    internal void DisposeChain ()
+    {
+      Dispose ();
+      if (nextInChain != null)
+        nextInChain.DisposeChain ();
+    }
 
-		public virtual void Dispose ()
-		{
-			if (chain != null)
-				chain.RemoveExtension (this);
-		}
-	}
+    public virtual void Dispose ()
+    {
+      if (chain != null)
+        chain.RemoveExtension (this);
+    }
+  }
 }
 

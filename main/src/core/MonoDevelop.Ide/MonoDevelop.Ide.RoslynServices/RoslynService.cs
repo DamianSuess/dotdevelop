@@ -34,54 +34,54 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	class RoslynService
-	{
-		internal RoslynService ()
-		{
-			// Initialize Option Persisters
-		}
+  class RoslynService
+  {
+    internal RoslynService ()
+    {
+      // Initialize Option Persisters
+    }
 
-		internal static IEnumerable<string> AllLanguages {
-			get {
-				yield return LanguageNames.CSharp;
-				yield return LanguageNames.FSharp;
-				yield return LanguageNames.VisualBasic;
-			}
-		}
+    internal static IEnumerable<string> AllLanguages {
+      get {
+        yield return LanguageNames.CSharp;
+        yield return LanguageNames.FSharp;
+        yield return LanguageNames.VisualBasic;
+      }
+    }
 
-		static int initialized;
-		internal static void Initialize ()
-		{
-			if (Interlocked.CompareExchange (ref initialized, 1, 0) == 1)
-				return;
+    static int initialized;
+    internal static void Initialize ()
+    {
+      if (Interlocked.CompareExchange (ref initialized, 1, 0) == 1)
+        return;
 
-			// Maybe we should crash here?
-			FatalError.Handler = exception => LoggingService.LogInternalError ("Roslyn fatal exception", exception);
-			FatalError.NonFatalHandler = exception => LoggingService.LogInternalError ("Roslyn non-fatal exception", exception);
+      // Maybe we should crash here?
+      FatalError.Handler = exception => LoggingService.LogInternalError ("Roslyn fatal exception", exception);
+      FatalError.NonFatalHandler = exception => LoggingService.LogInternalError ("Roslyn non-fatal exception", exception);
 
-			AttachLoggers ();
-		}
+      AttachLoggers ();
+    }
 
-		static void AttachLoggers ()
-		{
-			var fullRoslynEnvValue = Environment.GetEnvironmentVariable ("MONODEVELOP_FULL_ROSLYN_LOG");
-			var fullRoslynLogEnabled = bool.TryParse (fullRoslynEnvValue, out var value) && value;
+    static void AttachLoggers ()
+    {
+      var fullRoslynEnvValue = Environment.GetEnvironmentVariable ("MONODEVELOP_FULL_ROSLYN_LOG");
+      var fullRoslynLogEnabled = bool.TryParse (fullRoslynEnvValue, out var value) && value;
 
-			ILogger[] loggers;
-			if (fullRoslynLogEnabled) {
-				loggers = new ILogger[] {
-					new RoslynLogger (),
-					new RoslynFileLogger (),
-					Logger.GetLogger ()
-				};
-			} else {
-				loggers = new ILogger[] {
-					new RoslynLogger (),
-					Logger.GetLogger ()
-				};
-			}
+      ILogger[] loggers;
+      if (fullRoslynLogEnabled) {
+        loggers = new ILogger[] {
+          new RoslynLogger (),
+          new RoslynFileLogger (),
+          Logger.GetLogger ()
+        };
+      } else {
+        loggers = new ILogger[] {
+          new RoslynLogger (),
+          Logger.GetLogger ()
+        };
+      }
 
-			Logger.SetLogger (AggregateLogger.Create (loggers));
-		}
-	}
+      Logger.SetLogger (AggregateLogger.Create (loggers));
+    }
+  }
 }

@@ -32,20 +32,20 @@ using Mono.Addins;
 
 namespace HelloWorld
 {
-	class MainClass
-	{
-		public static void Main (string[] args)
-		{
-			// Initializes the add-in engine
-			AddinManager.Initialize ();
-			
-			// Looks for new add-ins and updates the add-in registry.
-			AddinManager.Registry.Update (null);
-			
-			// Gets all commands implemented in add-ins.
-			foreach (ICommand cmd in AddinManager.GetExtensionObjects (typeof(ICommand)))
-				cmd.Run ();
-		}
-	}
+  class MainClass
+  {
+    public static void Main (string[] args)
+    {
+      // Initializes the add-in engine
+      AddinManager.Initialize ();
+      
+      // Looks for new add-ins and updates the add-in registry.
+      AddinManager.Registry.Update (null);
+      
+      // Gets all commands implemented in add-ins.
+      foreach (ICommand cmd in AddinManager.GetExtensionObjects (typeof(ICommand)))
+        cmd.Run ();
+    }
+  }
 }
 

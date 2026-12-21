@@ -42,92 +42,92 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	static class HelpExtension
-	{
-		static void AppendTypeReference (StringBuilder result, ITypeReference type)
-		{
-			if (type is ArrayTypeReference) {
-				var array = (ArrayTypeReference)type;
-				AppendTypeReference (result, array.ElementType);
-				result.Append ("[");
-				result.Append (new string (',', array.Dimensions));
-				result.Append ("]");
-				return;
-			}
-					
-			if (type is PointerTypeReference) {
-				var ptr = (PointerTypeReference)type;
-				AppendTypeReference (result, ptr.ElementType);
-				result.Append ("*");
-				return;
-			}
-					
-			if (type is IType)
-				result.Append (((IType)type).FullName);
-		}
+  static class HelpExtension
+  {
+    static void AppendTypeReference (StringBuilder result, ITypeReference type)
+    {
+      if (type is ArrayTypeReference) {
+        var array = (ArrayTypeReference)type;
+        AppendTypeReference (result, array.ElementType);
+        result.Append ("[");
+        result.Append (new string (',', array.Dimensions));
+        result.Append ("]");
+        return;
+      }
+          
+      if (type is PointerTypeReference) {
+        var ptr = (PointerTypeReference)type;
+        AppendTypeReference (result, ptr.ElementType);
+        result.Append ("*");
+        return;
+      }
+          
+      if (type is IType)
+        result.Append (((IType)type).FullName);
+    }
 
-				
-		static XmlNode FindMatch (IMethod method, XmlNodeList nodes)
-		{
-			foreach (XmlNode node in nodes) {
-				XmlNodeList paramList = node.SelectNodes ("Parameters/*");
-				if (method.Parameters.Count == 0 && paramList.Count == 0)
-					return node;
-				if (method.Parameters.Count != paramList.Count)
-					continue;
-						
-				/*				bool matched = true;
-						for (int i = 0; i < p.Count; i++) {
-							if (p [i].ReturnType.FullName != paramList [i].Attributes ["Type"].Value) {
-								matched = false;
-								break;
-							}
-						}
-						if (matched)*/
-				return node;
-			}
-			return null;
-		}
+        
+    static XmlNode FindMatch (IMethod method, XmlNodeList nodes)
+    {
+      foreach (XmlNode node in nodes) {
+        XmlNodeList paramList = node.SelectNodes ("Parameters/*");
+        if (method.Parameters.Count == 0 && paramList.Count == 0)
+          return node;
+        if (method.Parameters.Count != paramList.Count)
+          continue;
+            
+        /*        bool matched = true;
+            for (int i = 0; i < p.Count; i++) {
+              if (p [i].ReturnType.FullName != paramList [i].Attributes ["Type"].Value) {
+                matched = false;
+                break;
+              }
+            }
+            if (matched)*/
+        return node;
+      }
+      return null;
+    }
 #pragma warning disable 618
-		public static XmlNode GetMonodocDocumentation (this IEntity member)
-		{
-			if (member.SymbolKind == SymbolKind.TypeDefinition) {
-				var helpXml = IdeServices.HelpService.HelpTree != null ? IdeServices.HelpService.HelpTree.GetHelpXml (IdStringProvider.GetIdString (member)) : null;
-				if (helpXml == null)
-					return null;
-				return helpXml.SelectSingleNode ("/Type/Docs");
-			}
-					
-			var declaringXml = IdeServices.HelpService.HelpTree != null && member.DeclaringTypeDefinition != null ? IdeServices.HelpService.HelpTree.GetHelpXml (member.DeclaringTypeDefinition.GetIdString ()) : null;
-			if (declaringXml == null)
-				return null;
-					
-			switch (member.SymbolKind) {
-			case SymbolKind.Method:
-				{
-					var nodes = declaringXml.SelectNodes ("/Type/Members/Member[@MemberName='" + member.Name + "']");
-					XmlNode node = nodes.Count == 1 ? nodes [0] : FindMatch ((IMethod)member, nodes);
-					if (node != null) {
-						System.Xml.XmlNode result = node.SelectSingleNode ("Docs");
-						return result;
-					}
-					return null;
-				}
-			case SymbolKind.Constructor:
-				{
-					var nodes = declaringXml.SelectNodes ("/Type/Members/Member[@MemberName='.ctor']");
-					XmlNode node = nodes.Count == 1 ? nodes [0] : FindMatch ((IMethod)member, nodes);
-					if (node != null) {
-						System.Xml.XmlNode result = node.SelectSingleNode ("Docs");
-						return result;
-					}
-					return null;
-				}
-			default:
-				return declaringXml.SelectSingleNode ("/Type/Members/Member[@MemberName='" + member.Name + "']/Docs");
-			}
-		}
+    public static XmlNode GetMonodocDocumentation (this IEntity member)
+    {
+      if (member.SymbolKind == SymbolKind.TypeDefinition) {
+        var helpXml = IdeServices.HelpService.HelpTree != null ? IdeServices.HelpService.HelpTree.GetHelpXml (IdStringProvider.GetIdString (member)) : null;
+        if (helpXml == null)
+          return null;
+        return helpXml.SelectSingleNode ("/Type/Docs");
+      }
+          
+      var declaringXml = IdeServices.HelpService.HelpTree != null && member.DeclaringTypeDefinition != null ? IdeServices.HelpService.HelpTree.GetHelpXml (member.DeclaringTypeDefinition.GetIdString ()) : null;
+      if (declaringXml == null)
+        return null;
+          
+      switch (member.SymbolKind) {
+      case SymbolKind.Method:
+        {
+          var nodes = declaringXml.SelectNodes ("/Type/Members/Member[@MemberName='" + member.Name + "']");
+          XmlNode node = nodes.Count == 1 ? nodes [0] : FindMatch ((IMethod)member, nodes);
+          if (node != null) {
+            System.Xml.XmlNode result = node.SelectSingleNode ("Docs");
+            return result;
+          }
+          return null;
+        }
+      case SymbolKind.Constructor:
+        {
+          var nodes = declaringXml.SelectNodes ("/Type/Members/Member[@MemberName='.ctor']");
+          XmlNode node = nodes.Count == 1 ? nodes [0] : FindMatch ((IMethod)member, nodes);
+          if (node != null) {
+            System.Xml.XmlNode result = node.SelectSingleNode ("Docs");
+            return result;
+          }
+          return null;
+        }
+      default:
+        return declaringXml.SelectSingleNode ("/Type/Members/Member[@MemberName='" + member.Name + "']/Docs");
+      }
+    }
 
-	}
+  }
 }
 

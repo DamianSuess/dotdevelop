@@ -36,30 +36,30 @@ using System.ComponentModel;
 
 namespace MonoDevelop.Components.PropertyGrid
 {
-	public class PropertyValueChangedEventArgs
-	{
-		private PropertyDescriptor changedItem;
-		private object oldValue;
-		private object newValue;
+  public class PropertyValueChangedEventArgs
+  {
+    private PropertyDescriptor changedItem;
+    private object oldValue;
+    private object newValue;
 
-		public PropertyValueChangedEventArgs (PropertyDescriptor changedItem, object oldValue, object newValue)
-		{
-			this.changedItem = changedItem;
-			this.oldValue = oldValue;
-			this.newValue = newValue;
-		}
+    public PropertyValueChangedEventArgs (PropertyDescriptor changedItem, object oldValue, object newValue)
+    {
+      this.changedItem = changedItem;
+      this.oldValue = oldValue;
+      this.newValue = newValue;
+    }
 
-		public object OldValue {
-			get { return oldValue; }
-		}
+    public object OldValue {
+      get { return oldValue; }
+    }
 
-		public object NewValue
-		{
-			get { return newValue; }
-		}
+    public object NewValue
+    {
+      get { return newValue; }
+    }
 
-		public PropertyDescriptor ChangedItem {
-			get { return changedItem; }
-		}
-	}
+    public PropertyDescriptor ChangedItem {
+      get { return changedItem; }
+    }
+  }
 }

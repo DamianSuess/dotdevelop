@@ -30,58 +30,58 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.SourceEditor.OptionPanels
 {
-	partial class NewColorShemeDialog : Gtk.Dialog
-	{
-		Gtk.ListStore store = new Gtk.ListStore (typeof(string));
-			
-		public NewColorShemeDialog ()
-		{
-			this.Build ();
-			
-			foreach (string styleName in SyntaxHighlightingService.Styles) {
-				store.AppendValues (styleName);
-			}
-			comboboxBaseStyle.Model = store;
-			comboboxBaseStyle.Active = 0;
-			
-			this.entryName.Changed += HandleEntryNameChanged;
-			this.entryDescription.Changed += HandleEntryNameChanged;
-			this.entryDescription.Visible = label3.Visible = false;
-			this.buttonOk.Clicked += HandleButtonOkClicked;
-			this.buttonOk.Sensitive = false;
-			
-		}
-		
-		void HandleEntryNameChanged (object sender, EventArgs e)
-		{
-			this.buttonOk.Sensitive = !string.IsNullOrEmpty (entryName.Text);
-		}
+  partial class NewColorShemeDialog : Gtk.Dialog
+  {
+    Gtk.ListStore store = new Gtk.ListStore (typeof(string));
+      
+    public NewColorShemeDialog ()
+    {
+      this.Build ();
+      
+      foreach (string styleName in SyntaxHighlightingService.Styles) {
+        store.AppendValues (styleName);
+      }
+      comboboxBaseStyle.Model = store;
+      comboboxBaseStyle.Active = 0;
+      
+      this.entryName.Changed += HandleEntryNameChanged;
+      this.entryDescription.Changed += HandleEntryNameChanged;
+      this.entryDescription.Visible = label3.Visible = false;
+      this.buttonOk.Clicked += HandleButtonOkClicked;
+      this.buttonOk.Sensitive = false;
+      
+    }
+    
+    void HandleEntryNameChanged (object sender, EventArgs e)
+    {
+      this.buttonOk.Sensitive = !string.IsNullOrEmpty (entryName.Text);
+    }
 
-		void HandleButtonOkClicked (object sender, EventArgs e)
-		{
-			Gtk.TreeIter iter;
-			if (!store.IterNthChild (out iter, comboboxBaseStyle.Active))
-				return;
-			string name = (string)store.GetValue (iter, 0);
+    void HandleButtonOkClicked (object sender, EventArgs e)
+    {
+      Gtk.TreeIter iter;
+      if (!store.IterNthChild (out iter, comboboxBaseStyle.Active))
+        return;
+      string name = (string)store.GetValue (iter, 0);
 
-			var style = SyntaxHighlightingService.GetEditorTheme (name);
+      var style = SyntaxHighlightingService.GetEditorTheme (name);
 
-			style = style.CloneWithName (entryName.Text);
+      style = style.CloneWithName (entryName.Text);
 
-			string path = SyntaxHighlightingService.SyntaxModePath;
-			string baseName = style.Name.Replace (" ", "_");
+      string path = SyntaxHighlightingService.SyntaxModePath;
+      string baseName = style.Name.Replace (" ", "_");
 
-			while (File.Exists (System.IO.Path.Combine (path, baseName + ".tmTheme"))) {
-				baseName = baseName + "_";
-			}
-			string fileName = System.IO.Path.Combine (path, baseName + ".tmTheme");
-			try {
-				using (var writer = new StreamWriter (fileName))
-					TextMateFormat.Save (writer, style); 
-			} catch (Exception ex) {
-				LoggingService.LogInternalError (ex);
-			}
-		}
-	}
+      while (File.Exists (System.IO.Path.Combine (path, baseName + ".tmTheme"))) {
+        baseName = baseName + "_";
+      }
+      string fileName = System.IO.Path.Combine (path, baseName + ".tmTheme");
+      try {
+        using (var writer = new StreamWriter (fileName))
+          TextMateFormat.Save (writer, style); 
+      } catch (Exception ex) {
+        LoggingService.LogInternalError (ex);
+      }
+    }
+  }
 }
 

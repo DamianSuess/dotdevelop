@@ -32,29 +32,29 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects
 {
-	public interface IReadOnlyPropertySet
-	{
-		string GetValue (string name, string defaultValue = null);
-		FilePath GetPathValue (string name, FilePath defaultValue = default(FilePath), bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
-		bool TryGetPathValue (string name, out FilePath value, FilePath defaultValue = default(FilePath), bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
-		T GetValue<T> (string name);
-		T GetValue<T> (string name, T defaultValue);
-		object GetValue (string name, Type type, object defaultValue);
-	}
+  public interface IReadOnlyPropertySet
+  {
+    string GetValue (string name, string defaultValue = null);
+    FilePath GetPathValue (string name, FilePath defaultValue = default(FilePath), bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
+    bool TryGetPathValue (string name, out FilePath value, FilePath defaultValue = default(FilePath), bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
+    T GetValue<T> (string name);
+    T GetValue<T> (string name, T defaultValue);
+    object GetValue (string name, Type type, object defaultValue);
+  }
 
-	public interface IPropertySet: IReadOnlyPropertySet
-	{
-		bool HasProperty (string name);
-		IMetadataProperty GetProperty (string name);
-		IEnumerable<IMetadataProperty> GetProperties ();
+  public interface IPropertySet: IReadOnlyPropertySet
+  {
+    bool HasProperty (string name);
+    IMetadataProperty GetProperty (string name);
+    IEnumerable<IMetadataProperty> GetProperties ();
 
-		void SetValue (string name, string value, string defaultValue = null, bool preserveExistingCase = false, bool mergeToMainGroup = false, string condition = null, MSBuildValueType valueType = null);
-		void SetValue (string name, FilePath value, FilePath defaultValue = default(FilePath), bool relativeToProject = true, FilePath relativeToPath = default(FilePath), bool mergeToMainGroup = false, string condition = null);
-		void SetValue (string name, object value, object defaultValue = null, bool mergeToMainGroup = false, string condition = null);
+    void SetValue (string name, string value, string defaultValue = null, bool preserveExistingCase = false, bool mergeToMainGroup = false, string condition = null, MSBuildValueType valueType = null);
+    void SetValue (string name, FilePath value, FilePath defaultValue = default(FilePath), bool relativeToProject = true, FilePath relativeToPath = default(FilePath), bool mergeToMainGroup = false, string condition = null);
+    void SetValue (string name, object value, object defaultValue = null, bool mergeToMainGroup = false, string condition = null);
 
-		bool RemoveProperty (string name);
+    bool RemoveProperty (string name);
 
-		void SetPropertyOrder (params string[] propertyNames);
-	}
+    void SetPropertyOrder (params string[] propertyNames);
+  }
 }
 

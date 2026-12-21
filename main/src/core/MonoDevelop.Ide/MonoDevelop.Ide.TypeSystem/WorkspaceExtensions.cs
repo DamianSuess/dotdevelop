@@ -29,18 +29,18 @@ using Microsoft.CodeAnalysis.SolutionCrawler;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	static class WorkspaceExtensions
-	{
-		internal static void RegisterSolutionCrawler (Workspace workspace)
-		{
-			var solutionCrawlerRegistrationService = workspace.Services.GetService<ISolutionCrawlerRegistrationService> ();
-			solutionCrawlerRegistrationService.Register (workspace);
-		}
+  static class WorkspaceExtensions
+  {
+    internal static void RegisterSolutionCrawler (Workspace workspace)
+    {
+      var solutionCrawlerRegistrationService = workspace.Services.GetService<ISolutionCrawlerRegistrationService> ();
+      solutionCrawlerRegistrationService.Register (workspace);
+    }
 
-		internal static void UnregisterSolutionCrawler (Workspace workspace)
-		{
-			var solutionCrawlerRegistrationService = workspace.Services.GetService<ISolutionCrawlerRegistrationService> ();
-			solutionCrawlerRegistrationService.Unregister (workspace);
-		}
-	}
+    internal static void UnregisterSolutionCrawler (Workspace workspace)
+    {
+      var solutionCrawlerRegistrationService = workspace.Services.GetService<ISolutionCrawlerRegistrationService> ();
+      solutionCrawlerRegistrationService.Unregister (workspace);
+    }
+  }
 }

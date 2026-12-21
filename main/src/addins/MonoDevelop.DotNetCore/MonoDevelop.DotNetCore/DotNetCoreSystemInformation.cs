@@ -33,134 +33,134 @@ using MonoDevelop.Ide.Updater;
 
 namespace MonoDevelop.DotNetCore
 {
-	sealed class DotNetCoreSystemInformation : ProductInformationProvider
-	{
-		public override string Title => GettextCatalog.GetString (".NET Core SDK");
+  sealed class DotNetCoreSystemInformation : ProductInformationProvider
+  {
+    public override string Title => GettextCatalog.GetString (".NET Core SDK");
 
-		public override string Description => GetDescription ();
+    public override string Description => GetDescription ();
 
-		public override string Version => DotNetCoreSdk.Versions.FirstOrDefault()?.ToString ();
+    public override string Version => DotNetCoreSdk.Versions.FirstOrDefault()?.ToString ();
 
-		public override string ApplicationId => "c07628e8-5521-4c1a-aa3a-f860e664f0a9";
+    public override string ApplicationId => "c07628e8-5521-4c1a-aa3a-f860e664f0a9";
 
-		public override UpdateInfo GetUpdateInfo ()
-		{
-			if (IsSierraOrHigher ())
-				return GenerateDotNetCoreUpdateInfo ();
-			return null;
-		}
-		
-		UpdateInfo GenerateDotNetCoreUpdateInfo ()
-		{
-			var latestSdkVersion = DotNetCoreSdk.Versions.FirstOrDefault ();
-			if (latestSdkVersion != null) {
-				return new UpdateInfo (ApplicationId, GenerateVersionId(latestSdkVersion));
-			}
+    public override UpdateInfo GetUpdateInfo ()
+    {
+      if (IsSierraOrHigher ())
+        return GenerateDotNetCoreUpdateInfo ();
+      return null;
+    }
+    
+    UpdateInfo GenerateDotNetCoreUpdateInfo ()
+    {
+      var latestSdkVersion = DotNetCoreSdk.Versions.FirstOrDefault ();
+      if (latestSdkVersion != null) {
+        return new UpdateInfo (ApplicationId, GenerateVersionId(latestSdkVersion));
+      }
 
-			// .NET Core not installed, so don't offer as new install
-			return null;
-		}
+      // .NET Core not installed, so don't offer as new install
+      return null;
+    }
 
 
-		/// <summary>
-		/// Slightly modified version of GenerateVersionId in UpdateInfo.cs
-		/// to use 6 significant digits for revision.
-		/// </summary>
-		internal static long GenerateVersionId(DotNetCoreVersion version)
-		{
-			// For stable releases (that have no revision number),
-			// we need a version Id that is higher then the previews
-			// (which do have a revision number) to enable the comparison
-			// to work on the feed.
-			var revision = "999999";
+    /// <summary>
+    /// Slightly modified version of GenerateVersionId in UpdateInfo.cs
+    /// to use 6 significant digits for revision.
+    /// </summary>
+    internal static long GenerateVersionId(DotNetCoreVersion version)
+    {
+      // For stable releases (that have no revision number),
+      // we need a version Id that is higher then the previews
+      // (which do have a revision number) to enable the comparison
+      // to work on the feed.
+      var revision = "999999";
 
-			if(version.IsPrerelease) {
-				revision = FixVersionNumber (version.Revision).ToString ("000000");
-			}
+      if(version.IsPrerelease) {
+        revision = FixVersionNumber (version.Revision).ToString ("000000");
+      }
 
-			var s = FixVersionNumber (version.Major) +
-					FixVersionNumber (version.Minor).ToString ("00") +
-					FixVersionNumber (version.Patch).ToString ("00") +
-					revision;
-			return long.Parse (s);
-		}
+      var s = FixVersionNumber (version.Major) +
+          FixVersionNumber (version.Minor).ToString ("00") +
+          FixVersionNumber (version.Patch).ToString ("00") +
+          revision;
+      return long.Parse (s);
+    }
 
-		/// <summary>
-		/// Unspecified version numbers can be -1 so map this to 0 instead.
-		/// </summary>
-		static int FixVersionNumber (int number)
-		{
-			if (number == -1)
-				return 0;
+    /// <summary>
+    /// Unspecified version numbers can be -1 so map this to 0 instead.
+    /// </summary>
+    static int FixVersionNumber (int number)
+    {
+      if (number == -1)
+        return 0;
 
-			return number;
-		}
+      return number;
+    }
 
-		static bool IsSierraOrHigher () => Platform.IsMac && (Platform.OSVersion >= MacSystemInformation.Sierra);
+    static bool IsSierraOrHigher () => Platform.IsMac && (Platform.OSVersion >= MacSystemInformation.Sierra);
 
-		string GetDescription ()
-		{
-			var description = new StringBuilder ();
+    string GetDescription ()
+    {
+      var description = new StringBuilder ();
 
-			description.AppendLine (GettextCatalog.GetString ("SDK: {0}", GetDotNetSdkLocation ()));
-			AppendDotNetCoreSdkVersions (description);
-			description.AppendLine (GettextCatalog.GetString ("MSBuild SDKs: {0}", GetMSBuildSdksLocation ()));
+      description.AppendLine (GettextCatalog.GetString ("SDK: {0}", GetDotNetSdkLocation ()));
+      AppendDotNetCoreSdkVersions (description);
+      description.AppendLine (GettextCatalog.GetString ("MSBuild SDKs: {0}", GetMSBuildSdksLocation ()));
 
-			return description.ToString ();
-		}
+      return description.ToString ();
+    }
 
-		internal static string GetNotInstalledString ()
-		{
-			return GettextCatalog.GetString ("Not installed");
-		}
+    internal static string GetNotInstalledString ()
+    {
+      return GettextCatalog.GetString ("Not installed");
+    }
 
-		static string GetDotNetSdkLocation ()
-		{
-			var dotNetCoreSdkPaths = new DotNetCoreSdkPaths ();
-			if (dotNetCoreSdkPaths.GetInstalledSdkVersions ().Any ()) {
-				dotNetCoreSdkPaths.ResolveSDK ();
-				return dotNetCoreSdkPaths.MSBuildSDKsPath;
-			}
+    static string GetDotNetSdkLocation ()
+    {
+      var dotNetCoreSdkPaths = new DotNetCoreSdkPaths ();
+      if (dotNetCoreSdkPaths.GetInstalledSdkVersions ().Any ()) {
+        dotNetCoreSdkPaths.ResolveSDK ();
+        return dotNetCoreSdkPaths.MSBuildSDKsPath;
+      }
 
-			return GetNotInstalledString ();
-		}
+      return GetNotInstalledString ();
+    }
 
-		static string GetMSBuildSdksLocation ()
-		{
-			if (MSBuildSdks.Installed)
-				return MSBuildSdks.MSBuildSDKsPath;
+    static string GetMSBuildSdksLocation ()
+    {
+      if (MSBuildSdks.Installed)
+        return MSBuildSdks.MSBuildSDKsPath;
 
-			return GetNotInstalledString ();
-		}
+      return GetNotInstalledString ();
+    }
 
-		static void AppendDotNetCoreSdkVersions (StringBuilder description)
-		{
-			AppendVersions (
-				description,
-				DotNetCoreSdk.Versions,
-				version => GettextCatalog.GetString ("SDK Version: {0}", version),
-				() => GettextCatalog.GetString ("SDK Versions:"));
-		}
+    static void AppendDotNetCoreSdkVersions (StringBuilder description)
+    {
+      AppendVersions (
+        description,
+        DotNetCoreSdk.Versions,
+        version => GettextCatalog.GetString ("SDK Version: {0}", version),
+        () => GettextCatalog.GetString ("SDK Versions:"));
+    }
 
-		internal static void AppendVersions (
-			StringBuilder description,
-			DotNetCoreVersion[] versions,
-			Func<DotNetCoreVersion, string> getSingleVersionString,
-			Func<string> getMultipleVersionsString)
-		{
-			if (!versions.Any ())
-				return;
+    internal static void AppendVersions (
+      StringBuilder description,
+      DotNetCoreVersion[] versions,
+      Func<DotNetCoreVersion, string> getSingleVersionString,
+      Func<string> getMultipleVersionsString)
+    {
+      if (!versions.Any ())
+        return;
 
-			if (versions.Count () == 1) {
-				description.AppendLine (getSingleVersionString (versions[0]));
-			} else {
-				description.AppendLine (getMultipleVersionsString ());
+      if (versions.Count () == 1) {
+        description.AppendLine (getSingleVersionString (versions[0]));
+      } else {
+        description.AppendLine (getMultipleVersionsString ());
 
-				foreach (var version in versions) {
-					description.Append ('\t');
-					description.AppendLine (version.OriginalString);
-				}
-			}
-		}
-	}
+        foreach (var version in versions) {
+          description.Append ('\t');
+          description.AppendLine (version.OriginalString);
+        }
+      }
+    }
+  }
 }

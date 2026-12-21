@@ -31,19 +31,19 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture()]
-	public class TestFormattingBugs : TestBase
-	{
-		/// <summary>
-		/// Bug 325187 - Bug in smart indent
-		/// </summary>
-		[Test]
-		public void TestBug325187()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ElseNewLinePlacement = NewLinePlacement.NewLine;
-			
-			TestStatementFormatting (policy,
+  [TestFixture()]
+  public class TestFormattingBugs : TestBase
+  {
+    /// <summary>
+    /// Bug 325187 - Bug in smart indent
+    /// </summary>
+    [Test]
+    public void TestBug325187()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ElseNewLinePlacement = NewLinePlacement.NewLine;
+      
+      TestStatementFormatting (policy,
 @"foreach (int i in myints)
 if (i == 6)
 Console.WriteLine (""Yeah"");
@@ -54,17 +54,17 @@ Console.WriteLine (""Bad indent"");",
 		Console.WriteLine (""Yeah"");
 	else
 		Console.WriteLine (""Bad indent"");");
-		}
-		
-		/// <summary>
-		/// Bug 415469 - return ternary in a switch is not tabbed properly
-		/// </summary>
-		[Test]
-		public void TestBug415469 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			
-			TestStatementFormatting (policy,
+    }
+    
+    /// <summary>
+    /// Bug 415469 - return ternary in a switch is not tabbed properly
+    /// </summary>
+    [Test]
+    public void TestBug415469 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      
+      TestStatementFormatting (policy,
 @"switch (condition) {
 case CONDITION1:
 return foo != null ? foo.Bar : null;
@@ -78,17 +78,17 @@ case CONDITION2:
 	string goo = foo != null ? foo.Bar : null;
 	return ""Should be indented like this"";
 }");
-		}
-		
-		/// <summary>
-		/// Bug 540043 - Format option for alignment of using-statements
-		/// </summary>
-		[Test]
-		public void TestBug540043 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			
-			TestStatementFormatting (policy,
+    }
+    
+    /// <summary>
+    /// Bug 540043 - Format option for alignment of using-statements
+    /// </summary>
+    [Test]
+    public void TestBug540043 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      
+      TestStatementFormatting (policy,
 @"using (IDisposable a = null)
    using (IDisposable b = null) {
 			int c;
@@ -97,17 +97,17 @@ case CONDITION2:
 using (IDisposable b = null) {
 	int c;
 }");
-		}
-		
-		/// <summary>
-		/// Bug 655635 - Auto format document doesn't indent comments as well
-		/// </summary>
-		[Test]
-		public void TestBug655635 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			
-			TestStatementFormatting (policy,
+    }
+    
+    /// <summary>
+    /// Bug 655635 - Auto format document doesn't indent comments as well
+    /// </summary>
+    [Test]
+    public void TestBug655635 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      
+      TestStatementFormatting (policy,
 @"try {
  // Comment 1
 	myObject.x = Run ();
@@ -119,82 +119,82 @@ using (IDisposable b = null) {
 } catch (InvalidOperationException e) {
 	Console.WriteLine (e.Message);
 }");
-		}
+    }
 
-		void TestStatementFormatting (CSharpFormattingOptions policy, string input, string expectedOutput)
-		{
-			var result = GetResult (policy, @"class Test
+    void TestStatementFormatting (CSharpFormattingOptions policy, string input, string expectedOutput)
+    {
+      var result = GetResult (policy, @"class Test
 {
 	MyType TestMethod ()
 	{
 		" + input + @"
 	}
 }");
-			int start = result.GetOffset (5, 1);
-			int end = result.GetOffset (result.LineCount - 1, 1);
-			string text = result.GetText (start, end - start).Trim ();
-			expectedOutput = NormalizeNewlines(expectedOutput).Replace ("\n", "\n\t\t");
-			if (expectedOutput != text)
-				Console.WriteLine (text);
-			Assert.AreEqual (expectedOutput, text);
-		}
+      int start = result.GetOffset (5, 1);
+      int end = result.GetOffset (result.LineCount - 1, 1);
+      string text = result.GetText (start, end - start).Trim ();
+      expectedOutput = NormalizeNewlines(expectedOutput).Replace ("\n", "\n\t\t");
+      if (expectedOutput != text)
+        Console.WriteLine (text);
+      Assert.AreEqual (expectedOutput, text);
+    }
 
-		/// <summary>
-		///  Bug 659675 - on-the-fly code formatting breaks @-prefixed identifiers
-		/// </summary>
-		[Test]
-		public void TestBug659675 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			TestStatementFormatting (policy, "@string=@int;", "@string = @int;");
-		}
-		
-		/// <summary>
-		/// Bug 670213 - Document formatter deletes valid text!
-		/// </summary>
-		[Test]
-		public void TestBug670213 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.MethodBraceStyle = BraceStyle.EndOfLine;
-			
-			Test (policy, @"class Test
+    /// <summary>
+    ///  Bug 659675 - on-the-fly code formatting breaks @-prefixed identifiers
+    /// </summary>
+    [Test]
+    public void TestBug659675 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      TestStatementFormatting (policy, "@string=@int;", "@string = @int;");
+    }
+    
+    /// <summary>
+    /// Bug 670213 - Document formatter deletes valid text!
+    /// </summary>
+    [Test]
+    public void TestBug670213 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.MethodBraceStyle = BraceStyle.EndOfLine;
+      
+      Test (policy, @"class Test
 {
 	Test MyMethod() // Comment
 	{
 	}
 }",
-			      @"class Test
+            @"class Test
 {
 	Test MyMethod () { // Comment
 	}
 }");
-		Test (policy, @"class Test
+    Test (policy, @"class Test
 {
 	Test MyMethod() // Comment
 	{
 		Foo ();
 	}
 }",
-		      @"class Test
+          @"class Test
 {
 	Test MyMethod () { // Comment
 		Foo ();
 	}
 }");
-	}
-		
-		
-		/// <summary>
-		/// Bug 677261 - Format Document with constructor with over-indented opening curly brace
-		/// </summary>
-		[Test]
-		public void TestBug677261 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.ConstructorBraceStyle = BraceStyle.EndOfLine;
-			
-			Test (policy, @"class Test
+  }
+    
+    
+    /// <summary>
+    /// Bug 677261 - Format Document with constructor with over-indented opening curly brace
+    /// </summary>
+    [Test]
+    public void TestBug677261 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.ConstructorBraceStyle = BraceStyle.EndOfLine;
+      
+      Test (policy, @"class Test
 {
 	Test ()
 	   {
@@ -205,18 +205,18 @@ using (IDisposable b = null) {
 	Test () {
 	}
 }");
-		}
-		
-		/// <summary>
-		/// Bug 3586 -Format code is removing try { code blocks
-		/// </summary>
-		[Test]
-		public void TestBug3586 ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			policy.ConstructorBraceStyle = BraceStyle.EndOfLine;
-			
-			Test (policy, @"public class A
+    }
+    
+    /// <summary>
+    /// Bug 3586 -Format code is removing try { code blocks
+    /// </summary>
+    [Test]
+    public void TestBug3586 ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      policy.ConstructorBraceStyle = BraceStyle.EndOfLine;
+      
+      Test (policy, @"public class A
 {
 	public object GetValue ()
         {
@@ -239,7 +239,7 @@ foo ();
 		}
 	}
 }");
-		}
+    }
 
         /// <summary>
         /// Bug GH35 - Formatter issues with if/else statements and // comments
@@ -320,16 +320,16 @@ foo ();
         }
 
 
-		/// <summary>
-		/// Bug 11601 - Formatting document moves "{" into the #endif line 
-		/// </summary>
-		[Test]
-		public void TestBug11601 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.MethodBraceStyle = BraceStyle.EndOfLine;
+    /// <summary>
+    /// Bug 11601 - Formatting document moves "{" into the #endif line 
+    /// </summary>
+    [Test]
+    public void TestBug11601 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.MethodBraceStyle = BraceStyle.EndOfLine;
 
-			Test (policy, @"class Test
+      Test (policy, @"class Test
 {
 	#if true
 	Test MyMethod () 
@@ -349,18 +349,18 @@ foo ();
 	{
 	}
 }");
-		}
-	
+    }
+  
 
-		/// <summary>
-		/// Bug 12270 - Code formatter breaks new() constraints
-		/// </summary>
-		[Test]
-		public void TestBug12270()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+    /// <summary>
+    /// Bug 12270 - Code formatter breaks new() constraints
+    /// </summary>
+    [Test]
+    public void TestBug12270()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy,
+      Test(policy,
 @"class C
 {
 	public void Test<T> () where T : new  ()
@@ -373,18 +373,18 @@ foo ();
 	{
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 14324 - System.ArgumentOutOfRangeException while formatting C# code
-		/// </summary>
-		[Test]
-		public void TestBug14324()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+    /// <summary>
+    /// Bug 14324 - System.ArgumentOutOfRangeException while formatting C# code
+    /// </summary>
+    [Test]
+    public void TestBug14324()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
 
-			Test(policy,
-			     @"class C
+      Test(policy,
+           @"class C
 {
 	public void Test ()
 	{
@@ -394,7 +394,7 @@ false) {
 }
 	}
 }",
-			     @"class C
+           @"class C
 {
 	public void Test ()
 	{
@@ -403,20 +403,20 @@ false) {
 		}
 	}
 }");
-		}
+    }
 
 
 
-		/// <summary>
-		/// Bug 14957 - System.InvalidOperationException: Sequence contains no elements
-		/// </summary>
-		[Test]
-		public void TestBug14957()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.SimplePropertyFormatting = PropertyFormatting.ForceOneLine;
-			Test(policy,
-				@"class X
+    /// <summary>
+    /// Bug 14957 - System.InvalidOperationException: Sequence contains no elements
+    /// </summary>
+    [Test]
+    public void TestBug14957()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.SimplePropertyFormatting = PropertyFormatting.ForceOneLine;
+      Test(policy,
+        @"class X
 {
 	public int Foo { get {
 	} }
@@ -424,18 +424,18 @@ false) {
 {
 	public int Foo { get { } }
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 15218 - Saving causing a crash
-		/// </summary>
-		[Test]
-		public void TestBug15218()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.SimplePropertyFormatting = PropertyFormatting.ForceOneLine;
-			Test(policy,
-				@"class Foo
+    /// <summary>
+    /// Bug 15218 - Saving causing a crash
+    /// </summary>
+    [Test]
+    public void TestBug15218()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.SimplePropertyFormatting = PropertyFormatting.ForceOneLine;
+      Test(policy,
+        @"class Foo
 {
 	void Bar ()
 	{
@@ -460,19 +460,19 @@ false) {
 	}
 }
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 17047 - Smart indent failure
-		/// </summary>
-		[Test]
-		public void TestBug17047()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
-			policy.ChainedMethodCallWrapping = Wrapping.WrapAlways;
-			Test(policy,
-				@"class Foo
+    /// <summary>
+    /// Bug 17047 - Smart indent failure
+    /// </summary>
+    [Test]
+    public void TestBug17047()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono();
+      policy.ChainedMethodCallWrapping = Wrapping.WrapAlways;
+      Test(policy,
+        @"class Foo
 {
 	void Bar ()
 	{
@@ -495,7 +495,7 @@ false) {
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

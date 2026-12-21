@@ -4,9 +4,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("Debugger", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Debugging")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Debugging")]
 
 [assembly:AddinName ("Debugger support for MonoDevelop")]
 [assembly:AddinDescription ("Support for Debugging projects")]

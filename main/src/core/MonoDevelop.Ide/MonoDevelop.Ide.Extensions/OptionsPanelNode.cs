@@ -32,103 +32,103 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	[ExtensionNode ("Panel")]
-	class OptionsPanelNode: TypeExtensionNode
-	{
-		[NodeAttribute ("class")]
-		protected string typeName;
+  [ExtensionNode ("Panel")]
+  class OptionsPanelNode: TypeExtensionNode
+  {
+    [NodeAttribute ("class")]
+    protected string typeName;
 
-		[NodeAttribute ("_label", Localizable=true)]
-		protected string label;
-		
-		[NodeAttribute]
-		protected PanelGrouping grouping = PanelGrouping.Auto;
-		
-		[NodeAttribute]
-		protected bool fill = false;
-		
-		[NodeAttribute]
-		protected string replaces;
+    [NodeAttribute ("_label", Localizable=true)]
+    protected string label;
+    
+    [NodeAttribute]
+    protected PanelGrouping grouping = PanelGrouping.Auto;
+    
+    [NodeAttribute]
+    protected bool fill = false;
+    
+    [NodeAttribute]
+    protected string replaces;
 
-		Type panelType;
-		string headerLabel;
-		
-		public OptionsPanelNode ()
-		{
-		}
-		
-		public OptionsPanelNode (Type panelType)
-		{
-			this.panelType = panelType;
-		}
-		
-		public string Label {
-			get {
-				return BrandingService.BrandApplicationName (label);
-			}
-			set {
-				label = value;
-			}
-		}
+    Type panelType;
+    string headerLabel;
+    
+    public OptionsPanelNode ()
+    {
+    }
+    
+    public OptionsPanelNode (Type panelType)
+    {
+      this.panelType = panelType;
+    }
+    
+    public string Label {
+      get {
+        return BrandingService.BrandApplicationName (label);
+      }
+      set {
+        label = value;
+      }
+    }
 
-		public string HeaderLabel {
-			get {
-				return BrandingService.BrandApplicationName (headerLabel ?? label);
-			}
-			set {
-				headerLabel = value;
-			}
-		}
+    public string HeaderLabel {
+      get {
+        return BrandingService.BrandApplicationName (headerLabel ?? label);
+      }
+      set {
+        headerLabel = value;
+      }
+    }
 
-		public PanelGrouping Grouping {
-			get {
-				return grouping;
-			}
-			set {
-				grouping = value;
-			}
-		}
+    public PanelGrouping Grouping {
+      get {
+        return grouping;
+      }
+      set {
+        grouping = value;
+      }
+    }
 
-		public bool Fill {
-			get {
-				return fill;
-			}
-			set {
-				fill = value;
-			}
-		}
+    public bool Fill {
+      get {
+        return fill;
+      }
+      set {
+        fill = value;
+      }
+    }
 
-		public new string TypeName {
-			get {
-				return typeName;
-			}
-		}
-		
-		internal bool CustomNode {
-			get { return panelType != null; }
-		}
+    public new string TypeName {
+      get {
+        return typeName;
+      }
+    }
+    
+    internal bool CustomNode {
+      get { return panelType != null; }
+    }
 
-		public string Replaces {
-			get {
-				return this.replaces;
-			}
-		}
-		
-		public virtual IOptionsPanel CreatePanel ()
-		{
-			if (panelType != null)
-				return (IOptionsPanel) Activator.CreateInstance (panelType);
-			IOptionsPanel p = Addin.CreateInstance (typeName, true) as IOptionsPanel;
-			if (p == null)
-				throw new System.InvalidOperationException ("Type '" + typeName + "' does not implement IOptionsPanel");
-			return p;
-		}
-	}
-	
-	public enum PanelGrouping
-	{
-		Auto,
-		Tab,
-		Box
-	}
+    public string Replaces {
+      get {
+        return this.replaces;
+      }
+    }
+    
+    public virtual IOptionsPanel CreatePanel ()
+    {
+      if (panelType != null)
+        return (IOptionsPanel) Activator.CreateInstance (panelType);
+      IOptionsPanel p = Addin.CreateInstance (typeName, true) as IOptionsPanel;
+      if (p == null)
+        throw new System.InvalidOperationException ("Type '" + typeName + "' does not implement IOptionsPanel");
+      return p;
+    }
+  }
+  
+  public enum PanelGrouping
+  {
+    Auto,
+    Tab,
+    Box
+  }
 }

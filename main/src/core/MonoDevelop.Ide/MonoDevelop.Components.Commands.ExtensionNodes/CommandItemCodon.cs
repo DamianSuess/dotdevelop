@@ -30,24 +30,24 @@ using Mono.Addins;
 
 namespace MonoDevelop.Components.Commands.ExtensionNodes
 {
-	[ExtensionNode (Description="A command menu or toolbar item. The id of the element must match the id of a registered command.")]
-	internal class CommandItemCodon : InstanceExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A command menu or toolbar item. The id of the element must match the id of a registered command.")]
+  internal class CommandItemCodon : InstanceExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("_label", "Label", Localizable=true)]
-		string label;
-		
-		[NodeAttribute ("disabledVisible", "Visible when disabled")]
-		bool disabledVisible = true;
+    [NodeAttribute ("_label", "Label", Localizable=true)]
+    string label;
+    
+    [NodeAttribute ("disabledVisible", "Visible when disabled")]
+    bool disabledVisible = true;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public override object CreateInstance ()
-		{
-			object id = CommandCodon.ParseCommandId (this);
-			return new CommandEntry (id, label, disabledVisible);
-		}
-	}
+    public override object CreateInstance ()
+    {
+      object id = CommandCodon.ParseCommandId (this);
+      return new CommandEntry (id, label, disabledVisible);
+    }
+  }
 }

@@ -32,31 +32,31 @@ using MonoDevelop.Projects.Policies;
 
 namespace MonoDevelop.Ide.RoslynServices.Options
 {
-	static class OptionsExtensions
-	{
-		public static IEnumerable<string> GetPropertyNames (this OptionKey optionKey)
-		{
-			// Prevent NRE being thrown on iteration.
-			if (optionKey.Option.StorageLocations.IsDefaultOrEmpty)
-				yield break;
+  static class OptionsExtensions
+  {
+    public static IEnumerable<string> GetPropertyNames (this OptionKey optionKey)
+    {
+      // Prevent NRE being thrown on iteration.
+      if (optionKey.Option.StorageLocations.IsDefaultOrEmpty)
+        yield break;
 
-			foreach (var storageLocation in optionKey.Option.StorageLocations) {
-				if (storageLocation is RoamingProfileStorageLocation roamingLocation)
-					yield return roamingLocation.GetKeyNameForLanguage (optionKey.Language);
-				if (storageLocation is LocalUserProfileStorageLocation userLocation)
-					yield return userLocation.KeyName;
-			}
-		}
+      foreach (var storageLocation in optionKey.Option.StorageLocations) {
+        if (storageLocation is RoamingProfileStorageLocation roamingLocation)
+          yield return roamingLocation.GetKeyNameForLanguage (optionKey.Language);
+        if (storageLocation is LocalUserProfileStorageLocation userLocation)
+          yield return userLocation.KeyName;
+      }
+    }
 
-		public static string GetPropertyName (this OptionKey optionKey) => GetPropertyNames (optionKey).FirstOrDefault ();
+    public static string GetPropertyName (this OptionKey optionKey) => GetPropertyNames (optionKey).FirstOrDefault ();
 
-		public static TextStylePolicy GetTextStylePolicy (this OptionKey optionKey)
-		{
-			var mimeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChainForRoslynLanguage (optionKey.Language);
-			if (mimeChain == null) {
-				throw new Exception ($"Unknown Roslyn language {optionKey.Language}");
-			}
-			return PolicyService.GetDefaultPolicy<TextStylePolicy> (mimeChain);
-		}
-	}
+    public static TextStylePolicy GetTextStylePolicy (this OptionKey optionKey)
+    {
+      var mimeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChainForRoslynLanguage (optionKey.Language);
+      if (mimeChain == null) {
+        throw new Exception ($"Unknown Roslyn language {optionKey.Language}");
+      }
+      return PolicyService.GetDefaultPolicy<TextStylePolicy> (mimeChain);
+    }
+  }
 }

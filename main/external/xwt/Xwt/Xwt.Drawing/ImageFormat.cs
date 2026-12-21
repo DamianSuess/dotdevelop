@@ -27,10 +27,10 @@ using System;
 
 namespace Xwt.Drawing
 {
-	public enum ImageFormat
-	{
-		ARGB32,
-		RGB24
-	}
+  public enum ImageFormat
+  {
+    ARGB32,
+    RGB24
+  }
 }
 

@@ -32,58 +32,58 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	
-	public static class BuildAction
-	{
-		public const string None = "None"; //Nothing
-		public const string Compile = "Compile";
-		public const string EmbeddedResource = "EmbeddedResource"; //EmbedAsResource, "Embed as resource"
-		public const string Content = "Content"; //Exclude
-		public const string ApplicationDefinition = "ApplicationDefinition";
-		public const string Page = "Page";
-		public const string InterfaceDefinition = "InterfaceDefinition";
-		public const string BundleResource = "BundleResource";
-		public const string AtlasResource = "AtlasResource";
-		public const string Resource = "Resource";
-		public const string SplashScreen = "SplashScreen";
-		public const string EntityDeploy = "EntityDeploy";
-		
-		public static string[] StandardActions {
-			get {
-				return new string[] {
-					None,
-					Compile,
-				};
-			}
-		}
-		
-		public static string[] DotNetCommonActions {
-			get {
-				return new string[] {
-					None,
-					Compile,
-					EmbeddedResource,
-				};
-			}
-		}
-		
-		public static string[] DotNetActions {
-			get {
-				return new string[] {
-					None,
-					Compile,
-					Content,
-					EmbeddedResource,
-				};
-			}
-		}
+  
+  public static class BuildAction
+  {
+    public const string None = "None"; //Nothing
+    public const string Compile = "Compile";
+    public const string EmbeddedResource = "EmbeddedResource"; //EmbedAsResource, "Embed as resource"
+    public const string Content = "Content"; //Exclude
+    public const string ApplicationDefinition = "ApplicationDefinition";
+    public const string Page = "Page";
+    public const string InterfaceDefinition = "InterfaceDefinition";
+    public const string BundleResource = "BundleResource";
+    public const string AtlasResource = "AtlasResource";
+    public const string Resource = "Resource";
+    public const string SplashScreen = "SplashScreen";
+    public const string EntityDeploy = "EntityDeploy";
+    
+    public static string[] StandardActions {
+      get {
+        return new string[] {
+          None,
+          Compile,
+        };
+      }
+    }
+    
+    public static string[] DotNetCommonActions {
+      get {
+        return new string[] {
+          None,
+          Compile,
+          EmbeddedResource,
+        };
+      }
+    }
+    
+    public static string[] DotNetActions {
+      get {
+        return new string[] {
+          None,
+          Compile,
+          Content,
+          EmbeddedResource,
+        };
+      }
+    }
 
-		internal static string[] ReserverIdeActions {
-			get {
-				return new string[] {
-					"AvailableItemName"
-				};
-			}
-		}
-	}
+    internal static string[] ReserverIdeActions {
+      get {
+        return new string[] {
+          "AvailableItemName"
+        };
+      }
+    }
+  }
 }

@@ -2,8 +2,8 @@
 // Unit tests for UseTypeEmptyTypesRule
 //
 // Authors:
-//	Jb Evain <jbevain@novell.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Jb Evain <jbevain@novell.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,75 +37,75 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class UseTypeEmptyTypesTest : MethodRuleTestFixture<UseTypeEmptyTypesRule> {
+  [TestFixture]
+  public class UseTypeEmptyTypesTest : MethodRuleTestFixture<UseTypeEmptyTypesRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no body
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no newarr 
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
-	
-		public class TestCase {
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no body
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no newarr 
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
+  
+    public class TestCase {
 
-			Type [] empty = new Type [0];
-			
-			public bool CreateEmptyTypeArray ()
-			{
-				Type [] array = new Type [0];
-				return (array == null);
-			}
+      Type [] empty = new Type [0];
+      
+      public bool CreateEmptyTypeArray ()
+      {
+        Type [] array = new Type [0];
+        return (array == null);
+      }
 
-			public bool CreateNotEmptyTypeArray ()
-			{
-				Type [] array = new Type [42];
-				return (array == null);
-			}
+      public bool CreateNotEmptyTypeArray ()
+      {
+        Type [] array = new Type [42];
+        return (array == null);
+      }
 
-			public byte [] CreateEmptyNonTypeArray ()
-			{
-				return new byte [0];
-			}
+      public byte [] CreateEmptyNonTypeArray ()
+      {
+        return new byte [0];
+      }
 
-			public bool CreateUnknownSizedTypeArray (int x)
-			{
-				Type [] array = new Type [x];
-				return (array == null);
-			}
-		}
+      public bool CreateUnknownSizedTypeArray (int x)
+      {
+        Type [] array = new Type [x];
+        return (array == null);
+      }
+    }
 
-		[Test]
-		public void CreateEmptyTypeArray ()
-		{
-			AssertRuleFailure<TestCase> ("CreateEmptyTypeArray");
-		}
+    [Test]
+    public void CreateEmptyTypeArray ()
+    {
+      AssertRuleFailure<TestCase> ("CreateEmptyTypeArray");
+    }
 
-		[Test]
-		public void CreateEmptyTypeArrayInCtor ()
-		{
-			AssertRuleFailure<TestCase> (".ctor");
-		}
+    [Test]
+    public void CreateEmptyTypeArrayInCtor ()
+    {
+      AssertRuleFailure<TestCase> (".ctor");
+    }
 
-		[Test]
-		public void CreateNotEmptyTypeArray ()
-		{
-			AssertRuleSuccess<TestCase> ("CreateNotEmptyTypeArray");
-		}
+    [Test]
+    public void CreateNotEmptyTypeArray ()
+    {
+      AssertRuleSuccess<TestCase> ("CreateNotEmptyTypeArray");
+    }
 
-		[Test]
-		public void CreateEmptyNonTypeArray ()
-		{
-			AssertRuleSuccess<TestCase> ("CreateEmptyNonTypeArray");
-		}
+    [Test]
+    public void CreateEmptyNonTypeArray ()
+    {
+      AssertRuleSuccess<TestCase> ("CreateEmptyNonTypeArray");
+    }
 
-		[Test]
-		public void CreateUnknownSizedTypeArray ()
-		{
-			// no Ldc_I4[_S|_0]
-			AssertRuleDoesNotApply<TestCase> ("CreateUnknownSizedTypeArray");
-		}
-	}
+    [Test]
+    public void CreateUnknownSizedTypeArray ()
+    {
+      // no Ldc_I4[_S|_0]
+      AssertRuleDoesNotApply<TestCase> ("CreateUnknownSizedTypeArray");
+    }
+  }
 }

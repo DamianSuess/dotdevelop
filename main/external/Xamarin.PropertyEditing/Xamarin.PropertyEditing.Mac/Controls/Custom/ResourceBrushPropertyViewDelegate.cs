@@ -4,29 +4,29 @@ using Xamarin.PropertyEditing.ViewModels;
 
 namespace Xamarin.PropertyEditing.Mac
 {
-	internal class ResourceBrushPropertyViewDelegate
-		: ResourceOutlineViewDelegate
-	{
-		public ResourceBrushPropertyViewDelegate (IHostResourceProvider hostResources)
-			: base (hostResources)
-		{
-		}
+  internal class ResourceBrushPropertyViewDelegate
+    : ResourceOutlineViewDelegate
+  {
+    public ResourceBrushPropertyViewDelegate (IHostResourceProvider hostResources)
+      : base (hostResources)
+    {
+    }
 
-		public BrushPropertyViewModel ViewModel
-		{
-			get;
-			set;
-		}
+    public BrushPropertyViewModel ViewModel
+    {
+      get;
+      set;
+    }
 
-		public override void SelectionDidChange (NSNotification notification)
-		{
-			var view = notification.Object as ResourceOutlineView;
-			var source = view.DataSource as ResourceDataSource;
+    public override void SelectionDidChange (NSNotification notification)
+    {
+      var view = notification.Object as ResourceOutlineView;
+      var source = view.DataSource as ResourceDataSource;
 
-			var facade = view.ItemAtRow (view.SelectedRow);
-			var resource = (facade as NSObjectFacade)?.Target as Resource;
+      var facade = view.ItemAtRow (view.SelectedRow);
+      var resource = (facade as NSObjectFacade)?.Target as Resource;
 
-			ViewModel.Resource = resource;
-		}
-	}
+      ViewModel.Resource = resource;
+    }
+  }
 }

@@ -28,19 +28,19 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests.Soft
 {
-	[TestFixture]
-	public class SdbEvaluationAllowTargetInvokesTests: EvaluationTests
-	{
-		public SdbEvaluationAllowTargetInvokesTests (): base ("Mono.Debugger.Soft", true)
-		{
-		}
-	}
+  [TestFixture]
+  public class SdbEvaluationAllowTargetInvokesTests: EvaluationTests
+  {
+    public SdbEvaluationAllowTargetInvokesTests (): base ("Mono.Debugger.Soft", true)
+    {
+    }
+  }
 
-	[TestFixture]
-	public class SdbEvaluationNoTargetInvokesTests: EvaluationTests
-	{
-		public SdbEvaluationNoTargetInvokesTests (): base ("Mono.Debugger.Soft", false)
-		{
-		}
-	}
+  [TestFixture]
+  public class SdbEvaluationNoTargetInvokesTests: EvaluationTests
+  {
+    public SdbEvaluationNoTargetInvokesTests (): base ("Mono.Debugger.Soft", false)
+    {
+    }
+  }
 }

@@ -30,20 +30,20 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	public interface IZoomable
-	{ 
-		bool EnableZoomIn {
-			get;
-		}
-		bool EnableZoomOut {
-			get;
-		}
-		bool EnableZoomReset {
-			get;
-		}
-		
-		void ZoomIn ();
-		void ZoomOut ();
-		void ZoomReset ();
-	}
+  public interface IZoomable
+  { 
+    bool EnableZoomIn {
+      get;
+    }
+    bool EnableZoomOut {
+      get;
+    }
+    bool EnableZoomReset {
+      get;
+    }
+    
+    void ZoomIn ();
+    void ZoomOut ();
+    void ZoomReset ();
+  }
 }

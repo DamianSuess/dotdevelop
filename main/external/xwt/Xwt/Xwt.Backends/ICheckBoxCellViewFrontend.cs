@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICheckBoxCellViewFrontend: IToggleCellViewFrontend
-	{
-		CheckBoxState State { get; }
-		bool AllowMixed { get; }
+  public interface ICheckBoxCellViewFrontend: IToggleCellViewFrontend
+  {
+    CheckBoxState State { get; }
+    bool AllowMixed { get; }
 
-		IDataField<CheckBoxState> StateField { get; }
-	}
+    IDataField<CheckBoxState> StateField { get; }
+  }
 }
 

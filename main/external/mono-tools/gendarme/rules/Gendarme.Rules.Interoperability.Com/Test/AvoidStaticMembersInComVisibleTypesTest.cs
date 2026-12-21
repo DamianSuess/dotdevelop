@@ -2,7 +2,7 @@
 // Tests.Rules.Interoperability.Com.AvoidStaticMembersInComVisibleTypesTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -38,115 +38,115 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Interoperability.Com {
 
-	[TestFixture]
-	public class AvoidStaticMembersInComVisibleTypesTest : MethodRuleTestFixture<AvoidStaticMembersInComVisibleTypesRule> {
+  [TestFixture]
+  public class AvoidStaticMembersInComVisibleTypesTest : MethodRuleTestFixture<AvoidStaticMembersInComVisibleTypesRule> {
 
-		[ComVisible (true)]
-		public class ComVisibleClass {
-			public static void Bad ()
-			{
-			}
+    [ComVisible (true)]
+    public class ComVisibleClass {
+      public static void Bad ()
+      {
+      }
 
-			[ComVisible (false)]
-			public static void GoodInvisible ()
-			{
-			}
+      [ComVisible (false)]
+      public static void GoodInvisible ()
+      {
+      }
 
-			[ComVisible (true)]
-			public static void BadExplicitly ()
-			{
-			}
+      [ComVisible (true)]
+      public static void BadExplicitly ()
+      {
+      }
 
-			private static void DoesNotApplyPrivate ()
-			{
-			}
+      private static void DoesNotApplyPrivate ()
+      {
+      }
 
-			public void DoesNotApplyInstance ()
-			{
-			}
+      public void DoesNotApplyInstance ()
+      {
+      }
 
-			[ComRegisterFunction]
-			public static void DoesNotApplyRegister ()
-			{
-			}
+      [ComRegisterFunction]
+      public static void DoesNotApplyRegister ()
+      {
+      }
 
-			[ComUnregisterFunction]
-			public static void DoesNotApplyUnregister ()
-			{
-			}
+      [ComUnregisterFunction]
+      public static void DoesNotApplyUnregister ()
+      {
+      }
 
-			public static void DoesNotApplyGeneric<T> ()
-			{
-			}
+      public static void DoesNotApplyGeneric<T> ()
+      {
+      }
 
-			public static event EventHandler DoesNotApplyEvent
-			{
-				add
-				{
-					DoesNotApplyEvent += value;
-				}
-				remove
-				{
-					DoesNotApplyEvent -= value;
-				}
-			}
+      public static event EventHandler DoesNotApplyEvent
+      {
+        add
+        {
+          DoesNotApplyEvent += value;
+        }
+        remove
+        {
+          DoesNotApplyEvent -= value;
+        }
+      }
 
-			public static int DoesNotApplyProperty { get; set; }
+      public static int DoesNotApplyProperty { get; set; }
 
-			public static ComVisibleClass operator +(ComVisibleClass o1, ComVisibleClass o2)
-			{
-				return new ComVisibleClass();
-			}
+      public static ComVisibleClass operator +(ComVisibleClass o1, ComVisibleClass o2)
+      {
+        return new ComVisibleClass();
+      }
 
-			[ComVisible (true)]
-			public delegate void DoesNotApplyDelegate ();
-		}
+      [ComVisible (true)]
+      public delegate void DoesNotApplyDelegate ();
+    }
 
-		[ComVisible (false)]
-		public class ComInvisibleClass {
-			public static void DoesNotApply ()
-			{
-			}
-		}
+    [ComVisible (false)]
+    public class ComInvisibleClass {
+      public static void DoesNotApply ()
+      {
+      }
+    }
 
-		public class NoAttributesClass {
-			public static void DoesNotApply ()
-			{
-			}
-		}
+    public class NoAttributesClass {
+      public static void DoesNotApply ()
+      {
+      }
+    }
 
-		[ComVisible (true)]
-		public interface Interface {
-			void DoesNotApply ();
-		}
+    [ComVisible (true)]
+    public interface Interface {
+      void DoesNotApply ();
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyPrivate");
-			AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyInstance");
-			AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyRegister");
-			AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyUnregister");
-			AssertRuleDoesNotApply<ComVisibleClass> ("op_Addition");
-			AssertRuleDoesNotApply<ComVisibleClass> ("add_DoesNotApplyEvent");
-			AssertRuleDoesNotApply<ComVisibleClass> ("remove_DoesNotApplyEvent");
-			AssertRuleDoesNotApply<ComVisibleClass> ("get_DoesNotApplyProperty");
-			AssertRuleDoesNotApply<ComVisibleClass> ("set_DoesNotApplyProperty");
-			AssertRuleDoesNotApply<ComVisibleClass.DoesNotApplyDelegate> ("Invoke");
-			AssertRuleDoesNotApply<ComInvisibleClass> ("DoesNotApply");
-			AssertRuleDoesNotApply<NoAttributesClass> ("DoesNotApply");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyPrivate");
+      AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyInstance");
+      AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyRegister");
+      AssertRuleDoesNotApply<ComVisibleClass> ("DoesNotApplyUnregister");
+      AssertRuleDoesNotApply<ComVisibleClass> ("op_Addition");
+      AssertRuleDoesNotApply<ComVisibleClass> ("add_DoesNotApplyEvent");
+      AssertRuleDoesNotApply<ComVisibleClass> ("remove_DoesNotApplyEvent");
+      AssertRuleDoesNotApply<ComVisibleClass> ("get_DoesNotApplyProperty");
+      AssertRuleDoesNotApply<ComVisibleClass> ("set_DoesNotApplyProperty");
+      AssertRuleDoesNotApply<ComVisibleClass.DoesNotApplyDelegate> ("Invoke");
+      AssertRuleDoesNotApply<ComInvisibleClass> ("DoesNotApply");
+      AssertRuleDoesNotApply<NoAttributesClass> ("DoesNotApply");
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<ComVisibleClass> ("GoodInvisible");
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<ComVisibleClass> ("GoodInvisible");
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<ComVisibleClass> ("Bad");
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<ComVisibleClass> ("Bad");
+    }
+  }
 }

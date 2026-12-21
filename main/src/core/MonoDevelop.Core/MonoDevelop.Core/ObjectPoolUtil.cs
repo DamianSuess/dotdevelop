@@ -30,70 +30,70 @@ using Microsoft.Extensions.ObjectPool;
 
 namespace MonoDevelop.Core
 {
-	public static class ObjectPoolUtil
-	{
-		const int maximumCollectionSize = 1024;
+  public static class ObjectPoolUtil
+  {
+    const int maximumCollectionSize = 1024;
 
-		public static ObjectPool<List<T>> CreateListPool<T> () => ObjectPool.Create (new PooledListPolicy<T> ());
+    public static ObjectPool<List<T>> CreateListPool<T> () => ObjectPool.Create (new PooledListPolicy<T> ());
 
-		public static ObjectPool<HashSet<T>> CreateHashSetPool<T> () => ObjectPool.Create (new PooledHashSetolicy<T> ());
+    public static ObjectPool<HashSet<T>> CreateHashSetPool<T> () => ObjectPool.Create (new PooledHashSetolicy<T> ());
 
-		sealed class PooledHashSetolicy<T> : PooledObjectPolicy<HashSet<T>>
-		{
-			public override HashSet<T> Create () => new HashSet<T> ();
+    sealed class PooledHashSetolicy<T> : PooledObjectPolicy<HashSet<T>>
+    {
+      public override HashSet<T> Create () => new HashSet<T> ();
 
-			public override bool Return (HashSet<T> obj)
-			{
-				if (obj.Count > maximumCollectionSize)
-					return false;
-				obj.Clear ();
-				return true;
-			}
-		}
+      public override bool Return (HashSet<T> obj)
+      {
+        if (obj.Count > maximumCollectionSize)
+          return false;
+        obj.Clear ();
+        return true;
+      }
+    }
 
-		public static ObjectPool<Dictionary<T, U>> CreateDictionaryPool<T, U> () => ObjectPool.Create (new PooledDictionaryPolicy<T, U> ());
+    public static ObjectPool<Dictionary<T, U>> CreateDictionaryPool<T, U> () => ObjectPool.Create (new PooledDictionaryPolicy<T, U> ());
 
-		sealed class PooledDictionaryPolicy<T, U> : PooledObjectPolicy<Dictionary<T, U>>
-		{
-			public override Dictionary<T, U> Create () => new Dictionary<T, U> ();
+    sealed class PooledDictionaryPolicy<T, U> : PooledObjectPolicy<Dictionary<T, U>>
+    {
+      public override Dictionary<T, U> Create () => new Dictionary<T, U> ();
 
-			public override bool Return (Dictionary<T, U> obj)
-			{
-				if (obj.Count > maximumCollectionSize)
-					return false;
-				obj.Clear ();
-				return true;
-			}
-		}
+      public override bool Return (Dictionary<T, U> obj)
+      {
+        if (obj.Count > maximumCollectionSize)
+          return false;
+        obj.Clear ();
+        return true;
+      }
+    }
 
-		public static ObjectPool<Stack<T>> CreateStackPool<T> () => ObjectPool.Create (new PooledStackPolicy<T> ());
+    public static ObjectPool<Stack<T>> CreateStackPool<T> () => ObjectPool.Create (new PooledStackPolicy<T> ());
 
-		sealed class PooledStackPolicy<T> : PooledObjectPolicy<Stack<T>>
-		{
-			public override Stack<T> Create () => new Stack<T> ();
+    sealed class PooledStackPolicy<T> : PooledObjectPolicy<Stack<T>>
+    {
+      public override Stack<T> Create () => new Stack<T> ();
 
-			public override bool Return (Stack<T> obj)
-			{
-				if (obj.Count > maximumCollectionSize)
-					return false;
-				obj.Clear ();
-				return true;
-			}
-		}
+      public override bool Return (Stack<T> obj)
+      {
+        if (obj.Count > maximumCollectionSize)
+          return false;
+        obj.Clear ();
+        return true;
+      }
+    }
 
-		public static ObjectPool<Queue<T>> CreateQueuePool<T> () => ObjectPool.Create (new PooledQueuePolicy<T> ());
+    public static ObjectPool<Queue<T>> CreateQueuePool<T> () => ObjectPool.Create (new PooledQueuePolicy<T> ());
 
-		sealed class PooledQueuePolicy<T> : PooledObjectPolicy<Queue<T>>
-		{
-			public override Queue<T> Create () => new Queue<T> ();
+    sealed class PooledQueuePolicy<T> : PooledObjectPolicy<Queue<T>>
+    {
+      public override Queue<T> Create () => new Queue<T> ();
 
-			public override bool Return (Queue<T> obj)
-			{
-				if (obj.Count > maximumCollectionSize)
-					return false;
-				obj.Clear ();
-				return true;
-			}
-		}
-	}
+      public override bool Return (Queue<T> obj)
+      {
+        if (obj.Count > maximumCollectionSize)
+          return false;
+        obj.Clear ();
+        return true;
+      }
+    }
+  }
 }

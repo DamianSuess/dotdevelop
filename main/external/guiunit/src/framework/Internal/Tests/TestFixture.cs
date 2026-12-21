@@ -27,13 +27,13 @@ using NUnit.Framework.Api;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// TestFixture is a surrogate for a user test fixture class,
-	/// containing one or more tests.
-	/// </summary>
-	public class TestFixture : TestSuite
-	{
-		#region Constructors
+  /// <summary>
+  /// TestFixture is a surrogate for a user test fixture class,
+  /// containing one or more tests.
+  /// </summary>
+  public class TestFixture : TestSuite
+  {
+    #region Constructors
 
         /// <summary>
         /// Initializes a new instance of the <see cref="TestFixture"/> class.

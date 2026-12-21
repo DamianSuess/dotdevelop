@@ -32,18 +32,18 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Packaging
 {
-	class DotNetProjectPackagingExtension : DotNetProjectExtension
-	{
-		public bool InstallBuildPackagingNuGetAfterWrite { get; set; }
+  class DotNetProjectPackagingExtension : DotNetProjectExtension
+  {
+    public bool InstallBuildPackagingNuGetAfterWrite { get; set; }
 
-		protected override void OnWriteProject (ProgressMonitor monitor, MSBuildProject msproject)
-		{
-			base.OnWriteProject (monitor, msproject);
+    protected override void OnWriteProject (ProgressMonitor monitor, MSBuildProject msproject)
+    {
+      base.OnWriteProject (monitor, msproject);
 
-			if (InstallBuildPackagingNuGetAfterWrite) {
-				InstallBuildPackagingNuGetAfterWrite = false;
-				Project.InstallBuildPackagingNuGetPackage ();
-			}
-		}
-	}
+      if (InstallBuildPackagingNuGetAfterWrite) {
+        InstallBuildPackagingNuGetAfterWrite = false;
+        Project.InstallBuildPackagingNuGetPackage ();
+      }
+    }
+  }
 }

@@ -28,12 +28,12 @@ using System.Threading.Tasks;
 
 namespace Xwt.Backends
 {
-	/// <summary>
-	/// Backends implementing IDispatcherBackend support/need component based thread synchronization
-	/// </summary>
-	public interface IDispatcherBackend
-	{
-		Task InvokeAsync (Action action);
-		Task<T> InvokeAsync<T> (Func<T> action);
-	}
+  /// <summary>
+  /// Backends implementing IDispatcherBackend support/need component based thread synchronization
+  /// </summary>
+  public interface IDispatcherBackend
+  {
+    Task InvokeAsync (Action action);
+    Task<T> InvokeAsync<T> (Func<T> action);
+  }
 }

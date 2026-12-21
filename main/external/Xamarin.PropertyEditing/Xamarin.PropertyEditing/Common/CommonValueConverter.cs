@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Xamarin.PropertyEditing.Common
 {
-	public static class CommonValueConverter
-	{
-	}
+  public static class CommonValueConverter
+  {
+  }
 }

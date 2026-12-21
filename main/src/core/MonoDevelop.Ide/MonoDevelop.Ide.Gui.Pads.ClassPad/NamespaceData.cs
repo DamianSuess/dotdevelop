@@ -43,133 +43,133 @@ using System.Threading;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public abstract class NamespaceData
-	{
-		protected INamespaceSymbol namesp;
+  public abstract class NamespaceData
+  {
+    protected INamespaceSymbol namesp;
 
-		public string Name {
-			get {
-				return namesp.Name;
-			}
-		}
+    public string Name {
+      get {
+        return namesp.Name;
+      }
+    }
 
-		public string FullName {
-			get { return namesp.GetFullName (); }
-		}
+    public string FullName {
+      get { return namesp.GetFullName (); }
+    }
 
-		public NamespaceData (INamespaceSymbol namesp)
-		{
-			this.namesp = namesp;
-		}
+    public NamespaceData (INamespaceSymbol namesp)
+    {
+      this.namesp = namesp;
+    }
 
-		public abstract void AddProjectContent (ITreeBuilder builder);
+    public abstract void AddProjectContent (ITreeBuilder builder);
 
-		public override bool Equals (object ob)
-		{
-			var other = ob as NamespaceData;
-			return (other != null && namesp == other.namesp);
-		}
+    public override bool Equals (object ob)
+    {
+      var other = ob as NamespaceData;
+      return (other != null && namesp == other.namesp);
+    }
 
-		public override int GetHashCode ()
-		{
-			return namesp.GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      return namesp.GetHashCode ();
+    }
 
-		public override string ToString ()
-		{
-			return base.ToString () + " [" + namesp.GetFullName () + "]";
-		}
-	}
+    public override string ToString ()
+    {
+      return base.ToString () + " [" + namesp.GetFullName () + "]";
+    }
+  }
 
-	public class ProjectNamespaceData : NamespaceData
-	{
-		Project project;
+  public class ProjectNamespaceData : NamespaceData
+  {
+    Project project;
 
-		public Project Project {
-			get { return project; }
-		}
+    public Project Project {
+      get { return project; }
+    }
 
-		public ProjectNamespaceData (Project project, INamespaceSymbol nspace) : base (nspace)
-		{
-			this.project = project;
-		}
+    public ProjectNamespaceData (Project project, INamespaceSymbol nspace) : base (nspace)
+    {
+      this.project = project;
+    }
 
-		public override void AddProjectContent (ITreeBuilder builder)
-		{
-			if (project != null) {
-				AddProjectContent (builder, project);
-			} else {
-				foreach (var p in IdeApp.Workspace.GetAllProjects ()) {
-					AddProjectContent (builder, p);
-				}
-			}
-		}
+    public override void AddProjectContent (ITreeBuilder builder)
+    {
+      if (project != null) {
+        AddProjectContent (builder, project);
+      } else {
+        foreach (var p in IdeApp.Workspace.GetAllProjects ()) {
+          AddProjectContent (builder, p);
+        }
+      }
+    }
 
-		void AddProjectContent (ITreeBuilder builder, Project p)
-		{
-			builder.AddChildren (namesp.GetNamespaceMembers ()
-								 .Where (ns => !builder.HasChild (ns.Name, typeof (NamespaceData)))
-								 .Select (ns => new ProjectNamespaceData (project, ns)));
-			//			bool nestedNs = builder.Options ["NestedNamespaces"];
-			bool publicOnly = builder.Options ["PublicApiOnly"];
+    void AddProjectContent (ITreeBuilder builder, Project p)
+    {
+      builder.AddChildren (namesp.GetNamespaceMembers ()
+                 .Where (ns => !builder.HasChild (ns.Name, typeof (NamespaceData)))
+                 .Select (ns => new ProjectNamespaceData (project, ns)));
+      //      bool nestedNs = builder.Options ["NestedNamespaces"];
+      bool publicOnly = builder.Options ["PublicApiOnly"];
 
-			builder.AddChildren (namesp.GetAllTypes (CancellationToken.None)
-								 .Where (type => !publicOnly || type.DeclaredAccessibility == Accessibility.Public)
-								 .Select (type => new ClassData (project, type)));
-		}
+      builder.AddChildren (namesp.GetAllTypes (CancellationToken.None)
+                 .Where (type => !publicOnly || type.DeclaredAccessibility == Accessibility.Public)
+                 .Select (type => new ClassData (project, type)));
+    }
 
 
-		public override bool Equals (object ob)
-		{
-			ProjectNamespaceData other = ob as ProjectNamespaceData;
-			return (other != null && namesp == other.namesp && project == other.project);
-		}
+    public override bool Equals (object ob)
+    {
+      ProjectNamespaceData other = ob as ProjectNamespaceData;
+      return (other != null && namesp == other.namesp && project == other.project);
+    }
 
-		public override int GetHashCode ()
-		{
-			if (project != null) return (namesp + project.Name).GetHashCode ();
-			else return namesp.GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      if (project != null) return (namesp + project.Name).GetHashCode ();
+      else return namesp.GetHashCode ();
+    }
 
-		public override string ToString ()
-		{
-			return base.ToString () + " [" + namesp + ", " + (project != null ? project.Name : "no project") + "]";
-		}
-	}
+    public override string ToString ()
+    {
+      return base.ToString () + " [" + namesp + ", " + (project != null ? project.Name : "no project") + "]";
+    }
+  }
 
-	/*
-	public class CompilationUnitNamespaceData : NamespaceData
-	{
-		IUnresolvedFile unit;
-		
-		public CompilationUnitNamespaceData (IUnresolvedFile unit, INamespace fullNamespace) : base (fullNamespace)
-		{
-			this.unit = unit;
-		}
+  /*
+  public class CompilationUnitNamespaceData : NamespaceData
+  {
+    IUnresolvedFile unit;
+    
+    public CompilationUnitNamespaceData (IUnresolvedFile unit, INamespace fullNamespace) : base (fullNamespace)
+    {
+      this.unit = unit;
+    }
 
-		public override void AddProjectContent (ITreeBuilder builder)
-		{
-			bool nestedNs = builder.Options ["NestedNamespaces"];
-			bool publicOnly = builder.Options ["PublicApiOnly"];
-			Dictionary<string, bool> namespaces = new Dictionary<string, bool> ();
-			foreach (var type in unit.TopLevelTypeDefinitions) {
-				if (publicOnly && !type.IsPublic)
-					continue;
-				if (type.Namespace == FullName) {
-					builder.AddChild (new ClassData (null, type));
-					continue;
-				}
-				if (nestedNs && type.Namespace.StartsWith (FullName)) {
-					string ns = type.Namespace.Substring (FullName.Length + 1);
-					int idx = ns.IndexOf ('.');
-					if (idx >= 0)
-						ns = ns.Substring (0, idx);
-					if (namespaces.ContainsKey (ns))
-						continue;
-					namespaces[ns] = true;
-					builder.AddChild (new CompilationUnitNamespaceData (unit, FullName + "." + ns));
-				}
-			}
-		}
-	} */
+    public override void AddProjectContent (ITreeBuilder builder)
+    {
+      bool nestedNs = builder.Options ["NestedNamespaces"];
+      bool publicOnly = builder.Options ["PublicApiOnly"];
+      Dictionary<string, bool> namespaces = new Dictionary<string, bool> ();
+      foreach (var type in unit.TopLevelTypeDefinitions) {
+        if (publicOnly && !type.IsPublic)
+          continue;
+        if (type.Namespace == FullName) {
+          builder.AddChild (new ClassData (null, type));
+          continue;
+        }
+        if (nestedNs && type.Namespace.StartsWith (FullName)) {
+          string ns = type.Namespace.Substring (FullName.Length + 1);
+          int idx = ns.IndexOf ('.');
+          if (idx >= 0)
+            ns = ns.Substring (0, idx);
+          if (namespaces.ContainsKey (ns))
+            continue;
+          namespaces[ns] = true;
+          builder.AddChild (new CompilationUnitNamespaceData (unit, FullName + "." + ns));
+        }
+      }
+    }
+  } */
 }

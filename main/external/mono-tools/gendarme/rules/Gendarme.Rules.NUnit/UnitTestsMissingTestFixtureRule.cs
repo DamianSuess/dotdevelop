@@ -2,7 +2,7 @@
 // Gendarme.Rules.NUnit.UnitTestsMissingTestFixtureRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,68 +36,68 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.NUnit {
 
-	/// <summary>
-	/// This rule checks that all types which have methods with TestAttribute, TestCaseAttribute
-	/// or TestCaseSourceAttribute are marked with the TestFixtureAttribute. NUnit &lt; 2.5 will not run
-	/// tests located in types without TestFixtureAttribute.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// class Test {
-	///	[Test]
-	///	public void TestMethod ()
-	///	{
-	///		Assert.AreEqual (0, 0);
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [TestFixture]
-	/// class Test {
-	///	[Test]
-	///	public void TestMethod ()
-	///	{
-	///		Assert.AreEqual (0, 0);
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks that all types which have methods with TestAttribute, TestCaseAttribute
+  /// or TestCaseSourceAttribute are marked with the TestFixtureAttribute. NUnit &lt; 2.5 will not run
+  /// tests located in types without TestFixtureAttribute.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// class Test {
+  ///  [Test]
+  ///  public void TestMethod ()
+  ///  {
+  ///    Assert.AreEqual (0, 0);
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [TestFixture]
+  /// class Test {
+  ///  [Test]
+  ///  public void TestMethod ()
+  ///  {
+  ///    Assert.AreEqual (0, 0);
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("Type contains methods with Test, TestCase or TestCaseSource attributes, but the type itself is not marked with the TestFixture attribute")]
-	[Solution ("Add a TestFixture attribute to the type")]
-	public class UnitTestsMissingTestFixtureRule : NUnitRule, ITypeRule {
+  [Problem ("Type contains methods with Test, TestCase or TestCaseSource attributes, but the type itself is not marked with the TestFixture attribute")]
+  [Solution ("Add a TestFixture attribute to the type")]
+  public class UnitTestsMissingTestFixtureRule : NUnitRule, ITypeRule {
 
-		private Version Version25 = new Version (2, 5);
+    private Version Version25 = new Version (2, 5);
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (!type.IsClass || type.IsAbstract || !type.HasMethods)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (!type.IsClass || type.IsAbstract || !type.HasMethods)
+        return RuleResult.DoesNotApply;
 
-			// check if TestFixture is applied to any type in the hierarchy
-			TypeDefinition testingType = type;
-			while (testingType != null) {
-				if (testingType.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"))
-					return RuleResult.Success;
-				if (testingType.BaseType != null)
-					testingType = testingType.BaseType.Resolve ();
-				else
-					break;
-			}
+      // check if TestFixture is applied to any type in the hierarchy
+      TypeDefinition testingType = type;
+      while (testingType != null) {
+        if (testingType.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"))
+          return RuleResult.Success;
+        if (testingType.BaseType != null)
+          testingType = testingType.BaseType.Resolve ();
+        else
+          break;
+      }
 
-			foreach (MethodDefinition method in type.Methods) {
-				if (method.IsTest ()) {
-					Severity severity = (NUnitVersion == null || NUnitVersion < Version25) ? Severity.High : Severity.Low;
-					Runner.Report (method, severity, Confidence.High);
-					return RuleResult.Failure;
-				}
-			}
+      foreach (MethodDefinition method in type.Methods) {
+        if (method.IsTest ()) {
+          Severity severity = (NUnitVersion == null || NUnitVersion < Version25) ? Severity.High : Severity.Low;
+          Runner.Report (method, severity, Confidence.High);
+          return RuleResult.Failure;
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

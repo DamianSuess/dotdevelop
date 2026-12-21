@@ -42,150 +42,150 @@ using TreeModel = Gtk.ITreeModel;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	internal class SolutionItemConfigurationsPanel : ItemOptionsPanel
-	{
-		CombineEntryConfigurationsPanelWidget widget;
+  internal class SolutionItemConfigurationsPanel : ItemOptionsPanel
+  {
+    CombineEntryConfigurationsPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			MultiConfigItemOptionsDialog dlg = (MultiConfigItemOptionsDialog) ParentDialog;
-			return (widget = new CombineEntryConfigurationsPanelWidget (dlg));
-		}
+    public override Control CreatePanelWidget ()
+    {
+      MultiConfigItemOptionsDialog dlg = (MultiConfigItemOptionsDialog) ParentDialog;
+      return (widget = new CombineEntryConfigurationsPanelWidget (dlg));
+    }
 
-		public override void ApplyChanges()
-		{
-	        widget.Store ();
-       	}
-	}
+    public override void ApplyChanges()
+    {
+          widget.Store ();
+         }
+  }
 
-	partial class CombineEntryConfigurationsPanelWidget : Gtk.Bin
-	{
-		TreeStore store;
-		ConfigurationData configData;
+  partial class CombineEntryConfigurationsPanelWidget : Gtk.Bin
+  {
+    TreeStore store;
+    ConfigurationData configData;
 
-		public CombineEntryConfigurationsPanelWidget (MultiConfigItemOptionsDialog dlg)
-		{
-			Build ();
+    public CombineEntryConfigurationsPanelWidget (MultiConfigItemOptionsDialog dlg)
+    {
+      Build ();
 
-			configData = dlg.ConfigurationData;
+      configData = dlg.ConfigurationData;
 
-			store = new TreeStore (typeof(object), typeof(string));
-			configsList.Model = store;
-			configsList.SearchColumn = -1; // disable the interactive search
-			configsList.HeadersVisible = true;
-			store.SetSortColumnId (1, SortType.Ascending);
+      store = new TreeStore (typeof(object), typeof(string));
+      configsList.Model = store;
+      configsList.SearchColumn = -1; // disable the interactive search
+      configsList.HeadersVisible = true;
+      store.SetSortColumnId (1, SortType.Ascending);
 
-			TreeViewColumn col = new TreeViewColumn ();
-			CellRendererText sr = new CellRendererText ();
-			col.PackStart (sr, true);
-			col.AddAttribute (sr, "text", 1);
-			col.Title = GettextCatalog.GetString ("Configuration");
-			col.SortColumnId = 1;
-			configsList.AppendColumn (col);
+      TreeViewColumn col = new TreeViewColumn ();
+      CellRendererText sr = new CellRendererText ();
+      col.PackStart (sr, true);
+      col.AddAttribute (sr, "text", 1);
+      col.Title = GettextCatalog.GetString ("Configuration");
+      col.SortColumnId = 1;
+      configsList.AppendColumn (col);
 
-			foreach (ItemConfiguration cc in configData.Configurations)
-				store.AppendValues (cc, cc.Id);
+      foreach (ItemConfiguration cc in configData.Configurations)
+        store.AppendValues (cc, cc.Id);
 
-			addButton.Clicked += new EventHandler (OnAddConfiguration);
-			removeButton.Clicked += new EventHandler (OnRemoveConfiguration);
-			renameButton.Clicked += new EventHandler (OnRenameConfiguration);
-			copyButton.Clicked += new EventHandler (OnCopyConfiguration);
-		}
+      addButton.Clicked += new EventHandler (OnAddConfiguration);
+      removeButton.Clicked += new EventHandler (OnRemoveConfiguration);
+      renameButton.Clicked += new EventHandler (OnRenameConfiguration);
+      copyButton.Clicked += new EventHandler (OnCopyConfiguration);
+    }
 
-		void OnAddConfiguration (object sender, EventArgs args)
-		{
-			AddConfiguration (null);
-		}
+    void OnAddConfiguration (object sender, EventArgs args)
+    {
+      AddConfiguration (null);
+    }
 
-		void OnCopyConfiguration (object sender, EventArgs args)
-		{
-			Gtk.ITreeModel foo;
-			Gtk.TreeIter iter;
-			if (!configsList.Selection.GetSelected (out foo, out iter))
-				return;
+    void OnCopyConfiguration (object sender, EventArgs args)
+    {
+      Gtk.ITreeModel foo;
+      Gtk.TreeIter iter;
+      if (!configsList.Selection.GetSelected (out foo, out iter))
+        return;
 
-			ItemConfiguration cc = (ItemConfiguration) store.GetValue (iter, 0);
-			AddConfiguration (cc.Id);
-		}
+      ItemConfiguration cc = (ItemConfiguration) store.GetValue (iter, 0);
+      AddConfiguration (cc.Id);
+    }
 
-		void AddConfiguration (string copyFrom)
-		{
-			Xwt.Toolkit.NativeEngine.Invoke (delegate {
-				bool done = false;
+    void AddConfiguration (string copyFrom)
+    {
+      Xwt.Toolkit.NativeEngine.Invoke (delegate {
+        bool done = false;
 
-				do {
-					using (var dlg = new NewConfigurationDialog (configData.Entry, configData.Configurations)) {
-						if (dlg.Run (Xwt.MessageDialog.RootWindow) == Xwt.Command.Ok) {
-							var cc = configData.AddConfiguration (dlg.ConfigName, copyFrom, dlg.CreateChildren);
-							store.AppendValues (cc, cc.Id);
-							done = true;
-						} else {
-							done = true;
-						}
-					}
-				} while (!done);
-			});
-		}
+        do {
+          using (var dlg = new NewConfigurationDialog (configData.Entry, configData.Configurations)) {
+            if (dlg.Run (Xwt.MessageDialog.RootWindow) == Xwt.Command.Ok) {
+              var cc = configData.AddConfiguration (dlg.ConfigName, copyFrom, dlg.CreateChildren);
+              store.AppendValues (cc, cc.Id);
+              done = true;
+            } else {
+              done = true;
+            }
+          }
+        } while (!done);
+      });
+    }
 
-		void OnRemoveConfiguration (object sender, EventArgs args)
-		{
-			Gtk.ITreeModel foo;
-			Gtk.TreeIter iter;
-			if (!configsList.Selection.GetSelected (out foo, out iter))
-				return;
+    void OnRemoveConfiguration (object sender, EventArgs args)
+    {
+      Gtk.ITreeModel foo;
+      Gtk.TreeIter iter;
+      if (!configsList.Selection.GetSelected (out foo, out iter))
+        return;
 
-			if (configData.Configurations.Count == 1) {
-				MessageService.ShowWarning (GettextCatalog.GetString ("There must be at least one configuration."));
-				return;
-			}
+      if (configData.Configurations.Count == 1) {
+        MessageService.ShowWarning (GettextCatalog.GetString ("There must be at least one configuration."));
+        return;
+      }
 
-			var cc = (ItemConfiguration) store.GetValue (iter, 0);
-			var dlg = new DeleteConfigDialog ();
+      var cc = (ItemConfiguration) store.GetValue (iter, 0);
+      var dlg = new DeleteConfigDialog ();
 
-			try {
-				if (MessageService.RunCustomDialog (dlg, Toplevel as Gtk.Window)== (int) Gtk.ResponseType.Yes) {
-					configData.RemoveConfiguration (cc.Id, dlg.DeleteChildren);
-					store.Remove (ref iter);
-				}
-			} finally {
-				dlg.Destroy ();
-				dlg.Dispose ();
-			}
-		}
+      try {
+        if (MessageService.RunCustomDialog (dlg, Toplevel as Gtk.Window)== (int) Gtk.ResponseType.Yes) {
+          configData.RemoveConfiguration (cc.Id, dlg.DeleteChildren);
+          store.Remove (ref iter);
+        }
+      } finally {
+        dlg.Destroy ();
+        dlg.Dispose ();
+      }
+    }
 
-		void OnRenameConfiguration (object sender, EventArgs args)
-		{
-			Gtk.ITreeModel foo;
-			Gtk.TreeIter iter;
-			if (!configsList.Selection.GetSelected (out foo, out iter))
-				return;
+    void OnRenameConfiguration (object sender, EventArgs args)
+    {
+      Gtk.ITreeModel foo;
+      Gtk.TreeIter iter;
+      if (!configsList.Selection.GetSelected (out foo, out iter))
+        return;
 
-			ItemConfiguration cc = (ItemConfiguration) store.GetValue (iter, 0);
-			RenameConfigDialog dlg = new RenameConfigDialog (configData.Configurations);
-			dlg.ConfigName = cc.Id;
+      ItemConfiguration cc = (ItemConfiguration) store.GetValue (iter, 0);
+      RenameConfigDialog dlg = new RenameConfigDialog (configData.Configurations);
+      dlg.ConfigName = cc.Id;
 
-			try {
-				bool done = false;
-				do {
-					if (MessageService.RunCustomDialog (dlg, Toplevel as Gtk.Window) == (int) Gtk.ResponseType.Ok) {
-						var newConf = configData.RenameConfiguration (cc.Id, dlg.ConfigName, dlg.RenameChildren);
-						store.SetValue (iter, 0, newConf);
-						store.SetValue (iter, 1, newConf.Id);
-						done = true;
-					} else
-						done = true;
-				} while (!done);
-			} finally {
-				dlg.Destroy ();
-				dlg.Dispose ();
-			}
-		}
+      try {
+        bool done = false;
+        do {
+          if (MessageService.RunCustomDialog (dlg, Toplevel as Gtk.Window) == (int) Gtk.ResponseType.Ok) {
+            var newConf = configData.RenameConfiguration (cc.Id, dlg.ConfigName, dlg.RenameChildren);
+            store.SetValue (iter, 0, newConf);
+            store.SetValue (iter, 1, newConf.Id);
+            done = true;
+          } else
+            done = true;
+        } while (!done);
+      } finally {
+        dlg.Destroy ();
+        dlg.Dispose ();
+      }
+    }
 
-		public bool Store()
-		{
-			// Data stored at dialog level
-			return true;
-		}
-	}
+    public bool Store()
+    {
+      // Data stored at dialog level
+      return true;
+    }
+  }
 }
 

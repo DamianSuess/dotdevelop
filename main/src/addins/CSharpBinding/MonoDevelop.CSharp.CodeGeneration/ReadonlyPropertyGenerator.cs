@@ -35,37 +35,37 @@ using System.Linq;
 
 namespace MonoDevelop.CodeGeneration
 {
-	class ReadonlyPropertyGenerator : ICodeGenerator
-	{
-		public string Icon {
-			get {
-				return "md-property";
-			}
-		}
-		
-		public string Text {
-			get {
-				return GettextCatalog.GetString ("Read-only properties");
-			}
-		}
-		
-		public string GenerateDescription {
-			get {
-				return GettextCatalog.GetString ("Select members which should be exposed.");
-			}
-		}
-		
-		public bool IsValid (CodeGenerationOptions options)
-		{
-			return new PropertyGenerator.CreateProperty (options).IsValid ();
-		}
-		
-		public IGenerateAction InitalizeSelection (CodeGenerationOptions options, Gtk.TreeView treeView)
-		{
-			var createProperty = new PropertyGenerator.CreateProperty (options);
-			createProperty.ReadOnly = true;
-			createProperty.Initialize (treeView);
-			return createProperty;
-		}
-	}
+  class ReadonlyPropertyGenerator : ICodeGenerator
+  {
+    public string Icon {
+      get {
+        return "md-property";
+      }
+    }
+    
+    public string Text {
+      get {
+        return GettextCatalog.GetString ("Read-only properties");
+      }
+    }
+    
+    public string GenerateDescription {
+      get {
+        return GettextCatalog.GetString ("Select members which should be exposed.");
+      }
+    }
+    
+    public bool IsValid (CodeGenerationOptions options)
+    {
+      return new PropertyGenerator.CreateProperty (options).IsValid ();
+    }
+    
+    public IGenerateAction InitalizeSelection (CodeGenerationOptions options, Gtk.TreeView treeView)
+    {
+      var createProperty = new PropertyGenerator.CreateProperty (options);
+      createProperty.ReadOnly = true;
+      createProperty.Initialize (treeView);
+      return createProperty;
+    }
+  }
 }

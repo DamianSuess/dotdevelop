@@ -38,142 +38,142 @@ using System.Threading;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	partial class EditBranchDialog : Gtk.Dialog
-	{
-		const int GitRefnameMax = 1024;
+  partial class EditBranchDialog : Gtk.Dialog
+  {
+    const int GitRefnameMax = 1024;
 
-		readonly ListStore comboStore;
-		readonly string currentTracking;
-		readonly string oldName;
-		readonly GitRepository repo;
+    readonly ListStore comboStore;
+    readonly string currentTracking;
+    readonly string oldName;
+    readonly GitRepository repo;
 
-		public EditBranchDialog (GitRepository repo) : this(repo, string.Empty, string.Empty)
-		{
-		}
+    public EditBranchDialog (GitRepository repo) : this(repo, string.Empty, string.Empty)
+    {
+    }
 
-		public EditBranchDialog (GitRepository repo, string name, string tracking)
-		{
-			this.Build ();
-			this.repo = repo;
-			oldName = name;
-			currentTracking = tracking;
+    public EditBranchDialog (GitRepository repo, string name, string tracking)
+    {
+      this.Build ();
+      this.repo = repo;
+      oldName = name;
+      currentTracking = tracking;
 
-			this.UseNativeContextMenus ();
+      this.UseNativeContextMenus ();
 
-			comboStore = new ListStore (typeof(string), typeof(Xwt.Drawing.Image), typeof (string), typeof(string));
-			comboSources.Model = comboStore;
-			var crp = new CellRendererImage ();
-			comboSources.PackStart (crp, false);
-			comboSources.AddAttribute (crp, "image", 1);
-			var crt = new CellRendererText ();
-			comboSources.PackStart (crt, true);
-			comboSources.AddAttribute (crt, "text", 2);
+      comboStore = new ListStore (typeof(string), typeof(Xwt.Drawing.Image), typeof (string), typeof(string));
+      comboSources.Model = comboStore;
+      var crp = new CellRendererImage ();
+      comboSources.PackStart (crp, false);
+      comboSources.AddAttribute (crp, "image", 1);
+      var crt = new CellRendererText ();
+      comboSources.PackStart (crt, true);
+      comboSources.AddAttribute (crt, "text", 2);
 
-			SemanticModelAttribute modelAttr = new SemanticModelAttribute ("comboStore__Branch", "comboStore__Icon", "comboStore__Name", "comboStore__Tracking");
-			TypeDescriptor.AddAttributes (comboStore, modelAttr);
+      SemanticModelAttribute modelAttr = new SemanticModelAttribute ("comboStore__Branch", "comboStore__Icon", "comboStore__Name", "comboStore__Tracking");
+      TypeDescriptor.AddAttributes (comboStore, modelAttr);
 
-			var token = destroyTokenSource.Token;
+      var token = destroyTokenSource.Token;
 
-			repo.GetLocalBranchNamesAsync (token).ContinueWith (t => {
-				if (token.IsCancellationRequested)
-					return;
-				foreach (var b in t.Result)
-					AddValues (b, ImageService.GetIcon ("vc-branch", IconSize.Menu), "refs/heads/");
-			}, token, TaskContinuationOptions.NotOnCanceled | TaskContinuationOptions.NotOnFaulted, Runtime.MainTaskScheduler).Ignore ();
+      repo.GetLocalBranchNamesAsync (token).ContinueWith (t => {
+        if (token.IsCancellationRequested)
+          return;
+        foreach (var b in t.Result)
+          AddValues (b, ImageService.GetIcon ("vc-branch", IconSize.Menu), "refs/heads/");
+      }, token, TaskContinuationOptions.NotOnCanceled | TaskContinuationOptions.NotOnFaulted, Runtime.MainTaskScheduler).Ignore ();
 
-			repo.GetRemoteBranchFullNamesAsync (token).ContinueWith (t => {
-				if (token.IsCancellationRequested)
-					return;
-				foreach (var r in t.Result) {
-					AddValues (r, ImageService.GetIcon ("vc-repository", IconSize.Menu), "refs/remotes/");
-				}
-			}, token, TaskContinuationOptions.NotOnCanceled | TaskContinuationOptions.NotOnFaulted, Runtime.MainTaskScheduler).Ignore ();
+      repo.GetRemoteBranchFullNamesAsync (token).ContinueWith (t => {
+        if (token.IsCancellationRequested)
+          return;
+        foreach (var r in t.Result) {
+          AddValues (r, ImageService.GetIcon ("vc-repository", IconSize.Menu), "refs/remotes/");
+        }
+      }, token, TaskContinuationOptions.NotOnCanceled | TaskContinuationOptions.NotOnFaulted, Runtime.MainTaskScheduler).Ignore ();
 
-			entryName.Text = name;
-			checkTrack.Active = !string.IsNullOrEmpty (tracking);
+      entryName.Text = name;
+      checkTrack.Active = !string.IsNullOrEmpty (tracking);
 
-			UpdateStatus ();
+      UpdateStatus ();
 
-			WidthRequest = 400;
-		}
+      WidthRequest = 400;
+    }
 
-		void AddValues (string name, Xwt.Drawing.Image icon, string prefix)
-		{
-			TreeIter it = comboStore.AppendValues (name, icon, name, prefix);
-			if (name == currentTracking)
-				comboSources.SetActiveIter (it);
-		}
+    void AddValues (string name, Xwt.Drawing.Image icon, string prefix)
+    {
+      TreeIter it = comboStore.AppendValues (name, icon, name, prefix);
+      if (name == currentTracking)
+        comboSources.SetActiveIter (it);
+    }
 
-		public string TrackSource {
-			get {
-				if (checkTrack.Active) {
-					TreeIter it;
-					if (comboSources.GetActiveIter (out it))
-						return (string)comboStore.GetValue (it, 0);
-				}
-				return null;
-			}
-		}
+    public string TrackSource {
+      get {
+        if (checkTrack.Active) {
+          TreeIter it;
+          if (comboSources.GetActiveIter (out it))
+            return (string)comboStore.GetValue (it, 0);
+        }
+        return null;
+      }
+    }
 
-		public string TrackRef {
-			get {
-				if (checkTrack.Active) {
-					TreeIter it;
-					if (comboSources.GetActiveIter (out it))
-						return (string)comboStore.GetValue (it, 3) + (string)comboStore.GetValue (it, 0);
-				}
-				return null;
-			}
-		}
+    public string TrackRef {
+      get {
+        if (checkTrack.Active) {
+          TreeIter it;
+          if (comboSources.GetActiveIter (out it))
+            return (string)comboStore.GetValue (it, 3) + (string)comboStore.GetValue (it, 0);
+        }
+        return null;
+      }
+    }
 
-		public string BranchName {
-			get { return entryName.Text; }
-		}
+    public string BranchName {
+      get { return entryName.Text; }
+    }
 
-		async void UpdateStatus ()
-		{
-			comboSources.Sensitive = checkTrack.Active;
-			buttonOk.Sensitive = entryName.Text.Length > 0;
+    async void UpdateStatus ()
+    {
+      comboSources.Sensitive = checkTrack.Active;
+      buttonOk.Sensitive = entryName.Text.Length > 0;
 
-			var token = destroyTokenSource.Token;
-			bool branchExists = oldName != entryName.Text && (await repo.GetLocalBranchNamesAsync (token)).Any (b => b == entryName.Text);
-			if (token.IsCancellationRequested)
-				return;
+      var token = destroyTokenSource.Token;
+      bool branchExists = oldName != entryName.Text && (await repo.GetLocalBranchNamesAsync (token)).Any (b => b == entryName.Text);
+      if (token.IsCancellationRequested)
+        return;
 
-			if (branchExists) {
-				labelError.Markup = "<span color='" + Ide.Gui.Styles.ErrorForegroundColor.ToHexString (false) + "'>" + GettextCatalog.GetString ("A branch with this name already exists") + "</span>";
-				labelError.Show ();
-				buttonOk.Sensitive = false;
-			} else if (!Reference.IsValidName ("refs/" + entryName.Text)) {
-				labelError.Markup = "<span color='" + Ide.Gui.Styles.ErrorForegroundColor.ToHexString (false) + "'>" + GettextCatalog.GetString (@"A branch name can not:
+      if (branchExists) {
+        labelError.Markup = "<span color='" + Ide.Gui.Styles.ErrorForegroundColor.ToHexString (false) + "'>" + GettextCatalog.GetString ("A branch with this name already exists") + "</span>";
+        labelError.Show ();
+        buttonOk.Sensitive = false;
+      } else if (!Reference.IsValidName ("refs/" + entryName.Text)) {
+        labelError.Markup = "<span color='" + Ide.Gui.Styles.ErrorForegroundColor.ToHexString (false) + "'>" + GettextCatalog.GetString (@"A branch name can not:
 Start with '.' or end with '/' or '.lock'
 Contain a ' ', '..', '~', '^', ':', '\', '?', '['") + "</span>";
-				labelError.Show ();
-				buttonOk.Sensitive = false;
-			} else if (entryName.Text.Length > GitRefnameMax) {
-				labelError.Markup = "<span color='" + Ide.Gui.Styles.ErrorForegroundColor.ToHexString (false) + "'>" + GettextCatalog.GetString ("Branch name too long") + "</span>";
-				labelError.Show ();
-				buttonOk.Sensitive = false;
-			} else
-				labelError.Hide ();
-		}
+        labelError.Show ();
+        buttonOk.Sensitive = false;
+      } else if (entryName.Text.Length > GitRefnameMax) {
+        labelError.Markup = "<span color='" + Ide.Gui.Styles.ErrorForegroundColor.ToHexString (false) + "'>" + GettextCatalog.GetString ("Branch name too long") + "</span>";
+        labelError.Show ();
+        buttonOk.Sensitive = false;
+      } else
+        labelError.Hide ();
+    }
 
-		protected virtual void OnCheckTrackToggled (object sender, System.EventArgs e)
-		{
-			UpdateStatus ();
-		}
+    protected virtual void OnCheckTrackToggled (object sender, System.EventArgs e)
+    {
+      UpdateStatus ();
+    }
 
-		protected virtual void OnEntryNameChanged (object sender, System.EventArgs e)
-		{
-			UpdateStatus ();
-		}
+    protected virtual void OnEntryNameChanged (object sender, System.EventArgs e)
+    {
+      UpdateStatus ();
+    }
 
-		CancellationTokenSource destroyTokenSource = new CancellationTokenSource ();
+    CancellationTokenSource destroyTokenSource = new CancellationTokenSource ();
 
-		protected override void OnDestroyed ()
-		{
-			destroyTokenSource.Cancel ();
-			base.OnDestroyed ();
-		}
-	}
+    protected override void OnDestroyed ()
+    {
+      destroyTokenSource.Cancel ();
+      base.OnDestroyed ();
+    }
+  }
 }

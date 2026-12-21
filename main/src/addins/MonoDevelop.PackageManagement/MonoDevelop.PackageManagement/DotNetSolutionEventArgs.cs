@@ -28,14 +28,14 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class DotNetSolutionEventArgs : EventArgs
-	{
-		public DotNetSolutionEventArgs (ISolution solution)
-		{
-			Solution = solution;
-		}
+  internal class DotNetSolutionEventArgs : EventArgs
+  {
+    public DotNetSolutionEventArgs (ISolution solution)
+    {
+      Solution = solution;
+    }
 
-		public ISolution Solution { get; private set; }
-	}
+    public ISolution Solution { get; private set; }
+  }
 }
 

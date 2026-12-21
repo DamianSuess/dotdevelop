@@ -31,17 +31,17 @@ using System.Threading;
 
 namespace MonoDevelop.Core.Execution
 {
-	class DefaultExecutionHandler: IExecutionHandler
-	{
-		public bool CanExecute (ExecutionCommand command)
-		{
-			return Runtime.ProcessService.GetDefaultExecutionHandler (command) != null;
-		}
-		
-		public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
-		{
-			IExecutionHandler handler = Runtime.ProcessService.GetDefaultExecutionHandler (command);
-			return handler.Execute (command, console);
-		}
-	}
+  class DefaultExecutionHandler: IExecutionHandler
+  {
+    public bool CanExecute (ExecutionCommand command)
+    {
+      return Runtime.ProcessService.GetDefaultExecutionHandler (command) != null;
+    }
+    
+    public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
+    {
+      IExecutionHandler handler = Runtime.ProcessService.GetDefaultExecutionHandler (command);
+      return handler.Execute (command, console);
+    }
+  }
 }

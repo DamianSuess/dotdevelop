@@ -30,9 +30,9 @@ using MonoDevelop.UnitTesting;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	interface IVsTestTestRunner
-	{
-		bool CanRunTests (IExecutionHandler executionContext);
-		Task<UnitTestResult> RunTest (TestContext testContext, IVsTestTestProvider testProvider);
-	}
+  interface IVsTestTestRunner
+  {
+    bool CanRunTests (IExecutionHandler executionContext);
+    Task<UnitTestResult> RunTest (TestContext testContext, IVsTestTestProvider testProvider);
+  }
 }

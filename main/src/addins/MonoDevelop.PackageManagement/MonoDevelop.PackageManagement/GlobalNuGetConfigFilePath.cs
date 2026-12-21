@@ -31,17 +31,17 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class GlobalNuGetConfigFilePath
-	{
-		public static FilePath GetFileName ()
-		{
-			string userSettingsDirectory = NuGetEnvironment.GetFolderPath (NuGetFolderPath.UserSettingsDirectory);
+  static class GlobalNuGetConfigFilePath
+  {
+    public static FilePath GetFileName ()
+    {
+      string userSettingsDirectory = NuGetEnvironment.GetFolderPath (NuGetFolderPath.UserSettingsDirectory);
 
-			if (userSettingsDirectory != null) {
-				return Path.Combine (userSettingsDirectory, Settings.DefaultSettingsFileName);
-			}
+      if (userSettingsDirectory != null) {
+        return Path.Combine (userSettingsDirectory, Settings.DefaultSettingsFileName);
+      }
 
-			return FilePath.Null;
-		}
-	}
+      return FilePath.Null;
+    }
+  }
 }

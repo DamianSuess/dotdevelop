@@ -28,11 +28,11 @@ using System.Xml.Serialization;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	public class CollectionMapping
-	{
-		[XmlAttribute]
-		public string TypeName { get; set; }
-		[XmlAttribute]
-		public string Category { get; set; }
-	}
+  public class CollectionMapping
+  {
+    [XmlAttribute]
+    public string TypeName { get; set; }
+    [XmlAttribute]
+    public string Category { get; set; }
+  }
 }

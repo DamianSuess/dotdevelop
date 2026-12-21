@@ -31,31 +31,31 @@ using MonoDevelop.Core;
 using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.ChangeLogAddIn
-{		
-	public class ProjectOptionPanel : PolicyOptionsPanel<ChangeLogPolicy>
-	{
-		ProjectOptionPanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new ProjectOptionPanelWidget (this);
-		}
-		
-		protected override string PolicyTitleWithMnemonic {
-			get {
-				return GettextCatalog.GetString ("ChangeLog _Policy");
-			}
-		}
-		
-		protected override ChangeLogPolicy GetPolicy ()
-		{
-			return widget.GetPolicy ();
-		}
-		
-		protected override void LoadFrom (ChangeLogPolicy policy)
-		{
-			widget.LoadFrom (policy);
-		}
-	}
+{    
+  public class ProjectOptionPanel : PolicyOptionsPanel<ChangeLogPolicy>
+  {
+    ProjectOptionPanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new ProjectOptionPanelWidget (this);
+    }
+    
+    protected override string PolicyTitleWithMnemonic {
+      get {
+        return GettextCatalog.GetString ("ChangeLog _Policy");
+      }
+    }
+    
+    protected override ChangeLogPolicy GetPolicy ()
+    {
+      return widget.GetPolicy ();
+    }
+    
+    protected override void LoadFrom (ChangeLogPolicy policy)
+    {
+      widget.LoadFrom (policy);
+    }
+  }
 }
-		
+    

@@ -26,101 +26,101 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.Documentation
 {
-	[TestFixture]
-	public class CSharpDocumentationTests
-	{
-		ICompilation compilation;
-		ITypeDefinition typeDefinition;
-		
-		void Init(string program)
-		{
-			var pc = new CSharpProjectContent().AddAssemblyReferences(new[] { CecilLoaderTests.Mscorlib });
-			var syntaxTree = SyntaxTree.Parse(program, "program.cs");
-			compilation = pc.AddOrUpdateFiles(syntaxTree.ToTypeSystem()).CreateCompilation();
-			typeDefinition = compilation.MainAssembly.TopLevelTypeDefinitions.FirstOrDefault();
-		}
-		
-		[Test]
-		public void TypeDocumentationLookup()
-		{
-			Init(@"using System;
+  [TestFixture]
+  public class CSharpDocumentationTests
+  {
+    ICompilation compilation;
+    ITypeDefinition typeDefinition;
+    
+    void Init(string program)
+    {
+      var pc = new CSharpProjectContent().AddAssemblyReferences(new[] { CecilLoaderTests.Mscorlib });
+      var syntaxTree = SyntaxTree.Parse(program, "program.cs");
+      compilation = pc.AddOrUpdateFiles(syntaxTree.ToTypeSystem()).CreateCompilation();
+      typeDefinition = compilation.MainAssembly.TopLevelTypeDefinitions.FirstOrDefault();
+    }
+    
+    [Test]
+    public void TypeDocumentationLookup()
+    {
+      Init(@"using System;
 /// <summary/>
 class Test { }");
-			Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void TypeDocumentationLookup2()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void TypeDocumentationLookup2()
+    {
+      Init(@"using System;
 /// <summary>
 /// Documentation
 /// </summary>
 class Test { }");
-			Assert.AreEqual("<summary>" + Environment.NewLine + "Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void TypeDocumentationLookupWithIndentation()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary>" + Environment.NewLine + "Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void TypeDocumentationLookupWithIndentation()
+    {
+      Init(@"using System;
 /// <summary>
 ///   Documentation
 /// </summary>
 class Test { }");
-			Assert.AreEqual("<summary>" + Environment.NewLine + "  Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void MultilineDocumentation()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary>" + Environment.NewLine + "  Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void MultilineDocumentation()
+    {
+      Init(@"using System;
 /** <summary>Documentation</summary> */
 class Test { }");
-			Assert.AreEqual("<summary>Documentation</summary> ", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void MultilineDocumentation2()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary>Documentation</summary> ", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void MultilineDocumentation2()
+    {
+      Init(@"using System;
 /**
 <summary>
   Documentation
 </summary>
 */
 class Test { }");
-			Assert.AreEqual("<summary>" + Environment.NewLine + "  Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void MultilineDocumentationCommonPattern()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary>" + Environment.NewLine + "  Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void MultilineDocumentationCommonPattern()
+    {
+      Init(@"using System;
 /**
  * <summary>
  *   Documentation
  * </summary>*/
 class Test { }");
-			Assert.AreEqual("<summary>" + Environment.NewLine + "  Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void MultilineDocumentationNoCommonPattern()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary>" + Environment.NewLine + "  Documentation" + Environment.NewLine + "</summary>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void MultilineDocumentationNoCommonPattern()
+    {
+      Init(@"using System;
 /**
    <summary>
  *   Documentation
  */
 class Test { }");
-			Assert.AreEqual("   <summary>" + Environment.NewLine + " *   Documentation", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void InheritedDocumentation()
-		{
-			Init(@"using System;
+      Assert.AreEqual("   <summary>" + Environment.NewLine + " *   Documentation", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void InheritedDocumentation()
+    {
+      Init(@"using System;
 class Derived : Base {
 	/// <summary>Overridden summary</summary><inheritdoc/>
 	public override void Method();
@@ -130,57 +130,57 @@ class Base {
 	public virtual void Method();
 }
 ");
-			var element = XmlDocumentationElement.Get(typeDefinition.Methods.Single(m => m.Name == "Method"));
-			Assert.AreEqual(2, element.Children.Count());
-			Assert.AreEqual("summary", element.Children[0].Name);
-			Assert.AreEqual("remarks", element.Children[1].Name);
-			Assert.AreEqual("Overridden summary", element.Children[0].TextContent);
-			Assert.AreEqual("Base remarks", element.Children[1].TextContent);
-		}
-		
-		[Test]
-		public void DocumentationAboveAttribute()
-		{
-			Init(@"using System;
+      var element = XmlDocumentationElement.Get(typeDefinition.Methods.Single(m => m.Name == "Method"));
+      Assert.AreEqual(2, element.Children.Count());
+      Assert.AreEqual("summary", element.Children[0].Name);
+      Assert.AreEqual("remarks", element.Children[1].Name);
+      Assert.AreEqual("Overridden summary", element.Children[0].TextContent);
+      Assert.AreEqual("Base remarks", element.Children[1].TextContent);
+    }
+    
+    [Test]
+    public void DocumentationAboveAttribute()
+    {
+      Init(@"using System;
 /// <summary/>
 [SomeAttribute]
 class Test { }");
-			Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void DocumentationAboveAttribute2()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void DocumentationAboveAttribute2()
+    {
+      Init(@"using System;
 /// <summary/>
 [SomeAttribute] // a comment on the attribute
 class Test { }");
-			Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void DocumentationAboveAttributeInRegion()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void DocumentationAboveAttributeInRegion()
+    {
+      Init(@"using System;
 /// <summary/>
 #region R
 [SomeAttribute]
 #endregion
 class Test { }");
-			Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
-		}
-		
-		[Test]
-		public void CDATAInDocumentation()
-		{
-			Init(@"using System;
+      Assert.AreEqual("<summary/>", typeDefinition.Documentation.ToString());
+    }
+    
+    [Test]
+    public void CDATAInDocumentation()
+    {
+      Init(@"using System;
 /// <summary>before<![CDATA[<xml/>]]>after</summary>
 class Test { }
 ");
-			var element = XmlDocumentationElement.Get(typeDefinition);
-			Assert.AreEqual(1, element.Children.Count());
-			Assert.AreEqual("summary", element.Children[0].Name);
-			Assert.AreEqual("before<xml/>after", element.Children[0].TextContent);
-		}
-	}
+      var element = XmlDocumentationElement.Get(typeDefinition);
+      Assert.AreEqual(1, element.Children.Count());
+      Assert.AreEqual("summary", element.Children[0].Name);
+      Assert.AreEqual("before<xml/>after", element.Children[0].TextContent);
+    }
+  }
 }

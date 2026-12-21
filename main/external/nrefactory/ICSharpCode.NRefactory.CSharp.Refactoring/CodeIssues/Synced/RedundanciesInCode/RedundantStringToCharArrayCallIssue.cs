@@ -32,61 +32,61 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant 'string.ToCharArray()' call",
-		Description = "Redundant 'string.ToCharArray()' call",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RedundantStringToCharArrayCall")]
-	public class RedundantStringToCharArrayCallIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant 'string.ToCharArray()' call",
+    Description = "Redundant 'string.ToCharArray()' call",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RedundantStringToCharArrayCall")]
+  public class RedundantStringToCharArrayCallIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantStringToCharArrayCallIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantStringToCharArrayCallIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			void AddProblem(AstNode replaceExpression, InvocationExpression invocationExpression)
-			{
-				var t = invocationExpression.Target as MemberReferenceExpression;
-				AddIssue(new CodeIssue (
-					t.DotToken.StartLocation,
-					t.MemberNameToken.EndLocation,
-					ctx.TranslateString("Redundant 'string.ToCharArray()' call"),
-					ctx.TranslateString("Remove redundant 'string.ToCharArray()' call"),
-					s => s.Replace(replaceExpression, t.Target.Clone())
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
+      void AddProblem(AstNode replaceExpression, InvocationExpression invocationExpression)
+      {
+        var t = invocationExpression.Target as MemberReferenceExpression;
+        AddIssue(new CodeIssue (
+          t.DotToken.StartLocation,
+          t.MemberNameToken.EndLocation,
+          ctx.TranslateString("Redundant 'string.ToCharArray()' call"),
+          ctx.TranslateString("Remove redundant 'string.ToCharArray()' call"),
+          s => s.Replace(replaceExpression, t.Target.Clone())
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
 
-				var t = invocationExpression.Target as MemberReferenceExpression;
-				if (t == null || t.MemberName != "ToCharArray")
-					return;
-				var rr = ctx.Resolve(t.Target);
-				if (!rr.Type.IsKnownType(KnownTypeCode.String))
-					return;
-				if (invocationExpression.Parent is ForeachStatement && invocationExpression.Role == Roles.Expression) {
-					AddProblem(invocationExpression, invocationExpression);
-					return;
-				}
-				var p = invocationExpression.Parent;
-				while (p is ParenthesizedExpression) {
-					p = p.Parent;
-				}
-				var idx = p as IndexerExpression;
-				if (idx != null) {
-					AddProblem(idx.Target, invocationExpression);
-					return;
-				}
-			}
-		}
-	}
+        var t = invocationExpression.Target as MemberReferenceExpression;
+        if (t == null || t.MemberName != "ToCharArray")
+          return;
+        var rr = ctx.Resolve(t.Target);
+        if (!rr.Type.IsKnownType(KnownTypeCode.String))
+          return;
+        if (invocationExpression.Parent is ForeachStatement && invocationExpression.Role == Roles.Expression) {
+          AddProblem(invocationExpression, invocationExpression);
+          return;
+        }
+        var p = invocationExpression.Parent;
+        while (p is ParenthesizedExpression) {
+          p = p.Parent;
+        }
+        var idx = p as IndexerExpression;
+        if (idx != null) {
+          AddProblem(idx.Target, invocationExpression);
+          return;
+        }
+      }
+    }
+  }
 }
 

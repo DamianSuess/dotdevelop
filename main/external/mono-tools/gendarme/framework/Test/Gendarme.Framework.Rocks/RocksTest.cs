@@ -2,8 +2,8 @@
 // Shared test code / declarations for rocks
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 // (C) 2008 Andreas Noever
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -30,49 +30,49 @@ using System;
 
 namespace Test.Framework.Rocks {
 
-	public abstract class PublicType {
-		public int PublicField;
-		protected int ProtectedField;
-		internal int InternalField;
-		private int PrivateField;
+  public abstract class PublicType {
+    public int PublicField;
+    protected int ProtectedField;
+    internal int InternalField;
+    private int PrivateField;
 
-		public abstract void PublicMethod ();
-		protected abstract void ProtectedMethod ();
-		internal abstract void InternalMethod ();
-		private void PrivateMethod () { }
+    public abstract void PublicMethod ();
+    protected abstract void ProtectedMethod ();
+    internal abstract void InternalMethod ();
+    private void PrivateMethod () { }
 
-		public abstract class NestedPublicType {
-			public int PublicField;
-			protected int ProtectedField;
-			private int PrivateField;
+    public abstract class NestedPublicType {
+      public int PublicField;
+      protected int ProtectedField;
+      private int PrivateField;
 
-			public abstract void PublicMethod ();
-			protected abstract void ProtectedMethod ();
-			private void PrivateMethod () { }
+      public abstract void PublicMethod ();
+      protected abstract void ProtectedMethod ();
+      private void PrivateMethod () { }
 
-			public abstract class NestedNestedPublicType {
-			}
-		}
+      public abstract class NestedNestedPublicType {
+      }
+    }
 
-		protected abstract class NestedProtectedType {
-			public int PublicField;
+    protected abstract class NestedProtectedType {
+      public int PublicField;
 
-			public abstract void PublicMethod ();
-		}
+      public abstract void PublicMethod ();
+    }
 
-		private abstract class NestedPrivateType {
-			public int PublicField;
+    private abstract class NestedPrivateType {
+      public int PublicField;
 
-			public abstract void PublicMethod ();
-		}
+      public abstract void PublicMethod ();
+    }
 
-		internal abstract class NestedInternalType {
-		}
-	}
+    internal abstract class NestedInternalType {
+    }
+  }
 
-	internal abstract class InternalType {
-		public int PublicField;
+  internal abstract class InternalType {
+    public int PublicField;
 
-		public abstract void PublicMethod ();
-	}
+    public abstract void PublicMethod ();
+  }
 }

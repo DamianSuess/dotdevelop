@@ -2,7 +2,7 @@
 // Unit test for ReviewUseOfModuloOneOnIntegersRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,132 +36,132 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Correctness {
 
-	[TestFixture]
-	public class ReviewUseOfModuloOneOnIntegersTest : MethodRuleTestFixture<ReviewUseOfModuloOneOnIntegersRule> {
+  [TestFixture]
+  public class ReviewUseOfModuloOneOnIntegersTest : MethodRuleTestFixture<ReviewUseOfModuloOneOnIntegersRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
 
-		public int ModuloOne (int i)
-		{
-			return (i % 1);
-			// LDC.I4.1 + REM
-		}
+    public int ModuloOne (int i)
+    {
+      return (i % 1);
+      // LDC.I4.1 + REM
+    }
 
-		public int ModuloTwo (int i)
-		{
-			return (i % 2);
-		}
+    public int ModuloTwo (int i)
+    {
+      return (i % 2);
+    }
 
-		public int Modulo (int i, int m)
-		{
-			return (i % m);
-		}
+    public int Modulo (int i, int m)
+    {
+      return (i % m);
+    }
 
-		public uint ModuloOneUnsigned (uint i)
-		{
-			return (i % 1);
-			// LDC.I4.1 + REM
-		}
+    public uint ModuloOneUnsigned (uint i)
+    {
+      return (i % 1);
+      // LDC.I4.1 + REM
+    }
 
-		public uint ModuloTwoUnsigned (uint i)
-		{
-			return (i % 2);
-		}
+    public uint ModuloTwoUnsigned (uint i)
+    {
+      return (i % 2);
+    }
 
-		public uint ModuloUnsigned (uint i, uint m)
-		{
-			return (i % m);
-		}
+    public uint ModuloUnsigned (uint i, uint m)
+    {
+      return (i % m);
+    }
 
-		[Test]
-		public void LocalVariables ()
-		{
-			AssertRuleFailure<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOne", 1);
-			AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloTwo");
-			AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("Modulo");
+    [Test]
+    public void LocalVariables ()
+    {
+      AssertRuleFailure<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOne", 1);
+      AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloTwo");
+      AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("Modulo");
 
-			AssertRuleFailure<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneUnsigned", 1);
-			AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloTwoUnsigned");
-			AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloUnsigned");
-		}
+      AssertRuleFailure<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneUnsigned", 1);
+      AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloTwoUnsigned");
+      AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloUnsigned");
+    }
 
-		private const long LongOne = 1;
+    private const long LongOne = 1;
 
-		public long TwoModuloOneConst (long i)
-		{
-			return ((i % LongOne) % 1);
-			// LDC.I4.1 + CONV.I8 + REM
-		}
+    public long TwoModuloOneConst (long i)
+    {
+      return ((i % LongOne) % 1);
+      // LDC.I4.1 + CONV.I8 + REM
+    }
 
-		[Test]
-		public void ConstantAndVariable ()
-		{
-			AssertRuleFailure<ReviewUseOfModuloOneOnIntegersTest> ("TwoModuloOneConst", 2);
-		}
+    [Test]
+    public void ConstantAndVariable ()
+    {
+      AssertRuleFailure<ReviewUseOfModuloOneOnIntegersTest> ("TwoModuloOneConst", 2);
+    }
 
-		// the value is set inside the class constructor
-		protected readonly ulong ULongOne = 1;
+    // the value is set inside the class constructor
+    protected readonly ulong ULongOne = 1;
 
-		public ulong ModuloOneReadOnly (ulong i)
-		{
-			return (i % ULongOne);
-		}
+    public ulong ModuloOneReadOnly (ulong i)
+    {
+      return (i % ULongOne);
+    }
 
-		[Test]
-		public void ReadOnly ()
-		{
-			AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneReadOnly");
-		}
+    [Test]
+    public void ReadOnly ()
+    {
+      AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneReadOnly");
+    }
 
-		public byte ModuloByte (byte i)
-		{
-			return (byte) (i % 1);
-		}
+    public byte ModuloByte (byte i)
+    {
+      return (byte) (i % 1);
+    }
 
-		public sbyte ModuloSByte (sbyte i)
-		{
-			return (sbyte) (i % 1);
-		}
+    public sbyte ModuloSByte (sbyte i)
+    {
+      return (sbyte) (i % 1);
+    }
 
-		public double ModuloOneDouble (double d)
-		{
-			return (d % 1.0d);
-			// LDC.R8 1 + REM
-		}
+    public double ModuloOneDouble (double d)
+    {
+      return (d % 1.0d);
+      // LDC.R8 1 + REM
+    }
 
-		public float ModuloOneFloat (float f)
-		{
-			return (f % 1.0f);
-			// LDC.R4 1 + REM
-		}
+    public float ModuloOneFloat (float f)
+    {
+      return (f % 1.0f);
+      // LDC.R4 1 + REM
+    }
 
-		[Test]
-		public void FloatingPoint ()
-		{
-			AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneDouble");
-			AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneFloat");
-		}
+    [Test]
+    public void FloatingPoint ()
+    {
+      AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneDouble");
+      AssertRuleSuccess<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneFloat");
+    }
 
-		public Decimal ModuloOneDecimal (decimal d)
-		{
-			return ((d % 1.0m) % 1m);
-		}
+    public Decimal ModuloOneDecimal (decimal d)
+    {
+      return ((d % 1.0m) % 1m);
+    }
 
-		public Decimal ModuloOneDecimalConst (decimal d)
-		{
-			return (d % Decimal.One);
-		}
+    public Decimal ModuloOneDecimalConst (decimal d)
+    {
+      return (d % Decimal.One);
+    }
 
-		[Test]
-		public void Decimals ()
-		{
-			// decimals needs a method call - i.e. it's not handled by Rem[_Un] IL instructions
-			AssertRuleDoesNotApply<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneDecimal");
-			AssertRuleDoesNotApply<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneDecimalConst");
-		}
-	}
+    [Test]
+    public void Decimals ()
+    {
+      // decimals needs a method call - i.e. it's not handled by Rem[_Un] IL instructions
+      AssertRuleDoesNotApply<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneDecimal");
+      AssertRuleDoesNotApply<ReviewUseOfModuloOneOnIntegersTest> ("ModuloOneDecimalConst");
+    }
+  }
 }

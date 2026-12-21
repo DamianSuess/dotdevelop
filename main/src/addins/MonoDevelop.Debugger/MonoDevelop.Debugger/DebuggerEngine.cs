@@ -31,89 +31,89 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Debugger
 {
-	public class DebuggerEngine
-	{
-		DebuggerEngineBackend engine;
-		DebuggerEngineExtensionNode node;
-		bool gotEngine;
-		
-		public string Id {
-			get { return node.Id; }
-		}
-		
-		public string Name {
-			get { return node.Name; }
-		}
-		
-		public DebuggerFeatures SupportedFeatures { get; private set; }
-		
-		internal DebuggerEngine (DebuggerEngineExtensionNode node)
-		{
-			this.node = node;
-			
-			foreach (string s in node.SupportedFeatures) {
-				try {
-					object res = Enum.Parse (typeof(DebuggerFeatures), s, true);
-					if (res != null)
-						SupportedFeatures |= (DebuggerFeatures) res;
-				} catch {
-					LoggingService.LogError ("Invalid feature '" + s + "' in debugger engine node (" + node.Addin.Id + ")");
-				}
-			}
-		}
-		
-		void LoadEngine ()
-		{
-			if (!gotEngine) {
-				gotEngine = true;
-				var ob = node.GetInstance ();
-				#pragma warning disable 618
-				var legacyEngine = ob as IDebuggerEngine;
-				#pragma warning restore 618
-				if (legacyEngine != null)
-					engine = new LegacyDebuggerEngineBackend (legacyEngine);
-				else
-					engine = (DebuggerEngineBackend) node.GetInstance ();
-			}
-		}
-		
-		public bool CanDebugCommand (ExecutionCommand cmd)
-		{
-			LoadEngine ();
-			return engine != null && engine.CanDebugCommand (cmd);
-		}
-		
-		public bool IsDefaultDebugger (ExecutionCommand cmd)
-		{
-			LoadEngine ();
-			return engine != null && engine.IsDefaultDebugger (cmd);
-		}
+  public class DebuggerEngine
+  {
+    DebuggerEngineBackend engine;
+    DebuggerEngineExtensionNode node;
+    bool gotEngine;
+    
+    public string Id {
+      get { return node.Id; }
+    }
+    
+    public string Name {
+      get { return node.Name; }
+    }
+    
+    public DebuggerFeatures SupportedFeatures { get; private set; }
+    
+    internal DebuggerEngine (DebuggerEngineExtensionNode node)
+    {
+      this.node = node;
+      
+      foreach (string s in node.SupportedFeatures) {
+        try {
+          object res = Enum.Parse (typeof(DebuggerFeatures), s, true);
+          if (res != null)
+            SupportedFeatures |= (DebuggerFeatures) res;
+        } catch {
+          LoggingService.LogError ("Invalid feature '" + s + "' in debugger engine node (" + node.Addin.Id + ")");
+        }
+      }
+    }
+    
+    void LoadEngine ()
+    {
+      if (!gotEngine) {
+        gotEngine = true;
+        var ob = node.GetInstance ();
+        #pragma warning disable 618
+        var legacyEngine = ob as IDebuggerEngine;
+        #pragma warning restore 618
+        if (legacyEngine != null)
+          engine = new LegacyDebuggerEngineBackend (legacyEngine);
+        else
+          engine = (DebuggerEngineBackend) node.GetInstance ();
+      }
+    }
+    
+    public bool CanDebugCommand (ExecutionCommand cmd)
+    {
+      LoadEngine ();
+      return engine != null && engine.CanDebugCommand (cmd);
+    }
+    
+    public bool IsDefaultDebugger (ExecutionCommand cmd)
+    {
+      LoadEngine ();
+      return engine != null && engine.IsDefaultDebugger (cmd);
+    }
 
-		public DebuggerStartInfo CreateDebuggerStartInfo (ExecutionCommand cmd)
-		{
-			LoadEngine ();
-			return engine.CreateDebuggerStartInfo (cmd);
-		}
+    public DebuggerStartInfo CreateDebuggerStartInfo (ExecutionCommand cmd)
+    {
+      LoadEngine ();
+      return engine.CreateDebuggerStartInfo (cmd);
+    }
 
-		public ProcessAttacher GetProcessAttacher ()
-		{
-			LoadEngine ();
+    public ProcessAttacher GetProcessAttacher ()
+    {
+      LoadEngine ();
 
-			return engine?.GetProcessAttacher ();
-		}
+      return engine?.GetProcessAttacher ();
+    }
 
-		public ProcessInfo[] GetAttachableProcesses ()
-		{
-			LoadEngine ();
+    public ProcessInfo[] GetAttachableProcesses ()
+    {
+      LoadEngine ();
 
-			return engine != null ? engine.GetAttachableProcesses () : new ProcessInfo [0];
-		}
-		
-		public DebuggerSession CreateSession ()
-		{
-			LoadEngine ();
-			return engine.CreateSession ();
-		}
-	}
+      return engine != null ? engine.GetAttachableProcesses () : new ProcessInfo [0];
+    }
+    
+    public DebuggerSession CreateSession ()
+    {
+      LoadEngine ();
+      return engine.CreateSession ();
+    }
+  }
 }
 

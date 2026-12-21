@@ -29,20 +29,20 @@ using MonoDevelop.PackageManagement.Commands;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ManagePackagesHandler : PackagesCommandHandler
-	{
-		protected override void Run ()
-		{
-			var runner = new ManagePackagesDialogRunner ();
-			runner.Run ();
-		}
+  internal class ManagePackagesHandler : PackagesCommandHandler
+  {
+    protected override void Run ()
+    {
+      var runner = new ManagePackagesDialogRunner ();
+      runner.Run ();
+    }
 
-		protected override bool IsEnabled ()
-		{
-			var solution = GetSelectedSolution ();
-			return (solution != null) &&
-				solution.GetAllDotNetProjects ().Any ();
-		}
-	}
+    protected override bool IsEnabled ()
+    {
+      var solution = GetSelectedSolution ();
+      return (solution != null) &&
+        solution.GetAllDotNetProjects ().Any ();
+    }
+  }
 }
 

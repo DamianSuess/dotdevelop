@@ -26,19 +26,19 @@
 using System;
 namespace MonoDevelop.Ide.Desktop
 {
-	public abstract class ThermalMonitor
-	{
-		/// <summary>
-		/// Notify that the platform thermal status has changed.
-		/// </summary>
-		protected virtual void OnStatusChanged (PlatformThermalStatusEventArgs args)
-		{
-			StatusChanged?.Invoke (this, args);
-		}
+  public abstract class ThermalMonitor
+  {
+    /// <summary>
+    /// Notify that the platform thermal status has changed.
+    /// </summary>
+    protected virtual void OnStatusChanged (PlatformThermalStatusEventArgs args)
+    {
+      StatusChanged?.Invoke (this, args);
+    }
 
-		/// <summary>
-		/// Occurs then the OS signals that the thermal status has changed.
-		/// </summary>
-		public event EventHandler<PlatformThermalStatusEventArgs> StatusChanged;
-	}
+    /// <summary>
+    /// Occurs then the OS signals that the thermal status has changed.
+    /// </summary>
+    public event EventHandler<PlatformThermalStatusEventArgs> StatusChanged;
+  }
 }

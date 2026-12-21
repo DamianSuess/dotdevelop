@@ -27,30 +27,30 @@ using Xwt.Drawing;
 
 namespace Xwt
 {
-	public class ToolkitDefaults
-	{
-		/// <summary>
-		/// Gets the customizable message dialog defaults.
-		/// </summary>
-		/// <value>The message dialog defaults.</value>
-		public MessageDialogDefaults MessageDialog { get; private set; }
+  public class ToolkitDefaults
+  {
+    /// <summary>
+    /// Gets the customizable message dialog defaults.
+    /// </summary>
+    /// <value>The message dialog defaults.</value>
+    public MessageDialogDefaults MessageDialog { get; private set; }
 
-		/// <summary>
-		/// Gets or sets the link text fallback color.
-		/// </summary>
-		/// <value>The link text fallback color.</value>
-		/// <remarks>
-		/// This color is used to highlight links, if the current toolkit
-		/// does not have a default link color or does not handle links
-		/// at all.
-		/// </remarks>
-		public Color FallbackLinkColor { get; set; }
+    /// <summary>
+    /// Gets or sets the link text fallback color.
+    /// </summary>
+    /// <value>The link text fallback color.</value>
+    /// <remarks>
+    /// This color is used to highlight links, if the current toolkit
+    /// does not have a default link color or does not handle links
+    /// at all.
+    /// </remarks>
+    public Color FallbackLinkColor { get; set; }
 
-		public ToolkitDefaults ()
-		{
-			MessageDialog = new MessageDialogDefaults ();
-			FallbackLinkColor = Colors.Blue;
-		}
-	}
+    public ToolkitDefaults ()
+    {
+      MessageDialog = new MessageDialogDefaults ();
+      FallbackLinkColor = Colors.Blue;
+    }
+  }
 }
 

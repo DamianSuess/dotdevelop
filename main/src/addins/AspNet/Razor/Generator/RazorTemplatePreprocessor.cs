@@ -35,48 +35,48 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNet.Razor.Generator
 {
-	class RazorTemplatePreprocessor : ISingleFileCustomTool
-	{
-		public Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
-		{
-			return Task.Run (delegate {
-				try {
-					GenerateInternal (monitor, file, result);
-				} catch (Exception ex) {
-					result.UnhandledException = ex;
-				}
-			});
-		}
+  class RazorTemplatePreprocessor : ISingleFileCustomTool
+  {
+    public Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
+    {
+      return Task.Run (delegate {
+        try {
+          GenerateInternal (monitor, file, result);
+        } catch (Exception ex) {
+          result.UnhandledException = ex;
+        }
+      });
+    }
 
-		static void GenerateInternal (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
-		{
-			if (file.Project.SupportedLanguages.All (l => l != "C#")) {
-				string msg = GettextCatalog.GetString ("Razor templates are only supported in C# projects");
-				result.Errors.Add (new CompilerError (file.Name, -1, -1, null, msg));
-				monitor.Log.WriteLine (msg);
-				return;
-			}
+    static void GenerateInternal (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
+    {
+      if (file.Project.SupportedLanguages.All (l => l != "C#")) {
+        string msg = GettextCatalog.GetString ("Razor templates are only supported in C# projects");
+        result.Errors.Add (new CompilerError (file.Name, -1, -1, null, msg));
+        monitor.Log.WriteLine (msg);
+        return;
+      }
 
-			var host = new PreprocessedRazorHost (file.FilePath);
+      var host = new PreprocessedRazorHost (file.FilePath);
 
-			var defaultOutputName = file.FilePath.ChangeExtension (".cs");
+      var defaultOutputName = file.FilePath.ChangeExtension (".cs");
 
-			var ns = CustomToolService.GetFileNamespace (file, defaultOutputName);
-			host.DefaultNamespace = ns;
+      var ns = CustomToolService.GetFileNamespace (file, defaultOutputName);
+      host.DefaultNamespace = ns;
 
-			CompilerErrorCollection errors;
-			var code = host.GenerateCode (out errors);
-			result.Errors.AddRange (errors);
+      CompilerErrorCollection errors;
+      var code = host.GenerateCode (out errors);
+      result.Errors.AddRange (errors);
 
-			var writer = new MonoDevelop.DesignerSupport.CodeBehindWriter ();
-			writer.WriteFile (defaultOutputName, code);
-			writer.WriteOpenFiles ();
+      var writer = new MonoDevelop.DesignerSupport.CodeBehindWriter ();
+      writer.WriteFile (defaultOutputName, code);
+      writer.WriteOpenFiles ();
 
-			result.GeneratedFilePath = defaultOutputName;
+      result.GeneratedFilePath = defaultOutputName;
 
-			foreach (var err in result.Errors) {
-				monitor.Log.WriteLine (err);
-			}
-		}
-	}
+      foreach (var err in result.Errors) {
+        monitor.Log.WriteLine (err);
+      }
+    }
+  }
 }

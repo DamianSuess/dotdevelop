@@ -35,226 +35,226 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.DotNetCore.Gui
 {
-	[System.ComponentModel.ToolboxItem (true)]
-	partial class GtkDotNetCoreProjectTemplateWizardPageWidget : Gtk.Bin
-	{
-		DotNetCoreProjectTemplateWizardPage wizardPage;
-		Color backgroundColor;
-		ImageView backgroundImageView;
-		Xwt.Drawing.Image backgroundImage;
+  [System.ComponentModel.ToolboxItem (true)]
+  partial class GtkDotNetCoreProjectTemplateWizardPageWidget : Gtk.Bin
+  {
+    DotNetCoreProjectTemplateWizardPage wizardPage;
+    Color backgroundColor;
+    ImageView backgroundImageView;
+    Xwt.Drawing.Image backgroundImage;
 
-		HBox mainHBox;
-		EventBox leftBorderEventBox;
-		VBox configurationVBox;
-		EventBox configurationTopEventBox;
-		EventBox configurationTableEventBox;
-		Table configurationTable;
+    HBox mainHBox;
+    EventBox leftBorderEventBox;
+    VBox configurationVBox;
+    EventBox configurationTopEventBox;
+    EventBox configurationTableEventBox;
+    Table configurationTable;
 
-		ComboBox targetFrameworkComboBox;
-		Label targetFrameworkInformationLabel;
-		Label targetFrameworkLabel;
+    ComboBox targetFrameworkComboBox;
+    Label targetFrameworkInformationLabel;
+    Label targetFrameworkLabel;
 
-		ComboBox authenticationComboBox;
-		Label authenticationInformationLabel;
-		Label authenticationLabel;
+    ComboBox authenticationComboBox;
+    Label authenticationInformationLabel;
+    Label authenticationLabel;
 
-		EventBox configurationBottomEventBox;
-		EventBox backgroundLargeImageEventBox;
-		VBox backgroundLargeImageVBox;
+    EventBox configurationBottomEventBox;
+    EventBox backgroundLargeImageEventBox;
+    VBox backgroundLargeImageVBox;
 
-		public GtkDotNetCoreProjectTemplateWizardPageWidget (DotNetCoreProjectTemplateWizardPage wizardPage)
-		{
-			this.wizardPage = wizardPage;
+    public GtkDotNetCoreProjectTemplateWizardPageWidget (DotNetCoreProjectTemplateWizardPage wizardPage)
+    {
+      this.wizardPage = wizardPage;
 
-			Build ();
+      Build ();
 
-			// Do not use a width request for the configuration box so the left hand side of the
-			// wizard page can expand to fit its contents.
-			configurationVBox.WidthRequest = -1;
+      // Do not use a width request for the configuration box so the left hand side of the
+      // wizard page can expand to fit its contents.
+      configurationVBox.WidthRequest = -1;
 
-			backgroundImage = Xwt.Drawing.Image.FromResource ("netcore-wizard-page.png");
-			backgroundImageView = new ImageView (backgroundImage) {
-				Xalign = 1.0f,
-				Yalign = 0.5f
-			};
-			backgroundLargeImageVBox.PackStart (backgroundImageView, true, true, 0);
+      backgroundImage = Xwt.Drawing.Image.FromResource ("netcore-wizard-page.png");
+      backgroundImageView = new ImageView (backgroundImage) {
+        Xalign = 1.0f,
+        Yalign = 0.5f
+      };
+      backgroundLargeImageVBox.PackStart (backgroundImageView, true, true, 0);
 
-			backgroundColor = Styles.NewProjectDialog.ProjectConfigurationLeftHandBackgroundColor.ToGdkColor ();
-			leftBorderEventBox.ModifyBg (StateType.Normal, backgroundColor);
-			configurationTopEventBox.ModifyBg (StateType.Normal, backgroundColor);
-			configurationTableEventBox.ModifyBg (StateType.Normal, backgroundColor);
-			configurationBottomEventBox.ModifyBg (StateType.Normal, backgroundColor);
-			backgroundLargeImageEventBox.ModifyBg (StateType.Normal, backgroundColor);
+      backgroundColor = Styles.NewProjectDialog.ProjectConfigurationLeftHandBackgroundColor.ToGdkColor ();
+      leftBorderEventBox.ModifyBg (StateType.Normal, backgroundColor);
+      configurationTopEventBox.ModifyBg (StateType.Normal, backgroundColor);
+      configurationTableEventBox.ModifyBg (StateType.Normal, backgroundColor);
+      configurationBottomEventBox.ModifyBg (StateType.Normal, backgroundColor);
+      backgroundLargeImageEventBox.ModifyBg (StateType.Normal, backgroundColor);
 
-			if (wizardPage.TargetFrameworks.Count > 1) {
-				PopulateTargetFrameworks ();
-				targetFrameworkComboBox.Changed += TargetFrameworkComboBoxChanged;
-			}
+      if (wizardPage.TargetFrameworks.Count > 1) {
+        PopulateTargetFrameworks ();
+        targetFrameworkComboBox.Changed += TargetFrameworkComboBoxChanged;
+      }
 
-			if (wizardPage.SupportedAuthentications.Count > 0) {
-				PopulateAuthentications ();
-				authenticationComboBox.Changed += AuthenticationsComboBoxChanged;
-			}
-		}
+      if (wizardPage.SupportedAuthentications.Count > 0) {
+        PopulateAuthentications ();
+        authenticationComboBox.Changed += AuthenticationsComboBoxChanged;
+      }
+    }
 
-		void PopulateTargetFrameworks ()
-		{
-			// foreach (TargetFramework framework in wizardPage.TargetFrameworks) {
-			// 	targetFrameworkComboBox.AppendText (framework.GetDisplayName ());
-			// }
+    void PopulateTargetFrameworks ()
+    {
+      // foreach (TargetFramework framework in wizardPage.TargetFrameworks) {
+      //   targetFrameworkComboBox.AppendText (framework.GetDisplayName ());
+      // }
 
-			targetFrameworkComboBox.Active = wizardPage.SelectedTargetFrameworkIndex;
-		}
+      targetFrameworkComboBox.Active = wizardPage.SelectedTargetFrameworkIndex;
+    }
 
-		void TargetFrameworkComboBoxChanged (object sender, EventArgs e)
-		{
-			wizardPage.SelectedTargetFrameworkIndex = targetFrameworkComboBox.Active;
-		}
+    void TargetFrameworkComboBoxChanged (object sender, EventArgs e)
+    {
+      wizardPage.SelectedTargetFrameworkIndex = targetFrameworkComboBox.Active;
+    }
 
-		void PopulateAuthentications ()
-		{
-			// foreach (var authentication in wizardPage.SupportedAuthentications) {
-			// 	authenticationComboBox.AppendText (authentication.Description);
-			// }
+    void PopulateAuthentications ()
+    {
+      // foreach (var authentication in wizardPage.SupportedAuthentications) {
+      //   authenticationComboBox.AppendText (authentication.Description);
+      // }
 
-			authenticationComboBox.Active = wizardPage.SelectedAuthenticationIndex;
-			authenticationInformationLabel.LabelProp = wizardPage.SupportedAuthentications [wizardPage.SelectedAuthenticationIndex].Information;
-		}
+      authenticationComboBox.Active = wizardPage.SelectedAuthenticationIndex;
+      authenticationInformationLabel.LabelProp = wizardPage.SupportedAuthentications [wizardPage.SelectedAuthenticationIndex].Information;
+    }
 
-		void AuthenticationsComboBoxChanged (object sender, EventArgs e)
-		{
-			wizardPage.SelectedAuthenticationIndex = authenticationComboBox.Active;
-			authenticationInformationLabel.LabelProp = wizardPage.SupportedAuthentications [wizardPage.SelectedAuthenticationIndex].Information;
-		}
+    void AuthenticationsComboBoxChanged (object sender, EventArgs e)
+    {
+      wizardPage.SelectedAuthenticationIndex = authenticationComboBox.Active;
+      authenticationInformationLabel.LabelProp = wizardPage.SupportedAuthentications [wizardPage.SelectedAuthenticationIndex].Information;
+    }
 
-		protected virtual void Build ()
-		{
-			MonoDevelop.Components.Gui.Initialize (this);
-			MonoDevelop.Components.BinContainer.Attach (this);
+    protected virtual void Build ()
+    {
+      MonoDevelop.Components.Gui.Initialize (this);
+      MonoDevelop.Components.BinContainer.Attach (this);
 
-			Name = "MonoDevelop.DotNetCore.Gui.GtkDotNetCoreProjectTemplateWizardPageWidget";
+      Name = "MonoDevelop.DotNetCore.Gui.GtkDotNetCoreProjectTemplateWizardPageWidget";
 
-			mainHBox = new HBox {
-				Name = "mainHBox"
-			};
+      mainHBox = new HBox {
+        Name = "mainHBox"
+      };
 
-			leftBorderEventBox = new EventBox {
-				WidthRequest = 30,
-				Name = "leftBorderEventBox"
-			};
-			mainHBox.PackStart (leftBorderEventBox, false, true, 0);
+      leftBorderEventBox = new EventBox {
+        WidthRequest = 30,
+        Name = "leftBorderEventBox"
+      };
+      mainHBox.PackStart (leftBorderEventBox, false, true, 0);
 
-			configurationVBox = new VBox {
-				WidthRequest = 440,
-				Name = "configurationVBox"
-			};
+      configurationVBox = new VBox {
+        WidthRequest = 440,
+        Name = "configurationVBox"
+      };
 
-			configurationTopEventBox = new EventBox {
-				Name = "configurationTopEventBox"
-			};
-			configurationVBox.PackStart (configurationTopEventBox, true, true, 0);
+      configurationTopEventBox = new EventBox {
+        Name = "configurationTopEventBox"
+      };
+      configurationVBox.PackStart (configurationTopEventBox, true, true, 0);
 
-			var showFrameworkSelection = wizardPage.TargetFrameworks.Count > 1;
-			var showAuthenticationSelection = wizardPage.SupportedAuthentications.Count > 0;
+      var showFrameworkSelection = wizardPage.TargetFrameworks.Count > 1;
+      var showAuthenticationSelection = wizardPage.SupportedAuthentications.Count > 0;
 
-			// Create the table of configurable options
-			uint tableRows =  (uint)(showFrameworkSelection && showAuthenticationSelection ? 4 : 2);
-			configurationTable = new Table (tableRows, 3, false) {
-				Name = "configurationTable",
-				RowSpacing = 7,
-				ColumnSpacing = 6
-			};
+      // Create the table of configurable options
+      uint tableRows =  (uint)(showFrameworkSelection && showAuthenticationSelection ? 4 : 2);
+      configurationTable = new Table (tableRows, 3, false) {
+        Name = "configurationTable",
+        RowSpacing = 7,
+        ColumnSpacing = 6
+      };
 
-			if (showFrameworkSelection)
-				AddFrameworkSelection ();
+      if (showFrameworkSelection)
+        AddFrameworkSelection ();
 
-			if (showAuthenticationSelection)
-				AddAuthenticationSelection ((uint)(showFrameworkSelection ? 2 : 0));
+      if (showAuthenticationSelection)
+        AddAuthenticationSelection ((uint)(showFrameworkSelection ? 2 : 0));
 
-			configurationTableEventBox = new EventBox {
-				Name = "configurationTableEventBox"
-			};
-			configurationTableEventBox.Add (configurationTable);
-			configurationVBox.PackStart (configurationTableEventBox, false, false, 0);
+      configurationTableEventBox = new EventBox {
+        Name = "configurationTableEventBox"
+      };
+      configurationTableEventBox.Add (configurationTable);
+      configurationVBox.PackStart (configurationTableEventBox, false, false, 0);
 
-			configurationBottomEventBox = new EventBox {
-				Name = "configurationBottomEventBox"
-			};
-			//configurationVBox.PackStart (configurationBottomEventBox);
-			//mainHBox.PackStart (configurationVBox);
+      configurationBottomEventBox = new EventBox {
+        Name = "configurationBottomEventBox"
+      };
+      //configurationVBox.PackStart (configurationBottomEventBox);
+      //mainHBox.PackStart (configurationVBox);
 
-			// Add the image
-			backgroundLargeImageEventBox = new EventBox {
-				Name = "backgroundLargeImageEventBox"
-			};
-			backgroundLargeImageVBox = new VBox {
-				Name = "backgroundLargeImageVBox"
-			};
-			backgroundLargeImageEventBox.Add (backgroundLargeImageVBox);
-			//mainHBox.PackStart (backgroundLargeImageEventBox);
+      // Add the image
+      backgroundLargeImageEventBox = new EventBox {
+        Name = "backgroundLargeImageEventBox"
+      };
+      backgroundLargeImageVBox = new VBox {
+        Name = "backgroundLargeImageVBox"
+      };
+      backgroundLargeImageEventBox.Add (backgroundLargeImageVBox);
+      //mainHBox.PackStart (backgroundLargeImageEventBox);
 
-			Add (mainHBox);
+      Add (mainHBox);
 
-			if (Child != null) {
-				Child.ShowAll ();
-			}
+      if (Child != null) {
+        Child.ShowAll ();
+      }
 
-			Hide ();
-		}
+      Hide ();
+    }
 
-		void AddFrameworkSelection()
-		{
-			//targetFrameworkComboBox = ComboBox.NewText ();
-			targetFrameworkComboBox.WidthRequest = 350;
-			targetFrameworkComboBox.Name = "targetFrameworkComboBox";
-			configurationTable.Attach (targetFrameworkComboBox, 1, 2, 1, 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+    void AddFrameworkSelection()
+    {
+      //targetFrameworkComboBox = ComboBox.NewText ();
+      targetFrameworkComboBox.WidthRequest = 350;
+      targetFrameworkComboBox.Name = "targetFrameworkComboBox";
+      configurationTable.Attach (targetFrameworkComboBox, 1, 2, 1, 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
 
-			targetFrameworkInformationLabel = new Label {
-				WidthRequest = 350,
-				Name = "targetFrameworkInformationLabel",
-				Xpad = 5,
-				Xalign = 0F,
-				LabelProp = GettextCatalog.GetString ("Select the target framework for your project."),
-				Justify = Justification.Left,
-				Wrap = true
-			};
-			configurationTable.Attach (targetFrameworkInformationLabel, 1, 2, 0, 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+      targetFrameworkInformationLabel = new Label {
+        WidthRequest = 350,
+        Name = "targetFrameworkInformationLabel",
+        Xpad = 5,
+        Xalign = 0F,
+        LabelProp = GettextCatalog.GetString ("Select the target framework for your project."),
+        Justify = Justification.Left,
+        Wrap = true
+      };
+      configurationTable.Attach (targetFrameworkInformationLabel, 1, 2, 0, 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
 
-			targetFrameworkLabel = new Label {
-				Name = "targetFrameworkLabel",
-				Xpad = 5,
-				Xalign = 1F,
-				LabelProp = GettextCatalog.GetString ("Target Framework:"),
-				Justify = Justification.Right
-			};
-			configurationTable.Attach (targetFrameworkLabel, 0, 1, 1, 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
-		}
+      targetFrameworkLabel = new Label {
+        Name = "targetFrameworkLabel",
+        Xpad = 5,
+        Xalign = 1F,
+        LabelProp = GettextCatalog.GetString ("Target Framework:"),
+        Justify = Justification.Right
+      };
+      configurationTable.Attach (targetFrameworkLabel, 0, 1, 1, 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+    }
 
-		void AddAuthenticationSelection(uint primaryRow)
-		{
-			//authenticationComboBox = ComboBox.NewText ();
-			authenticationComboBox.WidthRequest = 350;
-			authenticationComboBox.Name = "authenticationComboBox";
-			configurationTable.Attach (authenticationComboBox, 1, 2, primaryRow, primaryRow + 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+    void AddAuthenticationSelection(uint primaryRow)
+    {
+      //authenticationComboBox = ComboBox.NewText ();
+      authenticationComboBox.WidthRequest = 350;
+      authenticationComboBox.Name = "authenticationComboBox";
+      configurationTable.Attach (authenticationComboBox, 1, 2, primaryRow, primaryRow + 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
 
-			authenticationInformationLabel = new Label {
-				WidthRequest = 350,
-				Name = "authenticationInformationLabel",
-				Xpad = 5,
-				Xalign = 0F,
-				Justify = Justification.Left,
-				Wrap = true
-			};
-			configurationTable.Attach (authenticationInformationLabel, 1, 2, primaryRow + 1, primaryRow + 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+      authenticationInformationLabel = new Label {
+        WidthRequest = 350,
+        Name = "authenticationInformationLabel",
+        Xpad = 5,
+        Xalign = 0F,
+        Justify = Justification.Left,
+        Wrap = true
+      };
+      configurationTable.Attach (authenticationInformationLabel, 1, 2, primaryRow + 1, primaryRow + 2, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
 
-			authenticationLabel = new Label {
-				Name = "authenticationLabel",
-				Xpad = 5,
-				Xalign = 1F,
-				LabelProp = GettextCatalog.GetString ("Authentication:"),
-				Justify = Justification.Right
-			};
-			configurationTable.Attach (authenticationLabel, 0, 1, primaryRow, primaryRow + 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
-		}
-	}
+      authenticationLabel = new Label {
+        Name = "authenticationLabel",
+        Xpad = 5,
+        Xalign = 1F,
+        LabelProp = GettextCatalog.GetString ("Authentication:"),
+        Justify = Justification.Right
+      };
+      configurationTable.Attach (authenticationLabel, 0, 1, primaryRow, primaryRow + 1, AttachOptions.Fill, AttachOptions.Fill, 0, 0);
+    }
+  }
 }

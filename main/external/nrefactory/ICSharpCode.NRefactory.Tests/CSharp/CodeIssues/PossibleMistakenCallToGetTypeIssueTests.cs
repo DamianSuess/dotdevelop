@@ -31,13 +31,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class PossibleMistakenCallToGetTypeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestGetTypeCase ()
-		{
-			Test<PossibleMistakenCallToGetTypeIssue>(@"
+  [TestFixture]
+  public class PossibleMistakenCallToGetTypeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestGetTypeCase ()
+    {
+      Test<PossibleMistakenCallToGetTypeIssue>(@"
 using System;
 
 public class Bar
@@ -58,12 +58,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestStaticCall ()
-		{
-			TestWrongContext<PossibleMistakenCallToGetTypeIssue>(@"
+    [Test]
+    public void TestStaticCall ()
+    {
+      TestWrongContext<PossibleMistakenCallToGetTypeIssue>(@"
 using System;
 
 public class Bar
@@ -75,12 +75,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<PossibleMistakenCallToGetTypeIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<PossibleMistakenCallToGetTypeIssue>(@"
 public class Bar
 {
 	public void FooBar(Type a)
@@ -90,9 +90,9 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
 
-	}
+  }
 }
 

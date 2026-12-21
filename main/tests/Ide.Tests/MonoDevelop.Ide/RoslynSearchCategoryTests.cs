@@ -36,56 +36,56 @@ using UnitTests;
 
 namespace MonoDevelop.Ide
 {
-	[TestFixture]
-	public class RoslynSearchCategoryTests : IdeTestBase
-	{
-		static async Task<List<SearchResult>> Search (string pattern)
-		{
-			var category = new RoslynSearchCategory ();
-			var callback = new GatherResultCallback ();
+  [TestFixture]
+  public class RoslynSearchCategoryTests : IdeTestBase
+  {
+    static async Task<List<SearchResult>> Search (string pattern)
+    {
+      var category = new RoslynSearchCategory ();
+      var callback = new GatherResultCallback ();
 
-			await category.GetResults (callback, SearchPopupSearchPattern.ParsePattern (pattern), CancellationToken.None);
-			return callback.Results;
-		}
+      await category.GetResults (callback, SearchPopupSearchPattern.ParsePattern (pattern), CancellationToken.None);
+      return callback.Results;
+    }
 
-		[Test]
-		public async Task TestConsoleProjectWorks ()
-		{
-			string solFile = Util.GetSampleProject ("console-with-libs", "console-with-libs.sln");
+    [Test]
+    public async Task TestConsoleProjectWorks ()
+    {
+      string solFile = Util.GetSampleProject ("console-with-libs", "console-with-libs.sln");
 
-			using (Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile))
-			using (var ws = await TypeSystemServiceTestExtensions.LoadSolution (sol)) {
-				try {
-					var results = await Search ("");
-					Assert.AreEqual (0, results.Count);
+      using (Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile))
+      using (var ws = await TypeSystemServiceTestExtensions.LoadSolution (sol)) {
+        try {
+          var results = await Search ("");
+          Assert.AreEqual (0, results.Count);
 
-					results = await Search ("M");
-					Assert.AreEqual (6, results.Count);
+          results = await Search ("M");
+          Assert.AreEqual (6, results.Count);
 
-					results = await Search ("type:M");
-					Assert.AreEqual (3, results.Count);
+          results = await Search ("type:M");
+          Assert.AreEqual (3, results.Count);
 
-					results = await Search ("My");
-					// Should be 4: https://github.com/dotnet/roslyn/issues/29031
-					Assert.AreEqual (2, results.Count);
+          results = await Search ("My");
+          // Should be 4: https://github.com/dotnet/roslyn/issues/29031
+          Assert.AreEqual (2, results.Count);
 
-					results = await Search ("MC");
-					Assert.AreEqual (5, results.Count);
-				} finally {
-					TypeSystemServiceTestExtensions.UnloadSolution (sol);
-				}
-			}
-		}
+          results = await Search ("MC");
+          Assert.AreEqual (5, results.Count);
+        } finally {
+          TypeSystemServiceTestExtensions.UnloadSolution (sol);
+        }
+      }
+    }
 
-		class GatherResultCallback : ISearchResultCallback
-		{
-			public List<SearchResult> Results = new List<SearchResult> ();
+    class GatherResultCallback : ISearchResultCallback
+    {
+      public List<SearchResult> Results = new List<SearchResult> ();
 
-			public void ReportResult (SearchResult result)
-			{
-				lock (Results)
-					Results.Add (result);
-			}
-		}
-	}
+      public void ReportResult (SearchResult result)
+      {
+        lock (Results)
+          Results.Add (result);
+      }
+    }
+  }
 }

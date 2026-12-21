@@ -30,43 +30,43 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects
 {
-	public class ProjectItemEventArgs: EventArgsChain<ProjectItemEventInfo>
-	{
-		public ProjectItemEventArgs ()
-		{
-		}
+  public class ProjectItemEventArgs: EventArgsChain<ProjectItemEventInfo>
+  {
+    public ProjectItemEventArgs ()
+    {
+    }
 
-		public ProjectItemEventArgs (IEnumerable<ProjectItemEventInfo> infos)
-		{
-			AddRange (infos);
-		}
+    public ProjectItemEventArgs (IEnumerable<ProjectItemEventInfo> infos)
+    {
+      AddRange (infos);
+    }
 
-		public ProjectItemEventArgs (SolutionItem solutionItem, ProjectItem item)
-		{
-			Add (new ProjectItemEventInfo (solutionItem, item)); 
-		}
-	}
-	
-	public class ProjectItemEventInfo
-	{
-		ProjectItem item;
-		SolutionItem solutionItem;
-		
-		public ProjectItemEventInfo (SolutionItem solutionItem, ProjectItem item)
-		{
-			this.item = item;
-			this.solutionItem = solutionItem;
-		}
-		
-		public SolutionItem SolutionItem {
-			get {
-				return solutionItem;
-			}
-		}
-		
-		public ProjectItem Item {
-			get { return item; }
-		}
-	}
+    public ProjectItemEventArgs (SolutionItem solutionItem, ProjectItem item)
+    {
+      Add (new ProjectItemEventInfo (solutionItem, item)); 
+    }
+  }
+  
+  public class ProjectItemEventInfo
+  {
+    ProjectItem item;
+    SolutionItem solutionItem;
+    
+    public ProjectItemEventInfo (SolutionItem solutionItem, ProjectItem item)
+    {
+      this.item = item;
+      this.solutionItem = solutionItem;
+    }
+    
+    public SolutionItem SolutionItem {
+      get {
+        return solutionItem;
+      }
+    }
+    
+    public ProjectItem Item {
+      get { return item; }
+    }
+  }
 }
 

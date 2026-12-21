@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class DeclareLocalVariableTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleInline ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+  [TestFixture]
+  public class DeclareLocalVariableTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleInline ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	int Foo() {}
 	void Test ()
@@ -52,11 +52,11 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		int i = Foo ();
 	}
 }");
-		}
-		[Test()]
-		public void TestSimpleInlineImplicit ()
-		{
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    }
+    [Test()]
+    public void TestSimpleInlineImplicit ()
+    {
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	int Foo() {}
 	void Test ()
@@ -71,13 +71,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		var i = Foo ();
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestReplaceAll ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    [Test()]
+    public void TestReplaceAll ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -95,12 +95,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine (i);
 	}
 }", 1);
-		}
+    }
 
-		[Test()]
-		public void TestReplaceAllImplicit ()
-		{
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    [Test()]
+    public void TestReplaceAllImplicit ()
+    {
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -118,13 +118,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine (i);
 	}
 }", 1);
-		}
+    }
 
-		[Test()]
-		public void DeclareLocalExpressionTest ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    [Test()]
+    public void DeclareLocalExpressionTest ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -140,16 +140,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 693855 - Extracting variable from ELSE IF puts it in the wrong place
-		/// </summary>
-		[Test()]
-		public void TestBug693855 ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    /// <summary>
+    /// Bug 693855 - Extracting variable from ELSE IF puts it in the wrong place
+    /// </summary>
+    [Test()]
+    public void TestBug693855 ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -178,17 +178,17 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
-		
-		
-		/// <summary>
-		/// Bug 693875 - Extract Local on just method name leaves brackets in wrong place
-		/// </summary>
-		[Test()]
-		public void TestBug693875 ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    }
+    
+    
+    /// <summary>
+    /// Bug 693875 - Extract Local on just method name leaves brackets in wrong place
+    /// </summary>
+    [Test()]
+    public void TestBug693875 ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void DoStuff() 
 	{
@@ -215,13 +215,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveParens ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestRemoveParens ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -237,13 +237,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestRemoveParensComplexCase ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestRemoveParensComplexCase ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -263,17 +263,17 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ", 1);
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 9873 - Declare local creates invalid code for implicitly typed array 
-		/// </summary>
-		[Test()]
-		public void TestBug9873 ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			Test<DeclareLocalVariableAction> (@"class TestClass
+    /// <summary>
+    /// Bug 9873 - Declare local creates invalid code for implicitly typed array 
+    /// </summary>
+    [Test()]
+    public void TestBug9873 ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      Test<DeclareLocalVariableAction> (@"class TestClass
 {
 	void DoStuff() 
 	{
@@ -282,7 +282,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	    }
 	}
 }", 
-			                                  @"class TestClass
+                                        @"class TestClass
 {
 	void DoStuff() 
 	{
@@ -296,13 +296,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestCollectionInitializer ()
-		{
-			Test<DeclareLocalVariableAction> (@"using System.Collections.Generic;
+    [Test]
+    public void TestCollectionInitializer ()
+    {
+      Test<DeclareLocalVariableAction> (@"using System.Collections.Generic;
 
 class TestClass
 {
@@ -320,7 +320,7 @@ class TestClass
 		var list = new List<int> { 1, length, 2 };
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

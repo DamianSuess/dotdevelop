@@ -34,38 +34,38 @@ using System.Collections;
 
 namespace MonoDevelop.Projects
 {
-	[DataItem (FallbackType=typeof(UnknownConfiguration))]
-	public class SolutionItemConfiguration : ItemConfiguration
-	{
-		SolutionItem parentItem;
-		
-		public SolutionItemConfiguration (string id): base (id)
-		{
-		}
+  [DataItem (FallbackType=typeof(UnknownConfiguration))]
+  public class SolutionItemConfiguration : ItemConfiguration
+  {
+    SolutionItem parentItem;
+    
+    public SolutionItemConfiguration (string id): base (id)
+    {
+    }
 
-		internal SolutionItemConfiguration (string name, string platform)
-			: base (name, platform)
-		{
-		}
+    internal SolutionItemConfiguration (string name, string platform)
+      : base (name, platform)
+    {
+    }
 
-		public SolutionItem ParentItem {
-			get { return parentItem; }
-		}
-		
-		public virtual SolutionItemConfiguration FindBestMatch (SolutionItemConfigurationCollection configurations)
-		{
-			var configs = configurations.Cast<SolutionItemConfiguration> ();
-			return configs.FirstOrDefault (c => Name == c.Name && Platform == c.Platform)
-				?? configs.FirstOrDefault (c => Name == c.Name && (c.Platform == "" || c.Platform == "Any CPU"));
-		}
+    public SolutionItem ParentItem {
+      get { return parentItem; }
+    }
+    
+    public virtual SolutionItemConfiguration FindBestMatch (SolutionItemConfigurationCollection configurations)
+    {
+      var configs = configurations.Cast<SolutionItemConfiguration> ();
+      return configs.FirstOrDefault (c => Name == c.Name && Platform == c.Platform)
+        ?? configs.FirstOrDefault (c => Name == c.Name && (c.Platform == "" || c.Platform == "Any CPU"));
+    }
 
-		internal void SetParentItem (SolutionItem item)
-		{
-			parentItem = item;
-		}
-		
-		public override ConfigurationSelector Selector {
-			get { return new ItemConfigurationSelector (Id); }
-		}
-	}
+    internal void SetParentItem (SolutionItem item)
+    {
+      parentItem = item;
+    }
+    
+    public override ConfigurationSelector Selector {
+      get { return new ItemConfigurationSelector (Id); }
+    }
+  }
 }

@@ -28,42 +28,42 @@ using Xwt;
 
 namespace Samples
 {
-	public class ListViewCombos: VBox
-	{
-		public ListViewCombos ()
-		{
-			ListView list = new ListView ();
-			var indexField = new DataField<int> ();
+  public class ListViewCombos: VBox
+  {
+    public ListViewCombos ()
+    {
+      ListView list = new ListView ();
+      var indexField = new DataField<int> ();
 
-			var indexField2 = new DataField<int> ();
-			var itemsField = new DataField<ItemCollection> ();
-		
-			ListStore store = new ListStore (indexField, indexField2, itemsField);
-			list.DataSource = store;
-			list.GridLinesVisible = GridLines.Horizontal;
+      var indexField2 = new DataField<int> ();
+      var itemsField = new DataField<ItemCollection> ();
+    
+      ListStore store = new ListStore (indexField, indexField2, itemsField);
+      list.DataSource = store;
+      list.GridLinesVisible = GridLines.Horizontal;
 
-			var comboCellView = new ComboBoxCellView { Editable = true, SelectedIndexField = indexField };
-			comboCellView.Items.Add (1, "one");
-			comboCellView.Items.Add (2, "two");
-			comboCellView.Items.Add (3, "three");
+      var comboCellView = new ComboBoxCellView { Editable = true, SelectedIndexField = indexField };
+      comboCellView.Items.Add (1, "one");
+      comboCellView.Items.Add (2, "two");
+      comboCellView.Items.Add (3, "three");
 
-			list.Columns.Add (new ListViewColumn ("List 1", comboCellView));
+      list.Columns.Add (new ListViewColumn ("List 1", comboCellView));
 
-			var comboCellView2 = new ComboBoxCellView { Editable = true, SelectedIndexField = indexField2, ItemsField = itemsField };
-			list.Columns.Add (new ListViewColumn ("List 2", comboCellView2));
+      var comboCellView2 = new ComboBoxCellView { Editable = true, SelectedIndexField = indexField2, ItemsField = itemsField };
+      list.Columns.Add (new ListViewColumn ("List 2", comboCellView2));
 
-			int p = 0;
-			for (int n = 0; n < 10; n++) {
-				var r = store.AddRow ();
-				store.SetValue (r, indexField, n % 3);
-				var col = new ItemCollection ();
-				for (int i = 0; i < 3; i++) {
-					col.Add (p, "p" + p);
-					p++;
-				}
-				store.SetValues (r, indexField2, n % 3, itemsField, col);
-			}
-			PackStart (list, true);
-		}
-	}
+      int p = 0;
+      for (int n = 0; n < 10; n++) {
+        var r = store.AddRow ();
+        store.SetValue (r, indexField, n % 3);
+        var col = new ItemCollection ();
+        for (int i = 0; i < 3; i++) {
+          col.Add (p, "p" + p);
+          p++;
+        }
+        store.SetValues (r, indexField2, n % 3, itemsField, col);
+      }
+      PackStart (list, true);
+    }
+  }
 }

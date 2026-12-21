@@ -31,34 +31,34 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.GtkCore.Dialogs
 {
-	public class GtkDesignerOptionPanel: OptionsPanel
-	{
-		GtkDesignerOptionsPanelWidget widget;
+  public class GtkDesignerOptionPanel: OptionsPanel
+  {
+    GtkDesignerOptionsPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new GtkDesignerOptionsPanelWidget ();
-			widget.AutoSwitchLayout = GuiBuilderService.AutoSwitchGuiLayout;
-			return widget;
-		}
-		
-		public override void ApplyChanges ()
-		{
-			GuiBuilderService.AutoSwitchGuiLayout = widget.AutoSwitchLayout;
-		}
-	}
-	
-	[System.ComponentModel.ToolboxItem(true)]
-	public partial class GtkDesignerOptionsPanelWidget : Gtk.Bin
-	{
-		public GtkDesignerOptionsPanelWidget()
-		{
-			this.Build();
-		}
-		
-		public bool AutoSwitchLayout {
-			get { return checkSwitchLayout.Active; }
-			set { checkSwitchLayout.Active = value; }
-		}
-	}
+    public override Control CreatePanelWidget ()
+    {
+      widget = new GtkDesignerOptionsPanelWidget ();
+      widget.AutoSwitchLayout = GuiBuilderService.AutoSwitchGuiLayout;
+      return widget;
+    }
+    
+    public override void ApplyChanges ()
+    {
+      GuiBuilderService.AutoSwitchGuiLayout = widget.AutoSwitchLayout;
+    }
+  }
+  
+  [System.ComponentModel.ToolboxItem(true)]
+  public partial class GtkDesignerOptionsPanelWidget : Gtk.Bin
+  {
+    public GtkDesignerOptionsPanelWidget()
+    {
+      this.Build();
+    }
+    
+    public bool AutoSwitchLayout {
+      get { return checkSwitchLayout.Active; }
+      set { checkSwitchLayout.Active = value; }
+    }
+  }
 }

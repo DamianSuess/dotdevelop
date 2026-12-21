@@ -31,111 +31,111 @@ using Xwt;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal partial class AddPackageSourceDialog : Dialog
-	{
-		TextEntry packageSourceNameTextEntry;
-		TextEntry packageSourceUrlTextEntry;
-		TextEntry packageSourceUserNameTextEntry;
-		PasswordEntry packageSourcePasswordTextEntry;
-		DialogButton addPackageSourceButton;
-		DialogButton savePackageSourceButton;
-		Button browseButton;
+  internal partial class AddPackageSourceDialog : Dialog
+  {
+    TextEntry packageSourceNameTextEntry;
+    TextEntry packageSourceUrlTextEntry;
+    TextEntry packageSourceUserNameTextEntry;
+    PasswordEntry packageSourcePasswordTextEntry;
+    DialogButton addPackageSourceButton;
+    DialogButton savePackageSourceButton;
+    Button browseButton;
 
-		void Build ()
-		{
-			Width = 400;
-			Title = GettextCatalog.GetString ("Add Package Source");
-			int labelWidth = 80;
+    void Build ()
+    {
+      Width = 400;
+      Title = GettextCatalog.GetString ("Add Package Source");
+      int labelWidth = 80;
 
-			var mainVBox = new VBox ();
-			mainVBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
-			Content = mainVBox;
+      var mainVBox = new VBox ();
+      mainVBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
+      Content = mainVBox;
 
-			// Package source name.
-			var packageSourceNameHBox = new HBox ();
-			packageSourceNameHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
-			mainVBox.PackStart (packageSourceNameHBox);
+      // Package source name.
+      var packageSourceNameHBox = new HBox ();
+      packageSourceNameHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
+      mainVBox.PackStart (packageSourceNameHBox);
 
-			var packageSourceNameLabel = new Label ();
-			packageSourceNameLabel.Text = GettextCatalog.GetString ("Name");
-			packageSourceNameLabel.TextAlignment = Alignment.End;
-			packageSourceNameLabel.WidthRequest = labelWidth;
-			packageSourceNameHBox.PackStart (packageSourceNameLabel);
+      var packageSourceNameLabel = new Label ();
+      packageSourceNameLabel.Text = GettextCatalog.GetString ("Name");
+      packageSourceNameLabel.TextAlignment = Alignment.End;
+      packageSourceNameLabel.WidthRequest = labelWidth;
+      packageSourceNameHBox.PackStart (packageSourceNameLabel);
 
-			packageSourceNameTextEntry = new TextEntry ();
-			packageSourceNameTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.name", packageSourceNameLabel,
-			                                                             GettextCatalog.GetString ("Enter the name for this package source"));
-			packageSourceNameHBox.PackEnd (packageSourceNameTextEntry, true);
+      packageSourceNameTextEntry = new TextEntry ();
+      packageSourceNameTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.name", packageSourceNameLabel,
+                                                                   GettextCatalog.GetString ("Enter the name for this package source"));
+      packageSourceNameHBox.PackEnd (packageSourceNameTextEntry, true);
 
-			// Package source URL.
-			var packageSourceUrlHBox = new HBox ();
-			packageSourceUrlHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
-			mainVBox.PackStart (packageSourceUrlHBox);
+      // Package source URL.
+      var packageSourceUrlHBox = new HBox ();
+      packageSourceUrlHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
+      mainVBox.PackStart (packageSourceUrlHBox);
 
-			var packageSourceUrlLabel = new Label ();
-			packageSourceUrlLabel.Text = GettextCatalog.GetString ("Location");
-			packageSourceUrlLabel.TextAlignment = Alignment.End;
-			packageSourceUrlLabel.WidthRequest = labelWidth;
-			packageSourceUrlHBox.PackStart (packageSourceUrlLabel);
+      var packageSourceUrlLabel = new Label ();
+      packageSourceUrlLabel.Text = GettextCatalog.GetString ("Location");
+      packageSourceUrlLabel.TextAlignment = Alignment.End;
+      packageSourceUrlLabel.WidthRequest = labelWidth;
+      packageSourceUrlHBox.PackStart (packageSourceUrlLabel);
 
-			packageSourceUrlTextEntry = new TextEntry ();
-			packageSourceUrlTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.url", packageSourceUrlLabel,
-			                                                            GettextCatalog.GetString ("Enter the URL for this package source"));
-			packageSourceUrlTextEntry.PlaceholderText = GettextCatalog.GetString ("URL or folder");
-			packageSourceUrlHBox.PackStart (packageSourceUrlTextEntry, true);
+      packageSourceUrlTextEntry = new TextEntry ();
+      packageSourceUrlTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.url", packageSourceUrlLabel,
+                                                                  GettextCatalog.GetString ("Enter the URL for this package source"));
+      packageSourceUrlTextEntry.PlaceholderText = GettextCatalog.GetString ("URL or folder");
+      packageSourceUrlHBox.PackStart (packageSourceUrlTextEntry, true);
 
-			browseButton = new Button ();
-			browseButton.Label = GettextCatalog.GetString ("_Browse...");
-			packageSourceUrlHBox.PackStart (browseButton);
+      browseButton = new Button ();
+      browseButton.Label = GettextCatalog.GetString ("_Browse...");
+      packageSourceUrlHBox.PackStart (browseButton);
 
-			// Package source username.
-			var packageSourceUserNameHBox = new HBox ();
-			packageSourceUserNameHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
-			mainVBox.PackStart (packageSourceUserNameHBox);
+      // Package source username.
+      var packageSourceUserNameHBox = new HBox ();
+      packageSourceUserNameHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
+      mainVBox.PackStart (packageSourceUserNameHBox);
 
-			var packageSourceUserNameLabel = new Label ();
-			packageSourceUserNameLabel.Text = GettextCatalog.GetString ("Username");
-			packageSourceUserNameLabel.TextAlignment = Alignment.End;
-			packageSourceUserNameLabel.WidthRequest = labelWidth;
-			packageSourceUserNameHBox.PackStart (packageSourceUserNameLabel);
+      var packageSourceUserNameLabel = new Label ();
+      packageSourceUserNameLabel.Text = GettextCatalog.GetString ("Username");
+      packageSourceUserNameLabel.TextAlignment = Alignment.End;
+      packageSourceUserNameLabel.WidthRequest = labelWidth;
+      packageSourceUserNameHBox.PackStart (packageSourceUserNameLabel);
 
-			packageSourceUserNameTextEntry = new TextEntry ();
-			packageSourceUserNameTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.username", packageSourceUserNameLabel,
-			                                                                 GettextCatalog.GetString ("Enter the username (if required) for this package source"));
-			packageSourceUserNameTextEntry.PlaceholderText = GettextCatalog.GetString ("Private sources only");
-			packageSourceUserNameHBox.PackEnd (packageSourceUserNameTextEntry, true);
+      packageSourceUserNameTextEntry = new TextEntry ();
+      packageSourceUserNameTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.username", packageSourceUserNameLabel,
+                                                                       GettextCatalog.GetString ("Enter the username (if required) for this package source"));
+      packageSourceUserNameTextEntry.PlaceholderText = GettextCatalog.GetString ("Private sources only");
+      packageSourceUserNameHBox.PackEnd (packageSourceUserNameTextEntry, true);
 
-			// Package source password.
-			var packageSourcePasswordHBox = new HBox ();
-			packageSourcePasswordHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
-			mainVBox.PackStart (packageSourcePasswordHBox);
+      // Package source password.
+      var packageSourcePasswordHBox = new HBox ();
+      packageSourcePasswordHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
+      mainVBox.PackStart (packageSourcePasswordHBox);
 
-			var packageSourcePasswordLabel = new Label ();
-			packageSourcePasswordLabel.Text = GettextCatalog.GetString ("Password");
-			packageSourcePasswordLabel.TextAlignment = Alignment.End;
-			packageSourcePasswordLabel.WidthRequest = labelWidth;
-			packageSourcePasswordHBox.PackStart (packageSourcePasswordLabel);
+      var packageSourcePasswordLabel = new Label ();
+      packageSourcePasswordLabel.Text = GettextCatalog.GetString ("Password");
+      packageSourcePasswordLabel.TextAlignment = Alignment.End;
+      packageSourcePasswordLabel.WidthRequest = labelWidth;
+      packageSourcePasswordHBox.PackStart (packageSourcePasswordLabel);
 
-			packageSourcePasswordTextEntry = new PasswordEntry ();
-			packageSourcePasswordTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.password", packageSourcePasswordLabel,
-			                                                                 GettextCatalog.GetString ("Enter the password (if required) for this package source"));
-			packageSourcePasswordTextEntry.PlaceholderText = GettextCatalog.GetString ("Private sources only");
-			packageSourcePasswordHBox.PackEnd (packageSourcePasswordTextEntry, true);
+      packageSourcePasswordTextEntry = new PasswordEntry ();
+      packageSourcePasswordTextEntry.SetCommonAccessibilityAttributes ("PackageSourceDialog.password", packageSourcePasswordLabel,
+                                                                       GettextCatalog.GetString ("Enter the password (if required) for this package source"));
+      packageSourcePasswordTextEntry.PlaceholderText = GettextCatalog.GetString ("Private sources only");
+      packageSourcePasswordHBox.PackEnd (packageSourcePasswordTextEntry, true);
 
-			// Buttons at bottom of dialog.
-			var cancelButton = new DialogButton (Command.Cancel);
-			Buttons.Add (cancelButton);
+      // Buttons at bottom of dialog.
+      var cancelButton = new DialogButton (Command.Cancel);
+      Buttons.Add (cancelButton);
 
-			addPackageSourceButton = new DialogButton (Command.Ok);
-			addPackageSourceButton.Label = GettextCatalog.GetString ("Add Source");
-			addPackageSourceButton.Sensitive = false;
-			Buttons.Add (addPackageSourceButton);
+      addPackageSourceButton = new DialogButton (Command.Ok);
+      addPackageSourceButton.Label = GettextCatalog.GetString ("Add Source");
+      addPackageSourceButton.Sensitive = false;
+      Buttons.Add (addPackageSourceButton);
 
-			savePackageSourceButton = new DialogButton (Command.Apply);
-			savePackageSourceButton.Label = GettextCatalog.GetString ("Save");
-			savePackageSourceButton.Visible = false;
-			Buttons.Add (savePackageSourceButton);
-		}
-	}
+      savePackageSourceButton = new DialogButton (Command.Apply);
+      savePackageSourceButton.Label = GettextCatalog.GetString ("Save");
+      savePackageSourceButton.Visible = false;
+      Buttons.Add (savePackageSourceButton);
+    }
+  }
 }
 

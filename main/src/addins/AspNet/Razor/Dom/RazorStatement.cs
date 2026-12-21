@@ -2,7 +2,7 @@
 // RazorStatement.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,28 +30,28 @@ using MonoDevelop.Ide.Editor;
 namespace MonoDevelop.AspNet.Razor.Dom
 {
 
-	public class RazorStatement : RazorCodeFragment
-	{
-		public RazorStatement (DocumentLocation start) : base (start)
-		{
-		}
+  public class RazorStatement : RazorCodeFragment
+  {
+    public RazorStatement (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected RazorStatement ()
-		{
-		}
+    protected RazorStatement ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new RazorStatement ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new RazorStatement ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[RazorStatement Location='{0}'", Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[RazorStatement Location='{0}'", Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "@" + Name; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "@" + Name; }
+    }
+  }
 }

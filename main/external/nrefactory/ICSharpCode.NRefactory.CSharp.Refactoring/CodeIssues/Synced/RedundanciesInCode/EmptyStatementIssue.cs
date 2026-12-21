@@ -30,39 +30,39 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Empty statement is redundant",
-		Description = "Empty statement is redundant",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "EmptyStatement")]
-	public class EmptyStatementIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Empty statement is redundant",
+    Description = "Empty statement is redundant",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "EmptyStatement")]
+  public class EmptyStatementIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<EmptyStatementIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<EmptyStatementIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitEmptyStatement(EmptyStatement emptyStatement)
-			{
-				if (UseAsAndNullCheckAction.IsEmbeddedStatement(emptyStatement))
-					return;
-				if (emptyStatement.GetPrevSibling(s => s.Role == BlockStatement.StatementRole) is LabelStatement)
-					return;
-				AddIssue(new CodeIssue(
-					emptyStatement,
-					ctx.TranslateString("Empty statement is redundant"),
-					ctx.TranslateString("Remove ';'"),
-					s => s.Remove(emptyStatement)
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+      public override void VisitEmptyStatement(EmptyStatement emptyStatement)
+      {
+        if (UseAsAndNullCheckAction.IsEmbeddedStatement(emptyStatement))
+          return;
+        if (emptyStatement.GetPrevSibling(s => s.Role == BlockStatement.StatementRole) is LabelStatement)
+          return;
+        AddIssue(new CodeIssue(
+          emptyStatement,
+          ctx.TranslateString("Empty statement is redundant"),
+          ctx.TranslateString("Remove ';'"),
+          s => s.Remove(emptyStatement)
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

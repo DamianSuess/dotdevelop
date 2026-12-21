@@ -164,25 +164,25 @@ public class CFG : Graph {
         string name = method.DeclaringType.Name + "." + method.Name + ".dot";
         FileMode mode = FileMode.Create;
         StreamWriter writer = new StreamWriter(new FileStream(name, mode));
-		writer.WriteLine ("digraph {0} (", method.Name);
+    writer.WriteLine ("digraph {0} (", method.Name);
         foreach(Node node in Nodes) {
             BasicBlock bb = (BasicBlock)node;
-	   	writer.WriteLine ("    \"{0}\" [ label = \"{1}\" ];", bb, bb);
+       writer.WriteLine ("    \"{0}\" [ label = \"{1}\" ];", bb, bb);
         }
 
         foreach(Edge edge in Edges) {
             CFGEdge ce = (CFGEdge)edge;
             writer.Write("    \"{0}\" -> \"{1}\"", ce.Start, ce.End);
             if(ce.Type == CFGEdgeType.Branch) {
-		    writer.WriteLine (" [ label = \"branch\" ];");
+        writer.WriteLine (" [ label = \"branch\" ];");
             } else if(ce.Type == CFGEdgeType.Forward) {
-		    writer.WriteLine (" [ label = \"forward\" ];");
+        writer.WriteLine (" [ label = \"forward\" ];");
             } else if(ce.Type == CFGEdgeType.Return) {
-		    writer.WriteLine (" [ label = \"return\" ];");
+        writer.WriteLine (" [ label = \"return\" ];");
             } else if(ce.Type == CFGEdgeType.Exception) {
-		    writer.WriteLine (" [ label = \"exception\" ];");
+        writer.WriteLine (" [ label = \"exception\" ];");
             } else {
-		    writer.WriteLine (" [ label = \"unknown\" ];");
+        writer.WriteLine (" [ label = \"unknown\" ];");
             }
         }
         writer.WriteLine (")");

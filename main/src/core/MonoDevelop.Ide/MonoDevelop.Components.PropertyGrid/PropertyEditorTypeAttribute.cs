@@ -5,7 +5,7 @@
  * editing of all of an object's public properties 
  * 
  * Authors: 
- * 	Eric Butler <eric@extremeboredom.net>
+ *   Eric Butler <eric@extremeboredom.net>
  *  
  * Copyright (C) 2005 Eric Butler
  *
@@ -35,29 +35,29 @@ using System;
 
 namespace MonoDevelop.Components.PropertyGrid
 {
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
-	public class PropertyEditorTypeAttribute : Attribute
-	{
-		private Type type;
-		private bool inherits = false;
-		
-		public PropertyEditorTypeAttribute (Type type)
-		{
-			this.type = type;
-		}
-		
-		public PropertyEditorTypeAttribute (Type myType, bool inherits)
-		{
-			this.type = myType;
-			this.inherits = inherits;
-		}
-		
-		public bool Inherits {
-			get { return inherits; }
-		}
-		
-		public Type Type {
-			get {return type; }
-		}
-	}
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
+  public class PropertyEditorTypeAttribute : Attribute
+  {
+    private Type type;
+    private bool inherits = false;
+    
+    public PropertyEditorTypeAttribute (Type type)
+    {
+      this.type = type;
+    }
+    
+    public PropertyEditorTypeAttribute (Type myType, bool inherits)
+    {
+      this.type = myType;
+      this.inherits = inherits;
+    }
+    
+    public bool Inherits {
+      get { return inherits; }
+    }
+    
+    public Type Type {
+      get {return type; }
+    }
+  }
 }

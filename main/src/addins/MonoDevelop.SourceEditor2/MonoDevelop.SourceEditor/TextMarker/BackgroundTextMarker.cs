@@ -33,71 +33,71 @@ using Cairo;
 
 namespace MonoDevelop.SourceEditor
 {
-	class BackgroundTextMarker : TextSegmentMarker, IGenericTextSegmentMarker
-	{
-		HslColor? color;
+  class BackgroundTextMarker : TextSegmentMarker, IGenericTextSegmentMarker
+  {
+    HslColor? color;
 
-		TextSegmentMarkerEffect IGenericTextSegmentMarker.Effect {
-			get => TextSegmentMarkerEffect.Background;
-		}
+    TextSegmentMarkerEffect IGenericTextSegmentMarker.Effect {
+      get => TextSegmentMarkerEffect.Background;
+    }
 
-		public HslColor Color { get => color.HasValue ? color.Value : default (HslColor); set => color = value; }
+    public HslColor Color { get => color.HasValue ? color.Value : default (HslColor); set => color = value; }
 
 #pragma warning disable 0067
-		public event EventHandler<TextMarkerMouseEventArgs> MousePressed;
+    public event EventHandler<TextMarkerMouseEventArgs> MousePressed;
 
-		public event EventHandler<TextMarkerMouseEventArgs> MouseHover;
+    public event EventHandler<TextMarkerMouseEventArgs> MouseHover;
 #pragma warning restore 0067
 
-		object ITextSegmentMarker.Tag { get; set; }
+    object ITextSegmentMarker.Tag { get; set; }
 
-		public BackgroundTextMarker (ISegment segment, HslColor? color = null) : base (segment)
-		{
-			this.color = color;
-		}
+    public BackgroundTextMarker (ISegment segment, HslColor? color = null) : base (segment)
+    {
+      this.color = color;
+    }
 
-		public override void DrawBackground (MonoTextEditor editor, Context cr, LineMetrics metrics, int startOffset, int endOffset)
-		{
-			if (!color.HasValue)
-				return;
-			int markerStart = Segment.Offset;
-			int markerEnd = Segment.EndOffset;
+    public override void DrawBackground (MonoTextEditor editor, Context cr, LineMetrics metrics, int startOffset, int endOffset)
+    {
+      if (!color.HasValue)
+        return;
+      int markerStart = Segment.Offset;
+      int markerEnd = Segment.EndOffset;
 
-			if (markerEnd < startOffset || markerStart > endOffset)
-				return;
+      if (markerEnd < startOffset || markerStart > endOffset)
+        return;
 
-			double @from;
-			double to;
-			var startXPos = metrics.TextRenderStartPosition;
-			var endXPos = metrics.TextRenderEndPosition;
-			var y = metrics.LineYRenderStartPosition;
-			if (markerStart < startOffset && endOffset < markerEnd) {
-				@from = startXPos;
-				to = endXPos;
-			} else {
-				int start = startOffset < markerStart ? markerStart : startOffset;
-				int end = endOffset < markerEnd ? endOffset : markerEnd;
+      double @from;
+      double to;
+      var startXPos = metrics.TextRenderStartPosition;
+      var endXPos = metrics.TextRenderEndPosition;
+      var y = metrics.LineYRenderStartPosition;
+      if (markerStart < startOffset && endOffset < markerEnd) {
+        @from = startXPos;
+        to = endXPos;
+      } else {
+        int start = startOffset < markerStart ? markerStart : startOffset;
+        int end = endOffset < markerEnd ? endOffset : markerEnd;
 
-				uint curIndex = 0, byteIndex = 0;
-				TextViewMargin.TranslateToUTF8Index (metrics.Layout.Text, (uint)(start - startOffset), ref curIndex, ref byteIndex);
+        uint curIndex = 0, byteIndex = 0;
+        TextViewMargin.TranslateToUTF8Index (metrics.Layout.Text, (uint)(start - startOffset), ref curIndex, ref byteIndex);
 
-				int x_pos = metrics.Layout.IndexToPos ((int)byteIndex).X;
+        int x_pos = metrics.Layout.IndexToPos ((int)byteIndex).X;
 
-				@from = startXPos + (int)(x_pos / Pango.Scale.PangoScale);
+        @from = startXPos + (int)(x_pos / Pango.Scale.PangoScale);
 
-				TextViewMargin.TranslateToUTF8Index (metrics.Layout.Text, (uint)(end - startOffset), ref curIndex, ref byteIndex);
-				x_pos = metrics.Layout.IndexToPos ((int)byteIndex).X;
+        TextViewMargin.TranslateToUTF8Index (metrics.Layout.Text, (uint)(end - startOffset), ref curIndex, ref byteIndex);
+        x_pos = metrics.Layout.IndexToPos ((int)byteIndex).X;
 
-				to = startXPos + (int)(x_pos / Pango.Scale.PangoScale);
-			}
+        to = startXPos + (int)(x_pos / Pango.Scale.PangoScale);
+      }
 
-			@from = Math.Max (@from, editor.TextViewMargin.XOffset);
-			to = Math.Max (to, editor.TextViewMargin.XOffset);
-			if (@from < to) {
-				cr.SetSourceColor (Color);
-				cr.RoundedRectangle (@from - 0.5, y + 0.5, to - @from + 1, editor.LineHeight - 1, 2);
-				cr.FillPreserve ();
-			}
-		}
-	}
+      @from = Math.Max (@from, editor.TextViewMargin.XOffset);
+      to = Math.Max (to, editor.TextViewMargin.XOffset);
+      if (@from < to) {
+        cr.SetSourceColor (Color);
+        cr.RoundedRectangle (@from - 0.5, y + 0.5, to - @from + 1, editor.LineHeight - 1, 2);
+        cr.FillPreserve ();
+      }
+    }
+  }
 }

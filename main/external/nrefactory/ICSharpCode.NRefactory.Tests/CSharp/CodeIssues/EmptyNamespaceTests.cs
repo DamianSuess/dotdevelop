@@ -30,60 +30,60 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	public class EmptyNamespaceTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase()
-		{
-			var input = @"
+  public class EmptyNamespaceTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase()
+    {
+      var input = @"
 namespace Foo
 {
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 ");
-		}
+    }
 
-		[Test]
-		public void TestCaseWithRegions()
-		{
-			var input = @"
+    [Test]
+    public void TestCaseWithRegions()
+    {
+      var input = @"
 namespace Foo
 {
 	#region Bar
 	#endregion
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 ");
-		}
+    }
 
-		[Test]
-		public void TestCaseWithUsing()
-		{
-			var input = @"
+    [Test]
+    public void TestCaseWithUsing()
+    {
+      var input = @"
 namespace Foo
 {
 	using System;
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 ");
-		}
+    }
 
-		[Test]
-		public void TestCaseWithNesting()
-		{
-			var input = @"
+    [Test]
+    public void TestCaseWithNesting()
+    {
+      var input = @"
 namespace Foo
 {
 	namespace Bar
@@ -91,19 +91,19 @@ namespace Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 namespace Foo
 {
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForNonEmpty()
-		{
-			var input = @"
+    [Test]
+    public void TestDisabledForNonEmpty()
+    {
+      var input = @"
 namespace Foo
 {
 	class Bar
@@ -111,15 +111,15 @@ namespace Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestDisabledForRegionsWithClasses()
-		{
-			var input = @"
+    [Test]
+    public void TestDisabledForRegionsWithClasses()
+    {
+      var input = @"
 namespace Foo
 {
 	#region Baz
@@ -129,20 +129,20 @@ namespace Foo
 	#endregion
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyNamespaceIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			var input = @"// ReSharper disable once EmptyNamespace
+    [Test]
+    public void TestDisable()
+    {
+      var input = @"// ReSharper disable once EmptyNamespace
 namespace Foo
 {
 }";
-			TestWrongContext<EmptyNamespaceIssue>(input);
-		}
-	}
+      TestWrongContext<EmptyNamespaceIssue>(input);
+    }
+  }
 }
 

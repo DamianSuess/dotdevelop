@@ -29,11 +29,11 @@ using System.Collections.ObjectModel;
 
 namespace Xwt
 {
-	public class WidgetCollection: Collection<Widget>
-	{
-		public WidgetCollection ()
-		{
-		}
-	}
+  public class WidgetCollection: Collection<Widget>
+  {
+    public WidgetCollection ()
+    {
+    }
+  }
 }
 

@@ -32,71 +32,71 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class UnitTestResultsStore
-	{
-		UnitTest test;
-		IResultsStore store;
+  public class UnitTestResultsStore
+  {
+    UnitTest test;
+    IResultsStore store;
 
-		internal UnitTestResultsStore (UnitTest test, IResultsStore store)
-		{
-			this.test = test;
-			this.store = store;
-		}
+    internal UnitTestResultsStore (UnitTest test, IResultsStore store)
+    {
+      this.test = test;
+      this.store = store;
+    }
 
-		public UnitTestResult GetLastResult (DateTime date)
-		{
-			try {
-				if (store != null)
-					return store.GetLastResult (test.ActiveConfiguration, test, date);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
-			}
-			return null;
-		}
+    public UnitTestResult GetLastResult (DateTime date)
+    {
+      try {
+        if (store != null)
+          return store.GetLastResult (test.ActiveConfiguration, test, date);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
+      }
+      return null;
+    }
 
-		public UnitTestResult GetNextResult (DateTime date)
-		{
-			try {
-				if (store != null)
-					return store.GetNextResult (test.ActiveConfiguration, test, date);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
-			}
-			return null;
-		}
+    public UnitTestResult GetNextResult (DateTime date)
+    {
+      try {
+        if (store != null)
+          return store.GetNextResult (test.ActiveConfiguration, test, date);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
+      }
+      return null;
+    }
 
-		public UnitTestResult GetPreviousResult (DateTime date)
-		{
-			try {
-				if (store != null)
-					return store.GetPreviousResult (test.ActiveConfiguration, test, date);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
-			}
-			return null;
-		}
+    public UnitTestResult GetPreviousResult (DateTime date)
+    {
+      try {
+        if (store != null)
+          return store.GetPreviousResult (test.ActiveConfiguration, test, date);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
+      }
+      return null;
+    }
 
-		public UnitTestResult [] GetResults (DateTime startDate, DateTime endDate)
-		{
-			try {
-				if (store != null)
-					return store.GetResults (test.ActiveConfiguration, test, startDate, endDate);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
-			}
-			return new UnitTestResult [0];
-		}
+    public UnitTestResult [] GetResults (DateTime startDate, DateTime endDate)
+    {
+      try {
+        if (store != null)
+          return store.GetResults (test.ActiveConfiguration, test, startDate, endDate);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
+      }
+      return new UnitTestResult [0];
+    }
 
-		public UnitTestResult [] GetResultsToDate (DateTime endDate, int count)
-		{
-			try {
-				if (store != null)
-					return store.GetResultsToDate (test.ActiveConfiguration, test, endDate, count);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
-			}
-			return new UnitTestResult [0];
-		}
-	}
+    public UnitTestResult [] GetResultsToDate (DateTime endDate, int count)
+    {
+      try {
+        if (store != null)
+          return store.GetResultsToDate (test.ActiveConfiguration, test, endDate, count);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Test store query failed. Test history data may be corrupt.", ex);
+      }
+      return new UnitTestResult [0];
+    }
+  }
 }
 

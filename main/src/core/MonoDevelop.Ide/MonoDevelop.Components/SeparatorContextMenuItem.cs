@@ -28,10 +28,10 @@ using System;
 
 namespace MonoDevelop.Components
 {
-	public class SeparatorContextMenuItem: ContextMenuItem
-	{
-		public SeparatorContextMenuItem ()
-		{
-		}
-	}
+  public class SeparatorContextMenuItem: ContextMenuItem
+  {
+    public SeparatorContextMenuItem ()
+    {
+    }
+  }
 }

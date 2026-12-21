@@ -37,27 +37,27 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.AspNet.WebForms
 {
-	class WebFormsCodeBehindTypeNameCache : ProjectFileCache<Project,string>
-	{
-		public WebFormsCodeBehindTypeNameCache (Project proj) : base (proj)
-		{
-		}
+  class WebFormsCodeBehindTypeNameCache : ProjectFileCache<Project,string>
+  {
+    public WebFormsCodeBehindTypeNameCache (Project proj) : base (proj)
+    {
+    }
 
-		protected override string GenerateInfo (string filename)
-		{
-			try {
-				var doc = IdeApp.TypeSystemService.ParseFile (null, filename, IdeServices.DesktopService.GetMimeTypeForUri (filename), StringTextSource.ReadFrom (filename)).Result as WebFormsParsedDocument;
-				if (doc != null && !string.IsNullOrEmpty (doc.Info.InheritedClass))
-					return doc.Info.InheritedClass;
-			} catch (Exception ex) {
-				LoggingService.LogError ("Error reading codebehind name for file '" + filename + "'", ex);
-			}
-			return null;
-		}
+    protected override string GenerateInfo (string filename)
+    {
+      try {
+        var doc = IdeApp.TypeSystemService.ParseFile (null, filename, IdeServices.DesktopService.GetMimeTypeForUri (filename), StringTextSource.ReadFrom (filename)).Result as WebFormsParsedDocument;
+        if (doc != null && !string.IsNullOrEmpty (doc.Info.InheritedClass))
+          return doc.Info.InheritedClass;
+      } catch (Exception ex) {
+        LoggingService.LogError ("Error reading codebehind name for file '" + filename + "'", ex);
+      }
+      return null;
+    }
 
-		public string GetCodeBehindTypeName (string fileName)
-		{
-			return Get (fileName);
-		}
-	}
+    public string GetCodeBehindTypeName (string fileName)
+    {
+      return Get (fileName);
+    }
+  }
 }

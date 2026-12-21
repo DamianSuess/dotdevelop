@@ -34,64 +34,64 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProjectTemplateSourceRepositoryProvider
-	{
-		ISourceRepositoryProvider provider;
-		List<SourceRepository> projectTemplateRepositories;
-		SourceRepository nugetSourceRepository;
+  internal class ProjectTemplateSourceRepositoryProvider
+  {
+    ISourceRepositoryProvider provider;
+    List<SourceRepository> projectTemplateRepositories;
+    SourceRepository nugetSourceRepository;
 
-		public ProjectTemplateSourceRepositoryProvider ()
-		{
-			provider = SourceRepositoryProviderFactory.CreateSourceRepositoryProvider ();
-			var packageSource = new PackageSource (NuGetConstants.V3FeedUrl);
-			nugetSourceRepository = provider.CreateRepository (packageSource);
-		}
+    public ProjectTemplateSourceRepositoryProvider ()
+    {
+      provider = SourceRepositoryProviderFactory.CreateSourceRepositoryProvider ();
+      var packageSource = new PackageSource (NuGetConstants.V3FeedUrl);
+      nugetSourceRepository = provider.CreateRepository (packageSource);
+    }
 
-		public IEnumerable<SourceRepository> GetRepositories (ProjectTemplatePackageReference packageReference)
-		{
-			if (packageReference.Directory.IsNotNull) {
-				yield return CreateRepository (packageReference.Directory);
-				yield break;
-			}
+    public IEnumerable<SourceRepository> GetRepositories (ProjectTemplatePackageReference packageReference)
+    {
+      if (packageReference.Directory.IsNotNull) {
+        yield return CreateRepository (packageReference.Directory);
+        yield break;
+      }
 
-			foreach (SourceRepository sourceRepository in GetProjectTemplateRepositories ()) {
-				if (!packageReference.IsLocalPackage || sourceRepository.PackageSource.IsLocal) {
-					yield return sourceRepository;
-				}
-			}
+      foreach (SourceRepository sourceRepository in GetProjectTemplateRepositories ()) {
+        if (!packageReference.IsLocalPackage || sourceRepository.PackageSource.IsLocal) {
+          yield return sourceRepository;
+        }
+      }
 
-			if (!packageReference.IsLocalPackage) {
-				yield return nugetSourceRepository;
-			}
-		}
+      if (!packageReference.IsLocalPackage) {
+        yield return nugetSourceRepository;
+      }
+    }
 
-		IEnumerable<SourceRepository> GetProjectTemplateRepositories ()
-		{
-			if (projectTemplateRepositories == null) {
-				projectTemplateRepositories = GetProjectTemplatePackageSources ()
-					.Select (provider.CreateRepository)
-					.ToList ();
-			}
+    IEnumerable<SourceRepository> GetProjectTemplateRepositories ()
+    {
+      if (projectTemplateRepositories == null) {
+        projectTemplateRepositories = GetProjectTemplatePackageSources ()
+          .Select (provider.CreateRepository)
+          .ToList ();
+      }
 
-			return projectTemplateRepositories;
-		}
+      return projectTemplateRepositories;
+    }
 
-		IEnumerable<PackageSource> GetProjectTemplatePackageSources ()
-		{
-			var packageSources = new List<PackageSource> ();
+    IEnumerable<PackageSource> GetProjectTemplatePackageSources ()
+    {
+      var packageSources = new List<PackageSource> ();
 
-			foreach (PackageRepositoryNode node in AddinManager.GetExtensionNodes ("/MonoDevelop/Ide/ProjectTemplatePackageRepositories")) {
-				packageSources.Add (node.CreatePackageSource ());
-			}
+      foreach (PackageRepositoryNode node in AddinManager.GetExtensionNodes ("/MonoDevelop/Ide/ProjectTemplatePackageRepositories")) {
+        packageSources.Add (node.CreatePackageSource ());
+      }
 
-			return packageSources;
-		}
+      return packageSources;
+    }
 
-		SourceRepository CreateRepository (FilePath directory)
-		{
-			var source = new PackageSource (directory);
-			return provider.CreateRepository (source);
-		}
-	}
+    SourceRepository CreateRepository (FilePath directory)
+    {
+      var source = new PackageSource (directory);
+      return provider.CreateRepository (source);
+    }
+  }
 }
 

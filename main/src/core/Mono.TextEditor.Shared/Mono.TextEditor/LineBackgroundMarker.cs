@@ -31,24 +31,24 @@ using MonoDevelop.Components;
 
 namespace Mono.TextEditor
 {
-	class LineBackgroundMarker: TextLineMarker
-	{
-		Cairo.Color color;
-		
-		public LineBackgroundMarker (Cairo.Color color)
-		{
-			this.color = color;
-		}
+  class LineBackgroundMarker: TextLineMarker
+  {
+    Cairo.Color color;
+    
+    public LineBackgroundMarker (Cairo.Color color)
+    {
+      this.color = color;
+    }
 
-		public override bool DrawBackground (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
-		{
-			if (metrics.SelectionStart > 0)
-				return true;
-			cr.SetSourceColor (color);
-			cr.Rectangle (metrics.TextRenderStartPosition, metrics.LineYRenderStartPosition, metrics.TextRenderEndPosition - metrics.TextRenderStartPosition, editor.LineHeight);
-			cr.Fill ();
-			return true;
-		}
-	}
-	
+    public override bool DrawBackground (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
+    {
+      if (metrics.SelectionStart > 0)
+        return true;
+      cr.SetSourceColor (color);
+      cr.Rectangle (metrics.TextRenderStartPosition, metrics.LineYRenderStartPosition, metrics.TextRenderEndPosition - metrics.TextRenderStartPosition, editor.LineHeight);
+      cr.Fill ();
+      return true;
+    }
+  }
+  
 }

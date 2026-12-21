@@ -35,47 +35,47 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.SourceEditor
 {
-	class MarkerOperationsHandler : CommandHandler
-	{
-		protected override void Run (object data)
-		{
-			UrlMarker urlMarker = data as UrlMarker;
-			if (urlMarker == null)
-				return;
-			try {
-				if (urlMarker.UrlType == UrlType.Email) {
-					System.Diagnostics.Process.Start ("mailto:" + urlMarker.Url);
-				} else {
-					System.Diagnostics.Process.Start (urlMarker.Url);
-				}
-			} catch (Exception) {
-				MessageService.ShowError (GettextCatalog.GetString ("Could not open the url {0}", urlMarker.Url));
-			}
-		}
-		
-		protected override void Update (CommandArrayInfo ainfo)
-		{
-			MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
-			if (doc != null) {
-				SourceEditorView view = IdeApp.Workbench.ActiveDocument.GetContent <SourceEditorView>();
-				if (view != null) {
-					var location = view.TextEditor.Caret.Location;
-					if (location.IsEmpty)
-						return;
-					var line = view.Document.GetLine (location.Line);
-					if (line == null)
-						return;
-					foreach (TextLineMarker marker in view.Document.GetMarkers (line)) {
-						UrlMarker urlMarker = marker as UrlMarker;
-						if (urlMarker != null) {
-							if (urlMarker.StartColumn <= location.Column && location.Column < urlMarker.EndColumn) {
-								ainfo.Add (urlMarker.UrlType == UrlType.Email ? GettextCatalog.GetString ("_Write an e-mail to...") : GettextCatalog.GetString ("_Open URL..."), urlMarker);
-								ainfo.AddSeparator ();
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+  class MarkerOperationsHandler : CommandHandler
+  {
+    protected override void Run (object data)
+    {
+      UrlMarker urlMarker = data as UrlMarker;
+      if (urlMarker == null)
+        return;
+      try {
+        if (urlMarker.UrlType == UrlType.Email) {
+          System.Diagnostics.Process.Start ("mailto:" + urlMarker.Url);
+        } else {
+          System.Diagnostics.Process.Start (urlMarker.Url);
+        }
+      } catch (Exception) {
+        MessageService.ShowError (GettextCatalog.GetString ("Could not open the url {0}", urlMarker.Url));
+      }
+    }
+    
+    protected override void Update (CommandArrayInfo ainfo)
+    {
+      MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
+      if (doc != null) {
+        SourceEditorView view = IdeApp.Workbench.ActiveDocument.GetContent <SourceEditorView>();
+        if (view != null) {
+          var location = view.TextEditor.Caret.Location;
+          if (location.IsEmpty)
+            return;
+          var line = view.Document.GetLine (location.Line);
+          if (line == null)
+            return;
+          foreach (TextLineMarker marker in view.Document.GetMarkers (line)) {
+            UrlMarker urlMarker = marker as UrlMarker;
+            if (urlMarker != null) {
+              if (urlMarker.StartColumn <= location.Column && location.Column < urlMarker.EndColumn) {
+                ainfo.Add (urlMarker.UrlType == UrlType.Email ? GettextCatalog.GetString ("_Write an e-mail to...") : GettextCatalog.GetString ("_Open URL..."), urlMarker);
+                ainfo.AddSeparator ();
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

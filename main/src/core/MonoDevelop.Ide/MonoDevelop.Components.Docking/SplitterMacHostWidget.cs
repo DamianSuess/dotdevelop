@@ -34,34 +34,34 @@ using Gtk;
 
 namespace MonoDevelop.Components.Docking
 {
-	sealed class SplitterMacHostWidget : ISplitterWidget
-	{
-		readonly GtkNSViewHost host;
-		readonly MacSplitterWidget view;
+  sealed class SplitterMacHostWidget : ISplitterWidget
+  {
+    readonly GtkNSViewHost host;
+    readonly MacSplitterWidget view;
 
-		public SplitterMacHostWidget ()
-		{
-			view = new MacSplitterWidget ();
-			host = new GtkNSViewHost (view);
-		}
+    public SplitterMacHostWidget ()
+    {
+      view = new MacSplitterWidget ();
+      host = new GtkNSViewHost (view);
+    }
 
-		public Widget Parent => host.Parent;
+    public Widget Parent => host.Parent;
 
-		public bool Visible {
-			get => host.Visible;
-			set => host.Visible = value;
-		}
+    public bool Visible {
+      get => host.Visible;
+      set => host.Visible = value;
+    }
 
-		public Widget Widget => host;
+    public Widget Widget => host;
 
-		public void Init (DockGroup grp, int index) => view.Init (grp, index);
+    public void Init (DockGroup grp, int index) => view.Init (grp, index);
 
-		public void SizeAllocate (Rectangle rect) => host.SizeAllocate (rect);
+    public void SizeAllocate (Rectangle rect) => host.SizeAllocate (rect);
 
-		public void Hide () => host.Hide ();
+    public void Hide () => host.Hide ();
 
-		public void Show () => host.Show ();
-	}
+    public void Show () => host.Show ();
+  }
 }
 
 #endif

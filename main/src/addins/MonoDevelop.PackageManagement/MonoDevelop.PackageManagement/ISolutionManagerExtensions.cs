@@ -36,57 +36,57 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class ISolutionManagerExtensions
-	{
-		/// <summary>
-		/// Returns all the versions of the NuGet package used in all projects in the solution
-		/// ordered by latest version first.
-		/// </summary>
-		public static async Task<IEnumerable<NuGetVersion>> GetInstalledVersions (
-			this ISolutionManager solutionManager,
-			string packageId,
-			CancellationToken token = default (CancellationToken))
-		{
-			var versions = new List<NuGetVersion> ();
+  static class ISolutionManagerExtensions
+  {
+    /// <summary>
+    /// Returns all the versions of the NuGet package used in all projects in the solution
+    /// ordered by latest version first.
+    /// </summary>
+    public static async Task<IEnumerable<NuGetVersion>> GetInstalledVersions (
+      this ISolutionManager solutionManager,
+      string packageId,
+      CancellationToken token = default (CancellationToken))
+    {
+      var versions = new List<NuGetVersion> ();
 
-			foreach (NuGetProject project in await solutionManager.GetNuGetProjectsAsync ()) {
-				var packages = await project.GetInstalledPackagesAsync (token);
-				versions.AddRange (packages.Where (p => IsMatch (p, packageId))
-					.Select (p => p.PackageIdentity.Version));
-			}
+      foreach (NuGetProject project in await solutionManager.GetNuGetProjectsAsync ()) {
+        var packages = await project.GetInstalledPackagesAsync (token);
+        versions.AddRange (packages.Where (p => IsMatch (p, packageId))
+          .Select (p => p.PackageIdentity.Version));
+      }
 
-			return versions.Distinct ().OrderByDescending (version => version);
-		}
+      return versions.Distinct ().OrderByDescending (version => version);
+    }
 
-		public static async Task<IEnumerable<IDotNetProject>> GetProjectsWithInstalledPackage (
-			this ISolutionManager solutionManager,
-			string packageId,
-			string version,
-			CancellationToken token = default (CancellationToken))
-		{
-			var nugetVersion = new NuGetVersion (version);
+    public static async Task<IEnumerable<IDotNetProject>> GetProjectsWithInstalledPackage (
+      this ISolutionManager solutionManager,
+      string packageId,
+      string version,
+      CancellationToken token = default (CancellationToken))
+    {
+      var nugetVersion = new NuGetVersion (version);
 
-			var projects = new List<IDotNetProject> ();
+      var projects = new List<IDotNetProject> ();
 
-			foreach (NuGetProject project in await solutionManager.GetNuGetProjectsAsync ()) {
-				var packages = await project.GetInstalledPackagesAsync (token);
+      foreach (NuGetProject project in await solutionManager.GetNuGetProjectsAsync ()) {
+        var packages = await project.GetInstalledPackagesAsync (token);
 
-				if (packages.Any (p => IsMatch (p, packageId, nugetVersion)))
-					projects.Add (project.GetDotNetProject ());
-			}
+        if (packages.Any (p => IsMatch (p, packageId, nugetVersion)))
+          projects.Add (project.GetDotNetProject ());
+      }
 
-			return projects;
-		}
+      return projects;
+    }
 
-		static bool IsMatch (PackageReference package, string packageId, NuGetVersion version = null)
-		{
-			if (!StringComparer.OrdinalIgnoreCase.Equals (package.PackageIdentity.Id, packageId))
-				return false;
+    static bool IsMatch (PackageReference package, string packageId, NuGetVersion version = null)
+    {
+      if (!StringComparer.OrdinalIgnoreCase.Equals (package.PackageIdentity.Id, packageId))
+        return false;
 
-			if (version != null)
-				return package.PackageIdentity.Version == version;
+      if (version != null)
+        return package.PackageIdentity.Version == version;
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }

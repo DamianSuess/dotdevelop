@@ -37,103 +37,103 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Expression is always 'true' or always 'false'",
-		Description = "Value of the expression can be determined at compile time",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "ConditionIsAlwaysTrueOrFalse")]
-	public class ConditionIsAlwaysTrueOrFalseIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Expression is always 'true' or always 'false'",
+    Description = "Value of the expression can be determined at compile time",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "ConditionIsAlwaysTrueOrFalse")]
+  public class ConditionIsAlwaysTrueOrFalseIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConditionIsAlwaysTrueOrFalseIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConditionIsAlwaysTrueOrFalseIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				if (CheckConstant(binaryOperatorExpression))
-					return;
-				if (CSharpUtil.GetInnerMostExpression(binaryOperatorExpression.Left) is NullReferenceExpression) {
-					if (CheckNullComparison(binaryOperatorExpression, binaryOperatorExpression.Right, binaryOperatorExpression.Left))
-						return;
-				}
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        if (CheckConstant(binaryOperatorExpression))
+          return;
+        if (CSharpUtil.GetInnerMostExpression(binaryOperatorExpression.Left) is NullReferenceExpression) {
+          if (CheckNullComparison(binaryOperatorExpression, binaryOperatorExpression.Right, binaryOperatorExpression.Left))
+            return;
+        }
 
-				if (CSharpUtil.GetInnerMostExpression(binaryOperatorExpression.Right) is NullReferenceExpression) {
-					if (CheckNullComparison(binaryOperatorExpression, binaryOperatorExpression.Left, binaryOperatorExpression.Right))
-						return;
-				}
+        if (CSharpUtil.GetInnerMostExpression(binaryOperatorExpression.Right) is NullReferenceExpression) {
+          if (CheckNullComparison(binaryOperatorExpression, binaryOperatorExpression.Left, binaryOperatorExpression.Right))
+            return;
+        }
 
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
-			}
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+      }
 
-			bool CheckNullComparison(BinaryOperatorExpression binaryOperatorExpression, Expression right, Expression nullNode)
-			{
-				if (binaryOperatorExpression.Operator != BinaryOperatorType.Equality && binaryOperatorExpression.Operator != BinaryOperatorType.InEquality)
-					return false;
-				// note null == null is checked by similiar expression comparison.
-				var expr = CSharpUtil.GetInnerMostExpression(right);
+      bool CheckNullComparison(BinaryOperatorExpression binaryOperatorExpression, Expression right, Expression nullNode)
+      {
+        if (binaryOperatorExpression.Operator != BinaryOperatorType.Equality && binaryOperatorExpression.Operator != BinaryOperatorType.InEquality)
+          return false;
+        // note null == null is checked by similiar expression comparison.
+        var expr = CSharpUtil.GetInnerMostExpression(right);
 
-				var rr = ctx.Resolve(expr);
-				if (rr.Type.IsReferenceType == false) {
-					// nullable check
-					if (NullableType.IsNullable(rr.Type))
-						return false;
+        var rr = ctx.Resolve(expr);
+        if (rr.Type.IsReferenceType == false) {
+          // nullable check
+          if (NullableType.IsNullable(rr.Type))
+            return false;
 
-					var conversion = ctx.GetConversion(nullNode);
-					if (conversion.ConversionAfterUserDefinedOperator == Conversion.IdentityConversion)
-						return false;
+          var conversion = ctx.GetConversion(nullNode);
+          if (conversion.ConversionAfterUserDefinedOperator == Conversion.IdentityConversion)
+            return false;
 
-					// check for user operators
-					foreach (var op in rr.Type.GetMethods(m => m.SymbolKind == SymbolKind.Operator && m.Parameters.Count == 2)) {
-						if (op.Parameters[0].Type.IsReferenceType == false && op.Parameters[1].Type.IsReferenceType == false)
-							continue;
-						if (binaryOperatorExpression.Operator == BinaryOperatorType.Equality && op.Name == "op_Equality")
-							return false;
-						if (binaryOperatorExpression.Operator == BinaryOperatorType.InEquality && op.Name == "op_Inequality")
-							return false;
-					}
+          // check for user operators
+          foreach (var op in rr.Type.GetMethods(m => m.SymbolKind == SymbolKind.Operator && m.Parameters.Count == 2)) {
+            if (op.Parameters[0].Type.IsReferenceType == false && op.Parameters[1].Type.IsReferenceType == false)
+              continue;
+            if (binaryOperatorExpression.Operator == BinaryOperatorType.Equality && op.Name == "op_Equality")
+              return false;
+            if (binaryOperatorExpression.Operator == BinaryOperatorType.InEquality && op.Name == "op_Inequality")
+              return false;
+          }
 
-					AddIssue(binaryOperatorExpression, binaryOperatorExpression.Operator != BinaryOperatorType.Equality);
-					return true;
-				}
-				return false;
-			}
+          AddIssue(binaryOperatorExpression, binaryOperatorExpression.Operator != BinaryOperatorType.Equality);
+          return true;
+        }
+        return false;
+      }
 
-			void AddIssue(Expression expr, bool result)
-			{
-				AddIssue(new CodeIssue(
-					expr, 
-					string.Format(ctx.TranslateString("Expression is always '{0}'"), result ? "true" : "false"), 
-					string.Format(ctx.TranslateString("Replace with '{0}'"), result ? "true" : "false"), 
-					s => s.Replace(expr, new PrimitiveExpression(result))
-				));
-			}
+      void AddIssue(Expression expr, bool result)
+      {
+        AddIssue(new CodeIssue(
+          expr, 
+          string.Format(ctx.TranslateString("Expression is always '{0}'"), result ? "true" : "false"), 
+          string.Format(ctx.TranslateString("Replace with '{0}'"), result ? "true" : "false"), 
+          s => s.Replace(expr, new PrimitiveExpression(result))
+        ));
+      }
 
-			bool CheckConstant(Expression expr)
-			{
-				var rr = ctx.Resolve(expr);
-				if (rr.ConstantValue is bool) {
-					var result = (bool)rr.ConstantValue;
-					AddIssue(expr, result);
-					return true;
-				}
-				return false;
-			}
+      bool CheckConstant(Expression expr)
+      {
+        var rr = ctx.Resolve(expr);
+        if (rr.ConstantValue is bool) {
+          var result = (bool)rr.ConstantValue;
+          AddIssue(expr, result);
+          return true;
+        }
+        return false;
+      }
 
-			public override void VisitUnaryOperatorExpression(UnaryOperatorExpression unaryOperatorExpression)
-			{
-				if (CheckConstant(unaryOperatorExpression))
-					return;
-				base.VisitUnaryOperatorExpression(unaryOperatorExpression);
-			}
-		}
-	}
+      public override void VisitUnaryOperatorExpression(UnaryOperatorExpression unaryOperatorExpression)
+      {
+        if (CheckConstant(unaryOperatorExpression))
+          return;
+        base.VisitUnaryOperatorExpression(unaryOperatorExpression);
+      }
+    }
+  }
 }
 

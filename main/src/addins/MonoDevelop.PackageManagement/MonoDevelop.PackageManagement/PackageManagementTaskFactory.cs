@@ -30,13 +30,13 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementTaskFactory : ITaskFactory
-	{
-		public ITask<TResult> CreateTask<TResult>(
-			Func<TResult> function,
-			Action<ITask<TResult>> continueWith)
-		{
-			return new PackageManagementTask<TResult>(function, continueWith);
-		}
-	}
+  internal class PackageManagementTaskFactory : ITaskFactory
+  {
+    public ITask<TResult> CreateTask<TResult>(
+      Func<TResult> function,
+      Action<ITask<TResult>> continueWith)
+    {
+      return new PackageManagementTask<TResult>(function, continueWith);
+    }
+  }
 }

@@ -29,40 +29,40 @@ using MonoDevelop.Projects.Policies;
 
 namespace MonoDevelop.Ide.Projects
 {
-	partial class ImportProjectPolicyDialog : Gtk.Dialog
-	{
-		public ImportProjectPolicyDialog ()
-		{
-			this.Build ();
-			selector.RootItem = IdeApp.Workspace;
-			selector.SelectedItem = IdeApp.ProjectOperations.CurrentSelectedObject;
-			selector.SelectableItemTypes = new Type[] { typeof(IPolicyProvider) };
-			UpdateOk ();
-		}
-		
-		public string PolicyName {
-			get { return entryName.Text; }
-			set { entryName.Text = value; }
-		}
-		
-		public IPolicyProvider SelectedItem {
-			get { return (IPolicyProvider) selector.SelectedItem; }
-		}
+  partial class ImportProjectPolicyDialog : Gtk.Dialog
+  {
+    public ImportProjectPolicyDialog ()
+    {
+      this.Build ();
+      selector.RootItem = IdeApp.Workspace;
+      selector.SelectedItem = IdeApp.ProjectOperations.CurrentSelectedObject;
+      selector.SelectableItemTypes = new Type[] { typeof(IPolicyProvider) };
+      UpdateOk ();
+    }
+    
+    public string PolicyName {
+      get { return entryName.Text; }
+      set { entryName.Text = value; }
+    }
+    
+    public IPolicyProvider SelectedItem {
+      get { return (IPolicyProvider) selector.SelectedItem; }
+    }
 
-		protected void OnEntryNameChanged (object sender, System.EventArgs e)
-		{
-			UpdateOk ();
-		}
-		
-		void UpdateOk ()
-		{
-			buttonOk.Sensitive = selector.SelectedItem != null && PolicyName.Length > 0;
-		}
+    protected void OnEntryNameChanged (object sender, System.EventArgs e)
+    {
+      UpdateOk ();
+    }
+    
+    void UpdateOk ()
+    {
+      buttonOk.Sensitive = selector.SelectedItem != null && PolicyName.Length > 0;
+    }
 
-		protected void OnSelectorSelectionChanged (object sender, System.EventArgs e)
-		{
-			UpdateOk ();
-		}
-	}
+    protected void OnSelectorSelectionChanged (object sender, System.EventArgs e)
+    {
+      UpdateOk ();
+    }
+  }
 }
 

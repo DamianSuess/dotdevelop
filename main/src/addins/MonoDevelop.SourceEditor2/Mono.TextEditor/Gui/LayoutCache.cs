@@ -29,191 +29,191 @@ using MonoDevelop.Components;
 
 namespace Mono.TextEditor
 {
-	/// <summary>
-	/// Caches native pango layout objects.
-	/// </summary>
-	class LayoutCache : IDisposable
-	{
-		readonly MonoTextEditor widget;
-		readonly Queue<LayoutProxy> layoutQueue = new Queue<LayoutProxy> ();
-		bool isDisposed;
+  /// <summary>
+  /// Caches native pango layout objects.
+  /// </summary>
+  class LayoutCache : IDisposable
+  {
+    readonly MonoTextEditor widget;
+    readonly Queue<LayoutProxy> layoutQueue = new Queue<LayoutProxy> ();
+    bool isDisposed;
 
-		public LayoutCache (MonoTextEditor widget)
-		{
-			if (widget == null)
-				throw new ArgumentNullException (nameof(widget));
-			this.widget = widget;
-		}
+    public LayoutCache (MonoTextEditor widget)
+    {
+      if (widget == null)
+        throw new ArgumentNullException (nameof(widget));
+      this.widget = widget;
+    }
 
-		public LayoutProxy RequestLayout ()
-		{
-			if (layoutQueue.Count == 0) {
-				layoutQueue.Enqueue (new LayoutProxy (this, PangoUtil.CreateLayout (widget)));
-			}
-			return layoutQueue.Dequeue ();
-		}
+    public LayoutProxy RequestLayout ()
+    {
+      if (layoutQueue.Count == 0) {
+        layoutQueue.Enqueue (new LayoutProxy (this, PangoUtil.CreateLayout (widget)));
+      }
+      return layoutQueue.Dequeue ();
+    }
 
-		#region IDisposable implementation
-		public void Dispose ()
-		{
-			isDisposed = true;
-			foreach (var proxy in layoutQueue) {
-				proxy.DisposeNativeObject ();
-			}
-			layoutQueue.Clear ();
-		}
-		#endregion
+    #region IDisposable implementation
+    public void Dispose ()
+    {
+      isDisposed = true;
+      foreach (var proxy in layoutQueue) {
+        proxy.DisposeNativeObject ();
+      }
+      layoutQueue.Clear ();
+    }
+    #endregion
 
-		internal class LayoutProxy : IDisposable
-		{
-			readonly LayoutCache layoutCache;
-			readonly Pango.Layout layout;
-			int width = -1, height = -1, lineCount = -1;
+    internal class LayoutProxy : IDisposable
+    {
+      readonly LayoutCache layoutCache;
+      readonly Pango.Layout layout;
+      int width = -1, height = -1, lineCount = -1;
 
-			public LayoutProxy (LayoutCache layoutCache, Pango.Layout layout)
-			{
-				if (layoutCache == null)
-					throw new ArgumentNullException (nameof(layoutCache));
-				if (layout == null)
-					throw new ArgumentNullException (nameof(layout));
-				this.layoutCache = layoutCache;
-				this.layout = layout;
-			}
+      public LayoutProxy (LayoutCache layoutCache, Pango.Layout layout)
+      {
+        if (layoutCache == null)
+          throw new ArgumentNullException (nameof(layoutCache));
+        if (layout == null)
+          throw new ArgumentNullException (nameof(layout));
+        this.layoutCache = layoutCache;
+        this.layout = layout;
+      }
 
-			internal void DisposeNativeObject ()
-			{
-				layout.Dispose ();
-			}
+      internal void DisposeNativeObject ()
+      {
+        layout.Dispose ();
+      }
 
-			#region IDisposable implementation
+      #region IDisposable implementation
 
-			public void Dispose ()
-			{
-				var attributes = layout.Attributes;
-				if (attributes != null)
-					attributes.Dispose ();
-				layout.Attributes = null;
-				layout.Tabs = null;
-				layout.Width = -1;
-				layout.Alignment = Pango.Alignment.Left;
-				if (layoutCache.isDisposed)
-					DisposeNativeObject ();
-				else
-					layoutCache.layoutQueue.Enqueue (this);
-			}
+      public void Dispose ()
+      {
+        var attributes = layout.Attributes;
+        if (attributes != null)
+          attributes.Dispose ();
+        layout.Attributes = null;
+        layout.Tabs = null;
+        layout.Width = -1;
+        layout.Alignment = Pango.Alignment.Left;
+        if (layoutCache.isDisposed)
+          DisposeNativeObject ();
+        else
+          layoutCache.layoutQueue.Enqueue (this);
+      }
 
-			#endregion
+      #endregion
 
-			public static implicit operator Pango.Layout (LayoutProxy proxy)
-			{
-				return proxy.layout;
-			}
+      public static implicit operator Pango.Layout (LayoutProxy proxy)
+      {
+        return proxy.layout;
+      }
 
-			public string Text {
-				get {
-					return layout.Text;
-				}
-			}
+      public string Text {
+        get {
+          return layout.Text;
+        }
+      }
 
-			public Pango.Alignment Alignment {
-				get { return layout.Alignment; }
-				set { layout.Alignment = value; }
-			}
+      public Pango.Alignment Alignment {
+        get { return layout.Alignment; }
+        set { layout.Alignment = value; }
+      }
 
-			public Pango.FontDescription FontDescription {
-				get { return layout.FontDescription; }
-				set { layout.FontDescription = value; }
-			}
+      public Pango.FontDescription FontDescription {
+        get { return layout.FontDescription; }
+        set { layout.FontDescription = value; }
+      }
 
-			public Pango.TabArray Tabs {
-				get { return layout.Tabs; }
-				set { layout.Tabs = value; }
-			}
+      public Pango.TabArray Tabs {
+        get { return layout.Tabs; }
+        set { layout.Tabs = value; }
+      }
 
-			public Pango.WrapMode Wrap {
-				get { return layout.Wrap; }
-				set { layout.Wrap = value; }
-			}
+      public Pango.WrapMode Wrap {
+        get { return layout.Wrap; }
+        set { layout.Wrap = value; }
+      }
 
-			public int Width {
-				get { return layout.Width; }
-				set { layout.Width = value; }
-			}
+      public int Width {
+        get { return layout.Width; }
+        set { layout.Width = value; }
+      }
 
-			public int LineCount {
-				get { return lineCount < 0 ? lineCount = layout.LineCount : lineCount; }
-			}
+      public int LineCount {
+        get { return lineCount < 0 ? lineCount = layout.LineCount : lineCount; }
+      }
 
-			public void SetText (string text)
-			{
-				this.width = this.height = lineCount = -1;
-				layout.SetText (text); 
-			}
+      public void SetText (string text)
+      {
+        this.width = this.height = lineCount = -1;
+        layout.SetText (text); 
+      }
 
-			public Pango.Rectangle IndexToPos (int index_)
-			{
-				return layout.IndexToPos (index_);
-			}
+      public Pango.Rectangle IndexToPos (int index_)
+      {
+        return layout.IndexToPos (index_);
+      }
 
-			public void IndexToLineX (int index_, bool trailing, out int line, out int x_pos)
-			{
-				layout.IndexToLineX (index_, trailing, out line, out x_pos); 
-			}
+      public void IndexToLineX (int index_, bool trailing, out int line, out int x_pos)
+      {
+        layout.IndexToLineX (index_, trailing, out line, out x_pos); 
+      }
 
-			public Pango.LayoutLine GetLine (int line)
-			{
-				return layout.GetLine (line);
-			}
+      public Pango.LayoutLine GetLine (int line)
+      {
+        return layout.GetLine (line);
+      }
 
-			public void GetSize (out int width, out int height)
-			{
-				if (this.width >= 0) {
-					width = this.width;
-					height = this.height;
-					return;
-				}
-				layout.GetSize (out width, out height);
-				this.width = width;
-				this.height = height;
-			}
+      public void GetSize (out int width, out int height)
+      {
+        if (this.width >= 0) {
+          width = this.width;
+          height = this.height;
+          return;
+        }
+        layout.GetSize (out width, out height);
+        this.width = width;
+        this.height = height;
+      }
 
-			public bool XyToIndex (int x, int y, out int index, out int trailing)
-			{
-				return layout.XyToIndex (x, y, out index, out trailing); 
-			}
+      public bool XyToIndex (int x, int y, out int index, out int trailing)
+      {
+        return layout.XyToIndex (x, y, out index, out trailing); 
+      }
 
-			public void GetCursorPos (int index_, out Pango.Rectangle strong_pos, out Pango.Rectangle weak_pos)
-			{
-				layout.GetCursorPos (index_, out strong_pos, out weak_pos); 
-			}
+      public void GetCursorPos (int index_, out Pango.Rectangle strong_pos, out Pango.Rectangle weak_pos)
+      {
+        layout.GetCursorPos (index_, out strong_pos, out weak_pos); 
+      }
 
-			public void GetPixelSize (out int width, out int height)
-			{
-				if (this.width >= 0) {
-					width = (int)(this.width / Pango.Scale.PangoScale);
-					height = (int)(this.height / Pango.Scale.PangoScale);
-					return;
-				}
+      public void GetPixelSize (out int width, out int height)
+      {
+        if (this.width >= 0) {
+          width = (int)(this.width / Pango.Scale.PangoScale);
+          height = (int)(this.height / Pango.Scale.PangoScale);
+          return;
+        }
 
-				layout.GetPixelSize (out width, out height);
-				this.width = (int)(width * Pango.Scale.PangoScale);
-				this.height = (int)(height * Pango.Scale.PangoScale);
-			}
+        layout.GetPixelSize (out width, out height);
+        this.width = (int)(width * Pango.Scale.PangoScale);
+        this.height = (int)(height * Pango.Scale.PangoScale);
+      }
 
-			public void GetExtents (out Pango.Rectangle ink_rect, out Pango.Rectangle logical_rect)
-			{
-				if (this.width >= 0) {
-					ink_rect = logical_rect = new Pango.Rectangle {
-						X = 0,
-						Y = 0,
-						Width = width,
-						Height = height
-					};
-					return;
-				}
+      public void GetExtents (out Pango.Rectangle ink_rect, out Pango.Rectangle logical_rect)
+      {
+        if (this.width >= 0) {
+          ink_rect = logical_rect = new Pango.Rectangle {
+            X = 0,
+            Y = 0,
+            Width = width,
+            Height = height
+          };
+          return;
+        }
 
-				layout.GetExtents (out ink_rect, out logical_rect); 
-			}
-		}
-	}
+        layout.GetExtents (out ink_rect, out logical_rect); 
+      }
+    }
+  }
 }

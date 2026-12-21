@@ -28,32 +28,32 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Flags]
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public enum IndentationTrackerFeatures
-	{
-		None = 0,
-		SmartBackspace = 1,
+  [Flags]
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public enum IndentationTrackerFeatures
+  {
+    None = 0,
+    SmartBackspace = 1,
         CustomIndentationEngine = 2,
-		SkipFixVirtualIndentation = 4,
-		All = SmartBackspace
-	}
+    SkipFixVirtualIndentation = 4,
+    All = SmartBackspace
+  }
 
-	/// <summary>
-	/// The indentation tracker is for giving the editor information about virtual line indentations.
-	/// </summary>
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public abstract class IndentationTracker
-	{
-		public virtual IndentationTrackerFeatures SupportedFeatures {
-			get {
-				return IndentationTrackerFeatures.None;
-			}
-		}
+  /// <summary>
+  /// The indentation tracker is for giving the editor information about virtual line indentations.
+  /// </summary>
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public abstract class IndentationTracker
+  {
+    public virtual IndentationTrackerFeatures SupportedFeatures {
+      get {
+        return IndentationTrackerFeatures.None;
+      }
+    }
 
-		/// <summary>
-		/// Gets the indentation string for a given line.
-		/// </summary>
-		public abstract string GetIndentationString (int lineNumber);
-	}
+    /// <summary>
+    /// Gets the indentation string for a given line.
+    /// </summary>
+    public abstract string GetIndentationString (int lineNumber);
+  }
 }

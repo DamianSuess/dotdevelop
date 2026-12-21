@@ -28,8 +28,8 @@
 using System;
 namespace System
 {
-	public static partial class CoreExtensions
-	{
-		internal static bool Contains<T> (this T [] arr, T value) => Array.IndexOf (arr, value) != -1;
-	}
+  public static partial class CoreExtensions
+  {
+    internal static bool Contains<T> (this T [] arr, T value) => Array.IndexOf (arr, value) != -1;
+  }
 }

@@ -29,25 +29,25 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.SourceEditor
 {
-	class UrlTextLineMarker : UrlMarker, IUrlTextLineMarker
+  class UrlTextLineMarker : UrlMarker, IUrlTextLineMarker
     {
-		public UrlTextLineMarker (TextDocument doc,string url, Mono.TextEditor.UrlType urlType, string style, int startColumn, int endColumn) : base (doc, url, urlType, style, startColumn, endColumn)
-		{
-			if (doc == null)
-				throw new ArgumentNullException ("doc");
-		}
-		
-		MonoDevelop.Ide.Editor.UrlType IUrlTextLineMarker.UrlType {
-			get {
-				return (MonoDevelop.Ide.Editor.UrlType)UrlType;
-			}
-		}
+    public UrlTextLineMarker (TextDocument doc,string url, Mono.TextEditor.UrlType urlType, string style, int startColumn, int endColumn) : base (doc, url, urlType, style, startColumn, endColumn)
+    {
+      if (doc == null)
+        throw new ArgumentNullException ("doc");
+    }
+    
+    MonoDevelop.Ide.Editor.UrlType IUrlTextLineMarker.UrlType {
+      get {
+        return (MonoDevelop.Ide.Editor.UrlType)UrlType;
+      }
+    }
 
-		IDocumentLine ITextLineMarker.Line {
-			get {
-				return LineSegment;
-			}
-		}
+    IDocumentLine ITextLineMarker.Line {
+      get {
+        return LineSegment;
+      }
+    }
     }
 }
 

@@ -28,36 +28,36 @@ using ICSharpCode.Decompiler.CSharp.Syntax;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class MethodBodyRemoveVisitor : DepthFirstAstVisitor
-	{
-		public override void VisitMethodDeclaration (MethodDeclaration methodDeclaration)
-		{
-			methodDeclaration.Body = null;
-		}
+  class MethodBodyRemoveVisitor : DepthFirstAstVisitor
+  {
+    public override void VisitMethodDeclaration (MethodDeclaration methodDeclaration)
+    {
+      methodDeclaration.Body = null;
+    }
 
-		public override void VisitConstructorDeclaration (ConstructorDeclaration constructorDeclaration)
-		{
-			constructorDeclaration.Body = null;
-		}
+    public override void VisitConstructorDeclaration (ConstructorDeclaration constructorDeclaration)
+    {
+      constructorDeclaration.Body = null;
+    }
 
-		public override void VisitDestructorDeclaration (DestructorDeclaration destructorDeclaration)
-		{
-			destructorDeclaration.Body = null;
-		}
+    public override void VisitDestructorDeclaration (DestructorDeclaration destructorDeclaration)
+    {
+      destructorDeclaration.Body = null;
+    }
 
-		public override void VisitOperatorDeclaration (OperatorDeclaration operatorDeclaration)
-		{
-			operatorDeclaration.Body = null;
-		}
+    public override void VisitOperatorDeclaration (OperatorDeclaration operatorDeclaration)
+    {
+      operatorDeclaration.Body = null;
+    }
 
-		public override void VisitAccessor (Accessor accessor)
-		{
-			accessor.Body = null;
-		}
+    public override void VisitAccessor (Accessor accessor)
+    {
+      accessor.Body = null;
+    }
 
-		internal static void RemoveMethodBodies (AstNode syntaxTree)
-		{
-			syntaxTree.AcceptVisitor (new MethodBodyRemoveVisitor ());
-		}
-	}
+    internal static void RemoveMethodBodies (AstNode syntaxTree)
+    {
+      syntaxTree.AcceptVisitor (new MethodBodyRemoveVisitor ());
+    }
+  }
 }

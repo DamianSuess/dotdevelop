@@ -26,22 +26,22 @@
 using System;
 namespace Xwt
 {
-	public interface ITranslationCatalog
-	{
-		string GetString(string str);
-		string GetPluralString(string singular, string plural, int number);
-	}
+  public interface ITranslationCatalog
+  {
+    string GetString(string str);
+    string GetPluralString(string singular, string plural, int number);
+  }
 
-	class DefaultTranslationCatalog : ITranslationCatalog
-	{
-		public string GetString(string str)
-		{
-			return str;
-		}
+  class DefaultTranslationCatalog : ITranslationCatalog
+  {
+    public string GetString(string str)
+    {
+      return str;
+    }
 
-		public string GetPluralString(string singular, string plural, int number)
-		{
-			return number == 1 ? singular : plural;
-		}
-	}
+    public string GetPluralString(string singular, string plural, int number)
+    {
+      return number == 1 ? singular : plural;
+    }
+  }
 }

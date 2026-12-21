@@ -28,38 +28,38 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	public class ProgressBarBackend: WidgetBackend, IProgressBarBackend
-	{
-		protected override void Initialize()
-		{
-			base.Initialize();
+  public class ProgressBarBackend: WidgetBackend, IProgressBarBackend
+  {
+    protected override void Initialize()
+    {
+      base.Initialize();
 
-			var progressBar = new System.Windows.Controls.ProgressBar();
-			Widget = progressBar;
-			progressBar.Maximum = 1.0;
-			progressBar.Minimum = 0.0;
-			progressBar.Value = 0.0;
+      var progressBar = new System.Windows.Controls.ProgressBar();
+      Widget = progressBar;
+      progressBar.Maximum = 1.0;
+      progressBar.Minimum = 0.0;
+      progressBar.Value = 0.0;
 
-			progressBar.IsIndeterminate = false;
-		}
+      progressBar.IsIndeterminate = false;
+    }
 
-		public void SetFraction (double fraction)
-		{
-			var widget = (System.Windows.Controls.ProgressBar) Widget;
+    public void SetFraction (double fraction)
+    {
+      var widget = (System.Windows.Controls.ProgressBar) Widget;
 
-			if (widget.Value == fraction)
-				return;
+      if (widget.Value == fraction)
+        return;
 
-			widget.Value = fraction;
-		}
+      widget.Value = fraction;
+    }
 
-		public void SetIndeterminate (bool value) {
-			var widget = (System.Windows.Controls.ProgressBar) Widget;
+    public void SetIndeterminate (bool value) {
+      var widget = (System.Windows.Controls.ProgressBar) Widget;
 
-			if (widget.IsIndeterminate == value)
-				return;
+      if (widget.IsIndeterminate == value)
+        return;
 
-			widget.IsIndeterminate = value;
-		}
-	}
+      widget.IsIndeterminate = value;
+    }
+  }
 }

@@ -28,32 +28,32 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public abstract class RunConfiguration
-	{
-		/// <summary>
-		/// Display name of the configuration
-		/// </summary>
-		public abstract string Name { get; }
+  public abstract class RunConfiguration
+  {
+    /// <summary>
+    /// Display name of the configuration
+    /// </summary>
+    public abstract string Name { get; }
 
-		/// <summary>
-		/// Unique id of the configuration
-		/// </summary>
-		public abstract string Id { get; }
+    /// <summary>
+    /// Unique id of the configuration
+    /// </summary>
+    public abstract string Id { get; }
 
-		/// <summary>
-		/// Icon
-		/// </summary>
-		public virtual string IconId {
-			get { return null; }
-		}
+    /// <summary>
+    /// Icon
+    /// </summary>
+    public virtual string IconId {
+      get { return null; }
+    }
 
-		/// <summary>
-		/// One line description of the configuration
-		/// </summary>
-		/// <value>The summary.</value>
-		public virtual string Summary {
-			get { return string.Empty; }
-		}
-	}
+    /// <summary>
+    /// One line description of the configuration
+    /// </summary>
+    /// <value>The summary.</value>
+    public virtual string Summary {
+      get { return string.Empty; }
+    }
+  }
 }
 

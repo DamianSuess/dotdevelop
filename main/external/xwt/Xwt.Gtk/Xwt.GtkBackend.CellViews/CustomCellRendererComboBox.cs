@@ -29,107 +29,107 @@ using System.Collections.Generic;
 
 namespace Xwt.GtkBackend
 {
-	public class CustomCellRendererComboBox: CellViewBackend
-	{
-		Gtk.CellRendererCombo renderer;
-		Dictionary<object, CustomListModel> modelCache = new Dictionary<object, CustomListModel> ();
+  public class CustomCellRendererComboBox: CellViewBackend
+  {
+    Gtk.CellRendererCombo renderer;
+    Dictionary<object, CustomListModel> modelCache = new Dictionary<object, CustomListModel> ();
 
-		class DataSourceRef
-		{
-			readonly WeakReference source;
-			readonly int hash;
+    class DataSourceRef
+    {
+      readonly WeakReference source;
+      readonly int hash;
 
-			public DataSourceRef (IListDataSource dataSource)
-			{
-				hash = dataSource.GetHashCode ();
-				source = new WeakReference (dataSource);
-			}
+      public DataSourceRef (IListDataSource dataSource)
+      {
+        hash = dataSource.GetHashCode ();
+        source = new WeakReference (dataSource);
+      }
 
-			public bool IsAlive {
-				get { return source.IsAlive; }
-			}
+      public bool IsAlive {
+        get { return source.IsAlive; }
+      }
 
-			public override int GetHashCode ()
-			{
-				return hash;
-			}
+      public override int GetHashCode ()
+      {
+        return hash;
+      }
 
-			public override bool Equals (object obj)
-			{
-				var otherDs = obj as IListDataSource;
-				if (otherDs == null)
-					otherDs = (obj as DataSourceRef)?.source.Target as IListDataSource;
-				if (otherDs == null)
-					return false;
-				var ds = source.Target;
-				return ds != null && (ds == otherDs || ds.Equals (otherDs));
-			}
-		}
+      public override bool Equals (object obj)
+      {
+        var otherDs = obj as IListDataSource;
+        if (otherDs == null)
+          otherDs = (obj as DataSourceRef)?.source.Target as IListDataSource;
+        if (otherDs == null)
+          return false;
+        var ds = source.Target;
+        return ds != null && (ds == otherDs || ds.Equals (otherDs));
+      }
+    }
 
-		public CustomCellRendererComboBox ()
-		{
-			CellRenderer = renderer = new Gtk.CellRendererCombo ();
-			renderer.HasEntry = false;
-			renderer.Edited += HandleEdited;
-		}
+    public CustomCellRendererComboBox ()
+    {
+      CellRenderer = renderer = new Gtk.CellRendererCombo ();
+      renderer.HasEntry = false;
+      renderer.Edited += HandleEdited;
+    }
 
-		protected override void OnLoadData ()
-		{
-			var view = (IComboBoxCellViewFrontend)Frontend;
-			renderer.Text = view.SelectedText;
-			var source = view.ItemsSource;
-			renderer.Model = GetListModel (source).Store;
-			renderer.TextColumn = 0;
-			renderer.Editable = view.Editable;
-			renderer.Visible = view.Visible;
-		}
+    protected override void OnLoadData ()
+    {
+      var view = (IComboBoxCellViewFrontend)Frontend;
+      renderer.Text = view.SelectedText;
+      var source = view.ItemsSource;
+      renderer.Model = GetListModel (source).Store;
+      renderer.TextColumn = 0;
+      renderer.Editable = view.Editable;
+      renderer.Visible = view.Visible;
+    }
 
-		CustomListModel GetListModel (IListDataSource source)
-		{
-			CustomListModel model;
-			if (!modelCache.TryGetValue (source, out model))
-				modelCache [new DataSourceRef (source)] = model = new CustomListModel (source, CellRendererTarget.EventRootWidget);
-			return model;
-		}
+    CustomListModel GetListModel (IListDataSource source)
+    {
+      CustomListModel model;
+      if (!modelCache.TryGetValue (source, out model))
+        modelCache [new DataSourceRef (source)] = model = new CustomListModel (source, CellRendererTarget.EventRootWidget);
+      return model;
+    }
 
-		void CleanCache ()
-		{
-			var newModel = new Dictionary<object, CustomListModel> ();
-			foreach (var e in modelCache) {
-				if (((DataSourceRef)e.Key).IsAlive)
-					newModel.Add (e.Key, e.Value);
-			}
-			modelCache = newModel;
-		}
+    void CleanCache ()
+    {
+      var newModel = new Dictionary<object, CustomListModel> ();
+      foreach (var e in modelCache) {
+        if (((DataSourceRef)e.Key).IsAlive)
+          newModel.Add (e.Key, e.Value);
+      }
+      modelCache = newModel;
+    }
 
-		void HandleEdited (object o, Gtk.EditedArgs args)
-		{
-			Gtk.TreeIter iter;
-			if (!CellRendererTarget.Model.GetIterFromString (out iter, args.Path))
-				return;
-			
-			LoadData (CellRendererTarget.Model, iter);
-			SetCurrentEventRow ();
+    void HandleEdited (object o, Gtk.EditedArgs args)
+    {
+      Gtk.TreeIter iter;
+      if (!CellRendererTarget.Model.GetIterFromString (out iter, args.Path))
+        return;
+      
+      LoadData (CellRendererTarget.Model, iter);
+      SetCurrentEventRow ();
 
-			var view = (IComboBoxCellViewFrontend)Frontend;
-		
-			if (!view.RaiseSelectionChanged ()) {
-				if (view.SelectedItemField != null || view.SelectedIndexField != null) {
-					var source = view.ItemsSource;
-					var rowCount = source.RowCount;
-					for (int n = 0; n < rowCount; n++) {
-						if (args.NewText == source.GetValue (n, 0).ToString ()) {
-							if (view.SelectedItemField != null)
-								CellUtil.SetModelValue (TreeModel, CurrentIter, view.SelectedItemField.Index, typeof (object), source.GetValue (n, 1));
-							if (view.SelectedIndexField != null)
-								CellUtil.SetModelValue (TreeModel, CurrentIter, view.SelectedIndexField.Index, typeof (int), n);
-							break;
-						}
-					}
-				}
-				if (view.SelectedTextField != null)
-					CellUtil.SetModelValue (TreeModel, CurrentIter, view.SelectedTextField.Index, typeof (string), args.NewText);
-			}
-		}
-	}
+      var view = (IComboBoxCellViewFrontend)Frontend;
+    
+      if (!view.RaiseSelectionChanged ()) {
+        if (view.SelectedItemField != null || view.SelectedIndexField != null) {
+          var source = view.ItemsSource;
+          var rowCount = source.RowCount;
+          for (int n = 0; n < rowCount; n++) {
+            if (args.NewText == source.GetValue (n, 0).ToString ()) {
+              if (view.SelectedItemField != null)
+                CellUtil.SetModelValue (TreeModel, CurrentIter, view.SelectedItemField.Index, typeof (object), source.GetValue (n, 1));
+              if (view.SelectedIndexField != null)
+                CellUtil.SetModelValue (TreeModel, CurrentIter, view.SelectedIndexField.Index, typeof (int), n);
+              break;
+            }
+          }
+        }
+        if (view.SelectedTextField != null)
+          CellUtil.SetModelValue (TreeModel, CurrentIter, view.SelectedTextField.Index, typeof (string), args.NewText);
+      }
+    }
+  }
 }

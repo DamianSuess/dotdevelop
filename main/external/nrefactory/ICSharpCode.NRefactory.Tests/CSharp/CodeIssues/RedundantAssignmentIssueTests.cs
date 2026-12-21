@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantAssignmentIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestVariableInitializerNotUsed()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantAssignmentIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestVariableInitializerNotUsed()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -43,20 +43,20 @@ class TestClass
 		int i = 1;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
 	{
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 1, output);
-		}
+      Test<RedundantAssignmentIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestVariableInitializerNotUsedVar()
-		{
-			var input = @"
+    [Test]
+    public void TestVariableInitializerNotUsedVar()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -64,20 +64,20 @@ class TestClass
 		var i = 1;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
 	{
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 1, output);
-		}
+      Test<RedundantAssignmentIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestVariableAssignmentNotUsed()
-		{
-			var input = @"
+    [Test]
+    public void TestVariableAssignmentNotUsed()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -88,7 +88,7 @@ class TestClass
 		return j;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int TestMethod ()
@@ -98,13 +98,13 @@ class TestClass
 		return j;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 1, output);
-		}
+      Test<RedundantAssignmentIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestParameterAssignmentNotUsed()
-		{
-			var input = @"
+    [Test]
+    public void TestParameterAssignmentNotUsed()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -114,7 +114,7 @@ class TestClass
 		return j;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -123,13 +123,13 @@ class TestClass
 		return j;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 1, output);
-		}
+      Test<RedundantAssignmentIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestAssignmentInExpression()
-		{
-			var input = @"
+    [Test]
+    public void TestAssignmentInExpression()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -138,7 +138,7 @@ class TestClass
 		return j;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -147,13 +147,13 @@ class TestClass
 		return j;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 1, output);
-		}
+      Test<RedundantAssignmentIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestOutArgument()
-		{
-			var input = @"
+    [Test]
+    public void TestOutArgument()
+    {
+      var input = @"
 class TestClass
 {
 	void Test (out int i)
@@ -167,7 +167,7 @@ class TestClass
 		return i;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void Test (out int i)
@@ -181,13 +181,13 @@ class TestClass
 		return i;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 1, output);
-		}
+      Test<RedundantAssignmentIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestOutArgument2()
-		{
-			var input = @"
+    [Test]
+    public void TestOutArgument2()
+    {
+      var input = @"
 class TestClass
 {
 	void Test (out int i)
@@ -202,13 +202,13 @@ class TestClass
 		return i;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestRefArgument()
-		{
-			var input = @"
+    [Test]
+    public void TestRefArgument()
+    {
+      var input = @"
 class TestClass
 {
 	void Test (ref int i)
@@ -216,13 +216,13 @@ class TestClass
 		i = 0;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentOperator()
-		{
-			var input = @"
+    [Test]
+    public void TestAssignmentOperator()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -232,13 +232,13 @@ class TestClass
 		return i;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestIf()
-		{
-			var input = @"
+    [Test]
+    public void TestIf()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int j)
@@ -251,13 +251,13 @@ class TestClass
 		return i;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestConditionalExpression()
-		{
-			var input = @"
+    [Test]
+    public void TestConditionalExpression()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int j)
@@ -266,13 +266,13 @@ class TestClass
 		return j > 0 ? i : 0;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestLoop()
-		{
-			var input = @"
+    [Test]
+    public void TestLoop()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -288,13 +288,13 @@ class TestClass
 		if (x > 1) ;
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestForeach()
-		{
-			var input = @"
+    [Test]
+    public void TestForeach()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] array)
@@ -308,13 +308,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentInTryCatch()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestAssignmentInTryCatch()
+    {
+      var input = @"using System;
 class TestClass
 {
 	void TestMethod ()
@@ -329,13 +329,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentInTryCatchFinally()
-		{
-			var input = @"
+    [Test]
+    public void TestAssignmentInTryCatchFinally()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -350,13 +350,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentInCatch()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestAssignmentInCatch()
+    {
+      var input = @"using System;
 class TestClass
 {
     void Test(TestClass a) { }
@@ -371,13 +371,13 @@ class TestClass
         Test (a);
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentBeforeTry()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestAssignmentBeforeTry()
+    {
+      var input = @"using System;
 class TestClass
 {
     void Test(TestClass a) { }
@@ -392,13 +392,13 @@ class TestClass
         Test (a);
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentInUsing()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestAssignmentInUsing()
+    {
+      var input = @"using System;
 class TestClass
 {
 	void TestMethod ()
@@ -408,13 +408,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, 0);
-		}
+      Test<RedundantAssignmentIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentWithFunction()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestAssignmentWithFunction()
+    {
+      var input = @"using System;
 class TestClass
 {
 	TestClass  Func () { return null; }
@@ -423,7 +423,7 @@ class TestClass
 		var a = Func ();
 	}
 }";
-			var output = @"using System;
+      var output = @"using System;
 class TestClass
 {
 	TestClass  Func () { return null; }
@@ -432,8 +432,8 @@ class TestClass
 		Func ();
 	}
 }";
-			Test<RedundantAssignmentIssue>(input, output);
-		}
+      Test<RedundantAssignmentIssue>(input, output);
+    }
 
         [Test]
         public void TestAssignmentWithFunctionUsedLater()
@@ -463,13 +463,13 @@ class TestClass
         }
 
 
-		/// <summary>
-		/// Bug 11795 - Use of regex in linq statement not being recognized. 
-		/// </summary>
-		[Test]
-		public void TestBug11795 ()
-		{
-			TestWrongContext<RedundantAssignmentIssue>(@"
+    /// <summary>
+    /// Bug 11795 - Use of regex in linq statement not being recognized. 
+    /// </summary>
+    [Test]
+    public void TestBug11795 ()
+    {
+      TestWrongContext<RedundantAssignmentIssue>(@"
 using System;
 using System.Text.RegularExpressions;
 using System.IO;
@@ -491,16 +491,16 @@ public class Test
 
 }");
 
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 14929 - Assignment greyed out (meaning "redundant") when it should not be
-		/// </summary>
-		[Test]
-		public void TestBug14929 ()
-		{
-			TestWrongContext<RedundantAssignmentIssue>(@"
+    /// <summary>
+    /// Bug 14929 - Assignment greyed out (meaning "redundant") when it should not be
+    /// </summary>
+    [Test]
+    public void TestBug14929 ()
+    {
+      TestWrongContext<RedundantAssignmentIssue>(@"
 using system;
 
 public class Test
@@ -520,12 +520,12 @@ public class Test
 
 }");
 
-		}
+    }
 
-		[Test]
-		public void TestMultipleVariableInitializers()
-		{
-			Test<RedundantAssignmentIssue>(@"using System;
+    [Test]
+    public void TestMultipleVariableInitializers()
+    {
+      Test<RedundantAssignmentIssue>(@"using System;
 public class MyClass
 {
 	public static void Main ()
@@ -544,6 +544,6 @@ public class MyClass
 	}
 }
 ", 0);
-		}
-	}
+    }
+  }
 }

@@ -28,18 +28,18 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	sealed class GitOptionsPanel : OptionsPanel
-	{
-		GitOptionsPanelWidget widget;
+  sealed class GitOptionsPanel : OptionsPanel
+  {
+    GitOptionsPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new GitOptionsPanelWidget ();
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new GitOptionsPanelWidget ();
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.ApplyChanges ();
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      widget.ApplyChanges ();
+    }
+  }
 }

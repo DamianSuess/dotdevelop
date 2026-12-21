@@ -31,48 +31,48 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Convert 'return' to 'if'",
-	               Description = "Convert 'return' to 'if'")]
-	public class ConvertReturnStatementToIfAction : SpecializedCodeAction <ReturnStatement>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, ReturnStatement node)
-		{
-			if (!node.ReturnToken.Contains(context.Location))
-				return null;
+  [ContextAction("Convert 'return' to 'if'",
+                 Description = "Convert 'return' to 'if'")]
+  public class ConvertReturnStatementToIfAction : SpecializedCodeAction <ReturnStatement>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, ReturnStatement node)
+    {
+      if (!node.ReturnToken.Contains(context.Location))
+        return null;
 
-			if (node.Expression is ConditionalExpression)
-				return CreateForConditionalExpression(context, node, (ConditionalExpression)node.Expression);
-			var bOp = node.Expression as BinaryOperatorExpression;
-			if (bOp != null && bOp.Operator == BinaryOperatorType.NullCoalescing)
-				return CreateForNullCoalesingExpression(context, node, bOp);
-			return null;
-		}
+      if (node.Expression is ConditionalExpression)
+        return CreateForConditionalExpression(context, node, (ConditionalExpression)node.Expression);
+      var bOp = node.Expression as BinaryOperatorExpression;
+      if (bOp != null && bOp.Operator == BinaryOperatorType.NullCoalescing)
+        return CreateForNullCoalesingExpression(context, node, bOp);
+      return null;
+    }
 
-		CodeAction CreateForConditionalExpression(RefactoringContext ctx, ReturnStatement node, ConditionalExpression conditionalExpression)
-		{
-			return new CodeAction (
-				ctx.TranslateString("Replace with 'if' statement"),
-				script => {
-					var ifStatement = new IfElseStatement(conditionalExpression.Condition.Clone(), new ReturnStatement(conditionalExpression.TrueExpression.Clone()));
-					script.Replace(node, ifStatement); 
-					script.InsertAfter(ifStatement, new ReturnStatement(conditionalExpression.FalseExpression.Clone()));
-				},
-				node
-			);
-		}
+    CodeAction CreateForConditionalExpression(RefactoringContext ctx, ReturnStatement node, ConditionalExpression conditionalExpression)
+    {
+      return new CodeAction (
+        ctx.TranslateString("Replace with 'if' statement"),
+        script => {
+          var ifStatement = new IfElseStatement(conditionalExpression.Condition.Clone(), new ReturnStatement(conditionalExpression.TrueExpression.Clone()));
+          script.Replace(node, ifStatement); 
+          script.InsertAfter(ifStatement, new ReturnStatement(conditionalExpression.FalseExpression.Clone()));
+        },
+        node
+      );
+    }
 
-		CodeAction CreateForNullCoalesingExpression(RefactoringContext ctx, ReturnStatement node, BinaryOperatorExpression bOp)
-		{
-			return new CodeAction (
-				ctx.TranslateString("Replace with 'if' statement"),
-				script => {
-					var ifStatement = new IfElseStatement(new BinaryOperatorExpression(bOp.Left.Clone(), BinaryOperatorType.InEquality, new NullReferenceExpression()), new ReturnStatement(bOp.Left.Clone()));
-					script.Replace(node, ifStatement); 
-					script.InsertAfter(ifStatement, new ReturnStatement(bOp.Right.Clone()));
-				},
-				node
-			);
-		}
-	}
+    CodeAction CreateForNullCoalesingExpression(RefactoringContext ctx, ReturnStatement node, BinaryOperatorExpression bOp)
+    {
+      return new CodeAction (
+        ctx.TranslateString("Replace with 'if' statement"),
+        script => {
+          var ifStatement = new IfElseStatement(new BinaryOperatorExpression(bOp.Left.Clone(), BinaryOperatorType.InEquality, new NullReferenceExpression()), new ReturnStatement(bOp.Left.Clone()));
+          script.Replace(node, ifStatement); 
+          script.InsertAfter(ifStatement, new ReturnStatement(bOp.Right.Clone()));
+        },
+        node
+      );
+    }
+  }
 }
 

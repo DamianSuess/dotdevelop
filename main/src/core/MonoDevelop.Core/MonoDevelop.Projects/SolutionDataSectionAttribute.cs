@@ -28,17 +28,17 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects
 {
-	public class SolutionDataSectionAttribute: Attribute
-	{
-		public SolutionDataSectionAttribute (string sectionName, SlnSectionType processOrder = SlnSectionType.PostProcess)
-		{
-			SectionName = sectionName;
-			ProcessOrder = processOrder;
-		}
+  public class SolutionDataSectionAttribute: Attribute
+  {
+    public SolutionDataSectionAttribute (string sectionName, SlnSectionType processOrder = SlnSectionType.PostProcess)
+    {
+      SectionName = sectionName;
+      ProcessOrder = processOrder;
+    }
 
-		public string SectionName { get; set; }
+    public string SectionName { get; set; }
 
-		public SlnSectionType ProcessOrder { get; set; }
-	}
+    public SlnSectionType ProcessOrder { get; set; }
+  }
 }
 

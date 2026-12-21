@@ -28,94 +28,94 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	[BackendType (typeof(IComboBoxEntryBackend))]
-	public class ComboBoxEntry: ComboBox
-	{
-		TextEntry entry;
-		IDataField<object> textField;
-		
-		protected new class WidgetBackendHost: ComboBox.WidgetBackendHost
-		{
-			protected override void OnBackendCreated ()
-			{
-				base.OnBackendCreated ();
-				((IComboBoxEntryBackend)Backend).SetTextColumn (0);
-			}
-		}
-		
-		public ComboBoxEntry ()
-		{
-			entry = new CustomComboTextEntry (Backend.TextEntryBackend);
-		}
-		
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
-		
-		IComboBoxEntryBackend Backend {
-			get { return (IComboBoxEntryBackend) BackendHost.Backend; }
-		}
-		
-		public TextEntry TextEntry {
-			get {
-				return entry;
-			}
-		}
-		
-		/// <summary>
-		/// Gets or sets the column that contains the text to be shown in the text entry when an item is selected
-		/// </summary>
-		/// <value>
-		/// The text field.
-		/// </value>
-		public IDataField<object> TextField {
-			get { return textField; }
-			set {
-				textField = value;
-				if (value != null)
-					Backend.SetTextColumn (value.Index);
-				else
-					Backend.SetTextColumn (0);
-			}
-		}
+  [BackendType (typeof(IComboBoxEntryBackend))]
+  public class ComboBoxEntry: ComboBox
+  {
+    TextEntry entry;
+    IDataField<object> textField;
+    
+    protected new class WidgetBackendHost: ComboBox.WidgetBackendHost
+    {
+      protected override void OnBackendCreated ()
+      {
+        base.OnBackendCreated ();
+        ((IComboBoxEntryBackend)Backend).SetTextColumn (0);
+      }
+    }
+    
+    public ComboBoxEntry ()
+    {
+      entry = new CustomComboTextEntry (Backend.TextEntryBackend);
+    }
+    
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
+    
+    IComboBoxEntryBackend Backend {
+      get { return (IComboBoxEntryBackend) BackendHost.Backend; }
+    }
+    
+    public TextEntry TextEntry {
+      get {
+        return entry;
+      }
+    }
+    
+    /// <summary>
+    /// Gets or sets the column that contains the text to be shown in the text entry when an item is selected
+    /// </summary>
+    /// <value>
+    /// The text field.
+    /// </value>
+    public IDataField<object> TextField {
+      get { return textField; }
+      set {
+        textField = value;
+        if (value != null)
+          Backend.SetTextColumn (value.Index);
+        else
+          Backend.SetTextColumn (0);
+      }
+    }
 
-		/// <summary>
-		/// Get ot sets a value indicating whether Autocompletion is enabled
-		/// </summary>
-		/// <value><c>true</c> if sompletion is enabled, otherwise <c>false</c></value>
-		/// <remarks>
-		/// Enables autocompletion with values from the given source and <see cref="TextField"/> while typing.
-		/// Will reset custom completions specified with <see cref="TextEntry.SetCompletions(string[])"/> when enabled.
-		/// </remarks>
-		public bool Completes
-		{
-			get { return Backend.Completes; }
-			set { Backend.Completes = value; }
-		}
-	}
-	
-	class CustomComboTextEntry: TextEntry
-	{
-		ITextEntryBackend backend;
-		
-		protected new class WidgetBackendHost: TextEntry.WidgetBackendHost
-		{
-			protected override IBackend OnCreateBackend ()
-			{
-				return ((CustomComboTextEntry)Parent).backend;
-			}
-		}
-		
-		protected override Xwt.Backends.BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
-		
-		public CustomComboTextEntry (ITextEntryBackend backend)
-		{
-			this.backend = backend;
-		}
-	}
+    /// <summary>
+    /// Get ot sets a value indicating whether Autocompletion is enabled
+    /// </summary>
+    /// <value><c>true</c> if sompletion is enabled, otherwise <c>false</c></value>
+    /// <remarks>
+    /// Enables autocompletion with values from the given source and <see cref="TextField"/> while typing.
+    /// Will reset custom completions specified with <see cref="TextEntry.SetCompletions(string[])"/> when enabled.
+    /// </remarks>
+    public bool Completes
+    {
+      get { return Backend.Completes; }
+      set { Backend.Completes = value; }
+    }
+  }
+  
+  class CustomComboTextEntry: TextEntry
+  {
+    ITextEntryBackend backend;
+    
+    protected new class WidgetBackendHost: TextEntry.WidgetBackendHost
+    {
+      protected override IBackend OnCreateBackend ()
+      {
+        return ((CustomComboTextEntry)Parent).backend;
+      }
+    }
+    
+    protected override Xwt.Backends.BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
+    
+    public CustomComboTextEntry (ITextEntryBackend backend)
+    {
+      this.backend = backend;
+    }
+  }
 }
 

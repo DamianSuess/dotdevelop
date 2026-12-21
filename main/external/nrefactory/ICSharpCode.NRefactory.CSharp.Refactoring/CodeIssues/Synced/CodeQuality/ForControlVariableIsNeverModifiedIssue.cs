@@ -33,101 +33,101 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("'for' loop control variable is never modified",
-					   Description = "'for' loop control variable is never modified.",
-					   Category = IssueCategories.CodeQualityIssues,
-					   Severity = Severity.Warning,
+  [IssueDescription ("'for' loop control variable is never modified",
+             Description = "'for' loop control variable is never modified.",
+             Category = IssueCategories.CodeQualityIssues,
+             Severity = Severity.Warning,
                        AnalysisDisableKeyword = "ForControlVariableIsNeverModified")]
     public class ForControlVariableIsNeverModifiedIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ForControlVariableIsNeverModifiedIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ForControlVariableIsNeverModifiedIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			static VariableInitializer GetControlVariable(VariableDeclarationStatement variableDecl, 
-														  BinaryOperatorExpression condition)
-			{
-				var controlVariables = variableDecl.Variables.Where (
-					v =>
-					{
-						var identifier = new IdentifierExpression (v.Name);
-						return condition.Left.Match (identifier).Success ||
-							condition.Right.Match (identifier).Success;
-					}).ToList ();
-				return controlVariables.Count == 1 ? controlVariables [0] : null;
-			}
+      static VariableInitializer GetControlVariable(VariableDeclarationStatement variableDecl, 
+                              BinaryOperatorExpression condition)
+      {
+        var controlVariables = variableDecl.Variables.Where (
+          v =>
+          {
+            var identifier = new IdentifierExpression (v.Name);
+            return condition.Left.Match (identifier).Success ||
+              condition.Right.Match (identifier).Success;
+          }).ToList ();
+        return controlVariables.Count == 1 ? controlVariables [0] : null;
+      }
 
-			static VariableInitializer GetControlVariable(VariableDeclarationStatement variableDecl,
-														  UnaryOperatorExpression condition)
-			{
-				var controlVariables = variableDecl.Variables.Where (
-					v =>
-					{
-						var identifier = new IdentifierExpression (v.Name);
-						return condition.Expression.Match (identifier).Success;
-					}).ToList ();
-				return controlVariables.Count == 1 ? controlVariables [0] : null;
-			}
+      static VariableInitializer GetControlVariable(VariableDeclarationStatement variableDecl,
+                              UnaryOperatorExpression condition)
+      {
+        var controlVariables = variableDecl.Variables.Where (
+          v =>
+          {
+            var identifier = new IdentifierExpression (v.Name);
+            return condition.Expression.Match (identifier).Success;
+          }).ToList ();
+        return controlVariables.Count == 1 ? controlVariables [0] : null;
+      }
 
-			public override void VisitForStatement (ForStatement forStatement)
-			{
-				base.VisitForStatement (forStatement);
+      public override void VisitForStatement (ForStatement forStatement)
+      {
+        base.VisitForStatement (forStatement);
 
-				if (forStatement.Initializers.Count != 1)
-					return;
-				var variableDecl = forStatement.Initializers.First () as VariableDeclarationStatement;
-				if (variableDecl == null)
-					return;
+        if (forStatement.Initializers.Count != 1)
+          return;
+        var variableDecl = forStatement.Initializers.First () as VariableDeclarationStatement;
+        if (variableDecl == null)
+          return;
 
-				VariableInitializer controlVariable = null;
-				if (forStatement.Condition is BinaryOperatorExpression) {
-					controlVariable = GetControlVariable (variableDecl, (BinaryOperatorExpression)forStatement.Condition);
-				} else if (forStatement.Condition is UnaryOperatorExpression) {
-					controlVariable = GetControlVariable (variableDecl, (UnaryOperatorExpression)forStatement.Condition);
-				} else if (forStatement.Condition is IdentifierExpression) {
-					controlVariable = variableDecl.Variables.FirstOrDefault (
-						v => v.Name == ((IdentifierExpression)forStatement.Condition).Identifier);
-				}
+        VariableInitializer controlVariable = null;
+        if (forStatement.Condition is BinaryOperatorExpression) {
+          controlVariable = GetControlVariable (variableDecl, (BinaryOperatorExpression)forStatement.Condition);
+        } else if (forStatement.Condition is UnaryOperatorExpression) {
+          controlVariable = GetControlVariable (variableDecl, (UnaryOperatorExpression)forStatement.Condition);
+        } else if (forStatement.Condition is IdentifierExpression) {
+          controlVariable = variableDecl.Variables.FirstOrDefault (
+            v => v.Name == ((IdentifierExpression)forStatement.Condition).Identifier);
+        }
 
-				if (controlVariable == null)
-					return;
+        if (controlVariable == null)
+          return;
 
-				var localResolveResult = ctx.Resolve (controlVariable) as LocalResolveResult;
-				if (localResolveResult == null)
-					return;
+        var localResolveResult = ctx.Resolve (controlVariable) as LocalResolveResult;
+        if (localResolveResult == null)
+          return;
 
-				var results = ctx.FindReferences (forStatement, localResolveResult.Variable);
-				var modified = false;
-				foreach (var result in results) {
-					if (modified)
-						break;
-					var node = result.Node;
-					var unary = node.Parent as UnaryOperatorExpression;
-					if (unary != null && unary.Expression == node) {
-						modified = unary.Operator == UnaryOperatorType.Decrement ||
-							unary.Operator == UnaryOperatorType.PostDecrement ||
-							unary.Operator == UnaryOperatorType.Increment ||
-							unary.Operator == UnaryOperatorType.PostIncrement;
-						continue;
-					}
+        var results = ctx.FindReferences (forStatement, localResolveResult.Variable);
+        var modified = false;
+        foreach (var result in results) {
+          if (modified)
+            break;
+          var node = result.Node;
+          var unary = node.Parent as UnaryOperatorExpression;
+          if (unary != null && unary.Expression == node) {
+            modified = unary.Operator == UnaryOperatorType.Decrement ||
+              unary.Operator == UnaryOperatorType.PostDecrement ||
+              unary.Operator == UnaryOperatorType.Increment ||
+              unary.Operator == UnaryOperatorType.PostIncrement;
+            continue;
+          }
 
-					var assignment = node.Parent as AssignmentExpression;
-					modified = assignment != null && assignment.Left == node;
-				}
+          var assignment = node.Parent as AssignmentExpression;
+          modified = assignment != null && assignment.Left == node;
+        }
 
-				if (!modified)
-					AddIssue (new CodeIssue(controlVariable.NameToken,
-						ctx.TranslateString ("'for' loop control variable is never modified")));
+        if (!modified)
+          AddIssue (new CodeIssue(controlVariable.NameToken,
+            ctx.TranslateString ("'for' loop control variable is never modified")));
 
-			}
-		}
-	}
+      }
+    }
+  }
 }

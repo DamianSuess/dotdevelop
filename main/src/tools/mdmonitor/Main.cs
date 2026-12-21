@@ -30,92 +30,92 @@ using MonoDevelop.MacInterop;
 
 namespace Mono.Instrumentation.Monitor
 {
-	class App
-	{
-		static IInstrumentationService service;
-		
-		public static void Main (string[] args)
-		{
-			Application.Init ();
-			if (args.Length == 0) {
-				ShowHelp ();
-				return;
-			}
-			if (args [0] == "-c") {
-				if (args.Length != 2) {
-					ShowHelp ();
-					return;
-				}
-				service = InstrumentationService.GetRemoteService (args[1]);
-				try {
-					service.GetCategories ();
-				} catch (Exception ex) {
-					MessageDialog md = new MessageDialog (null, DialogFlags.Modal, MessageType.Error, ButtonsType.Close, "Could not connect to instrumentation service: " + ex.Message);
-					md.Run ();
-					md.Destroy ();
-					return;
-				}
-			} else if (args.Length == 1) {
-				LoadServiceData (args[0]);
-			} else {
-				ShowHelp ();
-				return;
-			}
-			
-			InstrumentationViewerDialog win = new InstrumentationViewerDialog ();
-			win.Show ();
-			
-			if (MacIntegration.PlatformDetection.IsMac) {
-				try {
-					ApplicationEvents.Quit += delegate (object sender, ApplicationQuitEventArgs e) {
-						Application.Quit ();
-						e.Handled = true;
-					};
-					
-					ApplicationEvents.Reopen += delegate (object sender, ApplicationEventArgs e) {
-						if (win != null) {
-							win.Deiconify ();
-							win.Visible = true;
-							e.Handled = true;
-						}
-					};
-				} catch (Exception ex) {
-					Console.Error.WriteLine ("Installing Mac AppleEvent handlers failed. Skipping.\n" + ex);
-				}
-				try {
-					win.InstallMacGlobalMenu ();
-				} catch (Exception ex) {
-					Console.Error.WriteLine ("Installing Mac IGE Main Menu failed. Skipping.\n" + ex);
-				}
-			}
-			
-			Application.Run ();
-		}
-		
-		static void ShowHelp ()
-		{
-			Console.WriteLine ("Usage:");
-			Console.WriteLine ("  mdmonitor <log-file>       : Open log file");
-			Console.WriteLine ("  mdmonitor -c <host>:<port> : Connect to running service");
-		}
-		
-		public static IInstrumentationService Service {
-			get {
-				return service;
-			}
-			set {
-				service = value;
-			}
-		}
-		
-		public static void LoadServiceData (string file)
-		{
-			service = InstrumentationService.LoadServiceDataFromFile (file);
-			FromFile = true;
-		}
-		
-		public static bool FromFile { get; private set; }
-	}
-	
+  class App
+  {
+    static IInstrumentationService service;
+    
+    public static void Main (string[] args)
+    {
+      Application.Init ();
+      if (args.Length == 0) {
+        ShowHelp ();
+        return;
+      }
+      if (args [0] == "-c") {
+        if (args.Length != 2) {
+          ShowHelp ();
+          return;
+        }
+        service = InstrumentationService.GetRemoteService (args[1]);
+        try {
+          service.GetCategories ();
+        } catch (Exception ex) {
+          MessageDialog md = new MessageDialog (null, DialogFlags.Modal, MessageType.Error, ButtonsType.Close, "Could not connect to instrumentation service: " + ex.Message);
+          md.Run ();
+          md.Destroy ();
+          return;
+        }
+      } else if (args.Length == 1) {
+        LoadServiceData (args[0]);
+      } else {
+        ShowHelp ();
+        return;
+      }
+      
+      InstrumentationViewerDialog win = new InstrumentationViewerDialog ();
+      win.Show ();
+      
+      if (MacIntegration.PlatformDetection.IsMac) {
+        try {
+          ApplicationEvents.Quit += delegate (object sender, ApplicationQuitEventArgs e) {
+            Application.Quit ();
+            e.Handled = true;
+          };
+          
+          ApplicationEvents.Reopen += delegate (object sender, ApplicationEventArgs e) {
+            if (win != null) {
+              win.Deiconify ();
+              win.Visible = true;
+              e.Handled = true;
+            }
+          };
+        } catch (Exception ex) {
+          Console.Error.WriteLine ("Installing Mac AppleEvent handlers failed. Skipping.\n" + ex);
+        }
+        try {
+          win.InstallMacGlobalMenu ();
+        } catch (Exception ex) {
+          Console.Error.WriteLine ("Installing Mac IGE Main Menu failed. Skipping.\n" + ex);
+        }
+      }
+      
+      Application.Run ();
+    }
+    
+    static void ShowHelp ()
+    {
+      Console.WriteLine ("Usage:");
+      Console.WriteLine ("  mdmonitor <log-file>       : Open log file");
+      Console.WriteLine ("  mdmonitor -c <host>:<port> : Connect to running service");
+    }
+    
+    public static IInstrumentationService Service {
+      get {
+        return service;
+      }
+      set {
+        service = value;
+      }
+    }
+    
+    public static void LoadServiceData (string file)
+    {
+      service = InstrumentationService.LoadServiceDataFromFile (file);
+      FromFile = true;
+    }
+    
+    public static bool FromFile { get; private set; }
+  }
+  
 }
 

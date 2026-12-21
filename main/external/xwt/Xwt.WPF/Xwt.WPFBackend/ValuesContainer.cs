@@ -29,54 +29,54 @@ using System.ComponentModel;
 
 namespace Xwt.WPFBackend
 {
-	internal class ValuesContainer
-		: INotifyPropertyChanged
-	{
-		internal ValuesContainer (int size)
-		{
-			if (size < 0)
-				throw new ArgumentOutOfRangeException ();
+  internal class ValuesContainer
+    : INotifyPropertyChanged
+  {
+    internal ValuesContainer (int size)
+    {
+      if (size < 0)
+        throw new ArgumentOutOfRangeException ();
 
-			this.values = new object[size];
-		}
+      this.values = new object[size];
+    }
 
-		internal ValuesContainer (object[] values)
-		{
-			if (values == null)
-				throw new ArgumentNullException ("values");
+    internal ValuesContainer (object[] values)
+    {
+      if (values == null)
+        throw new ArgumentNullException ("values");
 
-			this.values = values;
-		}
+      this.values = values;
+    }
 
-		public virtual event PropertyChangedEventHandler PropertyChanged;
+    public virtual event PropertyChangedEventHandler PropertyChanged;
 
-		public object this[int index] {
-			get { return this.values [index]; }
-			set
-			{
-				this.values [index] = value;
-				OnPropertyChanged (new PropertyChangedEventArgs ("Item[]"));
-			}
-		}
+    public object this[int index] {
+      get { return this.values [index]; }
+      set
+      {
+        this.values [index] = value;
+        OnPropertyChanged (new PropertyChangedEventArgs ("Item[]"));
+      }
+    }
 
-		protected readonly object[] values;
+    protected readonly object[] values;
 
-		protected void OnPropertyChanged (PropertyChangedEventArgs e)
-		{
-			var handler = this.PropertyChanged;
-			if (handler != null)
-				handler (this, e);
-		}
+    protected void OnPropertyChanged (PropertyChangedEventArgs e)
+    {
+      var handler = this.PropertyChanged;
+      if (handler != null)
+        handler (this, e);
+    }
 
-		/// <summary>
-		/// ToString is used by the default ComboBoxItem automation peer to get the automation Name for the item.
-		/// Normally, we want to be the same as the text in the combo, the first value.
-		/// </summary>
-		public override string ToString ()
-		{
-			if (values.Length > 0 && values[0] is string)
-				return (string) values[0];
-			else return base.ToString ();
-		}
-	}
+    /// <summary>
+    /// ToString is used by the default ComboBoxItem automation peer to get the automation Name for the item.
+    /// Normally, we want to be the same as the text in the combo, the first value.
+    /// </summary>
+    public override string ToString ()
+    {
+      if (values.Length > 0 && values[0] is string)
+        return (string) values[0];
+      else return base.ToString ();
+    }
+  }
 }

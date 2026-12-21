@@ -4,9 +4,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("VersionControl.Subversion", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Version Control")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Version Control")]
 
 [assembly:AddinName ("Subversion core engine")]
 [assembly:AddinDescription ("Subversion core engine")]

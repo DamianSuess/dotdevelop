@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReplaceWithOfTypeCountIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestCaseBasic ()
-		{
-			Test<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
+  [TestFixture]
+  public class ReplaceWithOfTypeCountIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestCaseBasic ()
+    {
+      Test<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -51,12 +51,12 @@ class Test
 		obj.OfType<Test> ().Count ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCaseBasicWithFollowUpExpresison ()
-		{
-			Test<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
+    [Test]
+    public void TestCaseBasicWithFollowUpExpresison ()
+    {
+      Test<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -71,12 +71,12 @@ class Test
 		obj.OfType<Test> ().Count (q => Foo (q));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -85,12 +85,12 @@ class Test
 		obj.Select (q => q as Test).Count (q => q != null);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestJunk ()
-		{
-			TestWrongContext<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
+    [Test]
+    public void TestJunk ()
+    {
+      TestWrongContext<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -98,7 +98,7 @@ class Test
 		obj.Select (x => q as Test).Count (q => q != null);
 	}
 }");
-			TestWrongContext<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
+      TestWrongContext<ReplaceWithOfTypeCountIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -107,7 +107,7 @@ class Test
 	}
 }");
 
-		}
+    }
 
-	}
+  }
 }

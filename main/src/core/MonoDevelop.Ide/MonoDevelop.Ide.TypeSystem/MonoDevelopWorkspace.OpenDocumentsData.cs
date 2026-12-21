@@ -33,32 +33,32 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	public partial class MonoDevelopWorkspace
-	{
-		internal class OpenDocumentsData
-		{
-			readonly HashSet<DocumentId> openDocuments = new HashSet<DocumentId> ();
+  public partial class MonoDevelopWorkspace
+  {
+    internal class OpenDocumentsData
+    {
+      readonly HashSet<DocumentId> openDocuments = new HashSet<DocumentId> ();
 
-			internal void Add (DocumentId documentId, SourceTextContainer container)
-			{
-				lock (openDocuments) {
-					openDocuments.Add (documentId);
-				}
-			}
+      internal void Add (DocumentId documentId, SourceTextContainer container)
+      {
+        lock (openDocuments) {
+          openDocuments.Add (documentId);
+        }
+      }
 
-			internal bool Contains (DocumentId documentId)
-			{
-				lock (openDocuments) {
-					return openDocuments.Contains (documentId);
-				}
-			}
+      internal bool Contains (DocumentId documentId)
+      {
+        lock (openDocuments) {
+          return openDocuments.Contains (documentId);
+        }
+      }
 
-			internal bool Remove (DocumentId documentId)
-			{
-				lock (openDocuments) {
-					return openDocuments.Remove (documentId);
-				}
-			}
-		}
-	}
+      internal bool Remove (DocumentId documentId)
+      {
+        lock (openDocuments) {
+          return openDocuments.Remove (documentId);
+        }
+      }
+    }
+  }
 }

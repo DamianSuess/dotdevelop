@@ -34,37 +34,37 @@ using MonoDevelop.Core.Web;
 
 namespace MonoDevelop.MacIntegration
 {
-	class NSUrlSessionCredentialsHandler : NSUrlSessionHandler, IHttpCredentialsHandler
-	{
-		public NSUrlSessionCredentialsHandler (NSUrlSessionConfiguration configuration)
-			: base (configuration)
-		{
-		}
+  class NSUrlSessionCredentialsHandler : NSUrlSessionHandler, IHttpCredentialsHandler
+  {
+    public NSUrlSessionCredentialsHandler (NSUrlSessionConfiguration configuration)
+      : base (configuration)
+    {
+    }
 
-		/// <summary>
-		/// Not supported.
-		/// </summary>
-		public bool UseDefaultCredentials { get; set; }
+    /// <summary>
+    /// Not supported.
+    /// </summary>
+    public bool UseDefaultCredentials { get; set; }
 
-		/// <summary>
-		/// Not all WWW-Authenticate basic auth responses are handled by the NSUrlSessionHandler, such as those
-		/// from VSTS NuGet package sources, so an Authorization header is added to the request and re-sent
-		/// if basic auth credentials can be found.
-		/// </summary>
-		protected override async Task<HttpResponseMessage> SendAsync (HttpRequestMessage request, CancellationToken cancellationToken)
-		{
-			bool retry = false;
-			while (true) {
-				var response = await base.SendAsync (request, cancellationToken).ConfigureAwait (false);
+    /// <summary>
+    /// Not all WWW-Authenticate basic auth responses are handled by the NSUrlSessionHandler, such as those
+    /// from VSTS NuGet package sources, so an Authorization header is added to the request and re-sent
+    /// if basic auth credentials can be found.
+    /// </summary>
+    protected override async Task<HttpResponseMessage> SendAsync (HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+      bool retry = false;
+      while (true) {
+        var response = await base.SendAsync (request, cancellationToken).ConfigureAwait (false);
 
-				if (retry || response.StatusCode != HttpStatusCode.Unauthorized)
-					return response;
+        if (retry || response.StatusCode != HttpStatusCode.Unauthorized)
+          return response;
 
-				if (!BasicAuthenticationHandler.Authenticate (request, response, Credentials))
-					return response;
+        if (!BasicAuthenticationHandler.Authenticate (request, response, Credentials))
+          return response;
 
-				retry = true;
-			}
-		}
-	}
+        retry = true;
+      }
+    }
+  }
 }

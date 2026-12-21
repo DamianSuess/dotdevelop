@@ -35,138 +35,138 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.AspNetCore
 {
-	class AspNetCoreRunConfigurationEditor : RunConfigurationEditor
-	{
-		AspNetCoreRunConfigurationEditorWidget widget;
+  class AspNetCoreRunConfigurationEditor : RunConfigurationEditor
+  {
+    AspNetCoreRunConfigurationEditorWidget widget;
 
-		public AspNetCoreRunConfigurationEditor ()
-		{
-			widget = new AspNetCoreRunConfigurationEditorWidget ();
-		}
+    public AspNetCoreRunConfigurationEditor ()
+    {
+      widget = new AspNetCoreRunConfigurationEditorWidget ();
+    }
 
-		public override Control CreateControl ()
-		{
-			return new XwtControl (widget);
-		}
+    public override Control CreateControl ()
+    {
+      return new XwtControl (widget);
+    }
 
-		public override void Load (Project project, SolutionItemRunConfiguration config)
-		{
-			widget.LoadCore (project, (AspNetCoreRunConfiguration)config);
-			widget.Changed += (sender, e) => NotifyChanged ();
-		}
+    public override void Load (Project project, SolutionItemRunConfiguration config)
+    {
+      widget.LoadCore (project, (AspNetCoreRunConfiguration)config);
+      widget.Changed += (sender, e) => NotifyChanged ();
+    }
 
-		public override void Save ()
-		{
-			widget.SaveCore ();
-		}
+    public override void Save ()
+    {
+      widget.SaveCore ();
+    }
 
-		public override bool Validate ()
-		{
-			return widget.ValidateCore ();
-		}
-	}
+    public override bool Validate ()
+    {
+      return widget.ValidateCore ();
+    }
+  }
 
-	class AspNetCoreRunConfigurationEditorWidget : DotNetRunConfigurationEditorWidget
-	{
-		AspNetCoreRunConfiguration config;
-		CheckBox launchBrowser;
-		TextEntry launchUrl;
-		TextEntry applicationUrl;
-		XwtBoxTooltip applicationUrlWarningTooltip;
+  class AspNetCoreRunConfigurationEditorWidget : DotNetRunConfigurationEditorWidget
+  {
+    AspNetCoreRunConfiguration config;
+    CheckBox launchBrowser;
+    TextEntry launchUrl;
+    TextEntry applicationUrl;
+    XwtBoxTooltip applicationUrlWarningTooltip;
 
-		public AspNetCoreRunConfigurationEditorWidget ()
-			: base (false)
-		{
+    public AspNetCoreRunConfigurationEditorWidget ()
+      : base (false)
+    {
 
-		}
+    }
 
-		public void LoadCore (Project project, AspNetCoreRunConfiguration config)
-		{
-			this.config = config;
-			base.Load (project, config);
-			var mainBox = new VBox ();
-			mainBox.Margin = 24;
+    public void LoadCore (Project project, AspNetCoreRunConfiguration config)
+    {
+      this.config = config;
+      base.Load (project, config);
+      var mainBox = new VBox ();
+      mainBox.Margin = 24;
 
-			var appUrlTable = new Table ();
-			appUrlTable.Add (new Label (GettextCatalog.GetString ("App URL:")), 0, 0);
-			var applicationUrlBox = new HBox ();
-			applicationUrlWarningTooltip = new XwtBoxTooltip (new Xwt.ImageView (ImageService.GetIcon (Ide.Gui.Stock.Warning, Gtk.IconSize.Menu))) {
-				ToolTip = GettextCatalog.GetString ("Invalid URL"),
-				Severity = Ide.Tasks.TaskSeverity.Warning
-			};
-			applicationUrlBox.PackStart (applicationUrl = new TextEntry (), true, true);
-			applicationUrlBox.PackStart (applicationUrlWarningTooltip);
-			appUrlTable.Add (applicationUrlBox, 1, 0, hexpand: true);
-			appUrlTable.Add (new Label (GettextCatalog.GetString ("Where your app should listen for connections")) { Sensitive = false }, 1, 1, hexpand: true);
-			mainBox.PackStart (appUrlTable);
+      var appUrlTable = new Table ();
+      appUrlTable.Add (new Label (GettextCatalog.GetString ("App URL:")), 0, 0);
+      var applicationUrlBox = new HBox ();
+      applicationUrlWarningTooltip = new XwtBoxTooltip (new Xwt.ImageView (ImageService.GetIcon (Ide.Gui.Stock.Warning, Gtk.IconSize.Menu))) {
+        ToolTip = GettextCatalog.GetString ("Invalid URL"),
+        Severity = Ide.Tasks.TaskSeverity.Warning
+      };
+      applicationUrlBox.PackStart (applicationUrl = new TextEntry (), true, true);
+      applicationUrlBox.PackStart (applicationUrlWarningTooltip);
+      appUrlTable.Add (applicationUrlBox, 1, 0, hexpand: true);
+      appUrlTable.Add (new Label (GettextCatalog.GetString ("Where your app should listen for connections")) { Sensitive = false }, 1, 1, hexpand: true);
+      mainBox.PackStart (appUrlTable);
 
-			mainBox.PackStart (launchBrowser = new CheckBox (GettextCatalog.GetString ("Open URL in web browser when app starts:")), marginTop: 16);
+      mainBox.PackStart (launchBrowser = new CheckBox (GettextCatalog.GetString ("Open URL in web browser when app starts:")), marginTop: 16);
 
-			var browserTable = new Table ();
-			browserTable.MarginLeft = 16;
-			var offset = 0;
-			//offset = 1; // just so uncommenting Browser Combobox works as expected
-			//browserTable.Add (new Label (GettextCatalog.GetString ("Web Browser:")), 0, 0, hpos: WidgetPlacement.End);
-			//var browsersCombobox = new ComboBox ();
-			//browsersCombobox.Items.Add ("Chrome");
-			//browsersCombobox.Items.Add ("Firefox");
-			//browsersCombobox.Items.Add ("Opera");
-			//browsersCombobox.Items.Add ("Safari");
-			//browserTable.Add (browsersCombobox, 1, 0, hpos: WidgetPlacement.Start);
-			browserTable.Add (launchUrl = new TextEntry (), 1, offset, hexpand: true);
-			browserTable.Add (new Label (GettextCatalog.GetString ("URL:")), 0, offset, hpos: WidgetPlacement.End);
-			browserTable.Add (new Label (GettextCatalog.GetString ("Absolute or relative to App URL")) { Sensitive = false }, 1, offset + 1);
-			mainBox.PackStart (browserTable);
+      var browserTable = new Table ();
+      browserTable.MarginLeft = 16;
+      var offset = 0;
+      //offset = 1; // just so uncommenting Browser Combobox works as expected
+      //browserTable.Add (new Label (GettextCatalog.GetString ("Web Browser:")), 0, 0, hpos: WidgetPlacement.End);
+      //var browsersCombobox = new ComboBox ();
+      //browsersCombobox.Items.Add ("Chrome");
+      //browsersCombobox.Items.Add ("Firefox");
+      //browsersCombobox.Items.Add ("Opera");
+      //browsersCombobox.Items.Add ("Safari");
+      //browserTable.Add (browsersCombobox, 1, 0, hpos: WidgetPlacement.Start);
+      browserTable.Add (launchUrl = new TextEntry (), 1, offset, hexpand: true);
+      browserTable.Add (new Label (GettextCatalog.GetString ("URL:")), 0, offset, hpos: WidgetPlacement.End);
+      browserTable.Add (new Label (GettextCatalog.GetString ("Absolute or relative to App URL")) { Sensitive = false }, 1, offset + 1);
+      mainBox.PackStart (browserTable);
 
-			Add (mainBox, GettextCatalog.GetString ("ASP.NET Core"));
+      Add (mainBox, GettextCatalog.GetString ("ASP.NET Core"));
 
-			launchBrowser.Active = config.CurrentProfile.LaunchBrowser ?? false;
-			launchUrl.Text = config.CurrentProfile.LaunchUrl;
-			applicationUrl.Text = config.GetApplicationUrl ();
+      launchBrowser.Active = config.CurrentProfile.LaunchBrowser ?? false;
+      launchUrl.Text = config.CurrentProfile.LaunchUrl;
+      applicationUrl.Text = config.GetApplicationUrl ();
 
-			UpdateUI ();
+      UpdateUI ();
 
-			launchBrowser.Toggled += delegate { NotifyChanged (); UpdateUI (); };
-			launchUrl.Changed += delegate { NotifyChanged (); };
-			applicationUrl.Changed += delegate { NotifyChanged (); UpdateUI (); };
-		}
+      launchBrowser.Toggled += delegate { NotifyChanged (); UpdateUI (); };
+      launchUrl.Changed += delegate { NotifyChanged (); };
+      applicationUrl.Changed += delegate { NotifyChanged (); UpdateUI (); };
+    }
 
-		void UpdateUI ()
-		{
-			launchUrl.Sensitive = launchBrowser.Active;
-			applicationUrlWarningTooltip.Visible = !IsValidUrl (applicationUrl.Text);
-		}
+    void UpdateUI ()
+    {
+      launchUrl.Sensitive = launchBrowser.Active;
+      applicationUrlWarningTooltip.Visible = !IsValidUrl (applicationUrl.Text);
+    }
 
-		bool IsValidUrl (string url)
-		{
-			if (url.Contains (";")) {
-				var urls = url.Split (';');
-				for (var i = 0;i < urls.Length; i++) {
-					if (!Uri.TryCreate (urls [i], UriKind.Absolute, out _))
-						return false;
-				}
-				return true;
-			}
-			
-			return Uri.TryCreate (url, UriKind.Absolute, out _);
-		}
+    bool IsValidUrl (string url)
+    {
+      if (url.Contains (";")) {
+        var urls = url.Split (';');
+        for (var i = 0;i < urls.Length; i++) {
+          if (!Uri.TryCreate (urls [i], UriKind.Absolute, out _))
+            return false;
+        }
+        return true;
+      }
+      
+      return Uri.TryCreate (url, UriKind.Absolute, out _);
+    }
 
-		public void SaveCore ()
-		{
-			base.Save ();
-			config.CurrentProfile.LaunchBrowser = launchBrowser.Active;
-			config.CurrentProfile.LaunchUrl = launchUrl.Text;
-			if (!string.IsNullOrEmpty (applicationUrl.Text))
-				config.CurrentProfile.OtherSettings ["applicationUrl"] = applicationUrl.Text;
+    public void SaveCore ()
+    {
+      base.Save ();
+      config.CurrentProfile.LaunchBrowser = launchBrowser.Active;
+      config.CurrentProfile.LaunchUrl = launchUrl.Text;
+      if (!string.IsNullOrEmpty (applicationUrl.Text))
+        config.CurrentProfile.OtherSettings ["applicationUrl"] = applicationUrl.Text;
 
-			config.IsDirty = true;
-		}
+      config.IsDirty = true;
+    }
 
-		public bool ValidateCore ()
-		{
-			if (!base.Validate ())
-				return false;
-			return IsValidUrl (applicationUrl.Text);
-		}
-	}
+    public bool ValidateCore ()
+    {
+      if (!base.Validate ())
+        return false;
+      return IsValidUrl (applicationUrl.Text);
+    }
+  }
 }

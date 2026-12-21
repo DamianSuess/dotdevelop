@@ -30,37 +30,37 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	internal class DefaultProcessedTemplateResult : ProcessedTemplateResult
-	{
-		readonly ProjectTemplate template;
-		readonly List<IWorkspaceFileObject> workspaceItems;
+  internal class DefaultProcessedTemplateResult : ProcessedTemplateResult
+  {
+    readonly ProjectTemplate template;
+    readonly List<IWorkspaceFileObject> workspaceItems;
 
-		internal DefaultProcessedTemplateResult (ProjectTemplate template, IEnumerable<IWorkspaceFileObject> itemsCreated, string projectBasePath)
-		{
-			this.template = template;
-			workspaceItems = itemsCreated.ToList ();
-			SolutionFileName = template.CreatedSolutionName;
-			ProjectBasePath = projectBasePath;
-		}
+    internal DefaultProcessedTemplateResult (ProjectTemplate template, IEnumerable<IWorkspaceFileObject> itemsCreated, string projectBasePath)
+    {
+      this.template = template;
+      workspaceItems = itemsCreated.ToList ();
+      SolutionFileName = template.CreatedSolutionName;
+      ProjectBasePath = projectBasePath;
+    }
 
-		public override IEnumerable<IWorkspaceFileObject> WorkspaceItems {
-			get { return workspaceItems; }
-		}
+    public override IEnumerable<IWorkspaceFileObject> WorkspaceItems {
+      get { return workspaceItems; }
+    }
 
-		public override bool HasPackages ()
-		{
-			return template.HasPackages ();
-		}
+    public override bool HasPackages ()
+    {
+      return template.HasPackages ();
+    }
 
-		public override IList<PackageReferencesForCreatedProject> PackageReferences {
-			get {
-				return template.PackageReferencesForCreatedProjects;
-			}
-		}
+    public override IList<PackageReferencesForCreatedProject> PackageReferences {
+      get {
+        return template.PackageReferencesForCreatedProjects;
+      }
+    }
 
-		public override IEnumerable<string> Actions {
-			get { return template.Actions; }
-		}
-	}
+    public override IEnumerable<string> Actions {
+      get { return template.Actions; }
+    }
+  }
 }
 

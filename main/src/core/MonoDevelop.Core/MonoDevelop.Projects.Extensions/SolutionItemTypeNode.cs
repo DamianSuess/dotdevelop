@@ -37,87 +37,87 @@ using System.Runtime.Remoting.Messaging;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	[ExtensionNode (ExtensionAttributeType=typeof(ExportSolutionItemTypeAttribute))]
-	public abstract class SolutionItemTypeNode: ExtensionNode
-	{
-		[NodeAttribute (Required=true)]
-		string guid = null;
-		
-		[NodeAttribute]
-		string extension = null;
-		
-		[NodeAttribute]
-		string type = null;
+  [ExtensionNode (ExtensionAttributeType=typeof(ExportSolutionItemTypeAttribute))]
+  public abstract class SolutionItemTypeNode: ExtensionNode
+  {
+    [NodeAttribute (Required=true)]
+    string guid = null;
+    
+    [NodeAttribute]
+    string extension = null;
+    
+    [NodeAttribute]
+    string type = null;
 
-		protected SolutionItemTypeNode ()
-		{
-		}
-		
-		protected SolutionItemTypeNode (string guid, string extension)
-		{
-			this.guid = guid;
-			this.extension = extension;
-		}
-		
-		[NodeAttribute ("alias")]
-		public string TypeAlias { get; set; }
+    protected SolutionItemTypeNode ()
+    {
+    }
+    
+    protected SolutionItemTypeNode (string guid, string extension)
+    {
+      this.guid = guid;
+      this.extension = extension;
+    }
+    
+    [NodeAttribute ("alias")]
+    public string TypeAlias { get; set; }
 
-		public string Guid {
-			get { return guid; }
-			set { guid = value; }
-		}
+    public string Guid {
+      get { return guid; }
+      set { guid = value; }
+    }
 
-		public string Extension {
-			get { return extension; }
-			set { extension = value; }
-		}
+    public string Extension {
+      get { return extension; }
+      set { extension = value; }
+    }
 
-		internal string ItemTypeName {
-			get { return type; }
-			set { type = value; }
-		}
+    internal string ItemTypeName {
+      get { return type; }
+      set { type = value; }
+    }
 
-		public virtual Type ItemType {
-			get { return Addin.GetType (type, true); }
-		}
-		
-		public virtual bool CanHandleFile (string fileName, string typeGuid)
-		{
-			if (typeGuid != null && string.Compare (typeGuid, guid, true) == 0)
-				return true;
-			if (!string.IsNullOrEmpty (extension) && System.IO.Path.GetExtension (fileName) == "." + extension)
-				return true;
-			return false;
-		}
+    public virtual Type ItemType {
+      get { return Addin.GetType (type, true); }
+    }
+    
+    public virtual bool CanHandleFile (string fileName, string typeGuid)
+    {
+      if (typeGuid != null && string.Compare (typeGuid, guid, true) == 0)
+        return true;
+      if (!string.IsNullOrEmpty (extension) && System.IO.Path.GetExtension (fileName) == "." + extension)
+        return true;
+      return false;
+    }
 
-		SolutionItemFactory factory;
-		
-		public virtual async Task<SolutionItem> CreateSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName)
-		{
-			SolutionItem item;
+    SolutionItemFactory factory;
+    
+    public virtual async Task<SolutionItem> CreateSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName)
+    {
+      SolutionItem item;
 
-			if (typeof(SolutionItemFactory).IsAssignableFrom (ItemType)) {
-				if (factory == null)
-					factory = (SolutionItemFactory)Activator.CreateInstance (ItemType);
-				item = await factory.CreateItem (fileName, Guid).ConfigureAwait (false);
-			} else
-				item = MSBuildProjectService.CreateUninitializedInstance (ItemType);
-			
-			item.TypeGuid = Guid;
-			return item;
-		}
+      if (typeof(SolutionItemFactory).IsAssignableFrom (ItemType)) {
+        if (factory == null)
+          factory = (SolutionItemFactory)Activator.CreateInstance (ItemType);
+        item = await factory.CreateItem (fileName, Guid).ConfigureAwait (false);
+      } else
+        item = MSBuildProjectService.CreateUninitializedInstance (ItemType);
+      
+      item.TypeGuid = Guid;
+      return item;
+    }
 
-		public virtual bool CanCreateSolutionItem (string type, ProjectCreateInformation info, System.Xml.XmlElement projectOptions)
-		{
-			return type.Equals (Guid, StringComparison.OrdinalIgnoreCase) || type == TypeAlias;
-		}
+    public virtual bool CanCreateSolutionItem (string type, ProjectCreateInformation info, System.Xml.XmlElement projectOptions)
+    {
+      return type.Equals (Guid, StringComparison.OrdinalIgnoreCase) || type == TypeAlias;
+    }
 
-		public virtual SolutionItem CreateSolutionItem (string type, ProjectCreateInformation info, System.Xml.XmlElement projectOptions)
-		{
-			var item = CreateSolutionItem (new ProgressMonitor (), null, null).Result;
-			item.EnsureInitialized ();
-			item.InitializeFromTemplate (info, projectOptions);
-			return item;
-		}
-	}
+    public virtual SolutionItem CreateSolutionItem (string type, ProjectCreateInformation info, System.Xml.XmlElement projectOptions)
+    {
+      var item = CreateSolutionItem (new ProgressMonitor (), null, null).Result;
+      item.EnsureInitialized ();
+      item.InitializeFromTemplate (info, projectOptions);
+      return item;
+    }
+  }
 }

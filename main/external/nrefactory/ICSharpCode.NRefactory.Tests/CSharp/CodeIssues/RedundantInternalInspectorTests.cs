@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantInternalInspectorTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"namespace Test {
+  [TestFixture]
+  public class RedundantInternalInspectorTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"namespace Test {
 	internal class Foo
 	{
 		internal void Bar (string str)
@@ -45,11 +45,11 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantInternalIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantInternalIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
 
-			CheckFix (context, issues [0], @"namespace Test {
+      CheckFix (context, issues [0], @"namespace Test {
 	class Foo
 	{
 		internal void Bar (string str)
@@ -57,18 +57,18 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestNestedClass ()
-		{
-			TestWrongContext<RedundantInternalIssue>(@"class Foo
+    
+    [Test]
+    public void TestNestedClass ()
+    {
+      TestWrongContext<RedundantInternalIssue>(@"class Foo
 {
 	internal class Nested
 	{
 	}
 }");
-		}
-	}
+    }
+  }
 }

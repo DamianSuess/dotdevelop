@@ -34,64 +34,64 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.TextTemplating
 {
-	public enum Commands
-	{
-		Generate
-	}
+  public enum Commands
+  {
+    Generate
+  }
 
-	class GenerateCommandHandler : CommandHandler
-	{
-		protected async override void Run ()
-		{
-			var wob = IdeApp.ProjectOperations.CurrentSelectedItem;
+  class GenerateCommandHandler : CommandHandler
+  {
+    protected async override void Run ()
+    {
+      var wob = IdeApp.ProjectOperations.CurrentSelectedItem;
 
-			if (wob is ProjectFile pf) {
-				await CustomToolService.UpdateAsync (pf, pf.Project, true);
-				return;
-			}
+      if (wob is ProjectFile pf) {
+        await CustomToolService.UpdateAsync (pf, pf.Project, true);
+        return;
+      }
 
-			IEnumerable<ProjectFile> files;
+      IEnumerable<ProjectFile> files;
 
-			if (wob is Solution solution) {
-				files = solution.GetAllProjects ().SelectMany (GetFilesToUpdate);
-			} else if (wob is Project proj) {
-				files = GetFilesToUpdate (proj);
-			} else {
-				return;
-			}
+      if (wob is Solution solution) {
+        files = solution.GetAllProjects ().SelectMany (GetFilesToUpdate);
+      } else if (wob is Project proj) {
+        files = GetFilesToUpdate (proj);
+      } else {
+        return;
+      }
 
-			await CustomToolService.Update (files, true);
-		}
+      await CustomToolService.Update (files, true);
+    }
 
-		static IEnumerable<ProjectFile> GetFilesToUpdate (Project project)
-		{
-			return project.Files.Where (IsTemplate);
-		}
+    static IEnumerable<ProjectFile> GetFilesToUpdate (Project project)
+    {
+      return project.Files.Where (IsTemplate);
+    }
 
-		static bool IsTemplate (ProjectFile pf)
-		{
-			return pf.Generator == typeof(TextTemplatingFileGenerator).Name
-			|| pf.Generator == typeof(TextTemplatingFilePreprocessor).Name;
-		}
+    static bool IsTemplate (ProjectFile pf)
+    {
+      return pf.Generator == typeof(TextTemplatingFileGenerator).Name
+      || pf.Generator == typeof(TextTemplatingFilePreprocessor).Name;
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			var wob = IdeApp.ProjectOperations.CurrentSelectedItem;
+    protected override void Update (CommandInfo info)
+    {
+      var wob = IdeApp.ProjectOperations.CurrentSelectedItem;
 
-			if (wob is Solution || wob is Project) {
-				info.Text = GettextCatalog.GetString ("Process T4 Templates");
-				info.Enabled = info.Visible = true;
-				return;
-			}
+      if (wob is Solution || wob is Project) {
+        info.Text = GettextCatalog.GetString ("Process T4 Templates");
+        info.Enabled = info.Visible = true;
+        return;
+      }
 
-			var file = wob as ProjectFile;
-			if (file != null && IsTemplate (file)) {
-				info.Text = GettextCatalog.GetString ("Process T4 Template");
-				info.Enabled = info.Visible = true;
-				return;
-			}
+      var file = wob as ProjectFile;
+      if (file != null && IsTemplate (file)) {
+        info.Text = GettextCatalog.GetString ("Process T4 Template");
+        info.Enabled = info.Visible = true;
+        return;
+      }
 
-			info.Enabled = info.Visible = false;
-		}
-	}
+      info.Enabled = info.Visible = false;
+    }
+  }
 }

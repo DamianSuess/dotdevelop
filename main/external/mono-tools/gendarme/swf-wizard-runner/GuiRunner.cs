@@ -2,7 +2,7 @@
 // GuiRunner.cs: A SWF-based Wizard Runner for Gendarme
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008-2011 Novell, Inc (http://www.novell.com)
 //
@@ -40,101 +40,101 @@ using Mono.Cecil;
 
 namespace Gendarme {
 
-	[EngineDependency (typeof (SuppressMessageEngine))]
-	public class GuiRunner : Runner {
+  [EngineDependency (typeof (SuppressMessageEngine))]
+  public class GuiRunner : Runner {
 
-		private Wizard wizard;
-		private StringBuilder unexpected = new StringBuilder ();
-		private StringBuilder warnings = new StringBuilder ();
+    private Wizard wizard;
+    private StringBuilder unexpected = new StringBuilder ();
+    private StringBuilder warnings = new StringBuilder ();
 
-		private static TypeFilter RuleTypeFilter = new TypeFilter (RuleFilter);
+    private static TypeFilter RuleTypeFilter = new TypeFilter (RuleFilter);
 
-		public GuiRunner (Wizard form)
-		{
-			wizard = form;
-			IgnoreList = new BasicIgnoreList (this);
-		}
+    public GuiRunner (Wizard form)
+    {
+      wizard = form;
+      IgnoreList = new BasicIgnoreList (this);
+    }
 
-		public string Error {
-			get { return unexpected.ToString (); }
-		}
+    public string Error {
+      get { return unexpected.ToString (); }
+    }
 
-		public string Warnings {
-			get { return warnings.ToString (); }
-		}
+    public string Warnings {
+      get { return warnings.ToString (); }
+    }
 
-		private static bool RuleFilter (Type type, object interfaceName)
-		{
-			return (type.ToString () == (interfaceName as string));
-		}
+    private static bool RuleFilter (Type type, object interfaceName)
+    {
+      return (type.ToString () == (interfaceName as string));
+    }
 
-		private void LoadRulesFromAssembly (string assemblyName)
-		{
-			AssemblyName aname = AssemblyName.GetAssemblyName (Path.GetFullPath (assemblyName));
-			Assembly a = Assembly.Load (aname);
-			foreach (Type t in a.GetTypes ()) {
-				if (t.IsAbstract || t.IsInterface)
-					continue;
+    private void LoadRulesFromAssembly (string assemblyName)
+    {
+      AssemblyName aname = AssemblyName.GetAssemblyName (Path.GetFullPath (assemblyName));
+      Assembly a = Assembly.Load (aname);
+      foreach (Type t in a.GetTypes ()) {
+        if (t.IsAbstract || t.IsInterface)
+          continue;
 
-				if (t.FindInterfaces (RuleTypeFilter, "Gendarme.Framework.IRule").Length > 0) {
-					Rules.Add ((IRule) Activator.CreateInstance (t));
-				}
-			}
-		}
+        if (t.FindInterfaces (RuleTypeFilter, "Gendarme.Framework.IRule").Length > 0) {
+          Rules.Add ((IRule) Activator.CreateInstance (t));
+        }
+      }
+    }
 
-		public void LoadRules ()
-		{
-			// load every dll to check for rules...
-			string dir = Path.GetDirectoryName (typeof (IRule).Assembly.Location);
-			FileInfo [] files = new DirectoryInfo (dir).GetFiles ("*.dll");
-			foreach (FileInfo info in files) {
-				// except for a few, well known, ones
-				switch (info.Name) {
-				case "Mono.Cecil.dll":
-				case "Mono.Cecil.Pdb.dll":
-				case "Mono.Cecil.Mdb.dll":
-				case "Gendarme.Framework.dll":
-					continue;
-				}
+    public void LoadRules ()
+    {
+      // load every dll to check for rules...
+      string dir = Path.GetDirectoryName (typeof (IRule).Assembly.Location);
+      FileInfo [] files = new DirectoryInfo (dir).GetFiles ("*.dll");
+      foreach (FileInfo info in files) {
+        // except for a few, well known, ones
+        switch (info.Name) {
+        case "Mono.Cecil.dll":
+        case "Mono.Cecil.Pdb.dll":
+        case "Mono.Cecil.Mdb.dll":
+        case "Gendarme.Framework.dll":
+          continue;
+        }
 
-				LoadRulesFromAssembly (info.FullName);
-			}
-		}
+        LoadRulesFromAssembly (info.FullName);
+      }
+    }
 
-		public void Execute ()
-		{
-			try {
-				unexpected.Length = 0;
+    public void Execute ()
+    {
+      try {
+        unexpected.Length = 0;
 
-				Initialize ();
-				Run ();
-				TearDown ();
-			}
-			catch (Exception e) {
-				if (CurrentRule != null) 
-					unexpected.Append ("Rule:\t").Append (CurrentRule).AppendLine ().AppendLine ();
-				if (CurrentTarget != null)
-					unexpected.Append ("Target:\t").Append (CurrentTarget).AppendLine ().AppendLine ();
-				unexpected.Append ("Stack trace: ").Append (e);
-			}
-		}
+        Initialize ();
+        Run ();
+        TearDown ();
+      }
+      catch (Exception e) {
+        if (CurrentRule != null) 
+          unexpected.Append ("Rule:\t").Append (CurrentRule).AppendLine ().AppendLine ();
+        if (CurrentTarget != null)
+          unexpected.Append ("Target:\t").Append (CurrentTarget).AppendLine ().AppendLine ();
+        unexpected.Append ("Stack trace: ").Append (e);
+      }
+    }
 
-		protected override void OnAssembly (RunnerEventArgs e)
-		{
-			// update wizard UI on the main, i.e. UI, thread
-			wizard.BeginInvoke ((Action) (() => wizard.PreAssemblyUpdate (e)));
-			base.OnAssembly (e);
-		}
+    protected override void OnAssembly (RunnerEventArgs e)
+    {
+      // update wizard UI on the main, i.e. UI, thread
+      wizard.BeginInvoke ((Action) (() => wizard.PreAssemblyUpdate (e)));
+      base.OnAssembly (e);
+    }
 
-		protected override void OnType (RunnerEventArgs e)
-		{
-			base.OnType (e);
-			wizard.BeginInvoke ((Action) (() => wizard.PostTypeUpdate (e)));
-		}
+    protected override void OnType (RunnerEventArgs e)
+    {
+      base.OnType (e);
+      wizard.BeginInvoke ((Action) (() => wizard.PostTypeUpdate (e)));
+    }
 
-		public void Warn (string warning)
-		{
-			warnings.AppendLine (warning);
-		}
-	}
+    public void Warn (string warning)
+    {
+      warnings.AppendLine (warning);
+    }
+  }
 }

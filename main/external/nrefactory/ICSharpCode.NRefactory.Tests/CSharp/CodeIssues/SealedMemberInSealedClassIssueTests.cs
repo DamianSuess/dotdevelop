@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class SealedMemberInSealedClassIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			Test<SealedMemberInSealedClassIssue>(@"
+  [TestFixture]
+  public class SealedMemberInSealedClassIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      Test<SealedMemberInSealedClassIssue>(@"
 sealed class Foo
 {
 	public sealed override string ToString()
@@ -53,12 +53,12 @@ sealed class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestValid ()
-		{
-			TestWrongContext<SealedMemberInSealedClassIssue>(@"
+    [Test]
+    public void TestValid ()
+    {
+      TestWrongContext<SealedMemberInSealedClassIssue>(@"
 class Foo
 {
 	public sealed override string ToString()
@@ -67,13 +67,13 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<SealedMemberInSealedClassIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<SealedMemberInSealedClassIssue>(@"
 sealed class Foo
 {
 	// ReSharper disable once SealedMemberInSealedClass
@@ -83,7 +83,7 @@ sealed class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

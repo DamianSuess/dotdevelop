@@ -34,40 +34,40 @@ using MonoDevelop.VersionControl.Views;
 
 namespace MonoDevelop.VersionControl
 {
-	public class BlameCommand
-	{
-		internal static readonly string BlameViewHandlers = "/MonoDevelop/VersionControl/BlameViewHandler";
-		
-		static async Task<bool> CanShow (VersionControlItem item)
-		{
-			var controller = IdeApp.Workbench.GetDocument (item.Path)?.DocumentController;
+  public class BlameCommand
+  {
+    internal static readonly string BlameViewHandlers = "/MonoDevelop/VersionControl/BlameViewHandler";
+    
+    static async Task<bool> CanShow (VersionControlItem item)
+    {
+      var controller = IdeApp.Workbench.GetDocument (item.Path)?.DocumentController;
 
-			return !item.IsDirectory
-				// FIXME: Review appending of Annotate support and use it.
-				&& (await item.GetVersionInfoAsync ()).IsVersioned
-				&& AddinManager.GetExtensionObjects<IVersionControlViewHandler> (BlameViewHandlers).Any (h => h.CanHandle (item, controller));
-		}
+      return !item.IsDirectory
+        // FIXME: Review appending of Annotate support and use it.
+        && (await item.GetVersionInfoAsync ()).IsVersioned
+        && AddinManager.GetExtensionObjects<IVersionControlViewHandler> (BlameViewHandlers).Any (h => h.CanHandle (item, controller));
+    }
 
-		public static async Task<bool> Show (VersionControlItemList items, bool test)
-		{
-			if (test) {
-				foreach (var item in items) {
-					if (!await CanShow (item))
-						return false;
-				}
-				return true;
-			}
+    public static async Task<bool> Show (VersionControlItemList items, bool test)
+    {
+      if (test) {
+        foreach (var item in items) {
+          if (!await CanShow (item))
+            return false;
+        }
+        return true;
+      }
 
-			foreach (var item in items) {
-				var document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
-				if (document == null)
-					continue;
-				document.RunWhenContentAdded<ITextView> (tv => {
-					document.GetContent<VersionControlDocumentController> ()?.ShowBlameView ();
-				});
-			}
+      foreach (var item in items) {
+        var document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
+        if (document == null)
+          continue;
+        document.RunWhenContentAdded<ITextView> (tv => {
+          document.GetContent<VersionControlDocumentController> ()?.ShowBlameView ();
+        });
+      }
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }

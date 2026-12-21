@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public partial class SpinButtonBackend
-	{
-		void InitializeGtk ()
-		{
-			// nothing to do for Gtk3
-		}
-	}
+  public partial class SpinButtonBackend
+  {
+    void InitializeGtk ()
+    {
+      // nothing to do for Gtk3
+    }
+  }
 }
 

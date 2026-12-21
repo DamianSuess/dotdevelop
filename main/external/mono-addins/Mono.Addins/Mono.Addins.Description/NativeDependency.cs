@@ -35,18 +35,18 @@ using Mono.Addins.Description;
 namespace Mono.Addins.Description
 {
 #pragma warning disable 1591
-	[Obsolete]
-	[XmlType ("NativeReference")]
-	public class NativeDependency: Dependency
-	{
-		public override string Name {
-			get { return "Native dependency"; }
-		}
-		
-		internal override bool CheckInstalled (AddinRegistry registry)
-		{
-			return false;
-		}
-	}
+  [Obsolete]
+  [XmlType ("NativeReference")]
+  public class NativeDependency: Dependency
+  {
+    public override string Name {
+      get { return "Native dependency"; }
+    }
+    
+    internal override bool CheckInstalled (AddinRegistry registry)
+    {
+      return false;
+    }
+  }
 #pragma warning restore 1591
 }

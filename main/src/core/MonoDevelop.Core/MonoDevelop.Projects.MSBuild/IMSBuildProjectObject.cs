@@ -26,9 +26,9 @@
 using System;
 namespace MonoDevelop.Projects.MSBuild
 {
-	interface IMSBuildProjectObject
-	{
-		MSBuildProject ParentProject { get; }
-	}
+  interface IMSBuildProjectObject
+  {
+    MSBuildProject ParentProject { get; }
+  }
 }
 

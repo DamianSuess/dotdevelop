@@ -31,31 +31,31 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal class UpdateAllPackagesInSolutionHandler : PackagesCommandHandler
-	{
-		protected override void Run ()
-		{
-			try {
-				Update ();
-			} catch (Exception ex) {
-				ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInSolutionMessage ();
-				PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
-			}
-		}
+  internal class UpdateAllPackagesInSolutionHandler : PackagesCommandHandler
+  {
+    protected override void Run ()
+    {
+      try {
+        Update ();
+      } catch (Exception ex) {
+        ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInSolutionMessage ();
+        PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
+      }
+    }
 
-		void Update ()
-		{
-			var updateAllPackages = new UpdateAllNuGetPackagesInSolution (GetSelectedSolution ());
-			List<IPackageAction> updateActions = updateAllPackages.CreateActions ().ToList ();
+    void Update ()
+    {
+      var updateAllPackages = new UpdateAllNuGetPackagesInSolution (GetSelectedSolution ());
+      List<IPackageAction> updateActions = updateAllPackages.CreateActions ().ToList ();
 
-			ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInSolutionMessage (updateAllPackages.GetProjects ());
-			PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, updateActions);
-		}
+      ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInSolutionMessage (updateAllPackages.GetProjects ());
+      PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, updateActions);
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = CanUpdatePackagesForSelectedDotNetProjectOrSolution ();
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = CanUpdatePackagesForSelectedDotNetProjectOrSolution ();
+    }
+  }
 }
 

@@ -34,79 +34,79 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomePageTipOfTheDaySection: WelcomePageSection
-	{
-		private List<string> tips = new List<string> ();
-		private int currentTip;
-		Gtk.Label label;
+  public class WelcomePageTipOfTheDaySection: WelcomePageSection
+  {
+    private List<string> tips = new List<string> ();
+    private int currentTip;
+    Gtk.Label label;
 
-		public WelcomePageTipOfTheDaySection (): base (GettextCatalog.GetString ("Did you know?"))
-		{
-			XmlDocument xmlDocument = new XmlDocument ();
-			xmlDocument.Load (System.IO.Path.Combine (System.IO.Path.Combine (PropertyService.DataPath, "options"), "TipsOfTheDay.xml"));
+    public WelcomePageTipOfTheDaySection (): base (GettextCatalog.GetString ("Did you know?"))
+    {
+      XmlDocument xmlDocument = new XmlDocument ();
+      xmlDocument.Load (System.IO.Path.Combine (System.IO.Path.Combine (PropertyService.DataPath, "options"), "TipsOfTheDay.xml"));
 
-			foreach (XmlNode xmlNode in xmlDocument.DocumentElement.ChildNodes) {
-				tips.Add (StringParserService.Parse (xmlNode.InnerText));
-			}
-			
-			if (tips.Count != 0)  
-				currentTip = new Random ().Next () % tips.Count;
-			else
-				currentTip = -1;
+      foreach (XmlNode xmlNode in xmlDocument.DocumentElement.ChildNodes) {
+        tips.Add (StringParserService.Parse (xmlNode.InnerText));
+      }
+      
+      if (tips.Count != 0)  
+        currentTip = new Random ().Next () % tips.Count;
+      else
+        currentTip = -1;
 
-			Gtk.VBox box = new Gtk.VBox (false, 12);
-			box.Accessible.SetShouldIgnore (true);
+      Gtk.VBox box = new Gtk.VBox (false, 12);
+      box.Accessible.SetShouldIgnore (true);
 
-			label = new Gtk.Label ();
+      label = new Gtk.Label ();
 
-			label.Accessible.Name = "WelcomePage.TipOfTheDay.TipLabel";
-			label.Accessible.Description = "A tip for using MonoDevelop";
+      label.Accessible.Name = "WelcomePage.TipOfTheDay.TipLabel";
+      label.Accessible.Description = "A tip for using MonoDevelop";
 
-			label.Xalign = 0;
-			label.Wrap = true;
-			label.LineWrapMode = Pango.WrapMode.WordChar;
-			label.Yalign = 0;
-			label.MaxWidthChars = 1;
-			label.WidthRequest = 200;
-			label.SetPadding (0, 10);
+      label.Xalign = 0;
+      label.Wrap = true;
+      label.LineWrapMode = Pango.WrapMode.WordChar;
+      label.Yalign = 0;
+      label.MaxWidthChars = 1;
+      label.WidthRequest = 200;
+      label.SetPadding (0, 10);
 
-			// Measure once at the card width so changing tips cannot move the button.
-			using (var layout = label.CreatePangoLayout (string.Empty)) {
-				layout.Width = (int)(label.WidthRequest * Pango.Scale.PangoScale);
-				layout.Wrap = label.LineWrapMode;
-				foreach (string tip in tips) {
-					layout.SetText (tip);
-					layout.GetPixelSize (out _, out int height);
-					label.HeightRequest = Math.Max (label.HeightRequest, height + 2 * label.Ypad);
-				}
-			}
+      // Measure once at the card width so changing tips cannot move the button.
+      using (var layout = label.CreatePangoLayout (string.Empty)) {
+        layout.Width = (int)(label.WidthRequest * Pango.Scale.PangoScale);
+        layout.Wrap = label.LineWrapMode;
+        foreach (string tip in tips) {
+          layout.SetText (tip);
+          layout.GetPixelSize (out _, out int height);
+          label.HeightRequest = Math.Max (label.HeightRequest, height + 2 * label.Ypad);
+        }
+      }
 
-			label.Text = currentTip != -1 ? tips[currentTip] : "";
-			box.PackStart (label, true, true, 0);
+      label.Text = currentTip != -1 ? tips[currentTip] : "";
+      box.PackStart (label, true, true, 0);
 
-			var next = new Gtk.Button (GettextCatalog.GetString ("Next Tip"));
-			next.Accessible.Name = "WelcomePage.TipOfTheDay.NextButton";
-			next.Accessible.Description = "Show the next tip";
+      var next = new Gtk.Button (GettextCatalog.GetString ("Next Tip"));
+      next.Accessible.Name = "WelcomePage.TipOfTheDay.NextButton";
+      next.Accessible.Description = "Show the next tip";
 
-			next.Relief = Gtk.ReliefStyle.Normal;
-			next.Clicked += delegate {
-				if (tips.Count == 0)
-					return;
-				currentTip = currentTip + 1;
-				if (currentTip >= tips.Count)
-					currentTip = 0;
-				label.Text = tips[currentTip];
-			};
+      next.Relief = Gtk.ReliefStyle.Normal;
+      next.Clicked += delegate {
+        if (tips.Count == 0)
+          return;
+        currentTip = currentTip + 1;
+        if (currentTip >= tips.Count)
+          currentTip = 0;
+        label.Text = tips[currentTip];
+      };
 
-			var al = new Gtk.Alignment (0, 0, 0, 0);
-			al.Accessible.SetShouldIgnore (true);
-			al.Add (next);
-			box.PackStart (al, false, false, 0);
-			SetContent (box);
+      var al = new Gtk.Alignment (0, 0, 0, 0);
+      al.Accessible.SetShouldIgnore (true);
+      al.Add (next);
+      box.PackStart (al, false, false, 0);
+      SetContent (box);
 
-			SetTitledWidget (label);
-			SetTitledWidget (next);
-		}
-	}
+      SetTitledWidget (label);
+      SetTitledWidget (next);
+    }
+  }
 }
 

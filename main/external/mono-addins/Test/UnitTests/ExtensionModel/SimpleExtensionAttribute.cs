@@ -31,24 +31,24 @@ using Mono.Addins;
 
 namespace UnitTests
 {
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
-	public class SimpleExtensionAttribute: CustomExtensionAttribute
-	{
-		public SimpleExtensionAttribute ()
-		{
-		}
-		
-		public SimpleExtensionAttribute (string name, [NodeAttribute("value")] bool val)
-		{
-			Name = name;
-			Value = val;
-		}
-		
-		[NodeAttribute ("name")]
-		public string Name { get; set; }
-		
-		[NodeAttribute ("value")]
-		public bool Value;
-	}
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
+  public class SimpleExtensionAttribute: CustomExtensionAttribute
+  {
+    public SimpleExtensionAttribute ()
+    {
+    }
+    
+    public SimpleExtensionAttribute (string name, [NodeAttribute("value")] bool val)
+    {
+      Name = name;
+      Value = val;
+    }
+    
+    [NodeAttribute ("name")]
+    public string Name { get; set; }
+    
+    [NodeAttribute ("value")]
+    public bool Value;
+  }
 }
 

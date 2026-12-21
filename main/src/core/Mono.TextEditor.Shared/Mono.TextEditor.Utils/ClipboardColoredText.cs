@@ -38,39 +38,39 @@ using System.Threading;
 
 namespace Mono.TextEditor.Utils
 {
-	class ClipboardColoredText
-	{
-		public ScopeStack ScopeStack { get; set; }
-		public string Text { get; set; }
+  class ClipboardColoredText
+  {
+    public ScopeStack ScopeStack { get; set; }
+    public string Text { get; set; }
 
-		public ClipboardColoredText (ColoredSegment chunk, TextDocument doc)
-		{
-			this.ScopeStack = chunk.ScopeStack;
-			this.Text = doc.GetTextAt (chunk);
-		}
+    public ClipboardColoredText (ColoredSegment chunk, TextDocument doc)
+    {
+      this.ScopeStack = chunk.ScopeStack;
+      this.Text = doc.GetTextAt (chunk);
+    }
 
-		public static async Task<List<List<ClipboardColoredText>>> GetChunks (TextEditorData data, ISegment selectedSegment, CancellationToken cancellationToken = default)
-		{
-			int startLineNumber = data.OffsetToLineNumber (selectedSegment.Offset);
-			int endLineNumber = data.OffsetToLineNumber (selectedSegment.EndOffset);
-			var copiedColoredChunks = new List<List<ClipboardColoredText>> ();
-			foreach (var line in data.Document.GetLinesBetween (startLineNumber, endLineNumber)) {
-				var offset = System.Math.Max (selectedSegment.Offset, line.Offset);
-				var length = System.Math.Min (selectedSegment.EndOffset, line.EndOffset) - offset;
-				var chunks = await data.GetChunks (
-					line,
-					offset,
-					length,
-					cancellationToken
-				);
-				copiedColoredChunks.Add (
-					chunks
-					.Select (chunk => new ClipboardColoredText (chunk, data.Document))
-					.ToList ()
-				);
-			}
-			return copiedColoredChunks;
-		}
-	}
-	
+    public static async Task<List<List<ClipboardColoredText>>> GetChunks (TextEditorData data, ISegment selectedSegment, CancellationToken cancellationToken = default)
+    {
+      int startLineNumber = data.OffsetToLineNumber (selectedSegment.Offset);
+      int endLineNumber = data.OffsetToLineNumber (selectedSegment.EndOffset);
+      var copiedColoredChunks = new List<List<ClipboardColoredText>> ();
+      foreach (var line in data.Document.GetLinesBetween (startLineNumber, endLineNumber)) {
+        var offset = System.Math.Max (selectedSegment.Offset, line.Offset);
+        var length = System.Math.Min (selectedSegment.EndOffset, line.EndOffset) - offset;
+        var chunks = await data.GetChunks (
+          line,
+          offset,
+          length,
+          cancellationToken
+        );
+        copiedColoredChunks.Add (
+          chunks
+          .Select (chunk => new ClipboardColoredText (chunk, data.Document))
+          .ToList ()
+        );
+      }
+      return copiedColoredChunks;
+    }
+  }
+  
 }

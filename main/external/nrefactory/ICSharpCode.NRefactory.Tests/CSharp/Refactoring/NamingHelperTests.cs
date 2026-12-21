@@ -30,34 +30,34 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-		[TestFixture]
-		public class NamingHelperTests
-		{
-				RefactoringContext MakeContext(string input, bool expectErrors = false)
-				{
-						var context = TestRefactoringContext.Create(input, expectErrors);
-						return context;
-				}
-		
-				[Test]
-				public void GenerateVariableNameTest()
-				{
-						var context = MakeContext(@"
+    [TestFixture]
+    public class NamingHelperTests
+    {
+        RefactoringContext MakeContext(string input, bool expectErrors = false)
+        {
+            var context = TestRefactoringContext.Create(input, expectErrors);
+            return context;
+        }
+    
+        [Test]
+        public void GenerateVariableNameTest()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
 	{ $ }
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.AreEqual("i", name);
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.AreEqual("i", name);
+        }
 
-				[Test]
-				public void GenerateVariableNameIgnoresNamesUsedPreviouslyInScope()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameIgnoresNamesUsedPreviouslyInScope()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -66,31 +66,31 @@ class A
 		$
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
-				}
-		
-				[Test]
-				public void GenerateVariableNameBasedOnCustomBaseName()
-				{
-						var context = MakeContext(@"
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
+        }
+    
+        [Test]
+        public void GenerateVariableNameBasedOnCustomBaseName()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
 	{ $ }
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"), "integer");
-						Assert.NotNull(name);
-						Assert.AreEqual("integer", name);
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"), "integer");
+            Assert.NotNull(name);
+            Assert.AreEqual("integer", name);
+        }
 
-				[Test]
-				public void GenerateVariableNameIgnoresNamesUsedLaterInScope()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameIgnoresNamesUsedLaterInScope()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -99,16 +99,16 @@ class A
 		int i;
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
+        }
 
-				[Test]
-				public void GenerateVariableNameIgnoresNamesUsedInNestedScope()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameIgnoresNamesUsedInNestedScope()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -117,16 +117,16 @@ class A
 		for (int i; i < 0; i++);
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
+        }
 
-				[Test]
-				public void GenerateVariableNameInForIgnoresIterator()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameInForIgnoresIterator()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -135,15 +135,15 @@ class A
 			$
 	}
 }", true);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
-				}
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
+        }
 
-				[Test]
-				public void GenerateVariableNameInMethodIgnoresParameters()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameInMethodIgnoresParameters()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F(int i)
@@ -151,16 +151,16 @@ class A
 		$
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
+        }
 
-				[Test]
-				public void GenerateVariableNameInForInitializerList()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameInForInitializerList()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F(int i)
@@ -168,16 +168,16 @@ class A
 		for($ ; i < 0; i++);
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.IsFalse(name == "i", "i was already used and should not be proposed.");
+        }
 
-				[Test]
-				public void GenerateVariableNameWithNumberedVariableInParentBlock()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameWithNumberedVariableInParentBlock()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -189,16 +189,16 @@ class A
 		}
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.AreEqual("i3", name);
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.AreEqual("i3", name);
+        }
 
-				[Test]
-				public void GenerateVariableNameShouldNotIgnoreBasedOnMethodCallIdentifiers()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameShouldNotIgnoreBasedOnMethodCallIdentifiers()
+        {
+            var context = MakeContext(@"
 class B
 {
 	void i()
@@ -214,17 +214,17 @@ class A
 			B.i();
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.IsTrue(name == "i");
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.IsTrue(name == "i");
+        }
 
-				[Test]
-				public void GenerateVariableNameIgnoresLinqIdentifiers()
-				{
-						// Snippet tests that identifiers from in, into and let clauses are found
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameIgnoresLinqIdentifiers()
+        {
+            // Snippet tests that identifiers from in, into and let clauses are found
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -233,16 +233,16 @@ class A
 		var ints = from i in new int [] {} group i by i % 2 into j let k = 2 select j.Count() + k;
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.AreEqual("i2", name);
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.AreEqual("i2", name);
+        }
 
-				[Test]
-				public void GenerateVariableNameIgnoresFixedVariables()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameIgnoresFixedVariables()
+        {
+            var context = MakeContext(@"
 class A
 {
 	unsafe void F()
@@ -251,16 +251,16 @@ class A
 		fixed (int i = 13) {}
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.AreEqual("j", name);
-				}
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.AreEqual("j", name);
+        }
 
-				[Test]
-				public void GenerateVariableNameFallsBackToNumbering()
-				{
-						var context = MakeContext(@"
+        [Test]
+        public void GenerateVariableNameFallsBackToNumbering()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -269,16 +269,16 @@ class A
 		$
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name);
-						Assert.AreEqual("i2", name);
-				}
-		
-				[Test]
-				public void GenerateVariableNameForCustomType()
-				{
-						var context = MakeContext(@"
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name);
+            Assert.AreEqual("i2", name);
+        }
+    
+        [Test]
+        public void GenerateVariableNameForCustomType()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -286,16 +286,16 @@ class A
 		$
 	}
 }"
-						);
-						var name = new NamingHelper(context).GenerateVariableName(new SimpleType() { Identifier = "VariableNameGenerationTester" });
-						Assert.NotNull(name);
-						Assert.AreEqual("variableNameGenerationTester", name);
-				}
-		
-				[Test]
-				public void GenerateVariableNameDoesNotRepeatNames()
-				{
-						var context = MakeContext(@"
+            );
+            var name = new NamingHelper(context).GenerateVariableName(new SimpleType() { Identifier = "VariableNameGenerationTester" });
+            Assert.NotNull(name);
+            Assert.AreEqual("variableNameGenerationTester", name);
+        }
+    
+        [Test]
+        public void GenerateVariableNameDoesNotRepeatNames()
+        {
+            var context = MakeContext(@"
 class A
 {
 	void F()
@@ -303,13 +303,13 @@ class A
 		$
 	}
 }"
-						);
-						var namingHelper = new NamingHelper(context);
-						var name1 = namingHelper.GenerateVariableName(new PrimitiveType("int"));
-						var name2 = namingHelper.GenerateVariableName(new PrimitiveType("int"));
-						Assert.NotNull(name1);
-						Assert.NotNull(name2);
-						Assert.AreNotEqual(name1, name2, "The generated names should not repeat.");
-				}
-		}
+            );
+            var namingHelper = new NamingHelper(context);
+            var name1 = namingHelper.GenerateVariableName(new PrimitiveType("int"));
+            var name2 = namingHelper.GenerateVariableName(new PrimitiveType("int"));
+            Assert.NotNull(name1);
+            Assert.NotNull(name2);
+            Assert.AreNotEqual(name1, name2, "The generated names should not repeat.");
+        }
+    }
 }

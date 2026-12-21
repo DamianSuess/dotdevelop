@@ -2,7 +2,7 @@
 // Unit tests for AvoidArgumentExceptionDefaultConstructorRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,109 +36,109 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Exceptions {
 
-	[TestFixture]
-	public class AvoidArgumentExceptionDefaultConstructorTest : MethodRuleTestFixture<AvoidArgumentExceptionDefaultConstructorRule> {
+  [TestFixture]
+  public class AvoidArgumentExceptionDefaultConstructorTest : MethodRuleTestFixture<AvoidArgumentExceptionDefaultConstructorRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no newobj (so no new *Exception possible)
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no newobj (so no new *Exception possible)
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		public void Argument_Single (string s)
-		{
-			if (String.IsNullOrEmpty (s))
-				throw new ArgumentException ();
-		}
+    public void Argument_Single (string s)
+    {
+      if (String.IsNullOrEmpty (s))
+        throw new ArgumentException ();
+    }
 
-		public void ArgumentNull_Single (string s)
-		{
-			if (s == null)
-				throw new ArgumentNullException ();
-		}
+    public void ArgumentNull_Single (string s)
+    {
+      if (s == null)
+        throw new ArgumentNullException ();
+    }
 
-		public void ArgumentOutOfRange_Single ()
-		{
-			throw new ArgumentOutOfRangeException ();
-		}
+    public void ArgumentOutOfRange_Single ()
+    {
+      throw new ArgumentOutOfRangeException ();
+    }
 
-		public void DuplicateWaitObject_Single ()
-		{
-			throw new DuplicateWaitObjectException ();
-		}
+    public void DuplicateWaitObject_Single ()
+    {
+      throw new DuplicateWaitObjectException ();
+    }
 
-		public void Multiple (string s)
-		{
-			if (s == null)
-				throw new ArgumentNullException ();
-			if (s.Length == 0)
-				throw new ArgumentException ();
-			if (s.Length > 32)
-				throw new ArgumentOutOfRangeException ();
-			throw new DuplicateWaitObjectException ();
-		}
+    public void Multiple (string s)
+    {
+      if (s == null)
+        throw new ArgumentNullException ();
+      if (s.Length == 0)
+        throw new ArgumentException ();
+      if (s.Length > 32)
+        throw new ArgumentOutOfRangeException ();
+      throw new DuplicateWaitObjectException ();
+    }
 
-		[Test]
-		public void NoArgument ()
-		{
-			AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("Argument_Single", 1);
-			AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("ArgumentNull_Single", 1);
-			AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("ArgumentOutOfRange_Single", 1);
-			AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("DuplicateWaitObject_Single", 1);
+    [Test]
+    public void NoArgument ()
+    {
+      AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("Argument_Single", 1);
+      AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("ArgumentNull_Single", 1);
+      AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("ArgumentOutOfRange_Single", 1);
+      AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("DuplicateWaitObject_Single", 1);
 
-			AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("Multiple", 4);
-		}
+      AssertRuleFailure<AvoidArgumentExceptionDefaultConstructorTest> ("Multiple", 4);
+    }
 
-		public void ThrowArgumentException (int n)
-		{
-			switch (n) {
-			case 1:
-				throw new ArgumentException ("message");
-			case 2:
-				throw new ArgumentException ("message", new ArgumentNullException ("n"));
-			case 3:
-				throw new ArgumentException ("message", "n");
-			case 4:
-				throw new ArgumentException ("message", "n", new ArgumentOutOfRangeException ("n"));
-			}
-		}
+    public void ThrowArgumentException (int n)
+    {
+      switch (n) {
+      case 1:
+        throw new ArgumentException ("message");
+      case 2:
+        throw new ArgumentException ("message", new ArgumentNullException ("n"));
+      case 3:
+        throw new ArgumentException ("message", "n");
+      case 4:
+        throw new ArgumentException ("message", "n", new ArgumentOutOfRangeException ("n"));
+      }
+    }
 
-		[Test]
-		public void Arguments ()
-		{
-			AssertRuleSuccess<AvoidArgumentExceptionDefaultConstructorTest> ("ThrowArgumentException");
-		}
+    [Test]
+    public void Arguments ()
+    {
+      AssertRuleSuccess<AvoidArgumentExceptionDefaultConstructorTest> ("ThrowArgumentException");
+    }
 
-		public class MyOwnException : ArgumentException {
+    public class MyOwnException : ArgumentException {
 
-			public MyOwnException ()
-			{
-			}
+      public MyOwnException ()
+      {
+      }
 
-			public MyOwnException (string paramName)
-				: base (paramName)
-			{
-			}
+      public MyOwnException (string paramName)
+        : base (paramName)
+      {
+      }
 
-			static void Throw ()
-			{
-				throw new MyOwnException ();
-			}
+      static void Throw ()
+      {
+        throw new MyOwnException ();
+      }
 
-			static void ThrowForParam (string s)
-			{
-				throw new MyOwnException (s);
-			}
-		}
+      static void ThrowForParam (string s)
+      {
+        throw new MyOwnException (s);
+      }
+    }
 
-		[Test]
-		public void Derived ()
-		{
-			AssertRuleFailure<MyOwnException> ("Throw", 1);
-			AssertRuleSuccess<MyOwnException> ("ThrowForParam");
-		}
-	}
+    [Test]
+    public void Derived ()
+    {
+      AssertRuleFailure<MyOwnException> ("Throw", 1);
+      AssertRuleSuccess<MyOwnException> ("ThrowForParam");
+    }
+  }
 }

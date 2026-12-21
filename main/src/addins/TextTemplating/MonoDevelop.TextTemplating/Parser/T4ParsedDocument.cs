@@ -33,78 +33,78 @@ using System.Linq;
 
 namespace MonoDevelop.TextTemplating.Parser
 {
-	
-	
-	public class T4ParsedDocument : DefaultParsedDocument
-	{
-		IList<MonoDevelop.Ide.TypeSystem.Error> errors;
+  
+  
+  public class T4ParsedDocument : DefaultParsedDocument
+  {
+    IList<MonoDevelop.Ide.TypeSystem.Error> errors;
 
-		public T4ParsedDocument (string fileName, List<ISegment> segments, IList<MonoDevelop.Ide.TypeSystem.Error> errors) : base(fileName)
-		{
-			this.errors = errors;
-			TemplateSegments = segments;
-		}
+    public T4ParsedDocument (string fileName, List<ISegment> segments, IList<MonoDevelop.Ide.TypeSystem.Error> errors) : base(fileName)
+    {
+      this.errors = errors;
+      TemplateSegments = segments;
+    }
 
-		public override System.Threading.Tasks.Task<IReadOnlyList<MonoDevelop.Ide.TypeSystem.Error>> GetErrorsAsync (System.Threading.CancellationToken cancellationToken)
-		{
-			return System.Threading.Tasks.Task.FromResult((IReadOnlyList<MonoDevelop.Ide.TypeSystem.Error>)errors);
-		}
+    public override System.Threading.Tasks.Task<IReadOnlyList<MonoDevelop.Ide.TypeSystem.Error>> GetErrorsAsync (System.Threading.CancellationToken cancellationToken)
+    {
+      return System.Threading.Tasks.Task.FromResult((IReadOnlyList<MonoDevelop.Ide.TypeSystem.Error>)errors);
+    }
 
-		public List<ISegment> TemplateSegments { get; private set; }
-		
-		public IEnumerable<Directive> TemplateDirectives {
-			get {
-				foreach (ISegment seg in TemplateSegments) {
-					Directive dir = seg as Directive;
-					if (dir != null)
-						yield return dir;
-				}
-			}
-		}
-		
-		public IEnumerable<TemplateSegment> TemplateContent {
-			get {
-				foreach (ISegment seg in TemplateSegments) {
-					TemplateSegment ts = seg as TemplateSegment;
-					if (ts != null)
-						yield return ts;
-				}
-			}
-		}
+    public List<ISegment> TemplateSegments { get; private set; }
+    
+    public IEnumerable<Directive> TemplateDirectives {
+      get {
+        foreach (ISegment seg in TemplateSegments) {
+          Directive dir = seg as Directive;
+          if (dir != null)
+            yield return dir;
+        }
+      }
+    }
+    
+    public IEnumerable<TemplateSegment> TemplateContent {
+      get {
+        foreach (ISegment seg in TemplateSegments) {
+          TemplateSegment ts = seg as TemplateSegment;
+          if (ts != null)
+            yield return ts;
+        }
+      }
+    }
 
-		public override System.Threading.Tasks.Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (System.Threading.CancellationToken cancellationToken)
-		{
-			return System.Threading.Tasks.Task.FromResult((IReadOnlyList<FoldingRegion>)Foldings.ToList ());
-		}
-		
-		public IEnumerable<FoldingRegion> Foldings {
-			get {
-				foreach (ISegment seg in TemplateSegments) {
-					if (seg.EndLocation.Line - seg.TagStartLocation.Line < 1)
-						continue;
-					
-					string name;
-					if (seg is TemplateSegment ts) {
-						if (ts.Type == SegmentType.Content) {
-							continue;
-						} else if (ts.Type == SegmentType.Expression) {
-							name = "<#=...#>";
-						} else if (ts.Type == SegmentType.Helper) {
-							name = "<#+...#>";
-						} else {
-							name = "<#...#>";
-						}
-					} else {
-						var dir = (Directive)seg;
-						name = "<#@" + dir.Name + "...#>";
-					}
+    public override System.Threading.Tasks.Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (System.Threading.CancellationToken cancellationToken)
+    {
+      return System.Threading.Tasks.Task.FromResult((IReadOnlyList<FoldingRegion>)Foldings.ToList ());
+    }
+    
+    public IEnumerable<FoldingRegion> Foldings {
+      get {
+        foreach (ISegment seg in TemplateSegments) {
+          if (seg.EndLocation.Line - seg.TagStartLocation.Line < 1)
+            continue;
+          
+          string name;
+          if (seg is TemplateSegment ts) {
+            if (ts.Type == SegmentType.Content) {
+              continue;
+            } else if (ts.Type == SegmentType.Expression) {
+              name = "<#=...#>";
+            } else if (ts.Type == SegmentType.Helper) {
+              name = "<#+...#>";
+            } else {
+              name = "<#...#>";
+            }
+          } else {
+            var dir = (Directive)seg;
+            name = "<#@" + dir.Name + "...#>";
+          }
 
-					var region = new DocumentRegion (seg.TagStartLocation.Line, seg.TagStartLocation.Column,
-				                                      seg.EndLocation.Line, seg.EndLocation.Column);
-					
-					yield return new FoldingRegion (name, region, false);
-				}
-			}
-		}
-	}
+          var region = new DocumentRegion (seg.TagStartLocation.Line, seg.TagStartLocation.Column,
+                                              seg.EndLocation.Line, seg.EndLocation.Column);
+          
+          yield return new FoldingRegion (name, region, false);
+        }
+      }
+    }
+  }
 }

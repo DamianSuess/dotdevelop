@@ -28,11 +28,11 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public class VSlider: Slider
-	{
-		public VSlider (): base (Orientation.Vertical)
-		{
-		}
-	}
+  public class VSlider: Slider
+  {
+    public VSlider (): base (Orientation.Vertical)
+    {
+    }
+  }
 }
 

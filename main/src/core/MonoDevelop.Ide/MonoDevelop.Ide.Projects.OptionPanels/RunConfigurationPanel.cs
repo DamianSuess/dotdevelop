@@ -32,70 +32,70 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	public class RunConfigurationPanel: OptionsPanel
-	{
-		RunConfigInfo config;
-		RunConfigurationEditor editor;
-		Gtk.VBox box;
-		Gtk.CheckButton userConf;
+  public class RunConfigurationPanel: OptionsPanel
+  {
+    RunConfigInfo config;
+    RunConfigurationEditor editor;
+    Gtk.VBox box;
+    Gtk.CheckButton userConf;
 
-		public RunConfigurationPanel ()
-		{
-		}
+    public RunConfigurationPanel ()
+    {
+    }
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			base.Initialize (dialog, dataObject);
+    public override void Initialize (OptionsDialog dialog, object dataObject)
+    {
+      base.Initialize (dialog, dataObject);
 
-			config = (RunConfigInfo)dataObject;
-			editor = RunConfigurationService.CreateEditorForConfiguration (config.EditedConfig);
+      config = (RunConfigInfo)dataObject;
+      editor = RunConfigurationService.CreateEditorForConfiguration (config.EditedConfig);
 
-			box = new Gtk.VBox {
-				Spacing = 12
-			};
-			userConf = new Gtk.CheckButton (GettextCatalog.GetString ("User-specific configuration")) {
-				Sensitive = config.Project.SupportsUserSpecificRunConfigurations ()
-			};
-			box.PackEnd (userConf, false, false, 0);
-			box.PackEnd (new Gtk.HSeparator (), false, false, 0);
-			box.ShowAll ();
+      box = new Gtk.VBox {
+        Spacing = 12
+      };
+      userConf = new Gtk.CheckButton (GettextCatalog.GetString ("User-specific configuration")) {
+        Sensitive = config.Project.SupportsUserSpecificRunConfigurations ()
+      };
+      box.PackEnd (userConf, false, false, 0);
+      box.PackEnd (new Gtk.HSeparator (), false, false, 0);
+      box.ShowAll ();
 
-			editor.Changed += Editor_Changed;
-		}
+      editor.Changed += Editor_Changed;
+    }
 
-		public override bool ValidateChanges ()
-		{
-			return editor.Validate ();
-		}
+    public override bool ValidateChanges ()
+    {
+      return editor.Validate ();
+    }
 
-		public override void ApplyChanges ()
-		{
-			if (editor != null) {
-				editor.Save ();
-				config.EditedConfig.StoreInUserFile = userConf.Active;
-				config.ProjectConfig.CopyFrom (config.EditedConfig, false);
-			}
-		}
+    public override void ApplyChanges ()
+    {
+      if (editor != null) {
+        editor.Save ();
+        config.EditedConfig.StoreInUserFile = userConf.Active;
+        config.ProjectConfig.CopyFrom (config.EditedConfig, false);
+      }
+    }
 
-		public override Control CreatePanelWidget ()
-		{
-			if (editor != null) {
-				editor.Load (config.Project, config.EditedConfig);
-				var c = editor.CreateControl ();
-				box.PackStart (c.GetNativeWidget<Gtk.Widget> (), true, true, 0); 
-				userConf.Active = config.EditedConfig.StoreInUserFile;
-				return box;
-			}
+    public override Control CreatePanelWidget ()
+    {
+      if (editor != null) {
+        editor.Load (config.Project, config.EditedConfig);
+        var c = editor.CreateControl ();
+        box.PackStart (c.GetNativeWidget<Gtk.Widget> (), true, true, 0); 
+        userConf.Active = config.EditedConfig.StoreInUserFile;
+        return box;
+      }
 
-			return new Gtk.Label ("");
-		}
+      return new Gtk.Label ("");
+    }
 
-		void Editor_Changed (object sender, EventArgs e)
-		{
-			editor.Save ();
-			var panel = ParentDialog.GetPanel<RunConfigurationsPanel> ("General");
-			panel.RefreshList ();
-		}
-	}
+    void Editor_Changed (object sender, EventArgs e)
+    {
+      editor.Save ();
+      var panel = ParentDialog.GetPanel<RunConfigurationsPanel> ("General");
+      panel.RefreshList ();
+    }
+  }
 }
 

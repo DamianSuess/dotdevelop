@@ -2,7 +2,7 @@
 // Unit tests for PreferIntegerOrStringForIndexersRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,65 +36,65 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class PreferIntegerOrStringForIndexersTest : MethodRuleTestFixture<PreferIntegerOrStringForIndexersRule> {
+  [TestFixture]
+  public class PreferIntegerOrStringForIndexersTest : MethodRuleTestFixture<PreferIntegerOrStringForIndexersRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
 
-		public int this [int index] {
-			get { return 0; }
-		}
+    public int this [int index] {
+      get { return 0; }
+    }
 
-		protected int this [string name] {
-			get { return 0; }
-		}
+    protected int this [string name] {
+      get { return 0; }
+    }
 
-		public int this [object o] {
-			get { return 0; }
-		}
+    public int this [object o] {
+      get { return 0; }
+    }
 
-		protected int this [long index] {
-			get { return 0; }
-		}
+    protected int this [long index] {
+      get { return 0; }
+    }
 
-		public int this [DateTime date] {
-			get { return 0; }
-		}
+    public int this [DateTime date] {
+      get { return 0; }
+    }
 
-		[Test]
-		public void Visible ()
-		{
-			AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (int) });
-			AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (string) });
-			AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (object) });
-			AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (long) });
-			AssertRuleFailure<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (DateTime) }, 1);
-		}
+    [Test]
+    public void Visible ()
+    {
+      AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (int) });
+      AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (string) });
+      AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (object) });
+      AssertRuleSuccess<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (long) });
+      AssertRuleFailure<PreferIntegerOrStringForIndexersTest> ("get_Item", new Type [] { typeof (DateTime) }, 1);
+    }
 
-		class NonVisibleType {
+    class NonVisibleType {
 
-			public int this [DateTime date] {
-				get { return 0; }
-			}
-		}
+      public int this [DateTime date] {
+        get { return 0; }
+      }
+    }
 
-		public class VisibleType {
+    public class VisibleType {
 
-			internal int this [DateTime date] {
-				get { return 0; }
-			}
-		}
+      internal int this [DateTime date] {
+        get { return 0; }
+      }
+    }
 
-		[Test]
-		public void NonVisible ()
-		{
-			AssertRuleSuccess<NonVisibleType> ("get_Item", new Type [] { typeof (DateTime) });
-			AssertRuleSuccess<VisibleType> ("get_Item", new Type [] { typeof (DateTime) });
-		}
-	}
+    [Test]
+    public void NonVisible ()
+    {
+      AssertRuleSuccess<NonVisibleType> ("get_Item", new Type [] { typeof (DateTime) });
+      AssertRuleSuccess<VisibleType> ("get_Item", new Type [] { typeof (DateTime) });
+    }
+  }
 }

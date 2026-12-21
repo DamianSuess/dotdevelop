@@ -31,37 +31,37 @@ using System;
 
 namespace MonoDevelop.Deployment
 {
-	public enum FileReplaceMode
-	{
-		NotSet = 0,
-		Abort,
-		Skip,
-		Replace,
-		ReplaceOlder
-	}
-	
-	public interface IFileReplacePolicy
-	{
-		FileReplaceMode GetReplaceAction (string source, DateTime sourceModified, string target, DateTime targetModified);
-	}
-	
-	public class SimpleFileReplacePolicy : IFileReplacePolicy
-	{
-		FileReplaceMode mode;
-		
-		public SimpleFileReplacePolicy (FileReplaceMode mode)
-		{
-			this.mode = mode;
-		}
-		
-		public FileReplaceMode ReplaceAction {
-			get { return mode; }
-		}
-		
-		public FileReplaceMode GetReplaceAction (string source, DateTime sourceModified, string target, DateTime targetModified)
-		{
-			return mode;
-		}
-	}
-	
+  public enum FileReplaceMode
+  {
+    NotSet = 0,
+    Abort,
+    Skip,
+    Replace,
+    ReplaceOlder
+  }
+  
+  public interface IFileReplacePolicy
+  {
+    FileReplaceMode GetReplaceAction (string source, DateTime sourceModified, string target, DateTime targetModified);
+  }
+  
+  public class SimpleFileReplacePolicy : IFileReplacePolicy
+  {
+    FileReplaceMode mode;
+    
+    public SimpleFileReplacePolicy (FileReplaceMode mode)
+    {
+      this.mode = mode;
+    }
+    
+    public FileReplaceMode ReplaceAction {
+      get { return mode; }
+    }
+    
+    public FileReplaceMode GetReplaceAction (string source, DateTime sourceModified, string target, DateTime targetModified)
+    {
+      return mode;
+    }
+  }
+  
 }

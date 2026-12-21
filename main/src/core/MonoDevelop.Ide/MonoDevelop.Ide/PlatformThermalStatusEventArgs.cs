@@ -28,29 +28,29 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Ide
 {
-	public enum PlatformThermalStatus
-	{
-		Normal,
-		Fair,
-		Critical,
-		Serious
-	}
+  public enum PlatformThermalStatus
+  {
+    Normal,
+    Fair,
+    Critical,
+    Serious
+  }
 
-	public class PlatformThermalStatusEventArgs : EventArgs
-	{
-		public PlatformThermalMetadata CounterMetadata { get; }
+  public class PlatformThermalStatusEventArgs : EventArgs
+  {
+    public PlatformThermalMetadata CounterMetadata { get; }
 
-		public PlatformThermalStatusEventArgs (PlatformThermalMetadata counterMetadata)
-		{
-			CounterMetadata = counterMetadata;
-		}
-	}
+    public PlatformThermalStatusEventArgs (PlatformThermalMetadata counterMetadata)
+    {
+      CounterMetadata = counterMetadata;
+    }
+  }
 
-	public class PlatformThermalMetadata : CounterMetadata
-	{
-		public PlatformThermalStatus ThermalStatus {
-			get => GetProperty<PlatformThermalStatus> ();
-			set => SetProperty (value);
-		}
-	}
+  public class PlatformThermalMetadata : CounterMetadata
+  {
+    public PlatformThermalStatus ThermalStatus {
+      get => GetProperty<PlatformThermalStatus> ();
+      set => SetProperty (value);
+    }
+  }
 }

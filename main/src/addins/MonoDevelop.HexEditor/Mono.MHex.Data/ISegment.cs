@@ -28,20 +28,20 @@ using System;
 
 namespace Mono.MHex.Data
 {
-	public interface ISegment
-	{
-		long Offset {
-			get;
-		}
-		
-		long Length {
-			get;
-			set;
-		}
-		
-		long EndOffset {
-			get;
-		}
-		
-	}
+  public interface ISegment
+  {
+    long Offset {
+      get;
+    }
+    
+    long Length {
+      get;
+      set;
+    }
+    
+    long EndOffset {
+      get;
+    }
+    
+  }
 }

@@ -31,24 +31,24 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class ProjectReferenceNodeBuilderExtension : NodeBuilderExtension
-	{
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(ProjectReference).IsAssignableFrom (dataType);
-		}
+  internal class ProjectReferenceNodeBuilderExtension : NodeBuilderExtension
+  {
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(ProjectReference).IsAssignableFrom (dataType);
+    }
 
-		public override void GetNodeAttributes (ITreeNavigator parentNode, object dataObject, ref NodeAttributes attributes)
-		{
-			var fromPackagesFolderNode = parentNode.DataItem as ProjectReferencesFromPackagesFolderNode;
-			if (fromPackagesFolderNode != null)
-				return;
+    public override void GetNodeAttributes (ITreeNavigator parentNode, object dataObject, ref NodeAttributes attributes)
+    {
+      var fromPackagesFolderNode = parentNode.DataItem as ProjectReferencesFromPackagesFolderNode;
+      if (fromPackagesFolderNode != null)
+        return;
 
-			var projectReference = (ProjectReference)dataObject;
-			if (projectReference.IsReferenceFromPackage ()) {
-				attributes |= NodeAttributes.Hidden;
-			}
-		}
-	}
+      var projectReference = (ProjectReference)dataObject;
+      if (projectReference.IsReferenceFromPackage ()) {
+        attributes |= NodeAttributes.Hidden;
+      }
+    }
+  }
 }
 

@@ -28,7 +28,7 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	interface IShellNotebook
-	{
-	}
+  interface IShellNotebook
+  {
+  }
 }

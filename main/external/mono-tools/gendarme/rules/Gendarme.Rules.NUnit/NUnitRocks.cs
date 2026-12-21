@@ -2,7 +2,7 @@
 // Gendarme.Rules.NUnit.NUnitRocks
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -28,31 +28,31 @@ using Mono.Cecil;
 
 namespace Gendarme.Rules.NUnit {
 
-	/// <summary>
-	/// NUnitRocks contains extensions methods for NUnit-related methods and types.
-	/// </summary>
-	public static class NUnitRocks {
-		
-		/// <summary>
-		/// Checks if the method is a valid unit test (has corresponding attribute).
-		/// </summary>
-		/// <param name="self">The ICustomAttributeProvider on which the extension method can be called.</param>
-		/// <returns>True if method is a unit test, false otherwise.</returns>
-		public static bool IsTest (this ICustomAttributeProvider self)
-		{
-			if ((self == null) || !self.HasCustomAttributes)
-				return false;
+  /// <summary>
+  /// NUnitRocks contains extensions methods for NUnit-related methods and types.
+  /// </summary>
+  public static class NUnitRocks {
+    
+    /// <summary>
+    /// Checks if the method is a valid unit test (has corresponding attribute).
+    /// </summary>
+    /// <param name="self">The ICustomAttributeProvider on which the extension method can be called.</param>
+    /// <returns>True if method is a unit test, false otherwise.</returns>
+    public static bool IsTest (this ICustomAttributeProvider self)
+    {
+      if ((self == null) || !self.HasCustomAttributes)
+        return false;
 
-			foreach (CustomAttribute attribute in self.CustomAttributes) {
-				TypeReference type = attribute.AttributeType;
-				if (type.Namespace != "NUnit.Framework")
-					continue;
+      foreach (CustomAttribute attribute in self.CustomAttributes) {
+        TypeReference type = attribute.AttributeType;
+        if (type.Namespace != "NUnit.Framework")
+          continue;
 
-				string name = attribute.AttributeType.Name;
-				if (name == "TestAttribute" || name == "TestCaseAttribute" || name == "TestCaseSourceAttribute")
-					return true;
-			}
-			return false;
-		}
-	}
+        string name = attribute.AttributeType.Name;
+        if (name == "TestAttribute" || name == "TestCaseAttribute" || name == "TestCaseSourceAttribute")
+          return true;
+      }
+      return false;
+    }
+  }
 }

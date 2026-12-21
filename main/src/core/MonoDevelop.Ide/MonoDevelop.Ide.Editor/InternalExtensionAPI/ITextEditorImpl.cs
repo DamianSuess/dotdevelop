@@ -40,225 +40,225 @@ using System.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public enum EditMode
-	{
-		Edit,
-		TextLink,
-		CursorInsertion
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  public enum EditMode
+  {
+    Edit,
+    TextLink,
+    CursorInsertion
+  }
 
-	[Obsolete]
-	interface ITextEditorImpl : IDisposable
-	{
-		DocumentController DocumentController { get; set; }
+  [Obsolete]
+  interface ITextEditorImpl : IDisposable
+  {
+    DocumentController DocumentController { get; set; }
 
-		IEnumerable<object> GetContents (Type type);
+    IEnumerable<object> GetContents (Type type);
 
-		ProjectReloadCapability ProjectReloadCapability { get; }
+    ProjectReloadCapability ProjectReloadCapability { get; }
 
-		Project Project { get; set; }
+    Project Project { get; set; }
 
-		Microsoft.VisualStudio.Text.Editor.ITextView TextView { get; set; }
+    Microsoft.VisualStudio.Text.Editor.ITextView TextView { get; set; }
 
-		void DiscardChanges ();
+    void DiscardChanges ();
 
-		Task Load (string fileName, Encoding loadEncoding, bool reload = false);
+    Task Load (string fileName, Encoding loadEncoding, bool reload = false);
 
-		Task Save (FileSaveInformation fileSaveInformation);
+    Task Save (FileSaveInformation fileSaveInformation);
 
-		bool IsDirty { get; set; }
+    bool IsDirty { get; set; }
 
-		event EventHandler ContentNameChanged;
+    event EventHandler ContentNameChanged;
 
-		event EventHandler DirtyChanged;
+    event EventHandler DirtyChanged;
 
-		string ContentName { get; set; }
+    string ContentName { get; set; }
 
-		string ContextMenuPath { get; set; }
+    string ContextMenuPath { get; set; }
 
-		EditMode EditMode { get; }
+    EditMode EditMode { get; }
 
-		ITextEditorOptions Options { get; set; }
+    ITextEditorOptions Options { get; set; }
 
-		IReadonlyTextDocument Document { get; }
+    IReadonlyTextDocument Document { get; }
 
-		SemanticHighlighting SemanticHighlighting { get; set; }
+    SemanticHighlighting SemanticHighlighting { get; set; }
 
-		ISyntaxHighlighting SyntaxHighlighting { get; set; }
-	
-		int CaretOffset { get; set; }
+    ISyntaxHighlighting SyntaxHighlighting { get; set; }
+  
+    int CaretOffset { get; set; }
 
-		bool IsSomethingSelected { get; }
+    bool IsSomethingSelected { get; }
 
-		IEnumerable<Selection> Selections { get; }
+    IEnumerable<Selection> Selections { get; }
 
-		SelectionMode SelectionMode { get; }
+    SelectionMode SelectionMode { get; }
 
-		ISegment SelectionRange { get; set; }
-		int SelectionAnchorOffset { get; set; }
-		int SelectionLeadOffset { get; set; }
+    ISegment SelectionRange { get; set; }
+    int SelectionAnchorOffset { get; set; }
+    int SelectionLeadOffset { get; set; }
 
-		DocumentRegion SelectionRegion { get; set; }
+    DocumentRegion SelectionRegion { get; set; }
 
-		void SetSelection (int anchorOffset, int leadOffset);
+    void SetSelection (int anchorOffset, int leadOffset);
 
-		event EventHandler SelectionChanged;
+    event EventHandler SelectionChanged;
 
-		event EventHandler CaretPositionChanged;
+    event EventHandler CaretPositionChanged;
 
-		event EventHandler<MouseMovedEventArgs> MouseMoved;
+    event EventHandler<MouseMovedEventArgs> MouseMoved;
 
-		event EventHandler VAdjustmentChanged;
+    event EventHandler VAdjustmentChanged;
 
-		event EventHandler HAdjustmentChanged;
+    event EventHandler HAdjustmentChanged;
 
-		void ClearSelection ();
+    void ClearSelection ();
 
-		void CenterToCaret ();
+    void CenterToCaret ();
 
-		void StartCaretPulseAnimation ();
+    void StartCaretPulseAnimation ();
 
-		int EnsureCaretIsNotVirtual ();
+    int EnsureCaretIsNotVirtual ();
 
-		void FixVirtualIndentation ();
+    void FixVirtualIndentation ();
 
-		IMonoDevelopEditorOperations Actions { get; }
+    IMonoDevelopEditorOperations Actions { get; }
 
-		ITextMarkerFactory TextMarkerFactory { get; }
+    ITextMarkerFactory TextMarkerFactory { get; }
 
-		event EventHandler BeginAtomicUndoOperation;
+    event EventHandler BeginAtomicUndoOperation;
 
-		event EventHandler EndAtomicUndoOperation;
+    event EventHandler EndAtomicUndoOperation;
 
-		object CreateNativeControl ();
+    object CreateNativeControl ();
 
-		void RunWhenLoaded (Action action);
+    void RunWhenLoaded (Action action);
 
-		void RunWhenRealized (Action action);
+    void RunWhenRealized (Action action);
 
-		string FormatString (int offset, string code);
+    string FormatString (int offset, string code);
 
-		void StartInsertionMode (InsertionModeOptions insertionModeOptions);
+    void StartInsertionMode (InsertionModeOptions insertionModeOptions);
 
-		void StartTextLinkMode (TextLinkModeOptions textLinkModeOptions);
+    void StartTextLinkMode (TextLinkModeOptions textLinkModeOptions);
 
-		double LineHeight { get; }
+    double LineHeight { get; }
 
-		DocumentLocation PointToLocation (double xp, double yp, bool endAtEol = false);
+    DocumentLocation PointToLocation (double xp, double yp, bool endAtEol = false);
 
-		Xwt.Point LocationToPoint (int line, int column);
+    Xwt.Point LocationToPoint (int line, int column);
 
-		void AddMarker (IDocumentLine line, ITextLineMarker lineMarker);
+    void AddMarker (IDocumentLine line, ITextLineMarker lineMarker);
 
-		void RemoveMarker (ITextLineMarker lineMarker);
+    void RemoveMarker (ITextLineMarker lineMarker);
 
-		void ScrollTo (int offset);
+    void ScrollTo (int offset);
 
-		void CenterTo (int offset);
+    void CenterTo (int offset);
 
-		EditSession CurrentSession {
-			get;
-		}
+    EditSession CurrentSession {
+      get;
+    }
 
-		void StartSession (EditSession session);
+    void StartSession (EditSession session);
 
-		void EndSession ();
+    void EndSession ();
 
-		string GetVirtualIndentationString (int lineNumber);
+    string GetVirtualIndentationString (int lineNumber);
 
-		IEnumerable<ITextLineMarker> GetLineMarkers (IDocumentLine line);
+    IEnumerable<ITextLineMarker> GetLineMarkers (IDocumentLine line);
 
-		#region Text segment markers
+    #region Text segment markers
 
-		IEnumerable<ITextSegmentMarker> GetTextSegmentMarkersAt (ISegment segment);
+    IEnumerable<ITextSegmentMarker> GetTextSegmentMarkersAt (ISegment segment);
 
-		IEnumerable<ITextSegmentMarker> GetTextSegmentMarkersAt (int offset);
+    IEnumerable<ITextSegmentMarker> GetTextSegmentMarkersAt (int offset);
 
-		/// <summary>
-		/// Adds a marker to the document.
-		/// </summary>
-		void AddMarker (ITextSegmentMarker marker);
+    /// <summary>
+    /// Adds a marker to the document.
+    /// </summary>
+    void AddMarker (ITextSegmentMarker marker);
 
-		/// <summary>
-		/// Removes a marker from the document.
-		/// </summary>
-		/// <returns><c>true</c>, if marker was removed, <c>false</c> otherwise.</returns>
-		/// <param name="marker">Marker.</param>
-		bool RemoveMarker (ITextSegmentMarker marker);
+    /// <summary>
+    /// Removes a marker from the document.
+    /// </summary>
+    /// <returns><c>true</c>, if marker was removed, <c>false</c> otherwise.</returns>
+    /// <param name="marker">Marker.</param>
+    bool RemoveMarker (ITextSegmentMarker marker);
 
-		#endregion
+    #endregion
 
-		IFoldSegment CreateFoldSegment (int offset, int length, bool isFolded = false);
+    IFoldSegment CreateFoldSegment (int offset, int length, bool isFolded = false);
 
-		void SetFoldings (IEnumerable<IFoldSegment> foldings);
+    void SetFoldings (IEnumerable<IFoldSegment> foldings);
 
-		IEnumerable<IFoldSegment> GetFoldingsContaining (int offset);
+    IEnumerable<IFoldSegment> GetFoldingsContaining (int offset);
 
-		IEnumerable<IFoldSegment> GetFoldingsIn (int offset, int length);
+    IEnumerable<IFoldSegment> GetFoldingsIn (int offset, int length);
 
-		string GetPangoMarkup (int offset, int length, bool fitIdeStyle = false);
+    string GetPangoMarkup (int offset, int length, bool fitIdeStyle = false);
 
-		string GetMarkup (int offset, int length, MarkupOptions options);
+    string GetMarkup (int offset, int length, MarkupOptions options);
 
-		Task<string> GetMarkupAsync (int offset, int length, MarkupOptions options, CancellationToken cancellationToken);
+    Task<string> GetMarkupAsync (int offset, int length, MarkupOptions options, CancellationToken cancellationToken);
 
-		IndentationTracker IndentationTracker { get; set; }
+    IndentationTracker IndentationTracker { get; set; }
         void SetSelectionSurroundingProvider (SelectionSurroundingProvider surroundingProvider);
-		void SetTextPasteHandler (TextPasteHandler textPasteHandler);
+    void SetTextPasteHandler (TextPasteHandler textPasteHandler);
 
-		#region Internal use only API (do not mirror in TextEditor)
+    #region Internal use only API (do not mirror in TextEditor)
 
-		TextEditorExtension EditorExtension {
-			get;
-			set;
-		}
+    TextEditorExtension EditorExtension {
+      get;
+      set;
+    }
 
-		IEnumerable<TooltipProvider> TooltipProvider {
-			get;
-		}
+    IEnumerable<TooltipProvider> TooltipProvider {
+      get;
+    }
 
-		void ClearTooltipProviders ();
+    void ClearTooltipProviders ();
 
-		void AddTooltipProvider (TooltipProvider provider);
+    void AddTooltipProvider (TooltipProvider provider);
 
-		void RemoveTooltipProvider (TooltipProvider provider);
+    void RemoveTooltipProvider (TooltipProvider provider);
 
-		Xwt.Point GetEditorWindowOrigin ();
+    Xwt.Point GetEditorWindowOrigin ();
 
-		Xwt.Rectangle GetEditorAllocation ();
+    Xwt.Rectangle GetEditorAllocation ();
 
-		void InformLoadComplete ();
+    void InformLoadComplete ();
 
-		void SetUsageTaskProviders (IEnumerable<UsageProviderEditorExtension> providers);
+    void SetUsageTaskProviders (IEnumerable<UsageProviderEditorExtension> providers);
 
-		void SetQuickTaskProviders (IEnumerable<IQuickTaskProvider> providers);
-		#endregion
+    void SetQuickTaskProviders (IEnumerable<IQuickTaskProvider> providers);
+    #endregion
 
-		double ZoomLevel { get; set; }
-		bool SuppressTooltips { get; set; }
+    double ZoomLevel { get; set; }
+    bool SuppressTooltips { get; set; }
 
-		event EventHandler ZoomLevelChanged;
+    event EventHandler ZoomLevelChanged;
 
-		void AddOverlay (Control messageOverlayContent, Func<int> sizeFunc);
-		void RemoveOverlay (Control messageOverlayContent);
-		void UpdateBraceMatchingResult (BraceMatchingResult? result);
+    void AddOverlay (Control messageOverlayContent, Func<int> sizeFunc);
+    void RemoveOverlay (Control messageOverlayContent);
+    void UpdateBraceMatchingResult (BraceMatchingResult? result);
 
-		IEnumerable<IDocumentLine> VisibleLines { get; }
-		IReadOnlyList<Caret> Carets { get; }
+    IEnumerable<IDocumentLine> VisibleLines { get; }
+    IReadOnlyList<Caret> Carets { get; }
 
-		void GrabFocus ();
-		bool HasFocus { get; }
-		bool LockFixIndentation { get; set; }
+    void GrabFocus ();
+    bool HasFocus { get; }
+    bool LockFixIndentation { get; set; }
 
-		event EventHandler<LineEventArgs> LineShowing;
-		event EventHandler FocusLost;
+    event EventHandler<LineEventArgs> LineShowing;
+    event EventHandler FocusLost;
 
-		void ShowTooltipWindow (Components.Window window, TooltipWindowOptions options);
-		void HideTooltipWindow ();
-		Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken);
+    void ShowTooltipWindow (Components.Window window, TooltipWindowOptions options);
+    void HideTooltipWindow ();
+    Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken);
 
-		double GetLineHeight (int line);
-		void SetNotDirtyState ();
-	}
+    double GetLineHeight (int line);
+    void SetNotDirtyState ();
+  }
 }

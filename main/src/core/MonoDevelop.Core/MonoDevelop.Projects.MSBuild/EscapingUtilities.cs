@@ -71,7 +71,7 @@ namespace Microsoft.Build.Shared
             }
 
             // This is where we're going to build up the final string to return to the caller.
-			StringBuilder unescapedString = StringBuilderCache.Allocate ();
+      StringBuilder unescapedString = StringBuilderCache.Allocate ();
 
             int currentPosition = 0;
 
@@ -113,7 +113,7 @@ namespace Microsoft.Build.Shared
             // characters into the destination.
             unescapedString.Append(escapedString, currentPosition, escapedString.Length - currentPosition);
 
-			return StringBuilderCache.ReturnAndFree (unescapedString);
+      return StringBuilderCache.ReturnAndFree (unescapedString);
         }
 
 
@@ -173,16 +173,16 @@ namespace Microsoft.Build.Shared
             }
 
             // This is where we're going to build up the final string to return to the caller.
-			StringBuilder escapedStringBuilder = StringBuilderCache.Allocate ();
+      StringBuilder escapedStringBuilder = StringBuilderCache.Allocate ();
 
             AppendEscapedString(escapedStringBuilder, unescapedString);
 
             if (!cache)
             {
-				return StringBuilderCache.ReturnAndFree (escapedStringBuilder);
+        return StringBuilderCache.ReturnAndFree (escapedStringBuilder);
             }
 
-			string escapedString = StringBuilderCache.ReturnAndFree (escapedStringBuilder);
+      string escapedString = StringBuilderCache.ReturnAndFree (escapedStringBuilder);
 
             lock (s_unescapedToEscapedStrings)
             {

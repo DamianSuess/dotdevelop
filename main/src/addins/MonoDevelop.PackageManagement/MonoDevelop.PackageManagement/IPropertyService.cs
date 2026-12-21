@@ -30,9 +30,9 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IPropertyService
-	{
-		string DataDirectory { get; }
-		string ConfigDirectory { get; }
-	}
+  internal interface IPropertyService
+  {
+    string DataDirectory { get; }
+    string ConfigDirectory { get; }
+  }
 }

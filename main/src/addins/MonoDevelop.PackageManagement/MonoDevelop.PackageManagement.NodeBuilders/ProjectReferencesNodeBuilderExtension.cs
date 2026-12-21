@@ -30,51 +30,51 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class ProjectReferencesNodeBuilderExtension : NodeBuilderExtension
-	{
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(ProjectReferenceCollection).IsAssignableFrom (dataType);
-		}
+  internal class ProjectReferencesNodeBuilderExtension : NodeBuilderExtension
+  {
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(ProjectReferenceCollection).IsAssignableFrom (dataType);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			ProjectPackagesFolderNode packagesFolder = GetPackagesFolderNode (builder);
-			if (packagesFolder != null) {
-				return packagesFolder.AnyPackageReferences ();
-			}
-			return false;
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      ProjectPackagesFolderNode packagesFolder = GetPackagesFolderNode (builder);
+      if (packagesFolder != null) {
+        return packagesFolder.AnyPackageReferences ();
+      }
+      return false;
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			ProjectPackagesFolderNode packagesFolder = GetPackagesFolderNode (treeBuilder);
-			if (packagesFolder != null && packagesFolder.AnyPackageReferences ()) {
-				var projectReferences = dataObject as ProjectReferenceCollection;
-				var folderNode = new ProjectReferencesFromPackagesFolderNode (packagesFolder, projectReferences);
-				if (folderNode.AnyReferencesFromPackages ()) {
-					treeBuilder.AddChild (folderNode);
-				}
-			}
-		}
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      ProjectPackagesFolderNode packagesFolder = GetPackagesFolderNode (treeBuilder);
+      if (packagesFolder != null && packagesFolder.AnyPackageReferences ()) {
+        var projectReferences = dataObject as ProjectReferenceCollection;
+        var folderNode = new ProjectReferencesFromPackagesFolderNode (packagesFolder, projectReferences);
+        if (folderNode.AnyReferencesFromPackages ()) {
+          treeBuilder.AddChild (folderNode);
+        }
+      }
+    }
 
-		ProjectPackagesFolderNode GetPackagesFolderNode (ITreeBuilder treeBuilder)
-		{
-			NodePosition originalPosition = treeBuilder.CurrentPosition;
+    ProjectPackagesFolderNode GetPackagesFolderNode (ITreeBuilder treeBuilder)
+    {
+      NodePosition originalPosition = treeBuilder.CurrentPosition;
 
-			if (!treeBuilder.MoveToParent ()) {
-				return null;
-			}
+      if (!treeBuilder.MoveToParent ()) {
+        return null;
+      }
 
-			ProjectPackagesFolderNode packagesFolder = null;
-			if (treeBuilder.MoveToChild (ProjectPackagesFolderNode.NodeName, typeof(ProjectPackagesFolderNode))) {
-				packagesFolder = treeBuilder.DataItem as ProjectPackagesFolderNode;
-			}
+      ProjectPackagesFolderNode packagesFolder = null;
+      if (treeBuilder.MoveToChild (ProjectPackagesFolderNode.NodeName, typeof(ProjectPackagesFolderNode))) {
+        packagesFolder = treeBuilder.DataItem as ProjectPackagesFolderNode;
+      }
 
-			treeBuilder.MoveToPosition (originalPosition);
+      treeBuilder.MoveToPosition (originalPosition);
 
-			return packagesFolder;
-		}
-	}
+      return packagesFolder;
+    }
+  }
 }
 

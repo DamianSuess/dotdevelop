@@ -21,34 +21,34 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class YieldStatementTests
-	{
-		[Test]
-		public void YieldReturnStatementTest()
-		{
-			YieldReturnStatement yieldStmt = ParseUtilCSharp.ParseStatement<YieldReturnStatement>("yield return \"Foo\";");
-			PrimitiveExpression expr =  (PrimitiveExpression)yieldStmt.Expression;
-			Assert.AreEqual("Foo", expr.Value);
-		}
-		
-		[Test]
-		public void YieldBreakStatementTest()
-		{
-			ParseUtilCSharp.ParseStatement<YieldBreakStatement>("yield break;");
-		}
-		
-		[Test]
-		public void YieldAsVariableTest()
-		{
-			ExpressionStatement se = ParseUtilCSharp.ParseStatement<ExpressionStatement>("yield = 3;");
-			AssignmentExpression ae = se.Expression as AssignmentExpression;
-			
-			Assert.AreEqual(AssignmentOperatorType.Assign, ae.Operator);
-			
-			Assert.IsTrue(ae.Left is IdentifierExpression);
-			Assert.AreEqual("yield", ((IdentifierExpression)ae.Left).Identifier);
-			Assert.IsTrue(ae.Right is PrimitiveExpression);
-		}
-	}
+  [TestFixture]
+  public class YieldStatementTests
+  {
+    [Test]
+    public void YieldReturnStatementTest()
+    {
+      YieldReturnStatement yieldStmt = ParseUtilCSharp.ParseStatement<YieldReturnStatement>("yield return \"Foo\";");
+      PrimitiveExpression expr =  (PrimitiveExpression)yieldStmt.Expression;
+      Assert.AreEqual("Foo", expr.Value);
+    }
+    
+    [Test]
+    public void YieldBreakStatementTest()
+    {
+      ParseUtilCSharp.ParseStatement<YieldBreakStatement>("yield break;");
+    }
+    
+    [Test]
+    public void YieldAsVariableTest()
+    {
+      ExpressionStatement se = ParseUtilCSharp.ParseStatement<ExpressionStatement>("yield = 3;");
+      AssignmentExpression ae = se.Expression as AssignmentExpression;
+      
+      Assert.AreEqual(AssignmentOperatorType.Assign, ae.Operator);
+      
+      Assert.IsTrue(ae.Left is IdentifierExpression);
+      Assert.AreEqual("yield", ((IdentifierExpression)ae.Left).Identifier);
+      Assert.IsTrue(ae.Right is PrimitiveExpression);
+    }
+  }
 }

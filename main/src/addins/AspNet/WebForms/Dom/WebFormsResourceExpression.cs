@@ -30,32 +30,32 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.WebForms.Dom
 {
-	public class WebFormsResourceExpression : WebFormsExpression
-	{
-		public WebFormsResourceExpression (DocumentRegion region) : base (region)
-		{
-		}
+  public class WebFormsResourceExpression : WebFormsExpression
+  {
+    public WebFormsResourceExpression (DocumentRegion region) : base (region)
+    {
+    }
 
-		public WebFormsResourceExpression (DocumentLocation start) : base (start)
-		{
-		}
+    public WebFormsResourceExpression (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected WebFormsResourceExpression ()
-		{
-		}
+    protected WebFormsResourceExpression ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new WebFormsResourceExpression ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new WebFormsResourceExpression ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[WebFormsResourceExpression Location='{0}'", Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[WebFormsResourceExpression Location='{0}'", Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "<%$ %>"; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "<%$ %>"; }
+    }
+  }
 }

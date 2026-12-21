@@ -38,138 +38,138 @@ using System.Text;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	public class TextBufferFileModel : TextFileModel
-	{
-		public event EventHandler TextBufferInstanceChanged;
+  public class TextBufferFileModel : TextFileModel
+  {
+    public event EventHandler TextBufferInstanceChanged;
 
-		public ITextBuffer TextBuffer => TextDocument.TextBuffer;
+    public ITextBuffer TextBuffer => TextDocument.TextBuffer;
 
-		public ITextDocument TextDocument => GetRepresentation<TextBufferFileModelRepresentation> ().TextDocument;
+    public ITextDocument TextDocument => GetRepresentation<TextBufferFileModelRepresentation> ().TextDocument;
 
-		protected virtual void OnTextBufferInstanceChanged ()
-		{
-			TextBufferInstanceChanged?.Invoke (this, EventArgs.Empty);
-		}
+    protected virtual void OnTextBufferInstanceChanged ()
+    {
+      TextBufferInstanceChanged?.Invoke (this, EventArgs.Empty);
+    }
 
-		internal protected override Type RepresentationType => typeof (TextBufferFileModelRepresentation);
+    internal protected override Type RepresentationType => typeof (TextBufferFileModelRepresentation);
 
-		protected internal override void OnRepresentationChanged ()
-		{
-			OnTextBufferInstanceChanged ();
-		}
+    protected internal override void OnRepresentationChanged ()
+    {
+      OnTextBufferInstanceChanged ();
+    }
 
-		class TextBufferFileModelRepresentation : TextFileModelRepresentation
-		{
-			ITextDocument textDocument;
-			int cleanReiteratedVersion;
+    class TextBufferFileModelRepresentation : TextFileModelRepresentation
+    {
+      ITextDocument textDocument;
+      int cleanReiteratedVersion;
 
-			protected override async Task OnLoad ()
-			{
-				var text = await TextFileUtility.GetTextAsync (FilePath, CancellationToken.None);
-				var contentType = GetContentTypeFromMimeType ();
-				if (textDocument != null) {
-					// Reloading
-					try {
-						FreezeChangeEvent ();
-						OnSetText (text.Text);
-						if (textDocument.TextBuffer.ContentType != contentType)
-							textDocument.TextBuffer.ChangeContentType (contentType, null);
-						textDocument.Encoding = text.Encoding;
-						textDocument.UpdateDirtyState (false, System.IO.File.GetLastWriteTime (FilePath));
-					} finally {
-						ThawChangeEvent ();
-					}
-				} else {
-					var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (new System.IO.StringReader (text.Text), contentType);
-					var doc = PlatformCatalog.Instance.TextDocumentFactoryService.CreateTextDocument (buffer, FilePath);
-					doc.Encoding = text.Encoding;
-					SetTextDocument (doc);
-				}
-				Encoding = textDocument.Encoding;
-				UseByteOrderMark = text.HasByteOrderMark;
-				cleanReiteratedVersion = textDocument.TextBuffer.CurrentSnapshot.Version.ReiteratedVersionNumber;
-				HasUnsavedChanges = false;
-			}
+      protected override async Task OnLoad ()
+      {
+        var text = await TextFileUtility.GetTextAsync (FilePath, CancellationToken.None);
+        var contentType = GetContentTypeFromMimeType ();
+        if (textDocument != null) {
+          // Reloading
+          try {
+            FreezeChangeEvent ();
+            OnSetText (text.Text);
+            if (textDocument.TextBuffer.ContentType != contentType)
+              textDocument.TextBuffer.ChangeContentType (contentType, null);
+            textDocument.Encoding = text.Encoding;
+            textDocument.UpdateDirtyState (false, System.IO.File.GetLastWriteTime (FilePath));
+          } finally {
+            ThawChangeEvent ();
+          }
+        } else {
+          var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (new System.IO.StringReader (text.Text), contentType);
+          var doc = PlatformCatalog.Instance.TextDocumentFactoryService.CreateTextDocument (buffer, FilePath);
+          doc.Encoding = text.Encoding;
+          SetTextDocument (doc);
+        }
+        Encoding = textDocument.Encoding;
+        UseByteOrderMark = text.HasByteOrderMark;
+        cleanReiteratedVersion = textDocument.TextBuffer.CurrentSnapshot.Version.ReiteratedVersionNumber;
+        HasUnsavedChanges = false;
+      }
 
-			protected override void OnCreateNew ()
-			{
-				base.OnCreateNew ();
-				SetTextDocument (CreateTextDocument (""));
-				textDocument.Encoding = Encoding;
-			}
+      protected override void OnCreateNew ()
+      {
+        base.OnCreateNew ();
+        SetTextDocument (CreateTextDocument (""));
+        textDocument.Encoding = Encoding;
+      }
 
-			protected override string OnGetText ()
-			{
-				// OnLoad is always called before anything else, so the document should be ready
-				return textDocument.TextBuffer.CurrentSnapshot.GetText ();
-			}
+      protected override string OnGetText ()
+      {
+        // OnLoad is always called before anything else, so the document should be ready
+        return textDocument.TextBuffer.CurrentSnapshot.GetText ();
+      }
 
-			protected override void OnSetText (string text)
-			{
-				// OnLoad is always called before anything else, so the document should be ready
-				if (textDocument == null) {
-					return;
-				}
+      protected override void OnSetText (string text)
+      {
+        // OnLoad is always called before anything else, so the document should be ready
+        if (textDocument == null) {
+          return;
+        }
 
-				var edit = textDocument.TextBuffer.CreateEdit ();
-				edit.Replace (0, textDocument.TextBuffer.CurrentSnapshot.Length, text);
-				edit.Apply ();
-			}
+        var edit = textDocument.TextBuffer.CreateEdit ();
+        edit.Replace (0, textDocument.TextBuffer.CurrentSnapshot.Length, text);
+        edit.Apply ();
+      }
 
-			protected override Task OnSave ()
-			{
-				var contentType = GetContentTypeFromMimeType ();
-				if (textDocument.TextBuffer.ContentType != contentType)
-					textDocument.TextBuffer.ChangeContentType (contentType, null);
+      protected override Task OnSave ()
+      {
+        var contentType = GetContentTypeFromMimeType ();
+        if (textDocument.TextBuffer.ContentType != contentType)
+          textDocument.TextBuffer.ChangeContentType (contentType, null);
 
-				// OnLoad is always called before anything else, so the document should be ready
-				textDocument.SaveAs (FilePath, true);
-				cleanReiteratedVersion = textDocument.TextBuffer.CurrentSnapshot.Version.ReiteratedVersionNumber;
-				HasUnsavedChanges = false;
-				return Task.CompletedTask;
-			}
+        // OnLoad is always called before anything else, so the document should be ready
+        textDocument.SaveAs (FilePath, true);
+        cleanReiteratedVersion = textDocument.TextBuffer.CurrentSnapshot.Version.ReiteratedVersionNumber;
+        HasUnsavedChanges = false;
+        return Task.CompletedTask;
+      }
 
-			public ITextDocument TextDocument => textDocument;
+      public ITextDocument TextDocument => textDocument;
 
-			ITextDocument CreateTextDocument (string text)
-			{
-				var contentType = GetContentTypeFromMimeType ();
-				var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (text, contentType);
-				var doc = PlatformCatalog.Instance.TextDocumentFactoryService.CreateTextDocument (buffer, FilePath.ToString () ?? "");
-				return doc;
-			}
+      ITextDocument CreateTextDocument (string text)
+      {
+        var contentType = GetContentTypeFromMimeType ();
+        var buffer = PlatformCatalog.Instance.TextBufferFactoryService.CreateTextBuffer (text, contentType);
+        var doc = PlatformCatalog.Instance.TextDocumentFactoryService.CreateTextDocument (buffer, FilePath.ToString () ?? "");
+        return doc;
+      }
 
-			IContentType GetContentTypeFromMimeType ()
-			{
-				if (MimeType == null)
-					return PlatformCatalog.Instance.TextBufferFactoryService.InertContentType;
+      IContentType GetContentTypeFromMimeType ()
+      {
+        if (MimeType == null)
+          return PlatformCatalog.Instance.TextBufferFactoryService.InertContentType;
 
-				return MimeTypeCatalog.Instance.GetContentTypeForMimeType (MimeType, FilePath)
-					?? PlatformCatalog.Instance.ContentTypeRegistryService.GetContentType ("text");
-			}
+        return MimeTypeCatalog.Instance.GetContentTypeForMimeType (MimeType, FilePath)
+          ?? PlatformCatalog.Instance.ContentTypeRegistryService.GetContentType ("text");
+      }
 
-			void SetTextDocument (ITextDocument doc)
-			{
-				if (doc != textDocument) {
-					if (textDocument != null)
-						textDocument.TextBuffer.Changed -= TextBuffer_Changed;
-					textDocument = doc;
-					if (textDocument != null)
-						textDocument.TextBuffer.Changed += TextBuffer_Changed;
-				}
-			}
+      void SetTextDocument (ITextDocument doc)
+      {
+        if (doc != textDocument) {
+          if (textDocument != null)
+            textDocument.TextBuffer.Changed -= TextBuffer_Changed;
+          textDocument = doc;
+          if (textDocument != null)
+            textDocument.TextBuffer.Changed += TextBuffer_Changed;
+        }
+      }
 
-			void TextBuffer_Changed (object sender, TextContentChangedEventArgs e)
-			{
-				HasUnsavedChanges = cleanReiteratedVersion != e.AfterVersion.ReiteratedVersionNumber;
-				NotifyChanged ();
-			}
+      void TextBuffer_Changed (object sender, TextContentChangedEventArgs e)
+      {
+        HasUnsavedChanges = cleanReiteratedVersion != e.AfterVersion.ReiteratedVersionNumber;
+        NotifyChanged ();
+      }
 
-			protected internal override Task OnDispose ()
-			{
-				textDocument?.Dispose ();
-				return base.OnDispose ();
-			}
-		}
-	}
+      protected internal override Task OnDispose ()
+      {
+        textDocument?.Dispose ();
+        return base.OnDispose ();
+      }
+    }
+  }
 }

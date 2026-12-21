@@ -31,23 +31,23 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	class ProjectHasNuGetMetadataCondition : ConditionType
-	{
-		public ProjectHasNuGetMetadataCondition ()
-		{
-			Runtime.ServiceProvider.WhenServiceInitialized<ProjectOperations> ((s) => s.CurrentProjectChanged += delegate { NotifyChanged (); });
-		}
+  class ProjectHasNuGetMetadataCondition : ConditionType
+  {
+    public ProjectHasNuGetMetadataCondition ()
+    {
+      Runtime.ServiceProvider.WhenServiceInitialized<ProjectOperations> ((s) => s.CurrentProjectChanged += delegate { NotifyChanged (); });
+    }
 
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			var project = Runtime.ServiceProvider.PeekService<ProjectOperations> ()?.CurrentSelectedProject as DotNetProject;
-			if (project is PackagingProject) {
-				return true;
-			} else if (project != null) {
-				return project.HasNuGetMetadata ();
-			}
-			return false;
-		}
-	}
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      var project = Runtime.ServiceProvider.PeekService<ProjectOperations> ()?.CurrentSelectedProject as DotNetProject;
+      if (project is PackagingProject) {
+        return true;
+      } else if (project != null) {
+        return project.HasNuGetMetadata ();
+      }
+      return false;
+    }
+  }
 }
 

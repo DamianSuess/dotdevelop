@@ -23,121 +23,121 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Resolver
 {
-	[TestFixture]
-	public class ResolveAtLocationTests : ResolverTestBase
-	{
-		[Test]
-		public void UsingDeclaration()
-		{
-			Assert.IsNull(ResolveAtLocation("usi$ng System;"));
-		}
-		
-		[Test]
-		public void InsideClassBody()
-		{
-			Assert.IsNull(ResolveAtLocation("class Test { $ }"));
-		}
-		
-		[Test]
-		public void UsingDeclarationNamespace()
-		{
-			var rr = ResolveAtLocation<NamespaceResolveResult>("using $System;");
-			Assert.AreEqual("System", rr.NamespaceName);
-		}
-		
-		[Test]
-		public void CatchClauseVariable()
-		{
-			var rr = ResolveAtLocation<LocalResolveResult>("using System; public class A { void M() { try { } catch (Exception e$x) { } } }");
-			Assert.AreEqual("ex", rr.Variable.Name);
-			Assert.AreEqual("System.Exception", rr.Type.FullName);
-		}
-		
-		[Test]
-		public void MethodInvocation()
-		{
-			var rr = ResolveAtLocation<CSharpInvocationResolveResult>(@"using System;
+  [TestFixture]
+  public class ResolveAtLocationTests : ResolverTestBase
+  {
+    [Test]
+    public void UsingDeclaration()
+    {
+      Assert.IsNull(ResolveAtLocation("usi$ng System;"));
+    }
+    
+    [Test]
+    public void InsideClassBody()
+    {
+      Assert.IsNull(ResolveAtLocation("class Test { $ }"));
+    }
+    
+    [Test]
+    public void UsingDeclarationNamespace()
+    {
+      var rr = ResolveAtLocation<NamespaceResolveResult>("using $System;");
+      Assert.AreEqual("System", rr.NamespaceName);
+    }
+    
+    [Test]
+    public void CatchClauseVariable()
+    {
+      var rr = ResolveAtLocation<LocalResolveResult>("using System; public class A { void M() { try { } catch (Exception e$x) { } } }");
+      Assert.AreEqual("ex", rr.Variable.Name);
+      Assert.AreEqual("System.Exception", rr.Type.FullName);
+    }
+    
+    [Test]
+    public void MethodInvocation()
+    {
+      var rr = ResolveAtLocation<CSharpInvocationResolveResult>(@"using System;
 class A { void M() {
 	Console.W$riteLine(1);
 }}");
-			Assert.AreEqual("System.Console.WriteLine", rr.Member.FullName);
-			Assert.AreEqual("System.Int32", rr.Member.Parameters[0].Type.FullName);
-		}
-		
-		[Test]
-		public void ImplicitlyTypedVariable()
-		{
-			var rr = ResolveAtLocation<TypeResolveResult>(@"using System;
+      Assert.AreEqual("System.Console.WriteLine", rr.Member.FullName);
+      Assert.AreEqual("System.Int32", rr.Member.Parameters[0].Type.FullName);
+    }
+    
+    [Test]
+    public void ImplicitlyTypedVariable()
+    {
+      var rr = ResolveAtLocation<TypeResolveResult>(@"using System;
 class A { void M() {
 	v$ar x = Environment.TickCount;
 }}");
-			Assert.AreEqual("System.Int32", rr.Type.FullName);
-		}
-		
-		[Test]
-		public void BaseCtorCall()
-		{
-			var rr = ResolveAtLocation<CSharpInvocationResolveResult>(@"using System;
+      Assert.AreEqual("System.Int32", rr.Type.FullName);
+    }
+    
+    [Test]
+    public void BaseCtorCall()
+    {
+      var rr = ResolveAtLocation<CSharpInvocationResolveResult>(@"using System;
 class A { public A() : ba$se() {} }");
-			Assert.AreEqual("System.Object..ctor", rr.Member.FullName);
-		}
-		
-		[Test]
-		public void Field()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>("public class A { int te$st; }");
-			Assert.AreEqual("test", rr.Member.Name);
-		}
-		
-		[Test]
-		public void Field1InLineWithTwoFields()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>("public class A { int te$st, test2; }");
-			Assert.AreEqual("test", rr.Member.Name);
-		}
-		
-		[Test]
-		public void Field2InLineWithTwoFields()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>("public class A { int test, te$st2; }");
-			Assert.AreEqual("test2", rr.Member.Name);
-		}
-		
-		[Test]
-		public void Event()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>("public class A { event EventHandler Te$st; }");
-			Assert.AreEqual("Test", rr.Member.Name);
-		}
-		
-		[Test]
-		public void Event1InLineWithTwoEvents()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>("public class A { event EventHandler Te$st, Test2; }");
-			Assert.AreEqual("Test", rr.Member.Name);
-		}
-		
-		[Test]
-		public void Event2InLineWithTwoEvents()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>("public class A { event EventHandler Test, Te$st2; }");
-			Assert.AreEqual("Test2", rr.Member.Name);
-		}
-		
-		[Test]
-		public void Indexer()
-		{
-			var rr = ResolveAtLocation<CSharpInvocationResolveResult>(
-				"using System.Collections.Generic;" +
-				"public class A { int M(List<int> a) { return a$[1]; } }");
-			Assert.AreEqual(SymbolKind.Indexer, rr.Member.SymbolKind);
-		}
+      Assert.AreEqual("System.Object..ctor", rr.Member.FullName);
+    }
+    
+    [Test]
+    public void Field()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>("public class A { int te$st; }");
+      Assert.AreEqual("test", rr.Member.Name);
+    }
+    
+    [Test]
+    public void Field1InLineWithTwoFields()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>("public class A { int te$st, test2; }");
+      Assert.AreEqual("test", rr.Member.Name);
+    }
+    
+    [Test]
+    public void Field2InLineWithTwoFields()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>("public class A { int test, te$st2; }");
+      Assert.AreEqual("test2", rr.Member.Name);
+    }
+    
+    [Test]
+    public void Event()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>("public class A { event EventHandler Te$st; }");
+      Assert.AreEqual("Test", rr.Member.Name);
+    }
+    
+    [Test]
+    public void Event1InLineWithTwoEvents()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>("public class A { event EventHandler Te$st, Test2; }");
+      Assert.AreEqual("Test", rr.Member.Name);
+    }
+    
+    [Test]
+    public void Event2InLineWithTwoEvents()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>("public class A { event EventHandler Test, Te$st2; }");
+      Assert.AreEqual("Test2", rr.Member.Name);
+    }
+    
+    [Test]
+    public void Indexer()
+    {
+      var rr = ResolveAtLocation<CSharpInvocationResolveResult>(
+        "using System.Collections.Generic;" +
+        "public class A { int M(List<int> a) { return a$[1]; } }");
+      Assert.AreEqual(SymbolKind.Indexer, rr.Member.SymbolKind);
+    }
 
-		[Test]
-		public void TestBug5114()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>(
-				@"using System;
+    [Test]
+    public void TestBug5114()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>(
+        @"using System;
 
 namespace Bug5114 
 {
@@ -159,13 +159,13 @@ namespace Bug5114
 	}
 }
 ");
-			Assert.AreEqual("HandleLongPressGesture", rr.Member.Name);
-		}
+      Assert.AreEqual("HandleLongPressGesture", rr.Member.Name);
+    }
 
-		[Test]
-		public void ArrayInitializer()
-		{
-			Assert.IsNull(ResolveAtLocation(
+    [Test]
+    public void ArrayInitializer()
+    {
+      Assert.IsNull(ResolveAtLocation(
 @"using System.Collections.Generic;
 class Foo { 
 	void Bar() 
@@ -178,13 +178,13 @@ class Foo {
 		}; 
 	} 
 }"));
-		}
+    }
 
-		[Test]
-		public void TestBug6758()
-		{
-			var rr = ResolveAtLocation<TypeResolveResult>(
-				@"using System;                                                                   
+    [Test]
+    public void TestBug6758()
+    {
+      var rr = ResolveAtLocation<TypeResolveResult>(
+        @"using System;                                                                   
 
 namespace TestCrash                                                             
 {                                                                               
@@ -199,15 +199,15 @@ namespace TestCrash
         }                                                                       
 }
 ");
-			Assert.AreEqual("A", rr.Type.Name);
-		}
+      Assert.AreEqual("A", rr.Type.Name);
+    }
 
-		
-		[Test]
-		public void CreateDelegateFromOverloadedMethod()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>(
-				@"using System;                                                                   
+    
+    [Test]
+    public void CreateDelegateFromOverloadedMethod()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>(
+        @"using System;                                                                   
 class Test {
 	public void Method() {}
 	public void Method(int a) {}
@@ -217,15 +217,15 @@ class Test {
 	}
 }
 ");
-			Assert.AreEqual("Method", rr.Member.Name);
-			Assert.AreEqual(0, ((IMethod)rr.Member).Parameters.Count);
-		}
-		
-		[Test]
-		public void ExplicitlyCreateDelegateFromOverloadedMethod()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>(
-				@"using System;                                                                   
+      Assert.AreEqual("Method", rr.Member.Name);
+      Assert.AreEqual(0, ((IMethod)rr.Member).Parameters.Count);
+    }
+    
+    [Test]
+    public void ExplicitlyCreateDelegateFromOverloadedMethod()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>(
+        @"using System;                                                                   
 class Test {
 	public void Method() {}
 	public void Method(int a) {}
@@ -235,39 +235,39 @@ class Test {
 	}
 }
 ");
-			Assert.AreEqual("Method", rr.Member.Name);
-			Assert.AreEqual(0, ((IMethod)rr.Member).Parameters.Count);
-		}
+      Assert.AreEqual("Method", rr.Member.Name);
+      Assert.AreEqual(0, ((IMethod)rr.Member).Parameters.Count);
+    }
 
-		[Test]
-		public void MemberTypeTarget()
-		{
-			var rr = ResolveAtLocation<TypeResolveResult>(
-				@"using System;                                                                   
+    [Test]
+    public void MemberTypeTarget()
+    {
+      var rr = ResolveAtLocation<TypeResolveResult>(
+        @"using System;                                                                   
 class Test {
 	E$nvironment.SpecialFolder folder;
 }
 ");
-			Assert.AreEqual("System.Environment", rr.Type.FullName);
-		}
+      Assert.AreEqual("System.Environment", rr.Type.FullName);
+    }
 
-		[Test]
-		public void TestIndexer()
-		{
-			var rr = ResolveAtLocation<MemberResolveResult>(
-				@"using System;
+    [Test]
+    public void TestIndexer()
+    {
+      var rr = ResolveAtLocation<MemberResolveResult>(
+        @"using System;
 class Test {
 	public int $this[int index] { get { return 1; } }
 }
 ");
-			Assert.AreEqual("Test.Item", rr.Member.FullName);
-		}
+      Assert.AreEqual("Test.Item", rr.Member.FullName);
+    }
 
-		[Test]
-		public void TestUserDefinedOperator()
-		{
-			var rr = ResolveAtLocation<OperatorResolveResult>(
-				@"class Foo 
+    [Test]
+    public void TestUserDefinedOperator()
+    {
+      var rr = ResolveAtLocation<OperatorResolveResult>(
+        @"class Foo 
 {
 	public static Foo operator+(Foo a, Foo b)
 	{
@@ -283,14 +283,14 @@ class MainClass
 	}
 }
 ");
-			Assert.AreEqual("Foo.op_Addition", rr.UserDefinedOperatorMethod.FullName);
-		}
+      Assert.AreEqual("Foo.op_Addition", rr.UserDefinedOperatorMethod.FullName);
+    }
 
-		
-		[Test]
-		public void PragmaWarningID()
-		{
-			ResolveAtLocation(@"#pragma warning disable 1$0");
-		}
-	}
+    
+    [Test]
+    public void PragmaWarningID()
+    {
+      ResolveAtLocation(@"#pragma warning disable 1$0");
+    }
+  }
 }

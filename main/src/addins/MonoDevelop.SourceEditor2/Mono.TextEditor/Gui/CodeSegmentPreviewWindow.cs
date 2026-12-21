@@ -35,46 +35,46 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
 {
-	class CodeSegmentPreviewWindow : CodePreviewWindow
-	{
-		MonoTextEditor editor;
+  class CodeSegmentPreviewWindow : CodePreviewWindow
+  {
+    MonoTextEditor editor;
 
-		static string CodeSegmentPreviewInformString { get; set; } = GettextCatalog.GetString ("Press F2 to focus");
+    static string CodeSegmentPreviewInformString { get; set; } = GettextCatalog.GetString ("Press F2 to focus");
 
-		public ISegment Segment { get; private set; }
+    public ISegment Segment { get; private set; }
 
-		public bool IsEmptyText => string.IsNullOrWhiteSpace (Text) && string.IsNullOrWhiteSpace (Markup);
-		
-		public CodeSegmentPreviewWindow (MonoTextEditor editor, bool hideFooter, ISegment segment, bool removeIndent = true)
-			: base (editor.GdkWindow, editor.Options.FontName, editor.Options.GetEditorTheme ())
-		{
-			if (!hideFooter) {
-				FooterText = CodeSegmentPreviewInformString;
-			}
-			this.editor = editor;
+    public bool IsEmptyText => string.IsNullOrWhiteSpace (Text) && string.IsNullOrWhiteSpace (Markup);
+    
+    public CodeSegmentPreviewWindow (MonoTextEditor editor, bool hideFooter, ISegment segment, bool removeIndent = true)
+      : base (editor.GdkWindow, editor.Options.FontName, editor.Options.GetEditorTheme ())
+    {
+      if (!hideFooter) {
+        FooterText = CodeSegmentPreviewInformString;
+      }
+      this.editor = editor;
 
-			SetSegment (segment, removeIndent);
-		}
-		
-		public void SetSegment (ISegment segment, bool removeIndent)
-		{
-			this.Segment = segment;
+      SetSegment (segment, removeIndent);
+    }
+    
+    public void SetSegment (ISegment segment, bool removeIndent)
+    {
+      this.Segment = segment;
 
-			// no need to markup thousands of lines for a preview window
-			int startLine = editor.Document.OffsetToLineNumber (segment.Offset);
-			int endLine = editor.Document.OffsetToLineNumber (segment.EndOffset);
-			
-			bool pushedLineLimit = endLine - startLine > MaximumLineCount;
-			if (pushedLineLimit)
-				segment = new TextSegment (segment.Offset, editor.Document.GetLine (startLine + MaximumLineCount).Offset - segment.Offset);
-			Markup = editor.GetTextEditorData ().GetMarkup (segment.Offset, segment.Length, removeIndent) + (pushedLineLimit ? Environment.NewLine + "..." : "");
-		}
-		
-		protected override void OnDestroyed ()
-		{
-			editor = null;
-			base.OnDestroyed ();
-		}
+      // no need to markup thousands of lines for a preview window
+      int startLine = editor.Document.OffsetToLineNumber (segment.Offset);
+      int endLine = editor.Document.OffsetToLineNumber (segment.EndOffset);
+      
+      bool pushedLineLimit = endLine - startLine > MaximumLineCount;
+      if (pushedLineLimit)
+        segment = new TextSegment (segment.Offset, editor.Document.GetLine (startLine + MaximumLineCount).Offset - segment.Offset);
+      Markup = editor.GetTextEditorData ().GetMarkup (segment.Offset, segment.Length, removeIndent) + (pushedLineLimit ? Environment.NewLine + "..." : "");
+    }
+    
+    protected override void OnDestroyed ()
+    {
+      editor = null;
+      base.OnDestroyed ();
+    }
 
-	}
+  }
 }

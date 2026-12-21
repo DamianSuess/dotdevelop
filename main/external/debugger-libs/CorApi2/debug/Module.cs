@@ -278,15 +278,15 @@ namespace Microsoft.Samples.Debugging.CorDebug
             }
         }
 
-		/** is this an InMemory module? */
-		public bool IsInMemory
-		{
-			get {
-				int b = 0;
-				m_module.IsInMemory (out b);
-				return !(b==0);
-			}
-		}
+    /** is this an InMemory module? */
+    public bool IsInMemory
+    {
+      get {
+        int b = 0;
+        m_module.IsInMemory (out b);
+        return !(b==0);
+      }
+    }
 
 
         /** get the value object for the given global variable. */

@@ -32,56 +32,56 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class ProgressBarSample : VBox
-	{
-		Timer timer = new Timer (3000);
-		ProgressBar determinateProgressBar;
-		ProgressBar indeterminateProgressBar;
+  public class ProgressBarSample : VBox
+  {
+    Timer timer = new Timer (3000);
+    ProgressBar determinateProgressBar;
+    ProgressBar indeterminateProgressBar;
 
-		public ProgressBarSample ()
-		{
-			PackStart (new ProgressBar { Fraction = 0 });
-			PackStart (new ProgressBar { Fraction = 0.5d, MinHeight = 20 });
-			PackStart (new ProgressBar { Fraction = 1 });
-			indeterminateProgressBar = new ProgressBar ();
-			PackStart (indeterminateProgressBar, true);
-			indeterminateProgressBar.Indeterminate = true;
+    public ProgressBarSample ()
+    {
+      PackStart (new ProgressBar { Fraction = 0 });
+      PackStart (new ProgressBar { Fraction = 0.5d, MinHeight = 20 });
+      PackStart (new ProgressBar { Fraction = 1 });
+      indeterminateProgressBar = new ProgressBar ();
+      PackStart (indeterminateProgressBar, true);
+      indeterminateProgressBar.Indeterminate = true;
 
-			timer.Elapsed += Increase;
-			determinateProgressBar = new ProgressBar ();
-			determinateProgressBar.Fraction = 0.0;
+      timer.Elapsed += Increase;
+      determinateProgressBar = new ProgressBar ();
+      determinateProgressBar.Fraction = 0.0;
 
-			determinateProgressBar.Accessible.AccessibilityInUseChanged += Accessible_AccessibilityInUseChanged;
+      determinateProgressBar.Accessible.AccessibilityInUseChanged += Accessible_AccessibilityInUseChanged;
 
-			PackStart(determinateProgressBar, true);
-			timer.Start ();
+      PackStart(determinateProgressBar, true);
+      timer.Start ();
 
-			var spinner = new Spinner ();
-			spinner.Animate = true;
-			PackStart (spinner);
-		}
+      var spinner = new Spinner ();
+      spinner.Animate = true;
+      PackStart (spinner);
+    }
 
-		private void Accessible_AccessibilityInUseChanged (object sender, EventArgs e)
-		{
-			Console.WriteLine ($"Accessible_AccessibilityInUseChanged now the value is {determinateProgressBar.Accessible.AccessibilityInUse}");
-		}
+    private void Accessible_AccessibilityInUseChanged (object sender, EventArgs e)
+    {
+      Console.WriteLine ($"Accessible_AccessibilityInUseChanged now the value is {determinateProgressBar.Accessible.AccessibilityInUse}");
+    }
 
-		public void Increase (object sender, ElapsedEventArgs args)
-		{
-			double nextFraction;
-			double? currentFraction = determinateProgressBar.Fraction;
-			if (currentFraction != null && currentFraction.Value >= 0.0 && currentFraction.Value <= 0.9) {
-				nextFraction = currentFraction.Value + 0.1;
-			} else {
-				nextFraction = 0.0;
-			}
-			Application.Invoke ( () =>
-			{
-				determinateProgressBar.Fraction = nextFraction;
-				determinateProgressBar.Accessible.MakeAnnouncement($"My progress is now {nextFraction * 100} percents");
-				Debug.WriteLine($"AccessibilityInUse: {determinateProgressBar.Accessible.AccessibilityInUse}");
-			} );
-		}
-	}
+    public void Increase (object sender, ElapsedEventArgs args)
+    {
+      double nextFraction;
+      double? currentFraction = determinateProgressBar.Fraction;
+      if (currentFraction != null && currentFraction.Value >= 0.0 && currentFraction.Value <= 0.9) {
+        nextFraction = currentFraction.Value + 0.1;
+      } else {
+        nextFraction = 0.0;
+      }
+      Application.Invoke ( () =>
+      {
+        determinateProgressBar.Fraction = nextFraction;
+        determinateProgressBar.Accessible.MakeAnnouncement($"My progress is now {nextFraction * 100} percents");
+        Debug.WriteLine($"AccessibilityInUse: {determinateProgressBar.Accessible.AccessibilityInUse}");
+      } );
+    }
+  }
 }
 

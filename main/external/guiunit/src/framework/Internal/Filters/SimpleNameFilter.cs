@@ -32,9 +32,9 @@ using NUnit.Framework.Api;
 
 namespace NUnit.Framework.Internal.Filters
 {
-	/// <summary>
-	/// SimpleName filter selects tests based on their name
-	/// </summary>
+  /// <summary>
+  /// SimpleName filter selects tests based on their name
+  /// </summary>
     [Serializable]
     public class SimpleNameFilter : TestFilter
     {
@@ -45,8 +45,8 @@ namespace NUnit.Framework.Internal.Filters
 #endif
 
         /// <summary>
-		/// Construct an empty SimpleNameFilter
-		/// </summary>
+    /// Construct an empty SimpleNameFilter
+    /// </summary>
         public SimpleNameFilter() { }
 
         /// <summary>
@@ -69,39 +69,39 @@ namespace NUnit.Framework.Internal.Filters
         }
 
         /// <summary>
-		/// Add a name to a SimpleNameFilter
-		/// </summary>
+    /// Add a name to a SimpleNameFilter
+    /// </summary>
         /// <param name="name">The name to be added.</param>
         public void Add(string name)
-		{
+    {
             Guard.ArgumentNotNullOrEmpty(name, "name");
 
             names.Add(name);
-		}
+    }
 
-		/// <summary>
-		/// Check whether the filter matches a test
-		/// </summary>
-		/// <param name="test">The test to be matched</param>
-		/// <returns>True if it matches, otherwise false</returns>
-		public override bool Match( ITest test )
-		{
-			foreach (var name in names)
-				if (name == test.FullName)
-					return true;
-			return false;
-		}
+    /// <summary>
+    /// Check whether the filter matches a test
+    /// </summary>
+    /// <param name="test">The test to be matched</param>
+    /// <returns>True if it matches, otherwise false</returns>
+    public override bool Match( ITest test )
+    {
+      foreach (var name in names)
+        if (name == test.FullName)
+          return true;
+      return false;
+    }
 
-		/// <summary>
-		/// Returns a <see cref="System.String"/> that represents the current <see cref="NUnit.Framework.Internal.Filters.SimpleNameFilter"/>.
-		/// </summary>
-		/// <returns>A <see cref="System.String"/> that represents the current <see cref="NUnit.Framework.Internal.Filters.SimpleNameFilter"/>.</returns>
-		public override string ToString ()
-		{
-			StringBuilder s = new StringBuilder("[SimpleNameFilter]: ");
-			foreach (var name in names)
-				s.Append (name + " ");
-			return s.ToString ();
-		}
-	}
+    /// <summary>
+    /// Returns a <see cref="System.String"/> that represents the current <see cref="NUnit.Framework.Internal.Filters.SimpleNameFilter"/>.
+    /// </summary>
+    /// <returns>A <see cref="System.String"/> that represents the current <see cref="NUnit.Framework.Internal.Filters.SimpleNameFilter"/>.</returns>
+    public override string ToString ()
+    {
+      StringBuilder s = new StringBuilder("[SimpleNameFilter]: ");
+      foreach (var name in names)
+        s.Append (name + " ");
+      return s.ToString ();
+    }
+  }
 }

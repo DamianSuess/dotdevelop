@@ -32,24 +32,24 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components
 {
-	/// <summary>
-	/// Dialog which can be used to select a folder
-	/// </summary>
-	public class SelectFolderDialog: SelectFileDialog<SelectFileDialogData>
-	{
-		public SelectFolderDialog ()
-		{
-			Action = FileChooserAction.SelectFolder | FileChooserAction.CreateFolder;
-		}
-		
-		public SelectFolderDialog (string title): this (title, FileChooserAction.SelectFolder)
-		{
-		}
-		
-		public SelectFolderDialog (string title, FileChooserAction action)
-		{
-			Title = title;
-			Action = action;
-		}
-	}
+  /// <summary>
+  /// Dialog which can be used to select a folder
+  /// </summary>
+  public class SelectFolderDialog: SelectFileDialog<SelectFileDialogData>
+  {
+    public SelectFolderDialog ()
+    {
+      Action = FileChooserAction.SelectFolder | FileChooserAction.CreateFolder;
+    }
+    
+    public SelectFolderDialog (string title): this (title, FileChooserAction.SelectFolder)
+    {
+    }
+    
+    public SelectFolderDialog (string title, FileChooserAction action)
+    {
+      Title = title;
+      Action = action;
+    }
+  }
 }

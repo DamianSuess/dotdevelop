@@ -29,9 +29,9 @@ using MonoDevelop.PackageManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableViewModelBase : ViewModelBase<TestableViewModelBase>
-	{
-		public string MyProperty { get; set; }
-	}
+  class TestableViewModelBase : ViewModelBase<TestableViewModelBase>
+  {
+    public string MyProperty { get; set; }
+  }
 }
 

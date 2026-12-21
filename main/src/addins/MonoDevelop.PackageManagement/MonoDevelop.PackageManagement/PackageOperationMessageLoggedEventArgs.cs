@@ -31,16 +31,16 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageOperationMessageLoggedEventArgs : EventArgs
-	{
-		public PackageOperationMessageLoggedEventArgs(
-			MessageLevel level,
-			string message,
-			params object[] args)
-		{
-			this.Message = new PackageOperationMessage(level, message, args);
-		}
-		
-		public PackageOperationMessage Message { get; private set; }
-	}
+  internal class PackageOperationMessageLoggedEventArgs : EventArgs
+  {
+    public PackageOperationMessageLoggedEventArgs(
+      MessageLevel level,
+      string message,
+      params object[] args)
+    {
+      this.Message = new PackageOperationMessage(level, message, args);
+    }
+    
+    public PackageOperationMessage Message { get; private set; }
+  }
 }

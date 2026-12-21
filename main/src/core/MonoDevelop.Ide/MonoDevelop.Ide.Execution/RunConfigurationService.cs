@@ -32,19 +32,19 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Execution
 {
-	static class RunConfigurationService
-	{
-		const string EditorsExtension = "/MonoDevelop/Ide/RunConfigurationEditors";
+  static class RunConfigurationService
+  {
+    const string EditorsExtension = "/MonoDevelop/Ide/RunConfigurationEditors";
 
-		public static RunConfigurationEditor CreateEditorForConfiguration (ProjectRunConfiguration config)
-		{
-			var name = config.GetType ().FullName;
-			var node = AddinManager.GetExtensionNodes<RunConfigurationEditorExtensionNode> (EditorsExtension).FirstOrDefault (n => n.RunConfigurationType == name);
-			if (node != null)
-				return (RunConfigurationEditor)node.CreateInstance (typeof (RunConfigurationEditor));
-			else
-				return null;
-		}
-	}
+    public static RunConfigurationEditor CreateEditorForConfiguration (ProjectRunConfiguration config)
+    {
+      var name = config.GetType ().FullName;
+      var node = AddinManager.GetExtensionNodes<RunConfigurationEditorExtensionNode> (EditorsExtension).FirstOrDefault (n => n.RunConfigurationType == name);
+      if (node != null)
+        return (RunConfigurationEditor)node.CreateInstance (typeof (RunConfigurationEditor));
+      else
+        return null;
+    }
+  }
 }
 

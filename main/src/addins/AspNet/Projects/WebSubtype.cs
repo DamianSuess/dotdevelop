@@ -28,33 +28,33 @@
 
 namespace MonoDevelop.AspNet.Projects
 {
-	
-	public enum WebSubtype
-	{
-		None = 0,
-		Code,
-		WebForm,
-		WebService,
-		WebControl,
-		MasterPage,
-		WebHandler,
-		WebSkin,
-		WebImage,
-		BrowserDefinition,
-		Sitemap,
-		Global,
-		Config,
-		Axd,
-		Css,
-		Html,
-		JavaScript,
-		Less,
-		Font,
-		Svg,
-		Sass,
-		Stylus,
-		Razor,
-		TypeScript
-	}
-	
+  
+  public enum WebSubtype
+  {
+    None = 0,
+    Code,
+    WebForm,
+    WebService,
+    WebControl,
+    MasterPage,
+    WebHandler,
+    WebSkin,
+    WebImage,
+    BrowserDefinition,
+    Sitemap,
+    Global,
+    Config,
+    Axd,
+    Css,
+    Html,
+    JavaScript,
+    Less,
+    Font,
+    Svg,
+    Sass,
+    Stylus,
+    Razor,
+    TypeScript
+  }
+  
 }

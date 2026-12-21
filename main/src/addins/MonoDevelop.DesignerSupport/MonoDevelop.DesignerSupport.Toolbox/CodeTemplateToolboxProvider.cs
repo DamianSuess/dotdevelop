@@ -36,45 +36,45 @@ using MonoDevelop.Core;
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
 
-	public class CodeTemplateToolboxProvider : IToolboxDynamicProvider
-	{
-		static string category = GettextCatalog.GetString ("Text Snippets");
+  public class CodeTemplateToolboxProvider : IToolboxDynamicProvider
+  {
+    static string category = GettextCatalog.GetString ("Text Snippets");
 
-		readonly FilePath filePath;
+    readonly FilePath filePath;
 
-		public CodeTemplateToolboxProvider ()
-		{
-		}
+    public CodeTemplateToolboxProvider ()
+    {
+    }
 
-		public CodeTemplateToolboxProvider (FilePath filePath)
-		{
-			this.filePath = filePath;
-		}
+    public CodeTemplateToolboxProvider (FilePath filePath)
+    {
+      this.filePath = filePath;
+    }
 
-		public IEnumerable<ItemToolboxNode> GetDynamicItems (IToolboxConsumer consumer)
-		{
-			var file = filePath;
+    public IEnumerable<ItemToolboxNode> GetDynamicItems (IToolboxConsumer consumer)
+    {
+      var file = filePath;
 
-			if (file.IsNullOrEmpty) {
-				if (!(consumer is FileDocumentController content) || !consumer.IsTextEditor (out var _)) {
-					yield break;
-				}
-				file = content.FilePath;
-			}
+      if (file.IsNullOrEmpty) {
+        if (!(consumer is FileDocumentController content) || !consumer.IsTextEditor (out var _)) {
+          yield break;
+        }
+        file = content.FilePath;
+      }
 
-			foreach (CodeTemplate ct in CodeTemplateService.GetCodeTemplatesForFile (file)) {
-				if (ct.CodeTemplateContext != CodeTemplateContext.Standard)
-					continue;
-				yield return new TemplateToolboxNode (ct) {
-					Category = category,
-					Icon = ImageService.GetIcon ("md-template", Gtk.IconSize.Menu)
-				};
-			}
-		}
+      foreach (CodeTemplate ct in CodeTemplateService.GetCodeTemplatesForFile (file)) {
+        if (ct.CodeTemplateContext != CodeTemplateContext.Standard)
+          continue;
+        yield return new TemplateToolboxNode (ct) {
+          Category = category,
+          Icon = ImageService.GetIcon ("md-template", Gtk.IconSize.Menu)
+        };
+      }
+    }
 
-		public event EventHandler ItemsChanged {
-			add { CodeTemplateService.TemplatesChanged += value; }
-			remove { CodeTemplateService.TemplatesChanged -= value; }
-		}
-	}
+    public event EventHandler ItemsChanged {
+      add { CodeTemplateService.TemplatesChanged += value; }
+      remove { CodeTemplateService.TemplatesChanged -= value; }
+    }
+  }
 }

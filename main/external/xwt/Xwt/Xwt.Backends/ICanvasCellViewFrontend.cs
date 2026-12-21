@@ -28,22 +28,22 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICanvasCellViewFrontend: ICellViewFrontend
-	{
-		ApplicationContext ApplicationContext { get; }
-		void Draw (object ctxBackend, Rectangle cellArea);
-		Rectangle GetDrawingAreaForBounds (Rectangle cellBounds);
-		[Obsolete("Use GetRequiredSize (SizeConstraint)")]
-		Size GetRequiredSize ();
-		Size GetRequiredSize (SizeConstraint widthConstraint);
-	}
+  public interface ICanvasCellViewFrontend: ICellViewFrontend
+  {
+    ApplicationContext ApplicationContext { get; }
+    void Draw (object ctxBackend, Rectangle cellArea);
+    Rectangle GetDrawingAreaForBounds (Rectangle cellBounds);
+    [Obsolete("Use GetRequiredSize (SizeConstraint)")]
+    Size GetRequiredSize ();
+    Size GetRequiredSize (SizeConstraint widthConstraint);
+  }
 
-	public class CellViewStatus
-	{
-		public Rectangle CellBounds { get; set; }
-		public Rectangle BackgroundBounds { get; set; }
-		public bool Selected { get; set; }
-		public bool HasFocus { get; set; }
-	}
+  public class CellViewStatus
+  {
+    public Rectangle CellBounds { get; set; }
+    public Rectangle BackgroundBounds { get; set; }
+    public bool Selected { get; set; }
+    public bool HasFocus { get; set; }
+  }
 }
 

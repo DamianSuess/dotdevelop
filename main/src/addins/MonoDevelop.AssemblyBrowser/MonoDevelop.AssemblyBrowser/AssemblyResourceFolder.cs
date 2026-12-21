@@ -32,19 +32,19 @@ using ICSharpCode.Decompiler.Metadata;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class AssemblyResourceFolder
-	{
-		PEFile definition;
-		
-		public IEnumerable<Resource> Resources {
-			get {
-				return definition.Resources;
-			}
-		}
-		
-		public AssemblyResourceFolder (PEFile definition)
-		{
-			this.definition = definition ?? throw new ArgumentNullException (nameof (definition));
-		}
-	}
+  class AssemblyResourceFolder
+  {
+    PEFile definition;
+    
+    public IEnumerable<Resource> Resources {
+      get {
+        return definition.Resources;
+      }
+    }
+    
+    public AssemblyResourceFolder (PEFile definition)
+    {
+      this.definition = definition ?? throw new ArgumentNullException (nameof (definition));
+    }
+  }
 }

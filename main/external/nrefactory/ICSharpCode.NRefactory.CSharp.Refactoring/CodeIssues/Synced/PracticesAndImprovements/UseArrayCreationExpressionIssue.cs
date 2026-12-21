@@ -33,59 +33,59 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Use array creation expression",
-	                  Description = "Use array creation expression",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "UseArrayCreationExpression")]
-	public class UseArrayCreationExpressionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Use array creation expression",
+                    Description = "Use array creation expression",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "UseArrayCreationExpression")]
+  public class UseArrayCreationExpressionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<UseArrayCreationExpressionIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<UseArrayCreationExpressionIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
+      
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
 
-				var rr = ctx.Resolve(invocationExpression) as CSharpInvocationResolveResult;
-				if (rr == null || rr.IsError)
-					return;
+        var rr = ctx.Resolve(invocationExpression) as CSharpInvocationResolveResult;
+        if (rr == null || rr.IsError)
+          return;
 
-				if (rr.Member.Name != "CreateInstance" ||
-				    !rr.Member.DeclaringType.IsKnownType(KnownTypeCode.Array))
-					return;
-				var firstArg = invocationExpression.Arguments.FirstOrDefault() as TypeOfExpression;
-				if (firstArg == null)
-					return;
-				var argRR = ctx.Resolve(invocationExpression.Arguments.ElementAt(1));
-				if (!argRR.Type.IsKnownType(KnownTypeCode.Int32))
-					return;
+        if (rr.Member.Name != "CreateInstance" ||
+            !rr.Member.DeclaringType.IsKnownType(KnownTypeCode.Array))
+          return;
+        var firstArg = invocationExpression.Arguments.FirstOrDefault() as TypeOfExpression;
+        if (firstArg == null)
+          return;
+        var argRR = ctx.Resolve(invocationExpression.Arguments.ElementAt(1));
+        if (!argRR.Type.IsKnownType(KnownTypeCode.Int32))
+          return;
 
-				AddIssue(new CodeIssue(
-					invocationExpression,
-					ctx.TranslateString("Use array create expression"), 
-					ctx.TranslateString("Replace with 'new'"), 
-					script => {
-						var ac = new ArrayCreateExpression {
-							Type = firstArg.Type.Clone()
-						};
-						foreach (var arg in invocationExpression.Arguments.Skip(1))
-							ac.Arguments.Add(arg.Clone()) ;
-						script.Replace(invocationExpression, ac);
-					}
-				));
-			}
-		}
-	}
+        AddIssue(new CodeIssue(
+          invocationExpression,
+          ctx.TranslateString("Use array create expression"), 
+          ctx.TranslateString("Replace with 'new'"), 
+          script => {
+            var ac = new ArrayCreateExpression {
+              Type = firstArg.Type.Clone()
+            };
+            foreach (var arg in invocationExpression.Arguments.Skip(1))
+              ac.Arguments.Add(arg.Clone()) ;
+            script.Replace(invocationExpression, ac);
+          }
+        ));
+      }
+    }
+  }
 }
 

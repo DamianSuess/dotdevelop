@@ -30,67 +30,67 @@ using Xwt;
 
 namespace Mono.MHex.Rendering
 {
-	class GutterMargin : Margin
-	{
-		double width;
-		public override double Width {
-			get {
-				return width;
-			}
-		}
-		
-		public override double CalculateWidth (int bytesInRow)
-		{
-			return width;
-		}
-		
-		public GutterMargin (HexEditor hexEditor) : base (hexEditor)
-		{
-		}
-		
-		internal protected override void OptionsChanged ()
-		{
-			var layout = new TextLayout (Editor);
-			layout.Font = Editor.Options.Font;
-			layout.Text = string.Format ("0{0:X}", Data.Length) + "_";
-//			int height;
-			width = layout.GetSize ().Width;
-			layout.Dispose ();
-		}
+  class GutterMargin : Margin
+  {
+    double width;
+    public override double Width {
+      get {
+        return width;
+      }
+    }
+    
+    public override double CalculateWidth (int bytesInRow)
+    {
+      return width;
+    }
+    
+    public GutterMargin (HexEditor hexEditor) : base (hexEditor)
+    {
+    }
+    
+    internal protected override void OptionsChanged ()
+    {
+      var layout = new TextLayout (Editor);
+      layout.Font = Editor.Options.Font;
+      layout.Text = string.Format ("0{0:X}", Data.Length) + "_";
+//      int height;
+      width = layout.GetSize ().Width;
+      layout.Dispose ();
+    }
 
-		protected override LayoutWrapper RenderLine (long line)
-		{
-			var layout = new TextLayout (Editor);
-			layout.Font = Editor.Options.Font;
-			layout.Text = string.Format ("{0:X}", line * Editor.BytesInRow);
-			return new LayoutWrapper (layout);
-		}
-		
-		internal protected override void Draw (Context ctx, Rectangle area, long line, double x, double y)
-		{
-			ctx.Rectangle (x, y, Width, Editor.LineHeight);
-			ctx.SetColor (Style.HexOffsetBg);
-			ctx.Fill ();
+    protected override LayoutWrapper RenderLine (long line)
+    {
+      var layout = new TextLayout (Editor);
+      layout.Font = Editor.Options.Font;
+      layout.Text = string.Format ("{0:X}", line * Editor.BytesInRow);
+      return new LayoutWrapper (layout);
+    }
+    
+    internal protected override void Draw (Context ctx, Rectangle area, long line, double x, double y)
+    {
+      ctx.Rectangle (x, y, Width, Editor.LineHeight);
+      ctx.SetColor (Style.HexOffsetBg);
+      ctx.Fill ();
 
-			if (line >= 0 && line * Editor.BytesInRow < Data.Length) {
-				LayoutWrapper layout = GetLayout (line);
-				var sz = layout.Layout.GetSize ();
-				ctx.SetColor (line != Caret.Line ? Style.HexOffset : Style.HexOffsetHighlighted);
-				ctx.DrawTextLayout (layout.Layout, x + Width - sz.Width - 4, y);
-				if (layout.IsUncached)
-					layout.Dispose ();
-			}
-		}
-		
-		internal protected override void MousePressed (MarginMouseEventArgs args)
-		{
-			base.MousePressed (args);
-			
-			if (args.Button != PointerButton.Left)
-				return;
-			Caret.Offset = args.Line * BytesInRow;
-		}
+      if (line >= 0 && line * Editor.BytesInRow < Data.Length) {
+        LayoutWrapper layout = GetLayout (line);
+        var sz = layout.Layout.GetSize ();
+        ctx.SetColor (line != Caret.Line ? Style.HexOffset : Style.HexOffsetHighlighted);
+        ctx.DrawTextLayout (layout.Layout, x + Width - sz.Width - 4, y);
+        if (layout.IsUncached)
+          layout.Dispose ();
+      }
+    }
+    
+    internal protected override void MousePressed (MarginMouseEventArgs args)
+    {
+      base.MousePressed (args);
+      
+      if (args.Button != PointerButton.Left)
+        return;
+      Caret.Offset = args.Line * BytesInRow;
+    }
 
-		
-	}
+    
+  }
 }

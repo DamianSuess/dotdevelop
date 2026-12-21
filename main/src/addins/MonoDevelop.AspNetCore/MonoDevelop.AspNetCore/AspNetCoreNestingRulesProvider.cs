@@ -31,20 +31,20 @@ using MonoDevelop.Ide.Projects.FileNesting;
 
 namespace MonoDevelop.AspNetCore
 {
-	[Extension]
-	sealed class AspNetCoreNestingRulesProvider : NestingRulesProvider
-	{
-		public AspNetCoreNestingRulesProvider ()
-		{
-			SourceFile = AddinManager.CurrentAddin.GetFilePath (Path.Combine ("Resources", "AspNetCore.filenesting.json"));
-		}
+  [Extension]
+  sealed class AspNetCoreNestingRulesProvider : NestingRulesProvider
+  {
+    public AspNetCoreNestingRulesProvider ()
+    {
+      SourceFile = AddinManager.CurrentAddin.GetFilePath (Path.Combine ("Resources", "AspNetCore.filenesting.json"));
+    }
 
-		public override bool AppliesToProject (Project project)
-		{
-			var dotnetProj = project as DotNetProject;
-			return dotnetProj != null &&
-				(dotnetProj.ProjectProperties.HasProperty ("UsingMicrosoftNETSdkWeb") ||
-				 dotnetProj.ProjectProperties.HasProperty ("RazorTargetName"));
-		}
-	}
+    public override bool AppliesToProject (Project project)
+    {
+      var dotnetProj = project as DotNetProject;
+      return dotnetProj != null &&
+        (dotnetProj.ProjectProperties.HasProperty ("UsingMicrosoftNETSdkWeb") ||
+         dotnetProj.ProjectProperties.HasProperty ("RazorTargetName"));
+    }
+  }
 }

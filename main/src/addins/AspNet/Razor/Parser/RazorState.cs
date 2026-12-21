@@ -2,7 +2,7 @@
 // RazorState.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -28,20 +28,20 @@ using MonoDevelop.Xml.Parser;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public class RazorState : XmlParserState
-	{
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			return null;
-		}
+  public class RazorState : XmlParserState
+  {
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      return null;
+    }
 
-		public virtual XmlParserState EnsureSetAndAdopted<T> (ref T state) where T : XmlParserState, new ()
-		{
-			if (state == null) {
-				state = new T ();
-				Adopt (state);
-			}
-			return state;
-		}
-	}
+    public virtual XmlParserState EnsureSetAndAdopted<T> (ref T state) where T : XmlParserState, new ()
+    {
+      if (state == null) {
+        state = new T ();
+        Adopt (state);
+      }
+      return state;
+    }
+  }
 }

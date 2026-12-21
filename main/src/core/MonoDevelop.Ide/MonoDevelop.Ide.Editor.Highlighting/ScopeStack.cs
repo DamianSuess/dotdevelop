@@ -32,80 +32,80 @@ using System.Collections;
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
 
-	public sealed class ScopeStack : IEnumerable<string>
-	{
-		public static readonly ScopeStack Empty = new ScopeStack (null, ImmutableStack<string>.Empty, 0, null);
+  public sealed class ScopeStack : IEnumerable<string>
+  {
+    public static readonly ScopeStack Empty = new ScopeStack (null, ImmutableStack<string>.Empty, 0, null);
 
-		public string FirstElement {
-			get;
-			private set;
-		}
+    public string FirstElement {
+      get;
+      private set;
+    }
 
-		public bool IsEmpty {
-			get {
-				return stack.IsEmpty;
-			}
-		}
+    public bool IsEmpty {
+      get {
+        return stack.IsEmpty;
+      }
+    }
 
-		public int Count {
-			get;
-			private set;
-		}
+    public int Count {
+      get;
+      private set;
+    }
 
-		ImmutableStack<string> stack;
-		ScopeStack parent;
+    ImmutableStack<string> stack;
+    ScopeStack parent;
 
-		public ScopeStack (string first)
-		{
-			FirstElement = first;
-			stack = ImmutableStack<string>.Empty.Push (first);
-			parent = ScopeStack.Empty;
-			Count = 1;
-		}
+    public ScopeStack (string first)
+    {
+      FirstElement = first;
+      stack = ImmutableStack<string>.Empty.Push (first);
+      parent = ScopeStack.Empty;
+      Count = 1;
+    }
 
-		// The reasoning for having a constructor which takes a parent is that we want to make allocations
-		// only onthe less common operation - Push. Having the allocation of the parent ScopeStack happening
-		// on Pop, rather than retaining the one on Push, would yield an allocation hot loop, given that:
-		// We already allocate it once on push.
-		// We pass the same scope stack multiple times.
-		ScopeStack (string first, ImmutableStack<string> immutableStack, int count, ScopeStack parent)
-		{
-			this.FirstElement = first;
-			this.stack = immutableStack;
-			this.Count = count;
-			this.parent = parent;
-		}
+    // The reasoning for having a constructor which takes a parent is that we want to make allocations
+    // only onthe less common operation - Push. Having the allocation of the parent ScopeStack happening
+    // on Pop, rather than retaining the one on Push, would yield an allocation hot loop, given that:
+    // We already allocate it once on push.
+    // We pass the same scope stack multiple times.
+    ScopeStack (string first, ImmutableStack<string> immutableStack, int count, ScopeStack parent)
+    {
+      this.FirstElement = first;
+      this.stack = immutableStack;
+      this.Count = count;
+      this.parent = parent;
+    }
 
-		public ScopeStack Push (string item)
-		{
-			return new ScopeStack (FirstElement, stack.Push (item), Count + 1, this);
-		}
+    public ScopeStack Push (string item)
+    {
+      return new ScopeStack (FirstElement, stack.Push (item), Count + 1, this);
+    }
 
-		public ScopeStack Pop ()
-		{
-			if (parent == null)
-				throw new InvalidOperationException ("ScopeStack is empty");
-			return parent;
-		}
+    public ScopeStack Pop ()
+    {
+      if (parent == null)
+        throw new InvalidOperationException ("ScopeStack is empty");
+      return parent;
+    }
 
-		public string Peek ()
-		{
-			return stack.Peek ();
-		}
+    public string Peek ()
+    {
+      return stack.Peek ();
+    }
 
-		public ImmutableStack<string>.Enumerator GetEnumerator ()
-		{
-			return stack.GetEnumerator ();
-		}
+    public ImmutableStack<string>.Enumerator GetEnumerator ()
+    {
+      return stack.GetEnumerator ();
+    }
 
-		IEnumerator<string> IEnumerable<string>.GetEnumerator ()
-		{			
-			return ((IEnumerable<string>)stack).GetEnumerator ();
-		}
+    IEnumerator<string> IEnumerable<string>.GetEnumerator ()
+    {      
+      return ((IEnumerable<string>)stack).GetEnumerator ();
+    }
 
-		IEnumerator IEnumerable.GetEnumerator ()
-		{
-			return ((IEnumerable<string>)stack).GetEnumerator ();
-		}
-	}
+    IEnumerator IEnumerable.GetEnumerator ()
+    {
+      return ((IEnumerable<string>)stack).GetEnumerator ();
+    }
+  }
 }

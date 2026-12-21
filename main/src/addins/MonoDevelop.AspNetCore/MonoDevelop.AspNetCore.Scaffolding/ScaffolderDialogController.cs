@@ -32,59 +32,59 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class ScaffolderDialogController : WizardDialogControllerBase
-	{
-		// We have 2 pages, the first contains a list of templates
-		// and the 2nd is an entry form based on the selection
-		// in the first page.
-		readonly ScaffolderArgs args;
+  class ScaffolderDialogController : WizardDialogControllerBase
+  {
+    // We have 2 pages, the first contains a list of templates
+    // and the 2nd is an entry form based on the selection
+    // in the first page.
+    readonly ScaffolderArgs args;
 
-		readonly IWizardDialogPage firstPage;
-		readonly Dictionary<ScaffolderArgs, ScaffolderTemplateConfigurePage> cachedPages
-			= new Dictionary<ScaffolderArgs, ScaffolderTemplateConfigurePage> ();
+    readonly IWizardDialogPage firstPage;
+    readonly Dictionary<ScaffolderArgs, ScaffolderTemplateConfigurePage> cachedPages
+      = new Dictionary<ScaffolderArgs, ScaffolderTemplateConfigurePage> ();
 
-		public override bool CanGoBack {
-			get {
-				return CurrentPage is ScaffolderTemplateConfigurePage;
-			}
-		}
+    public override bool CanGoBack {
+      get {
+        return CurrentPage is ScaffolderTemplateConfigurePage;
+      }
+    }
 
-		public override bool CurrentPageIsLast {
-			get { return CanGoBack; }
-		}
+    public override bool CurrentPageIsLast {
+      get { return CanGoBack; }
+    }
 
-		public ScaffolderDialogController (string title, IWizardDialogPage firstPage, ScaffolderArgs args)
-			: base (title, null, null, firstPage)
-		{
-			this.firstPage = firstPage;
-			this.args = args;
-		}
+    public ScaffolderDialogController (string title, IWizardDialogPage firstPage, ScaffolderArgs args)
+      : base (title, null, null, firstPage)
+    {
+      this.firstPage = firstPage;
+      this.args = args;
+    }
 
-		ScaffolderTemplateConfigurePage GetConfigurePage (ScaffolderArgs args, CancellationToken token)
-		{
-			// we want to return the same instance for the same args
-			if (cachedPages.ContainsKey (args)) {
-				return cachedPages [args];
-			} else {
-				var page = new ScaffolderTemplateConfigurePage (args, token);
-				cachedPages.Add (args, page);
-				return page;
-			}
-		}
+    ScaffolderTemplateConfigurePage GetConfigurePage (ScaffolderArgs args, CancellationToken token)
+    {
+      // we want to return the same instance for the same args
+      if (cachedPages.ContainsKey (args)) {
+        return cachedPages [args];
+      } else {
+        var page = new ScaffolderTemplateConfigurePage (args, token);
+        cachedPages.Add (args, page);
+        return page;
+      }
+    }
 
-		protected override Task<IWizardDialogPage> OnGoNext (CancellationToken token)
-		{
-			switch (CurrentPage) {
-			case ScaffolderTemplateSelectPage _:
-				IWizardDialogPage configPage = GetConfigurePage (args, token);
-				return Task.FromResult (configPage);
-			}
-			return Task.FromException<IWizardDialogPage> (new InvalidOperationException ());
-		}
+    protected override Task<IWizardDialogPage> OnGoNext (CancellationToken token)
+    {
+      switch (CurrentPage) {
+      case ScaffolderTemplateSelectPage _:
+        IWizardDialogPage configPage = GetConfigurePage (args, token);
+        return Task.FromResult (configPage);
+      }
+      return Task.FromException<IWizardDialogPage> (new InvalidOperationException ());
+    }
 
-		protected override Task<IWizardDialogPage> OnGoBack (CancellationToken token)
-		{
-			return Task.FromResult (firstPage);
-		}
-	}
+    protected override Task<IWizardDialogPage> OnGoBack (CancellationToken token)
+    {
+      return Task.FromResult (firstPage);
+    }
+  }
 }

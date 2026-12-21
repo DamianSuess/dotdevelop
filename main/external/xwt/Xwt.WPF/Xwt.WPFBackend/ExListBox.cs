@@ -34,53 +34,53 @@ using SWC = System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	public class ExListBox
-		: SWC.ListBox, IWpfWidget
-	{
-		public WidgetBackend Backend {
-			get;
-			set;
-		}
+  public class ExListBox
+    : SWC.ListBox, IWpfWidget
+  {
+    public WidgetBackend Backend {
+      get;
+      set;
+    }
 
-		protected override bool IsItemItsOwnContainerOverride(object item)
-		{
-			return item is ExListBoxItem;
-		}
+    protected override bool IsItemItsOwnContainerOverride(object item)
+    {
+      return item is ExListBoxItem;
+    }
 
-		protected override DependencyObject GetContainerForItemOverride()
-		{
-			return new ExListBoxItem();
-		}
+    protected override DependencyObject GetContainerForItemOverride()
+    {
+      return new ExListBoxItem();
+    }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			var s = base.MeasureOverride (constraint);
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      var s = base.MeasureOverride (constraint);
 
-			if (ScrollViewer.GetHorizontalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
-				s.Width = 0;
-			if (ScrollViewer.GetVerticalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
-				s.Height = SystemParameters.CaptionHeight;
+      if (ScrollViewer.GetHorizontalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
+        s.Width = 0;
+      if (ScrollViewer.GetVerticalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
+        s.Height = SystemParameters.CaptionHeight;
 
-			return Backend.MeasureOverride (constraint, s);
-		}
+      return Backend.MeasureOverride (constraint, s);
+    }
 
-		private ListBoxItem focusedItem = null;
-		public ListBoxItem FocusedItem {
-			get {
-				return focusedItem;
-			}
-			set {
-				FocusItem (value);
-			}
-		}
+    private ListBoxItem focusedItem = null;
+    public ListBoxItem FocusedItem {
+      get {
+        return focusedItem;
+      }
+      set {
+        FocusItem (value);
+      }
+    }
 
-		internal void FocusItem(ListBoxItem item)
-		{
-			if (item != null) {
-				focusedItem = item;
-				if (!item.IsFocused)
-					item.Focus ();
-			}
-		}
-	}
+    internal void FocusItem(ListBoxItem item)
+    {
+      if (item != null) {
+        focusedItem = item;
+        if (!item.IsFocused)
+          item.Focus ();
+      }
+    }
+  }
 }

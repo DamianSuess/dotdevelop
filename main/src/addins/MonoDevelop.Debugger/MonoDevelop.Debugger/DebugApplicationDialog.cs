@@ -31,80 +31,80 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Debugger
 {
-	internal partial class DebugApplicationDialog : Gtk.Dialog
-	{
-		public DebugApplicationDialog ()
-		{
-			this.Build ();
+  internal partial class DebugApplicationDialog : Gtk.Dialog
+  {
+    public DebugApplicationDialog ()
+    {
+      this.Build ();
 
-			EnvironmentVariables = lastEnvironmentVariables;
-			WorkingDirectory = lastWorkingDirectory;
-			SelectedFile = lastSelectedFile;
-			Arguments = lastArguments;
+      EnvironmentVariables = lastEnvironmentVariables;
+      WorkingDirectory = lastWorkingDirectory;
+      SelectedFile = lastSelectedFile;
+      Arguments = lastArguments;
 
-			SetupAccessibility ();
-		}
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			fileEntry.EntryAccessible.SetCommonAttributes ("DebugApplicationDialog.FileEntry", "",
-			                                               GettextCatalog.GetString ("Select the file to debug"));
-			fileEntry.EntryAccessible.SetTitleUIElement (label7.Accessible);
-			label7.Accessible.SetTitleFor (fileEntry.EntryAccessible);
+    void SetupAccessibility ()
+    {
+      fileEntry.EntryAccessible.SetCommonAttributes ("DebugApplicationDialog.FileEntry", "",
+                                                     GettextCatalog.GetString ("Select the file to debug"));
+      fileEntry.EntryAccessible.SetTitleUIElement (label7.Accessible);
+      label7.Accessible.SetTitleFor (fileEntry.EntryAccessible);
 
-			folderEntry.EntryAccessible.SetCommonAttributes ("DebugApplicationDialog.FolderEntry", "",
-			                                                 GettextCatalog.GetString ("Select the working directory for execution"));
-			folderEntry.EntryAccessible.SetTitleUIElement (label9.Accessible);
-			label9.Accessible.SetTitleFor (folderEntry.EntryAccessible);
+      folderEntry.EntryAccessible.SetCommonAttributes ("DebugApplicationDialog.FolderEntry", "",
+                                                       GettextCatalog.GetString ("Select the working directory for execution"));
+      folderEntry.EntryAccessible.SetTitleUIElement (label9.Accessible);
+      label9.Accessible.SetTitleFor (folderEntry.EntryAccessible);
 
-			argsEntry.SetCommonAccessibilityAttributes ("DebugApplicationDialog.ArgumentsEntry", label8,
-			                                            GettextCatalog.GetString ("Enter arguments to be passed to the executable"));
+      argsEntry.SetCommonAccessibilityAttributes ("DebugApplicationDialog.ArgumentsEntry", label8,
+                                                  GettextCatalog.GetString ("Enter arguments to be passed to the executable"));
 
-			envVarList.SetCommonAccessibilityAttributes ("DebugApplicationDialog.EnvironmentList", label6,
-			                                             GettextCatalog.GetString ("Enter any environment variables that need to be set before execution"));
+      envVarList.SetCommonAccessibilityAttributes ("DebugApplicationDialog.EnvironmentList", label6,
+                                                   GettextCatalog.GetString ("Enter any environment variables that need to be set before execution"));
 
-			buttonCancel.Accessible.SetLabel (GettextCatalog.GetString ("Cancel"));
-			buttonOk.Accessible.SetLabel (GettextCatalog.GetString ("Ok"));
-		}
+      buttonCancel.Accessible.SetLabel (GettextCatalog.GetString ("Cancel"));
+      buttonOk.Accessible.SetLabel (GettextCatalog.GetString ("Ok"));
+    }
 
-		protected override void OnDestroyed ()
-		{
-			lastEnvironmentVariables = EnvironmentVariables;
-			lastWorkingDirectory = WorkingDirectory;
-			lastSelectedFile = SelectedFile;
-			lastArguments = Arguments;
+    protected override void OnDestroyed ()
+    {
+      lastEnvironmentVariables = EnvironmentVariables;
+      lastWorkingDirectory = WorkingDirectory;
+      lastSelectedFile = SelectedFile;
+      lastArguments = Arguments;
 
-			base.Destroy ();
-		}
+      base.Destroy ();
+    }
 
-		static Dictionary<string, string> lastEnvironmentVariables;
-		static string lastWorkingDirectory;
-		static string lastSelectedFile;
-		static string lastArguments;
+    static Dictionary<string, string> lastEnvironmentVariables;
+    static string lastWorkingDirectory;
+    static string lastSelectedFile;
+    static string lastArguments;
 
-		public Dictionary<string,string> EnvironmentVariables {
-			get {
-				var envVars = new Dictionary<string, string> ();
-				this.envVarList.StoreValues (envVars);
-				return envVars;
-			}
-			set { this.envVarList.LoadValues (value); }
-		}
+    public Dictionary<string,string> EnvironmentVariables {
+      get {
+        var envVars = new Dictionary<string, string> ();
+        this.envVarList.StoreValues (envVars);
+        return envVars;
+      }
+      set { this.envVarList.LoadValues (value); }
+    }
 
-		public string WorkingDirectory {
-			get { return this.folderEntry.Path; }
-			set { this.folderEntry.Path = value; }
-		}
+    public string WorkingDirectory {
+      get { return this.folderEntry.Path; }
+      set { this.folderEntry.Path = value; }
+    }
 
-		public string SelectedFile {
-			get { return this.fileEntry.Path; }
-			set { this.fileEntry.Path = value; }
-		}
+    public string SelectedFile {
+      get { return this.fileEntry.Path; }
+      set { this.fileEntry.Path = value; }
+    }
 
-		public string Arguments {
-			get { return this.argsEntry.Text; }
-			set { this.argsEntry.Text = value ?? string.Empty; }
-		}
-	}
+    public string Arguments {
+      get { return this.argsEntry.Text; }
+      set { this.argsEntry.Text = value ?? string.Empty; }
+    }
+  }
 }
 

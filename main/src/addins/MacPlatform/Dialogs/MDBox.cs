@@ -31,113 +31,113 @@ using CoreGraphics;
 
 namespace MonoDevelop.MacIntegration
 {
-	class MDLabel : NSTextField
-	{
-		public MDLabel (string text): base (new CGRect (0f, 6f, 100f, 20f))
-		{
-			StringValue = text;
-			DrawsBackground = false;
-			Bordered = false;
-			Editable = false;
-			Selectable = false;
-		}
-	}
-	
-	interface IMDLayout : ILayout
-	{
-		NSView View { get; }
-	}
-	
-	class MDBox : LayoutBox, IMDLayout
-	{
-		bool ownsView;
-		
-		public MDBox (LayoutDirection direction, float spacing, float padding) : this (null, direction, spacing, padding)
-		{
-		}
-		
-		public MDBox (NSView unownedView, LayoutDirection direction, float spacing, float padding) : base (direction, spacing, padding)
-		{
-			View = unownedView ?? new NSView ();
-			ownsView = unownedView == null;
-		}
-		
-		public virtual void Layout ()
-		{
-			var request = BeginLayout ();
-			EndLayout (request, CGPoint.Empty, request.Size);
-		}
-		
-		public void Add (NSView view)
-		{
-			Add (new MDAlignment (view));
-		}
-		
-		public void Add (NSView view, bool autosize)
-		{
-			Add (new MDAlignment (view, autosize));
-		}
-		
-		public override void EndLayout (LayoutRequest request, CGPoint origin, CGSize allocation)
-		{
-			if (ownsView) {
-				View.Frame = new CGRect (origin, allocation);
-				base.EndLayout (request, CGPoint.Empty, allocation);
-			} else {
-				base.EndLayout (request, origin, allocation);
-			}
-		}
-		
-		protected override void OnChildAdded (ILayout child)
-		{
-			var l = child as IMDLayout;
-			//if child is viewless, its view may be the same view as this
-			if (l != null && l.View.Handle != View.Handle)
-				View.AddSubview (l.View);
-		}
-		
-		public NSView View { get; private set; }
-	}
-	
-	class MDAlignment : LayoutAlignment, IMDLayout
-	{
-		public MDAlignment (NSView view) : this (view, false)
-		{
-		}
-		
-		public MDAlignment (NSView view, bool autosize)
-		{
-			this.View = view;
-			if (autosize) {
-				if (!(view is NSControl))
-					throw new ArgumentException ("Only NSControls can be autosized", "view");
-				Autosize ();
-			} else {
-				var size = view.Frame.Size;
-				MinHeight = (float)size.Height;
-				MinWidth = (float)size.Width;
-			}
-		}
-		
-		public override LayoutRequest BeginLayout ()
-		{
-			Visible = !View.Hidden;
-			return base.BeginLayout ();
-		}
-		
-		public NSView View { get; private set; }
-		
-		public void Autosize ()
-		{
-			((NSControl)View).SizeToFit ();
-			var size = View.Frame.Size;
-			MinHeight = (float)size.Height;
-			MinWidth = (float)size.Width;
-		}
-		
-		protected override void OnLayoutEnded (CGRect frame)
-		{
-			View.Frame = frame;
-		}
-	}
+  class MDLabel : NSTextField
+  {
+    public MDLabel (string text): base (new CGRect (0f, 6f, 100f, 20f))
+    {
+      StringValue = text;
+      DrawsBackground = false;
+      Bordered = false;
+      Editable = false;
+      Selectable = false;
+    }
+  }
+  
+  interface IMDLayout : ILayout
+  {
+    NSView View { get; }
+  }
+  
+  class MDBox : LayoutBox, IMDLayout
+  {
+    bool ownsView;
+    
+    public MDBox (LayoutDirection direction, float spacing, float padding) : this (null, direction, spacing, padding)
+    {
+    }
+    
+    public MDBox (NSView unownedView, LayoutDirection direction, float spacing, float padding) : base (direction, spacing, padding)
+    {
+      View = unownedView ?? new NSView ();
+      ownsView = unownedView == null;
+    }
+    
+    public virtual void Layout ()
+    {
+      var request = BeginLayout ();
+      EndLayout (request, CGPoint.Empty, request.Size);
+    }
+    
+    public void Add (NSView view)
+    {
+      Add (new MDAlignment (view));
+    }
+    
+    public void Add (NSView view, bool autosize)
+    {
+      Add (new MDAlignment (view, autosize));
+    }
+    
+    public override void EndLayout (LayoutRequest request, CGPoint origin, CGSize allocation)
+    {
+      if (ownsView) {
+        View.Frame = new CGRect (origin, allocation);
+        base.EndLayout (request, CGPoint.Empty, allocation);
+      } else {
+        base.EndLayout (request, origin, allocation);
+      }
+    }
+    
+    protected override void OnChildAdded (ILayout child)
+    {
+      var l = child as IMDLayout;
+      //if child is viewless, its view may be the same view as this
+      if (l != null && l.View.Handle != View.Handle)
+        View.AddSubview (l.View);
+    }
+    
+    public NSView View { get; private set; }
+  }
+  
+  class MDAlignment : LayoutAlignment, IMDLayout
+  {
+    public MDAlignment (NSView view) : this (view, false)
+    {
+    }
+    
+    public MDAlignment (NSView view, bool autosize)
+    {
+      this.View = view;
+      if (autosize) {
+        if (!(view is NSControl))
+          throw new ArgumentException ("Only NSControls can be autosized", "view");
+        Autosize ();
+      } else {
+        var size = view.Frame.Size;
+        MinHeight = (float)size.Height;
+        MinWidth = (float)size.Width;
+      }
+    }
+    
+    public override LayoutRequest BeginLayout ()
+    {
+      Visible = !View.Hidden;
+      return base.BeginLayout ();
+    }
+    
+    public NSView View { get; private set; }
+    
+    public void Autosize ()
+    {
+      ((NSControl)View).SizeToFit ();
+      var size = View.Frame.Size;
+      MinHeight = (float)size.Height;
+      MinWidth = (float)size.Width;
+    }
+    
+    protected override void OnLayoutEnded (CGRect frame)
+    {
+      View.Frame = frame;
+    }
+  }
 }

@@ -34,48 +34,48 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Duplicate case label value issue",
-	                   Description = "A case label value is duplicate.",
-	                   Category = IssueCategories.CompilerErrors,
-	                   Severity = Severity.Error)]
-	public class CS0152DuplicateCaseLabelValueIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Duplicate case label value issue",
+                     Description = "A case label value is duplicate.",
+                     Category = IssueCategories.CompilerErrors,
+                     Severity = Severity.Error)]
+  public class CS0152DuplicateCaseLabelValueIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<CS0152DuplicateCaseLabelValueIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<CS0152DuplicateCaseLabelValueIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitSwitchSection(SwitchSection switchSection)
-			{
-				base.VisitSwitchSection(switchSection);
+      public override void VisitSwitchSection(SwitchSection switchSection)
+      {
+        base.VisitSwitchSection(switchSection);
 
-				var parent = switchSection.Parent as SwitchStatement;
-				if (parent == null)
-					return;
+        var parent = switchSection.Parent as SwitchStatement;
+        if (parent == null)
+          return;
 
-				foreach (var curLabel in switchSection.CaseLabels) {
-					if (curLabel.Expression.IsNull)
-						continue;
-					var curValue = ctx.Resolve(curLabel.Expression).ConstantValue;
-					if (curValue == null)
-						continue;
-					foreach (var sect in parent.SwitchSections) {
-						if (sect.CaseLabels.Any(label => label != curLabel && Equals(curValue, ctx.Resolve(label.Expression).ConstantValue))) {
-							AddIssue(new CodeIssue(curLabel, string.Format(ctx.TranslateString("Duplicate case label value '{0}'"), curValue)));
-							break;
-						}
-					}
-				}
+        foreach (var curLabel in switchSection.CaseLabels) {
+          if (curLabel.Expression.IsNull)
+            continue;
+          var curValue = ctx.Resolve(curLabel.Expression).ConstantValue;
+          if (curValue == null)
+            continue;
+          foreach (var sect in parent.SwitchSections) {
+            if (sect.CaseLabels.Any(label => label != curLabel && Equals(curValue, ctx.Resolve(label.Expression).ConstantValue))) {
+              AddIssue(new CodeIssue(curLabel, string.Format(ctx.TranslateString("Duplicate case label value '{0}'"), curValue)));
+              break;
+            }
+          }
+        }
 
-			}
-		}
-	}
+      }
+    }
+  }
 }
 

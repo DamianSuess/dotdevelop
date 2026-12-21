@@ -35,18 +35,18 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class RoslynEventNodeBuilder : RoslynMemberNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof (IEventSymbol); }
-		}
+  class RoslynEventNodeBuilder : RoslynMemberNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof (IEventSymbol); }
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var data = dataObject as IEventSymbol;
-			nodeInfo.Label = Ambience.EscapeText (((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat));
-			nodeInfo.Icon = Context.GetIcon (data.GetStockIcon ());
-		}
-	}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var data = dataObject as IEventSymbol;
+      nodeInfo.Label = Ambience.EscapeText (((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat));
+      nodeInfo.Icon = Context.GetIcon (data.GetStockIcon ());
+    }
+  }
 }
                   

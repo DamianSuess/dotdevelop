@@ -28,13 +28,13 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Editor.Projection
 {
-	[Obsolete]
-	interface IProjectionExtension
-	{
-		IReadOnlyList<Projection> Projections {
-			get;
-			set;
-		}
-	}
+  [Obsolete]
+  interface IProjectionExtension
+  {
+    IReadOnlyList<Projection> Projections {
+      get;
+      set;
+    }
+  }
 }
 

@@ -24,26 +24,26 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace Microsoft.VisualStudio.Text.Editor
 {
-	sealed class ProjectionTextDataModel : ITextDataModel
-	{
-		public ProjectionTextDataModel (ITextBuffer diskBuffer, ITextBuffer projectedBuffer = null)
-		{
-			projectedBuffer = projectedBuffer ?? diskBuffer ?? throw new ArgumentNullException (nameof (diskBuffer));
-			DataBuffer = projectedBuffer;
-			DocumentBuffer = diskBuffer;
-			diskBuffer.ContentTypeChanged += OnDocumentBufferContentTypeChanged;
-		}
+  sealed class ProjectionTextDataModel : ITextDataModel
+  {
+    public ProjectionTextDataModel (ITextBuffer diskBuffer, ITextBuffer projectedBuffer = null)
+    {
+      projectedBuffer = projectedBuffer ?? diskBuffer ?? throw new ArgumentNullException (nameof (diskBuffer));
+      DataBuffer = projectedBuffer;
+      DocumentBuffer = diskBuffer;
+      diskBuffer.ContentTypeChanged += OnDocumentBufferContentTypeChanged;
+    }
 
-		public event EventHandler<TextDataModelContentTypeChangedEventArgs> ContentTypeChanged;
+    public event EventHandler<TextDataModelContentTypeChangedEventArgs> ContentTypeChanged;
 
-		public ITextBuffer DocumentBuffer { get; }
-		public ITextBuffer DataBuffer { get; }
+    public ITextBuffer DocumentBuffer { get; }
+    public ITextBuffer DataBuffer { get; }
 
-		public IContentType ContentType => DocumentBuffer.ContentType;
+    public IContentType ContentType => DocumentBuffer.ContentType;
 
-		private void OnDocumentBufferContentTypeChanged (object sender, ContentTypeChangedEventArgs e)
-		{
-			ContentTypeChanged?.Invoke (this, new TextDataModelContentTypeChangedEventArgs (e.BeforeContentType, e.AfterContentType));
-		}
-	}
+    private void OnDocumentBufferContentTypeChanged (object sender, ContentTypeChangedEventArgs e)
+    {
+      ContentTypeChanged?.Invoke (this, new TextDataModelContentTypeChangedEventArgs (e.BeforeContentType, e.AfterContentType));
+    }
+  }
 }

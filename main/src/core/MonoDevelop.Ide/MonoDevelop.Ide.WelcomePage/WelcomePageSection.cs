@@ -32,176 +32,176 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomePageSection: EventBox
-	{
-		string title;
+  public class WelcomePageSection: EventBox
+  {
+    string title;
 
-		static string headerFormat;
+    static string headerFormat;
 
-		Label label;
-		Alignment root = new Alignment (0, 0, 1f, 1f);
-		protected Gtk.Alignment ContentAlignment { get; private set; }
-		protected Gtk.Alignment TitleAlignment { get; private set; }
+    Label label;
+    Alignment root = new Alignment (0, 0, 1f, 1f);
+    protected Gtk.Alignment ContentAlignment { get; private set; }
+    protected Gtk.Alignment TitleAlignment { get; private set; }
 
-		static WelcomePageSection ()
-		{
-			UpdateStyle ();
-			Gui.Styles.Changed += (sender, e) => UpdateStyle();
-		}
+    static WelcomePageSection ()
+    {
+      UpdateStyle ();
+      Gui.Styles.Changed += (sender, e) => UpdateStyle();
+    }
 
-		static void UpdateStyle ()
-		{
-			var face = Platform.IsMac ? Styles.WelcomeScreen.Pad.TitleFontFamilyMac : Styles.WelcomeScreen.Pad.TitleFontFamilyWindows;
-			headerFormat = Styles.GetFormatString (face, Styles.WelcomeScreen.Pad.LargeTitleFontSize, Styles.WelcomeScreen.Pad.LargeTitleFontColor);
-		}
+    static void UpdateStyle ()
+    {
+      var face = Platform.IsMac ? Styles.WelcomeScreen.Pad.TitleFontFamilyMac : Styles.WelcomeScreen.Pad.TitleFontFamilyWindows;
+      headerFormat = Styles.GetFormatString (face, Styles.WelcomeScreen.Pad.LargeTitleFontSize, Styles.WelcomeScreen.Pad.LargeTitleFontColor);
+    }
 
-		public WelcomePageSection (string title = null)
-		{
-			if (!string.IsNullOrEmpty (title)) {
-				Accessible.SetTitle (title);
-			}
+    public WelcomePageSection (string title = null)
+    {
+      if (!string.IsNullOrEmpty (title)) {
+        Accessible.SetTitle (title);
+      }
 
-			this.title = title;
-			VisibleWindow = false;
-			root.Accessible.SetShouldIgnore (true);
-			Add (root);
+      this.title = title;
+      VisibleWindow = false;
+      root.Accessible.SetShouldIgnore (true);
+      Add (root);
 
-			root.Show ();
+      root.Show ();
 
-			uint p = Styles.WelcomeScreen.Pad.ShadowSize * 2;
-			root.SetPadding (p, p, p, p);
+      uint p = Styles.WelcomeScreen.Pad.ShadowSize * 2;
+      root.SetPadding (p, p, p, p);
 
-			TitleAlignment = new Alignment (0f, 0f, 1f, 1f);
-			TitleAlignment.Accessible.SetShouldIgnore (true);
-			p = Styles.WelcomeScreen.Pad.Padding;
-			TitleAlignment.SetPadding (p, Styles.WelcomeScreen.Pad.LargeTitleMarginBottom, p, p);
+      TitleAlignment = new Alignment (0f, 0f, 1f, 1f);
+      TitleAlignment.Accessible.SetShouldIgnore (true);
+      p = Styles.WelcomeScreen.Pad.Padding;
+      TitleAlignment.SetPadding (p, Styles.WelcomeScreen.Pad.LargeTitleMarginBottom, p, p);
 
-			ContentAlignment = new Alignment (0f, 0f, 1f, 1f);
-			ContentAlignment.SetPadding (0, p, p, p);
-			ContentAlignment.Accessible.SetShouldIgnore (true);
+      ContentAlignment = new Alignment (0f, 0f, 1f, 1f);
+      ContentAlignment.SetPadding (0, p, p, p);
+      ContentAlignment.Accessible.SetShouldIgnore (true);
 
-			Gui.Styles.Changed += UpdateStyle;
-		}
+      Gui.Styles.Changed += UpdateStyle;
+    }
 
-		void UpdateStyle (object sender, EventArgs args)
-		{
-			if (label != null)
-				label.Markup = string.Format (headerFormat, title);
-			QueueDraw ();
-		}
+    void UpdateStyle (object sender, EventArgs args)
+    {
+      if (label != null)
+        label.Markup = string.Format (headerFormat, title);
+      QueueDraw ();
+    }
 
-		public void SetContent (Gtk.Widget w)
-		{
-			ContentAlignment.Add (w);
+    public void SetContent (Gtk.Widget w)
+    {
+      ContentAlignment.Add (w);
 
-			if (string.IsNullOrEmpty (title)) {
-				ContentAlignment.TopPadding = Styles.WelcomeScreen.Pad.Padding;
-				root.Add (ContentAlignment);
-				return;
-			}
+      if (string.IsNullOrEmpty (title)) {
+        ContentAlignment.TopPadding = Styles.WelcomeScreen.Pad.Padding;
+        root.Add (ContentAlignment);
+        return;
+      }
 
-			var box = new VBox ();
-			box.Accessible.SetShouldIgnore (true);
+      var box = new VBox ();
+      box.Accessible.SetShouldIgnore (true);
 
-			label = new Label () { Markup = string.Format (headerFormat, title), Xalign = (uint) 0 };
-			TitleAlignment.Add (label);
-			box.PackStart (TitleAlignment, false, false, 0);
-			box.PackStart (ContentAlignment, false, false, 0);
-			root.Add (box);
-		}
+      label = new Label () { Markup = string.Format (headerFormat, title), Xalign = (uint) 0 };
+      TitleAlignment.Add (label);
+      box.PackStart (TitleAlignment, false, false, 0);
+      box.PackStart (ContentAlignment, false, false, 0);
+      root.Add (box);
+    }
 
-		protected override bool OnDrawn (Cairo.Context ctx)
-		{
-			// GTK3 supplies a widget-local context; paint the card behind its children.
-			int size = Styles.WelcomeScreen.Pad.ShadowSize;
-			var rect = new Cairo.Rectangle (size + 0.5, size + 0.5, AllocatedWidth - 2 * size - 1, AllocatedHeight - 2 * size - 1);
-			var shadow = CairoExtensions.ParseColor (Styles.WelcomeScreen.Pad.ShadowColor);
-			ctx.Save ();
-			ctx.LineWidth = 1;
-			const int inset = 2;
-			for (int n = 0; n < size; n++) {
-				var offset = inset - n - 1;
-				var sr = new Cairo.Rectangle (rect.X + offset, rect.Y + Styles.WelcomeScreen.Pad.ShadowVerticalOffset + offset, rect.Width - 2 * offset, rect.Height - 2 * offset);
-				ctx.RoundedRectangle (sr.X, sr.Y, sr.Width, sr.Height, 4);
-				shadow.A = Styles.WelcomeScreen.Pad.ShadowOpacity * (size - n) / size;
-				ctx.SetSourceColor (shadow);
-				ctx.Stroke ();
-			}
-			ctx.RoundedRectangle (rect.X, rect.Y, rect.Width, rect.Height, 4);
-			ctx.SetSourceColor (CairoExtensions.ParseColor (Styles.WelcomeScreen.Pad.BackgroundColor));
-			ctx.FillPreserve ();
-			ctx.SetSourceColor (CairoExtensions.ParseColor (Styles.WelcomeScreen.Pad.BorderColor));
-			ctx.Stroke ();
-			ctx.Restore ();
-			return base.OnDrawn (ctx);
-		}
+    protected override bool OnDrawn (Cairo.Context ctx)
+    {
+      // GTK3 supplies a widget-local context; paint the card behind its children.
+      int size = Styles.WelcomeScreen.Pad.ShadowSize;
+      var rect = new Cairo.Rectangle (size + 0.5, size + 0.5, AllocatedWidth - 2 * size - 1, AllocatedHeight - 2 * size - 1);
+      var shadow = CairoExtensions.ParseColor (Styles.WelcomeScreen.Pad.ShadowColor);
+      ctx.Save ();
+      ctx.LineWidth = 1;
+      const int inset = 2;
+      for (int n = 0; n < size; n++) {
+        var offset = inset - n - 1;
+        var sr = new Cairo.Rectangle (rect.X + offset, rect.Y + Styles.WelcomeScreen.Pad.ShadowVerticalOffset + offset, rect.Width - 2 * offset, rect.Height - 2 * offset);
+        ctx.RoundedRectangle (sr.X, sr.Y, sr.Width, sr.Height, 4);
+        shadow.A = Styles.WelcomeScreen.Pad.ShadowOpacity * (size - n) / size;
+        ctx.SetSourceColor (shadow);
+        ctx.Stroke ();
+      }
+      ctx.RoundedRectangle (rect.X, rect.Y, rect.Width, rect.Height, 4);
+      ctx.SetSourceColor (CairoExtensions.ParseColor (Styles.WelcomeScreen.Pad.BackgroundColor));
+      ctx.FillPreserve ();
+      ctx.SetSourceColor (CairoExtensions.ParseColor (Styles.WelcomeScreen.Pad.BorderColor));
+      ctx.Stroke ();
+      ctx.Restore ();
+      return base.OnDrawn (ctx);
+    }
 
-		public static string FormatText (string fontFace, int fontSize, Pango.Weight weight, string color, string text)
-		{
-			var format = Styles.GetFormatString (fontFace, fontSize, color, weight);
-			return string.Format (format, GLib.Markup.EscapeText (text));
-		}
+    public static string FormatText (string fontFace, int fontSize, Pango.Weight weight, string color, string text)
+    {
+      var format = Styles.GetFormatString (fontFace, fontSize, color, weight);
+      return string.Format (format, GLib.Markup.EscapeText (text));
+    }
 
-		public static void DispatchLink (string uri)
-		{
-			try {
-				if (uri.StartsWith ("project://")) {
-					string file = uri.Substring ("project://".Length);
-					Gdk.ModifierType mtype = GtkWorkarounds.GetCurrentKeyModifiers ();
-					bool inWorkspace = (mtype & Gdk.ModifierType.ControlMask) != 0;
-					if (Platform.IsMac && !inWorkspace)
-						inWorkspace = (mtype & Gdk.ModifierType.MetaMask) != 0;
+    public static void DispatchLink (string uri)
+    {
+      try {
+        if (uri.StartsWith ("project://")) {
+          string file = uri.Substring ("project://".Length);
+          Gdk.ModifierType mtype = GtkWorkarounds.GetCurrentKeyModifiers ();
+          bool inWorkspace = (mtype & Gdk.ModifierType.ControlMask) != 0;
+          if (Platform.IsMac && !inWorkspace)
+            inWorkspace = (mtype & Gdk.ModifierType.MetaMask) != 0;
 
-					// Notify the RecentFiles that this item does not exist anymore.
-					// Possible other solution would be to check the recent projects list on focus in
-					// and update them accordingly.
-					if (!System.IO.File.Exists (file)) {
-						var res = MessageService.AskQuestion (
-							GettextCatalog.GetString ("{0} could not be opened", file),
-							GettextCatalog.GetString ("Do you want to remove the reference to it from the Recent list?"),
-							AlertButton.No, AlertButton.Yes);
-						if (res == AlertButton.Yes)
-							FileService.NotifyFileRemoved (file);
-						return;
-					}
+          // Notify the RecentFiles that this item does not exist anymore.
+          // Possible other solution would be to check the recent projects list on focus in
+          // and update them accordingly.
+          if (!System.IO.File.Exists (file)) {
+            var res = MessageService.AskQuestion (
+              GettextCatalog.GetString ("{0} could not be opened", file),
+              GettextCatalog.GetString ("Do you want to remove the reference to it from the Recent list?"),
+              AlertButton.No, AlertButton.Yes);
+            if (res == AlertButton.Yes)
+              FileService.NotifyFileRemoved (file);
+            return;
+          }
 
-					IdeApp.Workspace.OpenWorkspaceItem (file, !inWorkspace);
-				} else if (uri.StartsWith ("monodevelop://")) {
-					var cmdId = uri.Substring ("monodevelop://".Length);
-					IdeApp.CommandService.DispatchCommand (cmdId, MonoDevelop.Components.Commands.CommandSource.WelcomePage);
-				} else {
-					IdeServices.DesktopService.ShowUrl (uri);
-				}
-			} catch (Exception ex) {
-				LoggingService.LogInternalError (GettextCatalog.GetString ("Could not open the url '{0}'", uri), ex);
-			}
-		}
+          IdeApp.Workspace.OpenWorkspaceItem (file, !inWorkspace);
+        } else if (uri.StartsWith ("monodevelop://")) {
+          var cmdId = uri.Substring ("monodevelop://".Length);
+          IdeApp.CommandService.DispatchCommand (cmdId, MonoDevelop.Components.Commands.CommandSource.WelcomePage);
+        } else {
+          IdeServices.DesktopService.ShowUrl (uri);
+        }
+      } catch (Exception ex) {
+        LoggingService.LogInternalError (GettextCatalog.GetString ("Could not open the url '{0}'", uri), ex);
+      }
+    }
 
-		// Accessible widgets can say what other widget acts as their title
-		// so use this to set the Section title to be that title
-		//
-		// The content cannot automatically be set because it might be ignored
-		// by accessibility
-		//
-		// This must be called after setContent, otherwise label will be null
-		protected void SetTitledWidget (Widget widget)
-		{
-			if (label == null) {
-				return;
-			}
+    // Accessible widgets can say what other widget acts as their title
+    // so use this to set the Section title to be that title
+    //
+    // The content cannot automatically be set because it might be ignored
+    // by accessibility
+    //
+    // This must be called after setContent, otherwise label will be null
+    protected void SetTitledWidget (Widget widget)
+    {
+      if (label == null) {
+        return;
+      }
 
-			widget.Accessible.SetTitleUIElement (label.Accessible);
-			label.Accessible.AddElementToTitle (widget.Accessible);
-		}
+      widget.Accessible.SetTitleUIElement (label.Accessible);
+      label.Accessible.AddElementToTitle (widget.Accessible);
+    }
 
-		protected void RemoveAccessibiltyTitledWidget (Widget widget)
-		{
-			if (label == null) {
-				return;
-			}
+    protected void RemoveAccessibiltyTitledWidget (Widget widget)
+    {
+      if (label == null) {
+        return;
+      }
 
-			label.Accessible.RemoveElementFromTitle (widget.Accessible);
-		}
-	}
+      label.Accessible.RemoveElementFromTitle (widget.Accessible);
+    }
+  }
 }
 

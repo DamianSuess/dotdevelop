@@ -33,152 +33,152 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.CSharp.Project
 {
-	class CSharpProject: DotNetProject, ICSharpProject
-	{
-		[ItemProperty ("StartupObject", DefaultValue = "")]
-		string mainclass = string.Empty;
+  class CSharpProject: DotNetProject, ICSharpProject
+  {
+    [ItemProperty ("StartupObject", DefaultValue = "")]
+    string mainclass = string.Empty;
 
-		[ProjectPathItemProperty ("ApplicationIcon", DefaultValue = "")]
-		string win32Icon = String.Empty;
+    [ProjectPathItemProperty ("ApplicationIcon", DefaultValue = "")]
+    string win32Icon = String.Empty;
 
-		[ProjectPathItemProperty ("Win32Resource", DefaultValue = "")]
-		string win32Resource = String.Empty;
+    [ProjectPathItemProperty ("Win32Resource", DefaultValue = "")]
+    string win32Resource = String.Empty;
 
-		[ItemProperty ("CodePage", DefaultValue = 0)]
-		int codePage;
+    [ItemProperty ("CodePage", DefaultValue = 0)]
+    int codePage;
 
-		// Keep the platforms combo of CodeGenerationPanelWidget in sync with this list
-		public static IList<string> SupportedPlatforms = new string[] { "anycpu", "x86", "x64", "itanium" };
+    // Keep the platforms combo of CodeGenerationPanelWidget in sync with this list
+    public static IList<string> SupportedPlatforms = new string[] { "anycpu", "x86", "x64", "itanium" };
 
-		public CSharpProject ()
-		{
-			Initialize (this);
-		}
+    public CSharpProject ()
+    {
+      Initialize (this);
+    }
 
-		protected override void OnInitialize ()
-		{
-			base.OnInitialize ();
-			SupportsRoslyn = true;
-			RoslynLanguageName = Microsoft.CodeAnalysis.LanguageNames.CSharp;
+    protected override void OnInitialize ()
+    {
+      base.OnInitialize ();
+      SupportsRoslyn = true;
+      RoslynLanguageName = Microsoft.CodeAnalysis.LanguageNames.CSharp;
 
-			StockIcon = "md-csharp-project";
-		}
+      StockIcon = "md-csharp-project";
+    }
 
-		protected override void OnGetDefaultImports (List<string> imports)
-		{
-			base.OnGetDefaultImports (imports);
-			imports.Add ("$(MSBuildBinPath)\\Microsoft.CSharp.targets");
-		}
+    protected override void OnGetDefaultImports (List<string> imports)
+    {
+      base.OnGetDefaultImports (imports);
+      imports.Add ("$(MSBuildBinPath)\\Microsoft.CSharp.targets");
+    }
 
-		public string MainClass {
-			get {
-				return mainclass;
-			}
-			set {
-				mainclass = value ?? string.Empty;
-			}
-		}
+    public string MainClass {
+      get {
+        return mainclass;
+      }
+      set {
+        mainclass = value ?? string.Empty;
+      }
+    }
 
-		public int CodePage {
-			get {
-				return codePage;
-			}
-			set {
-				codePage = value;
-			}
-		}
+    public int CodePage {
+      get {
+        return codePage;
+      }
+      set {
+        codePage = value;
+      }
+    }
 
-		public string Win32Icon {
-			get {
-				return win32Icon;
-			}
-			set {
-				win32Icon = value ?? string.Empty;
-			}
-		}
+    public string Win32Icon {
+      get {
+        return win32Icon;
+      }
+      set {
+        win32Icon = value ?? string.Empty;
+      }
+    }
 
-		public string Win32Resource {
-			get {
-				return win32Resource;
-			}
-			set {
-				win32Resource = value ?? string.Empty;
-			}
-		}
+    public string Win32Resource {
+      get {
+        return win32Resource;
+      }
+      set {
+        win32Resource = value ?? string.Empty;
+      }
+    }
 
-		protected override void OnReadConfiguration (ProgressMonitor monitor, ProjectConfiguration config, IPropertySet pset)
-		{
-			base.OnReadConfiguration (monitor, config, pset);
+    protected override void OnReadConfiguration (ProgressMonitor monitor, ProjectConfiguration config, IPropertySet pset)
+    {
+      base.OnReadConfiguration (monitor, config, pset);
 
-			// Backwards compatibility. Move parameters to the project parameters object
+      // Backwards compatibility. Move parameters to the project parameters object
 
-			var prop = pset.GetProperty ("ApplicationIcon");
-			if (prop != null)
-				win32Icon = prop.GetPathValue ();
+      var prop = pset.GetProperty ("ApplicationIcon");
+      if (prop != null)
+        win32Icon = prop.GetPathValue ();
 
-			prop = pset.GetProperty ("Win32Resource");
-			if (prop != null)
-				win32Resource = prop.GetPathValue ();
+      prop = pset.GetProperty ("Win32Resource");
+      if (prop != null)
+        win32Resource = prop.GetPathValue ();
 
-			prop = pset.GetProperty ("StartupObject");
-			if (prop != null)
-				mainclass = prop.Value;
+      prop = pset.GetProperty ("StartupObject");
+      if (prop != null)
+        mainclass = prop.Value;
 
-			prop = pset.GetProperty ("CodePage");
-			if (prop != null)
-				codePage = int.Parse (prop.Value);
-		}
+      prop = pset.GetProperty ("CodePage");
+      if (prop != null)
+        codePage = int.Parse (prop.Value);
+    }
 
-		[Obsolete]
-		protected override BuildResult OnCompileSources (ProjectItemCollection items, DotNetProjectConfiguration configuration, ConfigurationSelector configSelector, ProgressMonitor monitor)
-		{
-			return CSharpBindingCompilerManager.Compile (items, configuration, configSelector, monitor);
-		}
+    [Obsolete]
+    protected override BuildResult OnCompileSources (ProjectItemCollection items, DotNetProjectConfiguration configuration, ConfigurationSelector configSelector, ProgressMonitor monitor)
+    {
+      return CSharpBindingCompilerManager.Compile (items, configuration, configSelector, monitor);
+    }
 
-		protected override DotNetCompilerParameters OnCreateCompilationParameters (DotNetProjectConfiguration config, ConfigurationKind kind)
-		{
-			var pars = new CSharpCompilerParameters ();
-			if (SupportedPlatforms.Contains (config.Platform))
-				pars.PlatformTarget = config.Platform;
-			
-			if (kind == ConfigurationKind.Debug)
-				pars.AddDefineSymbol ("DEBUG");
-			else if (kind == ConfigurationKind.Release)
-				pars.Optimize = true;
-			return pars;
-		}
+    protected override DotNetCompilerParameters OnCreateCompilationParameters (DotNetProjectConfiguration config, ConfigurationKind kind)
+    {
+      var pars = new CSharpCompilerParameters ();
+      if (SupportedPlatforms.Contains (config.Platform))
+        pars.PlatformTarget = config.Platform;
+      
+      if (kind == ConfigurationKind.Debug)
+        pars.AddDefineSymbol ("DEBUG");
+      else if (kind == ConfigurationKind.Release)
+        pars.Optimize = true;
+      return pars;
+    }
 
-		protected override ClrVersion[] OnGetSupportedClrVersions ()
-		{
-			return new ClrVersion[] { 
-				ClrVersion.Net_1_1, 
-				ClrVersion.Net_2_0, 
-				ClrVersion.Clr_2_1,
-				ClrVersion.Net_4_0,
-				ClrVersion.Net_4_5
-			};
-		}
+    protected override ClrVersion[] OnGetSupportedClrVersions ()
+    {
+      return new ClrVersion[] { 
+        ClrVersion.Net_1_1, 
+        ClrVersion.Net_2_0, 
+        ClrVersion.Clr_2_1,
+        ClrVersion.Net_4_0,
+        ClrVersion.Net_4_5
+      };
+    }
 
-		protected override string OnGetDefaultResourceId (ProjectFile projectFile)
-		{
-			return CSharpResourceIdBuilder.GetDefaultResourceId (projectFile) ?? base.OnGetDefaultResourceId (projectFile);
-		}
-	}
+    protected override string OnGetDefaultResourceId (ProjectFile projectFile)
+    {
+      return CSharpResourceIdBuilder.GetDefaultResourceId (projectFile) ?? base.OnGetDefaultResourceId (projectFile);
+    }
+  }
 
-	public interface ICSharpProject
-	{
-		string MainClass { get; set; }
+  public interface ICSharpProject
+  {
+    string MainClass { get; set; }
 
-		int CodePage { get; set; }
+    int CodePage { get; set; }
 
-		string Win32Icon { get; set; }
+    string Win32Icon { get; set; }
 
-		string Win32Resource { get; set; }
-	}
+    string Win32Resource { get; set; }
+  }
 
-	internal static class Counters
-	{
-		public static Counter ResolveTime = InstrumentationService.CreateCounter ("Resolve Time", "Timing");
-	}
+  internal static class Counters
+  {
+    public static Counter ResolveTime = InstrumentationService.CreateCounter ("Resolve Time", "Timing");
+  }
 }
 

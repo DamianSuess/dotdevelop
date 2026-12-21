@@ -29,13 +29,13 @@ using System.IO;
 
 namespace WindowsPlatform.Tests
 {
-	[TestFixture]
-	public class CredentialsProviderTests : MonoDevelop.Ide.BaseCredentialsProviderTests
-	{
-		protected override MonoDevelop.Core.IPasswordProvider GetPasswordProvider ()
-		{
-			return new MonoDevelop.Platform.Windows.WindowsSecureStoragePasswordProvider ();
-		}
-	}
+  [TestFixture]
+  public class CredentialsProviderTests : MonoDevelop.Ide.BaseCredentialsProviderTests
+  {
+    protected override MonoDevelop.Core.IPasswordProvider GetPasswordProvider ()
+    {
+      return new MonoDevelop.Platform.Windows.WindowsSecureStoragePasswordProvider ();
+    }
+  }
 }
 

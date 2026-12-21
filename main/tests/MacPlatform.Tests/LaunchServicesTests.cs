@@ -34,40 +34,40 @@ using UnitTests;
 
 namespace MacPlatform.Tests
 {
-	public class LaunchServicesTests : IdeTestBase
-	{
-		[Test]
-		public void TestLaunchProcessAndTerminate ()
-		{
-			NSRunningApplication app = LaunchServices.OpenApplicationInternal (new ApplicationStartInfo ("/Applications/Calculator.app"));
-			try {
-				Assert.IsNotNull (app);
-				Assert.That (app.ProcessIdentifier, Is.GreaterThan (-1));
-			} finally {
-				Assert.IsTrue (app.Terminate (), "Could not kill Calculator app");
-			}
-		}
+  public class LaunchServicesTests : IdeTestBase
+  {
+    [Test]
+    public void TestLaunchProcessAndTerminate ()
+    {
+      NSRunningApplication app = LaunchServices.OpenApplicationInternal (new ApplicationStartInfo ("/Applications/Calculator.app"));
+      try {
+        Assert.IsNotNull (app);
+        Assert.That (app.ProcessIdentifier, Is.GreaterThan (-1));
+      } finally {
+        Assert.IsTrue (app.Terminate (), "Could not kill Calculator app");
+      }
+    }
 
-		[Test]
-		public void TestLaunchInvalidValues ()
-		{
-			var path = Path.GetTempFileName ();
+    [Test]
+    public void TestLaunchInvalidValues ()
+    {
+      var path = Path.GetTempFileName ();
 
-			Assert.Throws<ArgumentNullException> (() => LaunchServices.OpenApplication ((ApplicationStartInfo)null));
-			Assert.Throws<ArgumentException> (() => LaunchServices.OpenApplication (path));
-		}
+      Assert.Throws<ArgumentNullException> (() => LaunchServices.OpenApplication ((ApplicationStartInfo)null));
+      Assert.Throws<ArgumentException> (() => LaunchServices.OpenApplication (path));
+    }
 
-		[Test]
-		public void TestLaunchProcessAPIsForInvalidAppBundles ()
-		{
-			var path = Util.CreateTmpDir ("NonExisting.app");
+    [Test]
+    public void TestLaunchProcessAPIsForInvalidAppBundles ()
+    {
+      var path = Util.CreateTmpDir ("NonExisting.app");
 
-			Assert.AreEqual (-1, LaunchServices.OpenApplication (path));
-			Assert.AreEqual (-1, LaunchServices.OpenApplication (new ApplicationStartInfo (path)));
+      Assert.AreEqual (-1, LaunchServices.OpenApplication (path));
+      Assert.AreEqual (-1, LaunchServices.OpenApplication (new ApplicationStartInfo (path)));
 
-			NSRunningApplication app = LaunchServices.OpenApplicationInternal (new ApplicationStartInfo (path));
-			Assert.IsNull (app);
-		}
-	}
+      NSRunningApplication app = LaunchServices.OpenApplicationInternal (new ApplicationStartInfo (path));
+      Assert.IsNull (app);
+    }
+  }
 }
 

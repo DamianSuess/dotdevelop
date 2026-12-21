@@ -27,40 +27,40 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public partial class PasswordEntryBackend
-	{
-		string placeHolderText;
-		Pango.Layout layout;
+  public partial class PasswordEntryBackend
+  {
+    string placeHolderText;
+    Pango.Layout layout;
 
-		public string PlaceholderText {
-			get { return placeHolderText; }
-			set {
-				if (placeHolderText != value) {
-					if (placeHolderText == null)
-						Widget.ExposeEvent += HandleWidgetExposeEvent;
-					else if (value == null)
-						Widget.ExposeEvent -= HandleWidgetExposeEvent;
-				}
-				placeHolderText = value;
-			}
-		}
+    public string PlaceholderText {
+      get { return placeHolderText; }
+      set {
+        if (placeHolderText != value) {
+          if (placeHolderText == null)
+            Widget.ExposeEvent += HandleWidgetExposeEvent;
+          else if (value == null)
+            Widget.ExposeEvent -= HandleWidgetExposeEvent;
+        }
+        placeHolderText = value;
+      }
+    }
 
-		void HandleWidgetExposeEvent (object o, Gtk.ExposeEventArgs args)
-		{
-			Widget.RenderPlaceholderText (args, placeHolderText, ref layout);
-		}
+    void HandleWidgetExposeEvent (object o, Gtk.ExposeEventArgs args)
+    {
+      Widget.RenderPlaceholderText (args, placeHolderText, ref layout);
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing) {
-				var l = layout;
-				if (l != null) {
-					l.Dispose ();
-					layout = null;
-				}
-			}
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing) {
+        var l = layout;
+        if (l != null) {
+          l.Dispose ();
+          layout = null;
+        }
+      }
+      base.Dispose (disposing);
+    }
+  }
 }
 

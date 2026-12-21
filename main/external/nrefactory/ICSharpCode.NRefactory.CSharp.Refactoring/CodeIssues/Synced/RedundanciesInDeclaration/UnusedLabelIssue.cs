@@ -29,128 +29,128 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Unused label",
-		Description = "Label is never referenced",
-		Category = IssueCategories.RedundanciesInDeclarations,
-		Severity = Severity.Warning,
-		PragmaWarning = 164,
-		AnalysisDisableKeyword = "UnusedLabel")]
-	public class UnusedLabelIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Unused label",
+    Description = "Label is never referenced",
+    Category = IssueCategories.RedundanciesInDeclarations,
+    Severity = Severity.Warning,
+    PragmaWarning = 164,
+    AnalysisDisableKeyword = "UnusedLabel")]
+  public class UnusedLabelIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<UnusedLabelIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<UnusedLabelIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			class LabelDescriptor 
-			{
-				public List<LabelStatement> LabelStatement = new List<ICSharpCode.NRefactory.CSharp.LabelStatement>();
-				public bool IsUsed;
+      class LabelDescriptor 
+      {
+        public List<LabelStatement> LabelStatement = new List<ICSharpCode.NRefactory.CSharp.LabelStatement>();
+        public bool IsUsed;
 
-				public LabelDescriptor(LabelStatement labelStatement)
-				{
-					this.LabelStatement.Add(labelStatement);
-				}
-			}
+        public LabelDescriptor(LabelStatement labelStatement)
+        {
+          this.LabelStatement.Add(labelStatement);
+        }
+      }
 
-			readonly Dictionary<string, LabelDescriptor> labels = new Dictionary<string, LabelDescriptor> ();
+      readonly Dictionary<string, LabelDescriptor> labels = new Dictionary<string, LabelDescriptor> ();
 
-			void GatherLabels(BlockStatement body)
-			{
-				foreach (var node in body.Descendants) {
-					var labelStatement = node as LabelStatement;
-					if (labelStatement == null)
-						continue;
-					// note: duplicate labels are checked by the parser.
-					LabelDescriptor desc;
-					if (!labels.TryGetValue(labelStatement.Label, out desc)) {
-						labels[labelStatement.Label] = new LabelDescriptor(labelStatement);
-					} else {
-						desc.LabelStatement.Add(labelStatement);
-					}
-				}
-			}
+      void GatherLabels(BlockStatement body)
+      {
+        foreach (var node in body.Descendants) {
+          var labelStatement = node as LabelStatement;
+          if (labelStatement == null)
+            continue;
+          // note: duplicate labels are checked by the parser.
+          LabelDescriptor desc;
+          if (!labels.TryGetValue(labelStatement.Label, out desc)) {
+            labels[labelStatement.Label] = new LabelDescriptor(labelStatement);
+          } else {
+            desc.LabelStatement.Add(labelStatement);
+          }
+        }
+      }
 
-			void CheckLables()
-			{
-				foreach (var label in labels.Values) {
-					if (label.IsUsed)
-						continue;
-					foreach (var stmt in label.LabelStatement) {
-						AddIssue(new CodeIssue(
-							stmt.LabelToken.StartLocation,
-							stmt.ColonToken.EndLocation,
-							ctx.TranslateString("Label is unused"),
-							ctx.TranslateString("Remove unused label"),
-							s => { s.Remove(stmt); s.FormatText(stmt.Parent); }
-						) { IssueMarker = IssueMarker.GrayOut });
-					}
-				}
+      void CheckLables()
+      {
+        foreach (var label in labels.Values) {
+          if (label.IsUsed)
+            continue;
+          foreach (var stmt in label.LabelStatement) {
+            AddIssue(new CodeIssue(
+              stmt.LabelToken.StartLocation,
+              stmt.ColonToken.EndLocation,
+              ctx.TranslateString("Label is unused"),
+              ctx.TranslateString("Remove unused label"),
+              s => { s.Remove(stmt); s.FormatText(stmt.Parent); }
+            ) { IssueMarker = IssueMarker.GrayOut });
+          }
+        }
 
-				labels.Clear();
-			}
+        labels.Clear();
+      }
 
-			public override void VisitGotoStatement(GotoStatement gotoStatement)
-			{
-				LabelDescriptor desc;
-				if (labels.TryGetValue(gotoStatement.Label, out desc)) {
-					desc.IsUsed = true;
-				}
-			}
+      public override void VisitGotoStatement(GotoStatement gotoStatement)
+      {
+        LabelDescriptor desc;
+        if (labels.TryGetValue(gotoStatement.Label, out desc)) {
+          desc.IsUsed = true;
+        }
+      }
 
-			public override void VisitLabelStatement(LabelStatement labelStatement)
-			{
-				if (IsSuppressed(labelStatement.StartLocation)) {
-					LabelDescriptor desc;
-					if (labels.TryGetValue(labelStatement.Label, out desc)) 
-						desc.LabelStatement.Remove(labelStatement);
-				}
-			}
+      public override void VisitLabelStatement(LabelStatement labelStatement)
+      {
+        if (IsSuppressed(labelStatement.StartLocation)) {
+          LabelDescriptor desc;
+          if (labels.TryGetValue(labelStatement.Label, out desc)) 
+            desc.LabelStatement.Remove(labelStatement);
+        }
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				GatherLabels(methodDeclaration.Body);
-				base.VisitMethodDeclaration(methodDeclaration);
-				CheckLables();
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        GatherLabels(methodDeclaration.Body);
+        base.VisitMethodDeclaration(methodDeclaration);
+        CheckLables();
+      }
 
-			public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				GatherLabels(constructorDeclaration.Body);
-				base.VisitConstructorDeclaration(constructorDeclaration);
-				CheckLables();
-			}
+      public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
+      {
+        GatherLabels(constructorDeclaration.Body);
+        base.VisitConstructorDeclaration(constructorDeclaration);
+        CheckLables();
+      }
 
-			public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
-			{
-				GatherLabels(destructorDeclaration.Body);
-				base.VisitDestructorDeclaration(destructorDeclaration);
-				CheckLables();
-			}
+      public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
+      {
+        GatherLabels(destructorDeclaration.Body);
+        base.VisitDestructorDeclaration(destructorDeclaration);
+        CheckLables();
+      }
 
-			public override void VisitAccessor(Accessor accessor)
-			{
-				GatherLabels(accessor.Body);
-				base.VisitAccessor(accessor);
-				CheckLables();
-			}
+      public override void VisitAccessor(Accessor accessor)
+      {
+        GatherLabels(accessor.Body);
+        base.VisitAccessor(accessor);
+        CheckLables();
+      }
 
-			public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
-			{
-				GatherLabels(operatorDeclaration.Body);
-				base.VisitOperatorDeclaration(operatorDeclaration);
-				CheckLables();
-			}
+      public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
+      {
+        GatherLabels(operatorDeclaration.Body);
+        base.VisitOperatorDeclaration(operatorDeclaration);
+        CheckLables();
+      }
 
-		}
-	}
+    }
+  }
 }
 

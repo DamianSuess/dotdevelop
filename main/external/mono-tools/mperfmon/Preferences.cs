@@ -8,23 +8,23 @@ using System;
 
 namespace mperfmon
 {
-	
-	
-	public partial class Preferences : Gtk.Dialog
-	{
-		
-		public Preferences()
-		{
-			this.Build();
-		}
+  
+  
+  public partial class Preferences : Gtk.Dialog
+  {
+    
+    public Preferences()
+    {
+      this.Build();
+    }
 
-		public uint Timeout {
-			get {
-				return (uint)(update_interval.Value * 1000);
-			}
-			set {
-				update_interval.Value = value/1000.0;
-			}
-		}
-	}
+    public uint Timeout {
+      get {
+        return (uint)(update_interval.Value * 1000);
+      }
+      set {
+        update_interval.Value = value/1000.0;
+      }
+    }
+  }
 }

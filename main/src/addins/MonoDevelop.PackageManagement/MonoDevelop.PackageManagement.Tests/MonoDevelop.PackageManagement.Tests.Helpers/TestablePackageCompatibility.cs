@@ -29,21 +29,21 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestablePackageCompatibility : PackageCompatibility
-	{
-		public TestablePackageCompatibility (
-			NuGetFramework projectTargetFramework,
-			PackageReference packageReference,
-			string packageFileName)
-			: base (projectTargetFramework, packageReference, packageFileName)
-		{
-		}
+  class TestablePackageCompatibility : PackageCompatibility
+  {
+    public TestablePackageCompatibility (
+      NuGetFramework projectTargetFramework,
+      PackageReference packageReference,
+      string packageFileName)
+      : base (projectTargetFramework, packageReference, packageFileName)
+    {
+    }
 
-		public FakePackageFilesReader PackageFilesReader = new FakePackageFilesReader ();
+    public FakePackageFilesReader PackageFilesReader = new FakePackageFilesReader ();
 
-		protected override IPackageFilesReader CreatePackageFilesReader (string fileName)
-		{
-			return PackageFilesReader;
-		}
-	}
+    protected override IPackageFilesReader CreatePackageFilesReader (string fileName)
+    {
+      return PackageFilesReader;
+    }
+  }
 }

@@ -35,110 +35,110 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.BuildOutputView
 {
-	class BuildOutputProcessor : IDisposable
-	{
-		readonly List<BuildOutputNode> rootNodes = new List<BuildOutputNode> ();
-		BuildOutputNode currentNode;
+  class BuildOutputProcessor : IDisposable
+  {
+    readonly List<BuildOutputNode> rootNodes = new List<BuildOutputNode> ();
+    BuildOutputNode currentNode;
 
-		public BuildOutputProcessor (string fileName, bool removeFileOnDispose)
-		{
-			FileName = fileName;
-			RemoveFileOnDispose = removeFileOnDispose;
-		}
+    public BuildOutputProcessor (string fileName, bool removeFileOnDispose)
+    {
+      FileName = fileName;
+      RemoveFileOnDispose = removeFileOnDispose;
+    }
 
-		public IReadOnlyList<BuildOutputNode> RootNodes => rootNodes;
+    public IReadOnlyList<BuildOutputNode> RootNodes => rootNodes;
 
-		public BuildOutputNode CurrentNode => currentNode;
+    public BuildOutputNode CurrentNode => currentNode;
 
-		public string FileName { get; }
+    public string FileName { get; }
 
-		protected bool NeedsProcessing { get; set; } = true;
+    protected bool NeedsProcessing { get; set; } = true;
 
-		protected bool RemoveFileOnDispose { get; set; }
+    protected bool RemoveFileOnDispose { get; set; }
 
-		protected void Clear ()
-		{
-			currentNode = null;
-			rootNodes.Clear ();
-			NeedsProcessing = true;
-		}
+    protected void Clear ()
+    {
+      currentNode = null;
+      rootNodes.Clear ();
+      NeedsProcessing = true;
+    }
 
-		public virtual void Process ()
-		{
-			NeedsProcessing = false;
-		}
+    public virtual void Process ()
+    {
+      NeedsProcessing = false;
+    }
 
-		public void AddNode (BuildOutputNodeType nodeType, string message, string fullMessage, bool isStart, DateTime startTime, string file = null, string project = null, int lineNumber = default(int))
-		{
-			var node = new BuildOutputNode {
-				NodeType = nodeType,
-				Message = message,
-				FullMessage = fullMessage,
-				File = file,
-				Project = project,
-				LineNumber = lineNumber,
-				StartTime = startTime };
-			if (currentNode == null) {
-				rootNodes.Add (node);
-			} else {
-				currentNode.AddChild (node);
-			}
+    public void AddNode (BuildOutputNodeType nodeType, string message, string fullMessage, bool isStart, DateTime startTime, string file = null, string project = null, int lineNumber = default(int))
+    {
+      var node = new BuildOutputNode {
+        NodeType = nodeType,
+        Message = message,
+        FullMessage = fullMessage,
+        File = file,
+        Project = project,
+        LineNumber = lineNumber,
+        StartTime = startTime };
+      if (currentNode == null) {
+        rootNodes.Add (node);
+      } else {
+        currentNode.AddChild (node);
+      }
 
-			if (isStart) {
-				currentNode = node;
-			}
+      if (isStart) {
+        currentNode = node;
+      }
 
-			if (nodeType == BuildOutputNodeType.Error || nodeType == BuildOutputNodeType.Message || nodeType == BuildOutputNodeType.Warning) {
-				var p = node;
-				while (p != null) {
-					if (nodeType == BuildOutputNodeType.Error) {
-						p.HasErrors = true;
-						p.ErrorCount++;
-					} else if (nodeType == BuildOutputNodeType.Warning) {
-						p.HasWarnings = true;
-						p.WarningCount++;
-					} else if (nodeType == BuildOutputNodeType.Message) {
-						p.HasData = true;
-					}
+      if (nodeType == BuildOutputNodeType.Error || nodeType == BuildOutputNodeType.Message || nodeType == BuildOutputNodeType.Warning) {
+        var p = node;
+        while (p != null) {
+          if (nodeType == BuildOutputNodeType.Error) {
+            p.HasErrors = true;
+            p.ErrorCount++;
+          } else if (nodeType == BuildOutputNodeType.Warning) {
+            p.HasWarnings = true;
+            p.WarningCount++;
+          } else if (nodeType == BuildOutputNodeType.Message) {
+            p.HasData = true;
+          }
 
-					p = p.Parent;
-				}
-			}
-		}
+          p = p.Parent;
+        }
+      }
+    }
 
-		public void EndCurrentNode (string message, DateTime endTime)
-		{
-			currentNode.EndTime = endTime;
-			if (currentNode.Parent != null) {
-				currentNode.Parent.EndTime = endTime;
-			}
-			currentNode = currentNode?.Parent;
-		}
+    public void EndCurrentNode (string message, DateTime endTime)
+    {
+      currentNode.EndTime = endTime;
+      if (currentNode.Parent != null) {
+        currentNode.Parent.EndTime = endTime;
+      }
+      currentNode = currentNode?.Parent;
+    }
 
-		bool disposed = false;
+    bool disposed = false;
 
-		~BuildOutputProcessor ()
-		{
-			Dispose (false);
-		}
+    ~BuildOutputProcessor ()
+    {
+      Dispose (false);
+    }
 
-		public void Dispose ()
-		{
-			Dispose (true);
-		}
+    public void Dispose ()
+    {
+      Dispose (true);
+    }
 
-		void Dispose (bool disposing)
-		{
-			if (!disposed) {
-				if (RemoveFileOnDispose && File.Exists (FileName)) {
-					File.Delete (FileName);
-				}
+    void Dispose (bool disposing)
+    {
+      if (!disposed) {
+        if (RemoveFileOnDispose && File.Exists (FileName)) {
+          File.Delete (FileName);
+        }
 
-				disposed = true;
-				if (disposing) {
-					GC.SuppressFinalize (this);
-				}
-			}
-		}
-	}
+        disposed = true;
+        if (disposing) {
+          GC.SuppressFinalize (this);
+        }
+      }
+    }
+  }
 }

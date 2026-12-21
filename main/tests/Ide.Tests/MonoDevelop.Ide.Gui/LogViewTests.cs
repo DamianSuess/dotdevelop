@@ -37,82 +37,82 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Gui
 {
-	[TestFixture]
-	public class LogViewTests
-	{
-		[Test]
-		public void TestUnixLineExtraction ()
-		{
-			string text = "   at MonoDevelop.Ide.Gui.LogViewTests.TestUnixLineExtraction() in /Users/user/monodevelop/main/tests/UnitTests/MonoDevelop.Ide.Gui/LogViewTests.cs:line 45";
-			string file;
-			int line;
-			Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
-			Assert.AreEqual (file, "/Users/user/monodevelop/main/tests/UnitTests/MonoDevelop.Ide.Gui/LogViewTests.cs");
-			Assert.AreEqual (line, 45); 
-		}
+  [TestFixture]
+  public class LogViewTests
+  {
+    [Test]
+    public void TestUnixLineExtraction ()
+    {
+      string text = "   at MonoDevelop.Ide.Gui.LogViewTests.TestUnixLineExtraction() in /Users/user/monodevelop/main/tests/UnitTests/MonoDevelop.Ide.Gui/LogViewTests.cs:line 45";
+      string file;
+      int line;
+      Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
+      Assert.AreEqual (file, "/Users/user/monodevelop/main/tests/UnitTests/MonoDevelop.Ide.Gui/LogViewTests.cs");
+      Assert.AreEqual (line, 45); 
+    }
 
-		[Test]
-		public void TestWindowsLineExtraction ()
-		{
-			string text = "bei MonoDevelop.Ide.IdeApp.Run() in c:\\Users\\user\\Documents\\GitHub\\monodevelop\\main\\src\\core\\MonoDevelop.Ide\\MonoDevelop.Ide\\Ide.cs:Zeile 385.";
-			string file;
-			int line;
-			Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
-			Assert.AreEqual (file, "c:\\Users\\user\\Documents\\GitHub\\monodevelop\\main\\src\\core\\MonoDevelop.Ide\\MonoDevelop.Ide\\Ide.cs");
-			Assert.AreEqual (line, 385);
-		}
+    [Test]
+    public void TestWindowsLineExtraction ()
+    {
+      string text = "bei MonoDevelop.Ide.IdeApp.Run() in c:\\Users\\user\\Documents\\GitHub\\monodevelop\\main\\src\\core\\MonoDevelop.Ide\\MonoDevelop.Ide\\Ide.cs:Zeile 385.";
+      string file;
+      int line;
+      Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
+      Assert.AreEqual (file, "c:\\Users\\user\\Documents\\GitHub\\monodevelop\\main\\src\\core\\MonoDevelop.Ide\\MonoDevelop.Ide\\Ide.cs");
+      Assert.AreEqual (line, 385);
+    }
 
 
-		[Test]
-		public void TestStackTraceExtraction ()
-		{
-			string text = "at Mono.TextEditor.TextArea+CenterToWrapper.Run (System.Object sender, System.EventArgs e) [0x00216] in /monodevelop/main/src/addins/MonoDevelop.SourceEditor2/Mono.TextEditor/Gui/TextArea.cs:1234 ";
-			string file;
-			int line;
-			Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
-			Assert.AreEqual (file, "/monodevelop/main/src/addins/MonoDevelop.SourceEditor2/Mono.TextEditor/Gui/TextArea.cs");
-			Assert.AreEqual (line, 1234);
-		}
+    [Test]
+    public void TestStackTraceExtraction ()
+    {
+      string text = "at Mono.TextEditor.TextArea+CenterToWrapper.Run (System.Object sender, System.EventArgs e) [0x00216] in /monodevelop/main/src/addins/MonoDevelop.SourceEditor2/Mono.TextEditor/Gui/TextArea.cs:1234 ";
+      string file;
+      int line;
+      Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
+      Assert.AreEqual (file, "/monodevelop/main/src/addins/MonoDevelop.SourceEditor2/Mono.TextEditor/Gui/TextArea.cs");
+      Assert.AreEqual (line, 1234);
+    }
 
-		[Test]
-		public void TestNewLineAtEnd ()
-		{
-			string text = "at X in /a:1\t\n";
-			string file;
-			int line;
-			Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
-			Assert.AreEqual (file, "/a");
-			Assert.AreEqual (line, 1);
-		}
+    [Test]
+    public void TestNewLineAtEnd ()
+    {
+      string text = "at X in /a:1\t\n";
+      string file;
+      int line;
+      Assert.IsTrue (LogView.LogTextView.TryExtractFileAndLine (text, out file, out line));
+      Assert.AreEqual (file, "/a");
+      Assert.AreEqual (line, 1);
+    }
 
-		[Test]
-		public async Task RunAnimation ()
-		{
-			Assert.Ignore ("This test is *far* too strict to reliably pass on different machines. A 20ms window is not enough");
+    [Test]
+    public async Task RunAnimation ()
+    {
+      Assert.Ignore ("This test is *far* too strict to reliably pass on different machines. A 20ms window is not enough");
 
-			int n = 0;
-			DateTime t = DateTime.MinValue;
-			int t1 = 0, t2 = 0;
-			DispatchService.RunAnimation (() => {
-				n++;
-				if (n == 1) {
-					t = DateTime.Now;
-					return 100;
-				}
-				else if (n == 2) {
-					t1 = (int)(DateTime.Now - t).TotalMilliseconds;
-					t = DateTime.Now;
-					return 200;
-				}
-				else {
-					t2 = (int)(DateTime.Now - t).TotalMilliseconds;
-					return -1;
-				}
-			});
-			await Task.Delay (1000);
-			Assert.IsTrue (t1 >= 100 && t1 <= 120);
-			Assert.IsTrue (t2 >= 200 && t1 <= 220);
-		}
-	}
+      int n = 0;
+      DateTime t = DateTime.MinValue;
+      int t1 = 0, t2 = 0;
+      DispatchService.RunAnimation (() => {
+        n++;
+        if (n == 1) {
+          t = DateTime.Now;
+          return 100;
+        }
+        else if (n == 2) {
+          t1 = (int)(DateTime.Now - t).TotalMilliseconds;
+          t = DateTime.Now;
+          return 200;
+        }
+        else {
+          t2 = (int)(DateTime.Now - t).TotalMilliseconds;
+          return -1;
+        }
+      });
+      await Task.Delay (1000);
+      Assert.IsTrue (t1 >= 100 && t1 <= 120);
+      Assert.IsTrue (t2 >= 200 && t1 <= 220);
+    }
+  }
 }
 

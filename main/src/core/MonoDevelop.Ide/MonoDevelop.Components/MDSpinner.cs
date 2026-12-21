@@ -31,60 +31,60 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.Components
 {
-	public class MDSpinner : Widget
-	{
-		Xwt.ImageView imageView;
-		AnimatedIcon spinner;
-		IDisposable animation;
-		Image idleImage;
+  public class MDSpinner : Widget
+  {
+    Xwt.ImageView imageView;
+    AnimatedIcon spinner;
+    IDisposable animation;
+    Image idleImage;
 
-		public Image IdleImage {
-			get {
-				return idleImage;
-			}
-			set {
-				idleImage = value;
-				if (!animate)
-					imageView.Image = value ?? spinner.FirstFrame;
-			}
-		}
+    public Image IdleImage {
+      get {
+        return idleImage;
+      }
+      set {
+        idleImage = value;
+        if (!animate)
+          imageView.Image = value ?? spinner.FirstFrame;
+      }
+    }
 
-		public MDSpinner () : this (Gtk.IconSize.Menu, null)
-		{
-		}
+    public MDSpinner () : this (Gtk.IconSize.Menu, null)
+    {
+    }
 
-		public MDSpinner (Image idleImage) : this (Gtk.IconSize.Menu, idleImage)
-		{
-		}
+    public MDSpinner (Image idleImage) : this (Gtk.IconSize.Menu, idleImage)
+    {
+    }
 
-		public MDSpinner (Gtk.IconSize size, Image idleImage = null)
-		{
-			Content = imageView = new Xwt.ImageView ();
-			if (size == Gtk.IconSize.Menu)
-				spinner = ImageService.GetAnimatedIcon ("md-spinner-16", size);
-			else
-				spinner = ImageService.GetAnimatedIcon ("md-spinner-18", size);
-			IdleImage = idleImage;
-		}
+    public MDSpinner (Gtk.IconSize size, Image idleImage = null)
+    {
+      Content = imageView = new Xwt.ImageView ();
+      if (size == Gtk.IconSize.Menu)
+        spinner = ImageService.GetAnimatedIcon ("md-spinner-16", size);
+      else
+        spinner = ImageService.GetAnimatedIcon ("md-spinner-18", size);
+      IdleImage = idleImage;
+    }
 
-		bool animate;
-		public bool Animate {
-			get {
-				return animate;
-			}
-			set {
-				if (animate != value) {
-					animate = value;
-					if (animation != null) {
-						animation.Dispose ();
-						animation = null;
-					}
-					if (value)
-						animation = spinner.StartAnimation ((obj) => imageView.Image = obj);
-					else
-						imageView.Image = IdleImage ?? spinner.FirstFrame;
-				}
-			}
-		}
-	}
+    bool animate;
+    public bool Animate {
+      get {
+        return animate;
+      }
+      set {
+        if (animate != value) {
+          animate = value;
+          if (animation != null) {
+            animation.Dispose ();
+            animation = null;
+          }
+          if (value)
+            animation = spinner.StartAnimation ((obj) => imageView.Image = obj);
+          else
+            imageView.Image = IdleImage ?? spinner.FirstFrame;
+        }
+      }
+    }
+  }
 }

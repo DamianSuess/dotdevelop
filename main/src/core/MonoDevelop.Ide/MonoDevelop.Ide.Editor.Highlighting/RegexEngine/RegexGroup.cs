@@ -9,24 +9,24 @@
 // regular expression match.
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
-	using System;
-	using System.Text;
-	using System.Security.Permissions;
-	using MonoDevelop.Core.Text;
+  using System;
+  using System.Text;
+  using System.Security.Permissions;
+  using MonoDevelop.Core.Text;
 
-	/// <devdoc>
-	///    Group 
-	///       represents the results from a single capturing group. A capturing group can
-	///       capture zero, one, or more strings in a single match because of quantifiers, so
-	///       Group supplies a collection of Capture objects. 
-	///    </devdoc>
+  /// <devdoc>
+  ///    Group 
+  ///       represents the results from a single capturing group. A capturing group can
+  ///       capture zero, one, or more strings in a single match because of quantifiers, so
+  ///       Group supplies a collection of Capture objects. 
+  ///    </devdoc>
 #if !SILVERLIGHT
-	[ Serializable() ] 
+  [ Serializable() ] 
 #endif
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     class Group : Capture {
         // the empty group object
-		internal static Group   _emptygroup = new Group("", new int[0], 0);
+    internal static Group   _emptygroup = new Group("", new int[0], 0);
         
         internal int[] _caps;
         internal int _capcount;

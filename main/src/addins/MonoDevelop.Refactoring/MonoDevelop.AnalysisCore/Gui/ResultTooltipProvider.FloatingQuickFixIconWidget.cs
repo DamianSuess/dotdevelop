@@ -36,114 +36,114 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.AnalysisCore.Gui
 {
-	partial class ResultTooltipProvider
-	{
-		partial class FloatingQuickFixIconWidget : Gtk.Window
-		{
-			readonly CodeActionEditorExtension ext;
-			readonly LanguageItemWindow window;
-			readonly SourceEditorView sourceEditorView;
-			readonly CodeActionContainer fixes;
-			readonly Cairo.Point point;
-			uint destroyTimeout;
+  partial class ResultTooltipProvider
+  {
+    partial class FloatingQuickFixIconWidget : Gtk.Window
+    {
+      readonly CodeActionEditorExtension ext;
+      readonly LanguageItemWindow window;
+      readonly SourceEditorView sourceEditorView;
+      readonly CodeActionContainer fixes;
+      readonly Cairo.Point point;
+      uint destroyTimeout;
 
-			public FloatingQuickFixIconWidget (
-				CodeActionEditorExtension codeActionEditorExtension,
-				LanguageItemWindow window,
-				SourceEditorView sourceEditorView,
-				CodeActionContainer fixes,
-				Cairo.Point point) : base (Gtk.WindowType.Popup)
-			{
-				this.ext = codeActionEditorExtension;
-				this.window = window;
-				this.sourceEditorView = sourceEditorView;
-				this.fixes = fixes;
-				this.point = point;
-				this.Decorated = false;
-				this.Events |= EventMask.ButtonPressMask | EventMask.LeaveNotifyMask | EventMask.EnterNotifyMask;
-				TypeHint = Gdk.WindowTypeHint.Utility;
-				var fr = new Gtk.HBox ();
-				fr.BorderWidth = 2;
-				var view = new ImageView (SmartTagMarginMarker.GetIconId (fixes.GetSmartTagSeverity ()), Gtk.IconSize.Menu);
-				fr.PackStart (view, false, false, 0);
-				fr.PackEnd (new RectangleMarker (), false, false, 0);
-				Add (fr);
-				ext.FixesMenuClosed += Ext_FixesMenuClosed;
+      public FloatingQuickFixIconWidget (
+        CodeActionEditorExtension codeActionEditorExtension,
+        LanguageItemWindow window,
+        SourceEditorView sourceEditorView,
+        CodeActionContainer fixes,
+        Cairo.Point point) : base (Gtk.WindowType.Popup)
+      {
+        this.ext = codeActionEditorExtension;
+        this.window = window;
+        this.sourceEditorView = sourceEditorView;
+        this.fixes = fixes;
+        this.point = point;
+        this.Decorated = false;
+        this.Events |= EventMask.ButtonPressMask | EventMask.LeaveNotifyMask | EventMask.EnterNotifyMask;
+        TypeHint = Gdk.WindowTypeHint.Utility;
+        var fr = new Gtk.HBox ();
+        fr.BorderWidth = 2;
+        var view = new ImageView (SmartTagMarginMarker.GetIconId (fixes.GetSmartTagSeverity ()), Gtk.IconSize.Menu);
+        fr.PackStart (view, false, false, 0);
+        fr.PackEnd (new RectangleMarker (), false, false, 0);
+        Add (fr);
+        ext.FixesMenuClosed += Ext_FixesMenuClosed;
 
-				ShowAll ();
-			}
+        ShowAll ();
+      }
 
-			void Ext_FixesMenuClosed (object sender, EventArgs e)
-			{
-				Destroy ();
-			}
+      void Ext_FixesMenuClosed (object sender, EventArgs e)
+      {
+        Destroy ();
+      }
 
-			protected override bool OnEnterNotifyEvent (Gdk.EventCrossing evnt)
-			{
-				CancelDestroy ();
-				return base.OnEnterNotifyEvent (evnt);
-			}
+      protected override bool OnEnterNotifyEvent (Gdk.EventCrossing evnt)
+      {
+        CancelDestroy ();
+        return base.OnEnterNotifyEvent (evnt);
+      }
 
-			protected override bool OnLeaveNotifyEvent (EventCrossing evnt)
-			{
-				if (ext.smartTagPopupTimeoutId == 0) {
-					if (!this.IsMouseOver ()) {
-						QueueDestroy ();
-					}
-				}
-				return base.OnLeaveNotifyEvent (evnt);
-			}
+      protected override bool OnLeaveNotifyEvent (EventCrossing evnt)
+      {
+        if (ext.smartTagPopupTimeoutId == 0) {
+          if (!this.IsMouseOver ()) {
+            QueueDestroy ();
+          }
+        }
+        return base.OnLeaveNotifyEvent (evnt);
+      }
 
-			protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
-			{
-				ext.CancelSmartTagPopupTimeout ();
-				ext.smartTagPopupTimeoutId = GLib.Timeout.Add (150, delegate {
-					ext.PopupQuickFixMenu (null, fixes, menu => { }, new Xwt.Point (
-						point.X,
-						point.Y + Allocation.Height + 10));
-					ext.smartTagPopupTimeoutId = 0;
-					return false;
-				});
-				return base.OnButtonPressEvent (evnt);
-			}
+      protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
+      {
+        ext.CancelSmartTagPopupTimeout ();
+        ext.smartTagPopupTimeoutId = GLib.Timeout.Add (150, delegate {
+          ext.PopupQuickFixMenu (null, fixes, menu => { }, new Xwt.Point (
+            point.X,
+            point.Y + Allocation.Height + 10));
+          ext.smartTagPopupTimeoutId = 0;
+          return false;
+        });
+        return base.OnButtonPressEvent (evnt);
+      }
 
-			protected override void OnDestroyed ()
-			{
-				ext.FixesMenuClosed -= Ext_FixesMenuClosed;
-				CancelDestroy ();
-				window.Destroy ();
-				base.OnDestroyed ();
-			}
+      protected override void OnDestroyed ()
+      {
+        ext.FixesMenuClosed -= Ext_FixesMenuClosed;
+        CancelDestroy ();
+        window.Destroy ();
+        base.OnDestroyed ();
+      }
 
-			internal void CancelDestroy ()
-			{
-				if (destroyTimeout > 0) {
-					GLib.Source.Remove (destroyTimeout);
-					destroyTimeout = 0;
-				}
-			}
+      internal void CancelDestroy ()
+      {
+        if (destroyTimeout > 0) {
+          GLib.Source.Remove (destroyTimeout);
+          destroyTimeout = 0;
+        }
+      }
 
-			internal void QueueDestroy (uint timer = 500)
-			{
-				if (timer == 0) {
-					CancelDestroy ();
-					Destroy ();
-					return;
-				}
-				if (destroyTimeout != 0)
-					return;
-				destroyTimeout = GLib.Timeout.Add (timer, delegate {
-					Destroy ();
-					destroyTimeout = 0;
-					return false;
-				});
-			}
+      internal void QueueDestroy (uint timer = 500)
+      {
+        if (timer == 0) {
+          CancelDestroy ();
+          Destroy ();
+          return;
+        }
+        if (destroyTimeout != 0)
+          return;
+        destroyTimeout = GLib.Timeout.Add (timer, delegate {
+          Destroy ();
+          destroyTimeout = 0;
+          return false;
+        });
+      }
 
-			internal bool IsMouseNear ()
-			{
-				GetPointer (out int x, out int y);
-				return x >= -Allocation.Width && y >= -Allocation.Height && x <= Allocation.Width && y <= Allocation.Height;
-			}
-		}
-	}
+      internal bool IsMouseNear ()
+      {
+        GetPointer (out int x, out int y);
+        return x >= -Allocation.Width && y >= -Allocation.Height && x <= Allocation.Width && y <= Allocation.Height;
+      }
+    }
+  }
 }

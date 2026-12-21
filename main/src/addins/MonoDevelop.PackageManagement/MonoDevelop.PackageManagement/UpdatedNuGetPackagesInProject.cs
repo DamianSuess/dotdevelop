@@ -32,61 +32,61 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class UpdatedNuGetPackagesInProject
-	{
-		List<PackageIdentity> packages;
+  internal class UpdatedNuGetPackagesInProject
+  {
+    List<PackageIdentity> packages;
 
-		public UpdatedNuGetPackagesInProject (IDotNetProject project)
-			: this (project, Enumerable.Empty<PackageIdentity> ())
-		{
-		}
+    public UpdatedNuGetPackagesInProject (IDotNetProject project)
+      : this (project, Enumerable.Empty<PackageIdentity> ())
+    {
+    }
 
-		public UpdatedNuGetPackagesInProject (
-			IDotNetProject project,
-			IEnumerable<PackageIdentity> packages)
-		{
-			Project = project;
-			this.packages = packages.ToList ();
-		}
+    public UpdatedNuGetPackagesInProject (
+      IDotNetProject project,
+      IEnumerable<PackageIdentity> packages)
+    {
+      Project = project;
+      this.packages = packages.ToList ();
+    }
 
-		public IDotNetProject Project { get; private set; }
+    public IDotNetProject Project { get; private set; }
 
-		public ISolution ParentSolution {
-			get { return Project.ParentSolution; }
-		}
+    public ISolution ParentSolution {
+      get { return Project.ParentSolution; }
+    }
 
-		public IEnumerable<PackageIdentity> GetPackages ()
-		{
-			return packages;
-		}
+    public IEnumerable<PackageIdentity> GetPackages ()
+    {
+      return packages;
+    }
 
-		public bool AnyPackages ()
-		{
-			return packages.Any ();
-		}
+    public bool AnyPackages ()
+    {
+      return packages.Any ();
+    }
 
-		public PackageIdentity GetUpdatedPackage (string packageId)
-		{
-			return packages
-				.FirstOrDefault (package => package.Id == packageId);
-		}
+    public PackageIdentity GetUpdatedPackage (string packageId)
+    {
+      return packages
+        .FirstOrDefault (package => package.Id == packageId);
+    }
 
-		public void RemoveUpdatedPackages (IEnumerable<PackageReference> packageReferences)
-		{
-			foreach (PackageReference packageReference in packageReferences) {
-				PackageIdentity package = packages.Find (existingPackageName => existingPackageName.Id == packageReference.PackageIdentity.Id);
-				if ((package != null) && (package.Version <= packageReference.PackageIdentity.Version)) {
-					packages.Remove (package);
-				}
-			}
+    public void RemoveUpdatedPackages (IEnumerable<PackageReference> packageReferences)
+    {
+      foreach (PackageReference packageReference in packageReferences) {
+        PackageIdentity package = packages.Find (existingPackageName => existingPackageName.Id == packageReference.PackageIdentity.Id);
+        if ((package != null) && (package.Version <= packageReference.PackageIdentity.Version)) {
+          packages.Remove (package);
+        }
+      }
 
-			RemoveUninstalledPackages (packageReferences);
-		}
+      RemoveUninstalledPackages (packageReferences);
+    }
 
-		void RemoveUninstalledPackages (IEnumerable<PackageReference> packageReferences)
-		{
-			packages.RemoveAll (package => !packageReferences.Any (packageReference => packageReference.PackageIdentity.Id == package.Id));
-		}
-	}
+    void RemoveUninstalledPackages (IEnumerable<PackageReference> packageReferences)
+    {
+      packages.RemoveAll (package => !packageReferences.Any (packageReference => packageReference.PackageIdentity.Id == package.Id));
+    }
+  }
 }
 

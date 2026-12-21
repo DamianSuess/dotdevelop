@@ -40,131 +40,131 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakePackageRestoreManager : IPackageRestoreManager
-	{
-		public bool IsCurrentSolutionEnabledForRestore {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
+  class FakePackageRestoreManager : IPackageRestoreManager
+  {
+    public bool IsCurrentSolutionEnabledForRestore {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
 
-		#pragma warning disable 67
-		public event EventHandler<NuGet.PackageManagement.PackageRestoredEventArgs> PackageRestoredEvent;
-		public event EventHandler<PackageRestoreFailedEventArgs> PackageRestoreFailedEvent;
-		public event EventHandler<PackagesMissingStatusEventArgs> PackagesMissingStatusChanged;
-		#pragma warning restore 67
+    #pragma warning disable 67
+    public event EventHandler<NuGet.PackageManagement.PackageRestoredEventArgs> PackageRestoredEvent;
+    public event EventHandler<PackageRestoreFailedEventArgs> PackageRestoreFailedEvent;
+    public event EventHandler<PackagesMissingStatusEventArgs> PackagesMissingStatusChanged;
+    #pragma warning restore 67
 
-		public void RaisePackageRestoreFailedEvent (Exception exception, string projectName)
-		{
-			var packageReference = new PackageReference (
-				new PackageIdentity ("Test", new NuGetVersion ("1.2")),
-				new NuGetFramework ("any")
-			);
-			var eventArgs = new PackageRestoreFailedEventArgs (
-				packageReference,
-				exception,
-				new [] { projectName }
-			);
-			PackageRestoreFailedEvent?.Invoke (this, eventArgs);
-		}
+    public void RaisePackageRestoreFailedEvent (Exception exception, string projectName)
+    {
+      var packageReference = new PackageReference (
+        new PackageIdentity ("Test", new NuGetVersion ("1.2")),
+        new NuGetFramework ("any")
+      );
+      var eventArgs = new PackageRestoreFailedEventArgs (
+        packageReference,
+        exception,
+        new [] { projectName }
+      );
+      PackageRestoreFailedEvent?.Invoke (this, eventArgs);
+    }
 
-		public void EnableCurrentSolutionForRestore (bool fromActivation)
-		{
-			throw new NotImplementedException ();
-		}
+    public void EnableCurrentSolutionForRestore (bool fromActivation)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Dictionary<string, List<PackageRestoreData>> PackagesInSolution =
-			new Dictionary<string, List<PackageRestoreData>> ();
+    public Dictionary<string, List<PackageRestoreData>> PackagesInSolution =
+      new Dictionary<string, List<PackageRestoreData>> ();
 
-		public void AddUnrestoredPackageForProject (string projectName, string solutionDirectory)
-		{
-			AddPackageForProject (projectName, solutionDirectory, isMissing: true);
-		}
+    public void AddUnrestoredPackageForProject (string projectName, string solutionDirectory)
+    {
+      AddPackageForProject (projectName, solutionDirectory, isMissing: true);
+    }
 
-		public void AddRestoredPackageForProject (string projectName, string solutionDirectory)
-		{
-			AddPackageForProject (projectName, solutionDirectory, isMissing: false);
-		}
+    public void AddRestoredPackageForProject (string projectName, string solutionDirectory)
+    {
+      AddPackageForProject (projectName, solutionDirectory, isMissing: false);
+    }
 
-		public void AddPackageForProject (string projectName, string solutionDirectory, bool isMissing)
-		{
-			var packageReference = new PackageReference (
-				new PackageIdentity ("Test", new NuGetVersion ("1.0")),
-				new NuGetFramework ("any"));
+    public void AddPackageForProject (string projectName, string solutionDirectory, bool isMissing)
+    {
+      var packageReference = new PackageReference (
+        new PackageIdentity ("Test", new NuGetVersion ("1.0")),
+        new NuGetFramework ("any"));
 
-			var restoreData = new PackageRestoreData (
-				packageReference,
-				new [] { projectName },
-				isMissing);
+      var restoreData = new PackageRestoreData (
+        packageReference,
+        new [] { projectName },
+        isMissing);
 
-			var restoreDataList = new List<PackageRestoreData> ();
-			restoreDataList.Add (restoreData);
-			PackagesInSolution [solutionDirectory] = restoreDataList;
-		}
+      var restoreDataList = new List<PackageRestoreData> ();
+      restoreDataList.Add (restoreData);
+      PackagesInSolution [solutionDirectory] = restoreDataList;
+    }
 
-		public Task<IEnumerable<PackageRestoreData>> GetPackagesInSolutionAsync (
-			string solutionDirectory,
-			CancellationToken token)
-		{
-			List<PackageRestoreData> restoreData = null;
-			if (!PackagesInSolution.TryGetValue (solutionDirectory, out restoreData))
-				restoreData = new List<PackageRestoreData> ();
+    public Task<IEnumerable<PackageRestoreData>> GetPackagesInSolutionAsync (
+      string solutionDirectory,
+      CancellationToken token)
+    {
+      List<PackageRestoreData> restoreData = null;
+      if (!PackagesInSolution.TryGetValue (solutionDirectory, out restoreData))
+        restoreData = new List<PackageRestoreData> ();
 
-			return Task.FromResult (restoreData.AsEnumerable ());
-		}
+      return Task.FromResult (restoreData.AsEnumerable ());
+    }
 
-		public Task RaisePackagesMissingEventForSolutionAsync (string solutionDirectory, CancellationToken token)
-		{
-			throw new NotImplementedException ();
-		}
+    public Task RaisePackagesMissingEventForSolutionAsync (string solutionDirectory, CancellationToken token)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Task<PackageRestoreResult> RestoreMissingPackagesAsync (
-			string solutionDirectory,
-			IEnumerable<PackageRestoreData> packages,
-			INuGetProjectContext nuGetProjectContext,
-			PackageDownloadContext downloadContext,
-			CancellationToken token)
-		{
-			RestoreMissingPackagesSolutionDirectory = solutionDirectory;
-			PackagesToBeRestored = packages.ToList ();
-			RestoreMissingPackagesProjectContext = nuGetProjectContext;
-			RestoreMissingPackagesCancellationToken = token;
+    public Task<PackageRestoreResult> RestoreMissingPackagesAsync (
+      string solutionDirectory,
+      IEnumerable<PackageRestoreData> packages,
+      INuGetProjectContext nuGetProjectContext,
+      PackageDownloadContext downloadContext,
+      CancellationToken token)
+    {
+      RestoreMissingPackagesSolutionDirectory = solutionDirectory;
+      PackagesToBeRestored = packages.ToList ();
+      RestoreMissingPackagesProjectContext = nuGetProjectContext;
+      RestoreMissingPackagesCancellationToken = token;
 
-			BeforeRestoreMissingPackagesAsync ();
+      BeforeRestoreMissingPackagesAsync ();
 
-			return Task.FromResult (RestoreResult);
-		}
+      return Task.FromResult (RestoreResult);
+    }
 
-		public string RestoreMissingPackagesSolutionDirectory;
-		public INuGetProjectContext RestoreMissingPackagesProjectContext;
-		public CancellationToken RestoreMissingPackagesCancellationToken;
-		public List<PackageRestoreData> PackagesToBeRestored;
+    public string RestoreMissingPackagesSolutionDirectory;
+    public INuGetProjectContext RestoreMissingPackagesProjectContext;
+    public CancellationToken RestoreMissingPackagesCancellationToken;
+    public List<PackageRestoreData> PackagesToBeRestored;
 
-		public PackageRestoreResult RestoreResult = new PackageRestoreResult (true, new PackageIdentity[0]);
+    public PackageRestoreResult RestoreResult = new PackageRestoreResult (true, new PackageIdentity[0]);
 
-		public Action BeforeRestoreMissingPackagesAsync = () => { };
+    public Action BeforeRestoreMissingPackagesAsync = () => { };
 
-		public Task<PackageRestoreResult> RestoreMissingPackagesInSolutionAsync (string solutionDirectory, INuGetProjectContext nuGetProjectContext, CancellationToken token)
-		{
-			throw new NotImplementedException ();
-		}
+    public Task<PackageRestoreResult> RestoreMissingPackagesInSolutionAsync (string solutionDirectory, INuGetProjectContext nuGetProjectContext, CancellationToken token)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public IEnumerable<PackageRestoreData> GetPackagesRestoreData (
-			string solutionDirectory,
-			Dictionary<PackageReference, List<string>> packageReferencesDict)
-		{
-			throw new NotImplementedException ();
-		}
+    public IEnumerable<PackageRestoreData> GetPackagesRestoreData (
+      string solutionDirectory,
+      Dictionary<PackageReference, List<string>> packageReferencesDict)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Task<PackageRestoreResult> RestoreMissingPackagesInSolutionAsync (string solutionDirectory, INuGetProjectContext nuGetProjectContext, ILogger logger, CancellationToken token)
-		{
-			throw new NotImplementedException ();
-		}
+    public Task<PackageRestoreResult> RestoreMissingPackagesInSolutionAsync (string solutionDirectory, INuGetProjectContext nuGetProjectContext, ILogger logger, CancellationToken token)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Task<PackageRestoreResult> RestoreMissingPackagesAsync (string solutionDirectory, IEnumerable<PackageRestoreData> packages, INuGetProjectContext nuGetProjectContext, PackageDownloadContext downloadContext, ILogger logger, CancellationToken token)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public Task<PackageRestoreResult> RestoreMissingPackagesAsync (string solutionDirectory, IEnumerable<PackageRestoreData> packages, INuGetProjectContext nuGetProjectContext, PackageDownloadContext downloadContext, ILogger logger, CancellationToken token)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }
 

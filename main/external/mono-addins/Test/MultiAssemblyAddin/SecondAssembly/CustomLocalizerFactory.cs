@@ -29,19 +29,19 @@ using Mono.Addins.Localization;
 
 namespace SecondAssembly
 {
-	public class CustomLocalizerFactory : IAddinLocalizerFactory
-	{
-		sealed class Localizer : IAddinLocalizer
-		{
-			public string GetString (string msgid)
-			{
-				return "loc: " + msgid;
-			}
-		}
+  public class CustomLocalizerFactory : IAddinLocalizerFactory
+  {
+    sealed class Localizer : IAddinLocalizer
+    {
+      public string GetString (string msgid)
+      {
+        return "loc: " + msgid;
+      }
+    }
 
-		public IAddinLocalizer CreateLocalizer (RuntimeAddin addin, NodeElement element)
-		{
-			return new Localizer ();
-		}
-	}
+    public IAddinLocalizer CreateLocalizer (RuntimeAddin addin, NodeElement element)
+    {
+      return new Localizer ();
+    }
+  }
 }

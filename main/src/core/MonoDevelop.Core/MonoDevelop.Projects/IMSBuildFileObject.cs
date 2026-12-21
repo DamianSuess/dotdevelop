@@ -28,10 +28,10 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects
 {
-	public interface IMSBuildFileObject: IWorkspaceFileObject
-	{
-		MSBuildFileFormat FileFormat { get; }
-		void ConvertToFormat (MSBuildFileFormat format);
-	}
+  public interface IMSBuildFileObject: IWorkspaceFileObject
+  {
+    MSBuildFileFormat FileFormat { get; }
+    void ConvertToFormat (MSBuildFileFormat format);
+  }
 }
 

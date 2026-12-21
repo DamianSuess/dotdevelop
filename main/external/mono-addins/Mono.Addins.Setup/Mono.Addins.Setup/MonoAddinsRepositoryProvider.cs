@@ -26,18 +26,18 @@
 using System;
 namespace Mono.Addins.Setup
 {
-	class MonoAddinsRepositoryProvider : AddinRepositoryProvider
-	{
-		private readonly SetupService service;
+  class MonoAddinsRepositoryProvider : AddinRepositoryProvider
+  {
+    private readonly SetupService service;
 
-		public MonoAddinsRepositoryProvider (SetupService service)
-		{
-			this.service = service;
-		}
+    public MonoAddinsRepositoryProvider (SetupService service)
+    {
+      this.service = service;
+    }
 
-		public override Repository DownloadRepository (IProgressMonitor monitor, Uri absUri, AddinRepository rr)
-		{
-			return (Repository)service.Store.DownloadObject (monitor, absUri.ToString (), typeof (Repository));
-		}
-	}
+    public override Repository DownloadRepository (IProgressMonitor monitor, Uri absUri, AddinRepository rr)
+    {
+      return (Repository)service.Store.DownloadObject (monitor, absUri.ToString (), typeof (Repository));
+    }
+  }
 }

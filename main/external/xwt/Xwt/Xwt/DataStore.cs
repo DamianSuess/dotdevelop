@@ -28,11 +28,11 @@ using System;
 
 namespace Xwt
 {
-	public class DataStore
-	{
-		public DataStore ()
-		{
-		}
-	}
+  public class DataStore
+  {
+    public DataStore ()
+    {
+    }
+  }
 }
 

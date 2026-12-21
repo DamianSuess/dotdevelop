@@ -28,27 +28,27 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests
 {
-	[TestFixture]
-	public abstract class CodeCompletionTests : DebugTests
-	{
-		public CodeCompletionTests (string engineId) : base (engineId)
-		{
-		}
+  [TestFixture]
+  public abstract class CodeCompletionTests : DebugTests
+  {
+    public CodeCompletionTests (string engineId) : base (engineId)
+    {
+    }
 
-		[TestFixtureSetUp]
-		public override void SetUp ()
-		{
-			base.SetUp ();
+    [TestFixtureSetUp]
+    public override void SetUp ()
+    {
+      base.SetUp ();
 
-			Start ("TestEvaluation");
-		}
+      Start ("TestEvaluation");
+    }
 
-		[Test]
-		public void SimpleVariablesList ()
-		{
-			var completionData = Session.ActiveThread.Backtrace.GetFrame (0).GetExpressionCompletionData ("");
-			if (!IsVsDebugger) // FIXME: how do we get an Items.Count of less than 0???
-				Assert.Less (0, completionData.Items.Count);
-		}
-	}
+    [Test]
+    public void SimpleVariablesList ()
+    {
+      var completionData = Session.ActiveThread.Backtrace.GetFrame (0).GetExpressionCompletionData ("");
+      if (!IsVsDebugger) // FIXME: how do we get an Items.Count of less than 0???
+        Assert.Less (0, completionData.Items.Count);
+    }
+  }
 }

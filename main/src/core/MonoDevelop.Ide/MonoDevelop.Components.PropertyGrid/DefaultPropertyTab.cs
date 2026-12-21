@@ -5,7 +5,7 @@
  * editing of all of an object's public properties 
  * 
  * Authors: 
- * 	Michael Hutchinson <m.j.hutchinson@gmail.com>
+ *   Michael Hutchinson <m.j.hutchinson@gmail.com>
  *  
  * Copyright (C) 2005 Michael Hutchinson
  *
@@ -38,61 +38,61 @@ using MonoDevelop.Core;
  
 namespace MonoDevelop.Components.PropertyGrid
 {
-	public class DefaultPropertyTab : PropertyTab
-	{
-		public DefaultPropertyTab ()
-			: base ()
-		{
-		}
-		
-		public override string TabName {
-			get {return GettextCatalog.GetString ("Properties"); }
-		}
-		
-		public override bool CanExtend (object extendee)
-		{
-			return true;
-		}
-		
-		public override PropertyDescriptor GetDefaultProperty (object component)
-		{
-			if (component == null)
-				return null;
-			return TypeDescriptor.GetDefaultProperty (component);			
-		}
-		
-		public override PropertyDescriptorCollection GetProperties (object component, Attribute[] attributes)
-		{
-			if (component == null)
-				return new PropertyDescriptorCollection (new PropertyDescriptor[] {});
-			return TypeDescriptor.GetProperties (component);
-		}
-	}
-	
-	public abstract class PropertyTab
-	{
-		public abstract string TabName { get; }
-		public abstract bool CanExtend (object extendee);
-		public abstract PropertyDescriptor GetDefaultProperty (object component);
-		public abstract PropertyDescriptorCollection GetProperties (object component, Attribute[] attributes);
-		
-		public PropertyDescriptorCollection GetProperties (object component)
-		{
-			return GetProperties (component, null);
-		}
-		
-		public Xwt.Drawing.Image GetIcon ()
-		{
-			using (var stream = GetType ().Assembly.GetManifestResourceStream (GetType ().FullName + ".bmp")) {
-				if (stream != null) {
-					try {
-						return new Gdk.Pixbuf (stream).ToXwtImage ();
-					} catch (Exception e) {
-						LoggingService.LogError ("Can't create pixbuf from resource:" + GetType ().FullName + ".bmp", e);
-					}
-				}
-			}
-			return null;
-		}
-	}
+  public class DefaultPropertyTab : PropertyTab
+  {
+    public DefaultPropertyTab ()
+      : base ()
+    {
+    }
+    
+    public override string TabName {
+      get {return GettextCatalog.GetString ("Properties"); }
+    }
+    
+    public override bool CanExtend (object extendee)
+    {
+      return true;
+    }
+    
+    public override PropertyDescriptor GetDefaultProperty (object component)
+    {
+      if (component == null)
+        return null;
+      return TypeDescriptor.GetDefaultProperty (component);      
+    }
+    
+    public override PropertyDescriptorCollection GetProperties (object component, Attribute[] attributes)
+    {
+      if (component == null)
+        return new PropertyDescriptorCollection (new PropertyDescriptor[] {});
+      return TypeDescriptor.GetProperties (component);
+    }
+  }
+  
+  public abstract class PropertyTab
+  {
+    public abstract string TabName { get; }
+    public abstract bool CanExtend (object extendee);
+    public abstract PropertyDescriptor GetDefaultProperty (object component);
+    public abstract PropertyDescriptorCollection GetProperties (object component, Attribute[] attributes);
+    
+    public PropertyDescriptorCollection GetProperties (object component)
+    {
+      return GetProperties (component, null);
+    }
+    
+    public Xwt.Drawing.Image GetIcon ()
+    {
+      using (var stream = GetType ().Assembly.GetManifestResourceStream (GetType ().FullName + ".bmp")) {
+        if (stream != null) {
+          try {
+            return new Gdk.Pixbuf (stream).ToXwtImage ();
+          } catch (Exception e) {
+            LoggingService.LogError ("Can't create pixbuf from resource:" + GetType ().FullName + ".bmp", e);
+          }
+        }
+      }
+      return null;
+    }
+  }
 }

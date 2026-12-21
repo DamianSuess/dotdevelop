@@ -10,46 +10,46 @@ using Microsoft.VisualStudio.Text.Projection;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	interface IMonoDevelopHostDocument
-	{
-		/// <summary>
-		/// Updates the text of the document.
-		/// </summary>
-		void UpdateText (SourceText newText);
+  interface IMonoDevelopHostDocument
+  {
+    /// <summary>
+    /// Updates the text of the document.
+    /// </summary>
+    void UpdateText (SourceText newText);
 
-		IProjectionBuffer TopBuffer { get; }
-	}
+    IProjectionBuffer TopBuffer { get; }
+  }
 
-	static class MonoDevelopHostDocumentRegistration
-	{
-		internal static void Register (ITextBuffer textBuffer, IMonoDevelopHostDocument hostDocument)
-		{
-			textBuffer?.Properties.AddProperty (typeof (IMonoDevelopHostDocument), hostDocument);
-		}
+  static class MonoDevelopHostDocumentRegistration
+  {
+    internal static void Register (ITextBuffer textBuffer, IMonoDevelopHostDocument hostDocument)
+    {
+      textBuffer?.Properties.AddProperty (typeof (IMonoDevelopHostDocument), hostDocument);
+    }
 
-		internal static void UnRegister(ITextBuffer textBuffer)
-		{
-			textBuffer?.Properties.RemoveProperty (typeof (IMonoDevelopHostDocument));
-		}
+    internal static void UnRegister(ITextBuffer textBuffer)
+    {
+      textBuffer?.Properties.RemoveProperty (typeof (IMonoDevelopHostDocument));
+    }
 
-		internal static IMonoDevelopHostDocument FromDocument (Document document)
-		{
-			return FromDocument ((TextDocument)document);
-		}
+    internal static IMonoDevelopHostDocument FromDocument (Document document)
+    {
+      return FromDocument ((TextDocument)document);
+    }
 
-		internal static IMonoDevelopHostDocument FromDocument(TextDocument document)
-		{
-			IMonoDevelopHostDocument containedDocument = null;
-			if (document.TryGetText (out SourceText sourceText)) {
-				ITextBuffer textBuffer = sourceText.Container.TryGetTextBuffer ();
-				var properties = textBuffer?.Properties;
-				if (properties == null)
-					return null;
-				if (properties.ContainsProperty (typeof (IMonoDevelopHostDocument)))
-					containedDocument = properties.GetProperty<IMonoDevelopHostDocument> (typeof (IMonoDevelopHostDocument));
-			}
+    internal static IMonoDevelopHostDocument FromDocument(TextDocument document)
+    {
+      IMonoDevelopHostDocument containedDocument = null;
+      if (document.TryGetText (out SourceText sourceText)) {
+        ITextBuffer textBuffer = sourceText.Container.TryGetTextBuffer ();
+        var properties = textBuffer?.Properties;
+        if (properties == null)
+          return null;
+        if (properties.ContainsProperty (typeof (IMonoDevelopHostDocument)))
+          containedDocument = properties.GetProperty<IMonoDevelopHostDocument> (typeof (IMonoDevelopHostDocument));
+      }
 
-			return containedDocument;
-		}
-	}
+      return containedDocument;
+    }
+  }
 }

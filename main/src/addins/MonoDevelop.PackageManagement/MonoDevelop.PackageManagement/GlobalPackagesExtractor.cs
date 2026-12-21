@@ -41,85 +41,85 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class GlobalPackagesExtractor
-	{
-		const int BufferSize = 8192;
+  internal static class GlobalPackagesExtractor
+  {
+    const int BufferSize = 8192;
 
-		public static async Task Extract (
-			Solution solution,
-			PackageIdentity packageIdentity,
-			DownloadResourceResult downloadResult,
-			INuGetProjectContext context,
-			CancellationToken token)
-		{
-			string globalPackagesFolder = await GetPackagesDirectory (solution);
+    public static async Task Extract (
+      Solution solution,
+      PackageIdentity packageIdentity,
+      DownloadResourceResult downloadResult,
+      INuGetProjectContext context,
+      CancellationToken token)
+    {
+      string globalPackagesFolder = await GetPackagesDirectory (solution);
 
-			var defaultPackagePathResolver = new VersionFolderPathResolver (globalPackagesFolder);
+      var defaultPackagePathResolver = new VersionFolderPathResolver (globalPackagesFolder);
 
-			string hashPath = defaultPackagePathResolver.GetHashPath (packageIdentity.Id, packageIdentity.Version);
+      string hashPath = defaultPackagePathResolver.GetHashPath (packageIdentity.Id, packageIdentity.Version);
 
-			if (File.Exists (hashPath))
-				return;
+      if (File.Exists (hashPath))
+        return;
 
-			var logger = new LoggerAdapter (context);
-			var solutionManager = new MonoDevelopSolutionManager (solution);
-			var clientPolicyContext = ClientPolicyContext.GetClientPolicy (solutionManager.Settings, logger);
+      var logger = new LoggerAdapter (context);
+      var solutionManager = new MonoDevelopSolutionManager (solution);
+      var clientPolicyContext = ClientPolicyContext.GetClientPolicy (solutionManager.Settings, logger);
 
-			var packageExtractionContext = new PackageExtractionContext (
-				PackageSaveMode.Defaultv3,
-				PackageExtractionBehavior.XmlDocFileSaveMode,
-				clientPolicyContext,
-				logger);
+      var packageExtractionContext = new PackageExtractionContext (
+        PackageSaveMode.Defaultv3,
+        PackageExtractionBehavior.XmlDocFileSaveMode,
+        clientPolicyContext,
+        logger);
 
-			downloadResult.PackageStream.Position = 0;
-			await PackageExtractor.InstallFromSourceAsync (
-				downloadResult.PackageSource,
-				packageIdentity,
-				stream => downloadResult.PackageStream.CopyToAsync (stream, BufferSize, token),
-				defaultPackagePathResolver,
-				packageExtractionContext,
-				token);
-		}
+      downloadResult.PackageStream.Position = 0;
+      await PackageExtractor.InstallFromSourceAsync (
+        downloadResult.PackageSource,
+        packageIdentity,
+        stream => downloadResult.PackageStream.CopyToAsync (stream, BufferSize, token),
+        defaultPackagePathResolver,
+        packageExtractionContext,
+        token);
+    }
 
-		static Task<string> GetPackagesDirectory (Solution solution)
-		{
-			return Runtime.RunInMainThread (() => {
-				return MSBuildNuGetImportGenerator.GetPackagesRootDirectory (solution);
-			});
-		}
+    static Task<string> GetPackagesDirectory (Solution solution)
+    {
+      return Runtime.RunInMainThread (() => {
+        return MSBuildNuGetImportGenerator.GetPackagesRootDirectory (solution);
+      });
+    }
 
-		public static async Task Download (
-			IMonoDevelopSolutionManager solutionManager,
-			PackageIdentity packageIdentity,
-			INuGetProjectContext context,
-			CancellationToken token)
-		{
-			if (!IsMissing (solutionManager, packageIdentity))
-				return;
+    public static async Task Download (
+      IMonoDevelopSolutionManager solutionManager,
+      PackageIdentity packageIdentity,
+      INuGetProjectContext context,
+      CancellationToken token)
+    {
+      if (!IsMissing (solutionManager, packageIdentity))
+        return;
 
-			using (var sourceCacheContext = new SourceCacheContext ()) {
-				var downloadContext = new PackageDownloadContext (sourceCacheContext);
+      using (var sourceCacheContext = new SourceCacheContext ()) {
+        var downloadContext = new PackageDownloadContext (sourceCacheContext);
 
-				await PackageDownloader.GetDownloadResourceResultAsync (
-					solutionManager.CreateSourceRepositoryProvider ().GetRepositories (),
-					packageIdentity,
-					downloadContext,
-					SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings),
-					new LoggerAdapter (context),
-					token);
-			}
-		}
+        await PackageDownloader.GetDownloadResourceResultAsync (
+          solutionManager.CreateSourceRepositoryProvider ().GetRepositories (),
+          packageIdentity,
+          downloadContext,
+          SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings),
+          new LoggerAdapter (context),
+          token);
+      }
+    }
 
-		public static bool IsMissing (
-			IMonoDevelopSolutionManager solutionManager,
-			PackageIdentity packageIdentity)
-		{
-			string globalPackagesFolder = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings);
-			var defaultPackagePathResolver = new VersionFolderPathResolver (globalPackagesFolder);
+    public static bool IsMissing (
+      IMonoDevelopSolutionManager solutionManager,
+      PackageIdentity packageIdentity)
+    {
+      string globalPackagesFolder = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings);
+      var defaultPackagePathResolver = new VersionFolderPathResolver (globalPackagesFolder);
 
-			string hashPath = defaultPackagePathResolver.GetHashPath (packageIdentity.Id, packageIdentity.Version);
+      string hashPath = defaultPackagePathResolver.GetHashPath (packageIdentity.Id, packageIdentity.Version);
 
-			return !File.Exists (hashPath);
-		}
-	}
+      return !File.Exists (hashPath);
+    }
+  }
 }

@@ -21,22 +21,22 @@
 
 namespace Microsoft.VisualStudio.Text.Projection
 {
-	/// <summary>
-	/// An extension point for the text view construction process to provide
-	/// a surface projection buffer for the ITextDataModel.
-	/// Razor provides an implementation that returns the top HtmlxProjection
-	/// buffer, which projects into C#, CSS, JavaScript, inert and ultimately
-	/// RazorCoreCSharp (disk buffer).
-	/// </summary>
-	public interface IProjectionBufferProvider
-	{
-		/// <summary>
-		/// Given the disk buffer (bottom buffer) return an optional projection buffer
-		/// to use as the top buffer (surface buffer) in the buffer graph.
-		/// </summary>
-		/// <param name="diskBuffer">Buffer that corresponds to the text document on disk.</param>
-		/// <param name="projectionBuffer">Buffer that should be used as the surface buffer of the text view.</param>
-		/// <returns>true if the projection buffer was provided, false to fall back to the default (no projection).</returns>
-		bool TryGetProjectionBuffer (ITextBuffer diskBuffer, out ITextBuffer projectionBuffer);
-	}
+  /// <summary>
+  /// An extension point for the text view construction process to provide
+  /// a surface projection buffer for the ITextDataModel.
+  /// Razor provides an implementation that returns the top HtmlxProjection
+  /// buffer, which projects into C#, CSS, JavaScript, inert and ultimately
+  /// RazorCoreCSharp (disk buffer).
+  /// </summary>
+  public interface IProjectionBufferProvider
+  {
+    /// <summary>
+    /// Given the disk buffer (bottom buffer) return an optional projection buffer
+    /// to use as the top buffer (surface buffer) in the buffer graph.
+    /// </summary>
+    /// <param name="diskBuffer">Buffer that corresponds to the text document on disk.</param>
+    /// <param name="projectionBuffer">Buffer that should be used as the surface buffer of the text view.</param>
+    /// <returns>true if the projection buffer was provided, false to fall back to the default (no projection).</returns>
+    bool TryGetProjectionBuffer (ITextBuffer diskBuffer, out ITextBuffer projectionBuffer);
+  }
 }

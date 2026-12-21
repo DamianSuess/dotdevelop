@@ -33,51 +33,51 @@ using Gtk;
 
 namespace MonoDevelop.Ide.Gui
 {
-	class BackgroundProgressMonitor: ProgressMonitor
-	{
-		string title;
-		StatusBarIcon icon;
-		
-		public BackgroundProgressMonitor (string title, IconId iconName)
-		{
-			this.title = title;
-			if (!iconName.IsNull) {
-				Application.Invoke ((o, args) => {
-					var img = ImageService.GetIcon (iconName, IconSize.Menu);
-					icon = IdeApp.Workbench.StatusBar.ShowStatusIcon (img);
-					icon.Title = GettextCatalog.GetString ("Background Progress");
-					icon.Help = GettextCatalog.GetString ("An operation is occuring in the background");
-					if (icon == null)
-						LoggingService.LogError ("Icon '" + iconName + "' not found.");
-				});
-			}
-		}
-		
-		protected override void OnProgressChanged ()
-		{
-			if (icon == null)
-				return;
-			string tip;
-			if (ProgressIsUnknown)
-				tip = string.Format ("{0}\n{1}", title, CurrentTaskName);
-			else
-				tip = string.Format ("{0} ({1}%)\n{2}", title, (int)(Progress * 100), CurrentTaskName);
-				
-			Application.Invoke ((o, args) => {
-				if (icon != null)
-					icon.ToolTip = tip;
-			});
-		}
+  class BackgroundProgressMonitor: ProgressMonitor
+  {
+    string title;
+    StatusBarIcon icon;
+    
+    public BackgroundProgressMonitor (string title, IconId iconName)
+    {
+      this.title = title;
+      if (!iconName.IsNull) {
+        Application.Invoke ((o, args) => {
+          var img = ImageService.GetIcon (iconName, IconSize.Menu);
+          icon = IdeApp.Workbench.StatusBar.ShowStatusIcon (img);
+          icon.Title = GettextCatalog.GetString ("Background Progress");
+          icon.Help = GettextCatalog.GetString ("An operation is occuring in the background");
+          if (icon == null)
+            LoggingService.LogError ("Icon '" + iconName + "' not found.");
+        });
+      }
+    }
+    
+    protected override void OnProgressChanged ()
+    {
+      if (icon == null)
+        return;
+      string tip;
+      if (ProgressIsUnknown)
+        tip = string.Format ("{0}\n{1}", title, CurrentTaskName);
+      else
+        tip = string.Format ("{0} ({1}%)\n{2}", title, (int)(Progress * 100), CurrentTaskName);
+        
+      Application.Invoke ((o, args) => {
+        if (icon != null)
+          icon.ToolTip = tip;
+      });
+    }
 
-		protected override void OnDispose (bool disposing)
-		{
-			base.OnDispose (disposing);
-			Application.Invoke ((o, args) => {
-				if (icon != null) {
-					icon.Dispose ();
-					icon = null;
-				}
-			});
-		}
-	}
+    protected override void OnDispose (bool disposing)
+    {
+      base.OnDispose (disposing);
+      Application.Invoke ((o, args) => {
+        if (icon != null) {
+          icon.Dispose ();
+          icon = null;
+        }
+      });
+    }
+  }
 }

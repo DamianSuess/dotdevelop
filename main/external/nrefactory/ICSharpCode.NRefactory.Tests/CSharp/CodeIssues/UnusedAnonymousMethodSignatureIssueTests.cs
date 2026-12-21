@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UnusedAnonymousMethodSignatureIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleUsage ()
-		{
-			Test<UnusedAnonymousMethodSignatureIssue>(@"
+  [TestFixture]
+  public class UnusedAnonymousMethodSignatureIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleUsage ()
+    {
+      Test<UnusedAnonymousMethodSignatureIssue>(@"
 using System;
 
 class TestClass
@@ -54,12 +54,12 @@ class TestClass
 		Action<int> x = delegate {};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNecessaryParameter ()
-		{
-			TestWrongContext<UnusedAnonymousMethodSignatureIssue>(@"
+    [Test]
+    public void TestNecessaryParameter ()
+    {
+      TestWrongContext<UnusedAnonymousMethodSignatureIssue>(@"
 class TestClass
 {
 	void TestMethod()
@@ -68,12 +68,12 @@ class TestClass
 		Action<int> x = delegate(int p, int q) { Console.WriteLine(p); };
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestVisitChild ()
-		{
-			Test<UnusedAnonymousMethodSignatureIssue>(@"
+    [Test]
+    public void TestVisitChild ()
+    {
+      Test<UnusedAnonymousMethodSignatureIssue>(@"
 using System;
 
 class TestClass
@@ -98,12 +98,12 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAmbiguousCase ()
-		{
-			TestWrongContext<UnusedAnonymousMethodSignatureIssue>(@"
+    [Test]
+    public void TestAmbiguousCase ()
+    {
+      TestWrongContext<UnusedAnonymousMethodSignatureIssue>(@"
 using System;
 class TestClass
 {
@@ -115,15 +115,15 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 15058 - Wrong context for unused parameter list 
-		/// </summary>
-		[Test]
-		public void TestBug15058 ()
-		{
-			TestWrongContext<UnusedAnonymousMethodSignatureIssue>(@"
+    /// <summary>
+    /// Bug 15058 - Wrong context for unused parameter list 
+    /// </summary>
+    [Test]
+    public void TestBug15058 ()
+    {
+      TestWrongContext<UnusedAnonymousMethodSignatureIssue>(@"
 using System;
 using System.Threading;
 
@@ -135,6 +135,6 @@ class TestClass
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }

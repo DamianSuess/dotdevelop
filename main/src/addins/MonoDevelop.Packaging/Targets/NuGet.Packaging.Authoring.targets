@@ -11,13 +11,13 @@ Copyright (c) .NET Foundation. All rights reserved.
 -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
-	<PropertyGroup>
-		<PrepareForRunDependsOn></PrepareForRunDependsOn>
-	</PropertyGroup>
+  <PropertyGroup>
+    <PrepareForRunDependsOn></PrepareForRunDependsOn>
+  </PropertyGroup>
 
-	<Target Name="CreateManifestResourceNames" />
-	<Target Name="CoreCompile" />
+  <Target Name="CreateManifestResourceNames" />
+  <Target Name="CoreCompile" />
 
-	<Import Project="$(MSBuildProjectDirectory)\$(MSBuildProjectName).nuget.targets"
-		Condition="Exists('$(MSBuildProjectDirectory)\$(MSBuildProjectName).nuget.targets') AND '$(IncludeNuGetImports)' != 'false'" />
+  <Import Project="$(MSBuildProjectDirectory)\$(MSBuildProjectName).nuget.targets"
+    Condition="Exists('$(MSBuildProjectDirectory)\$(MSBuildProjectName).nuget.targets') AND '$(IncludeNuGetImports)' != 'false'" />
 </Project>

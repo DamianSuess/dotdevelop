@@ -30,114 +30,114 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantDefaultFieldInitializerIssueTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class RedundantDefaultFieldInitializerIssueTests : InspectionActionTestBase
+  {
 
-	    [Test]
-		public void TestRedundantIntInitializer ()
-		{
-			var input = @"
+      [Test]
+    public void TestRedundantIntInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	int i = 0;
 	long l = 0L;
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int i;
 	long l;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 2, output);
-		}
+      Test<RedundantDefaultFieldInitializerIssue> (input, 2, output);
+    }
 
-		[Test]
-		public void TestRedundantFloatInitializer ()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantFloatInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	double d = 0;
 	double d2 = 0.0;
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	double d;
 	double d2;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 2, output);
-		}
+      Test<RedundantDefaultFieldInitializerIssue> (input, 2, output);
+    }
 
-		[Test]
-		public void TestRedundantBooleanInitializer ()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantBooleanInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	bool x = false;
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	bool x;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
-		}
+      Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestRedundantCharInitializer ()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantCharInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	char ch = '\0';
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	char ch;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
-		}
+      Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestRedundantReferenceTypeInitializer ()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantReferenceTypeInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	string str = null;
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	string str;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
-		}
+      Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestRedundantDynamicInitializer ()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantDynamicInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	dynamic x = null, y = null;
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	dynamic x, y;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 2, output);
-		}
+      Test<RedundantDefaultFieldInitializerIssue> (input, 2, output);
+    }
 
-		[Test]
-		public void TestRedundantStructInitializer ()
-		{
-			var input = @"
+    [Test]
+    public void TestRedundantStructInitializer ()
+    {
+      var input = @"
 struct TestStruct
 {
 }
@@ -145,7 +145,7 @@ class TestClass
 {
 	TestStruct x = new TestStruct ();
 }";
-			var output = @"
+      var output = @"
 struct TestStruct
 {
 }
@@ -153,39 +153,39 @@ class TestClass
 {
 	TestStruct x;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
-		}
-		
-		[Test]
-		public void TestRedundantNullableInitializer ()
-		{
-			var input = @"
+      Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
+    }
+    
+    [Test]
+    public void TestRedundantNullableInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	int? i = null;
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int? i;
 }";
-			Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
-		}
-		
-		
-		[Test]
-		public void TestRedundantConstantBug ()
-		{
-			Test<RedundantDefaultFieldInitializerIssue> (@"class Test { const int foo = 0;  }", 0);
-		}
+      Test<RedundantDefaultFieldInitializerIssue> (input, 1, output);
+    }
+    
+    
+    [Test]
+    public void TestRedundantConstantBug ()
+    {
+      Test<RedundantDefaultFieldInitializerIssue> (@"class Test { const int foo = 0;  }", 0);
+    }
 
-		[Test]
-		public void TestRedundantReadOnlyBug ()
-		{
-			Test<RedundantDefaultFieldInitializerIssue> (@"struct Test { static readonly Test foo = new Test ();  }", 0);
-		}
+    [Test]
+    public void TestRedundantReadOnlyBug ()
+    {
+      Test<RedundantDefaultFieldInitializerIssue> (@"struct Test { static readonly Test foo = new Test ();  }", 0);
+    }
 
-		[Test]
+    [Test]
         public void TestDisable()
         {
             var input = @"
@@ -200,5 +200,5 @@ class TestClass
 
 
 
-	}
+  }
 }

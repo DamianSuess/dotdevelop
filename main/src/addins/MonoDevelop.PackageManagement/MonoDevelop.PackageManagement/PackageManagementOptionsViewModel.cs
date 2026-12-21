@@ -28,29 +28,29 @@
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementOptionsViewModel : ViewModelBase<PackageManagementOptionsViewModel>
-	{
-		PackageManagementOptions options;
+  internal class PackageManagementOptionsViewModel : ViewModelBase<PackageManagementOptionsViewModel>
+  {
+    PackageManagementOptions options;
 
-		public PackageManagementOptionsViewModel ()
-			: this (PackageManagementServices.Options)
-		{
-		}
+    public PackageManagementOptionsViewModel ()
+      : this (PackageManagementServices.Options)
+    {
+    }
 
-		public PackageManagementOptionsViewModel (PackageManagementOptions options)
-		{
-			this.options = options;
-			this.IsAutomaticPackageRestoreOnOpeningSolutionEnabled = options.IsAutomaticPackageRestoreOnOpeningSolutionEnabled;
-			this.IsCheckForPackageUpdatesOnOpeningSolutionEnabled = options.IsCheckForPackageUpdatesOnOpeningSolutionEnabled;
-		}
+    public PackageManagementOptionsViewModel (PackageManagementOptions options)
+    {
+      this.options = options;
+      this.IsAutomaticPackageRestoreOnOpeningSolutionEnabled = options.IsAutomaticPackageRestoreOnOpeningSolutionEnabled;
+      this.IsCheckForPackageUpdatesOnOpeningSolutionEnabled = options.IsCheckForPackageUpdatesOnOpeningSolutionEnabled;
+    }
 
-		public bool IsAutomaticPackageRestoreOnOpeningSolutionEnabled { get; set; }
-		public bool IsCheckForPackageUpdatesOnOpeningSolutionEnabled { get; set; }
+    public bool IsAutomaticPackageRestoreOnOpeningSolutionEnabled { get; set; }
+    public bool IsCheckForPackageUpdatesOnOpeningSolutionEnabled { get; set; }
 
-		public void SaveOptions()
-		{
-			options.IsAutomaticPackageRestoreOnOpeningSolutionEnabled = IsAutomaticPackageRestoreOnOpeningSolutionEnabled;
-			options.IsCheckForPackageUpdatesOnOpeningSolutionEnabled = IsCheckForPackageUpdatesOnOpeningSolutionEnabled;
-		}
-	}
+    public void SaveOptions()
+    {
+      options.IsAutomaticPackageRestoreOnOpeningSolutionEnabled = IsAutomaticPackageRestoreOnOpeningSolutionEnabled;
+      options.IsCheckForPackageUpdatesOnOpeningSolutionEnabled = IsCheckForPackageUpdatesOnOpeningSolutionEnabled;
+    }
+  }
 }

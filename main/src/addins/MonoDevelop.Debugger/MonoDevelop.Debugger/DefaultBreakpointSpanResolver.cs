@@ -31,17 +31,17 @@ using Microsoft.VisualStudio.Text;
 
 namespace MonoDevelop.Debugger
 {
-	public class DefaultBreakpointSpanResolver : IBreakpointSpanResolver
-	{
-		public Task<Span> GetBreakpointSpanAsync (ITextBuffer buffer, int position, CancellationToken cancellationToken)
-		{
-			try {
-				var line = buffer.CurrentSnapshot.GetLineFromPosition (position);
+  public class DefaultBreakpointSpanResolver : IBreakpointSpanResolver
+  {
+    public Task<Span> GetBreakpointSpanAsync (ITextBuffer buffer, int position, CancellationToken cancellationToken)
+    {
+      try {
+        var line = buffer.CurrentSnapshot.GetLineFromPosition (position);
 
-				return Task.FromResult (Span.FromBounds (line.Start.Position, line.End.Position));
-			} catch {
-				return Task.FromResult (default (Span));
-			}
-		}
-	}
+        return Task.FromResult (Span.FromBounds (line.Start.Position, line.End.Position));
+      } catch {
+        return Task.FromResult (default (Span));
+      }
+    }
+  }
 }

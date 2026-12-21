@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class CheckBoxTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new CheckBox ();
-		}
-	}
+  public class CheckBoxTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new CheckBox ();
+    }
+  }
 }
 

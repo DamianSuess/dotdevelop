@@ -32,14 +32,14 @@ using Mono.Addins;
 
 namespace UnitTests
 {
-	[ExtensionNode ("Node")]
-	public class AttrExtensionWithManyNodesExtensionNode: ExtensionNode
-	{
-	}
-	
-	[ExtensionNode ("Node")]
-	public class AttrExtensionWithManyNodesExtensionNodeExtra: ExtensionNode
-	{
-	}
+  [ExtensionNode ("Node")]
+  public class AttrExtensionWithManyNodesExtensionNode: ExtensionNode
+  {
+  }
+  
+  [ExtensionNode ("Node")]
+  public class AttrExtensionWithManyNodesExtensionNodeExtra: ExtensionNode
+  {
+  }
 }
 

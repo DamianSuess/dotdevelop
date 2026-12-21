@@ -1,5 +1,5 @@
-// Title:	IMakefileHandler.cs
-// Author: 	Scott Ellington <scott.ellington@gmail.com>
+// Title:  IMakefileHandler.cs
+// Author:   Scott Ellington <scott.ellington@gmail.com>
 //
 // Copyright (C) 2006 Scott Ellington and authors
 //
@@ -27,17 +27,17 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Autotools
 {
-	public interface IMakefileHandler
-	{
-		bool CanDeploy (SolutionFolderItem entry, MakefileType type);
+  public interface IMakefileHandler
+  {
+    bool CanDeploy (SolutionFolderItem entry, MakefileType type);
 
-		Makefile Deploy (AutotoolsContext ctx, SolutionFolderItem entry, ProgressMonitor monitor);
-	}
-	
-	public enum MakefileType
-	{
-		SimpleMakefile,
-		AutotoolsMakefile
-	}
+    Makefile Deploy (AutotoolsContext ctx, SolutionFolderItem entry, ProgressMonitor monitor);
+  }
+  
+  public enum MakefileType
+  {
+    SimpleMakefile,
+    AutotoolsMakefile
+  }
 }
 

@@ -30,70 +30,70 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class DrawingPatternsAndImages: Drawings
-	{
-		protected override void OnDraw (Context ctx, Rectangle dirtyRect)
-		{
-			base.OnDraw (ctx, dirtyRect);
-			PatternsAndImages (ctx, 5, 5);
-		}
-		
-		public void PatternsAndImages (Context ctx, double x, double y)
-		{
-			ctx.Save ();
-			ctx.Translate (x, y);
-			
-			ctx.SetColor (Colors.Black);
-			// Dashed lines
+  public class DrawingPatternsAndImages: Drawings
+  {
+    protected override void OnDraw (Context ctx, Rectangle dirtyRect)
+    {
+      base.OnDraw (ctx, dirtyRect);
+      PatternsAndImages (ctx, 5, 5);
+    }
+    
+    public void PatternsAndImages (Context ctx, double x, double y)
+    {
+      ctx.Save ();
+      ctx.Translate (x, y);
+      
+      ctx.SetColor (Colors.Black);
+      // Dashed lines
 
-			ctx.SetLineWidth (2);
-			ctx.SetLineDash (15, 10, 10, 5, 5);
-			ctx.Rectangle (10, 10, 100, 100);
-			ctx.Stroke ();
-			ctx.SetLineDash (0);
-			
-			// Image
-			var arcColor = new Color (1, 0, 1);
-			ImageBuilder ib = new ImageBuilder (30, 30);
-			ib.Context.Arc (15, 15, 15, 0, 360);
-			ib.Context.SetColor (arcColor);
-			ib.Context.Fill ();
-			ib.Context.SetColor (Colors.DarkKhaki);
-			ib.Context.Rectangle (0, 0, 5, 5);
-			ib.Context.Fill ();
-			var img = ib.ToVectorImage ();
-			ctx.DrawImage (img, 0, 0);
-			ctx.DrawImage (img, 0, 50, 50, 10);
-			
-			ctx.Arc (100, 100, 15, 0, 360);
-			arcColor.Alpha = 0.4;
-			ctx.SetColor (arcColor);
-			ctx.Fill ();
-			
-			// ImagePattern
-			
-			ctx.Save ();
-			
-			ctx.Translate (x + 130, y);
-			ctx.Pattern = new ImagePattern (img);
-			ctx.Rectangle (0, 0, 100, 100);
-			ctx.Fill ();
-			ctx.Restore ();
-			
-			ctx.Restore ();
-			
-			// Setting pixels
-			
-			ctx.SetLineWidth (1);
-			for (int i=0; i<50;i++) {
-				for (var j=0; j<50;j++) {
-					Color c = Color.FromHsl (0.5, (double)i / 50d, (double)j / 50d);
-					ctx.Rectangle (i, j, 1, 1);
-					ctx.SetColor (c);
-					ctx.Fill ();
-				}
-			}
-		}	
-	}
+      ctx.SetLineWidth (2);
+      ctx.SetLineDash (15, 10, 10, 5, 5);
+      ctx.Rectangle (10, 10, 100, 100);
+      ctx.Stroke ();
+      ctx.SetLineDash (0);
+      
+      // Image
+      var arcColor = new Color (1, 0, 1);
+      ImageBuilder ib = new ImageBuilder (30, 30);
+      ib.Context.Arc (15, 15, 15, 0, 360);
+      ib.Context.SetColor (arcColor);
+      ib.Context.Fill ();
+      ib.Context.SetColor (Colors.DarkKhaki);
+      ib.Context.Rectangle (0, 0, 5, 5);
+      ib.Context.Fill ();
+      var img = ib.ToVectorImage ();
+      ctx.DrawImage (img, 0, 0);
+      ctx.DrawImage (img, 0, 50, 50, 10);
+      
+      ctx.Arc (100, 100, 15, 0, 360);
+      arcColor.Alpha = 0.4;
+      ctx.SetColor (arcColor);
+      ctx.Fill ();
+      
+      // ImagePattern
+      
+      ctx.Save ();
+      
+      ctx.Translate (x + 130, y);
+      ctx.Pattern = new ImagePattern (img);
+      ctx.Rectangle (0, 0, 100, 100);
+      ctx.Fill ();
+      ctx.Restore ();
+      
+      ctx.Restore ();
+      
+      // Setting pixels
+      
+      ctx.SetLineWidth (1);
+      for (int i=0; i<50;i++) {
+        for (var j=0; j<50;j++) {
+          Color c = Color.FromHsl (0.5, (double)i / 50d, (double)j / 50d);
+          ctx.Rectangle (i, j, 1, 1);
+          ctx.SetColor (c);
+          ctx.Fill ();
+        }
+      }
+    }  
+  }
 }
 

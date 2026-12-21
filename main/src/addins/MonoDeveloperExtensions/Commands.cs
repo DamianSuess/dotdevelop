@@ -33,33 +33,33 @@ using MonoDevelop.Ide;
 using System.Threading.Tasks;
 
 namespace MonoDeveloper
-{	
-	public enum Commands
-	{
-		Install
-	}
+{  
+  public enum Commands
+  {
+    Install
+  }
 
-	public class InstallHandler: CommandHandler
-	{
-		protected override void Run ()
-		{
-			DotNetProject p = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
-			if (p != null)
-				Task.Run (() => Install (p));
-		}
-		
-		protected override void Update (CommandInfo info)
-		{
-			info.Visible = IdeApp.ProjectOperations.CurrentSelectedItem is MonoMakefileProjectExtension;
-		}
-		
-		async void Install (object prj)
-		{
-			DotNetProject p = prj as DotNetProject;
-			using (ProgressMonitor monitor = IdeApp.Workbench.ProgressMonitors.GetBuildProgressMonitor ()) {
-				await p.RunTarget (monitor, "install", IdeApp.Workspace.ActiveConfiguration);
-			}
-		}
+  public class InstallHandler: CommandHandler
+  {
+    protected override void Run ()
+    {
+      DotNetProject p = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
+      if (p != null)
+        Task.Run (() => Install (p));
+    }
+    
+    protected override void Update (CommandInfo info)
+    {
+      info.Visible = IdeApp.ProjectOperations.CurrentSelectedItem is MonoMakefileProjectExtension;
+    }
+    
+    async void Install (object prj)
+    {
+      DotNetProject p = prj as DotNetProject;
+      using (ProgressMonitor monitor = IdeApp.Workbench.ProgressMonitors.GetBuildProgressMonitor ()) {
+        await p.RunTarget (monitor, "install", IdeApp.Workspace.ActiveConfiguration);
+      }
+    }
 
-	}
+  }
 }

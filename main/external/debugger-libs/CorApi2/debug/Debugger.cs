@@ -192,26 +192,26 @@ namespace Microsoft.Samples.Debugging.CorDebug
                                          String commandLine,
                                          String currentDirectory
                                          )
-		{
-			// [Xamarin] ASP.NET Debugging.
-			return CreateProcess (applicationName, commandLine, currentDirectory, null, 0);
+    {
+      // [Xamarin] ASP.NET Debugging.
+      return CreateProcess (applicationName, commandLine, currentDirectory, null, 0);
         }
 
-		/**
-		 * Launch a process under the control of the debugger.
-		 *
-		 * Parameters are the same as the Win32 CreateProcess call.
-		 */
-		// [Xamarin] ASP.NET Debugging.
-		public CorProcess CreateProcess (
-										 String applicationName,
-										 String commandLine,
-										 String currentDirectory,
-										 IDictionary<string,string> environment
-										 )
-		{
-			return CreateProcess (applicationName, commandLine, currentDirectory, environment, 0);
-		}
+    /**
+     * Launch a process under the control of the debugger.
+     *
+     * Parameters are the same as the Win32 CreateProcess call.
+     */
+    // [Xamarin] ASP.NET Debugging.
+    public CorProcess CreateProcess (
+                     String applicationName,
+                     String commandLine,
+                     String currentDirectory,
+                     IDictionary<string,string> environment
+                     )
+    {
+      return CreateProcess (applicationName, commandLine, currentDirectory, environment, 0);
+    }
 
         /**
          * Launch a process under the control of the debugger.
@@ -222,7 +222,7 @@ namespace Microsoft.Samples.Debugging.CorDebug
                                          String applicationName,
                                          String commandLine,
                                          String currentDirectory,
-										 IDictionary<string,string> environment,
+                     IDictionary<string,string> environment,
                                          int    flags
                                          )
         {
@@ -232,10 +232,10 @@ namespace Microsoft.Samples.Debugging.CorDebug
             si.cb = Marshal.SizeOf(si);
 
             // initialize safe handles 
-			// [Xamarin] ASP.NET Debugging and output redirection.
-			SafeFileHandle outReadPipe = null, errorReadPipe = null;
-			DebuggerExtensions.SetupOutputRedirection (si, ref flags, out outReadPipe, out errorReadPipe);
-			IntPtr env = DebuggerExtensions.SetupEnvironment (environment);
+      // [Xamarin] ASP.NET Debugging and output redirection.
+      SafeFileHandle outReadPipe = null, errorReadPipe = null;
+      DebuggerExtensions.SetupOutputRedirection (si, ref flags, out outReadPipe, out errorReadPipe);
+      IntPtr env = DebuggerExtensions.SetupEnvironment (environment);
 
             CorProcess ret;
 
@@ -253,7 +253,7 @@ namespace Microsoft.Samples.Debugging.CorDebug
                                      null,
                                      true,   // inherit handles
                                      flags,  // creation flags
-									 env,      // environment
+                   env,      // environment
                                      currentDirectory,
                                      si,     // startup info
                                      ref pi, // process information
@@ -262,8 +262,8 @@ namespace Microsoft.Samples.Debugging.CorDebug
                 NativeMethods.CloseHandle (pi.hThread);
             }
 
-			DebuggerExtensions.TearDownEnvironment (env);
-			DebuggerExtensions.TearDownOutputRedirection (outReadPipe, errorReadPipe, si, ret);
+      DebuggerExtensions.TearDownEnvironment (env);
+      DebuggerExtensions.TearDownOutputRedirection (outReadPipe, errorReadPipe, si, ret);
 
             return ret;
         }
@@ -386,20 +386,20 @@ namespace Microsoft.Samples.Debugging.CorDebug
             }
             
             ICorDebug rawDebuggingAPI;
-			// [Xamarin] .NET 4 API Version.
+      // [Xamarin] .NET 4 API Version.
 #if MDBG_FAKE_COM
-			// TODO: Ideally, there wouldn't be any difference in the corapi code for MDBG_FAKE_COM.
-			// This would require puting this initialization logic into the wrapper and interop assembly, which doesn't seem right.
-			// We should also release this pUnk, but doing that here would be difficult and we aren't done with it until
-			// we shutdown anyway.
-			IntPtr pUnk = NativeMethods.CreateDebuggingInterfaceFromVersion((int)CorDebuggerVersion.Whidbey, debuggerVersion);
-			rawDebuggingAPI = new NativeApi.CorDebugClass(pUnk);
+      // TODO: Ideally, there wouldn't be any difference in the corapi code for MDBG_FAKE_COM.
+      // This would require puting this initialization logic into the wrapper and interop assembly, which doesn't seem right.
+      // We should also release this pUnk, but doing that here would be difficult and we aren't done with it until
+      // we shutdown anyway.
+      IntPtr pUnk = NativeMethods.CreateDebuggingInterfaceFromVersion((int)CorDebuggerVersion.Whidbey, debuggerVersion);
+      rawDebuggingAPI = new NativeApi.CorDebugClass(pUnk);
 #else
-			int apiVersion = debuggerVersion.StartsWith ("v4") ? 4 : 3;
-			rawDebuggingAPI = NativeMethods.CreateDebuggingInterfaceFromVersion (apiVersion, debuggerVersion);
+      int apiVersion = debuggerVersion.StartsWith ("v4") ? 4 : 3;
+      rawDebuggingAPI = NativeMethods.CreateDebuggingInterfaceFromVersion (apiVersion, debuggerVersion);
 #endif
-		    InitFromICorDebug(rawDebuggingAPI);
-    	}
+        InitFromICorDebug(rawDebuggingAPI);
+      }
         
         private void InitFromICorDebug(ICorDebug rawDebuggingAPI)
         {
@@ -410,7 +410,7 @@ namespace Microsoft.Samples.Debugging.CorDebug
             m_debugger = rawDebuggingAPI;
             m_debugger.Initialize ();
             m_debugger.SetManagedHandler (new ManagedCallback(this));
-    	}            
+      }            
 
         /**
          * Helper for invoking events.  Checks to make sure that handlers

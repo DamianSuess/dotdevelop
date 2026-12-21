@@ -31,12 +31,12 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public interface IProjectTemplatingProvider
-	{
-		IEnumerable<SolutionTemplate> GetTemplates ();
+  public interface IProjectTemplatingProvider
+  {
+    IEnumerable<SolutionTemplate> GetTemplates ();
 
-		bool CanProcessTemplate (SolutionTemplate template);
-		Task<ProcessedTemplateResult> ProcessTemplate (SolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder);
-	}
+    bool CanProcessTemplate (SolutionTemplate template);
+    Task<ProcessedTemplateResult> ProcessTemplate (SolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder);
+  }
 }
 

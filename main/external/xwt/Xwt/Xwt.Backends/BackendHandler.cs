@@ -29,14 +29,14 @@ using System;
 
 namespace Xwt.Backends
 {
-	public abstract class BackendHandler
-	{
-		internal void Initialize (Toolkit toolkit)
-		{
-			ApplicationContext = toolkit.Context;
-		}
+  public abstract class BackendHandler
+  {
+    internal void Initialize (Toolkit toolkit)
+    {
+      ApplicationContext = toolkit.Context;
+    }
 
-		protected ApplicationContext ApplicationContext { get; private set; }
-	}
+    protected ApplicationContext ApplicationContext { get; private set; }
+  }
 }
 

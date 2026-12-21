@@ -26,12 +26,12 @@ using NUnit.TestUtilities;
 
 namespace NUnit.Framework.Assertions
 {
-	[TestFixture]
-	public class AssertThrowsTests
-	{
+  [TestFixture]
+  public class AssertThrowsTests
+  {
         [Test]
-		public void CorrectExceptionThrown()
-		{
+    public void CorrectExceptionThrown()
+    {
             Assert.Throws(typeof(ArgumentException), new TestDelegate(TestDelegates.ThrowsArgumentException));
 
 #if CLR_2_0 || CLR_4_0
@@ -53,9 +53,9 @@ namespace NUnit.Framework.Assertions
         }
 
         [Test]
-		public void CorrectExceptionIsReturnedToMethod()
-		{
-			ArgumentException ex = Assert.Throws(typeof(ArgumentException),
+    public void CorrectExceptionIsReturnedToMethod()
+    {
+      ArgumentException ex = Assert.Throws(typeof(ArgumentException),
                 new TestDelegate(TestDelegates.ThrowsArgumentException)) as ArgumentException;
 
             Assert.IsNotNull(ex, "No ArgumentException thrown");
@@ -74,7 +74,7 @@ namespace NUnit.Framework.Assertions
             Assert.That(ex.ParamName, Is.EqualTo("myParam"));
 #endif
 
-			ex = Assert.Throws(typeof(ArgumentException), 
+      ex = Assert.Throws(typeof(ArgumentException), 
                 delegate { throw new ArgumentException("myMessage", "myParam"); } ) as ArgumentException;
 
             Assert.IsNotNull(ex, "No ArgumentException thrown");
@@ -91,20 +91,20 @@ namespace NUnit.Framework.Assertions
             Assert.That(ex.ParamName, Is.EqualTo("myParam"));
 #endif
 #endif
-		}
+    }
 
-		[Test, ExpectedException(typeof(AssertionException))]
-		public void NoExceptionThrown()
-		{
+    [Test, ExpectedException(typeof(AssertionException))]
+    public void NoExceptionThrown()
+    {
 #if CLR_2_0 || CLR_4_0
             ArgumentException ex = Assert.Throws<ArgumentException>(TestDelegates.ThrowsNothing);
 #else
             Exception ex = Assert.Throws(typeof(ArgumentException), new TestDelegate(TestDelegates.ThrowsNothing));
 #endif
             Assert.That(ex.Message, Is.EqualTo(
-				"  Expected: <System.ArgumentException>" + Env.NewLine +
-				"  But was:  null" + Env.NewLine));
-		}
+        "  Expected: <System.ArgumentException>" + Env.NewLine +
+        "  But was:  null" + Env.NewLine));
+    }
 
         [Test, ExpectedException(typeof(AssertionException))]
         public void UnrelatedExceptionThrown()

@@ -30,62 +30,62 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Core.AddIns
 {
-	class UserDataMigrationNode: ExtensionNode
-	{
-		#pragma warning disable 649
+  class UserDataMigrationNode: ExtensionNode
+  {
+    #pragma warning disable 649
 
-		[NodeAttribute (Required=true, Description="The version of the source profile for this migration applies.")]
-		string sourceVersion;
-		
-		[NodeAttribute (Required=true, Description="The relative path of the data")]
-		string path;
-		
-		[NodeAttribute (Description="The relative path of the target, if it differs from the source")]
-		string targetPath;
-		
-		[NodeAttribute (Required=true, Description="The kind of the data to be migrated")]
-		UserDataKind kind;
-		
-		[NodeAttribute (Description="The kind of the target, if it differs from the source")]
-		string targetKind;
-		
-		[NodeAttribute (Name="handler")]
-		string handlerTypeName;
+    [NodeAttribute (Required=true, Description="The version of the source profile for this migration applies.")]
+    string sourceVersion;
+    
+    [NodeAttribute (Required=true, Description="The relative path of the data")]
+    string path;
+    
+    [NodeAttribute (Description="The relative path of the target, if it differs from the source")]
+    string targetPath;
+    
+    [NodeAttribute (Required=true, Description="The kind of the data to be migrated")]
+    UserDataKind kind;
+    
+    [NodeAttribute (Description="The kind of the target, if it differs from the source")]
+    string targetKind;
+    
+    [NodeAttribute (Name="handler")]
+    string handlerTypeName;
 
-		#pragma warning restore 649
-		
-		public string SourceVersion {
-			get { return sourceVersion; }
-		}
-		
-		public FilePath SourcePath {
-			get { return FileService.MakePathSeparatorsNative (path); }
-		}
-		
-		public FilePath TargetPath {
-			get {
-				return FileService.MakePathSeparatorsNative (
-					string.IsNullOrEmpty (targetPath)? path : targetPath);
-			}
-		}
-		
-		public UserDataKind SourceKind {
-			get { return kind; }
-		}
-		
-		public UserDataKind TargetKind {
-			get {
-				return string.IsNullOrEmpty (targetKind)
-					? kind
-					: (UserDataKind) Enum.Parse (typeof (UserDataKind), targetKind);
-			}
-		}
-		
-		public IUserDataMigrationHandler GetHandler ()
-		{
-			if (string.IsNullOrEmpty (handlerTypeName))
-				return null;
-			return (IUserDataMigrationHandler) Activator.CreateInstance (Addin.GetType (handlerTypeName));
-		}
-	}
+    #pragma warning restore 649
+    
+    public string SourceVersion {
+      get { return sourceVersion; }
+    }
+    
+    public FilePath SourcePath {
+      get { return FileService.MakePathSeparatorsNative (path); }
+    }
+    
+    public FilePath TargetPath {
+      get {
+        return FileService.MakePathSeparatorsNative (
+          string.IsNullOrEmpty (targetPath)? path : targetPath);
+      }
+    }
+    
+    public UserDataKind SourceKind {
+      get { return kind; }
+    }
+    
+    public UserDataKind TargetKind {
+      get {
+        return string.IsNullOrEmpty (targetKind)
+          ? kind
+          : (UserDataKind) Enum.Parse (typeof (UserDataKind), targetKind);
+      }
+    }
+    
+    public IUserDataMigrationHandler GetHandler ()
+    {
+      if (string.IsNullOrEmpty (handlerTypeName))
+        return null;
+      return (IUserDataMigrationHandler) Activator.CreateInstance (Addin.GetType (handlerTypeName));
+    }
+  }
 }

@@ -12,11 +12,11 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
 
     
     using System;
-	using System.Text;
+  using System.Text;
     using System.Runtime.InteropServices;
     using System.Runtime.InteropServices.ComTypes;
-	
-	// Interface does not need to be marked with the serializable attribute
+  
+  // Interface does not need to be marked with the serializable attribute
     /// <include file='doc\ISymDocumentWriter.uex' path='docs/doc[@for="ISymbolDocumentWriter"]/*' />
     [
         ComImport,

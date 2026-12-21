@@ -31,19 +31,19 @@ using NUnit.Framework;
 
 namespace MacPlatform.Tests
 {
-	[TestFixture]
-	public class ThermalMonitorTests : IdeTestBase
-	{
-		[Test]
-		public void TestNotificationsAreMapped ()
-		{
-			using (var monitor = new MacPlatformService.MacThermalMonitor ()) {
-				bool hit = false;
-				monitor.StatusChanged += (o, args) => hit = true;
-				NSNotificationCenter.DefaultCenter.PostNotificationName (NSProcessInfo.ThermalStateDidChangeNotification, new NSObject ());
+  [TestFixture]
+  public class ThermalMonitorTests : IdeTestBase
+  {
+    [Test]
+    public void TestNotificationsAreMapped ()
+    {
+      using (var monitor = new MacPlatformService.MacThermalMonitor ()) {
+        bool hit = false;
+        monitor.StatusChanged += (o, args) => hit = true;
+        NSNotificationCenter.DefaultCenter.PostNotificationName (NSProcessInfo.ThermalStateDidChangeNotification, new NSObject ());
 
-				Assert.IsTrue (hit);
-			}
-		}
-	}
+        Assert.IsTrue (hit);
+      }
+    }
+  }
 }

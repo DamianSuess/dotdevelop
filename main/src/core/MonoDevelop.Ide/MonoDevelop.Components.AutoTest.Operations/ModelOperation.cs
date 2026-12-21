@@ -28,32 +28,32 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class ModelOperation : Operation
-	{
-		string ColumnName;
-		public ModelOperation (string columnName = null)
-		{
-			ColumnName = columnName;
-		}
+  public class ModelOperation : Operation
+  {
+    string ColumnName;
+    public ModelOperation (string columnName = null)
+    {
+      ColumnName = columnName;
+    }
 
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			List<AppResult> newResultSet = new List<AppResult> ();
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      List<AppResult> newResultSet = new List<AppResult> ();
 
-			foreach (var result in resultSet) {
-				AppResult newResult = result.Model (ColumnName);
-				if (newResult != null) {
-					newResultSet.Add (newResult);
-				}
-			}
+      foreach (var result in resultSet) {
+        AppResult newResult = result.Model (ColumnName);
+        if (newResult != null) {
+          newResultSet.Add (newResult);
+        }
+      }
 
-			return newResultSet;
-		}
+      return newResultSet;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("Model (\"{0}\")", ColumnName);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("Model (\"{0}\")", ColumnName);
+    }
+  }
 }
 

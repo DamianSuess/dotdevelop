@@ -2,7 +2,7 @@
 // Unit tests for MarkAssemblyWithAssemblyVersionRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008, 2010 Novell, Inc (http://www.novell.com)
 //
@@ -37,71 +37,71 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class MarkAssemblyWithAssemblyVersionTest : AssemblyRuleTestFixture<MarkAssemblyWithAssemblyVersionRule> {
+  [TestFixture]
+  public class MarkAssemblyWithAssemblyVersionTest : AssemblyRuleTestFixture<MarkAssemblyWithAssemblyVersionRule> {
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			Runner.Engines.Subscribe ("Gendarme.Framework.Engines.SuppressMessageEngine");
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      Runner.Engines.Subscribe ("Gendarme.Framework.Engines.SuppressMessageEngine");
+    }
 
-		static AssemblyDefinition CreateAssembly (string name, ModuleKind kind)
-		{
-			return AssemblyDefinition.CreateAssembly (
-				new AssemblyNameDefinition (name, new Version (0, 0)),
-				name, kind);
-		}
+    static AssemblyDefinition CreateAssembly (string name, ModuleKind kind)
+    {
+      return AssemblyDefinition.CreateAssembly (
+        new AssemblyNameDefinition (name, new Version (0, 0)),
+        name, kind);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssemblyDefinition assembly = CreateAssembly ("GoodVersion", ModuleKind.Dll);
-			assembly.Name.Version = new Version (1, 2, 3, 4);
-			AssertRuleSuccess (assembly);
-		}
+    [Test]
+    public void Good ()
+    {
+      AssemblyDefinition assembly = CreateAssembly ("GoodVersion", ModuleKind.Dll);
+      assembly.Name.Version = new Version (1, 2, 3, 4);
+      AssertRuleSuccess (assembly);
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssemblyDefinition assembly = CreateAssembly ("BadVersion", ModuleKind.Dll);
-			assembly.Name.Version = new Version ();
-			AssertRuleFailure (assembly, 1);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssemblyDefinition assembly = CreateAssembly ("BadVersion", ModuleKind.Dll);
+      assembly.Name.Version = new Version ();
+      AssertRuleFailure (assembly, 1);
+    }
 
-		[Test]
-		public void FxCop_ManuallySuppressed ()
-		{
-			AssemblyDefinition assembly = CreateAssembly ("SuppressedVersion", ModuleKind.Dll);
-			TypeDefinition type = DefinitionLoader.GetTypeDefinition<SuppressMessageAttribute> ();
+    [Test]
+    public void FxCop_ManuallySuppressed ()
+    {
+      AssemblyDefinition assembly = CreateAssembly ("SuppressedVersion", ModuleKind.Dll);
+      TypeDefinition type = DefinitionLoader.GetTypeDefinition<SuppressMessageAttribute> ();
 
-			MethodDefinition ctor = DefinitionLoader.GetMethodDefinition (type, ".ctor",
-				new Type [] { typeof (string), typeof (string) });
-			CustomAttribute ca = new CustomAttribute (assembly.MainModule.Import (ctor));
-			ca.ConstructorArguments.Add (
-				new CustomAttributeArgument (
-					assembly.MainModule.TypeSystem.String, "Microsoft.Design"));
-			ca.ConstructorArguments.Add (
-				new CustomAttributeArgument (
-					assembly.MainModule.TypeSystem.String, "CA1016:MarkAssembliesWithAssemblyVersion"));
-			assembly.CustomAttributes.Add (ca);
+      MethodDefinition ctor = DefinitionLoader.GetMethodDefinition (type, ".ctor",
+        new Type [] { typeof (string), typeof (string) });
+      CustomAttribute ca = new CustomAttribute (assembly.MainModule.Import (ctor));
+      ca.ConstructorArguments.Add (
+        new CustomAttributeArgument (
+          assembly.MainModule.TypeSystem.String, "Microsoft.Design"));
+      ca.ConstructorArguments.Add (
+        new CustomAttributeArgument (
+          assembly.MainModule.TypeSystem.String, "CA1016:MarkAssembliesWithAssemblyVersion"));
+      assembly.CustomAttributes.Add (ca);
 
-			var stream = new MemoryStream ();
-			assembly.Write (stream);
+      var stream = new MemoryStream ();
+      assembly.Write (stream);
 
-			stream.Position = 0;
+      stream.Position = 0;
 
-			assembly = AssemblyDefinition.ReadAssembly (stream);
+      assembly = AssemblyDefinition.ReadAssembly (stream);
 
-			AssertRuleDoesNotApply (assembly);
-		}
+      AssertRuleDoesNotApply (assembly);
+    }
 
-		[Test]
-		public void FxCop_GloballySuppressed ()
-		{
-			AssemblyDefinition assembly = DefinitionLoader.GetAssemblyDefinition (this.GetType ());
-			// see GlobalSuppressions.cs
-			AssertRuleDoesNotApply (assembly);
-		}
-	}
+    [Test]
+    public void FxCop_GloballySuppressed ()
+    {
+      AssemblyDefinition assembly = DefinitionLoader.GetAssemblyDefinition (this.GetType ());
+      // see GlobalSuppressions.cs
+      AssertRuleDoesNotApply (assembly);
+    }
+  }
 }

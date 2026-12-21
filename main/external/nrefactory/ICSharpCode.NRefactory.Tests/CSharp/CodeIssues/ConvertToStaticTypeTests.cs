@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertToStaticTypeTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"
+  [TestFixture]
+  public class ConvertToStaticTypeTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"
 using System;
 
 namespace Demo
@@ -51,15 +51,15 @@ namespace Demo
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"
 using System;
 
 namespace Demo
@@ -75,15 +75,15 @@ namespace Demo
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestInspectorCase3()
-		{
-			var input = @"
+    [Test]
+    public void TestInspectorCase3()
+    {
+      var input = @"
 using System;
 
 namespace Demo
@@ -98,15 +98,15 @@ namespace Demo
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestInspectorCase4()
-		{
-			var input = @"
+    [Test]
+    public void TestInspectorCase4()
+    {
+      var input = @"
 using System;
 
 namespace Demo
@@ -122,16 +122,16 @@ namespace Demo
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
 
-		[Test]
-		public void TestEntryPoint()
-		{
-			TestWrongContext<ConvertToStaticTypeIssue>(@"
+    [Test]
+    public void TestEntryPoint()
+    {
+      TestWrongContext<ConvertToStaticTypeIssue>(@"
 using System;
 
 namespace Demo
@@ -146,12 +146,12 @@ namespace Demo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAbstract()
-		{
-			TestWrongContext<ConvertToStaticTypeIssue>(@"
+    [Test]
+    public void TestAbstract()
+    {
+      TestWrongContext<ConvertToStaticTypeIssue>(@"
 using System;
 
 namespace Demo
@@ -165,13 +165,13 @@ namespace Demo
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestResharperDisable()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisable()
+    {
+      var input = @"using System;
 
 namespace Demo
 {
@@ -188,19 +188,19 @@ namespace Demo
 //Resharper restore ConcertToStaticType
 }
 ";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new ConvertToStaticTypeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		/// <summary>
-		/// Bug 16844 - Convert class to static 
-		/// </summary>
-		[Test]
-		public void TestBug16844 ()
-		{
-			TestIssue<ConvertToStaticTypeIssue>(@"
+    /// <summary>
+    /// Bug 16844 - Convert class to static 
+    /// </summary>
+    [Test]
+    public void TestBug16844 ()
+    {
+      TestIssue<ConvertToStaticTypeIssue>(@"
 class ShouldBeStatic
 {
     static void Func ()
@@ -212,7 +212,7 @@ class ShouldBeStatic
     }
 }
 ");
-		}
+    }
 
-	}
+  }
 }

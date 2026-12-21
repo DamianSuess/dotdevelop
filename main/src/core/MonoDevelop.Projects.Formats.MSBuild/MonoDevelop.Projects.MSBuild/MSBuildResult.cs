@@ -30,40 +30,40 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	[MessageDataTypeAttribute]
-	class MSBuildResult
-	{
-		[MessageDataProperty]
-		MSBuildTargetResult[] errors;
+  [MessageDataTypeAttribute]
+  class MSBuildResult
+  {
+    [MessageDataProperty]
+    MSBuildTargetResult[] errors;
 
-		[MessageDataProperty]
-		Dictionary<string,string> properties;
+    [MessageDataProperty]
+    Dictionary<string,string> properties;
 
-		[MessageDataProperty]
-		Dictionary<string,MSBuildEvaluatedItem[]> items;
+    [MessageDataProperty]
+    Dictionary<string,MSBuildEvaluatedItem[]> items;
 
-		internal MSBuildResult ()
-		{
-		}
+    internal MSBuildResult ()
+    {
+    }
 
-		public MSBuildResult (MSBuildTargetResult[] errors)
-		{
-			this.errors = errors;
-			this.properties = new Dictionary<string,string> ();
-			this.items = new Dictionary<string,MSBuildEvaluatedItem[]> ();
-		}
+    public MSBuildResult (MSBuildTargetResult[] errors)
+    {
+      this.errors = errors;
+      this.properties = new Dictionary<string,string> ();
+      this.items = new Dictionary<string,MSBuildEvaluatedItem[]> ();
+    }
 
-		public MSBuildTargetResult[] Errors {
-			get { return errors; }
-		}
+    public MSBuildTargetResult[] Errors {
+      get { return errors; }
+    }
 
-		public Dictionary<string,MSBuildEvaluatedItem[]> Items {
-			get { return items; }
-		}
+    public Dictionary<string,MSBuildEvaluatedItem[]> Items {
+      get { return items; }
+    }
 
-		public Dictionary<string, string> Properties {
-			get { return properties; }
-		}
-	}
+    public Dictionary<string, string> Properties {
+      get { return properties; }
+    }
+  }
 
 }

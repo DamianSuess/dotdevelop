@@ -29,40 +29,40 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.AddIns
 {
-	class PlatformCondition: ConditionType
-	{
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			string plat = conditionNode.GetAttribute ("value");
-			bool negate = false;
-			if (plat.StartsWith ("!", StringComparison.Ordinal)) {
-				plat = plat.Substring (1);
-				negate = true;
-			}
-			bool result;
-			switch (plat.ToLower ()) {
-				case "windows":
-				case "win32":
-					result = Platform.IsWindows; break;
-				case "mac":
-				case "macos":
-				case "macosx":
-					result = Platform.IsMac; break;
-				case "unix":
-				case "linux":
-					result = !Platform.IsMac && !Platform.IsWindows; break;
-				default:
-					result = false; break;
-			}
+  class PlatformCondition: ConditionType
+  {
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      string plat = conditionNode.GetAttribute ("value");
+      bool negate = false;
+      if (plat.StartsWith ("!", StringComparison.Ordinal)) {
+        plat = plat.Substring (1);
+        negate = true;
+      }
+      bool result;
+      switch (plat.ToLower ()) {
+        case "windows":
+        case "win32":
+          result = Platform.IsWindows; break;
+        case "mac":
+        case "macos":
+        case "macosx":
+          result = Platform.IsMac; break;
+        case "unix":
+        case "linux":
+          result = !Platform.IsMac && !Platform.IsWindows; break;
+        default:
+          result = false; break;
+      }
 
-			Version version;
-			if (Version.TryParse (conditionNode.GetAttribute ("minVersion"), out version))
-				result &= (Platform.IsMac ? MacSystemInformation.OsVersion : Environment.OSVersion.Version) >= version;
+      Version version;
+      if (Version.TryParse (conditionNode.GetAttribute ("minVersion"), out version))
+        result &= (Platform.IsMac ? MacSystemInformation.OsVersion : Environment.OSVersion.Version) >= version;
 
-			if (Version.TryParse (conditionNode.GetAttribute ("maxVersion"), out version))
-				result &= (Platform.IsMac ? MacSystemInformation.OsVersion : Environment.OSVersion.Version) <= version;
+      if (Version.TryParse (conditionNode.GetAttribute ("maxVersion"), out version))
+        result &= (Platform.IsMac ? MacSystemInformation.OsVersion : Environment.OSVersion.Version) <= version;
 
-			return negate ? !result : result;
-		}
-	}
+      return negate ? !result : result;
+    }
+  }
 }

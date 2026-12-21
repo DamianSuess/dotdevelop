@@ -39,227 +39,227 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.TextTemplating.Gui
 {
-	public class T4EditorExtension : CompletionTextEditorExtension, IOutlinedDocument
-	{
-		bool disposed;
-		T4ParsedDocument parsedDoc;
-		
-		public T4EditorExtension ()
-		{
-		}
-		
-		protected override void Initialize ()
-		{
-			base.Initialize ();
-			DocumentContext.DocumentParsed += HandleDocumentDocumentParsed;
-			HandleDocumentDocumentParsed (this, EventArgs.Empty);
-		}
+  public class T4EditorExtension : CompletionTextEditorExtension, IOutlinedDocument
+  {
+    bool disposed;
+    T4ParsedDocument parsedDoc;
+    
+    public T4EditorExtension ()
+    {
+    }
+    
+    protected override void Initialize ()
+    {
+      base.Initialize ();
+      DocumentContext.DocumentParsed += HandleDocumentDocumentParsed;
+      HandleDocumentDocumentParsed (this, EventArgs.Empty);
+    }
 
-		void HandleDocumentDocumentParsed (object sender, EventArgs e)
-		{
-			parsedDoc = (T4ParsedDocument)DocumentContext.ParsedDocument;
-			if (parsedDoc != null)
-				RefreshOutline ();
-		}
-		
-		public override void Dispose ()
-		{
-			if (disposed)
-				return;
-			disposed = true;
-			base.Dispose ();
-		}
-		
-		#region Convenience accessors, from BaseXmlEditorExtension
-		
-		protected T4ParsedDocument ParsedDoc {
-			get { return parsedDoc; }
-		}
+    void HandleDocumentDocumentParsed (object sender, EventArgs e)
+    {
+      parsedDoc = (T4ParsedDocument)DocumentContext.ParsedDocument;
+      if (parsedDoc != null)
+        RefreshOutline ();
+    }
+    
+    public override void Dispose ()
+    {
+      if (disposed)
+        return;
+      disposed = true;
+      base.Dispose ();
+    }
+    
+    #region Convenience accessors, from BaseXmlEditorExtension
+    
+    protected T4ParsedDocument ParsedDoc {
+      get { return parsedDoc; }
+    }
 
-		protected TextEditor EditableBuffer {
-			get {
-				if (DocumentContext == null)
-					throw new InvalidOperationException ("Editor extension not yet initialized");
-				return DocumentContext.GetContent<TextEditor> ();
-			}
-		}
-		
-		#endregion
-		
-		#region Code completion
+    protected TextEditor EditableBuffer {
+      get {
+        if (DocumentContext == null)
+          throw new InvalidOperationException ("Editor extension not yet initialized");
+        return DocumentContext.GetContent<TextEditor> ();
+      }
+    }
+    
+    #endregion
+    
+    #region Code completion
 
-		public override Task<ICompletionDataList> HandleCodeCompletionAsync (CodeCompletionContext completionContext, CompletionTriggerInfo triggerInfo, CancellationToken token = default(CancellationToken))
-		{
-			if (triggerInfo.CompletionTriggerReason == CompletionTriggerReason.CharTyped) {
-				char completionChar = triggerInfo.TriggerCharacter.Value;
-				int pos = completionContext.TriggerOffset;
-				if (pos > 0 && Editor.GetCharAt (pos - 1) == completionChar) {
-					return HandleCodeCompletion (completionContext, false);
-				}
-			} else if (triggerInfo.CompletionTriggerReason == CompletionTriggerReason.CompletionCommand) {
-				int pos = completionContext.TriggerOffset;
-				if (pos <= 0)
-					return null;
-				return HandleCodeCompletion ((CodeCompletionContext)completionContext, true);
+    public override Task<ICompletionDataList> HandleCodeCompletionAsync (CodeCompletionContext completionContext, CompletionTriggerInfo triggerInfo, CancellationToken token = default(CancellationToken))
+    {
+      if (triggerInfo.CompletionTriggerReason == CompletionTriggerReason.CharTyped) {
+        char completionChar = triggerInfo.TriggerCharacter.Value;
+        int pos = completionContext.TriggerOffset;
+        if (pos > 0 && Editor.GetCharAt (pos - 1) == completionChar) {
+          return HandleCodeCompletion (completionContext, false);
+        }
+      } else if (triggerInfo.CompletionTriggerReason == CompletionTriggerReason.CompletionCommand) {
+        int pos = completionContext.TriggerOffset;
+        if (pos <= 0)
+          return null;
+        return HandleCodeCompletion ((CodeCompletionContext)completionContext, true);
 
-			}
-			return null;
-		}
+      }
+      return null;
+    }
 
-		protected virtual Task<ICompletionDataList> HandleCodeCompletion (
-		    CodeCompletionContext completionContext, bool forced)
-		{
-			//IEditableTextBuffer buf = this.EditableBuffer;
-			return Task.FromResult<ICompletionDataList> (null);
-		}
-		
-		#endregion
-		
-		#region Outline
-		
-		bool refreshingOutline = false;
-		MonoDevelop.Ide.Gui.Components.PadTreeView outlineTreeView;
-		Gtk.TreeStore outlineTreeStore;
-		
-		Gtk.Widget IOutlinedDocument.GetOutlineWidget ()
-		{
-			if (outlineTreeView != null)
-				return outlineTreeView;
-			
-			outlineTreeStore = new Gtk.TreeStore (typeof(string), typeof (Gdk.Color), typeof (Mono.TextTemplating.ISegment));
-			outlineTreeView = new MonoDevelop.Ide.Gui.Components.PadTreeView (outlineTreeStore);
-			outlineTreeView.Realized += delegate { RefillOutlineStore (); };
-			
-			outlineTreeView.TextRenderer.Xpad = 0;
-			outlineTreeView.TextRenderer.Ypad = 0;
-			outlineTreeView.AppendColumn ("Node", outlineTreeView.TextRenderer, "text", 0, "foreground-gdk", 1);
-			
-			outlineTreeView.HeadersVisible = false;
-			
-			outlineTreeView.Selection.Changed += delegate {
-				Gtk.TreeIter iter;
-				if (!outlineTreeView.Selection.GetSelected (out iter))
-					return;
-				SelectSegment ((Mono.TextTemplating.ISegment )outlineTreeStore.GetValue (iter, 2));
-			};
-			
-			RefillOutlineStore ();
-			var sw = new MonoDevelop.Components.CompactScrolledWindow ();;
-			sw.Add (outlineTreeView);
-			sw.ShowAll ();
-			return sw;
-		}
-		
-		IEnumerable<Gtk.Widget> IOutlinedDocument.GetToolbarWidgets ()
-		{
-			return null;
-		}
-		
-		void RefreshOutline ()
-		{
-			if (refreshingOutline || outlineTreeView == null )
-				return;
-			refreshingOutline = true;
-			GLib.Timeout.Add (3000, refillOutlineStoreIdleHandler);
-		}
-		
-		bool refillOutlineStoreIdleHandler ()
-		{
-			refreshingOutline = false;
-			RefillOutlineStore ();
-			return false;
-		}
-		
-		void RefillOutlineStore (T4ParsedDocument doc, Gtk.TreeStore store)
-		{
-			if (doc == null)
-				return;
-			
-			Gdk.Color normal   = new Gdk.Color (0x00, 0x00, 0x00);
-			Gdk.Color blue     = new Gdk.Color (0x10, 0x40, 0xE0);
-			Gdk.Color green    = new Gdk.Color (0x08, 0xC0, 0x30);
-			Gdk.Color orange   = new Gdk.Color (0xFF, 0xA0, 0x00);
-			Gdk.Color red      = new Gdk.Color (0xC0, 0x00, 0x20);
-			
-			Gtk.TreeIter parent = Gtk.TreeIter.Zero;
-			foreach (Mono.TextTemplating.ISegment segment in doc.TemplateSegments) {
-				Mono.TextTemplating.Directive dir = segment as Mono.TextTemplating.Directive;
-				if (dir != null) {
-					parent = Gtk.TreeIter.Zero;
-					store.AppendValues ("<#@ " + dir.Name + " #>", red, segment);
-					continue;
-				}
-				Mono.TextTemplating.TemplateSegment ts = segment as Mono.TextTemplating.TemplateSegment;
-				if (ts != null) {
-					string name;
-					if (ts.Text.Length > 40) {
-						name = ts.Text.Substring (0, 40) + "...";
-					} else {
-						name = ts.Text;
-					}
-					name = name.Replace ('\n', ' ').Trim ();
-					if (name.Length == 0)
-						continue;
-					
-					if (ts.Type == Mono.TextTemplating.SegmentType.Expression) {
-						store.AppendValues (parent, "<#= " + name + " #>", orange, segment);
-					} else {
-						if (ts.Type == Mono.TextTemplating.SegmentType.Block) {
-							name = "<#" + name + " #>";
-							store.AppendValues (name, blue, segment);
-							parent = Gtk.TreeIter.Zero;
-						} else if (ts.Type == Mono.TextTemplating.SegmentType.Helper) {
-							name = "<#+" + name + " #>";
-							store.AppendValues (name, green, segment);
-							parent = Gtk.TreeIter.Zero;
-						} else if (ts.Type == Mono.TextTemplating.SegmentType.Content) {
-							parent = store.AppendValues (name, normal, segment);
-						}
-					}
-				}
-			}
-		}
-		
-		void RefillOutlineStore ()
-		{
-			Runtime.AssertMainThread ();
-			Gdk.Threads.Enter ();
-			refreshingOutline = false;
-			if (outlineTreeStore == null || !outlineTreeView.IsRealized)
-				return;
-			outlineTreeStore.Clear ();
-			
-			if (ParsedDoc != null) {
-				DateTime start = DateTime.Now;
-				RefillOutlineStore (ParsedDoc, outlineTreeStore);
-				outlineTreeView.ExpandAll ();
-				outlineTreeView.ExpandAll ();
-				MonoDevelop.Core.LoggingService.LogDebug ("Built outline in {0}ms", (DateTime.Now - start).Milliseconds);
-			}
-			
-			Gdk.Threads.Leave ();
-		}
+    protected virtual Task<ICompletionDataList> HandleCodeCompletion (
+        CodeCompletionContext completionContext, bool forced)
+    {
+      //IEditableTextBuffer buf = this.EditableBuffer;
+      return Task.FromResult<ICompletionDataList> (null);
+    }
+    
+    #endregion
+    
+    #region Outline
+    
+    bool refreshingOutline = false;
+    MonoDevelop.Ide.Gui.Components.PadTreeView outlineTreeView;
+    Gtk.TreeStore outlineTreeStore;
+    
+    Gtk.Widget IOutlinedDocument.GetOutlineWidget ()
+    {
+      if (outlineTreeView != null)
+        return outlineTreeView;
+      
+      outlineTreeStore = new Gtk.TreeStore (typeof(string), typeof (Gdk.Color), typeof (Mono.TextTemplating.ISegment));
+      outlineTreeView = new MonoDevelop.Ide.Gui.Components.PadTreeView (outlineTreeStore);
+      outlineTreeView.Realized += delegate { RefillOutlineStore (); };
+      
+      outlineTreeView.TextRenderer.Xpad = 0;
+      outlineTreeView.TextRenderer.Ypad = 0;
+      outlineTreeView.AppendColumn ("Node", outlineTreeView.TextRenderer, "text", 0, "foreground-gdk", 1);
+      
+      outlineTreeView.HeadersVisible = false;
+      
+      outlineTreeView.Selection.Changed += delegate {
+        Gtk.TreeIter iter;
+        if (!outlineTreeView.Selection.GetSelected (out iter))
+          return;
+        SelectSegment ((Mono.TextTemplating.ISegment )outlineTreeStore.GetValue (iter, 2));
+      };
+      
+      RefillOutlineStore ();
+      var sw = new MonoDevelop.Components.CompactScrolledWindow ();;
+      sw.Add (outlineTreeView);
+      sw.ShowAll ();
+      return sw;
+    }
+    
+    IEnumerable<Gtk.Widget> IOutlinedDocument.GetToolbarWidgets ()
+    {
+      return null;
+    }
+    
+    void RefreshOutline ()
+    {
+      if (refreshingOutline || outlineTreeView == null )
+        return;
+      refreshingOutline = true;
+      GLib.Timeout.Add (3000, refillOutlineStoreIdleHandler);
+    }
+    
+    bool refillOutlineStoreIdleHandler ()
+    {
+      refreshingOutline = false;
+      RefillOutlineStore ();
+      return false;
+    }
+    
+    void RefillOutlineStore (T4ParsedDocument doc, Gtk.TreeStore store)
+    {
+      if (doc == null)
+        return;
+      
+      Gdk.Color normal   = new Gdk.Color (0x00, 0x00, 0x00);
+      Gdk.Color blue     = new Gdk.Color (0x10, 0x40, 0xE0);
+      Gdk.Color green    = new Gdk.Color (0x08, 0xC0, 0x30);
+      Gdk.Color orange   = new Gdk.Color (0xFF, 0xA0, 0x00);
+      Gdk.Color red      = new Gdk.Color (0xC0, 0x00, 0x20);
+      
+      Gtk.TreeIter parent = Gtk.TreeIter.Zero;
+      foreach (Mono.TextTemplating.ISegment segment in doc.TemplateSegments) {
+        Mono.TextTemplating.Directive dir = segment as Mono.TextTemplating.Directive;
+        if (dir != null) {
+          parent = Gtk.TreeIter.Zero;
+          store.AppendValues ("<#@ " + dir.Name + " #>", red, segment);
+          continue;
+        }
+        Mono.TextTemplating.TemplateSegment ts = segment as Mono.TextTemplating.TemplateSegment;
+        if (ts != null) {
+          string name;
+          if (ts.Text.Length > 40) {
+            name = ts.Text.Substring (0, 40) + "...";
+          } else {
+            name = ts.Text;
+          }
+          name = name.Replace ('\n', ' ').Trim ();
+          if (name.Length == 0)
+            continue;
+          
+          if (ts.Type == Mono.TextTemplating.SegmentType.Expression) {
+            store.AppendValues (parent, "<#= " + name + " #>", orange, segment);
+          } else {
+            if (ts.Type == Mono.TextTemplating.SegmentType.Block) {
+              name = "<#" + name + " #>";
+              store.AppendValues (name, blue, segment);
+              parent = Gtk.TreeIter.Zero;
+            } else if (ts.Type == Mono.TextTemplating.SegmentType.Helper) {
+              name = "<#+" + name + " #>";
+              store.AppendValues (name, green, segment);
+              parent = Gtk.TreeIter.Zero;
+            } else if (ts.Type == Mono.TextTemplating.SegmentType.Content) {
+              parent = store.AppendValues (name, normal, segment);
+            }
+          }
+        }
+      }
+    }
+    
+    void RefillOutlineStore ()
+    {
+      Runtime.AssertMainThread ();
+      Gdk.Threads.Enter ();
+      refreshingOutline = false;
+      if (outlineTreeStore == null || !outlineTreeView.IsRealized)
+        return;
+      outlineTreeStore.Clear ();
+      
+      if (ParsedDoc != null) {
+        DateTime start = DateTime.Now;
+        RefillOutlineStore (ParsedDoc, outlineTreeStore);
+        outlineTreeView.ExpandAll ();
+        outlineTreeView.ExpandAll ();
+        MonoDevelop.Core.LoggingService.LogDebug ("Built outline in {0}ms", (DateTime.Now - start).Milliseconds);
+      }
+      
+      Gdk.Threads.Leave ();
+    }
 
-		void IOutlinedDocument.ReleaseOutlineWidget ()
-		{
-			if (outlineTreeView == null)
-				return;
-			
-			Gtk.ScrolledWindow w = (Gtk.ScrolledWindow) outlineTreeView.Parent;
-			w.Destroy ();
-			outlineTreeView.Destroy ();
-			outlineTreeView = null;
-		}
-		
-		void SelectSegment (Mono.TextTemplating.ISegment seg)
-		{
-			int s = Editor.LocationToOffset (seg.TagStartLocation.Line, seg.TagStartLocation.Column);
-			if (s > -1) {
-				Editor.CaretOffset = s;
-				Editor.CenterTo (s);
-			}
-		}
-		
-		#endregion
-	}
+    void IOutlinedDocument.ReleaseOutlineWidget ()
+    {
+      if (outlineTreeView == null)
+        return;
+      
+      Gtk.ScrolledWindow w = (Gtk.ScrolledWindow) outlineTreeView.Parent;
+      w.Destroy ();
+      outlineTreeView.Destroy ();
+      outlineTreeView = null;
+    }
+    
+    void SelectSegment (Mono.TextTemplating.ISegment seg)
+    {
+      int s = Editor.LocationToOffset (seg.TagStartLocation.Line, seg.TagStartLocation.Column);
+      if (s > -1) {
+        Editor.CaretOffset = s;
+        Editor.CenterTo (s);
+      }
+    }
+    
+    #endregion
+  }
 }

@@ -2,7 +2,7 @@
 // Unit tests for SealedTypeWithInheritanceDemandRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005-2006,2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,62 +36,62 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security.Cas {
 
-	[TestFixture]
-	public class ReviewSealedTypeWithInheritanceDemandTest : TypeRuleTestFixture<ReviewSealedTypeWithInheritanceDemandRule> {
+  [TestFixture]
+  public class ReviewSealedTypeWithInheritanceDemandTest : TypeRuleTestFixture<ReviewSealedTypeWithInheritanceDemandRule> {
 
-		[SecurityPermission (System.Security.Permissions.SecurityAction.InheritanceDemand, Unrestricted = true)]
-		class NonSealedClass {
+    [SecurityPermission (System.Security.Permissions.SecurityAction.InheritanceDemand, Unrestricted = true)]
+    class NonSealedClass {
 
-			public NonSealedClass ()
-			{
-			}
-		}
+      public NonSealedClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NonSealed ()
-		{
-			AssertRuleDoesNotApply<NonSealedClass> ();
-		}
+    [Test]
+    public void NonSealed ()
+    {
+      AssertRuleDoesNotApply<NonSealedClass> ();
+    }
 
-		sealed class SealedClassWithoutSecurity {
+    sealed class SealedClassWithoutSecurity {
 
-			public SealedClassWithoutSecurity ()
-			{
-			}
-		}
+      public SealedClassWithoutSecurity ()
+      {
+      }
+    }
 
-		[Test]
-		public void SealedWithoutSecurity ()
-		{
-			AssertRuleDoesNotApply<SealedClassWithoutSecurity> ();
-		}
+    [Test]
+    public void SealedWithoutSecurity ()
+    {
+      AssertRuleDoesNotApply<SealedClassWithoutSecurity> ();
+    }
 
-		[SecurityPermission (System.Security.Permissions.SecurityAction.LinkDemand, Unrestricted = true)]
-		sealed class SealedClassWithoutInheritanceDemand {
+    [SecurityPermission (System.Security.Permissions.SecurityAction.LinkDemand, Unrestricted = true)]
+    sealed class SealedClassWithoutInheritanceDemand {
 
-			public SealedClassWithoutInheritanceDemand ()
-			{
-			}
-		}
+      public SealedClassWithoutInheritanceDemand ()
+      {
+      }
+    }
 
-		[Test]
-		public void SealedWithoutInheritanceDemand ()
-		{
-			AssertRuleSuccess<SealedClassWithoutInheritanceDemand> ();
-		}
+    [Test]
+    public void SealedWithoutInheritanceDemand ()
+    {
+      AssertRuleSuccess<SealedClassWithoutInheritanceDemand> ();
+    }
 
-		[SecurityPermission (System.Security.Permissions.SecurityAction.InheritanceDemand, Unrestricted = true)]
-		sealed class SealedClassWithInheritanceDemand {
+    [SecurityPermission (System.Security.Permissions.SecurityAction.InheritanceDemand, Unrestricted = true)]
+    sealed class SealedClassWithInheritanceDemand {
 
-			public SealedClassWithInheritanceDemand ()
-			{
-			}
-		}
+      public SealedClassWithInheritanceDemand ()
+      {
+      }
+    }
 
-		[Test]
-		public void SealedWithInheritanceDemand ()
-		{
-			AssertRuleFailure<SealedClassWithInheritanceDemand> (1);
-		}
-	}
+    [Test]
+    public void SealedWithInheritanceDemand ()
+    {
+      AssertRuleFailure<SealedClassWithInheritanceDemand> (1);
+    }
+  }
 }

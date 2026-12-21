@@ -96,7 +96,7 @@ namespace Microsoft.VisualStudio.Language.Intellisense.Implementation
                 DataContext.SignatureWpfViewVisualElement.FontDescription = IdeServices.FontService.GetFontDescription("Editor").CopyModified(Styles.FontScale11);
             }
             //if (this.Visible)
-            //	QueueDraw ();
+            //  QueueDraw ();
         }
 
         void HandleThemeChanged(object sender, EventArgs e)

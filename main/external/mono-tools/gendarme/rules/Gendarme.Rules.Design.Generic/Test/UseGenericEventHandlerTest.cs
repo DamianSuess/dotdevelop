@@ -2,7 +2,7 @@
 // Unit tests for UseGenericEventHandlerRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -38,62 +38,62 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Design.Generic {
 
-	[TestFixture]
-	public class UseGenericEventHandlerTest : TypeRuleTestFixture<UseGenericEventHandlerRule> {
+  [TestFixture]
+  public class UseGenericEventHandlerTest : TypeRuleTestFixture<UseGenericEventHandlerRule> {
 
-		[Test]
-		public void NotApplicable ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
-		
-		[Test]
-		public void NotApplicableBefore2_0 ()
-		{
-			// ensure that the rule does not apply for types defined in 1.x assemblies
-			TypeDefinition violator = DefinitionLoader.GetTypeDefinition<UseGenericEventHandlerRule> ();
-			TargetRuntime realRuntime = violator.Module.Runtime;
-			try {
+    [Test]
+    public void NotApplicable ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
+    
+    [Test]
+    public void NotApplicableBefore2_0 ()
+    {
+      // ensure that the rule does not apply for types defined in 1.x assemblies
+      TypeDefinition violator = DefinitionLoader.GetTypeDefinition<UseGenericEventHandlerRule> ();
+      TargetRuntime realRuntime = violator.Module.Runtime;
+      try {
 
-				// fake assembly runtime version and do the check
-				violator.Module.Runtime = TargetRuntime.Net_1_1;
-				Rule.Active = true;
-				Rule.Initialize (Runner);
-				Assert.IsFalse (Rule.Active, "Active");
-			}
-			catch {
-				// rollback
-				violator.Module.Runtime = realRuntime;
-				Rule.Active = true;
-			}
-		}
+        // fake assembly runtime version and do the check
+        violator.Module.Runtime = TargetRuntime.Net_1_1;
+        Rule.Active = true;
+        Rule.Initialize (Runner);
+        Assert.IsFalse (Rule.Active, "Active");
+      }
+      catch {
+        // rollback
+        violator.Module.Runtime = realRuntime;
+        Rule.Active = true;
+      }
+    }
 
-		public delegate void Bad (object sender, EventArgs e);
+    public delegate void Bad (object sender, EventArgs e);
 
-		public delegate void BadInherited (object sender, AssemblyLoadEventArgs e);
-		
-		[Test]
-		public void BadDelegates ()
-		{
-			AssertRuleFailure<Bad> (1);
-			AssertRuleFailure<BadInherited> (1);
-		}
+    public delegate void BadInherited (object sender, AssemblyLoadEventArgs e);
+    
+    [Test]
+    public void BadDelegates ()
+    {
+      AssertRuleFailure<Bad> (1);
+      AssertRuleFailure<BadInherited> (1);
+    }
 
-		public delegate bool WrongSignatureReturnValue (object sender, EventArgs e);
-		public delegate void WrongSignatureNoObject (string sender, EventArgs e);
-		public delegate void WrongSignatureExtraParameter (object sender, string name, EventArgs e);
-		public delegate void WrongSignatureNoEventArgs (object sender, object e);
-		
-		[Test]
-		public void GenericInterfaceNotImplementedReturnsFailure ()
-		{
-			AssertRuleSuccess<WrongSignatureReturnValue> ();
-			AssertRuleSuccess<WrongSignatureNoObject> ();
-			AssertRuleSuccess<WrongSignatureExtraParameter> ();
-			AssertRuleSuccess<WrongSignatureNoEventArgs> ();
-		}
-	}
+    public delegate bool WrongSignatureReturnValue (object sender, EventArgs e);
+    public delegate void WrongSignatureNoObject (string sender, EventArgs e);
+    public delegate void WrongSignatureExtraParameter (object sender, string name, EventArgs e);
+    public delegate void WrongSignatureNoEventArgs (object sender, object e);
+    
+    [Test]
+    public void GenericInterfaceNotImplementedReturnsFailure ()
+    {
+      AssertRuleSuccess<WrongSignatureReturnValue> ();
+      AssertRuleSuccess<WrongSignatureNoObject> ();
+      AssertRuleSuccess<WrongSignatureExtraParameter> ();
+      AssertRuleSuccess<WrongSignatureNoEventArgs> ();
+    }
+  }
 }

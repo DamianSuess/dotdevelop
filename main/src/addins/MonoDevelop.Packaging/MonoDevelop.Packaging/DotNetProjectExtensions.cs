@@ -34,56 +34,56 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Packaging
 {
-	static class DotNetProjectExtensions
-	{
-		public static bool HasNuGetMetadata (this DotNetProject project)
-		{
-			MSBuildPropertyGroup propertyGroup = project.MSBuildProject.GetNuGetMetadataPropertyGroup ();
-			return propertyGroup.HasProperty ("PackageId");
-		}
+  static class DotNetProjectExtensions
+  {
+    public static bool HasNuGetMetadata (this DotNetProject project)
+    {
+      MSBuildPropertyGroup propertyGroup = project.MSBuildProject.GetNuGetMetadataPropertyGroup ();
+      return propertyGroup.HasProperty ("PackageId");
+    }
 
-		public static void SetOutputAssemblyName (this DotNetProject project, string name)
-		{
-			foreach (var configuration in project.Configurations.OfType<DotNetProjectConfiguration> ()) {
-				configuration.OutputAssembly = name;
-			}
-		}
+    public static void SetOutputAssemblyName (this DotNetProject project, string name)
+    {
+      foreach (var configuration in project.Configurations.OfType<DotNetProjectConfiguration> ()) {
+        configuration.OutputAssembly = name;
+      }
+    }
 
-		public static bool IsBuildPackagingNuGetPackageInstalled (this DotNetProject project)
-		{
-			return PackageManagementServices.ProjectOperations.GetInstalledPackages (project)
-				.Any (package => string.Equals ("NuGet.Build.Packaging", package.Id, StringComparison.OrdinalIgnoreCase));
-		}
+    public static bool IsBuildPackagingNuGetPackageInstalled (this DotNetProject project)
+    {
+      return PackageManagementServices.ProjectOperations.GetInstalledPackages (project)
+        .Any (package => string.Equals ("NuGet.Build.Packaging", package.Id, StringComparison.OrdinalIgnoreCase));
+    }
 
-		public static void InstallBuildPackagingNuGetPackage (this Project project)
-		{
-			InstallBuildPackagingNuGetPackage (new [] { project });
-		}
+    public static void InstallBuildPackagingNuGetPackage (this Project project)
+    {
+      InstallBuildPackagingNuGetPackage (new [] { project });
+    }
 
-		static string GetPackagesFolder ()
-		{
-			return Path.Combine (
-				Path.GetDirectoryName (typeof (DotNetProjectExtensions).Assembly.Location),
-				"packages");
-		}
+    static string GetPackagesFolder ()
+    {
+      return Path.Combine (
+        Path.GetDirectoryName (typeof (DotNetProjectExtensions).Assembly.Location),
+        "packages");
+    }
 
-		public static void InstallBuildPackagingNuGetPackage (IEnumerable<Project> projects)
-		{
-			string packagesFolder = GetPackagesFolder ();
-			var packageReference = new PackageManagementPackageReference ("NuGet.Build.Packaging", "0.2.2");
+    public static void InstallBuildPackagingNuGetPackage (IEnumerable<Project> projects)
+    {
+      string packagesFolder = GetPackagesFolder ();
+      var packageReference = new PackageManagementPackageReference ("NuGet.Build.Packaging", "0.2.2");
 
-			var packageReferences = new [] { packageReference };
+      var packageReferences = new [] { packageReference };
 
-			var projectOperations = PackageManagementServices.ProjectOperations as PackageManagementProjectOperations;
+      var projectOperations = PackageManagementServices.ProjectOperations as PackageManagementProjectOperations;
 
-			var actions = new List<INuGetPackageAction> ();
-			foreach (Project project in projects) {
-				actions.AddRange (projectOperations.CreateInstallActions (packagesFolder, project, packageReferences));
-			}
+      var actions = new List<INuGetPackageAction> ();
+      foreach (Project project in projects) {
+        actions.AddRange (projectOperations.CreateInstallActions (packagesFolder, project, packageReferences));
+      }
 
-			var message = ProgressMonitorStatusMessageFactory.CreateInstallingProjectTemplatePackagesMessage ();
-			PackageManagementServices.BackgroundPackageActionRunner.Run (message, actions);
-		}
-	}
+      var message = ProgressMonitorStatusMessageFactory.CreateInstallingProjectTemplatePackagesMessage ();
+      PackageManagementServices.BackgroundPackageActionRunner.Run (message, actions);
+    }
+  }
 }
 

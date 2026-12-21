@@ -29,21 +29,21 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public abstract class TextMarkerMouseEventArgs : EventArgs
-	{
-		public abstract double X {
-			get;
-		}
+  public abstract class TextMarkerMouseEventArgs : EventArgs
+  {
+    public abstract double X {
+      get;
+    }
 
-		public abstract double Y {
-			get;
-		}
+    public abstract double Y {
+      get;
+    }
 
-		public abstract object OverwriteCursor { get; set; }
+    public abstract object OverwriteCursor { get; set; }
 
-		public abstract string TooltipMarkup { get; set; }
+    public abstract string TooltipMarkup { get; set; }
 
-		public abstract bool TriggersContextMenu ();
-	}
+    public abstract bool TriggersContextMenu ();
+  }
 }
 

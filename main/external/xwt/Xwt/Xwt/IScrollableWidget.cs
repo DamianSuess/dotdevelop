@@ -27,13 +27,13 @@ using System;
 
 namespace Xwt
 {
-	public interface IScrollableWidget
-	{
-		ScrollPolicy VerticalScrollPolicy { get; set; }
-		ScrollPolicy HorizontalScrollPolicy { get; set; }
+  public interface IScrollableWidget
+  {
+    ScrollPolicy VerticalScrollPolicy { get; set; }
+    ScrollPolicy HorizontalScrollPolicy { get; set; }
 
-		ScrollControl VerticalScrollControl { get; }
-		ScrollControl HorizontalScrollControl { get; }
-	}
+    ScrollControl VerticalScrollControl { get; }
+    ScrollControl HorizontalScrollControl { get; }
+  }
 }
 

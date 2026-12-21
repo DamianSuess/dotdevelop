@@ -30,27 +30,27 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.UserInterfaceTesting
 {
-	public static class TestService
-	{
-		public static AutoTestClientSession Session { get; private set; }
+  public static class TestService
+  {
+    public static AutoTestClientSession Session { get; private set; }
 
-		public static void StartSession (string file = null, string profilePath = null, string args = null)
-		{
-			Session = new AutoTestClientSession ();
+    public static void StartSession (string file = null, string profilePath = null, string args = null)
+    {
+      Session = new AutoTestClientSession ();
 
-			profilePath = profilePath ?? Util.CreateTmpDir ("profile");
-			Session.StartApplication (file: file, args: args, environment: new Dictionary<string, string> {
-				{ "MONODEVELOP_PROFILE", profilePath },
-				{ "VISUALSTUDIO_PROFILE", profilePath },
-			});
+      profilePath = profilePath ?? Util.CreateTmpDir ("profile");
+      Session.StartApplication (file: file, args: args, environment: new Dictionary<string, string> {
+        { "MONODEVELOP_PROFILE", profilePath },
+        { "VISUALSTUDIO_PROFILE", profilePath },
+      });
 
-			Session.SetGlobalValue ("MonoDevelop.Core.Instrumentation.InstrumentationService.Enabled", true);
-			Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.GrabDesktopFocus");
-		}
+      Session.SetGlobalValue ("MonoDevelop.Core.Instrumentation.InstrumentationService.Enabled", true);
+      Session.GlobalInvoke ("MonoDevelop.Ide.IdeApp.Workbench.GrabDesktopFocus");
+    }
 
-		public static void EndSession ()
-		{
-			Session.Stop ();
-		}
-	}
+    public static void EndSession ()
+    {
+      Session.Stop ();
+    }
+  }
 }

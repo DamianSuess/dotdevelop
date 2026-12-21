@@ -27,10 +27,10 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public interface IDataItemAttribute
-	{
-		string Name { get; }
-		Type FallbackType { get; }
-	}
+  public interface IDataItemAttribute
+  {
+    string Name { get; }
+    Type FallbackType { get; }
+  }
 }
 

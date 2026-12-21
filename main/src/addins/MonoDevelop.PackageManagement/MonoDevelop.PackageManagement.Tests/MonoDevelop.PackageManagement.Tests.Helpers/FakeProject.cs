@@ -32,59 +32,59 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeProject : IProject
-	{
-		public string Name { get; set; }
-		public FilePath FileName { get; set; }
-		public FilePath BaseDirectory { get; set; }
-		public FilePath BaseIntermediateOutputPath { get; set; }
-		public ISolution ParentSolution { get; set; }
-		public IDictionary ExtendedProperties { get; set; }
-		public bool IsReevaluating { get; set; }
+  class FakeProject : IProject
+  {
+    public string Name { get; set; }
+    public FilePath FileName { get; set; }
+    public FilePath BaseDirectory { get; set; }
+    public FilePath BaseIntermediateOutputPath { get; set; }
+    public ISolution ParentSolution { get; set; }
+    public IDictionary ExtendedProperties { get; set; }
+    public bool IsReevaluating { get; set; }
 
-		List<string> flavorGuids;
+    List<string> flavorGuids;
 
-		public FakeProject ()
-		{
-			ExtendedProperties = new Hashtable ();
-			flavorGuids = new List<string> ();
-		}
+    public FakeProject ()
+    {
+      ExtendedProperties = new Hashtable ();
+      flavorGuids = new List<string> ();
+    }
 
-		public FakeProject (string fileName)
-			: this ()
-		{
-			ChangeFileName (fileName);
-		}
+    public FakeProject (string fileName)
+      : this ()
+    {
+      ChangeFileName (fileName);
+    }
 
-		public void ChangeFileName (string fileName)
-		{
-			FileName = new FilePath (fileName.ToNativePath ());
-			BaseDirectory = FileName.ParentDirectory;
-			BaseIntermediateOutputPath = BaseDirectory.Combine ("obj");
-		}
+    public void ChangeFileName (string fileName)
+    {
+      FileName = new FilePath (fileName.ToNativePath ());
+      BaseDirectory = FileName.ParentDirectory;
+      BaseIntermediateOutputPath = BaseDirectory.Combine ("obj");
+    }
 
-		public bool IsSaved;
+    public bool IsSaved;
 
-		public virtual Task SaveAsync ()
-		{
-			IsSaved = true;
-			return Task.FromResult (0);
-		}
+    public virtual Task SaveAsync ()
+    {
+      IsSaved = true;
+      return Task.FromResult (0);
+    }
 
-		public IEnumerable<string> FlavorGuids {
-			get { return flavorGuids; }
-		}
+    public IEnumerable<string> FlavorGuids {
+      get { return flavorGuids; }
+    }
 
-		public void AddFlavorGuid (string guid)
-		{
-			flavorGuids.Add (guid);
-		}
+    public void AddFlavorGuid (string guid)
+    {
+      flavorGuids.Add (guid);
+    }
 
-		public FakeMSBuildEvaluatedPropertyCollection FakeEvaluatedProperties = new FakeMSBuildEvaluatedPropertyCollection ();
+    public FakeMSBuildEvaluatedPropertyCollection FakeEvaluatedProperties = new FakeMSBuildEvaluatedPropertyCollection ();
 
-		public IMSBuildEvaluatedPropertyCollection EvaluatedProperties {
-			get { return FakeEvaluatedProperties; }
-		}
-	}
+    public IMSBuildEvaluatedPropertyCollection EvaluatedProperties {
+      get { return FakeEvaluatedProperties; }
+    }
+  }
 }
 

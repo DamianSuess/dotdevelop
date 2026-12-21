@@ -28,80 +28,80 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class ColorSelectorBackend: WidgetBackend, IColorSelectorBackend
-	{
-		public ColorSelectorBackend ()
-		{
-		}
+  public class ColorSelectorBackend: WidgetBackend, IColorSelectorBackend
+  {
+    public ColorSelectorBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			Widget = new Gtk.ColorSelection ();
-			base.Widget.Show ();
-		}
+    public override void Initialize ()
+    {
+      Widget = new Gtk.ColorSelection ();
+      base.Widget.Show ();
+    }
 
-		protected new Gtk.ColorSelection Widget {
-			get { return (Gtk.ColorSelection)base.Widget; }
-			set { base.Widget = value; }
-		}
+    protected new Gtk.ColorSelection Widget {
+      get { return (Gtk.ColorSelection)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		protected new IColorSelectorEventSink EventSink {
-			get { return (IColorSelectorEventSink)base.EventSink; }
-		}
+    protected new IColorSelectorEventSink EventSink {
+      get { return (IColorSelectorEventSink)base.EventSink; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is ColorSelectorEvent) {
-				switch ((ColorSelectorEvent)eventId) {
-					case ColorSelectorEvent.ColorChanged: Widget.ColorChanged += HandleColorChanged;; break;
-				}
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is ColorSelectorEvent) {
+        switch ((ColorSelectorEvent)eventId) {
+          case ColorSelectorEvent.ColorChanged: Widget.ColorChanged += HandleColorChanged;; break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is ColorSelectorEvent) {
-				switch ((ColorSelectorEvent)eventId) {
-					case ColorSelectorEvent.ColorChanged: Widget.ColorChanged -= HandleColorChanged; break;
-				}
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is ColorSelectorEvent) {
+        switch ((ColorSelectorEvent)eventId) {
+          case ColorSelectorEvent.ColorChanged: Widget.ColorChanged -= HandleColorChanged; break;
+        }
+      }
+    }
 
-		void HandleColorChanged (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnColorChanged);
-		}
+    void HandleColorChanged (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnColorChanged);
+    }
 
-		public Xwt.Drawing.Color TextColor {
-			get {
-				throw new NotImplementedException ("Gtk ColorSelector doesn't currently support the TextColor property");
-			}
-			set {
-				throw new NotImplementedException ("Gtk ColorSelector doesn't currently support the TextColor property");
-			}
-		}
+    public Xwt.Drawing.Color TextColor {
+      get {
+        throw new NotImplementedException ("Gtk ColorSelector doesn't currently support the TextColor property");
+      }
+      set {
+        throw new NotImplementedException ("Gtk ColorSelector doesn't currently support the TextColor property");
+      }
+    }
 
-		public Xwt.Drawing.Color Color {
-			get {
-				var xwtColor = Widget.CurrentColor.ToXwtValue ();
-				return xwtColor.WithAlpha ((double)Widget.CurrentAlpha / (double)ushort.MaxValue);
-			}
-			set {
-				Widget.CurrentColor = value.ToGtkValue ();
-				Widget.CurrentAlpha = (ushort)((int)(value.Alpha * 255) << 8 | (int)(value.Alpha * 255));
-			}
-		}
+    public Xwt.Drawing.Color Color {
+      get {
+        var xwtColor = Widget.CurrentColor.ToXwtValue ();
+        return xwtColor.WithAlpha ((double)Widget.CurrentAlpha / (double)ushort.MaxValue);
+      }
+      set {
+        Widget.CurrentColor = value.ToGtkValue ();
+        Widget.CurrentAlpha = (ushort)((int)(value.Alpha * 255) << 8 | (int)(value.Alpha * 255));
+      }
+    }
 
-		public bool SupportsAlpha {
-			get {
-				return Widget.HasOpacityControl;
-			}
-			set {
-				Widget.HasOpacityControl = value;
-			}
-		}
-	}
+    public bool SupportsAlpha {
+      get {
+        return Widget.HasOpacityControl;
+      }
+      set {
+        Widget.HasOpacityControl = value;
+      }
+    }
+  }
 }
 

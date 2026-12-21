@@ -7,13 +7,13 @@ using Xwt;
 
 namespace Samples
 {
-	class MarkDownSample: VBox
-	{
-		string MarkDownText
-		{
-			get
-			{
-				return @"
+  class MarkDownSample: VBox
+  {
+    string MarkDownText
+    {
+      get
+      {
+        return @"
 # Xamarin Mobile API
 
 Project Site: http://xamarin.com/mobileapi
@@ -139,29 +139,29 @@ Features:
 Features:
 
  - iOS and Android Geolocator";
-			}
-		}
+      }
+    }
 
-		public MarkDownSample()
-		{
-			var openFileDialog = new OpenFileDialog ("Select File");
-			var markdown = new MarkdownView() {
-				Markdown = MarkDownText,
-				LineSpacing = 3,
-			};
-			var scrolled = new ScrollView (markdown) {
-				MinHeight = 400
-			};
+    public MarkDownSample()
+    {
+      var openFileDialog = new OpenFileDialog ("Select File");
+      var markdown = new MarkdownView() {
+        Markdown = MarkDownText,
+        LineSpacing = 3,
+      };
+      var scrolled = new ScrollView (markdown) {
+        MinHeight = 400
+      };
 
-			var button = new Button ("Open File");
-			button.Clicked += delegate {
-				if (openFileDialog.Run (ParentWindow)) {
-					markdown.Markdown = File.ReadAllText (openFileDialog.FileName);
-				}
-			};
+      var button = new Button ("Open File");
+      button.Clicked += delegate {
+        if (openFileDialog.Run (ParentWindow)) {
+          markdown.Markdown = File.ReadAllText (openFileDialog.FileName);
+        }
+      };
 
-			PackStart (button, true);
-			PackStart (scrolled, true);
-		}
-	}
+      PackStart (button, true);
+      PackStart (scrolled, true);
+    }
+  }
 }

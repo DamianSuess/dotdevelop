@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkDrawingArea: Gtk.DrawingArea
-	{
-		protected virtual void OnSizeRequested (ref Gtk.Requisition requisition)
-		{
-		}
-	}
+  public class GtkDrawingArea: Gtk.DrawingArea
+  {
+    protected virtual void OnSizeRequested (ref Gtk.Requisition requisition)
+    {
+    }
+  }
 }
 

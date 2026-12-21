@@ -2,7 +2,7 @@
 // Test.Rules.NUnit.NUnitRocksTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -37,18 +37,18 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.NUnit {
 
-	[TestFixture]
-	public class NUnitRocksTest {
-		[Test]
-		public void True ()
-		{
-			Assert.IsTrue (DefinitionLoader.GetMethodDefinition<NUnitRocksTest> ("True").IsTest ());
-		}
+  [TestFixture]
+  public class NUnitRocksTest {
+    [Test]
+    public void True ()
+    {
+      Assert.IsTrue (DefinitionLoader.GetMethodDefinition<NUnitRocksTest> ("True").IsTest ());
+    }
 
-		[Test]
-		public void False ()
-		{
-			Assert.IsFalse (SimpleMethods.EmptyMethod.IsTest());
-		}
-	}
+    [Test]
+    public void False ()
+    {
+      Assert.IsFalse (SimpleMethods.EmptyMethod.IsTest());
+    }
+  }
 }

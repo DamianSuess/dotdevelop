@@ -31,20 +31,20 @@ using System.Collections.Generic;
 
 namespace Xwt.Drawing
 {
-	public sealed class FontWeightTextAttribute: TextAttribute
-	{
-		public FontWeight Weight { get; set; }
-		
-		public override bool Equals (object t)
-		{
-			var ot = t as FontWeightTextAttribute;
-			return ot != null && Weight.Equals (ot.Weight) && base.Equals (t);
-		}
+  public sealed class FontWeightTextAttribute: TextAttribute
+  {
+    public FontWeight Weight { get; set; }
+    
+    public override bool Equals (object t)
+    {
+      var ot = t as FontWeightTextAttribute;
+      return ot != null && Weight.Equals (ot.Weight) && base.Equals (t);
+    }
 
-		public override int GetHashCode ()
-		{
-			return base.GetHashCode () ^ Weight.GetHashCode ();
-		}
-	}
-	
+    public override int GetHashCode ()
+    {
+      return base.GetHashCode () ^ Weight.GetHashCode ();
+    }
+  }
+  
 }

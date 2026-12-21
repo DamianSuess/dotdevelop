@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.AvoidPublicInstanceFieldsRule
 //
 // Authors:
-//	Adrian Tsai <adrian_tsai@hotmail.com>
+//  Adrian Tsai <adrian_tsai@hotmail.com>
 //
 // Copyright (c) 2007 Adrian Tsai
 //
@@ -34,73 +34,73 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	// TODO: It'd be nice if this rule also fired for fields with public access and internal visibility. 
-	// This is a common and serious design error so it seems like it should be reported at
-	// least at low severity.
+  // TODO: It'd be nice if this rule also fired for fields with public access and internal visibility. 
+  // This is a common and serious design error so it seems like it should be reported at
+  // least at low severity.
 
-	/// <summary>
-	/// This rule fires if a type contains externally visible fields. Instead use
-	/// a property which allows you to change the implementation without breaking
-	/// binary compatibility with other assemblies.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class Foo {
-	///	public int Value;
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class Foo {
-	///	private int v;
-	///	public int Value {
-	///	get {
-	///		return v;
-	///	}
-	///	set {
-	///		v = value;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>Prior to Gendarme 2.2 this rule was named AvoidPublicInstanceFieldsRule.</remarks>
+  /// <summary>
+  /// This rule fires if a type contains externally visible fields. Instead use
+  /// a property which allows you to change the implementation without breaking
+  /// binary compatibility with other assemblies.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class Foo {
+  ///  public int Value;
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class Foo {
+  ///  private int v;
+  ///  public int Value {
+  ///  get {
+  ///    return v;
+  ///  }
+  ///  set {
+  ///    v = value;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>Prior to Gendarme 2.2 this rule was named AvoidPublicInstanceFieldsRule.</remarks>
 
-	[Problem ("This type contains visible instance fields. A field should be an implementation detail and encapsulated within a property or method.")]
-	[Solution ("Use a property or method instead.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1051:DoNotDeclareVisibleInstanceFields")]
-	public class AvoidVisibleFieldsRule : Rule, ITypeRule {
+  [Problem ("This type contains visible instance fields. A field should be an implementation detail and encapsulated within a property or method.")]
+  [Solution ("Use a property or method instead.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1051:DoNotDeclareVisibleInstanceFields")]
+  public class AvoidVisibleFieldsRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule doesn't apply on enums, interfaces, delegates or to compiler/tools-generated code
-			// e.g. CSC compiles anonymous methods as an inner type that expose public fields
-			if (type.IsEnum || type.IsInterface || !type.HasFields || type.IsDelegate () || type.IsGeneratedCode ())
-				return RuleResult.DoesNotApply;
-			
-			// rule doesn't apply to type non (externally) visible
-			if (!type.IsVisible ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule doesn't apply on enums, interfaces, delegates or to compiler/tools-generated code
+      // e.g. CSC compiles anonymous methods as an inner type that expose public fields
+      if (type.IsEnum || type.IsInterface || !type.HasFields || type.IsDelegate () || type.IsGeneratedCode ())
+        return RuleResult.DoesNotApply;
+      
+      // rule doesn't apply to type non (externally) visible
+      if (!type.IsVisible ())
+        return RuleResult.DoesNotApply;
 
-			foreach (FieldDefinition fd in type.Fields) {
-				if (!fd.IsVisible () || fd.IsSpecialName || fd.HasConstant || fd.IsInitOnly)
-					continue;
+      foreach (FieldDefinition fd in type.Fields) {
+        if (!fd.IsVisible () || fd.IsSpecialName || fd.HasConstant || fd.IsInitOnly)
+          continue;
 
-				string name = fd.Name;
-				if (fd.FieldType.IsArray) {
-					string s = String.Format (CultureInfo.InvariantCulture, 
-						"Consider changing the field '{0}' to a private or internal field and add a 'Set{1}{2}' method.",
-						name, Char.ToUpper (name [0], CultureInfo.InvariantCulture).ToString (CultureInfo.InvariantCulture), name.Substring (1));
-					Runner.Report (fd, Severity.Medium, Confidence.Total, s);
-				} else {
-					string s = String.Format (CultureInfo.InvariantCulture, 
-						"Field '{0}' should be private or internal and its value accessed through a property.", name);
-					Runner.Report (fd, Severity.Medium, Confidence.Total, s);
-				}
-			}
-			return Runner.CurrentRuleResult;
-		}
-	}
+        string name = fd.Name;
+        if (fd.FieldType.IsArray) {
+          string s = String.Format (CultureInfo.InvariantCulture, 
+            "Consider changing the field '{0}' to a private or internal field and add a 'Set{1}{2}' method.",
+            name, Char.ToUpper (name [0], CultureInfo.InvariantCulture).ToString (CultureInfo.InvariantCulture), name.Substring (1));
+          Runner.Report (fd, Severity.Medium, Confidence.Total, s);
+        } else {
+          string s = String.Format (CultureInfo.InvariantCulture, 
+            "Field '{0}' should be private or internal and its value accessed through a property.", name);
+          Runner.Report (fd, Severity.Medium, Confidence.Total, s);
+        }
+      }
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

@@ -29,17 +29,17 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public class CommandSelectedEventArgs: EventArgs
-	{
-		CommandInfo cmd;
-		
-		public CommandSelectedEventArgs (CommandInfo cmd)
-		{
-			this.cmd = cmd;
-		}
-		
-		public CommandInfo CommandInfo {
-			get { return cmd; }
-		}
-	}
+  public class CommandSelectedEventArgs: EventArgs
+  {
+    CommandInfo cmd;
+    
+    public CommandSelectedEventArgs (CommandInfo cmd)
+    {
+      this.cmd = cmd;
+    }
+    
+    public CommandInfo CommandInfo {
+      get { return cmd; }
+    }
+  }
 }

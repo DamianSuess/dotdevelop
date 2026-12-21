@@ -32,69 +32,69 @@ using NuGet.Frameworks;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageManagementCanReferenceProjectExtension : DotNetProjectExtension
-	{
-		protected override bool OnGetCanReferenceProject (DotNetProject targetProject, out string reason)
-		{
-			if (base.OnGetCanReferenceProject (targetProject, out reason)) {
-				return true;
-			}
+  class PackageManagementCanReferenceProjectExtension : DotNetProjectExtension
+  {
+    protected override bool OnGetCanReferenceProject (DotNetProject targetProject, out string reason)
+    {
+      if (base.OnGetCanReferenceProject (targetProject, out reason)) {
+        return true;
+      }
 
-			if (CanReferenceProject (targetProject)) {
-				return true;
-			}
+      if (CanReferenceProject (targetProject)) {
+        return true;
+      }
 
-			if (targetProject.HasMultipleTargetFrameworks) {
-				reason = GetCanReferenceErrorReason (targetProject);
-			}
+      if (targetProject.HasMultipleTargetFrameworks) {
+        reason = GetCanReferenceErrorReason (targetProject);
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		bool CanReferenceProject (DotNetProject targetProject)
-		{
-			foreach (TargetFrameworkMoniker targetFramework in Project.TargetFrameworkMonikers) {
-				var nugetFramework = GetNuGetFramework (targetFramework);
-				if (CanReferenceProject (nugetFramework, targetProject)) {
-					return true;
-				}
-			}
-			return false;
-		}
+    bool CanReferenceProject (DotNetProject targetProject)
+    {
+      foreach (TargetFrameworkMoniker targetFramework in Project.TargetFrameworkMonikers) {
+        var nugetFramework = GetNuGetFramework (targetFramework);
+        if (CanReferenceProject (nugetFramework, targetProject)) {
+          return true;
+        }
+      }
+      return false;
+    }
 
-		static bool CanReferenceProject (NuGetFramework nugetFramework, DotNetProject targetProject)
-		{
-			foreach (TargetFrameworkMoniker targetFramework in targetProject.TargetFrameworkMonikers) {
-				var targetNuGetFramework = GetNuGetFramework (targetFramework);
-				if (DefaultCompatibilityProvider.Instance.IsCompatible (nugetFramework, targetNuGetFramework)) {
-					return true;
-				}
-			}
-			return false;
-		}
+    static bool CanReferenceProject (NuGetFramework nugetFramework, DotNetProject targetProject)
+    {
+      foreach (TargetFrameworkMoniker targetFramework in targetProject.TargetFrameworkMonikers) {
+        var targetNuGetFramework = GetNuGetFramework (targetFramework);
+        if (DefaultCompatibilityProvider.Instance.IsCompatible (nugetFramework, targetNuGetFramework)) {
+          return true;
+        }
+      }
+      return false;
+    }
 
-		static NuGetFramework GetNuGetFramework (TargetFrameworkMoniker targetFramework)
-		{
-			return new NuGetFramework (
-				targetFramework.Identifier,
-				Version.Parse (targetFramework.Version),
-				targetFramework.Profile);
-		}
+    static NuGetFramework GetNuGetFramework (TargetFrameworkMoniker targetFramework)
+    {
+      return new NuGetFramework (
+        targetFramework.Identifier,
+        Version.Parse (targetFramework.Version),
+        targetFramework.Profile);
+    }
 
-		static string GetCanReferenceErrorReason (DotNetProject project)
-		{
-			var reason = StringBuilderCache.Allocate ();
+    static string GetCanReferenceErrorReason (DotNetProject project)
+    {
+      var reason = StringBuilderCache.Allocate ();
 
-			reason.Append (GettextCatalog.GetString ("Incompatible target frameworks: "));
+      reason.Append (GettextCatalog.GetString ("Incompatible target frameworks: "));
 
-			var frameworks = project.TargetFrameworkMonikers;
-			for (int i = 0; i < frameworks.Length; ++i) {
-				if (i > 0)
-					reason.Append (", ");
-				reason.Append (frameworks [i]);
-			}
+      var frameworks = project.TargetFrameworkMonikers;
+      for (int i = 0; i < frameworks.Length; ++i) {
+        if (i > 0)
+          reason.Append (", ");
+        reason.Append (frameworks [i]);
+      }
 
-			return StringBuilderCache.ReturnAndFree (reason);
-		}
-	}
+      return StringBuilderCache.ReturnAndFree (reason);
+    }
+  }
 }

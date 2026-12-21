@@ -34,102 +34,102 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class DirectoryTemplate : FileDescriptionTemplate
-	{
-		readonly List<FileDescriptionTemplate> templates = new List<FileDescriptionTemplate> ();
-		string dirName;
-		
-		public override string Name {
-			get { return dirName; } 
-		}
-		
-		public override void Load (XmlElement filenode, FilePath baseDirectory)
-		{
-			dirName = filenode.GetAttribute ("name");
-			if (string.IsNullOrEmpty (dirName) || !FileService.IsValidFileName (dirName))
-				throw new InvalidOperationException ("Invalid name in directory template");
-			
-			foreach (XmlNode node in filenode) {
-				if (!(node is XmlElement))
-					continue;
-				
-				FileDescriptionTemplate t = FileDescriptionTemplate.CreateTemplate ((XmlElement)node, baseDirectory);
-				if (t == null)
-					throw new InvalidOperationException ("Invalid file template in directory template");
-				
-				templates.Add (t);
-			}
-		}
-		
-		public override bool SupportsProject (Project project, string projectPath)
-		{
-			if (project == null)
-				return false;
-			
-			foreach (FileDescriptionTemplate t in templates)
-				if (!t.SupportsProject (project, projectPath))
-					return false;
-			return true;
-		}
-		
-		public override bool IsValidName (string name, string language)
-		{
-			foreach (FileDescriptionTemplate t in templates)
-				if (!t.IsValidName (name, language))
-					return false;
-			return true;
-		}
-		
-		public override void Show ()
-		{
-			foreach (FileDescriptionTemplate t in templates)
-				t.Show ();
-		}
-			
-		public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project,
-		                                   string language, string directory, string name)
-		{
-			bool addedSomething = false;
-			directory = Path.Combine (directory, dirName);
-			if (templates.Count == 0) {
-				string relPath = FileService.AbsoluteToRelativePath (project.BaseDirectory, directory);
-				if (project.AddDirectory (relPath) != null)
-					addedSomething = true;
-			}
-			
-			foreach (FileDescriptionTemplate t in templates) {
-				if (t.EvaluateCreateCondition ()) {
-					addedSomething |= await t.AddToProjectAsync (policyParent, project, language, directory, name);
-				}
-			}
-			return addedSomething;
-		}
+  public class DirectoryTemplate : FileDescriptionTemplate
+  {
+    readonly List<FileDescriptionTemplate> templates = new List<FileDescriptionTemplate> ();
+    string dirName;
+    
+    public override string Name {
+      get { return dirName; } 
+    }
+    
+    public override void Load (XmlElement filenode, FilePath baseDirectory)
+    {
+      dirName = filenode.GetAttribute ("name");
+      if (string.IsNullOrEmpty (dirName) || !FileService.IsValidFileName (dirName))
+        throw new InvalidOperationException ("Invalid name in directory template");
+      
+      foreach (XmlNode node in filenode) {
+        if (!(node is XmlElement))
+          continue;
+        
+        FileDescriptionTemplate t = FileDescriptionTemplate.CreateTemplate ((XmlElement)node, baseDirectory);
+        if (t == null)
+          throw new InvalidOperationException ("Invalid file template in directory template");
+        
+        templates.Add (t);
+      }
+    }
+    
+    public override bool SupportsProject (Project project, string projectPath)
+    {
+      if (project == null)
+        return false;
+      
+      foreach (FileDescriptionTemplate t in templates)
+        if (!t.SupportsProject (project, projectPath))
+          return false;
+      return true;
+    }
+    
+    public override bool IsValidName (string name, string language)
+    {
+      foreach (FileDescriptionTemplate t in templates)
+        if (!t.IsValidName (name, language))
+          return false;
+      return true;
+    }
+    
+    public override void Show ()
+    {
+      foreach (FileDescriptionTemplate t in templates)
+        t.Show ();
+    }
+      
+    public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project,
+                                       string language, string directory, string name)
+    {
+      bool addedSomething = false;
+      directory = Path.Combine (directory, dirName);
+      if (templates.Count == 0) {
+        string relPath = FileService.AbsoluteToRelativePath (project.BaseDirectory, directory);
+        if (project.AddDirectory (relPath) != null)
+          addedSomething = true;
+      }
+      
+      foreach (FileDescriptionTemplate t in templates) {
+        if (t.EvaluateCreateCondition ()) {
+          addedSomething |= await t.AddToProjectAsync (policyParent, project, language, directory, name);
+        }
+      }
+      return addedSomething;
+    }
 
-		[Obsolete ("Use public Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName).")]
-		public override bool AddToProject (SolutionFolderItem policyParent, Project project,
-		                                   string language, string directory, string name)
-		{
-			bool addedSomething = false;
-			directory = Path.Combine (directory, dirName);
-			if (templates.Count == 0) {
-				string relPath = FileService.AbsoluteToRelativePath (project.BaseDirectory, directory);
-				if (project.AddDirectory (relPath) != null)
-					addedSomething = true;
-			}
+    [Obsolete ("Use public Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string entryName).")]
+    public override bool AddToProject (SolutionFolderItem policyParent, Project project,
+                                       string language, string directory, string name)
+    {
+      bool addedSomething = false;
+      directory = Path.Combine (directory, dirName);
+      if (templates.Count == 0) {
+        string relPath = FileService.AbsoluteToRelativePath (project.BaseDirectory, directory);
+        if (project.AddDirectory (relPath) != null)
+          addedSomething = true;
+      }
 
-			foreach (FileDescriptionTemplate t in templates) {
-				if (t.EvaluateCreateCondition ())
-					addedSomething |= t.AddToProject (policyParent, project, language, directory, name);
-			}
-			return addedSomething;
-		}
+      foreach (FileDescriptionTemplate t in templates) {
+        if (t.EvaluateCreateCondition ())
+          addedSomething |= t.AddToProject (policyParent, project, language, directory, name);
+      }
+      return addedSomething;
+    }
 
-		internal override void SetProjectTagModel (MonoDevelop.Core.StringParsing.IStringTagModel tagModel)
-		{
-			base.SetProjectTagModel (tagModel);
-			foreach (FileDescriptionTemplate t in templates) {
-				t.SetProjectTagModel (tagModel);
-			}
-		}
-	}
+    internal override void SetProjectTagModel (MonoDevelop.Core.StringParsing.IStringTagModel tagModel)
+    {
+      base.SetProjectTagModel (tagModel);
+      foreach (FileDescriptionTemplate t in templates) {
+        t.SetProjectTagModel (tagModel);
+      }
+    }
+  }
 }

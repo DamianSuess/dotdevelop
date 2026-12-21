@@ -32,63 +32,63 @@ using System.Linq;
 
 namespace Xwt.WPFBackend
 {
-	public class ExListView
-		: SWC.ListView, IWpfWidget
-	{
-		public WidgetBackend Backend { get; set; }
+  public class ExListView
+    : SWC.ListView, IWpfWidget
+  {
+    public WidgetBackend Backend { get; set; }
 
-		protected override bool IsItemItsOwnContainerOverride(object item)
-		{
-			return item is ExListViewItem;
-		}
+    protected override bool IsItemItsOwnContainerOverride(object item)
+    {
+      return item is ExListViewItem;
+    }
 
-		protected override DependencyObject GetContainerForItemOverride()
-		{
-			return new ExListViewItem();
-		}
+    protected override DependencyObject GetContainerForItemOverride()
+    {
+      return new ExListViewItem();
+    }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			var s = base.MeasureOverride (constraint);
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      var s = base.MeasureOverride (constraint);
 
-			if (ScrollViewer.GetHorizontalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
-				s.Width = 0;
-			if (ScrollViewer.GetVerticalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
-				s.Height = SystemParameters.CaptionHeight;
-			s = Backend.MeasureOverride (constraint, s);
-			return s;
-		}
+      if (ScrollViewer.GetHorizontalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
+        s.Width = 0;
+      if (ScrollViewer.GetVerticalScrollBarVisibility (this) != ScrollBarVisibility.Hidden)
+        s.Height = SystemParameters.CaptionHeight;
+      s = Backend.MeasureOverride (constraint, s);
+      return s;
+    }
 
-		private ListViewItem focusedItem = null;
-		public ListViewItem FocusedItem {
-			get {
-				return focusedItem;
-			}
-			set {
-				FocusItem (value);
-			}
-		}
+    private ListViewItem focusedItem = null;
+    public ListViewItem FocusedItem {
+      get {
+        return focusedItem;
+      }
+      set {
+        FocusItem (value);
+      }
+    }
 
-		internal void FocusItem(ListViewItem item)
-		{
-			if (item != null) {
-				focusedItem = item;
-				if (!item.IsFocused)
-					item.Focus ();
-			}
-		}
+    internal void FocusItem(ListViewItem item)
+    {
+      if (item != null) {
+        focusedItem = item;
+        if (!item.IsFocused)
+          item.Focus ();
+      }
+    }
 
-		protected override AutomationPeer OnCreateAutomationPeer ()
-		{
-			var backend = this.Backend as ListViewBackend;
-			var listView = backend?.Frontend as Xwt.ListView;
+    protected override AutomationPeer OnCreateAutomationPeer ()
+    {
+      var backend = this.Backend as ListViewBackend;
+      var listView = backend?.Frontend as Xwt.ListView;
 
-			if (listView != null) {
-				var peer = listView.Accessible.GetChildren ()?.FirstOrDefault ();
-				if (peer is AutomationPeer)
-					return (AutomationPeer)peer;
-			}
-			return base.OnCreateAutomationPeer ();
-		}
-	}
+      if (listView != null) {
+        var peer = listView.Accessible.GetChildren ()?.FirstOrDefault ();
+        if (peer is AutomationPeer)
+          return (AutomationPeer)peer;
+      }
+      return base.OnCreateAutomationPeer ();
+    }
+  }
 }

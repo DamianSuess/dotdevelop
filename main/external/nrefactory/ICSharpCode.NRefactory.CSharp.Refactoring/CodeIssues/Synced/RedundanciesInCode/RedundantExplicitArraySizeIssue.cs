@@ -31,46 +31,46 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Redundant explicit size in array creation",
-		Description = "Redundant explicit size in array creation",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Hint,
-		AnalysisDisableKeyword = "RedundantExplicitArraySize")]
-	public class RedundantExplicitArraySizeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Redundant explicit size in array creation",
+    Description = "Redundant explicit size in array creation",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Hint,
+    AnalysisDisableKeyword = "RedundantExplicitArraySize")]
+  public class RedundantExplicitArraySizeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantExplicitArraySizeIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantExplicitArraySizeIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitArrayCreateExpression(ArrayCreateExpression arrayCreateExpression)
-			{
-				base.VisitArrayCreateExpression(arrayCreateExpression);
-				if (arrayCreateExpression.Arguments.Count != 1)
-					return;
-				var arg = arrayCreateExpression.Arguments.Single() as PrimitiveExpression;
-				if (arg == null || !(arg.Value is int))
-					return;
-				var value = (int)arg.Value;
-				if (value == 0)
-					return;
-				if (arrayCreateExpression.Initializer.Elements.Count() == value) {
-					AddIssue(new CodeIssue(
-						arg,
-						ctx.TranslateString("Redundant explicit size in array creation"),
-						string.Format(ctx.TranslateString("Remove '{0}'"), arg),
-						s => { s.Remove(arg); }
-					) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+      public override void VisitArrayCreateExpression(ArrayCreateExpression arrayCreateExpression)
+      {
+        base.VisitArrayCreateExpression(arrayCreateExpression);
+        if (arrayCreateExpression.Arguments.Count != 1)
+          return;
+        var arg = arrayCreateExpression.Arguments.Single() as PrimitiveExpression;
+        if (arg == null || !(arg.Value is int))
+          return;
+        var value = (int)arg.Value;
+        if (value == 0)
+          return;
+        if (arrayCreateExpression.Initializer.Elements.Count() == value) {
+          AddIssue(new CodeIssue(
+            arg,
+            ctx.TranslateString("Redundant explicit size in array creation"),
+            string.Format(ctx.TranslateString("Remove '{0}'"), arg),
+            s => { s.Remove(arg); }
+          ) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }

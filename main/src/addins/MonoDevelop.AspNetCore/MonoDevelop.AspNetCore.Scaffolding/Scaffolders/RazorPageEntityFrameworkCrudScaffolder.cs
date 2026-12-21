@@ -29,35 +29,35 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class RazorPageEntityFrameworkCrudScaffolder : RazorPageScaffolderBase
-	{
-		readonly ScaffolderArgs args;
+  class RazorPageEntityFrameworkCrudScaffolder : RazorPageScaffolderBase
+  {
+    readonly ScaffolderArgs args;
 
-		public RazorPageEntityFrameworkCrudScaffolder (ScaffolderArgs args) : base (args)
-		{
-			this.args = args;
-		}
+    public RazorPageEntityFrameworkCrudScaffolder (ScaffolderArgs args) : base (args)
+    {
+      this.args = args;
+    }
 
-		public override string Name => GettextCatalog.GetString("Razor Page using Entity Framework (CRUD)");
+    public override string Name => GettextCatalog.GetString("Razor Page using Entity Framework (CRUD)");
 
-		public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields ();
+    public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields ();
 
-		IEnumerable<ScaffolderField> GetFields ()
-		{
-			var options = new List<BoolField> {
-				PartialViewField,
-				ReferenceScriptLibrariesField,
-				LayoutPageField
-			};
+    IEnumerable<ScaffolderField> GetFields ()
+    {
+      var options = new List<BoolField> {
+        PartialViewField,
+        ReferenceScriptLibrariesField,
+        LayoutPageField
+      };
 
-			fields = new ScaffolderField [] {
-				GetModelField(args),
-				GetDbContextField(args),
-				new BoolFieldList(options),
-				CustomLayoutField
-			};
+      fields = new ScaffolderField [] {
+        GetModelField(args),
+        GetDbContextField(args),
+        new BoolFieldList(options),
+        CustomLayoutField
+      };
 
-			return fields;
-		}
-	}
+      return fields;
+    }
+  }
 }

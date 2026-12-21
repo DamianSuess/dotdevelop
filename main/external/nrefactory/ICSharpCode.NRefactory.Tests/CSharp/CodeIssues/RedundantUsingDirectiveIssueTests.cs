@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantUsingDirectiveIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"using System;
+  [TestFixture]
+  public class RedundantUsingDirectiveIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"using System;
 
 class Foo
 {
@@ -46,22 +46,22 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (string str)
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void TestInspectorCase2 ()
-		{
-			var input = @"using System;
+    }
+    
+    [Test]
+    public void TestInspectorCase2 ()
+    {
+      var input = @"using System;
 
 class Foo
 {
@@ -70,17 +70,17 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issueProvider = new RedundantUsingDirectiveIssue ();
-			issueProvider.NamespacesToKeep.Add("System");
-			var issues = GetIssues (issueProvider, input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void TestInspectorCase3 ()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issueProvider = new RedundantUsingDirectiveIssue ();
+      issueProvider.NamespacesToKeep.Add("System");
+      var issues = GetIssues (issueProvider, input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void TestInspectorCase3 ()
+    {
+      var input = @"using System;
 using System.Collections.Generic;
 
 namespace Foo
@@ -91,15 +91,15 @@ namespace Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void Linq1 ()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void Linq1 ()
+    {
+      var input = @"using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -111,15 +111,15 @@ class Bar
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void Linq2 ()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void Linq2 ()
+    {
+      var input = @"using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -131,14 +131,14 @@ class Bar
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		[Test]
-		public void TestResharperDisableRestore ()
-		{
-			var input = @"// ReSharper disable RedundantUsingDirective
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    [Test]
+    public void TestResharperDisableRestore ()
+    {
+      var input = @"// ReSharper disable RedundantUsingDirective
 using System;
 // ReSharper restore RedundantUsingDirective
 using System.IO;
@@ -147,15 +147,15 @@ class Foo
 {
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
-		[Test]
-		public void TestResharperDisableOnce ()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisableOnce ()
+    {
+      var input = @"using System;
 // ReSharper disable once RedundantUsingDirective
 using System.IO;
 using System.Text;
@@ -164,15 +164,15 @@ class Foo
 {
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantUsingDirectiveIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+    }
 
-		[Test]
-		public void TestSubnamespace ()
-		{
-			Test<RedundantUsingDirectiveIssue>(@"namespace Foo
+    [Test]
+    public void TestSubnamespace ()
+    {
+      Test<RedundantUsingDirectiveIssue>(@"namespace Foo
 {
 	using System;
 	using System.Collections.Generic;
@@ -196,12 +196,12 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSubnamespaceCase1 ()
-		{
-			Test<RedundantUsingDirectiveIssue>(@"namespace Foo
+    [Test]
+    public void TestSubnamespaceCase1 ()
+    {
+      Test<RedundantUsingDirectiveIssue>(@"namespace Foo
 {
 	using System;
 	namespace Sub {
@@ -233,12 +233,12 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSubnamespaceCase3 ()
-		{
-			Test<RedundantUsingDirectiveIssue>(@"namespace Foo
+    [Test]
+    public void TestSubnamespaceCase3 ()
+    {
+      Test<RedundantUsingDirectiveIssue>(@"namespace Foo
 {
 	using System;
 	
@@ -266,14 +266,14 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestKeywordsInNamespace ()
-		{
-			TestWrongContext<RedundantUsingDirectiveIssue>(@"
+    [Test]
+    public void TestKeywordsInNamespace ()
+    {
+      TestWrongContext<RedundantUsingDirectiveIssue>(@"
 
 namespace org.eclipse.jgit.@internal.storage.file
 {
@@ -295,7 +295,7 @@ namespace Foo
 
 
 ");
-		}
-	}
+    }
+  }
 
 }

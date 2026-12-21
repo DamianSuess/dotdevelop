@@ -262,10 +262,10 @@ namespace Microsoft.Samples.Debugging.CorDebug
 
         public CorReferenceValue GetReferenceValueFromGCHandle(IntPtr gchandle)
         {
-		ICorDebugProcess2 p2 = (ICorDebugProcess2)_p();
-		ICorDebugReferenceValue retval;
-		p2.GetReferenceValueFromGCHandle(gchandle, out retval);
-		return new CorReferenceValue(retval);
+    ICorDebugProcess2 p2 = (ICorDebugProcess2)_p();
+    ICorDebugReferenceValue retval;
+    p2.GetReferenceValueFromGCHandle(gchandle, out retval);
+    return new CorReferenceValue(retval);
         }
 
         /** get the thread for a cookie. */

@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantParamsIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			Test<RedundantParamsIssue>(@"class FooBar
+  [TestFixture]
+  public class RedundantParamsIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      Test<RedundantParamsIssue>(@"class FooBar
 {
 	public virtual void Foo(string fmt, object[] args)
 	{
@@ -64,12 +64,12 @@ class FooBar2 : FooBar
 		System.Console.WriteLine(fmt, args);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestValidCase ()
-		{
-			TestWrongContext<RedundantParamsIssue>(@"class FooBar
+    [Test]
+    public void TestValidCase ()
+    {
+      TestWrongContext<RedundantParamsIssue>(@"class FooBar
 {
 	public virtual void Foo(string fmt, object[] args)
 	{
@@ -83,12 +83,12 @@ class FooBar2 : FooBar
 		System.Console.WriteLine(fmt, args);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RedundantParamsIssue>(@"class FooBar
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RedundantParamsIssue>(@"class FooBar
 {
 	public virtual void Foo(string fmt, object[] args)
 	{
@@ -103,7 +103,7 @@ class FooBar2 : FooBar
 		System.Console.WriteLine(fmt, args);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

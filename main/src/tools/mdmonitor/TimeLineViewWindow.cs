@@ -29,51 +29,51 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace Mono.Instrumentation.Monitor
 {
-	partial class TimeLineViewWindow : Gtk.Window
-	{
-		Counter mainCounter;
-		CounterValue mainValue;
-		
-		public TimeLineViewWindow (Counter c, CounterValue value) : base(Gtk.WindowType.Toplevel)
-		{
-			this.Build ();
-			this.mainCounter = c;
-			this.mainValue = value;
-			timeView.Scale = 300;
-			
-			Update ();
-		}
-		
-		void Update ()
-		{
-			timeView.Clear ();
-			timeView.SetMainCounter (mainCounter, mainValue);
-		}
-		
-		protected virtual void OnCheckSingleThreadToggled (object sender, System.EventArgs e)
-		{
-			timeView.SingleThread = checkSingleThread.Active;
-		}
-		
-		protected virtual void OnButtonExpandClicked (object sender, System.EventArgs e)
-		{
-			timeView.ExpandAll ();
-		}
-		
-		protected virtual void OnButtonCollapseClicked (object sender, System.EventArgs e)
-		{
-			timeView.CollapseAll ();
-		}
-		
-		protected virtual void OnButtonResetScaleClicked (object sender, System.EventArgs e)
-		{
-			timeView.TimeScale = 100;
-		}
-		
-		protected virtual void OnVscaleScaleChangeValue (object o, Gtk.ChangeValueArgs args)
-		{
-			timeView.TimeScale = vscaleScale.Value;
-		}
-	}
+  partial class TimeLineViewWindow : Gtk.Window
+  {
+    Counter mainCounter;
+    CounterValue mainValue;
+    
+    public TimeLineViewWindow (Counter c, CounterValue value) : base(Gtk.WindowType.Toplevel)
+    {
+      this.Build ();
+      this.mainCounter = c;
+      this.mainValue = value;
+      timeView.Scale = 300;
+      
+      Update ();
+    }
+    
+    void Update ()
+    {
+      timeView.Clear ();
+      timeView.SetMainCounter (mainCounter, mainValue);
+    }
+    
+    protected virtual void OnCheckSingleThreadToggled (object sender, System.EventArgs e)
+    {
+      timeView.SingleThread = checkSingleThread.Active;
+    }
+    
+    protected virtual void OnButtonExpandClicked (object sender, System.EventArgs e)
+    {
+      timeView.ExpandAll ();
+    }
+    
+    protected virtual void OnButtonCollapseClicked (object sender, System.EventArgs e)
+    {
+      timeView.CollapseAll ();
+    }
+    
+    protected virtual void OnButtonResetScaleClicked (object sender, System.EventArgs e)
+    {
+      timeView.TimeScale = 100;
+    }
+    
+    protected virtual void OnVscaleScaleChangeValue (object o, Gtk.ChangeValueArgs args)
+    {
+      timeView.TimeScale = vscaleScale.Value;
+    }
+  }
 }
 

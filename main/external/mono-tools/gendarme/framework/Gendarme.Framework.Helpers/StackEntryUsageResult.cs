@@ -2,7 +2,7 @@
 // Gendarme.Framework.StackEntryUsageResult
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2008 Andreas Noever
 //
@@ -33,52 +33,52 @@ using Mono.Cecil.Cil;
 
 namespace Gendarme.Framework.Helpers {
 
-	/// <summary>
-	/// Represents a usage of a StackEntry
-	/// </summary>
-	public struct StackEntryUsageResult : IEquatable<StackEntryUsageResult> {
+  /// <summary>
+  /// Represents a usage of a StackEntry
+  /// </summary>
+  public struct StackEntryUsageResult : IEquatable<StackEntryUsageResult> {
 
-		/// <summary>
-		/// The instruction that uses the StackEntry
-		/// </summary>
-		public readonly Instruction Instruction;
+    /// <summary>
+    /// The instruction that uses the StackEntry
+    /// </summary>
+    public readonly Instruction Instruction;
 
-		/// <summary>
-		/// The positive offset of the StackEntry before the instruction executes. 0 means right on top.
-		/// </summary>
-		public readonly int StackOffset;
+    /// <summary>
+    /// The positive offset of the StackEntry before the instruction executes. 0 means right on top.
+    /// </summary>
+    public readonly int StackOffset;
 
-		public StackEntryUsageResult (Instruction ins, int offset)
-		{
-			this.Instruction = ins;
-			this.StackOffset = offset;
-		}
+    public StackEntryUsageResult (Instruction ins, int offset)
+    {
+      this.Instruction = ins;
+      this.StackOffset = offset;
+    }
 
-		public override bool Equals (object obj)
-		{
-			if (obj is StackEntryUsageResult)
-				return Equals ((StackEntryUsageResult) obj);
-			return false;
-		}
+    public override bool Equals (object obj)
+    {
+      if (obj is StackEntryUsageResult)
+        return Equals ((StackEntryUsageResult) obj);
+      return false;
+    }
 
-		public bool Equals (StackEntryUsageResult other)
-		{
-			return (Instruction == other.Instruction) && (StackOffset == other.StackOffset);
-		}
+    public bool Equals (StackEntryUsageResult other)
+    {
+      return (Instruction == other.Instruction) && (StackOffset == other.StackOffset);
+    }
 
-		public override int GetHashCode ()
-		{
-			return Instruction.GetHashCode () ^ StackOffset;
-		}
+    public override int GetHashCode ()
+    {
+      return Instruction.GetHashCode () ^ StackOffset;
+    }
 
-		public static bool operator == (StackEntryUsageResult left, StackEntryUsageResult right)
-		{
-			return left.Equals (right);
-		}
+    public static bool operator == (StackEntryUsageResult left, StackEntryUsageResult right)
+    {
+      return left.Equals (right);
+    }
 
-		public static bool operator != (StackEntryUsageResult left, StackEntryUsageResult right)
-		{
-			return !left.Equals (right);
-		}
-	}
+    public static bool operator != (StackEntryUsageResult left, StackEntryUsageResult right)
+    {
+      return !left.Equals (right);
+    }
+  }
 }

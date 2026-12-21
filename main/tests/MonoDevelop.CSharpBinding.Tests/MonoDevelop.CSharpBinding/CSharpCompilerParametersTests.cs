@@ -31,34 +31,34 @@ using UnitTests;
 
 namespace MonoDevelop.CSharpBinding
 {
-	[TestFixture]
-	public class CSharpCompilerParametersTests : TestBase
-	{
-		/// <summary>
-		/// Ensure OutputType has a default value that allows the compilation options to be created when the
-		/// project is not loaded from a file.
-		/// </summary>
-		[Test]
-		public void OutputType_NewProjectNotLoadedFromDisk_CompilationOptionsCanBeCreated ()
-		{
-			using (var solution = new Solution ()) {
-				var project = Services.ProjectService.CreateDotNetProject ("C#");
-				solution.RootFolder.AddItem (project);
-				project.CompileTarget = CompileTarget.Library;
-				var config = project.CreateConfiguration ("Debug", ConfigurationKind.Debug) as DotNetProjectConfiguration;
-				project.Configurations.Add (config);
-				var parameters = config.CompilationParameters as CSharpCompilerParameters;
+  [TestFixture]
+  public class CSharpCompilerParametersTests : TestBase
+  {
+    /// <summary>
+    /// Ensure OutputType has a default value that allows the compilation options to be created when the
+    /// project is not loaded from a file.
+    /// </summary>
+    [Test]
+    public void OutputType_NewProjectNotLoadedFromDisk_CompilationOptionsCanBeCreated ()
+    {
+      using (var solution = new Solution ()) {
+        var project = Services.ProjectService.CreateDotNetProject ("C#");
+        solution.RootFolder.AddItem (project);
+        project.CompileTarget = CompileTarget.Library;
+        var config = project.CreateConfiguration ("Debug", ConfigurationKind.Debug) as DotNetProjectConfiguration;
+        project.Configurations.Add (config);
+        var parameters = config.CompilationParameters as CSharpCompilerParameters;
 
-				var options = parameters.CreateCompilationOptions ();
+        var options = parameters.CreateCompilationOptions ();
 
-				Assert.AreEqual (Microsoft.CodeAnalysis.OutputKind.DynamicallyLinkedLibrary, options.OutputKind);
+        Assert.AreEqual (Microsoft.CodeAnalysis.OutputKind.DynamicallyLinkedLibrary, options.OutputKind);
 
-				// Change project's compile target to Exe.
-				project.CompileTarget = CompileTarget.Exe;
-				options = parameters.CreateCompilationOptions ();
+        // Change project's compile target to Exe.
+        project.CompileTarget = CompileTarget.Exe;
+        options = parameters.CreateCompilationOptions ();
 
-				Assert.AreEqual (Microsoft.CodeAnalysis.OutputKind.ConsoleApplication, options.OutputKind);
-			}
-		}
-	}
+        Assert.AreEqual (Microsoft.CodeAnalysis.OutputKind.ConsoleApplication, options.OutputKind);
+      }
+    }
+  }
 }

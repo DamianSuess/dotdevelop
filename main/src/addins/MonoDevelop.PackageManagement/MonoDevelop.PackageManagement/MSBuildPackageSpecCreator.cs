@@ -36,63 +36,63 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class MSBuildPackageSpecCreator
-	{
-		static MSBuildPackageSpecCreator ()
-		{
-			string value = Environment.GetEnvironmentVariable ("MONODEVELOP_NUGET_RESTORE_VERBOSE");
-			VerboseLogging = !string.IsNullOrEmpty (value);
-		}
+  static class MSBuildPackageSpecCreator
+  {
+    static MSBuildPackageSpecCreator ()
+    {
+      string value = Environment.GetEnvironmentVariable ("MONODEVELOP_NUGET_RESTORE_VERBOSE");
+      VerboseLogging = !string.IsNullOrEmpty (value);
+    }
 
-		public static bool VerboseLogging { get; private set; }
+    public static bool VerboseLogging { get; private set; }
 
-		public static async Task<DependencyGraphSpec> GetDependencyGraphSpec (DotNetProject project, ConfigurationSelector configuration, ILogger logger)
-		{
-			if (logger == null)
-				logger = NullLogger.Instance;
-			logger.Log (LogLevel.Information, GettextCatalog.GetString ("Getting restore information for project {0}", project.FileName));
+    public static async Task<DependencyGraphSpec> GetDependencyGraphSpec (DotNetProject project, ConfigurationSelector configuration, ILogger logger)
+    {
+      if (logger == null)
+        logger = NullLogger.Instance;
+      logger.Log (LogLevel.Information, GettextCatalog.GetString ("Getting restore information for project {0}", project.FileName));
 
-			using (var resultsPath = new TempFile (".output.dg")) {
-				var context = new TargetEvaluationContext ();
-				context.GlobalProperties.SetValue ("RestoreGraphOutputPath", resultsPath);
+      using (var resultsPath = new TempFile (".output.dg")) {
+        var context = new TargetEvaluationContext ();
+        context.GlobalProperties.SetValue ("RestoreGraphOutputPath", resultsPath);
 
-				using (var monitor = CreateProgressMonitor ()) {
-					var result = await project.RunTarget (monitor, "GenerateRestoreGraphFile", configuration, context);
-					if (result != null) {
-						foreach (BuildError error in result.BuildResult.Errors) {
-							if (error.IsWarning)
-								logger.LogWarning (error.ToString ());
-							else
-								logger.LogError (error.ToString ());
-						}
-					}
-				}
-				return GetDependencyGraph (resultsPath);
-			}
-		}
+        using (var monitor = CreateProgressMonitor ()) {
+          var result = await project.RunTarget (monitor, "GenerateRestoreGraphFile", configuration, context);
+          if (result != null) {
+            foreach (BuildError error in result.BuildResult.Errors) {
+              if (error.IsWarning)
+                logger.LogWarning (error.ToString ());
+              else
+                logger.LogError (error.ToString ());
+            }
+          }
+        }
+        return GetDependencyGraph (resultsPath);
+      }
+    }
 
-		public static async Task<PackageSpec> CreatePackageSpec (DotNetProject project, ConfigurationSelector configuration, ILogger logger)
-		{
-			var spec = await GetDependencyGraphSpec (project, configuration, logger);
-			return spec.GetProjectSpec (project.FileName);
-		}
+    public static async Task<PackageSpec> CreatePackageSpec (DotNetProject project, ConfigurationSelector configuration, ILogger logger)
+    {
+      var spec = await GetDependencyGraphSpec (project, configuration, logger);
+      return spec.GetProjectSpec (project.FileName);
+    }
 
-		static ProgressMonitor CreateProgressMonitor ()
-		{
-			if (VerboseLogging)
-				return new LoggingProgressMonitor ();
+    static ProgressMonitor CreateProgressMonitor ()
+    {
+      if (VerboseLogging)
+        return new LoggingProgressMonitor ();
 
-			return new ProgressMonitor ();
-		}
+      return new ProgressMonitor ();
+    }
 
-		public static DependencyGraphSpec GetDependencyGraph (string resultsPath)
-		{
-			var fileInfo = new FileInfo (resultsPath);
-			if (fileInfo.Exists && fileInfo.Length != 0) {
-				return DependencyGraphSpec.Load (resultsPath);
-			} else {
-				return new DependencyGraphSpec ();
-			}
-		}
-	}
+    public static DependencyGraphSpec GetDependencyGraph (string resultsPath)
+    {
+      var fileInfo = new FileInfo (resultsPath);
+      if (fileInfo.Exists && fileInfo.Length != 0) {
+        return DependencyGraphSpec.Load (resultsPath);
+      } else {
+        return new DependencyGraphSpec ();
+      }
+    }
+  }
 }

@@ -23,27 +23,27 @@
 
 namespace MonoDevelop.Components.Commands
 {
-	/// <summary>
-	/// Command targets can implement this interface to provide custom command handling.
-	/// They will be be queried for handlers via these methods instead of being inspected
-	/// for command handler attributes.
-	/// </summary>
-	public interface ICustomCommandTarget
-	{
-		ICommandHandler GetCommandHandler (object commandId);
-		ICommandUpdater GetCommandUpdater (object commandId);
-	}
+  /// <summary>
+  /// Command targets can implement this interface to provide custom command handling.
+  /// They will be be queried for handlers via these methods instead of being inspected
+  /// for command handler attributes.
+  /// </summary>
+  public interface ICustomCommandTarget
+  {
+    ICommandHandler GetCommandHandler (object commandId);
+    ICommandUpdater GetCommandUpdater (object commandId);
+  }
 
-	public interface ICommandHandler
-	{
-		void Run (object cmdTarget, Command cmd);
-		void Run (object cmdTarget, Command cmd, object dataItem);
-	}
+  public interface ICommandHandler
+  {
+    void Run (object cmdTarget, Command cmd);
+    void Run (object cmdTarget, Command cmd, object dataItem);
+  }
 
-	public interface ICommandUpdater
-	{
-		void Run (object cmdTarget, CommandInfo info);
-		void Run (object cmdTarget, CommandArrayInfo info);
-	}
+  public interface ICommandUpdater
+  {
+    void Run (object cmdTarget, CommandInfo info);
+    void Run (object cmdTarget, CommandArrayInfo info);
+  }
 }
 

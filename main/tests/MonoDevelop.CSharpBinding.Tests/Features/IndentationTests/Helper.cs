@@ -38,118 +38,118 @@ using Microsoft.CodeAnalysis;
 
 namespace ICSharpCode.NRefactory6.IndentationTests
 {
-	internal static class Helper
-	{
-		public static IDocumentIndentEngine CreateEngine(string text, OptionSet formatOptions = null, IEnumerable<string> symbols = null)
-		{
-			var policy = formatOptions;
-			if (policy == null) {
-					policy = FormattingOptionsFactory.CreateMono();
+  internal static class Helper
+  {
+    public static IDocumentIndentEngine CreateEngine(string text, OptionSet formatOptions = null, IEnumerable<string> symbols = null)
+    {
+      var policy = formatOptions;
+      if (policy == null) {
+          policy = FormattingOptionsFactory.CreateMono();
 
-//				policy.IndentPreprocessorDirectives = false;
-//				policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = true;
+//        policy.IndentPreprocessorDirectives = false;
+//        policy.AlignToFirstMethodCallArgument = policy.AlignToFirstIndexerArgument = true;
 
-			}
+      }
 
-			var sb = new StringBuilder();
-			int offset = 0;
-			for (int i = 0; i < text.Length; i++)
-			{
-				var ch = text[i];
-				if (ch == '$')
-				{
-					offset = i;
-					continue;
-				}
-				sb.Append(ch);
-			}
+      var sb = new StringBuilder();
+      int offset = 0;
+      for (int i = 0; i < text.Length; i++)
+      {
+        var ch = text[i];
+        if (ch == '$')
+        {
+          offset = i;
+          continue;
+        }
+        sb.Append(ch);
+      }
 
-			var document = SourceText.From(sb.ToString());
+      var document = SourceText.From(sb.ToString());
 
-			var csi = new CSharpIndentEngine(policy) {
-				EnableCustomIndentLevels = true
-			};
-			if (symbols != null) {
-				foreach (var sym in symbols) {
-					csi.DefineSymbol(sym);
-				}
-			}
-			var result = new CacheIndentEngine(csi);
-			result.Update(document, offset);
-			return result;
-		}
+      var csi = new CSharpIndentEngine(policy) {
+        EnableCustomIndentLevels = true
+      };
+      if (symbols != null) {
+        foreach (var sym in symbols) {
+          csi.DefineSymbol(sym);
+        }
+      }
+      var result = new CacheIndentEngine(csi);
+      result.Update(document, offset);
+      return result;
+    }
 
 
-		public static void RandomTests(string filePath, int count, OptionSet options = null)
-		{
-			if (File.Exists(filePath))
-			{
-				var code = File.ReadAllText(filePath);
-				var document = SourceText.From(code);
-				options = options ?? FormattingOptionsFactory.CreateMono();
+    public static void RandomTests(string filePath, int count, OptionSet options = null)
+    {
+      if (File.Exists(filePath))
+      {
+        var code = File.ReadAllText(filePath);
+        var document = SourceText.From(code);
+        options = options ?? FormattingOptionsFactory.CreateMono();
 
-				var engine = new CacheIndentEngine(new CSharpIndentEngine(options) { EnableCustomIndentLevels = true });
-				Random rnd = new Random();
+        var engine = new CacheIndentEngine(new CSharpIndentEngine(options) { EnableCustomIndentLevels = true });
+        Random rnd = new Random();
 
-				for (int i = 0; i < count; i++) {
-					int offset = rnd.Next(document.Length);
-					engine.Update(document, offset);
-					if (engine.CurrentIndent.Length == 0)
-						continue;
-				}
+        for (int i = 0; i < count; i++) {
+          int offset = rnd.Next(document.Length);
+          engine.Update(document, offset);
+          if (engine.CurrentIndent.Length == 0)
+            continue;
+        }
 
-			}
-			else
-			{
-				Assert.Fail("File " + filePath + " doesn't exist.");
-			}
-		}
+      }
+      else
+      {
+        Assert.Fail("File " + filePath + " doesn't exist.");
+      }
+    }
 
-		static string GetIndentString(string indent)
-		{
-			return indent.Replace(' ', '.').Replace("\t", "\\t");
-		}
+    static string GetIndentString(string indent)
+    {
+      return indent.Replace(' ', '.').Replace("\t", "\\t");
+    }
 
-		public static void ReadAndTest(string filePath, OptionSet options = null)
-		{
-			if (File.Exists(filePath))
-			{
-				filePath = Path.GetFullPath(filePath);
-				var code = File.ReadAllText(filePath);
-				var document = SourceText.From(code);
-				if (options == null) {
-					options = FormattingOptionsFactory.CreateMono();
-					//policy.AlignToFirstIndexerArgument = policy.AlignToFirstMethodCallArgument = true;
-				}
+    public static void ReadAndTest(string filePath, OptionSet options = null)
+    {
+      if (File.Exists(filePath))
+      {
+        filePath = Path.GetFullPath(filePath);
+        var code = File.ReadAllText(filePath);
+        var document = SourceText.From(code);
+        if (options == null) {
+          options = FormattingOptionsFactory.CreateMono();
+          //policy.AlignToFirstIndexerArgument = policy.AlignToFirstMethodCallArgument = true;
+        }
 
-				var engine = new CacheIndentEngine(new CSharpIndentEngine(options) { EnableCustomIndentLevels = true });
-				int errors = 0;
+        var engine = new CacheIndentEngine(new CSharpIndentEngine(options) { EnableCustomIndentLevels = true });
+        int errors = 0;
 
-				var newLine = options.GetOption(FormattingOptions.NewLine, LanguageNames.CSharp);
-				foreach (var ch in code)
-				{
-					if (newLine [0] == ch)
-					{
-						if (!(engine.LineBeganInsideMultiLineComment || engine.LineBeganInsideVerbatimString)) {
-							if (engine.CurrentIndent.Length > 0) {
-								if (engine.NeedsReindent) {
-									errors++;
-									var line = document.Lines.GetLineFromPosition(engine.Offset);
-									Console.WriteLine(string.Format("Indent: {2}, Current indent: {3} in {0}:{1}", filePath, line.LineNumber, GetIndentString (engine.ThisLineIndent), GetIndentString (engine.CurrentIndent)));
-								}
-							}
-						}
-					}
+        var newLine = options.GetOption(FormattingOptions.NewLine, LanguageNames.CSharp);
+        foreach (var ch in code)
+        {
+          if (newLine [0] == ch)
+          {
+            if (!(engine.LineBeganInsideMultiLineComment || engine.LineBeganInsideVerbatimString)) {
+              if (engine.CurrentIndent.Length > 0) {
+                if (engine.NeedsReindent) {
+                  errors++;
+                  var line = document.Lines.GetLineFromPosition(engine.Offset);
+                  Console.WriteLine(string.Format("Indent: {2}, Current indent: {3} in {0}:{1}", filePath, line.LineNumber, GetIndentString (engine.ThisLineIndent), GetIndentString (engine.CurrentIndent)));
+                }
+              }
+            }
+          }
 
-					engine.Push(ch);
-				}
-				Assert.AreEqual(0, errors, "file has errors");
+          engine.Push(ch);
+        }
+        Assert.AreEqual(0, errors, "file has errors");
 
-			}
-			else
-			{
-				Assert.Fail("File " + filePath + " doesn't exist.");
-			}
-		}
-	}
+      }
+      else
+      {
+        Assert.Fail("File " + filePath + " doesn't exist.");
+      }
+    }
+  }
 }

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateCustomEventImplementationTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<CreateCustomEventImplementationAction> (@"
+  [TestFixture]
+  public class CreateCustomEventImplementationTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<CreateCustomEventImplementationAction> (@"
 using System;
 class TestClass
 {
@@ -53,12 +53,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMultipleEventDeclaration ()
-		{
-			Test<CreateCustomEventImplementationAction> (@"
+    [Test]
+    public void TestMultipleEventDeclaration ()
+    {
+      Test<CreateCustomEventImplementationAction> (@"
 using System;
 class TestClass
 {
@@ -77,6 +77,6 @@ class TestClass
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }

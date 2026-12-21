@@ -33,128 +33,128 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Parser
 {
-	
-	
-	public class XmlTagState : XmlParserState
-	{
-		const int ATTEMPT_RECOVERY = 1;
-		const int RECOVERY_FOUND_WHITESPACE = 2;
-		const int MAYBE_SELF_CLOSING = 2;
-		const int OK = 0;
+  
+  
+  public class XmlTagState : XmlParserState
+  {
+    const int ATTEMPT_RECOVERY = 1;
+    const int RECOVERY_FOUND_WHITESPACE = 2;
+    const int MAYBE_SELF_CLOSING = 2;
+    const int OK = 0;
 
-		readonly XmlAttributeState AttributeState;
-		readonly XmlNameState NameState;
-		
-		public XmlTagState () : this (new XmlAttributeState ()) {}
-		
-		public XmlTagState  (XmlAttributeState attributeState)
-			: this (attributeState, new XmlNameState ()) {}
-		
-		public XmlTagState (XmlAttributeState attributeState, XmlNameState nameState)
-		{
-			this.AttributeState = attributeState;
-			this.NameState = nameState;
-			
-			Adopt (this.AttributeState);
-			Adopt (this.NameState);
-		}
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			XElement element = context.Nodes.Peek () as XElement;
-			
-			if (element == null || element.IsComplete) {
-				var parent = element;
-				element = new XElement (context.LocationMinus (2)); // 2 == < + current char
-				element.Parent = parent;
-				context.Nodes.Push (element);
-				if (context.BuildTree) {
-					var parentContainer = (XContainer)context.Nodes.Peek (element.IsClosed ? 0 : 1);
-					parentContainer.AddChildNode (element);
-				}
-			}
-			
-			if (c == '<') {
-				if (element.IsNamed) {
-					context.LogError ("Unexpected '<' in tag '" + element.Name.FullName + "'.");
-					Close (element, context, context.LocationMinus (1));
-				} else {
-					context.LogError ("Unexpected '<' in unnamed tag.");
-				}
-				
-				rollback = string.Empty;
-				return Parent;
-			}
-			
-			Debug.Assert (!element.IsComplete);
-			
-			if (element.IsClosed && c != '>') {
-				if (char.IsWhiteSpace (c)) {
-					context.LogWarning ("Unexpected whitespace after '/' in self-closing tag.");
-					return null;
-				}
-				context.LogError ("Unexpected character '" + c + "' after '/' in self-closing tag.");
-				context.Nodes.Pop ();
-				return Parent;
-			}
-			
-			//if tag closed
-			if (c == '>') {
-				if (context.StateTag == MAYBE_SELF_CLOSING) {
-					element.Close (element);
-				}
-				if (!element.IsNamed) {
-					context.LogError ("Tag closed prematurely.");
-				} else {
-					Close (element, context, context.Location);
-				}
-				return Parent;
-			}
+    readonly XmlAttributeState AttributeState;
+    readonly XmlNameState NameState;
+    
+    public XmlTagState () : this (new XmlAttributeState ()) {}
+    
+    public XmlTagState  (XmlAttributeState attributeState)
+      : this (attributeState, new XmlNameState ()) {}
+    
+    public XmlTagState (XmlAttributeState attributeState, XmlNameState nameState)
+    {
+      this.AttributeState = attributeState;
+      this.NameState = nameState;
+      
+      Adopt (this.AttributeState);
+      Adopt (this.NameState);
+    }
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      XElement element = context.Nodes.Peek () as XElement;
+      
+      if (element == null || element.IsComplete) {
+        var parent = element;
+        element = new XElement (context.LocationMinus (2)); // 2 == < + current char
+        element.Parent = parent;
+        context.Nodes.Push (element);
+        if (context.BuildTree) {
+          var parentContainer = (XContainer)context.Nodes.Peek (element.IsClosed ? 0 : 1);
+          parentContainer.AddChildNode (element);
+        }
+      }
+      
+      if (c == '<') {
+        if (element.IsNamed) {
+          context.LogError ("Unexpected '<' in tag '" + element.Name.FullName + "'.");
+          Close (element, context, context.LocationMinus (1));
+        } else {
+          context.LogError ("Unexpected '<' in unnamed tag.");
+        }
+        
+        rollback = string.Empty;
+        return Parent;
+      }
+      
+      Debug.Assert (!element.IsComplete);
+      
+      if (element.IsClosed && c != '>') {
+        if (char.IsWhiteSpace (c)) {
+          context.LogWarning ("Unexpected whitespace after '/' in self-closing tag.");
+          return null;
+        }
+        context.LogError ("Unexpected character '" + c + "' after '/' in self-closing tag.");
+        context.Nodes.Pop ();
+        return Parent;
+      }
+      
+      //if tag closed
+      if (c == '>') {
+        if (context.StateTag == MAYBE_SELF_CLOSING) {
+          element.Close (element);
+        }
+        if (!element.IsNamed) {
+          context.LogError ("Tag closed prematurely.");
+        } else {
+          Close (element, context, context.Location);
+        }
+        return Parent;
+      }
 
-			if (c == '/') {
-				context.StateTag = MAYBE_SELF_CLOSING;
-				return null;
-			}
+      if (c == '/') {
+        context.StateTag = MAYBE_SELF_CLOSING;
+        return null;
+      }
 
-			if (context.StateTag == ATTEMPT_RECOVERY) {
-				if (XmlChar.IsWhitespace (c)) {
-					context.StateTag = RECOVERY_FOUND_WHITESPACE;
-				}
-				return null;
-			}
+      if (context.StateTag == ATTEMPT_RECOVERY) {
+        if (XmlChar.IsWhitespace (c)) {
+          context.StateTag = RECOVERY_FOUND_WHITESPACE;
+        }
+        return null;
+      }
 
-			if (context.StateTag == RECOVERY_FOUND_WHITESPACE) {
-				if (!XmlChar.IsFirstNameChar (c))
-					return null;
-			}
+      if (context.StateTag == RECOVERY_FOUND_WHITESPACE) {
+        if (!XmlChar.IsFirstNameChar (c))
+          return null;
+      }
 
-			context.StateTag = OK;
+      context.StateTag = OK;
 
-			if (!element.IsNamed && (XmlChar.IsFirstNameChar (c) || XmlChar.IsWhitespace (c))) {
-				rollback = string.Empty;
-				return NameState;
-			}
+      if (!element.IsNamed && (XmlChar.IsFirstNameChar (c) || XmlChar.IsWhitespace (c))) {
+        rollback = string.Empty;
+        return NameState;
+      }
 
-			if (context.CurrentStateLength > 0 && XmlChar.IsFirstNameChar (c)) {
-				rollback = string.Empty;
-				return AttributeState;
-			}
-			
-			if (XmlChar.IsWhitespace (c))
-				return null;
+      if (context.CurrentStateLength > 0 && XmlChar.IsFirstNameChar (c)) {
+        rollback = string.Empty;
+        return AttributeState;
+      }
+      
+      if (XmlChar.IsWhitespace (c))
+        return null;
 
-			context.LogError ("Unexpected character '" + c + "' in tag.", context.LocationMinus (1));
-			context.StateTag = ATTEMPT_RECOVERY;
-			return null;
-		}
-		
-		protected virtual void Close (XElement element, IXmlParserContext context, DocumentLocation location)
-		{
-			//have already checked that element is not null, i.e. top of stack is our element
-			if (element.IsClosed)
-				context.Nodes.Pop ();
+      context.LogError ("Unexpected character '" + c + "' in tag.", context.LocationMinus (1));
+      context.StateTag = ATTEMPT_RECOVERY;
+      return null;
+    }
+    
+    protected virtual void Close (XElement element, IXmlParserContext context, DocumentLocation location)
+    {
+      //have already checked that element is not null, i.e. top of stack is our element
+      if (element.IsClosed)
+        context.Nodes.Pop ();
 
-			element.End (location);
-		}
-	}
+      element.End (location);
+    }
+  }
 }

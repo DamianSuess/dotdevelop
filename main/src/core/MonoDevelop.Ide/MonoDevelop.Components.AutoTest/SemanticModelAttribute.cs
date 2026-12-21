@@ -27,14 +27,14 @@ using System;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	[AttributeUsage (AttributeTargets.Class)]
-	public sealed class SemanticModelAttribute : Attribute
-	{
-		public string[] ColumnNames;
-		public SemanticModelAttribute (params string[] columnNames)
-		{
-			ColumnNames = columnNames;
-		}
-	}
+  [AttributeUsage (AttributeTargets.Class)]
+  public sealed class SemanticModelAttribute : Attribute
+  {
+    public string[] ColumnNames;
+    public SemanticModelAttribute (params string[] columnNames)
+    {
+      ColumnNames = columnNames;
+    }
+  }
 }
 

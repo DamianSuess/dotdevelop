@@ -365,8 +365,8 @@ namespace NUnit.Framework.Constraints
                 DisplayStringDifferences(writer, (string)expected, (string)actual);
             else if (expected is ICollection && actual is ICollection)
                 DisplayCollectionDifferences(writer, (ICollection)expected, (ICollection)actual, depth);
-			else if (expected is IEnumerable && actual is IEnumerable)
-				DisplayEnumerableDifferences(writer, (IEnumerable)expected, (IEnumerable)actual, depth);
+      else if (expected is IEnumerable && actual is IEnumerable)
+        DisplayEnumerableDifferences(writer, (IEnumerable)expected, (IEnumerable)actual, depth);
             else if (expected is Stream && actual is Stream)
                 DisplayStreamDifferences(writer, (Stream)expected, (Stream)actual, depth);
             else if (tolerance != null)
@@ -456,7 +456,7 @@ namespace NUnit.Framework.Constraints
             if (expected is ICollection && !(expected is Array))
                    sExpected += string.Format(" with {0} elements", ((ICollection)expected).Count);
 
-	        string sActual = MsgUtils.GetTypeRepresentation(actual);
+          string sActual = MsgUtils.GetTypeRepresentation(actual);
             if (actual is ICollection && !(actual is Array))
                 sActual += string.Format(" with {0} elements", ((ICollection)actual).Count);
 
@@ -524,7 +524,7 @@ namespace NUnit.Framework.Constraints
 
         #region DisplayEnumerableDifferences
 
-		/// <summary>
+    /// <summary>
         /// Display the failure information for two IEnumerables that did not match.
         /// </summary>
         /// <param name="writer">The MessageWriter on which to display</param>
@@ -561,5 +561,5 @@ namespace NUnit.Framework.Constraints
         }
  
         #endregion
-	}
+  }
 }

@@ -29,11 +29,11 @@ using Mono.Addins;
 
 namespace HelloWorld
 {
-	// This is an interface which can be implemented by add-ins.
-	
-	public interface ICommand
-	{
-		void Run ();
-	}
+  // This is an interface which can be implemented by add-ins.
+  
+  public interface ICommand
+  {
+    void Run ();
+  }
 }
 

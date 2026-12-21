@@ -6,11 +6,11 @@ using Xamarin.Forms;
 
 namespace PclProject
 {
-	public partial class MyPage : ContentPage
-	{
-		public MyPage()
-		{
-			InitializeComponent();
-		}
-	}
+  public partial class MyPage : ContentPage
+  {
+    public MyPage()
+    {
+      InitializeComponent();
+    }
+  }
 }

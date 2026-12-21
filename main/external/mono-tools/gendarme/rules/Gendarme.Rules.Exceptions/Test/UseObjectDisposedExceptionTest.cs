@@ -2,7 +2,7 @@
 // Unit tests for UseObjectDisposedExceptionRule
 //
 // Authors:
-//	Jesse Jones <jesjones@mindspring.com>
+//  Jesse Jones <jesjones@mindspring.com>
 //
 // Copyright (C) 2009 Jesse Jones
 //
@@ -37,183 +37,183 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Exceptions {
 
-	[TestFixture]
-	public sealed class UseObjectDisposedExceptionTest : MethodRuleTestFixture<UseObjectDisposedExceptionRule> {
-		
-		internal sealed class Good1 : IDisposable
-		{
-			// Has a throw.
-			public void Write (string message)
-			{
-				if (disposed)
-					throw new ObjectDisposedException (GetType ().Name);
-					
-				DoSomething ();
-			}
-			
-			// Doesn't call any members or touch any fields.
-			public void WriteA (string message)
-			{
-				Console.WriteLine ("fee fie fum");
-			}
-			
-			// Simple forwarder.
-			public void WriteB (string message)
-			{
-				Write (message + '\n');
-			}
-			
-			// Does not need a throw.
-			public void Dispose ()
-			{
-				DoSomething ();
-			}
-			
-			public event EventHandler Closed;
+  [TestFixture]
+  public sealed class UseObjectDisposedExceptionTest : MethodRuleTestFixture<UseObjectDisposedExceptionRule> {
+    
+    internal sealed class Good1 : IDisposable
+    {
+      // Has a throw.
+      public void Write (string message)
+      {
+        if (disposed)
+          throw new ObjectDisposedException (GetType ().Name);
+          
+        DoSomething ();
+      }
+      
+      // Doesn't call any members or touch any fields.
+      public void WriteA (string message)
+      {
+        Console.WriteLine ("fee fie fum");
+      }
+      
+      // Simple forwarder.
+      public void WriteB (string message)
+      {
+        Write (message + '\n');
+      }
+      
+      // Does not need a throw.
+      public void Dispose ()
+      {
+        DoSomething ();
+      }
+      
+      public event EventHandler Closed;
 
-			// These are not public.
-			internal void Write2 (string message)
-			{
-				DoSomething ();
-			}
-			
-			protected void Write3 (string message)
-			{
-				DoSomething ();
-			}
-			
-			private void Write4 (string message)
-			{
-				DoSomething ();
-			}
-			
-			internal bool disposed;
-			
-			private void DoSomething ()
-			{
-			}
-		}
-		
-		internal sealed class Good2
-		{
-			// Not disposable.
-			public void Write (string message)
-			{
-				DoSomething ();
-			}
-			
-			private void DoSomething ()
-			{
-			}
-		}
-		
-		// None of these methods should throw ObjectDisposedException.
-		internal sealed class Good3 : IDisposable
-		{
-			// OK to just call a static method.
-			public void Write (string message)
-			{
-				DoStaticSomething ();
-			}
-			
-			// OK to call a non-this method.
-			public void Write (Good3 other, string message)
-			{
-				other.Write (message);
-			}
-			
-			// OK to access non-this field.
-			public void Write (Good3 other)
-			{
-				Console.WriteLine (other.flag);
-			}
-			
-			// Special case for methods which use a helper to throw
-			// ObjectDisposedException.
-			public void Write2 ()
-			{
-				CheckIfClosedThrowDisposed ();
-				DoSomething ();
-			}
-			
-			public void Close ()
-			{
-				DoSomething ();
-			}
-			
-			public void Dispose ()
-			{
-			}
-			
-			internal bool disposed;
-			
-			public void Write3 (string message)
-			{
-				if (disposed)
-					throw new ObjectDisposedException (GetType ().Name);
-					
-				DoSomething ();
-			}
-			
-			private void CheckIfClosedThrowDisposed ()
-			{
-				if (disposed)
-					throw new ObjectDisposedException (GetType ().Name);
-			}
-			
-			private void DoSomething ()
-			{
-			}
-			
-			private static void DoStaticSomething ()
-			{
-			}
-			
-			internal bool flag;
-		}
-		
-		internal sealed class Bad1 : IDisposable
-		{
-			// Missing throw.
-			public void Write (string message)
-			{
-				DoSomething ();
-			}
-			
-			// Missing throw.
-			public bool Flag {
-				set { flag = value; }
-			}
-			
-			public void Dispose ()
-			{
-				DoSomething ();
-			}
-			
-			internal bool disposed;
-			
-			private void DoSomething ()
-			{
-			}
-			
-			private bool flag;
-		}
-		
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
-		
-		[Test]
-		public void Test ()
-		{
-			AssertRuleSuccess<Good1> ();
-			AssertRuleSuccess<Good2> ();
-			AssertRuleSuccess<Good3> ();
-			
-			AssertRuleFailure<Bad1> ("Write");
-			AssertRuleFailure<Bad1> ("set_Flag");
-		}
-	}
+      // These are not public.
+      internal void Write2 (string message)
+      {
+        DoSomething ();
+      }
+      
+      protected void Write3 (string message)
+      {
+        DoSomething ();
+      }
+      
+      private void Write4 (string message)
+      {
+        DoSomething ();
+      }
+      
+      internal bool disposed;
+      
+      private void DoSomething ()
+      {
+      }
+    }
+    
+    internal sealed class Good2
+    {
+      // Not disposable.
+      public void Write (string message)
+      {
+        DoSomething ();
+      }
+      
+      private void DoSomething ()
+      {
+      }
+    }
+    
+    // None of these methods should throw ObjectDisposedException.
+    internal sealed class Good3 : IDisposable
+    {
+      // OK to just call a static method.
+      public void Write (string message)
+      {
+        DoStaticSomething ();
+      }
+      
+      // OK to call a non-this method.
+      public void Write (Good3 other, string message)
+      {
+        other.Write (message);
+      }
+      
+      // OK to access non-this field.
+      public void Write (Good3 other)
+      {
+        Console.WriteLine (other.flag);
+      }
+      
+      // Special case for methods which use a helper to throw
+      // ObjectDisposedException.
+      public void Write2 ()
+      {
+        CheckIfClosedThrowDisposed ();
+        DoSomething ();
+      }
+      
+      public void Close ()
+      {
+        DoSomething ();
+      }
+      
+      public void Dispose ()
+      {
+      }
+      
+      internal bool disposed;
+      
+      public void Write3 (string message)
+      {
+        if (disposed)
+          throw new ObjectDisposedException (GetType ().Name);
+          
+        DoSomething ();
+      }
+      
+      private void CheckIfClosedThrowDisposed ()
+      {
+        if (disposed)
+          throw new ObjectDisposedException (GetType ().Name);
+      }
+      
+      private void DoSomething ()
+      {
+      }
+      
+      private static void DoStaticSomething ()
+      {
+      }
+      
+      internal bool flag;
+    }
+    
+    internal sealed class Bad1 : IDisposable
+    {
+      // Missing throw.
+      public void Write (string message)
+      {
+        DoSomething ();
+      }
+      
+      // Missing throw.
+      public bool Flag {
+        set { flag = value; }
+      }
+      
+      public void Dispose ()
+      {
+        DoSomething ();
+      }
+      
+      internal bool disposed;
+      
+      private void DoSomething ()
+      {
+      }
+      
+      private bool flag;
+    }
+    
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
+    
+    [Test]
+    public void Test ()
+    {
+      AssertRuleSuccess<Good1> ();
+      AssertRuleSuccess<Good2> ();
+      AssertRuleSuccess<Good3> ();
+      
+      AssertRuleFailure<Bad1> ("Write");
+      AssertRuleFailure<Bad1> ("set_Flag");
+    }
+  }
 }

@@ -35,133 +35,133 @@ using Xwt;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class LicenseAcceptanceDialog : Dialog
-	{
-		LicenseAcceptanceViewModel viewModel;
-		VBox packagesList;
-		ScrollView scroll;
-		ImageLoader imageLoader;
-		static readonly WidgetSpacing rowMargin = 10;
+  internal class LicenseAcceptanceDialog : Dialog
+  {
+    LicenseAcceptanceViewModel viewModel;
+    VBox packagesList;
+    ScrollView scroll;
+    ImageLoader imageLoader;
+    static readonly WidgetSpacing rowMargin = 10;
 
-		public LicenseAcceptanceDialog (LicenseAcceptanceViewModel viewModel)
-		{
-			Height = 350;
-			Resizable = false;
-			Padding = 0;
-			Title = GettextCatalog.GetString ("License Acceptance");
-			this.viewModel = viewModel;
-			this.imageLoader = new ImageLoader ();
-			this.imageLoader.Loaded += HandleImageLoaded;
+    public LicenseAcceptanceDialog (LicenseAcceptanceViewModel viewModel)
+    {
+      Height = 350;
+      Resizable = false;
+      Padding = 0;
+      Title = GettextCatalog.GetString ("License Acceptance");
+      this.viewModel = viewModel;
+      this.imageLoader = new ImageLoader ();
+      this.imageLoader.Loaded += HandleImageLoaded;
 
-			var titleLabel = new Label ();
-			titleLabel.Text = GettextCatalog.GetPluralString (
-				"The following package requires that you accept its license terms before installing:",
-				"The following packages require that you accept their license terms before installing:",
-				viewModel.HasMultiplePackages ? 2 : 1);
-			var descriptionLabel = new Label ();
-			descriptionLabel.Wrap = WrapMode.Word;
-			descriptionLabel.Markup = GettextCatalog.GetString ("By clicking <b>Accept</b> you agree to the license terms for the packages listed above.\n" +
-																	"If you do not agree to the license terms click <b>Decline</b>.");
+      var titleLabel = new Label ();
+      titleLabel.Text = GettextCatalog.GetPluralString (
+        "The following package requires that you accept its license terms before installing:",
+        "The following packages require that you accept their license terms before installing:",
+        viewModel.HasMultiplePackages ? 2 : 1);
+      var descriptionLabel = new Label ();
+      descriptionLabel.Wrap = WrapMode.Word;
+      descriptionLabel.Markup = GettextCatalog.GetString ("By clicking <b>Accept</b> you agree to the license terms for the packages listed above.\n" +
+                                  "If you do not agree to the license terms click <b>Decline</b>.");
 
-			packagesList = new VBox ();
-			packagesList.Spacing = 0;
+      packagesList = new VBox ();
+      packagesList.Spacing = 0;
 
-			scroll = new ScrollView (packagesList);
-			scroll.HorizontalScrollPolicy = ScrollPolicy.Never;
-			scroll.VerticalScrollPolicy = ScrollPolicy.Automatic;
-			scroll.BorderVisible = false;
-			scroll.BackgroundColor = Ide.Gui.Styles.BackgroundColor;
+      scroll = new ScrollView (packagesList);
+      scroll.HorizontalScrollPolicy = ScrollPolicy.Never;
+      scroll.VerticalScrollPolicy = ScrollPolicy.Automatic;
+      scroll.BorderVisible = false;
+      scroll.BackgroundColor = Ide.Gui.Styles.BackgroundColor;
 
-			var container = new VBox ();
-			container.MarginTop = container.MarginLeft = container.MarginRight = 15;
-			container.PackStart (titleLabel);
-			container.PackStart (scroll, true, true);
-			container.PackEnd (descriptionLabel);
+      var container = new VBox ();
+      container.MarginTop = container.MarginLeft = container.MarginRight = 15;
+      container.PackStart (titleLabel);
+      container.PackStart (scroll, true, true);
+      container.PackEnd (descriptionLabel);
 
-			Content = container;
+      Content = container;
 
-			var declineButton = new DialogButton (GettextCatalog.GetString ("Decline"), Command.Cancel);
-			var acceptButton = new DialogButton (GettextCatalog.GetString ("Accept"), Command.Ok);
+      var declineButton = new DialogButton (GettextCatalog.GetString ("Decline"), Command.Cancel);
+      var acceptButton = new DialogButton (GettextCatalog.GetString ("Accept"), Command.Ok);
 
-			Buttons.Add (declineButton);
-			Buttons.Add (acceptButton);
+      Buttons.Add (declineButton);
+      Buttons.Add (acceptButton);
 
-			AddPackages ();
-		}
+      AddPackages ();
+    }
 
-		void HandleImageLoaded (object sender, ImageLoadedEventArgs e)
-		{
-			if (!e.HasError) {
-				Core.Runtime.RunInMainThread (delegate {
-					var view = e.State as ImageView;
-					if (view != null)
-						view.Image = e.Image?.WithSize (IconSize.Large) ?? ImageService.GetIcon ("md-package", Gtk.IconSize.Dnd);
-				});
-			}
-		}
+    void HandleImageLoaded (object sender, ImageLoadedEventArgs e)
+    {
+      if (!e.HasError) {
+        Core.Runtime.RunInMainThread (delegate {
+          var view = e.State as ImageView;
+          if (view != null)
+            view.Image = e.Image?.WithSize (IconSize.Large) ?? ImageService.GetIcon ("md-package", Gtk.IconSize.Dnd);
+        });
+      }
+    }
 
-		void AddPackages ()
-		{
-			foreach (PackageLicenseViewModel package in viewModel.Packages) {
-				AddPackage (package);
-			}
-		}
+    void AddPackages ()
+    {
+      foreach (PackageLicenseViewModel package in viewModel.Packages) {
+        AddPackage (package);
+      }
+    }
 
-		protected override void OnShown ()
-		{
-			var count = packagesList.Children.Count ();
-			if (count > 0 && count < 4) {
-				scroll.VerticalScrollPolicy = ScrollPolicy.Never;
-				var firstRow = packagesList.Children.First ();
-				var rowHeight = firstRow.Size.Height;
-				Height -= (rowHeight + firstRow.MarginTop + firstRow.MarginBottom) * (4 - count);
-			} else if (count == 4) {
-				scroll.VerticalScrollPolicy = ScrollPolicy.Never;
-			} else if (count > 4) {
-				scroll.VerticalScrollPolicy = ScrollPolicy.Automatic;
-				Height += rowMargin.Top + rowMargin.Bottom;
-			}
-			base.OnShown ();
-		}
+    protected override void OnShown ()
+    {
+      var count = packagesList.Children.Count ();
+      if (count > 0 && count < 4) {
+        scroll.VerticalScrollPolicy = ScrollPolicy.Never;
+        var firstRow = packagesList.Children.First ();
+        var rowHeight = firstRow.Size.Height;
+        Height -= (rowHeight + firstRow.MarginTop + firstRow.MarginBottom) * (4 - count);
+      } else if (count == 4) {
+        scroll.VerticalScrollPolicy = ScrollPolicy.Never;
+      } else if (count > 4) {
+        scroll.VerticalScrollPolicy = ScrollPolicy.Automatic;
+        Height += rowMargin.Top + rowMargin.Bottom;
+      }
+      base.OnShown ();
+    }
 
-		void AddPackage (PackageLicenseViewModel package)
-		{
-			var titleBox = new VBox ();
-			titleBox.Spacing = 0;
-			titleBox.MarginBottom = 4;
-			titleBox.PackStart (new Label {
-				Markup = string.Format ("<span weight='bold'>{0}</span> – {1}", package.Id, package.Author),
-			});
-			var licenseLabel = new LinkLabel (GettextCatalog.GetString ("View License"));
-			licenseLabel.Uri = package.LicenseUrl;
-			licenseLabel.LinkClicked += (sender, e) => IdeServices.DesktopService.ShowUrl (e.Target.AbsoluteUri);
-			titleBox.PackStart (licenseLabel);
+    void AddPackage (PackageLicenseViewModel package)
+    {
+      var titleBox = new VBox ();
+      titleBox.Spacing = 0;
+      titleBox.MarginBottom = 4;
+      titleBox.PackStart (new Label {
+        Markup = string.Format ("<span weight='bold'>{0}</span> – {1}", package.Id, package.Author),
+      });
+      var licenseLabel = new LinkLabel (GettextCatalog.GetString ("View License"));
+      licenseLabel.Uri = package.LicenseUrl;
+      licenseLabel.LinkClicked += (sender, e) => IdeServices.DesktopService.ShowUrl (e.Target.AbsoluteUri);
+      titleBox.PackStart (licenseLabel);
 
-			var rowBox = new HBox ();
-			rowBox.Margin = rowMargin;
+      var rowBox = new HBox ();
+      rowBox.Margin = rowMargin;
 
-			var icon = new ImageView (ImageService.GetIcon ("md-package", Gtk.IconSize.Dnd));
+      var icon = new ImageView (ImageService.GetIcon ("md-package", Gtk.IconSize.Dnd));
 
-			if (package.IconUrl != null && !string.IsNullOrEmpty (package.IconUrl.AbsoluteUri))
-				imageLoader.LoadFrom (package.IconUrl, icon);
+      if (package.IconUrl != null && !string.IsNullOrEmpty (package.IconUrl.AbsoluteUri))
+        imageLoader.LoadFrom (package.IconUrl, icon);
 
-			rowBox.PackStart (icon);
-			rowBox.PackStart (titleBox, true);
+      rowBox.PackStart (icon);
+      rowBox.PackStart (titleBox, true);
 
-			packagesList.PackStart (rowBox);
-		}
+      packagesList.PackStart (rowBox);
+    }
 
-		public new bool Run (WindowFrame parentWindow)
-		{
-			return base.Run (parentWindow) == Command.Ok;
-		}
+    public new bool Run (WindowFrame parentWindow)
+    {
+      return base.Run (parentWindow) == Command.Ok;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing)
-				imageLoader.Dispose ();
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing)
+        imageLoader.Dispose ();
+      base.Dispose (disposing);
+    }
+  }
 }
 

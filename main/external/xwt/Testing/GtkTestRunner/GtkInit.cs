@@ -27,21 +27,21 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	[SetUpFixture]
-	public class GtkInit
-	{
-		[SetUp]
-		public void Init ()
-		{
-			Application.Initialize (Xwt.ToolkitType.Gtk);
-			ReferenceImageManager.Init ("GtkTestRunner");
-		}
+  [SetUpFixture]
+  public class GtkInit
+  {
+    [SetUp]
+    public void Init ()
+    {
+      Application.Initialize (Xwt.ToolkitType.Gtk);
+      ReferenceImageManager.Init ("GtkTestRunner");
+    }
 
-		[TearDown]
-		public void Exit ()
-		{
-			Application.Dispose ();
-		}
-	}
+    [TearDown]
+    public void Exit ()
+    {
+      Application.Dispose ();
+    }
+  }
 }
 

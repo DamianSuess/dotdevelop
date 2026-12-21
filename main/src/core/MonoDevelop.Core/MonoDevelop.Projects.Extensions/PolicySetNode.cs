@@ -34,58 +34,58 @@ using MonoDevelop.Projects.Policies;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	
-	[ExtensionNode (Description="A named set of defined policies")]
-	[ExtensionNodeChild (typeof (PolicyResourceNode), "Policies")]
-	class PolicySetNode : ExtensionNode
-	{
-		PolicySet polSet;
+  
+  [ExtensionNode (Description="A named set of defined policies")]
+  [ExtensionNodeChild (typeof (PolicyResourceNode), "Policies")]
+  class PolicySetNode : ExtensionNode
+  {
+    PolicySet polSet;
 
-		#pragma warning disable 649
-		
-		[NodeAttribute ("_name", Required=true)]
-		string name = null;
-		
-		[NodeAttribute ("visible")]
-		bool visible = true;
-		
-		[NodeAttribute ("allowDiffSerialize")]
-		bool allowDiffSerialize;
+    #pragma warning disable 649
+    
+    [NodeAttribute ("_name", Required=true)]
+    string name = null;
+    
+    [NodeAttribute ("visible")]
+    bool visible = true;
+    
+    [NodeAttribute ("allowDiffSerialize")]
+    bool allowDiffSerialize;
 
-		#pragma warning restore 649
-		
-		protected override void OnChildNodeAdded (ExtensionNode node)
-		{
-			PolicyResourceNode res = (PolicyResourceNode) node;
-			using (System.IO.StreamReader reader = res.GetStream ())
-				res.AddedKeys = polSet.AddSerializedPolicies (reader);
-			base.OnChildNodeAdded (node);
-		}
-		
-		protected override void OnChildNodeRemoved (ExtensionNode node)
-		{
-			PolicyResourceNode res = (PolicyResourceNode) node;
-			polSet.RemoveAll (res.AddedKeys);
-			base.OnChildNodeRemoved (node);
-		}
-		
-		public PolicySet Set {
-			get {
-				if (polSet == null) {
-					polSet = new PolicySet (Id, name);
-					polSet.Visible = visible;
-					polSet.AllowDiffSerialize = allowDiffSerialize;
-					foreach (PolicyResourceNode res in ChildNodes) {
-						try {
-						using (System.IO.StreamReader reader = res.GetStream ())
-							res.AddedKeys = polSet.AddSerializedPolicies (reader);
-						} catch (Exception ex) {
-							MonoDevelop.Core.LoggingService.LogError ("Error deserialising policies for {0}@{1}:\n{2}", res.Addin, res.Path, ex);
-						}
-					}
-				}
-				return polSet;
-			}
-		}
-	}
+    #pragma warning restore 649
+    
+    protected override void OnChildNodeAdded (ExtensionNode node)
+    {
+      PolicyResourceNode res = (PolicyResourceNode) node;
+      using (System.IO.StreamReader reader = res.GetStream ())
+        res.AddedKeys = polSet.AddSerializedPolicies (reader);
+      base.OnChildNodeAdded (node);
+    }
+    
+    protected override void OnChildNodeRemoved (ExtensionNode node)
+    {
+      PolicyResourceNode res = (PolicyResourceNode) node;
+      polSet.RemoveAll (res.AddedKeys);
+      base.OnChildNodeRemoved (node);
+    }
+    
+    public PolicySet Set {
+      get {
+        if (polSet == null) {
+          polSet = new PolicySet (Id, name);
+          polSet.Visible = visible;
+          polSet.AllowDiffSerialize = allowDiffSerialize;
+          foreach (PolicyResourceNode res in ChildNodes) {
+            try {
+            using (System.IO.StreamReader reader = res.GetStream ())
+              res.AddedKeys = polSet.AddSerializedPolicies (reader);
+            } catch (Exception ex) {
+              MonoDevelop.Core.LoggingService.LogError ("Error deserialising policies for {0}@{1}:\n{2}", res.Addin, res.Path, ex);
+            }
+          }
+        }
+        return polSet;
+      }
+    }
+  }
 }

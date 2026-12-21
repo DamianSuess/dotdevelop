@@ -2,7 +2,7 @@
 // Unit tests for SecurityDeclarationRocks
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -38,28 +38,28 @@ using Gendarme.Rules.Security.Cas;
 
 namespace Tests.Rules.Security.Cas {
 
-	[SSP.PermissionSet (SSP.SecurityAction.InheritanceDemand, Unrestricted = true, UnicodeEncoded = true)]
-	public abstract class UnrestrictedTrue {
-	}
+  [SSP.PermissionSet (SSP.SecurityAction.InheritanceDemand, Unrestricted = true, UnicodeEncoded = true)]
+  public abstract class UnrestrictedTrue {
+  }
 
-	[SSP.PermissionSet (SSP.SecurityAction.InheritanceDemand, Unrestricted = false)]
-	public abstract class UnrestrictedFalse {
-	}
+  [SSP.PermissionSet (SSP.SecurityAction.InheritanceDemand, Unrestricted = false)]
+  public abstract class UnrestrictedFalse {
+  }
 
-	[TestFixture]
-	public class SecurityDeclarationRocksTest {
+  [TestFixture]
+  public class SecurityDeclarationRocksTest {
 
-		[Test]
-		public void Unrestricted_Boolean ()
-		{
-			TypeDefinition t = DefinitionLoader.GetTypeDefinition<UnrestrictedTrue> ();
-			PermissionSet ps = t.SecurityDeclarations [0].ToPermissionSet ();
-			Assert.IsTrue (ps.IsUnrestricted (), "IsUnrestricted");
+    [Test]
+    public void Unrestricted_Boolean ()
+    {
+      TypeDefinition t = DefinitionLoader.GetTypeDefinition<UnrestrictedTrue> ();
+      PermissionSet ps = t.SecurityDeclarations [0].ToPermissionSet ();
+      Assert.IsTrue (ps.IsUnrestricted (), "IsUnrestricted");
 
-			t = DefinitionLoader.GetTypeDefinition<UnrestrictedFalse> ();
-			ps = t.SecurityDeclarations [0].ToPermissionSet ();
-			Assert.IsFalse (ps.IsUnrestricted (), "!IsUnrestricted");
-		}
-	}
+      t = DefinitionLoader.GetTypeDefinition<UnrestrictedFalse> ();
+      ps = t.SecurityDeclarations [0].ToPermissionSet ();
+      Assert.IsFalse (ps.IsUnrestricted (), "!IsUnrestricted");
+    }
+  }
 }
 

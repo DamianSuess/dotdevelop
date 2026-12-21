@@ -30,19 +30,19 @@ using MonoDevelop.Core.AddIns;
 
 namespace MonoDevelop.Core.Assemblies
 {
-	public class MsNetTargetRuntimeFactory: ITargetRuntimeFactory
-	{
-		public System.Collections.Generic.IEnumerable<TargetRuntime> CreateRuntimes ()
-		{
-			if (!Platform.IsWindows)
-				yield break;
-			if (Type.GetType ("Mono.Runtime") == null) {
-				yield return new MsNetTargetRuntime (true);
-			} else {
-				string msnetDir = Environment.SystemDirectory + "\\..\\Microsoft.NET\\Framework";
-				if (Directory.Exists (msnetDir))
-					yield return new MsNetTargetRuntime (false);
-			}
-		}
-	}
+  public class MsNetTargetRuntimeFactory: ITargetRuntimeFactory
+  {
+    public System.Collections.Generic.IEnumerable<TargetRuntime> CreateRuntimes ()
+    {
+      if (!Platform.IsWindows)
+        yield break;
+      if (Type.GetType ("Mono.Runtime") == null) {
+        yield return new MsNetTargetRuntime (true);
+      } else {
+        string msnetDir = Environment.SystemDirectory + "\\..\\Microsoft.NET\\Framework";
+        if (Directory.Exists (msnetDir))
+          yield return new MsNetTargetRuntime (false);
+      }
+    }
+  }
 }

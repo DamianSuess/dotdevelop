@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.CodeCompletion;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConstantNullCoalescingConditionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestNullRightSide()
-		{
-			Test<ConstantNullCoalescingConditionIssue>(@"
+  [TestFixture]
+  public class ConstantNullCoalescingConditionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestNullRightSide()
+    {
+      Test<ConstantNullCoalescingConditionIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -52,12 +52,12 @@ class TestClass
 		object o = new object ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullLeftSide()
-		{
-			Test<ConstantNullCoalescingConditionIssue>(@"
+    [Test]
+    public void TestNullLeftSide()
+    {
+      Test<ConstantNullCoalescingConditionIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -72,12 +72,12 @@ class TestClass
 		object o = new object ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEqualExpressions()
-		{
-			Test<ConstantNullCoalescingConditionIssue>(@"
+    [Test]
+    public void TestEqualExpressions()
+    {
+      Test<ConstantNullCoalescingConditionIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -92,15 +92,15 @@ class TestClass
 		object o = new object ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSmartUsage()
-		{
-			//Previously, this was a "TestWrongContext".
-			//However, since smart null coallescing was introduced, this can now be
-			//detected as redundant
-			Test<ConstantNullCoalescingConditionIssue>(@"
+    [Test]
+    public void TestSmartUsage()
+    {
+      //Previously, this was a "TestWrongContext".
+      //However, since smart null coallescing was introduced, this can now be
+      //detected as redundant
+      Test<ConstantNullCoalescingConditionIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -115,12 +115,12 @@ class TestClass
 		object o = new object ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSmartUsageInParam()
-		{
-			TestWrongContext<ConstantNullCoalescingConditionIssue>(@"
+    [Test]
+    public void TestSmartUsageInParam()
+    {
+      TestWrongContext<ConstantNullCoalescingConditionIssue>(@"
 class TestClass
 {
 	void Foo(object o)
@@ -128,13 +128,13 @@ class TestClass
 		object p = o ?? """";
 	}
 }");
-		}
+    }
 
-		[Ignore("enable again")]
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<ConstantNullCoalescingConditionIssue>(@"
+    [Ignore("enable again")]
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<ConstantNullCoalescingConditionIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -143,6 +143,6 @@ class TestClass
 		object o = new object () ?? null;
 	}
 }");
-		}
-	}
+    }
+  }
 }

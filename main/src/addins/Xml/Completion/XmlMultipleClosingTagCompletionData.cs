@@ -34,68 +34,68 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Completion
 {
-	public class XmlMultipleClosingTagCompletionData : BaseXmlCompletionData
-	{
-		string name, description;
-		readonly XElement finalEl;
-		readonly XElement[] intEls;
-		
-		public XmlMultipleClosingTagCompletionData (XElement finalEl, XElement[] intermediateElements)
-		{
-			name = finalEl.Name.FullName;
-			description = GettextCatalog.GetString ("Closing tag for '{0}', also closing all intermediate tags", name);
-			name = string.Format ("...</{0}>", name);
-			this.intEls = intermediateElements;
-			this.finalEl = finalEl;
-		}
-		
-		#region ICompletionData implementation 
-				
-		public override IconId Icon {
-			get { return Gtk.Stock.GoBack; }
-		}
-		
-		public override string DisplayText {
-			get { return name; }
-		}
-		
-		public override string Description {
-			get { return description; }
-		}
-		
-		public override string CompletionText {
-			get {
-				StringBuilder sb = new StringBuilder ();
-				sb.AppendFormat ("/{0}>", intEls[0].Name.FullName);
-				for (int i = 1; i < intEls.Length; i++) {
-					sb.AppendFormat ("</{0}>", intEls[i].Name.FullName);
-				}
-				sb.AppendFormat ("</{0}>", finalEl.Name.FullName);
-				return sb.ToString ();
-			}
-		}
-		#endregion
-		
-		#region IActionCompletionData implementation 
-		/*
-		public void InsertCompletionText (ICompletionWidget widget, CodeCompletionContext context)
-		{
-			IEditableTextBuffer buf = widget as IEditableTextBuffer;
-			if (buf != null) {
-				buf.BeginAtomicUndo ();
-				//FIXME: do formatting
-				buf.InsertText (buf.CursorPosition, CompletionText);
-				buf.EndAtomicUndo ();
-			}
-		}
-		*/
-		#endregion
-		
-		public override bool IsCommitCharacter (char keyChar, string partialWord)
-		{
-			if (keyChar == '.')
-				return false;
-			return base.IsCommitCharacter (keyChar, partialWord);
-		}
-	}
+  public class XmlMultipleClosingTagCompletionData : BaseXmlCompletionData
+  {
+    string name, description;
+    readonly XElement finalEl;
+    readonly XElement[] intEls;
+    
+    public XmlMultipleClosingTagCompletionData (XElement finalEl, XElement[] intermediateElements)
+    {
+      name = finalEl.Name.FullName;
+      description = GettextCatalog.GetString ("Closing tag for '{0}', also closing all intermediate tags", name);
+      name = string.Format ("...</{0}>", name);
+      this.intEls = intermediateElements;
+      this.finalEl = finalEl;
+    }
+    
+    #region ICompletionData implementation 
+        
+    public override IconId Icon {
+      get { return Gtk.Stock.GoBack; }
+    }
+    
+    public override string DisplayText {
+      get { return name; }
+    }
+    
+    public override string Description {
+      get { return description; }
+    }
+    
+    public override string CompletionText {
+      get {
+        StringBuilder sb = new StringBuilder ();
+        sb.AppendFormat ("/{0}>", intEls[0].Name.FullName);
+        for (int i = 1; i < intEls.Length; i++) {
+          sb.AppendFormat ("</{0}>", intEls[i].Name.FullName);
+        }
+        sb.AppendFormat ("</{0}>", finalEl.Name.FullName);
+        return sb.ToString ();
+      }
+    }
+    #endregion
+    
+    #region IActionCompletionData implementation 
+    /*
+    public void InsertCompletionText (ICompletionWidget widget, CodeCompletionContext context)
+    {
+      IEditableTextBuffer buf = widget as IEditableTextBuffer;
+      if (buf != null) {
+        buf.BeginAtomicUndo ();
+        //FIXME: do formatting
+        buf.InsertText (buf.CursorPosition, CompletionText);
+        buf.EndAtomicUndo ();
+      }
+    }
+    */
+    #endregion
+    
+    public override bool IsCommitCharacter (char keyChar, string partialWord)
+    {
+      if (keyChar == '.')
+        return false;
+      return base.IsCommitCharacter (keyChar, partialWord);
+    }
+  }
 }

@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests.Win32
 {
-	[TestFixture]
-	[Platform (Include = "Win")]
-	public class CorBreakpointsAndSteppingTests: BreakpointsAndSteppingTests
-	{
-		public CorBreakpointsAndSteppingTests () : base ("MonoDevelop.Debugger.Win32")
-		{
-		}
-	}
+  [TestFixture]
+  [Platform (Include = "Win")]
+  public class CorBreakpointsAndSteppingTests: BreakpointsAndSteppingTests
+  {
+    public CorBreakpointsAndSteppingTests () : base ("MonoDevelop.Debugger.Win32")
+    {
+    }
+  }
 }

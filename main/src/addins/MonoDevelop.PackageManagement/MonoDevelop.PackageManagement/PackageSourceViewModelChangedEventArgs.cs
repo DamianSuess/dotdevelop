@@ -29,14 +29,14 @@ using MonoDevelop.PackageManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageSourceViewModelChangedEventArgs : EventArgs
-	{
-		public PackageSourceViewModelChangedEventArgs (PackageSourceViewModel packageSource)
-		{
-			PackageSource = packageSource;
-		}
+  internal class PackageSourceViewModelChangedEventArgs : EventArgs
+  {
+    public PackageSourceViewModelChangedEventArgs (PackageSourceViewModel packageSource)
+    {
+      PackageSource = packageSource;
+    }
 
-		public PackageSourceViewModel PackageSource { get; private set; }
-	}
+    public PackageSourceViewModel PackageSource { get; private set; }
+  }
 }
 

@@ -28,17 +28,17 @@ using Xwt;
 
 namespace Samples
 {
-	public class FolderSelectorSample: VBox
-	{
-		public FolderSelectorSample ()
-		{
-			FolderSelector fsel;
-			Label label;
-			PackStart (new Label ("An open file selector:"));
-			PackStart (fsel = new FolderSelector ());
-			PackStart (label = new Label ());
-			fsel.FolderChanged += (sender, e) => { label.Text = "Folder changed: " + fsel.Folder; };
-		}
-	}
+  public class FolderSelectorSample: VBox
+  {
+    public FolderSelectorSample ()
+    {
+      FolderSelector fsel;
+      Label label;
+      PackStart (new Label ("An open file selector:"));
+      PackStart (fsel = new FolderSelector ());
+      PackStart (label = new Label ());
+      fsel.FolderChanged += (sender, e) => { label.Text = "Folder changed: " + fsel.Folder; };
+    }
+  }
 }
 

@@ -31,46 +31,46 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant conditional expression",
-	                  Description = "Redundant conditional expression",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "RedundantTernaryExpression")]
-	public class RedundantTernaryExpressionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant conditional expression",
+                    Description = "Redundant conditional expression",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "RedundantTernaryExpression")]
+  public class RedundantTernaryExpressionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantTernaryExpressionIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantTernaryExpressionIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			readonly AstNode pattern = new ConditionalExpression(
-				new AnyNode (), 
-				PatternHelper.OptionalParentheses(new PrimitiveExpression(true)),
-				PatternHelper.OptionalParentheses(new PrimitiveExpression(false))
-			);
+      readonly AstNode pattern = new ConditionalExpression(
+        new AnyNode (), 
+        PatternHelper.OptionalParentheses(new PrimitiveExpression(true)),
+        PatternHelper.OptionalParentheses(new PrimitiveExpression(false))
+      );
 
-			public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
-			{
-				base.VisitConditionalExpression(conditionalExpression);
-				if (pattern.IsMatch(conditionalExpression)) {
-					AddIssue(new CodeIssue(
-						conditionalExpression.QuestionMarkToken.StartLocation,
-						conditionalExpression.FalseExpression.EndLocation,
-						ctx.TranslateString("Redundant conditional expression"),
-						ctx.TranslateString("Replace by condition"),
-						script => {
-							script.Replace(conditionalExpression, conditionalExpression.Condition.Clone());
-						}
-					) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+      public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
+      {
+        base.VisitConditionalExpression(conditionalExpression);
+        if (pattern.IsMatch(conditionalExpression)) {
+          AddIssue(new CodeIssue(
+            conditionalExpression.QuestionMarkToken.StartLocation,
+            conditionalExpression.FalseExpression.EndLocation,
+            ctx.TranslateString("Redundant conditional expression"),
+            ctx.TranslateString("Replace by condition"),
+            script => {
+              script.Replace(conditionalExpression, conditionalExpression.Condition.Clone());
+            }
+          ) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }
 

@@ -27,9 +27,9 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICheckBoxMenuItemBackend: IMenuItemBackend
-	{
-		bool Checked { get; set; }
-	}
+  public interface ICheckBoxMenuItemBackend: IMenuItemBackend
+  {
+    bool Checked { get; set; }
+  }
 }
 

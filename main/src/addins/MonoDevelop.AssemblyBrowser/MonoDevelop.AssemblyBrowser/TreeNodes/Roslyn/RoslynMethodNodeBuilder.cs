@@ -31,17 +31,17 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class RoslynMethodNodeBuilder : RoslynMemberNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof (IMethodSymbol); }
-		}
+  class RoslynMethodNodeBuilder : RoslynMemberNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof (IMethodSymbol); }
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var data = dataObject as IMethodSymbol;
-			nodeInfo.Label = Ambience.EscapeText (((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat));
-			nodeInfo.Icon = Context.GetIcon (data.GetStockIcon ());
-		}
-	}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var data = dataObject as IMethodSymbol;
+      nodeInfo.Label = Ambience.EscapeText (((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat));
+      nodeInfo.Icon = Context.GetIcon (data.GetStockIcon ());
+    }
+  }
 }

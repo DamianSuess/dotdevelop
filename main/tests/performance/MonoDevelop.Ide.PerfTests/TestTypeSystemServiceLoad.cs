@@ -31,29 +31,29 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.PerfTests
 {
-	[TestFixture]
-	[BenchmarkCategory]
-	public class TestTypeSystemServiceLoad : UITestBase
-	{
-		public override void SetUp ()
-		{
-			InstrumentationService.Enabled = true;
-			PreStart ();
-		}
+  [TestFixture]
+  [BenchmarkCategory]
+  public class TestTypeSystemServiceLoad : UITestBase
+  {
+    public override void SetUp ()
+    {
+      InstrumentationService.Enabled = true;
+      PreStart ();
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.3)]
-		public void TestLoad ()
-		{
-			OpenApplicationAndWait ();
+    [Test]
+    [Benchmark (Tolerance = 0.3)]
+    public void TestLoad ()
+    {
+      OpenApplicationAndWait ();
 
-			Session.RunAndWaitForTimer (() => {
-				OpenSolutionAndWait (out _, "console-with-libs", "console-with-libs.sln");
-			}, "Ide.CodeAnalysis");
+      Session.RunAndWaitForTimer (() => {
+        OpenSolutionAndWait (out _, "console-with-libs", "console-with-libs.sln");
+      }, "Ide.CodeAnalysis");
 
-			var t = Session.GetTimerDuration ("Ide.CodeAnalysis");
+      var t = Session.GetTimerDuration ("Ide.CodeAnalysis");
 
-			Benchmark.SetTime (t.TotalSeconds);
-		}
-	}
+      Benchmark.SetTime (t.TotalSeconds);
+    }
+  }
 }

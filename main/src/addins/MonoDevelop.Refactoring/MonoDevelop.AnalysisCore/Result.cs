@@ -31,57 +31,57 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.AnalysisCore
 {
-	public class Result
-	{
-		public Result (TextSpan region, string message, bool underLine = true)
-		{
-			this.Region = region;
-			this.Message = message;
-			this.Underline = underLine;
-		}
-		
-		public Result (TextSpan region, string message, DiagnosticSeverity level, IssueMarker inspectionMark, bool underline = true)
-		{
-			this.Region = region;
-			this.Message = message;
-			this.Level = level;
-			this.InspectionMark = inspectionMark;
-			this.Underline = underline;
-		}
-		 
-		public void SetSeverity (DiagnosticSeverity level, IssueMarker inspectionMark)
-		{
-			this.Level = level;
-			this.InspectionMark = inspectionMark;
-		}
+  public class Result
+  {
+    public Result (TextSpan region, string message, bool underLine = true)
+    {
+      this.Region = region;
+      this.Message = message;
+      this.Underline = underLine;
+    }
+    
+    public Result (TextSpan region, string message, DiagnosticSeverity level, IssueMarker inspectionMark, bool underline = true)
+    {
+      this.Region = region;
+      this.Message = message;
+      this.Level = level;
+      this.InspectionMark = inspectionMark;
+      this.Underline = underline;
+    }
+     
+    public void SetSeverity (DiagnosticSeverity level, IssueMarker inspectionMark)
+    {
+      this.Level = level;
+      this.InspectionMark = inspectionMark;
+    }
 
-		public virtual bool HasOptionsDialog { get { return false; } }
-		public virtual string OptionsTitle { get { return ""; } }
-		public virtual void ShowResultOptionsDialog ()
-		{
-			throw new InvalidOperationException ();
-		}
-		
-		public string Message { get; private set; }
-		public DiagnosticSeverity Level { get; private set; }
-		public IssueMarker InspectionMark { get; private set; }
-		public TextSpan Region { get; private set; }
-		
-		public bool Underline { get; private set; }
-		public QuickTask QuickTask { get; internal set; }
+    public virtual bool HasOptionsDialog { get { return false; } }
+    public virtual string OptionsTitle { get { return ""; } }
+    public virtual void ShowResultOptionsDialog ()
+    {
+      throw new InvalidOperationException ();
+    }
+    
+    public string Message { get; private set; }
+    public DiagnosticSeverity Level { get; private set; }
+    public IssueMarker InspectionMark { get; private set; }
+    public TextSpan Region { get; private set; }
+    
+    public bool Underline { get; private set; }
+    public QuickTask QuickTask { get; internal set; }
 
-		internal bool Equals (Result other, int correctedOffset)
-		{
-			if (ReferenceEquals (this, other))
-				return true;
-			if (other == null)
-				return false;
-			return Level == other.Level &&
-				InspectionMark == other.InspectionMark &&
-				Region.Start == correctedOffset &&
-				Region.Length == other.Region.Length &&
-				Message == other.Message;
-		}
+    internal bool Equals (Result other, int correctedOffset)
+    {
+      if (ReferenceEquals (this, other))
+        return true;
+      if (other == null)
+        return false;
+      return Level == other.Level &&
+        InspectionMark == other.InspectionMark &&
+        Region.Start == correctedOffset &&
+        Region.Length == other.Region.Length &&
+        Message == other.Message;
+    }
 
-	}
+  }
 }

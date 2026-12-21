@@ -30,12 +30,12 @@ using IgnoredFixture = NUnit.TestData.TestFixtureData.IgnoredFixture;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// Tests of the NUnitTestFixture class
-	/// </summary>
-	[TestFixture]
-	public class TestFixtureTests
-	{
+  /// <summary>
+  /// Tests of the NUnitTestFixture class
+  /// </summary>
+  [TestFixture]
+  public class TestFixtureTests
+  {
         private static void CanConstructFrom(Type fixtureType)
         {
             CanConstructFrom(fixtureType, fixtureType.Name);
@@ -49,23 +49,23 @@ namespace NUnit.Framework.Internal
         }
 
         [Test]
-		public void ConstructFromType()
-		{
+    public void ConstructFromType()
+    {
             CanConstructFrom(typeof(FixtureWithTestFixtureAttribute));
-		}
+    }
 
-		[Test]
-		public void ConstructFromNestedType()
-		{
+    [Test]
+    public void ConstructFromNestedType()
+    {
             CanConstructFrom(typeof(OuterClass.NestedTestFixture), "OuterClass+NestedTestFixture");
-		}
+    }
 
-		[Test]
-		public void ConstructFromDoublyNestedType()
-		{
+    [Test]
+    public void ConstructFromDoublyNestedType()
+    {
             CanConstructFrom(typeof(OuterClass.NestedTestFixture.DoublyNestedTestFixture),
                 "OuterClass+NestedTestFixture+DoublyNestedTestFixture");
-		}
+    }
 
         public void ConstructFromTypeWithoutTestFixtureAttributeContainingTest()
         {
@@ -105,36 +105,36 @@ namespace NUnit.Framework.Internal
         }
 
         [Test]
-		public void CannotRunBadConstructor()
-		{
+    public void CannotRunBadConstructor()
+    {
             TestAssert.IsNotRunnable(typeof(BadCtorFixture));
-		}
+    }
 
-		[Test] 
-		public void CanRunMultipleSetUp()
-		{
+    [Test] 
+    public void CanRunMultipleSetUp()
+    {
             TestAssert.IsRunnable(typeof(MultipleSetUpAttributes), ResultState.Success);
-		}
+    }
 
-		[Test] 
-		public void CanRunMultipleTearDown()
-		{
+    [Test] 
+    public void CanRunMultipleTearDown()
+    {
             TestAssert.IsRunnable(typeof(MultipleTearDownAttributes), ResultState.Success);
-		}
+    }
 
-		[Test]
-		public void CannotRunIgnoredFixture()
-		{
-			TestSuite suite = TestBuilder.MakeFixture( typeof( IgnoredFixture ) );
-			Assert.AreEqual( RunState.Ignored, suite.RunState );
-			Assert.AreEqual( "testing ignore a fixture", suite.Properties.Get(PropertyNames.SkipReason) );
-		}
+    [Test]
+    public void CannotRunIgnoredFixture()
+    {
+      TestSuite suite = TestBuilder.MakeFixture( typeof( IgnoredFixture ) );
+      Assert.AreEqual( RunState.Ignored, suite.RunState );
+      Assert.AreEqual( "testing ignore a fixture", suite.Properties.Get(PropertyNames.SkipReason) );
+    }
 
-//		[Test]
-//		public void CannotRunAbstractFixture()
-//		{
+//    [Test]
+//    public void CannotRunAbstractFixture()
+//    {
 //            TestAssert.IsNotRunnable(typeof(AbstractTestFixture));
-//		}
+//    }
 
         [Test]
         public void CanRunFixtureDerivedFromAbstractTestFixture()
@@ -148,11 +148,11 @@ namespace NUnit.Framework.Internal
             TestAssert.IsRunnable(typeof(DerivedFromAbstractDerivedTestFixture), ResultState.Success);
         }
 
-//		[Test]
-//		public void CannotRunAbstractDerivedFixture()
-//		{
+//    [Test]
+//    public void CannotRunAbstractDerivedFixture()
+//    {
 //            TestAssert.IsNotRunnable(typeof(AbstractDerivedTestFixture));
-//		}
+//    }
 
         [Test]
         public void FixtureInheritingTwoTestFixtureAttributesIsLoadedOnlyOnce()
@@ -163,16 +163,16 @@ namespace NUnit.Framework.Internal
         }
 
         [Test] 
-		public void CanRunMultipleTestFixtureSetUp()
-		{
+    public void CanRunMultipleTestFixtureSetUp()
+    {
             TestAssert.IsRunnable(typeof(MultipleFixtureSetUpAttributes), ResultState.Success);
-		}
+    }
 
-		[Test] 
-		public void CanRunMultipleTestFixtureTearDown()
-		{
+    [Test] 
+    public void CanRunMultipleTestFixtureTearDown()
+    {
             TestAssert.IsRunnable(typeof(MultipleFixtureTearDownAttributes), ResultState.Success);
-		}
+    }
 
         [Test]
         public void CanRunTestFixtureWithNoTests()
@@ -248,47 +248,47 @@ namespace NUnit.Framework.Internal
 
         #region SetUp Signature
         [Test] 
-		public void CannotRunPrivateSetUp()
-		{
+    public void CannotRunPrivateSetUp()
+    {
             TestAssert.IsNotRunnable(typeof(PrivateSetUp));
-		}
+    }
 
 #if !SL_3_0 && !SL_4_0
         [Test] 
-		public void CanRunProtectedSetUp()
-		{
+    public void CanRunProtectedSetUp()
+    {
             TestAssert.IsRunnable(typeof(ProtectedSetUp), ResultState.Success);
-		}
+    }
 #endif
 
         /// <summary>
         /// Determines whether this instance [can run static set up].
         /// </summary>
-		[Test] 
-		public void CanRunStaticSetUp()
-		{
+    [Test] 
+    public void CanRunStaticSetUp()
+    {
             TestAssert.IsRunnable(typeof(StaticSetUp), ResultState.Success);
-		}
+    }
 
-		[Test]
-		public void CannotRunSetupWithReturnValue()
-		{
+    [Test]
+    public void CannotRunSetupWithReturnValue()
+    {
             TestAssert.IsNotRunnable(typeof(SetUpWithReturnValue));
-		}
+    }
 
-		[Test]
-		public void CannotRunSetupWithParameters()
-		{
+    [Test]
+    public void CannotRunSetupWithParameters()
+    {
             TestAssert.IsNotRunnable(typeof(SetUpWithParameters));
-		}
-		#endregion
+    }
+    #endregion
 
-		#region TearDown Signature
-		[Test] 
-		public void CannotRunPrivateTearDown()
-		{
+    #region TearDown Signature
+    [Test] 
+    public void CannotRunPrivateTearDown()
+    {
             TestAssert.IsNotRunnable(typeof(PrivateTearDown));
-		}
+    }
 
 #if !SL_3_0 && !SL_4_0
         [Test]
@@ -298,31 +298,31 @@ namespace NUnit.Framework.Internal
         }
 #endif
 
-		[Test] 
-		public void CanRunStaticTearDown()
-		{
+    [Test] 
+    public void CanRunStaticTearDown()
+    {
             TestAssert.IsRunnable(typeof(StaticTearDown), ResultState.Success);
-		}
+    }
 
-		[Test]
-		public void CannotRunTearDownWithReturnValue()
-		{
+    [Test]
+    public void CannotRunTearDownWithReturnValue()
+    {
             TestAssert.IsNotRunnable(typeof(TearDownWithReturnValue));
-		}
+    }
 
-		[Test]
-		public void CannotRunTearDownWithParameters()
-		{
+    [Test]
+    public void CannotRunTearDownWithParameters()
+    {
             TestAssert.IsNotRunnable(typeof(TearDownWithParameters));
-		}
-		#endregion
+    }
+    #endregion
 
-		#region TestFixtureSetUp Signature
-		[Test] 
-		public void CannotRunPrivateFixtureSetUp()
-		{
+    #region TestFixtureSetUp Signature
+    [Test] 
+    public void CannotRunPrivateFixtureSetUp()
+    {
             TestAssert.IsNotRunnable(typeof(PrivateFixtureSetUp));
-		}
+    }
 
 #if !SL_3_0 && !SL_4_0
         [Test]
@@ -332,32 +332,32 @@ namespace NUnit.Framework.Internal
         }
 #endif
 
-		[Test] 
-		public void CanRunStaticFixtureSetUp()
-		{
+    [Test] 
+    public void CanRunStaticFixtureSetUp()
+    {
             TestAssert.IsRunnable(typeof(StaticFixtureSetUp), ResultState.Success);
-		}
+    }
 
-		[Test]
-		public void CannotRunFixtureSetupWithReturnValue()
-		{
+    [Test]
+    public void CannotRunFixtureSetupWithReturnValue()
+    {
             TestAssert.IsNotRunnable(typeof(FixtureSetUpWithReturnValue));
-		}
+    }
 
-		[Test]
-		public void CannotRunFixtureSetupWithParameters()
-		{
+    [Test]
+    public void CannotRunFixtureSetupWithParameters()
+    {
             TestAssert.IsNotRunnable(typeof(FixtureSetUpWithParameters));
-		}
-		#endregion
+    }
+    #endregion
 
-		#region TestFixtureTearDown Signature
+    #region TestFixtureTearDown Signature
 
-		[Test] 
-		public void CannotRunPrivateFixtureTearDown()
-		{
+    [Test] 
+    public void CannotRunPrivateFixtureTearDown()
+    {
             TestAssert.IsNotRunnable(typeof(PrivateFixtureTearDown));
-		}
+    }
 
 #if !SL_3_0 && !SL_4_0
         [Test]
@@ -367,40 +367,40 @@ namespace NUnit.Framework.Internal
         }
 #endif
 
-		[Test] 
-		public void CanRunStaticFixtureTearDown()
-		{
+    [Test] 
+    public void CanRunStaticFixtureTearDown()
+    {
             TestAssert.IsRunnable(typeof(StaticFixtureTearDown), ResultState.Success);
-		}
+    }
 
-//		[TestFixture]
-//			[Category("fixture category")]
-//			[Category("second")]
-//			private class HasCategories 
-//		{
-//			[Test] public void OneTest()
-//			{}
-//		}
+//    [TestFixture]
+//      [Category("fixture category")]
+//      [Category("second")]
+//      private class HasCategories 
+//    {
+//      [Test] public void OneTest()
+//      {}
+//    }
 //
-//		[Test]
-//		public void LoadCategories() 
-//		{
-//			TestSuite fixture = LoadFixture("NUnit.Core.Tests.TestFixtureBuilderTests+HasCategories");
-//			Assert.IsNotNull(fixture);
-//			Assert.AreEqual(2, fixture.Categories.Count);
-//		}
+//    [Test]
+//    public void LoadCategories() 
+//    {
+//      TestSuite fixture = LoadFixture("NUnit.Core.Tests.TestFixtureBuilderTests+HasCategories");
+//      Assert.IsNotNull(fixture);
+//      Assert.AreEqual(2, fixture.Categories.Count);
+//    }
 
-		[Test]
-		public void CannotRunFixtureTearDownWithReturnValue()
-		{
+    [Test]
+    public void CannotRunFixtureTearDownWithReturnValue()
+    {
             TestAssert.IsNotRunnable(typeof(FixtureTearDownWithReturnValue));
-		}
+    }
 
-		[Test]
-		public void CannotRunFixtureTearDownWithParameters()
-		{
+    [Test]
+    public void CannotRunFixtureTearDownWithParameters()
+    {
             TestAssert.IsNotRunnable(typeof(FixtureTearDownWithParameters));
-		}
-		#endregion
-	}
+    }
+    #endregion
+  }
 }

@@ -31,66 +31,66 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Gettext
 {
-	class TranslationCollection: Collection<Translation>
-	{
-		TranslationProject project;
-		
-		public TranslationCollection ()
-		{
-		}
-		
-		public Translation[] ToArray ()
-		{
-			Translation[] array = new Translation [Count];
-			CopyTo (array, 0);
-			return array;
-		}
-		
-		internal TranslationCollection (TranslationProject project)
-		{
-			this.project = project;
-		}
-		
-		protected override void InsertItem (int index, Translation item)
-		{
-			base.InsertItem (index, item);
-			if (project != null) {
-				item.ParentProject = project;
-				project.NotifyTranslationAdded (item);
-			}
-		}
-		
-		protected override void SetItem (int index, Translation item)
-		{
-			Translation old = this[index];
-			if (project != null)
-				old.ParentProject = null;
-			base.SetItem (index, item);
-			if (project != null) {
-				item.ParentProject = project;
-				project.NotifyTranslationRemoved (old);
-				project.NotifyTranslationAdded (item);
-			}
-		}
-		
-		protected override void RemoveItem (int index)
-		{
-			Translation old = this[index];
-			base.RemoveItem (index);
-			if (project != null) {
-				old.ParentProject = null;
-				project.NotifyTranslationRemoved (old);
-			}
-		}
-		
-		protected override void ClearItems ()
-		{
-			List<Translation> copy = new List<Translation> (this);
-			base.ClearItems ();
-			foreach (Translation t in copy) {
-				t.ParentProject = null;
-				project.NotifyTranslationRemoved (t);
-			}
-		}
-	}
+  class TranslationCollection: Collection<Translation>
+  {
+    TranslationProject project;
+    
+    public TranslationCollection ()
+    {
+    }
+    
+    public Translation[] ToArray ()
+    {
+      Translation[] array = new Translation [Count];
+      CopyTo (array, 0);
+      return array;
+    }
+    
+    internal TranslationCollection (TranslationProject project)
+    {
+      this.project = project;
+    }
+    
+    protected override void InsertItem (int index, Translation item)
+    {
+      base.InsertItem (index, item);
+      if (project != null) {
+        item.ParentProject = project;
+        project.NotifyTranslationAdded (item);
+      }
+    }
+    
+    protected override void SetItem (int index, Translation item)
+    {
+      Translation old = this[index];
+      if (project != null)
+        old.ParentProject = null;
+      base.SetItem (index, item);
+      if (project != null) {
+        item.ParentProject = project;
+        project.NotifyTranslationRemoved (old);
+        project.NotifyTranslationAdded (item);
+      }
+    }
+    
+    protected override void RemoveItem (int index)
+    {
+      Translation old = this[index];
+      base.RemoveItem (index);
+      if (project != null) {
+        old.ParentProject = null;
+        project.NotifyTranslationRemoved (old);
+      }
+    }
+    
+    protected override void ClearItems ()
+    {
+      List<Translation> copy = new List<Translation> (this);
+      base.ClearItems ();
+      foreach (Translation t in copy) {
+        t.ParentProject = null;
+        project.NotifyTranslationRemoved (t);
+      }
+    }
+  }
 }

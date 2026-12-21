@@ -33,106 +33,106 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class DependenciesNodeBuilderExtension : NodeBuilderExtension
-	{
-		IPackageManagementEvents packageManagementEvents;
+  class DependenciesNodeBuilderExtension : NodeBuilderExtension
+  {
+    IPackageManagementEvents packageManagementEvents;
 
-		protected override void Initialize ()
-		{
-			base.Initialize ();
+    protected override void Initialize ()
+    {
+      base.Initialize ();
 
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
-			packageManagementEvents.PackageOperationsFinished += PackageOperationsFinished;
-			packageManagementEvents.UpdatedPackagesAvailable += UpdatePackagesAvailable;
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+      packageManagementEvents.PackageOperationsFinished += PackageOperationsFinished;
+      packageManagementEvents.UpdatedPackagesAvailable += UpdatePackagesAvailable;
 
-			IdeApp.Workspace.ReferenceAddedToProject += OnReferencesChanged;
-			IdeApp.Workspace.ReferenceRemovedFromProject += OnReferencesChanged;
-		}
+      IdeApp.Workspace.ReferenceAddedToProject += OnReferencesChanged;
+      IdeApp.Workspace.ReferenceRemovedFromProject += OnReferencesChanged;
+    }
 
-		public override void Dispose ()
-		{
-			packageManagementEvents.PackageOperationsFinished -= PackageOperationsFinished;
-			packageManagementEvents.UpdatedPackagesAvailable -= UpdatePackagesAvailable;
+    public override void Dispose ()
+    {
+      packageManagementEvents.PackageOperationsFinished -= PackageOperationsFinished;
+      packageManagementEvents.UpdatedPackagesAvailable -= UpdatePackagesAvailable;
 
-			IdeApp.Workspace.ReferenceAddedToProject -= OnReferencesChanged;
-			IdeApp.Workspace.ReferenceRemovedFromProject -= OnReferencesChanged;
+      IdeApp.Workspace.ReferenceAddedToProject -= OnReferencesChanged;
+      IdeApp.Workspace.ReferenceRemovedFromProject -= OnReferencesChanged;
 
-			base.Dispose ();
-		}
+      base.Dispose ();
+    }
 
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(DotNetProject).IsAssignableFrom (dataType);
-		}
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(DotNetProject).IsAssignableFrom (dataType);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			var project = (DotNetProject)dataObject;
-			return project.IsDotNetCoreProject ();
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      var project = (DotNetProject)dataObject;
+      return project.IsDotNetCoreProject ();
+    }
 
-		void PackageOperationsFinished (object sender, EventArgs e)
-		{
-			RefreshAllChildNodes (packages: true);
-		}
+    void PackageOperationsFinished (object sender, EventArgs e)
+    {
+      RefreshAllChildNodes (packages: true);
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			var project = (DotNetProject)dataObject;
-			if (!project.IsDotNetCoreProject ())
-				return;
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      var project = (DotNetProject)dataObject;
+      if (!project.IsDotNetCoreProject ())
+        return;
 
-			var folderNode = new DependenciesNode (project);
-			treeBuilder.AddChild (folderNode);
-			folderNode.PackageDependencyCache.Refresh ();
-			folderNode.FrameworkReferencesCache.Refresh ();
-		}
+      var folderNode = new DependenciesNode (project);
+      treeBuilder.AddChild (folderNode);
+      folderNode.PackageDependencyCache.Refresh ();
+      folderNode.FrameworkReferencesCache.Refresh ();
+    }
 
-		void RefreshAllChildNodes (bool packages = false)
-		{
-			Runtime.RunInMainThread (() => {
-				foreach (DotNetProject project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
-					if (project.IsDotNetCoreProject ())
-						RefreshChildNodes (project, packages);
-				}
-			}).Ignore ();
-		}
+    void RefreshAllChildNodes (bool packages = false)
+    {
+      Runtime.RunInMainThread (() => {
+        foreach (DotNetProject project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
+          if (project.IsDotNetCoreProject ())
+            RefreshChildNodes (project, packages);
+        }
+      }).Ignore ();
+    }
 
-		void RefreshChildNodes (DotNetProject project, bool packages)
-		{
-			ITreeBuilder builder = Context.GetTreeBuilder (project);
-			if (builder != null) {
-				if (builder.MoveToChild (DependenciesNode.NodeName, typeof (DependenciesNode))) {
-					if (packages) {
-						var dependenciesNode = (DependenciesNode)builder.DataItem;
-						dependenciesNode.PackageDependencyCache.Refresh ();
-						dependenciesNode.FrameworkReferencesCache.Refresh ();
-					} else {
-						builder.UpdateAll ();
-					}
-				}
-			}
-		}
+    void RefreshChildNodes (DotNetProject project, bool packages)
+    {
+      ITreeBuilder builder = Context.GetTreeBuilder (project);
+      if (builder != null) {
+        if (builder.MoveToChild (DependenciesNode.NodeName, typeof (DependenciesNode))) {
+          if (packages) {
+            var dependenciesNode = (DependenciesNode)builder.DataItem;
+            dependenciesNode.PackageDependencyCache.Refresh ();
+            dependenciesNode.FrameworkReferencesCache.Refresh ();
+          } else {
+            builder.UpdateAll ();
+          }
+        }
+      }
+    }
 
-		void OnReferencesChanged (object sender, ProjectReferenceEventArgs e)
-		{
-			RefreshAllChildNodes (e.Project as DotNetProject);
-		}
+    void OnReferencesChanged (object sender, ProjectReferenceEventArgs e)
+    {
+      RefreshAllChildNodes (e.Project as DotNetProject);
+    }
 
-		void RefreshAllChildNodes (DotNetProject project)
-		{
-			if (project == null)
-				return;
+    void RefreshAllChildNodes (DotNetProject project)
+    {
+      if (project == null)
+        return;
 
-			Runtime.RunInMainThread (() => {
-				if (project.IsDotNetCoreProject ())
-					RefreshChildNodes (project, packages: false);
-			}).Ignore ();
-		}
+      Runtime.RunInMainThread (() => {
+        if (project.IsDotNetCoreProject ())
+          RefreshChildNodes (project, packages: false);
+      }).Ignore ();
+    }
 
-		void UpdatePackagesAvailable (object sender, EventArgs e)
-		{
-			RefreshAllChildNodes ();
-		}
-	}
+    void UpdatePackagesAvailable (object sender, EventArgs e)
+    {
+      RefreshAllChildNodes ();
+    }
+  }
 }

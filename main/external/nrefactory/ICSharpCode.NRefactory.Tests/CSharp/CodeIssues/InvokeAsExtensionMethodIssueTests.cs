@@ -34,14 +34,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class StaticMethodInvocationToExtensionMethodInvocationTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class StaticMethodInvocationToExtensionMethodInvocationTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void HandlesBasicCase()
-		{
-			Test<InvokeAsExtensionMethodIssue>(@"
+    [Test]
+    public void HandlesBasicCase()
+    {
+      Test<InvokeAsExtensionMethodIssue>(@"
 class A { }
 static class B
 {
@@ -68,12 +68,12 @@ class C
 		a.Ext (1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesReturnValueUsage()
-		{
-			Test<InvokeAsExtensionMethodIssue>(@"
+    [Test]
+    public void HandlesReturnValueUsage()
+    {
+      Test<InvokeAsExtensionMethodIssue>(@"
 class A { }
 static class B
 {
@@ -102,12 +102,12 @@ class C
 			return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresIfNullArgument()
-		{
-			TestWrongContext<InvokeAsExtensionMethodIssue>(@"
+    [Test]
+    public void IgnoresIfNullArgument()
+    {
+      TestWrongContext<InvokeAsExtensionMethodIssue>(@"
 class A { }
 static class B
 {
@@ -120,12 +120,12 @@ class C
 		B.$Ext (null);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresIfNotExtensionMethod()
-		{
-			TestWrongContext<InvokeAsExtensionMethodIssue>(@"
+    [Test]
+    public void IgnoresIfNotExtensionMethod()
+    {
+      TestWrongContext<InvokeAsExtensionMethodIssue>(@"
 class A { }
 static class B
 {
@@ -138,12 +138,12 @@ class C
 		B.$Ext (new A());
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresIfAlreadyExtensionMethodCallSyntax()
-		{
-			TestWrongContext<InvokeAsExtensionMethodIssue>(@"
+    [Test]
+    public void IgnoresIfAlreadyExtensionMethodCallSyntax()
+    {
+      TestWrongContext<InvokeAsExtensionMethodIssue>(@"
 class A { }
 static class B
 {
@@ -157,12 +157,12 @@ class C
 		a.$Ext (1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresPropertyInvocation()
-		{
-			TestWrongContext<InvokeAsExtensionMethodIssue>(@"
+    [Test]
+    public void IgnoresPropertyInvocation()
+    {
+      TestWrongContext<InvokeAsExtensionMethodIssue>(@"
 static class B
 {
 	public static int Ext { get; set; }
@@ -174,13 +174,13 @@ class C
 		B.$Ext();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<InvokeAsExtensionMethodIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<InvokeAsExtensionMethodIssue>(@"
 class A { }
 static class B
 {
@@ -195,7 +195,7 @@ class C
 		B.Ext (a, 1);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

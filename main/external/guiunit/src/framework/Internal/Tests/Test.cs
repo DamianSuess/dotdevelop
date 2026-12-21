@@ -29,10 +29,10 @@ using NUnit.Framework.Internal.WorkItems;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// The Test abstract class represents a test within the framework.
-	/// </summary>
-	public abstract class Test : ITest, IComparable
+  /// <summary>
+  /// The Test abstract class represents a test within the framework.
+  /// </summary>
+  public abstract class Test : ITest, IComparable
     {
         #region Fields
 
@@ -48,20 +48,20 @@ namespace NUnit.Framework.Internal
         private int seed;
 
         /// <summary>
-		/// Indicates whether the test should be executed
-		/// </summary>
-		private RunState runState;
+    /// Indicates whether the test should be executed
+    /// </summary>
+    private RunState runState;
 
-		/// <summary>
-		/// Test suite containing this test, or null
-		/// </summary>
-		private ITest parent;
-		
-		/// <summary>
-		/// A dictionary of properties, used to add information
-		/// to tests without requiring the class to change.
-		/// </summary>
-		private PropertyBag properties;
+    /// <summary>
+    /// Test suite containing this test, or null
+    /// </summary>
+    private ITest parent;
+    
+    /// <summary>
+    /// A dictionary of properties, used to add information
+    /// to tests without requiring the class to change.
+    /// </summary>
+    private PropertyBag properties;
 
         /// <summary>
         /// The System.Type of the fixture for this test, if there is one
@@ -88,33 +88,33 @@ namespace NUnit.Framework.Internal
         #region Construction
 
         /// <summary>
-		/// Constructs a test given its name
-		/// </summary>
-		/// <param name="name">The name of the test</param>
-		protected Test( string name )
-		{
-			this.fullName = name;
-			this.name = name;
+    /// Constructs a test given its name
+    /// </summary>
+    /// <param name="name">The name of the test</param>
+    protected Test( string name )
+    {
+      this.fullName = name;
+      this.name = name;
             this.id = unchecked(nextID++);
 
             this.runState = RunState.Runnable;
-		}
+    }
 
-		/// <summary>
-		/// Constructs a test given the path through the
-		/// test hierarchy to its parent and a name.
-		/// </summary>
-		/// <param name="pathName">The parent tests full name</param>
-		/// <param name="name">The name of the test</param>
-		protected Test( string pathName, string name ) 
-		{ 
-			this.fullName = pathName == null || pathName == string.Empty 
-				? name : pathName + "." + name;
-			this.name = name;
+    /// <summary>
+    /// Constructs a test given the path through the
+    /// test hierarchy to its parent and a name.
+    /// </summary>
+    /// <param name="pathName">The parent tests full name</param>
+    /// <param name="name">The name of the test</param>
+    protected Test( string pathName, string name ) 
+    { 
+      this.fullName = pathName == null || pathName == string.Empty 
+        ? name : pathName + "." + name;
+      this.name = name;
             this.id = unchecked(nextID++);
 
             this.runState = RunState.Runnable;
-		}
+    }
 
         /// <summary>
         ///  TODO: Documentation needed for constructor
@@ -125,9 +125,9 @@ namespace NUnit.Framework.Internal
             this.fixtureType = fixtureType;
         }
 
-		#endregion
+    #endregion
 
-		#region ITest Members
+    #region ITest Members
 
         /// <summary>
         /// Gets or sets the id of the test
@@ -168,8 +168,8 @@ namespace NUnit.Framework.Internal
         }
 
         /// <summary>
-		/// Whether or not the test should be run
-		/// </summary>
+    /// Whether or not the test should be run
+    /// </summary>
         public RunState RunState
         {
             get { return runState; }
@@ -196,27 +196,27 @@ namespace NUnit.Framework.Internal
         }
 
         /// <summary>
-		/// Gets a count of test cases represented by
-		/// or contained under this test.
-		/// </summary>
-		public virtual int TestCaseCount 
-		{ 
-			get { return 1; } 
-		}
+    /// Gets a count of test cases represented by
+    /// or contained under this test.
+    /// </summary>
+    public virtual int TestCaseCount 
+    { 
+      get { return 1; } 
+    }
 
-		/// <summary>
-		/// Gets the properties for this test
-		/// </summary>
-		public IPropertyBag Properties
-		{
-			get 
-			{
-				if ( properties == null )
-					properties = new PropertyBag();
+    /// <summary>
+    /// Gets the properties for this test
+    /// </summary>
+    public IPropertyBag Properties
+    {
+      get 
+      {
+        if ( properties == null )
+          properties = new PropertyBag();
 
-				return properties; 
-			}
-		}
+        return properties; 
+      }
+    }
 
         /// <summary>
         /// Gets a bool indicating whether the current test

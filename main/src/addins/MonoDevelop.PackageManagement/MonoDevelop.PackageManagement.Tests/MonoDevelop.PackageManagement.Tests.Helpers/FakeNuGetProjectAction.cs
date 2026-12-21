@@ -31,38 +31,38 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeNuGetProjectAction : NuGetProjectAction
-	{
-		public FakeNuGetProjectAction (
-			string packageId,
-			string packageVersion,
-			NuGetProjectActionType actionType)
-			: base (
-				CreatePackageIdentity (packageId, packageVersion),
-				actionType,
-				null)
-		{
-		}
+  class FakeNuGetProjectAction : NuGetProjectAction
+  {
+    public FakeNuGetProjectAction (
+      string packageId,
+      string packageVersion,
+      NuGetProjectActionType actionType)
+      : base (
+        CreatePackageIdentity (packageId, packageVersion),
+        actionType,
+        null)
+    {
+    }
 
-		public FakeNuGetProjectAction (
-			NuGetProject project,
-			string packageId,
-			string packageVersion,
-			NuGetProjectActionType actionType)
-			: base (
-				CreatePackageIdentity (packageId, packageVersion),
-				actionType,
-				project)
-		{
-		}
+    public FakeNuGetProjectAction (
+      NuGetProject project,
+      string packageId,
+      string packageVersion,
+      NuGetProjectActionType actionType)
+      : base (
+        CreatePackageIdentity (packageId, packageVersion),
+        actionType,
+        project)
+    {
+    }
 
-		static PackageIdentity CreatePackageIdentity (string packageId, string packageVersion)
-		{
-			NuGetVersion nuGetVersion = null;
-			if (packageVersion != null) {
-				nuGetVersion = new NuGetVersion (packageVersion);
-			}
-			return new PackageIdentity (packageId, nuGetVersion);
-		}
-	}
+    static PackageIdentity CreatePackageIdentity (string packageId, string packageVersion)
+    {
+      NuGetVersion nuGetVersion = null;
+      if (packageVersion != null) {
+        nuGetVersion = new NuGetVersion (packageVersion);
+      }
+      return new PackageIdentity (packageId, nuGetVersion);
+    }
+  }
 }

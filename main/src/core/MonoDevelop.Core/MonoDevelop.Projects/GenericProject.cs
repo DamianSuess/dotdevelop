@@ -33,53 +33,53 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	[ProjectModelDataItem]
-	public class GenericProject: Project
-	{
-		public GenericProject ()
-		{
-		}
-		
-		public GenericProject (ProjectCreateInformation info, XmlElement projectOptions)
-		{
-			Configurations.Add (CreateConfiguration ("Default"));
-		}
+  [ProjectModelDataItem]
+  public class GenericProject: Project
+  {
+    public GenericProject ()
+    {
+    }
+    
+    public GenericProject (ProjectCreateInformation info, XmlElement projectOptions)
+    {
+      Configurations.Add (CreateConfiguration ("Default"));
+    }
 
-		protected override void OnInitializeFromTemplate (ProjectCreateInformation projectCreateInfo, XmlElement template)
-		{
-			base.OnInitializeFromTemplate (projectCreateInfo, template);
-			Configurations.Add (CreateConfiguration ("Default"));
-		}
+    protected override void OnInitializeFromTemplate (ProjectCreateInformation projectCreateInfo, XmlElement template)
+    {
+      base.OnInitializeFromTemplate (projectCreateInfo, template);
+      Configurations.Add (CreateConfiguration ("Default"));
+    }
 
-		protected override SolutionItemConfiguration OnCreateConfiguration (string name, ConfigurationKind kind)
-		{
-			GenericProjectConfiguration conf = new GenericProjectConfiguration (name);
-			return conf;
-		}
+    protected override SolutionItemConfiguration OnCreateConfiguration (string name, ConfigurationKind kind)
+    {
+      GenericProjectConfiguration conf = new GenericProjectConfiguration (name);
+      return conf;
+    }
 
-		protected override void OnGetTypeTags (HashSet<string> types)
-		{
-			base.OnGetTypeTags (types);
-			types.Add ("GenericProject");
-		}
+    protected override void OnGetTypeTags (HashSet<string> types)
+    {
+      base.OnGetTypeTags (types);
+      types.Add ("GenericProject");
+    }
 
-		protected override void OnWriteConfiguration (ProgressMonitor monitor, ProjectConfiguration config, IPropertySet pset)
-		{
-			base.OnWriteConfiguration (monitor, config, pset);
-			pset.SetValue ("OutputPath", config.OutputDirectory);
-		}
+    protected override void OnWriteConfiguration (ProgressMonitor monitor, ProjectConfiguration config, IPropertySet pset)
+    {
+      base.OnWriteConfiguration (monitor, config, pset);
+      pset.SetValue ("OutputPath", config.OutputDirectory);
+    }
 
-		protected override ProjectFeatures OnGetSupportedFeatures ()
-		{
-			return ProjectFeatures.Build | ProjectFeatures.Configurations | ProjectFeatures.Execute;
-		}
-	}
-	
-	[ProjectModelDataItem]
-	public class GenericProjectConfiguration: ProjectConfiguration
-	{
-		public GenericProjectConfiguration (string id): base (id)
-		{
-		}
-	}
+    protected override ProjectFeatures OnGetSupportedFeatures ()
+    {
+      return ProjectFeatures.Build | ProjectFeatures.Configurations | ProjectFeatures.Execute;
+    }
+  }
+  
+  [ProjectModelDataItem]
+  public class GenericProjectConfiguration: ProjectConfiguration
+  {
+    public GenericProjectConfiguration (string id): base (id)
+    {
+    }
+  }
 }

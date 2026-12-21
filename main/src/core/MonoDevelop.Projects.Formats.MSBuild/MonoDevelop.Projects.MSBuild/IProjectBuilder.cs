@@ -32,13 +32,13 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public interface IProjectBuilder : IDisposable
-	{
-		Task Refresh ();
-		Task RefreshWithContent (string projectContent);
-		Task<MSBuildResult> Run (
-			ProjectConfigurationInfo[] configurations, ILogWriter logWriter, MSBuildVerbosity verbosity,
-			string[] runTargets, string[] evaluateItems, string[] evaluateProperties, Dictionary<string,string> globalProperties, int taskId
-		);
-	}
+  public interface IProjectBuilder : IDisposable
+  {
+    Task Refresh ();
+    Task RefreshWithContent (string projectContent);
+    Task<MSBuildResult> Run (
+      ProjectConfigurationInfo[] configurations, ILogWriter logWriter, MSBuildVerbosity verbosity,
+      string[] runTargets, string[] evaluateItems, string[] evaluateProperties, Dictionary<string,string> globalProperties, int taskId
+    );
+  }
 }

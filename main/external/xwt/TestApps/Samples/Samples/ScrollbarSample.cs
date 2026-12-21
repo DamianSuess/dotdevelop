@@ -28,51 +28,51 @@ using Xwt;
 
 namespace Samples
 {
-	public class ScrollbarSample: Xwt.Table
-	{
-		Canvas canvas;
-		Label label;
-		Scrollbar vscroll;
-		Scrollbar hscroll;
+  public class ScrollbarSample: Xwt.Table
+  {
+    Canvas canvas;
+    Label label;
+    Scrollbar vscroll;
+    Scrollbar hscroll;
 
-		public ScrollbarSample ()
-		{
-			WidthRequest = 300;
-			HeightRequest = 300;
+    public ScrollbarSample ()
+    {
+      WidthRequest = 300;
+      HeightRequest = 300;
 
-			canvas = new Canvas ();
-			label = new Label ("Use the scrollbars\nto move this label");
-			canvas.AddChild (label);
+      canvas = new Canvas ();
+      label = new Label ("Use the scrollbars\nto move this label");
+      canvas.AddChild (label);
 
-			Add (canvas, 0, 0, hexpand:true, vexpand:true);
+      Add (canvas, 0, 0, hexpand:true, vexpand:true);
 
-			vscroll = new VScrollbar () {
-				LowerValue = 0,
-				UpperValue = 300,
-				PageIncrement = 10,
-				PageSize = 50,
-				StepIncrement = 1
-			};
-			Add (vscroll, 1, 0, vexpand:true);
-			
-			hscroll = new HScrollbar () {
-				LowerValue = 0,
-				UpperValue = 300,
-				PageIncrement = 10,
-				PageSize = 50,
-				StepIncrement = 1
-			};
-			Add (hscroll, 0, 1, hexpand:true);
+      vscroll = new VScrollbar () {
+        LowerValue = 0,
+        UpperValue = 300,
+        PageIncrement = 10,
+        PageSize = 50,
+        StepIncrement = 1
+      };
+      Add (vscroll, 1, 0, vexpand:true);
+      
+      hscroll = new HScrollbar () {
+        LowerValue = 0,
+        UpperValue = 300,
+        PageIncrement = 10,
+        PageSize = 50,
+        StepIncrement = 1
+      };
+      Add (hscroll, 0, 1, hexpand:true);
 
-			vscroll.ValueChanged += HandleValueChanged;
-			hscroll.ValueChanged += HandleValueChanged;
-		}
+      vscroll.ValueChanged += HandleValueChanged;
+      hscroll.ValueChanged += HandleValueChanged;
+    }
 
-		void HandleValueChanged (object sender, EventArgs e)
-		{
-			var s = label.Surface.GetPreferredSize ();
-			canvas.SetChildBounds (label, new Rectangle (hscroll.Value, vscroll.Value, s.Width, s.Height));
-		}
-	}
+    void HandleValueChanged (object sender, EventArgs e)
+    {
+      var s = label.Surface.GetPreferredSize ();
+      canvas.SetChildBounds (label, new Rectangle (hscroll.Value, vscroll.Value, s.Width, s.Height));
+    }
+  }
 }
 

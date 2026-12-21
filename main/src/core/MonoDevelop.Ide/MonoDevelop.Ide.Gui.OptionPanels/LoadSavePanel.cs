@@ -43,98 +43,98 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	/// <summary>
-	/// Summary description for Form1.
-	/// </summary>
-	
-	internal class LoadSavePanel : OptionsPanel
-	{
-		//FIXME: Add mneumonics for Window, Macintosh and Unix Radio Buttons. 
-		//       Remove mneumonic from terminator label.
+  /// <summary>
+  /// Summary description for Form1.
+  /// </summary>
+  
+  internal class LoadSavePanel : OptionsPanel
+  {
+    //FIXME: Add mneumonics for Window, Macintosh and Unix Radio Buttons. 
+    //       Remove mneumonic from terminator label.
 
-		LoadSavePanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new LoadSavePanelWidget ();
-		}
-		
-		public override bool ValidateChanges ()
-		{
-			return widget.ValidateChanges ();
-		}
+    LoadSavePanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new LoadSavePanelWidget ();
+    }
+    
+    public override bool ValidateChanges ()
+    {
+      return widget.ValidateChanges ();
+    }
 
-		
-		public override void ApplyChanges ()
-		{
-			widget.Store();
-		}
-	}
+    
+    public override void ApplyChanges ()
+    {
+      widget.Store();
+    }
+  }
 
-	partial class LoadSavePanelWidget : Gtk.Bin
-	{
-		public LoadSavePanelWidget ()
-		{
-			Build ();
-			
-			folderEntry.Path = IdeApp.Preferences.ProjectsDefaultPath;
-			
-			loadUserDataCheckButton.Active = IdeApp.Preferences.LoadDocumentUserProperties;
-			createBackupCopyCheckButton.Active = IdeApp.Preferences.CreateFileBackupCopies;
-			openStartWindowRadioButton.Active = IdeApp.Preferences.StartupBehaviour.Value == OnStartupBehaviour.ShowStartWindow;
-			loadPrevProjectRadioButton.Active = IdeApp.Preferences.StartupBehaviour.Value == OnStartupBehaviour.LoadPreviousSolution;
-			emptyEnvironmentRadioButton.Active = IdeApp.Preferences.StartupBehaviour.Value == OnStartupBehaviour.EmptyEnvironment;
+  partial class LoadSavePanelWidget : Gtk.Bin
+  {
+    public LoadSavePanelWidget ()
+    {
+      Build ();
+      
+      folderEntry.Path = IdeApp.Preferences.ProjectsDefaultPath;
+      
+      loadUserDataCheckButton.Active = IdeApp.Preferences.LoadDocumentUserProperties;
+      createBackupCopyCheckButton.Active = IdeApp.Preferences.CreateFileBackupCopies;
+      openStartWindowRadioButton.Active = IdeApp.Preferences.StartupBehaviour.Value == OnStartupBehaviour.ShowStartWindow;
+      loadPrevProjectRadioButton.Active = IdeApp.Preferences.StartupBehaviour.Value == OnStartupBehaviour.LoadPreviousSolution;
+      emptyEnvironmentRadioButton.Active = IdeApp.Preferences.StartupBehaviour.Value == OnStartupBehaviour.EmptyEnvironment;
 
-			SetupAccessibility ();
-		}
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			folderEntry.EntryAccessible.SetCommonAttributes ("LoadSavePanel.folderEntry", "",
-			                                                 GettextCatalog.GetString ("Enter the default path for the solution"));
-			folderEntry.EntryAccessible.SetTitleUIElement (locationLabel.Accessible);
-			locationLabel.Accessible.SetTitleFor (folderEntry.EntryAccessible);
+    void SetupAccessibility ()
+    {
+      folderEntry.EntryAccessible.SetCommonAttributes ("LoadSavePanel.folderEntry", "",
+                                                       GettextCatalog.GetString ("Enter the default path for the solution"));
+      folderEntry.EntryAccessible.SetTitleUIElement (locationLabel.Accessible);
+      locationLabel.Accessible.SetTitleFor (folderEntry.EntryAccessible);
 
-			loadUserDataCheckButton.SetCommonAccessibilityAttributes ("LoadSavePanel.loadUserData", "",
-			                                                          GettextCatalog.GetString ("Check to load the user specific settings with the solution"));
-			openStartWindowRadioButton.SetCommonAccessibilityAttributes ("LoadSavePanel.openStartWindow", "",
-				GettextCatalog.GetString ("Check to load the Start Window when starting the application"));
-			loadPrevProjectRadioButton.SetCommonAccessibilityAttributes ("LoadSavePanel.loadPrevious", "",
-			                                                             GettextCatalog.GetString ("Check to load the previous solution when starting the application"));
-			emptyEnvironmentRadioButton.SetCommonAccessibilityAttributes ("LoadSavePanel.emptyEnvironment", "",
-				GettextCatalog.GetString ("Check to load an empty environment when starting the application"));
-			createBackupCopyCheckButton.SetCommonAccessibilityAttributes ("LoadSavePanel.createBackup", "",
-			                                                              GettextCatalog.GetString ("Check to always create a backup copy"));
-		}
+      loadUserDataCheckButton.SetCommonAccessibilityAttributes ("LoadSavePanel.loadUserData", "",
+                                                                GettextCatalog.GetString ("Check to load the user specific settings with the solution"));
+      openStartWindowRadioButton.SetCommonAccessibilityAttributes ("LoadSavePanel.openStartWindow", "",
+        GettextCatalog.GetString ("Check to load the Start Window when starting the application"));
+      loadPrevProjectRadioButton.SetCommonAccessibilityAttributes ("LoadSavePanel.loadPrevious", "",
+                                                                   GettextCatalog.GetString ("Check to load the previous solution when starting the application"));
+      emptyEnvironmentRadioButton.SetCommonAccessibilityAttributes ("LoadSavePanel.emptyEnvironment", "",
+        GettextCatalog.GetString ("Check to load an empty environment when starting the application"));
+      createBackupCopyCheckButton.SetCommonAccessibilityAttributes ("LoadSavePanel.createBackup", "",
+                                                                    GettextCatalog.GetString ("Check to always create a backup copy"));
+    }
 
-		public bool ValidateChanges ()
-		{
-			// check for correct settings
-			string projectPath = folderEntry.Path;
-			if (projectPath.Length > 0) {
-				if (!FileService.IsValidPath(projectPath)) {
-					MessageService.ShowError (GettextCatalog.GetString ("Invalid project path specified"));
-					return false;
-				}
-			}
-			return true;
-		}
-		
-		public void Store () 
-		{
-			if (openStartWindowRadioButton.Active) {
-				IdeApp.Preferences.StartupBehaviour.Value = OnStartupBehaviour.ShowStartWindow;
-			} else if (loadPrevProjectRadioButton.Active) {
-				IdeApp.Preferences.StartupBehaviour.Value = OnStartupBehaviour.LoadPreviousSolution;
-			} else if (emptyEnvironmentRadioButton.Active) {
-				IdeApp.Preferences.StartupBehaviour.Value = OnStartupBehaviour.EmptyEnvironment;
-			}
+    public bool ValidateChanges ()
+    {
+      // check for correct settings
+      string projectPath = folderEntry.Path;
+      if (projectPath.Length > 0) {
+        if (!FileService.IsValidPath(projectPath)) {
+          MessageService.ShowError (GettextCatalog.GetString ("Invalid project path specified"));
+          return false;
+        }
+      }
+      return true;
+    }
+    
+    public void Store () 
+    {
+      if (openStartWindowRadioButton.Active) {
+        IdeApp.Preferences.StartupBehaviour.Value = OnStartupBehaviour.ShowStartWindow;
+      } else if (loadPrevProjectRadioButton.Active) {
+        IdeApp.Preferences.StartupBehaviour.Value = OnStartupBehaviour.LoadPreviousSolution;
+      } else if (emptyEnvironmentRadioButton.Active) {
+        IdeApp.Preferences.StartupBehaviour.Value = OnStartupBehaviour.EmptyEnvironment;
+      }
 
-			IdeApp.Preferences.LoadDocumentUserProperties.Value = loadUserDataCheckButton.Active;
-			IdeApp.Preferences.CreateFileBackupCopies.Value = createBackupCopyCheckButton.Active;
-			IdeApp.Preferences.ProjectsDefaultPath.Value = folderEntry.Path;
-		}
-	}
+      IdeApp.Preferences.LoadDocumentUserProperties.Value = loadUserDataCheckButton.Active;
+      IdeApp.Preferences.CreateFileBackupCopies.Value = createBackupCopyCheckButton.Active;
+      IdeApp.Preferences.ProjectsDefaultPath.Value = folderEntry.Path;
+    }
+  }
 }
 
 #pragma warning restore 612

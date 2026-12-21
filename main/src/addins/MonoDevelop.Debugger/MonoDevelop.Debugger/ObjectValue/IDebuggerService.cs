@@ -26,13 +26,13 @@
 
 namespace MonoDevelop.Debugger
 {
-	public interface IDebuggerService
-	{
-		bool IsConnected { get; }
-		bool IsPaused { get; }
-		void NotifyVariableChanged ();
-		bool HasValueVisualizers (ObjectValueNode node);
-		bool HasInlineVisualizer (ObjectValueNode node);
-		bool ShowValueVisualizer (ObjectValueNode node);
-	}
+  public interface IDebuggerService
+  {
+    bool IsConnected { get; }
+    bool IsPaused { get; }
+    void NotifyVariableChanged ();
+    bool HasValueVisualizers (ObjectValueNode node);
+    bool HasInlineVisualizer (ObjectValueNode node);
+    bool ShowValueVisualizer (ObjectValueNode node);
+  }
 }

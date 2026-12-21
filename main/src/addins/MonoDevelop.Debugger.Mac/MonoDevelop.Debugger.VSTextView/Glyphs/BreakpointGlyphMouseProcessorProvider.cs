@@ -6,28 +6,28 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.Debugger
 {
-	[Export (typeof (IGlyphMouseProcessorProvider))]
-	[Name ("BreakpointGlyphMouseProcessorProvider")]
-	[Order]
-	[ContentType ("any")]
-	class BreakpointGlyphMouseProcessorProvider : IGlyphMouseProcessorProvider
-	{
-		[Import]
-		private IViewTagAggregatorFactoryService viewTagAggregatorService = null;
+  [Export (typeof (IGlyphMouseProcessorProvider))]
+  [Name ("BreakpointGlyphMouseProcessorProvider")]
+  [Order]
+  [ContentType ("any")]
+  class BreakpointGlyphMouseProcessorProvider : IGlyphMouseProcessorProvider
+  {
+    [Import]
+    private IViewTagAggregatorFactoryService viewTagAggregatorService = null;
 
-		[Import]
-		private IEditorPrimitivesFactoryService editorPrimitivesFactoryService = null;
+    [Import]
+    private IEditorPrimitivesFactoryService editorPrimitivesFactoryService = null;
 
-		public ICocoaMouseProcessor GetAssociatedMouseProcessor (
-			ICocoaTextViewHost wpfTextViewHost,
-			ICocoaTextViewMargin margin)
-		{
-			return new BreakpointGlyphMouseProcessor (
-				wpfTextViewHost,
-				margin,
-				viewTagAggregatorService.CreateTagAggregator<IGlyphTag> (wpfTextViewHost.TextView),
-				editorPrimitivesFactoryService.GetViewPrimitives (wpfTextViewHost.TextView));
-		}
-	}
+    public ICocoaMouseProcessor GetAssociatedMouseProcessor (
+      ICocoaTextViewHost wpfTextViewHost,
+      ICocoaTextViewMargin margin)
+    {
+      return new BreakpointGlyphMouseProcessor (
+        wpfTextViewHost,
+        margin,
+        viewTagAggregatorService.CreateTagAggregator<IGlyphTag> (wpfTextViewHost.TextView),
+        editorPrimitivesFactoryService.GetViewPrimitives (wpfTextViewHost.TextView));
+    }
+  }
 }
 #endif

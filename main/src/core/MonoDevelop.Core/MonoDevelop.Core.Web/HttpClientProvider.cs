@@ -31,51 +31,51 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.Web
 {
-	public static class HttpClientProvider
-	{
-		const string ProvidersPath = "/MonoDevelop/Core/HttpMessageHandlerProviders";
+  public static class HttpClientProvider
+  {
+    const string ProvidersPath = "/MonoDevelop/Core/HttpMessageHandlerProviders";
 
-		static HttpMessageHandlerProvider httpMessageHandlerProvider;
-		static CredentialService credentialService;
-		static readonly HttpClientSettings defaultHttpClientSettings = new HttpClientSettings ();
+    static HttpMessageHandlerProvider httpMessageHandlerProvider;
+    static CredentialService credentialService;
+    static readonly HttpClientSettings defaultHttpClientSettings = new HttpClientSettings ();
 
-		internal static void Initialize ()
-		{
-			httpMessageHandlerProvider = AddinManager.GetExtensionObjects<HttpMessageHandlerProvider> (ProvidersPath).FirstOrDefault ();
+    internal static void Initialize ()
+    {
+      httpMessageHandlerProvider = AddinManager.GetExtensionObjects<HttpMessageHandlerProvider> (ProvidersPath).FirstOrDefault ();
 
-			if (httpMessageHandlerProvider == null) {
-				httpMessageHandlerProvider = new DefaultHttpMessageHandlerProvider ();
-			}
+      if (httpMessageHandlerProvider == null) {
+        httpMessageHandlerProvider = new DefaultHttpMessageHandlerProvider ();
+      }
 
-			credentialService = new CredentialService ();
-		}
+      credentialService = new CredentialService ();
+    }
 
-		public static HttpClient CreateHttpClient (string uri)
-		{
-			return CreateHttpClient (new Uri (uri));
-		}
+    public static HttpClient CreateHttpClient (string uri)
+    {
+      return CreateHttpClient (new Uri (uri));
+    }
 
-		public static HttpClient CreateHttpClient (Uri uri)
-		{
-			return CreateHttpClient (uri, defaultHttpClientSettings);
-		}
+    public static HttpClient CreateHttpClient (Uri uri)
+    {
+      return CreateHttpClient (uri, defaultHttpClientSettings);
+    }
 
-		public static HttpClient CreateHttpClient (string uri, HttpClientSettings settings)
-		{
-			return CreateHttpClient (new Uri (uri), settings);
-		}
+    public static HttpClient CreateHttpClient (string uri, HttpClientSettings settings)
+    {
+      return CreateHttpClient (new Uri (uri), settings);
+    }
 
-		public static HttpClient CreateHttpClient (Uri uri, HttpClientSettings settings)
-		{
-			var handler = CreateHttpMessageHandler (uri, settings);
-			return new HttpClient (handler);
-		}
+    public static HttpClient CreateHttpClient (Uri uri, HttpClientSettings settings)
+    {
+      var handler = CreateHttpMessageHandler (uri, settings);
+      return new HttpClient (handler);
+    }
 
-		public static HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings)
-		{
-			return httpMessageHandlerProvider.CreateHttpMessageHandler (uri, settings ?? defaultHttpClientSettings);
-		}
+    public static HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings)
+    {
+      return httpMessageHandlerProvider.CreateHttpMessageHandler (uri, settings ?? defaultHttpClientSettings);
+    }
 
-		static internal ICredentialService CredentialService => credentialService;
-	}
+    static internal ICredentialService CredentialService => credentialService;
+  }
 }

@@ -30,25 +30,25 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class CombinedTagModel : IStringTagModel
-	{
-		public IStringTagModel BaseModel;
-		public Dictionary<string, string> OverrideTags = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
+  class CombinedTagModel : IStringTagModel
+  {
+    public IStringTagModel BaseModel;
+    public Dictionary<string, string> OverrideTags = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
 
-		public object GetValue (string name)
-		{
-			string val;
-			if (OverrideTags.TryGetValue (name, out val))
-				return val;
-			return BaseModel != null ? BaseModel.GetValue (name) : null;
-		}
+    public object GetValue (string name)
+    {
+      string val;
+      if (OverrideTags.TryGetValue (name, out val))
+        return val;
+      return BaseModel != null ? BaseModel.GetValue (name) : null;
+    }
 
-		public static CombinedTagModel GetTagModel (IStringTagModel projectTagModel, SolutionFolderItem policyParent, Project project, string language, string identifier, string fileName)
-		{
-			var model = new CombinedTagModel { BaseModel = projectTagModel };
-			FileTemplateTagsModifier.ModifyTags (policyParent, project, language, identifier, fileName, ref model.OverrideTags);
-			return model;
-		}
-	}
+    public static CombinedTagModel GetTagModel (IStringTagModel projectTagModel, SolutionFolderItem policyParent, Project project, string language, string identifier, string fileName)
+    {
+      var model = new CombinedTagModel { BaseModel = projectTagModel };
+      FileTemplateTagsModifier.ModifyTags (policyParent, project, language, identifier, fileName, ref model.OverrideTags);
+      return model;
+    }
+  }
 }
 

@@ -32,80 +32,80 @@ using System.Linq;
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
 // Does this even make sense ? We've a parameter can be demoted issue which does mostly the same.
-//	[IssueDescription("A parameter can IEnumerable/ICollection/IList<T>",
-//	                  Description = "Finds parameters that can be demoted to a generic list.",
-//	                  Category = IssueCategories.Opportunities,
-//	                  Severity = Severity.Suggestion
-//	                  )]
-	public class ParameterCanBeIEnumerableIssue : GatherVisitorCodeIssueProvider
-	{
-	    readonly bool tryResolve;
-		
-		public ParameterCanBeIEnumerableIssue() : this (true)
-		{
-		}
-		
-		public ParameterCanBeIEnumerableIssue(bool tryResolve)
-		{
-			this.tryResolve = tryResolve;
-		}
-		
-		#region ICodeIssueProvider implementation
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, tryResolve);
-		}
-		#endregion
-		
-		class GatherVisitor : GatherVisitorBase<ParameterCanBeIEnumerableIssue>
-		{
-			bool tryResolve;
-			
-			public GatherVisitor(BaseRefactoringContext context, bool tryResolve) : base (context)
-			{
-				this.tryResolve = tryResolve;
-			}
-			
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				methodDeclaration.Attributes.AcceptVisitor(this);
-				if (HasEntryPointSignature(methodDeclaration))
-					return;
-				var eligibleParameters = methodDeclaration.Parameters
-					.Where(p => p.ParameterModifier != ParameterModifier.Out && p.ParameterModifier != ParameterModifier.Ref)
-						.ToList();
-				if (eligibleParameters.Count == 0)
-					return;
-				var declarationResolveResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
-				if (declarationResolveResult == null)
-					return;
-				var member = declarationResolveResult.Member;
-				if (member.IsOverride || member.IsOverridable || member.ImplementedInterfaceMembers.Any())
-					return;
-				
-				var collector = new TypeCriteriaCollector(ctx);
-				methodDeclaration.AcceptVisitor(collector);
-				
-				foreach (var parameter in eligibleParameters) {
-					ProcessParameter(parameter, methodDeclaration.Body, collector);
-				}
-			}
-			
-			bool HasEntryPointSignature(MethodDeclaration methodDeclaration)
-			{
-				if (!methodDeclaration.Modifiers.HasFlag(Modifiers.Static))
-					return false;
-				var returnType = ctx.Resolve(methodDeclaration.ReturnType).Type;
-				if (!returnType.IsKnownType(KnownTypeCode.Int32) && !returnType.IsKnownType(KnownTypeCode.Void))
-					return false;
-				var parameterCount = methodDeclaration.Parameters.Count;
-				if (parameterCount == 0)
-					return true;
-				if (parameterCount != 1)
-					return false;
-				var parameterType = ctx.Resolve(methodDeclaration.Parameters.First()).Type as ArrayType;
-				return parameterType != null && parameterType.ElementType.IsKnownType(KnownTypeCode.String);
-			}
+//  [IssueDescription("A parameter can IEnumerable/ICollection/IList<T>",
+//                    Description = "Finds parameters that can be demoted to a generic list.",
+//                    Category = IssueCategories.Opportunities,
+//                    Severity = Severity.Suggestion
+//                    )]
+  public class ParameterCanBeIEnumerableIssue : GatherVisitorCodeIssueProvider
+  {
+      readonly bool tryResolve;
+    
+    public ParameterCanBeIEnumerableIssue() : this (true)
+    {
+    }
+    
+    public ParameterCanBeIEnumerableIssue(bool tryResolve)
+    {
+      this.tryResolve = tryResolve;
+    }
+    
+    #region ICodeIssueProvider implementation
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, tryResolve);
+    }
+    #endregion
+    
+    class GatherVisitor : GatherVisitorBase<ParameterCanBeIEnumerableIssue>
+    {
+      bool tryResolve;
+      
+      public GatherVisitor(BaseRefactoringContext context, bool tryResolve) : base (context)
+      {
+        this.tryResolve = tryResolve;
+      }
+      
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        methodDeclaration.Attributes.AcceptVisitor(this);
+        if (HasEntryPointSignature(methodDeclaration))
+          return;
+        var eligibleParameters = methodDeclaration.Parameters
+          .Where(p => p.ParameterModifier != ParameterModifier.Out && p.ParameterModifier != ParameterModifier.Ref)
+            .ToList();
+        if (eligibleParameters.Count == 0)
+          return;
+        var declarationResolveResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
+        if (declarationResolveResult == null)
+          return;
+        var member = declarationResolveResult.Member;
+        if (member.IsOverride || member.IsOverridable || member.ImplementedInterfaceMembers.Any())
+          return;
+        
+        var collector = new TypeCriteriaCollector(ctx);
+        methodDeclaration.AcceptVisitor(collector);
+        
+        foreach (var parameter in eligibleParameters) {
+          ProcessParameter(parameter, methodDeclaration.Body, collector);
+        }
+      }
+      
+      bool HasEntryPointSignature(MethodDeclaration methodDeclaration)
+      {
+        if (!methodDeclaration.Modifiers.HasFlag(Modifiers.Static))
+          return false;
+        var returnType = ctx.Resolve(methodDeclaration.ReturnType).Type;
+        if (!returnType.IsKnownType(KnownTypeCode.Int32) && !returnType.IsKnownType(KnownTypeCode.Void))
+          return false;
+        var parameterCount = methodDeclaration.Parameters.Count;
+        if (parameterCount == 0)
+          return true;
+        if (parameterCount != 1)
+          return false;
+        var parameterType = ctx.Resolve(methodDeclaration.Parameters.First()).Type as ArrayType;
+        return parameterType != null && parameterType.ElementType.IsKnownType(KnownTypeCode.String);
+      }
 
             void ProcessParameter(ParameterDeclaration parameter, AstNode rootResolutionNode, TypeCriteriaCollector collector)
             {
@@ -137,19 +137,19 @@ namespace ICSharpCode.NRefactory.CSharp.Refactoring
                 if (foundType == null)
                     return;
 
-				AddIssue(new CodeIssue(parameter.NameToken, string.Format(ctx.TranslateString("Parameter can be {0}"),
-				                                            foundType.Name),string.Format(ctx.TranslateString("Parameter can be {0}"),
-				                              foundType.Name),
-					script => script.Replace(parameter.Type, CreateShortType(ctx, foundType, parameter))));
+        AddIssue(new CodeIssue(parameter.NameToken, string.Format(ctx.TranslateString("Parameter can be {0}"),
+                                                    foundType.Name),string.Format(ctx.TranslateString("Parameter can be {0}"),
+                                      foundType.Name),
+          script => script.Replace(parameter.Type, CreateShortType(ctx, foundType, parameter))));
             }
 
-		    public static AstType CreateShortType(BaseRefactoringContext refactoringContext, IType expressionType, AstNode node)
+        public static AstType CreateShortType(BaseRefactoringContext refactoringContext, IType expressionType, AstNode node)
             {
 
                 var csResolver = refactoringContext.Resolver.GetResolverStateBefore(node);
                 var builder = new TypeSystemAstBuilder(csResolver);
                 return builder.ConvertType(expressionType);
             }
-	}
-	}
+  }
+  }
 }

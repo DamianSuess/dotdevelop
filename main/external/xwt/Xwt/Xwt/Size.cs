@@ -29,120 +29,120 @@ using System.ComponentModel;
 using System.Globalization;
 
 namespace Xwt {
-	
-	[TypeConverter (typeof(SizeValueConverter))]
-	[Serializable]
-	public struct Size : IEquatable<Size>
-	{		
-		double width, height;
+  
+  [TypeConverter (typeof(SizeValueConverter))]
+  [Serializable]
+  public struct Size : IEquatable<Size>
+  {    
+    double width, height;
 
-		public static readonly Size Zero = new Size (0d, 0d);
+    public static readonly Size Zero = new Size (0d, 0d);
 
-		public Size (double width, double height)
-		{
-			this.width = width;
-			this.height = height;
-		}
+    public Size (double width, double height)
+    {
+      this.width = width;
+      this.height = height;
+    }
 
-		public bool IsZero {
-			get {
-				return ((width == 0) && (height == 0));
-			}
-		}
-		
-		[DefaultValue (0d)]
-		public double Width {
-			get {
-				return width;
-			}
-			set {
-				width = value;
-			}
-		}
+    public bool IsZero {
+      get {
+        return ((width == 0) && (height == 0));
+      }
+    }
+    
+    [DefaultValue (0d)]
+    public double Width {
+      get {
+        return width;
+      }
+      set {
+        width = value;
+      }
+    }
 
-		[DefaultValue (0d)]
-		public double Height {
-			get {
-				return height;
-			}
-			set {
-				height = value;
-			}
-		}
+    [DefaultValue (0d)]
+    public double Height {
+      get {
+        return height;
+      }
+      set {
+        height = value;
+      }
+    }
 
-		public static Size operator + (Size s1, Size s2)
-		{
-			return new Size (s1.width + s2.width, s1.height + s2.height);
-		}
-		
-		public static Size operator - (Size s1, Size s2)
-		{
-			return new Size (s1.width - s2.width, s1.height - s2.height);
-		}
-		
-		public static bool operator == (Size s1, Size s2)
-		{
-			return (s1.width == s2.width) && (s1.height == s2.height);
-		}
-		
-		public static bool operator != (Size s1, Size s2)
-		{
-			return (s1.width != s2.width) || (s1.height != s2.height);
-		}
+    public static Size operator + (Size s1, Size s2)
+    {
+      return new Size (s1.width + s2.width, s1.height + s2.height);
+    }
+    
+    public static Size operator - (Size s1, Size s2)
+    {
+      return new Size (s1.width - s2.width, s1.height - s2.height);
+    }
+    
+    public static bool operator == (Size s1, Size s2)
+    {
+      return (s1.width == s2.width) && (s1.height == s2.height);
+    }
+    
+    public static bool operator != (Size s1, Size s2)
+    {
+      return (s1.width != s2.width) || (s1.height != s2.height);
+    }
 
-		public static Size operator * (Size size, double factor)
-		{
-			return new Size (size.width * factor, size.height * factor);
-		}
+    public static Size operator * (Size size, double factor)
+    {
+      return new Size (size.width * factor, size.height * factor);
+    }
 
-		public static Size operator / (Size size, double factor)
-		{
-			return new Size (size.width / factor, size.height / factor);
-		}
-		
-		public static explicit operator Point (Size size) 
-		{
-			return new Point (size.Width, size.Height);
-		}
-		
-		public static explicit operator Distance (Size size) 
-		{
-			return new Distance (size.Width, size.Height);
-		}
-		
-		public override bool Equals (object ob)
-		{
-			return (ob is Size) && this == (Size)ob;
-		}
+    public static Size operator / (Size size, double factor)
+    {
+      return new Size (size.width / factor, size.height / factor);
+    }
+    
+    public static explicit operator Point (Size size) 
+    {
+      return new Point (size.Width, size.Height);
+    }
+    
+    public static explicit operator Distance (Size size) 
+    {
+      return new Distance (size.Width, size.Height);
+    }
+    
+    public override bool Equals (object ob)
+    {
+      return (ob is Size) && this == (Size)ob;
+    }
 
-		public bool Equals(Size other)
-		{
-			return this == other;
-		}
+    public bool Equals(Size other)
+    {
+      return this == other;
+    }
 
-		public override int GetHashCode ()
-		{
-			unchecked {
-				return (width.GetHashCode () * 397) ^ height.GetHashCode ();
-			}
-		}
+    public override int GetHashCode ()
+    {
+      unchecked {
+        return (width.GetHashCode () * 397) ^ height.GetHashCode ();
+      }
+    }
 
-		public override string ToString ()
-		{
-			return String.Format ("{{Width={0} Height={1}}}", width.ToString (CultureInfo.InvariantCulture), height.ToString (CultureInfo.InvariantCulture));
-		}
-	}
-	
-	class SizeValueConverter: TypeConverter
-	{
-		public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
-		{
-			return destinationType == typeof(string);
-		}
-		
-		public override bool CanConvertFrom (ITypeDescriptorContext context, Type sourceType)
-		{
-			return sourceType == typeof(string);
-		}
-	}
+    public override string ToString ()
+    {
+      return String.Format ("{{Width={0} Height={1}}}", width.ToString (CultureInfo.InvariantCulture), height.ToString (CultureInfo.InvariantCulture));
+    }
+  }
+  
+  class SizeValueConverter: TypeConverter
+  {
+    public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
+    {
+      return destinationType == typeof(string);
+    }
+    
+    public override bool CanConvertFrom (ITypeDescriptorContext context, Type sourceType)
+    {
+      return sourceType == typeof(string);
+    }
+  }
 }

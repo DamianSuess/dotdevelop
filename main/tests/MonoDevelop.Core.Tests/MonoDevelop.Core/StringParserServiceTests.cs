@@ -30,92 +30,92 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class StringParserServiceTests
-	{
-		class UnencodedValueStringTagProvider : StringTagProvider<StringParserServiceTests>
-		{
-			public override IEnumerable<StringTagDescription> GetTags ()
-			{
-				yield return new StringTagDescription ("UnencodedValue", "Unencoded value that should end up being encoded");
-			}
+  [TestFixture]
+  public class StringParserServiceTests
+  {
+    class UnencodedValueStringTagProvider : StringTagProvider<StringParserServiceTests>
+    {
+      public override IEnumerable<StringTagDescription> GetTags ()
+      {
+        yield return new StringTagDescription ("UnencodedValue", "Unencoded value that should end up being encoded");
+      }
 
-			public override object GetTagValue (StringParserServiceTests instance, string tag)
-			{
-				switch (tag) {
-				case "UNENCODEDVALUE":
-					return "Mono & .NET";
-				}
-				throw new InvalidOperationException ();
-			}
-		}
+      public override object GetTagValue (StringParserServiceTests instance, string tag)
+      {
+        switch (tag) {
+        case "UNENCODEDVALUE":
+          return "Mono & .NET";
+        }
+        throw new InvalidOperationException ();
+      }
+    }
 
-		class DateTimeStringTagProvider : StringTagProvider<StringParserServiceTests>
-		{
-			public static DateTime Value { get; } = new DateTime (2017, 05, 31); // The day the test was written.
+    class DateTimeStringTagProvider : StringTagProvider<StringParserServiceTests>
+    {
+      public static DateTime Value { get; } = new DateTime (2017, 05, 31); // The day the test was written.
 
-			public override IEnumerable<StringTagDescription> GetTags ()
-			{
-				yield return new StringTagDescription ("FixedTime", "A fixed date time value to test");
-			}
+      public override IEnumerable<StringTagDescription> GetTags ()
+      {
+        yield return new StringTagDescription ("FixedTime", "A fixed date time value to test");
+      }
 
-			public override object GetTagValue (StringParserServiceTests instance, string tag)
-			{
-				switch (tag) {
-				case "FIXEDTIME":
-					return Value;
-				}
-				throw new InvalidOperationException ();
-			}
-		}
+      public override object GetTagValue (StringParserServiceTests instance, string tag)
+      {
+        switch (tag) {
+        case "FIXEDTIME":
+          return Value;
+        }
+        throw new InvalidOperationException ();
+      }
+    }
 
-		[Test]
-		public void TestFormatDoesntExist ()
-		{
-			Assert.AreEqual ("${NON-EXISTENT TAG}", StringParserService.Parse ("${NON-EXISTENT TAG}"));
-		}
+    [Test]
+    public void TestFormatDoesntExist ()
+    {
+      Assert.AreEqual ("${NON-EXISTENT TAG}", StringParserService.Parse ("${NON-EXISTENT TAG}"));
+    }
 
-		[Test]
-		public void TestFormatFunctions ()
-		{
-			var model = new StringTagModel ();
-			model.Add (this);
+    [Test]
+    public void TestFormatFunctions ()
+    {
+      var model = new StringTagModel ();
+      model.Add (this);
 
-			using (new TemporaryRegistration (new UnencodedValueStringTagProvider ())) {
-				// Custom tag models
-				Assert.AreEqual ("Mono &amp; .NET", StringParserService.Parse ("${UNENCODEDVALUE:HtmlEncode}", model));
-				Assert.AreEqual ("mono & .net", StringParserService.Parse ("${UNENCODEDVALUE:lower}", model));
-				Assert.AreEqual ("MONO & .NET", StringParserService.Parse ("${UNENCODEDVALUE:UPPER}", model));
+      using (new TemporaryRegistration (new UnencodedValueStringTagProvider ())) {
+        // Custom tag models
+        Assert.AreEqual ("Mono &amp; .NET", StringParserService.Parse ("${UNENCODEDVALUE:HtmlEncode}", model));
+        Assert.AreEqual ("mono & .net", StringParserService.Parse ("${UNENCODEDVALUE:lower}", model));
+        Assert.AreEqual ("MONO & .NET", StringParserService.Parse ("${UNENCODEDVALUE:UPPER}", model));
 
-				// Built-in string generators
-				Assert.That (StringParserService.Parse ("${YEAR:F4}", model), Is.StringEnding ("0000"));
-			}
-		}
+        // Built-in string generators
+        Assert.That (StringParserService.Parse ("${YEAR:F4}", model), Is.StringEnding ("0000"));
+      }
+    }
 
-		[Test]
-		public void TestNonStringFormatFunctions ()
-		{
-			var model = new StringTagModel ();
-			model.Add (this);
+    [Test]
+    public void TestNonStringFormatFunctions ()
+    {
+      var model = new StringTagModel ();
+      model.Add (this);
 
-			using (new TemporaryRegistration (new DateTimeStringTagProvider ())) {
-				Assert.AreEqual (StringParserService.Parse ("${FIXEDTIME:d}", model), DateTimeStringTagProvider.Value.ToString ("d"));
-			}
-		}
+      using (new TemporaryRegistration (new DateTimeStringTagProvider ())) {
+        Assert.AreEqual (StringParserService.Parse ("${FIXEDTIME:d}", model), DateTimeStringTagProvider.Value.ToString ("d"));
+      }
+    }
 
-		class TemporaryRegistration : IDisposable
-		{
-			readonly IStringTagProvider provider;
-			public TemporaryRegistration (IStringTagProvider provider)
-			{
-				this.provider = provider;
-				StringParserService.RegisterStringTagProvider (provider);
-			}
+    class TemporaryRegistration : IDisposable
+    {
+      readonly IStringTagProvider provider;
+      public TemporaryRegistration (IStringTagProvider provider)
+      {
+        this.provider = provider;
+        StringParserService.RegisterStringTagProvider (provider);
+      }
 
-			public void Dispose ()
-			{
-				StringParserService.UnregisterStringTagProvider (provider);
-			}
-		}
-	}
+      public void Dispose ()
+      {
+        StringParserService.UnregisterStringTagProvider (provider);
+      }
+    }
+  }
 }

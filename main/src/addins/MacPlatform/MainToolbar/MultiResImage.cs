@@ -33,71 +33,71 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.MacIntegration.MainToolbar
 {
-	public static class MultiResImage
-	{
-		public static NSImage CreateMultiResImage (string filename, string style)
-		{
-			var image = new NSImage ();
+  public static class MultiResImage
+  {
+    public static NSImage CreateMultiResImage (string filename, string style)
+    {
+      var image = new NSImage ();
 
-			var image1x = NSImageFromResource (MakeResName (filename, style));
-			var image2x = NSImageFromResource (MakeResName (filename, style, true));
+      var image1x = NSImageFromResource (MakeResName (filename, style));
+      var image2x = NSImageFromResource (MakeResName (filename, style, true));
 
-			if (image1x != null) {
-				image.AddRepresentations (image1x.Representations ());
-			}
+      if (image1x != null) {
+        image.AddRepresentations (image1x.Representations ());
+      }
 
-			if (image2x != null) {
-				image.AddRepresentations (image2x.Representations ());
-			}
+      if (image2x != null) {
+        image.AddRepresentations (image2x.Representations ());
+      }
 
-			image.Size = new CoreGraphics.CGSize (0, 0);
-			return image;
-		}
+      image.Size = new CoreGraphics.CGSize (0, 0);
+      return image;
+    }
 
-		static string MakeResName (string filename, string style, bool retina = false)
-		{
-			bool dark = IdeApp.Preferences.UserInterfaceTheme == Theme.Dark;
+    static string MakeResName (string filename, string style, bool retina = false)
+    {
+      bool dark = IdeApp.Preferences.UserInterfaceTheme == Theme.Dark;
 
-			if (!string.IsNullOrEmpty (style)) {
-				style = "~" + style;
-			}
+      if (!string.IsNullOrEmpty (style)) {
+        style = "~" + style;
+      }
 
-			string resname = string.Format ("{0}{1}{2}{3}.png", filename, dark ? "~dark" : "", style, retina ? "@2x" : "");
-			if (Assembly.GetCallingAssembly ().GetManifestResourceInfo (resname) != null) {
-				return resname;
-			}
+      string resname = string.Format ("{0}{1}{2}{3}.png", filename, dark ? "~dark" : "", style, retina ? "@2x" : "");
+      if (Assembly.GetCallingAssembly ().GetManifestResourceInfo (resname) != null) {
+        return resname;
+      }
 
-			resname = string.Format ("{0}{1}{2}.png", filename, dark ? "~dark" : "", retina ? "@2x" : "");
-			if (Assembly.GetCallingAssembly ().GetManifestResourceInfo (resname) != null) {
-				return resname;
-			}
+      resname = string.Format ("{0}{1}{2}.png", filename, dark ? "~dark" : "", retina ? "@2x" : "");
+      if (Assembly.GetCallingAssembly ().GetManifestResourceInfo (resname) != null) {
+        return resname;
+      }
 
-			resname = string.Format ("{0}{1}.png", filename, retina ? "@2x" : "");
-			if (Assembly.GetCallingAssembly ().GetManifestResourceInfo (resname) != null) {
-				return resname;
-			}
+      resname = string.Format ("{0}{1}.png", filename, retina ? "@2x" : "");
+      if (Assembly.GetCallingAssembly ().GetManifestResourceInfo (resname) != null) {
+        return resname;
+      }
 
-			// If all those failed, try again, but without retina
-			if (retina) {
-				LoggingService.LogWarning ("{0} {1} missing @2x", filename, style);
-				return MakeResName (filename, style);
-			}
+      // If all those failed, try again, but without retina
+      if (retina) {
+        LoggingService.LogWarning ("{0} {1} missing @2x", filename, style);
+        return MakeResName (filename, style);
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		static NSImage NSImageFromResource (string res)
-		{
-			if (string.IsNullOrEmpty (res)) {
-				return null;
-			}
+    static NSImage NSImageFromResource (string res)
+    {
+      if (string.IsNullOrEmpty (res)) {
+        return null;
+      }
 
-			var stream = Assembly.GetCallingAssembly ().GetManifestResourceStream (res);
-			using (stream)
-			using (NSData data = NSData.FromStream (stream)) {
-				return new NSImage (data);
-			}
-		}
-	}
+      var stream = Assembly.GetCallingAssembly ().GetManifestResourceStream (res);
+      using (stream)
+      using (NSData data = NSData.FromStream (stream)) {
+        return new NSImage (data);
+      }
+    }
+  }
 }
 

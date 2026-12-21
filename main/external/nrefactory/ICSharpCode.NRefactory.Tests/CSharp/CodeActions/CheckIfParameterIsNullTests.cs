@@ -30,41 +30,41 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CheckIfParameterIsNullTests : ContextActionTestBase
-	{
-		[Test()]
-		public void Test ()
-		{
-			string result = RunContextAction (
-				new CheckIfParameterIsNullAction (),
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (string $param)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		Console.WriteLine (param);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (string param)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		if (param == null)" + Environment.NewLine +
-				"			throw new ArgumentNullException (\"param\");" + Environment.NewLine +
-				"		Console.WriteLine (param);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class CheckIfParameterIsNullTests : ContextActionTestBase
+  {
+    [Test()]
+    public void Test ()
+    {
+      string result = RunContextAction (
+        new CheckIfParameterIsNullAction (),
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (string $param)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		Console.WriteLine (param);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (string param)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		if (param == null)" + Environment.NewLine +
+        "			throw new ArgumentNullException (\"param\");" + Environment.NewLine +
+        "		Console.WriteLine (param);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestLambda ()
-		{
-			Test<CheckIfParameterIsNullAction> (@"class Foo
+    [Test()]
+    public void TestLambda ()
+    {
+      Test<CheckIfParameterIsNullAction> (@"class Foo
 {
 	void Test ()
 	{
@@ -81,12 +81,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		};
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestAnonymousMethod ()
-		{
-			Test<CheckIfParameterIsNullAction> (@"class Foo
+    [Test()]
+    public void TestAnonymousMethod ()
+    {
+      Test<CheckIfParameterIsNullAction> (@"class Foo
 {
 	void Test ()
 	{
@@ -103,6 +103,6 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		};
 	}
 }");
-		}
-	}
+    }
+  }
 }

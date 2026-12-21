@@ -31,22 +31,22 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[TestFixture]
-	public class MonoDevelopMetadataReferenceManagerTests : IdeTestBase
-	{
-		[Test]
-		public async Task WorkspaceHasService ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+  [TestFixture]
+  public class MonoDevelopMetadataReferenceManagerTests : IdeTestBase
+  {
+    [Test]
+    public async Task WorkspaceHasService ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
 
-			using (Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile))
-			using (var ws = await TypeSystemServiceTestExtensions.LoadSolution (sol)) {
-				try {
-					Assert.IsNotNull (ws.MetadataReferenceManager);
-				} finally {
-					TypeSystemServiceTestExtensions.UnloadSolution (sol);
-				}
-			}
-		}
-	}
+      using (Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile))
+      using (var ws = await TypeSystemServiceTestExtensions.LoadSolution (sol)) {
+        try {
+          Assert.IsNotNull (ws.MetadataReferenceManager);
+        } finally {
+          TypeSystemServiceTestExtensions.UnloadSolution (sol);
+        }
+      }
+    }
+  }
 }

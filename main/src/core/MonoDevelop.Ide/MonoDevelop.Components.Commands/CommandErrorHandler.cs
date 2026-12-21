@@ -30,31 +30,31 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public delegate void CommandErrorHandler (object sender, CommandErrorArgs args);
-	
-	public class CommandErrorArgs
-	{
-		object commandId;
-		string errorMessage;
-		Exception ex;
-		
-		public CommandErrorArgs (object commandId, string errorMessage, Exception ex)
-		{
-			this.errorMessage = errorMessage;
-			this.commandId = commandId;
-			this.ex = ex;
-		}
-		
-		public object CommandId {
-			get { return commandId; }
-		}
-		
-		public string ErrorMessage {
-			get { return errorMessage; }
-		}
-		
-		public Exception Exception {
-			get { return ex; }
-		}
-	}
+  public delegate void CommandErrorHandler (object sender, CommandErrorArgs args);
+  
+  public class CommandErrorArgs
+  {
+    object commandId;
+    string errorMessage;
+    Exception ex;
+    
+    public CommandErrorArgs (object commandId, string errorMessage, Exception ex)
+    {
+      this.errorMessage = errorMessage;
+      this.commandId = commandId;
+      this.ex = ex;
+    }
+    
+    public object CommandId {
+      get { return commandId; }
+    }
+    
+    public string ErrorMessage {
+      get { return errorMessage; }
+    }
+    
+    public Exception Exception {
+      get { return ex; }
+    }
+  }
 }

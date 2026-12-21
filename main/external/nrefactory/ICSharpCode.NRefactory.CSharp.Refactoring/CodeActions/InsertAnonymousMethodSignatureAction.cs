@@ -32,63 +32,63 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Insert anonymous method signature", Description = "Inserts a signature to parameterless anonymous methods.")]
-	public class InsertAnonymousMethodSignatureAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			IType type;
-			var anonymousMethodExpression = GetAnonymousMethodExpression(context, out type);
-			if (anonymousMethodExpression == null) {
-				yield break;
-			}
-			yield return new CodeAction (context.TranslateString("Insert anonymous method signature"), script => {
-				var delegateMethod = type.GetDelegateInvokeMethod();
-				
-				var sb = new StringBuilder ("(");
-				for (int k = 0; k < delegateMethod.Parameters.Count; k++) {
-					if (k > 0) {
-						sb.Append(", ");
-					}
-					
-					var paramType = delegateMethod.Parameters [k].Type;
-					
-					sb.Append(context.CreateShortType(paramType));
-					sb.Append(" ");
-					sb.Append(delegateMethod.Parameters [k].Name);
-				}
-				sb.Append(")");
-				
-				script.InsertText(context.GetOffset(anonymousMethodExpression.DelegateToken.EndLocation), sb.ToString());
-			}, anonymousMethodExpression);
-		}
-		
-		static AnonymousMethodExpression GetAnonymousMethodExpression (RefactoringContext context, out IType delegateType)
-		{
-			delegateType = null;
-			
-			var anonymousMethodExpression = context.GetNode<AnonymousMethodExpression> ();
-			if (anonymousMethodExpression == null || !anonymousMethodExpression.DelegateToken.Contains (context.Location) || anonymousMethodExpression.HasParameterList)
-				return null;
-			
-			IType resolvedType = null;
-			var parent = anonymousMethodExpression.Parent;
-			
-			if (parent is AssignmentExpression) {
-				resolvedType = context.Resolve (((AssignmentExpression)parent).Left).Type;
-			} else if (parent is VariableInitializer) {
-				resolvedType = context.Resolve (((VariableDeclarationStatement)parent.Parent).Type).Type;
-			} else if (parent is InvocationExpression) {
-				// TODO: handle invocations
-			}
-			if (resolvedType == null)
-				return null;
-			delegateType = resolvedType;
-			if (delegateType.Kind != TypeKind.Delegate) 
-				return null;
-			
-			return anonymousMethodExpression;
-		}
-	}
+  [ContextAction("Insert anonymous method signature", Description = "Inserts a signature to parameterless anonymous methods.")]
+  public class InsertAnonymousMethodSignatureAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      IType type;
+      var anonymousMethodExpression = GetAnonymousMethodExpression(context, out type);
+      if (anonymousMethodExpression == null) {
+        yield break;
+      }
+      yield return new CodeAction (context.TranslateString("Insert anonymous method signature"), script => {
+        var delegateMethod = type.GetDelegateInvokeMethod();
+        
+        var sb = new StringBuilder ("(");
+        for (int k = 0; k < delegateMethod.Parameters.Count; k++) {
+          if (k > 0) {
+            sb.Append(", ");
+          }
+          
+          var paramType = delegateMethod.Parameters [k].Type;
+          
+          sb.Append(context.CreateShortType(paramType));
+          sb.Append(" ");
+          sb.Append(delegateMethod.Parameters [k].Name);
+        }
+        sb.Append(")");
+        
+        script.InsertText(context.GetOffset(anonymousMethodExpression.DelegateToken.EndLocation), sb.ToString());
+      }, anonymousMethodExpression);
+    }
+    
+    static AnonymousMethodExpression GetAnonymousMethodExpression (RefactoringContext context, out IType delegateType)
+    {
+      delegateType = null;
+      
+      var anonymousMethodExpression = context.GetNode<AnonymousMethodExpression> ();
+      if (anonymousMethodExpression == null || !anonymousMethodExpression.DelegateToken.Contains (context.Location) || anonymousMethodExpression.HasParameterList)
+        return null;
+      
+      IType resolvedType = null;
+      var parent = anonymousMethodExpression.Parent;
+      
+      if (parent is AssignmentExpression) {
+        resolvedType = context.Resolve (((AssignmentExpression)parent).Left).Type;
+      } else if (parent is VariableInitializer) {
+        resolvedType = context.Resolve (((VariableDeclarationStatement)parent.Parent).Type).Type;
+      } else if (parent is InvocationExpression) {
+        // TODO: handle invocations
+      }
+      if (resolvedType == null)
+        return null;
+      delegateType = resolvedType;
+      if (delegateType.Kind != TypeKind.Delegate) 
+        return null;
+      
+      return anonymousMethodExpression;
+    }
+  }
 }
 

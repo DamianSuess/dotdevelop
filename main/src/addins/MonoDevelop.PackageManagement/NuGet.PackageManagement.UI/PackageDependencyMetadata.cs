@@ -6,38 +6,38 @@ using NuGet.Versioning;
 
 namespace NuGet.PackageManagement.UI
 {
-	public class PackageDependencyMetadata
-	{
-		public PackageDependencyMetadata()
-		{
-		}
+  public class PackageDependencyMetadata
+  {
+    public PackageDependencyMetadata()
+    {
+    }
 
-		public PackageDependencyMetadata(Packaging.Core.PackageDependency serverData)
-		{
-			Id = serverData.Id;
-			Range = serverData.VersionRange;
-		}
+    public PackageDependencyMetadata(Packaging.Core.PackageDependency serverData)
+    {
+      Id = serverData.Id;
+      Range = serverData.VersionRange;
+    }
 
-		public string Id { get; }
+    public string Id { get; }
 
-		public VersionRange Range { get; }
+    public VersionRange Range { get; }
 
-		public PackageDependencyMetadata(string id, VersionRange range)
-		{
-			Id = id;
-			Range = range;
-		}
+    public PackageDependencyMetadata(string id, VersionRange range)
+    {
+      Id = id;
+      Range = range;
+    }
 
-		public override string ToString()
-		{
-			if (Range == null)
-			{
-				return Id;
-			}
-			return string.Format(
-				CultureInfo.InvariantCulture,
-				"{0} {1}",
-				Id, Range.PrettyPrint());
-		}
-	}
+    public override string ToString()
+    {
+      if (Range == null)
+      {
+        return Id;
+      }
+      return string.Format(
+        CultureInfo.InvariantCulture,
+        "{0} {1}",
+        Id, Range.PrettyPrint());
+    }
+  }
 }

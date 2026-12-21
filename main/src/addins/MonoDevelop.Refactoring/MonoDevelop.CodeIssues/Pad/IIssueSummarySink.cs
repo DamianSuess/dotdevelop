@@ -27,14 +27,14 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public interface IIssueSummarySink
-	{
-	
-		/// <summary>
-		/// Adds a <see cref="IssueSummary"/> to the sink.
-		/// </summary>
-		/// <param name="issueSummary">The Issue summary.</param>
-		void AddIssue (IssueSummary issueSummary);
-	}
+  public interface IIssueSummarySink
+  {
+  
+    /// <summary>
+    /// Adds a <see cref="IssueSummary"/> to the sink.
+    /// </summary>
+    /// <param name="issueSummary">The Issue summary.</param>
+    void AddIssue (IssueSummary issueSummary);
+  }
 }
 

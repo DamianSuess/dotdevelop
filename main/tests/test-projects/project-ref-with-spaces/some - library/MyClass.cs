@@ -30,11 +30,11 @@ namespace somelibrary
 {
 
 
-	public class MyClass
-	{
+  public class MyClass
+  {
 
-		public MyClass ()
-		{
-		}
-	}
+    public MyClass ()
+    {
+    }
+  }
 }

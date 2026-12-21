@@ -30,10 +30,10 @@ using System.Diagnostics;
 
 namespace Xwt.Motion
 {
-	public interface IAnimatable
-	{
-		void BatchBegin ();
-		void BatchCommit ();
-	}
-	
+  public interface IAnimatable
+  {
+    void BatchBegin ();
+    void BatchCommit ();
+  }
+  
 }

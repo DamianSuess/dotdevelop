@@ -39,47 +39,47 @@ using System.Threading.Tasks;
 namespace MonoDevelop.Projects.MSBuild
 {
 
-	public class MSBuildTask: MSBuildElement
-	{
-		public MSBuildTask ()
-		{
-		}
+  public class MSBuildTask: MSBuildElement
+  {
+    public MSBuildTask ()
+    {
+    }
 
-		public MSBuildTask (string name)
-		{
-			this.Name = name;
-		}
+    public MSBuildTask (string name)
+    {
+      this.Name = name;
+    }
 
-		internal override bool ContentRequiredForEvaluation {
-			get {
-				return false;
-			}
-		}
+    internal override bool ContentRequiredForEvaluation {
+      get {
+        return false;
+      }
+    }
 
-		static readonly string [] knownAttributes = { "Condition", "Label" };
+    static readonly string [] knownAttributes = { "Condition", "Label" };
 
-		internal override string [] GetKnownAttributes ()
-		{
-			return knownAttributes;
-		}
+    internal override string [] GetKnownAttributes ()
+    {
+      return knownAttributes;
+    }
 
-		internal override void Read (MSBuildXmlReader reader)
-		{
-			Name = reader.LocalName;
-			base.Read (reader);
-		}
+    internal override void Read (MSBuildXmlReader reader)
+    {
+      Name = reader.LocalName;
+      base.Read (reader);
+    }
 
-		internal override void Write (XmlWriter writer, WriteContext context)
-		{
-			base.Write (writer, context);
-		}
+    internal override void Write (XmlWriter writer, WriteContext context)
+    {
+      base.Write (writer, context);
+    }
 
-		internal override string GetElementName ()
-		{
-			return Name;
-		}
-		
-		public string Name { get; private set; }
-	}
-	
+    internal override string GetElementName ()
+    {
+      return Name;
+    }
+    
+    public string Name { get; private set; }
+  }
+  
 }

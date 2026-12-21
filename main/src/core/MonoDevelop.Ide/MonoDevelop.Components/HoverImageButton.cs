@@ -39,9 +39,9 @@ namespace MonoDevelop.Components
 
         private IconSize icon_size = IconSize.Menu;
         private string [] icon_names = { "image-missing", Stock.MissingImage };
-		private Xwt.Drawing.Image normal_pixbuf;
-		private Xwt.Drawing.Image active_pixbuf;
-		private ImageView image;
+    private Xwt.Drawing.Image normal_pixbuf;
+    private Xwt.Drawing.Image active_pixbuf;
+    private ImageView image;
         private bool is_hovering;
         private bool is_pressed;
 
@@ -56,20 +56,20 @@ namespace MonoDevelop.Components
 
         public HoverImageButton()
         {
-			var actionHandler = new ActionDelegate (this);
-			actionHandler.PerformPress += OnPerformPress;
+      var actionHandler = new ActionDelegate (this);
+      actionHandler.PerformPress += OnPerformPress;
 
-			Accessible.SetRole (AtkCocoa.Roles.AXButton);
+      Accessible.SetRole (AtkCocoa.Roles.AXButton);
 
-			Gtk.Alignment al = new Alignment (0.5f, 0.5f, 0f, 0f);
-			al.Accessible.SetShouldIgnore (true);
-			al.Show ();
+      Gtk.Alignment al = new Alignment (0.5f, 0.5f, 0f, 0f);
+      al.Accessible.SetShouldIgnore (true);
+      al.Show ();
             CanFocus = true;
-			VisibleWindow = false;
-			image = new ImageView();
-			image.Accessible.SetShouldIgnore (true);
+      VisibleWindow = false;
+      image = new ImageView();
+      image.Accessible.SetShouldIgnore (true);
             image.Show();
-			al.Add (image);
+      al.Add (image);
             Add(al);
         }
 
@@ -91,10 +91,10 @@ namespace MonoDevelop.Components
             }
         }
 
-		void OnPerformPress (object sender, EventArgs args)
-		{
-			Activate ();
-		}
+    void OnPerformPress (object sender, EventArgs args)
+    {
+      Activate ();
+    }
 
         private bool changing_style = false;
         protected override void OnStyleSet(Style previous_style)
@@ -104,8 +104,8 @@ namespace MonoDevelop.Components
             }
 
             changing_style = true;
-			if (normal_pixbuf == null)
-	            LoadPixbufs();
+      if (normal_pixbuf == null)
+              LoadPixbufs();
             changing_style = false;
         }
 
@@ -119,8 +119,8 @@ namespace MonoDevelop.Components
 
         protected override bool OnLeaveNotifyEvent(Gdk.EventCrossing evnt)
         {
-			image.GdkWindow.Cursor = null;
-			is_hovering = false;
+      image.GdkWindow.Cursor = null;
+      is_hovering = false;
             UpdateImage();
             return base.OnLeaveNotifyEvent(evnt);
         }
@@ -179,7 +179,7 @@ namespace MonoDevelop.Components
 
         private void UpdateImage()
         {
-			image.Image = is_hovering || is_pressed || HasFocus
+      image.Image = is_hovering || is_pressed || HasFocus
                 ? active_pixbuf : normal_pixbuf;
         }
 
@@ -200,8 +200,8 @@ namespace MonoDevelop.Components
 
             for(int i = 0; i < icon_names.Length; i++) {
                 try {
-					normal_pixbuf = ImageService.GetIcon (icon_names[i], icon_size);
-					active_pixbuf = normal_pixbuf;
+          normal_pixbuf = ImageService.GetIcon (icon_names[i], icon_size);
+          active_pixbuf = normal_pixbuf;
                     break;
                 } catch {
                 }
@@ -209,15 +209,15 @@ namespace MonoDevelop.Components
 
             UpdateImage();
         }
-		
-		public Xwt.Drawing.Image Pixbuf {
-			get { return this.normal_pixbuf; }
-			set { 
-				this.normal_pixbuf = value; 
-				active_pixbuf = normal_pixbuf; 
-				UpdateImage();
-			}
-		}
+    
+    public Xwt.Drawing.Image Pixbuf {
+      get { return this.normal_pixbuf; }
+      set { 
+        this.normal_pixbuf = value; 
+        active_pixbuf = normal_pixbuf; 
+        UpdateImage();
+      }
+    }
 
         public string [] IconNames {
             get { return icon_names; }
@@ -235,7 +235,7 @@ namespace MonoDevelop.Components
             }
         }
 
-		public ImageView Image {
+    public ImageView Image {
             get { return image; }
         }
 

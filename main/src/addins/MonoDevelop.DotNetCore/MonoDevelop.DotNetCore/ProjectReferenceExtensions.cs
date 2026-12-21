@@ -28,16 +28,16 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore
 {
-	static class ProjectReferenceExtensions
-	{
-		public static bool IsProjectReference (this ProjectReference reference)
-		{
-			return reference.ReferenceType == ReferenceType.Project;
-		}
+  static class ProjectReferenceExtensions
+  {
+    public static bool IsProjectReference (this ProjectReference reference)
+    {
+      return reference.ReferenceType == ReferenceType.Project;
+    }
 
-		public static bool IsAssemblyReference (this ProjectReference reference)
-		{
-			return reference.ReferenceType == ReferenceType.Assembly;
-		}
-	}
+    public static bool IsAssemblyReference (this ProjectReference reference)
+    {
+      return reference.ReferenceType == ReferenceType.Assembly;
+    }
+  }
 }

@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ImplementAbstractMembersTest : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleBaseType()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Simple {
+  [TestFixture]
+  public class ImplementAbstractMembersTest : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleBaseType()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Simple {
 	public abstract void FooBar (string foo, int bar);
 }
 
@@ -56,12 +56,12 @@ class Foo : Simple
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestProtectedMembers()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Simple {
+    [Test]
+    public void TestProtectedMembers()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Simple {
 	protected abstract string ServiceName { get; }
 }
 
@@ -83,12 +83,12 @@ class Foo : Simple
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestProtectedInternalMembers()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Simple {
+    [Test]
+    public void TestProtectedInternalMembers()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Simple {
 	protected internal abstract string ServiceName { get; }
 }
 
@@ -110,12 +110,12 @@ class Foo : Simple
 	#endregion
 }
 ");
-		}
-	
-		[Test]
-		public void TestAbstractOverrideMethodCase1()
-		{
-			Test<ImplementAbstractMembersAction>(@"class A {
+    }
+  
+    [Test]
+    public void TestAbstractOverrideMethodCase1()
+    {
+      Test<ImplementAbstractMembersAction>(@"class A {
 	public virtual void Foo() {
 		Console.WriteLine(""A:Foo()"");
 	}
@@ -154,12 +154,12 @@ class C : B
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAbstractOverrideMethodCase2()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Base {
+    [Test]
+    public void TestAbstractOverrideMethodCase2()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Base {
 	public abstract void Foo ();
 }
 
@@ -188,12 +188,12 @@ class MockTypeInfo : Base2
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAbstractOverrideEventCase1()
-		{
-			Test<ImplementAbstractMembersAction>(@"using System;
+    [Test]
+    public void TestAbstractOverrideEventCase1()
+    {
+      Test<ImplementAbstractMembersAction>(@"using System;
 class A {
 	public virtual event EventHandler Foo { add {} remove {} }
 }
@@ -224,13 +224,13 @@ class C : B
 	#endregion
 }
 ");
-		}
+    }
 
-		
-		[Test]
-		public void TestAbstractOverridePropertyCase2()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Base {
+    
+    [Test]
+    public void TestAbstractOverridePropertyCase2()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Base {
 	public abstract int Foo { get;  }
 }
 
@@ -260,14 +260,14 @@ class MockTypeInfo : Base2
 	#endregion
 }
 ");
-		}
+    }
 
 
 
-		[Test]
-		public void TestAbstractOverrideVirtualMethod()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Base {
+    [Test]
+    public void TestAbstractOverrideVirtualMethod()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Base {
 	public virtual void Foo () { }
 }
 
@@ -296,14 +296,14 @@ class MockTypeInfo : Base2
 	#endregion
 }
 ");
-		}
+    }
 
 
 
-		[Test]
-		public void TestAbstractOverrideVirtualProperty()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Base {
+    [Test]
+    public void TestAbstractOverrideVirtualProperty()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Base {
 	public virtual int Foo { get { return 1; } }
 }
 
@@ -333,12 +333,12 @@ class MockTypeInfo : Base2
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAbstractOverrideVirtualIndexer()
-		{
-			Test<ImplementAbstractMembersAction>(@"abstract class Base {
+    [Test]
+    public void TestAbstractOverrideVirtualIndexer()
+    {
+      Test<ImplementAbstractMembersAction>(@"abstract class Base {
 	public virtual int this [int i] { get { return 1; } }
 }
 
@@ -368,12 +368,12 @@ class MockTypeInfo : Base2
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAbstractOverrideVirtualEvent()
-		{
-			Test<ImplementAbstractMembersAction>(@"using System;
+    [Test]
+    public void TestAbstractOverrideVirtualEvent()
+    {
+      Test<ImplementAbstractMembersAction>(@"using System;
 
 abstract class Base {
 	public virtual event EventHandler Foo {
@@ -409,12 +409,12 @@ class MockTypeInfo : Base2
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAlreadyImplementedMethods()
-		{
-			Test<ImplementAbstractMembersAction>(@"class A {
+    [Test]
+    public void TestAlreadyImplementedMethods()
+    {
+      Test<ImplementAbstractMembersAction>(@"class A {
 	public abstract void Foo();
 	public abstract void FooBar();
 }
@@ -445,12 +445,12 @@ class C : B
 	#endregion
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAlreadyImplementedProperties()
-		{
-			Test<ImplementAbstractMembersAction>(@"class A {
+    [Test]
+    public void TestAlreadyImplementedProperties()
+    {
+      Test<ImplementAbstractMembersAction>(@"class A {
 	public abstract int Foo { get; }
 	public abstract int FooBar { get; }
 }
@@ -482,13 +482,13 @@ class C : B
 	#endregion
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestConstraints()
-		{
-			Test<ImplementAbstractMembersAction>(@"class NSObject
+    [Test]
+    public void TestConstraints()
+    {
+      Test<ImplementAbstractMembersAction>(@"class NSObject
 {
 }
 
@@ -519,9 +519,9 @@ class B : A
 	#endregion
 }
 ");
-		}
+    }
 
 
-	}
+  }
 }
 

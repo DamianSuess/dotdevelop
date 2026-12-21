@@ -34,67 +34,67 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.AspNet.WebForms.Parser
 {
-	public class WebFormsExpressionState : XmlParserState
-	{
-		const int NONE = 0;
-		const int PERCENT = 1;
-		
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				AddExpressionNode (c, context);
-			}
-			else if (c == '%') {
-				context.StateTag = PERCENT;
-			}
-			else if (c == '>') {
-				if (context.StateTag == PERCENT) {
-					XNode expr = (XNode) context.Nodes.Pop ();
-					expr.End (context.Location);
-					if (context.BuildTree) {
-						XObject ob = context.Nodes.Peek ();
-						var xc = ob as XContainer;
-						if (xc != null) {
-							xc.AddChildNode (expr);
-						}
-					 	//FIXME: add to other kinds of node, e.g. if used within a tag
-					}
-					return Parent;
-				} else {
-					context.StateTag = NONE;
-				}
-			}
-			
-			return null;
-		}
+  public class WebFormsExpressionState : XmlParserState
+  {
+    const int NONE = 0;
+    const int PERCENT = 1;
+    
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        AddExpressionNode (c, context);
+      }
+      else if (c == '%') {
+        context.StateTag = PERCENT;
+      }
+      else if (c == '>') {
+        if (context.StateTag == PERCENT) {
+          XNode expr = (XNode) context.Nodes.Pop ();
+          expr.End (context.Location);
+          if (context.BuildTree) {
+            XObject ob = context.Nodes.Peek ();
+            var xc = ob as XContainer;
+            if (xc != null) {
+              xc.AddChildNode (expr);
+            }
+             //FIXME: add to other kinds of node, e.g. if used within a tag
+          }
+          return Parent;
+        } else {
+          context.StateTag = NONE;
+        }
+      }
+      
+      return null;
+    }
 
-		internal static void AddExpressionNode (char c, IXmlParserContext context)
-		{
-			Debug.Assert (c != '@' && c!= '-', "AspNetExpressionState should not be passed a directive or comment");
+    internal static void AddExpressionNode (char c, IXmlParserContext context)
+    {
+      Debug.Assert (c != '@' && c!= '-', "AspNetExpressionState should not be passed a directive or comment");
 
-			switch (c) {
-			//DATABINDING EXPRESSION <%#
-			case '#':
-				context.Nodes.Push (new WebFormsBindingExpression (context.LocationMinus (3)));
-				break;
-			//RESOURCE EXPRESSION <%$
-			case '$':
-				context.Nodes.Push (new WebFormsResourceExpression (context.LocationMinus (3)));
-				break;
-			//RENDER EXPRESSION <%=
-			case '=':
-				context.Nodes.Push (new WebFormsRenderExpression (context.LocationMinus (3)));
-				break;
-			//HTML ENCODED EXPRESSION <%:
-			case ':':
-				context.Nodes.Push (new WebFormsHtmlEncodedExpression (context.LocationMinus (3)));
-				break;
-			// RENDER BLOCK
-			default:
-				context.Nodes.Push (new WebFormsRenderBlock (context.LocationMinus (3)));
-				break;
-			}
-		}
-	}
+      switch (c) {
+      //DATABINDING EXPRESSION <%#
+      case '#':
+        context.Nodes.Push (new WebFormsBindingExpression (context.LocationMinus (3)));
+        break;
+      //RESOURCE EXPRESSION <%$
+      case '$':
+        context.Nodes.Push (new WebFormsResourceExpression (context.LocationMinus (3)));
+        break;
+      //RENDER EXPRESSION <%=
+      case '=':
+        context.Nodes.Push (new WebFormsRenderExpression (context.LocationMinus (3)));
+        break;
+      //HTML ENCODED EXPRESSION <%:
+      case ':':
+        context.Nodes.Push (new WebFormsHtmlEncodedExpression (context.LocationMinus (3)));
+        break;
+      // RENDER BLOCK
+      default:
+        context.Nodes.Push (new WebFormsRenderBlock (context.LocationMinus (3)));
+        break;
+      }
+    }
+  }
 }

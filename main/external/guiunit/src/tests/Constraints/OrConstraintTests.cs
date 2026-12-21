@@ -38,7 +38,7 @@ namespace NUnit.Framework.Constraints.Tests
 
         internal object[] FailureData = new object[] { new object[] { 37, "37" } };
 
-		[Test]
+    [Test]
         public void CanCombineTestsWithOrOperator()
         {
             Assert.That(99, new EqualConstraint(42) | new EqualConstraint(99) );

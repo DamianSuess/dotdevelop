@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class StringCompareIsCultureSpecificIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestCase1()
-		{
-			Test<StringCompareIsCultureSpecificIssue>(@"
+  [TestFixture]
+  public class StringCompareIsCultureSpecificIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestCase1()
+    {
+      Test<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -50,12 +50,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", ""Bar"", System.StringComparison.Ordinal));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase1()
-		{
-			TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestInvalidCase1()
+    {
+      TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -63,12 +63,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", ""Bar"", System.StringComparison.Ordinal));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCase2()
-		{
-			Test<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestCase2()
+    {
+      Test<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -83,12 +83,12 @@ class Test
 		Console.WriteLine (System.String.Compare (""Foo"", ""Bar"", System.StringComparison.OrdinalIgnoreCase));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase2()
-		{
-			TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestInvalidCase2()
+    {
+      TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -96,12 +96,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", ""Bar"", System.StringComparison.OrdinalIgnoreCase));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCase3()
-		{
-			Test<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestCase3()
+    {
+      Test<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -116,12 +116,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", ""Bar"", System.StringComparison.Ordinal));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCase4()
-		{
-			Test<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestCase4()
+    {
+      Test<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -136,12 +136,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", 0, ""Bar"", 1, 1, System.StringComparison.Ordinal));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase4()
-		{
-			TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestInvalidCase4()
+    {
+      TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -149,12 +149,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", 0, ""Bar"", 1, 1, System.StringComparison.Ordinal));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCase5()
-		{
-			Test<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestCase5()
+    {
+      Test<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -169,12 +169,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", 0, ""Bar"", 1, 1, System.StringComparison.OrdinalIgnoreCase));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCase6()
-		{
-			Test<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestCase6()
+    {
+      Test<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -189,12 +189,12 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", 0, ""Bar"", 1, 1, System.StringComparison.Ordinal));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo ()
@@ -202,12 +202,12 @@ class Test
 		Console.WriteLine (string.Compare(""a"", ""b"", true, System.Globalization.CultureInfo.CurrentCulture));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestComplex()
-		{
-			Test<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestComplex()
+    {
+      Test<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo (bool b)
@@ -222,13 +222,13 @@ class Test
 		Console.WriteLine (string.Compare (""Foo"", ""Bar"", b ? System.StringComparison.OrdinalIgnoreCase : System.StringComparison.Ordinal));
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<StringCompareIsCultureSpecificIssue>(@"
 class Test
 {
 	void Foo()
@@ -237,6 +237,6 @@ class Test
 		Console.WriteLine(string.Compare(""Foo"", ""Bar""));
 	}
 }");
-		}
-	}
+    }
+  }
 }

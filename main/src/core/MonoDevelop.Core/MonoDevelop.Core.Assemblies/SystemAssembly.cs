@@ -30,85 +30,85 @@ using System.Reflection;
 
 namespace MonoDevelop.Core.Assemblies
 {
-	public class SystemAssembly
-	{
-		AssemblyName aname;
+  public class SystemAssembly
+  {
+    AssemblyName aname;
 
-		public string FullName { get; private set; }
-		public string Location { get; private set; }
+    public string FullName { get; private set; }
+    public string Location { get; private set; }
 
-		public AssemblyName AssemblyName {
-			get {
-				if (aname == null)
-					aname = AssemblyContext.ParseAssemblyName (FullName);
-				return aname;
-			}
-		}
-		
-		public SystemPackage Package { get; internal set; }
-		
-		internal SystemAssembly NextSameName;
-		internal SystemAssembly NextSamePackage;
-		
-		public SystemAssembly (string file, string name)
-		{
-			FullName = name;
-			Location = file;
-		}
-		
-		internal static SystemAssembly FromFile (string file)
-		{
-			return new SystemAssembly (file, SystemAssemblyService.GetAssemblyName (file));
-		}
-		
-		internal static SystemAssembly FromFile (string file, AssemblyInfo ainfo)
-		{
-			if (ainfo == null || ainfo.Version == null)
-				return FromFile (file);
-			string token = (string.IsNullOrEmpty (ainfo.PublicKeyToken) || ainfo.PublicKeyToken == "null")?
-				String.Empty : ", PublicKeyToken=" + ainfo.PublicKeyToken;
-			string fn = ainfo.Name + ", Version=" + ainfo.Version +", Culture=neutral" + token;
-			return new SystemAssembly (file, fn);
-		}
+    public AssemblyName AssemblyName {
+      get {
+        if (aname == null)
+          aname = AssemblyContext.ParseAssemblyName (FullName);
+        return aname;
+      }
+    }
+    
+    public SystemPackage Package { get; internal set; }
+    
+    internal SystemAssembly NextSameName;
+    internal SystemAssembly NextSamePackage;
+    
+    public SystemAssembly (string file, string name)
+    {
+      FullName = name;
+      Location = file;
+    }
+    
+    internal static SystemAssembly FromFile (string file)
+    {
+      return new SystemAssembly (file, SystemAssemblyService.GetAssemblyName (file));
+    }
+    
+    internal static SystemAssembly FromFile (string file, AssemblyInfo ainfo)
+    {
+      if (ainfo == null || ainfo.Version == null)
+        return FromFile (file);
+      string token = (string.IsNullOrEmpty (ainfo.PublicKeyToken) || ainfo.PublicKeyToken == "null")?
+        String.Empty : ", PublicKeyToken=" + ainfo.PublicKeyToken;
+      string fn = ainfo.Name + ", Version=" + ainfo.Version +", Culture=neutral" + token;
+      return new SystemAssembly (file, fn);
+    }
 
-		string name;
-		public string Name {
-			get {
-				if (name == null) {
-					int i = FullName.IndexOf (',');
-					if (i != -1)
-						name = FullName.AsSpan (0, i).Trim ().ToString ();
-					else
-						name = FullName;
-				}
-				return name;
-			}
-		}
+    string name;
+    public string Name {
+      get {
+        if (name == null) {
+          int i = FullName.IndexOf (',');
+          if (i != -1)
+            name = FullName.AsSpan (0, i).Trim ().ToString ();
+          else
+            name = FullName;
+        }
+        return name;
+      }
+    }
 
-		string version;
-		public string Version {
-			get {
-				if (version == null) {
-					int i = FullName.IndexOf ("Version=", StringComparison.Ordinal);
-					if (i == -1)
-						version = string.Empty;
-					i += "Version=".Length;
-					int j = FullName.IndexOf (',', i);
-					if (j == -1)
-						j = FullName.Length;
-					version = FullName.Substring (i, j - i);
-				}
-				return version;
-			}
-		}
-		
-		internal IEnumerable<SystemAssembly> AllSameName ()
-		{
-			SystemAssembly asm = this;
-			do {
-				yield return asm;
-				asm = asm.NextSameName;
-			} while (asm != null);
-		}
-	}
+    string version;
+    public string Version {
+      get {
+        if (version == null) {
+          int i = FullName.IndexOf ("Version=", StringComparison.Ordinal);
+          if (i == -1)
+            version = string.Empty;
+          i += "Version=".Length;
+          int j = FullName.IndexOf (',', i);
+          if (j == -1)
+            j = FullName.Length;
+          version = FullName.Substring (i, j - i);
+        }
+        return version;
+      }
+    }
+    
+    internal IEnumerable<SystemAssembly> AllSameName ()
+    {
+      SystemAssembly asm = this;
+      do {
+        yield return asm;
+        asm = asm.NextSameName;
+      } while (asm != null);
+    }
+  }
 }

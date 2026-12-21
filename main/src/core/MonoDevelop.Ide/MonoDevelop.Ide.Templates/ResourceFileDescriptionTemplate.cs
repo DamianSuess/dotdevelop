@@ -34,52 +34,52 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class ResourceFileDescriptionTemplate: FileDescriptionTemplate
-	{
-		SingleFileDescriptionTemplate template;
-		
-		public override string Name { 
-			get { return template.Name; } 
-		}
-		
-		public override void Load (XmlElement filenode, FilePath baseDirectory)
-		{
-			foreach (XmlNode node in filenode.ChildNodes) {
-				if (node is XmlElement) {
-					template = CreateTemplate ((XmlElement) node, baseDirectory) as SingleFileDescriptionTemplate;
-					if (template == null)
-						throw new InvalidOperationException ("Resource templates must contain single-file templates.");
-					return;
-				}
-			}
-		}
-		
-		[Obsolete("Use public Task<ProjectFile> AddFileToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name).")]
-		public override bool AddToProject (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
-		{
-			ProjectFile file = template.AddFileToProject (policyParent, project, language, directory, name);
-			if (file != null) {
-				file.BuildAction = BuildAction.EmbeddedResource;
-				return true;
-			}
-			else
-				return false;
-		}
+  public class ResourceFileDescriptionTemplate: FileDescriptionTemplate
+  {
+    SingleFileDescriptionTemplate template;
+    
+    public override string Name { 
+      get { return template.Name; } 
+    }
+    
+    public override void Load (XmlElement filenode, FilePath baseDirectory)
+    {
+      foreach (XmlNode node in filenode.ChildNodes) {
+        if (node is XmlElement) {
+          template = CreateTemplate ((XmlElement) node, baseDirectory) as SingleFileDescriptionTemplate;
+          if (template == null)
+            throw new InvalidOperationException ("Resource templates must contain single-file templates.");
+          return;
+        }
+      }
+    }
+    
+    [Obsolete("Use public Task<ProjectFile> AddFileToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name).")]
+    public override bool AddToProject (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
+    {
+      ProjectFile file = template.AddFileToProject (policyParent, project, language, directory, name);
+      if (file != null) {
+        file.BuildAction = BuildAction.EmbeddedResource;
+        return true;
+      }
+      else
+        return false;
+    }
 
-		public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
-		{
-			ProjectFile file = await template.AddFileToProjectAsync (policyParent, project, language, directory, name);
-			if (file != null) {
-				file.BuildAction = BuildAction.EmbeddedResource;
-				return true;
-			}
-			else
-				return false;
-		}
-		
-		public override void Show ()
-		{
-			template.Show ();
-		}
-	}
+    public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
+    {
+      ProjectFile file = await template.AddFileToProjectAsync (policyParent, project, language, directory, name);
+      if (file != null) {
+        file.BuildAction = BuildAction.EmbeddedResource;
+        return true;
+      }
+      else
+        return false;
+    }
+    
+    public override void Show ()
+    {
+      template.Show ();
+    }
+  }
 }

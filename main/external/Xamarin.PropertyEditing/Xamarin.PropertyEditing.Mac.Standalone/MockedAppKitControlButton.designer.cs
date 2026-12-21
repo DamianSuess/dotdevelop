@@ -1,9 +1,9 @@
 ﻿namespace Xamarin.PropertyEditing.Mac.Standalone
 {
 
-	// Should subclass AppKit.NSView
-	[Foundation.Register ("MockedAppKitButton")]
-	public partial class MockedAppKitButton
-	{
-	}
+  // Should subclass AppKit.NSView
+  [Foundation.Register ("MockedAppKitButton")]
+  public partial class MockedAppKitButton
+  {
+  }
 }

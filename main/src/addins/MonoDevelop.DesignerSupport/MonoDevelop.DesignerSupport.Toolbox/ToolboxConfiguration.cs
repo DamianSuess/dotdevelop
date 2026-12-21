@@ -38,47 +38,47 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	internal class ToolboxConfiguration
-	{
-		// Items selected by the user to be shown in the toolbox
-		ToolboxList itemList = new ToolboxList ();
-		
-		// DefaultProviders which have already been processed
-		List<string> loadedDefaultProviders = new List<string> ();
-		
-		[ItemProperty]
-		public ToolboxList ItemList {
-			get {
-				return itemList;
-			}
-		}
+  internal class ToolboxConfiguration
+  {
+    // Items selected by the user to be shown in the toolbox
+    ToolboxList itemList = new ToolboxList ();
+    
+    // DefaultProviders which have already been processed
+    List<string> loadedDefaultProviders = new List<string> ();
+    
+    [ItemProperty]
+    public ToolboxList ItemList {
+      get {
+        return itemList;
+      }
+    }
 
-		[ItemProperty]
-		[ItemProperty ("Provider",Scope="*")]
-		public List<string> LoadedDefaultProviders {
-			get {
-				return loadedDefaultProviders;
-			}
-		}
-		
-		public void SaveContents (string fileName)
-		{
-			using (StreamWriter writer = new StreamWriter (fileName)) {
-				XmlDataSerializer serializer = new XmlDataSerializer (MonoDevelop.Projects.Services.ProjectService.DataContext);
-				serializer.Serialize (writer, this);
-			}
-		}
-		
-		public static ToolboxConfiguration LoadFromFile (string fileName)
-		{
-			object o;
-			
-			using (StreamReader reader = new StreamReader (fileName))
-			{
-				XmlDataSerializer serializer = new XmlDataSerializer (MonoDevelop.Projects.Services.ProjectService.DataContext);
-				o = serializer.Deserialize (reader, typeof (ToolboxConfiguration));	
-			}
-			return (ToolboxConfiguration) o;			
-		}
-	}
+    [ItemProperty]
+    [ItemProperty ("Provider",Scope="*")]
+    public List<string> LoadedDefaultProviders {
+      get {
+        return loadedDefaultProviders;
+      }
+    }
+    
+    public void SaveContents (string fileName)
+    {
+      using (StreamWriter writer = new StreamWriter (fileName)) {
+        XmlDataSerializer serializer = new XmlDataSerializer (MonoDevelop.Projects.Services.ProjectService.DataContext);
+        serializer.Serialize (writer, this);
+      }
+    }
+    
+    public static ToolboxConfiguration LoadFromFile (string fileName)
+    {
+      object o;
+      
+      using (StreamReader reader = new StreamReader (fileName))
+      {
+        XmlDataSerializer serializer = new XmlDataSerializer (MonoDevelop.Projects.Services.ProjectService.DataContext);
+        o = serializer.Deserialize (reader, typeof (ToolboxConfiguration));  
+      }
+      return (ToolboxConfiguration) o;      
+    }
+  }
 }

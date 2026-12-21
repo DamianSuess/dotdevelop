@@ -31,19 +31,19 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCoreRuntimeOptionsPanel : ItemOptionsPanel
-	{
-		DotNetCoreRuntimeOptionsPanelWidget widget;
+  class DotNetCoreRuntimeOptionsPanel : ItemOptionsPanel
+  {
+    DotNetCoreRuntimeOptionsPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new DotNetCoreRuntimeOptionsPanelWidget ((DotNetProject)ConfiguredProject);
-			return widget;
-		}
+    public override Control CreatePanelWidget ()
+    {
+      widget = new DotNetCoreRuntimeOptionsPanelWidget ((DotNetProject)ConfiguredProject);
+      return widget;
+    }
 
-		public override void ApplyChanges()
-		{
-			widget.Store ();
-		}
-	}
+    public override void ApplyChanges()
+    {
+      widget.Store ();
+    }
+  }
 }

@@ -28,54 +28,54 @@ using System;
 
 namespace MonoDevelop.Debugger
 {
-	public class ExpressionAddedEventArgs : EventArgs
-	{
-		public ExpressionAddedEventArgs (string expression)
-		{
-			Expression = expression;
-		}
+  public class ExpressionAddedEventArgs : EventArgs
+  {
+    public ExpressionAddedEventArgs (string expression)
+    {
+      Expression = expression;
+    }
 
-		public string Expression {
-			get; private set;
-		}
-	}
+    public string Expression {
+      get; private set;
+    }
+  }
 
-	public class ExpressionRemovedEventArgs : EventArgs
-	{
-		public ExpressionRemovedEventArgs (int index, string expression)
-		{
-			Expression = expression;
-			Index = index;
-		}
+  public class ExpressionRemovedEventArgs : EventArgs
+  {
+    public ExpressionRemovedEventArgs (int index, string expression)
+    {
+      Expression = expression;
+      Index = index;
+    }
 
-		public string Expression {
-			get; private set;
-		}
+    public string Expression {
+      get; private set;
+    }
 
-		public int Index {
-			get; private set;
-		}
-	}
+    public int Index {
+      get; private set;
+    }
+  }
 
-	public class ExpressionChangedEventArgs : EventArgs
-	{
-		public ExpressionChangedEventArgs (int index, string oldExpression, string newExpression)
-		{
-			OldExpression = oldExpression;
-			NewExpression = newExpression;
-			Index = index;
-		}
+  public class ExpressionChangedEventArgs : EventArgs
+  {
+    public ExpressionChangedEventArgs (int index, string oldExpression, string newExpression)
+    {
+      OldExpression = oldExpression;
+      NewExpression = newExpression;
+      Index = index;
+    }
 
-		public int Index {
-			get; private set;
-		}
+    public int Index {
+      get; private set;
+    }
 
-		public string OldExpression {
-			get; private set;
-		}
+    public string OldExpression {
+      get; private set;
+    }
 
-		public string NewExpression {
-			get; private set;
-		}
-	}
+    public string NewExpression {
+      get; private set;
+    }
+  }
 }

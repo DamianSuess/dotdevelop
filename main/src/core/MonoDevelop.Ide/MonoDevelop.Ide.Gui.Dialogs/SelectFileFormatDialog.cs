@@ -32,36 +32,36 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	partial class SelectFileFormatDialog : Gtk.Dialog
-	{
-		List<MSBuildFileFormat> formats = new List<MSBuildFileFormat> ();
-		
-		public SelectFileFormatDialog (IMSBuildFileObject item)
-		{
-			this.Build ();
-			string warning = "";
-			foreach (string msg in item.FileFormat.GetCompatibilityWarnings (item))
-				warning += msg + "\n";
-			if (warning.Length > 0)
-				warning = warning.Substring (0, warning.Length - 1);
-			
-			labelWarnings.Text = warning;
-			labelMessage.Text = string.Format (labelMessage.Text, item.Name);
-			labelCurrentFormat.Text = item.FileFormat.ProductDescription;
-			
-			foreach (MSBuildFileFormat format in MSBuildFileFormat.GetSupportedFormats (item)) {
-				comboNewFormat.AppendText (format.ProductDescription);
-				formats.Add (format);
-			}
-			comboNewFormat.Active = 0;
-		}
-		
-		public MSBuildFileFormat Format {
-			get {
-				if (comboNewFormat.Active == -1)
-					return null;
-				return formats [comboNewFormat.Active]; 
-			}
-		}
-	}
+  partial class SelectFileFormatDialog : Gtk.Dialog
+  {
+    List<MSBuildFileFormat> formats = new List<MSBuildFileFormat> ();
+    
+    public SelectFileFormatDialog (IMSBuildFileObject item)
+    {
+      this.Build ();
+      string warning = "";
+      foreach (string msg in item.FileFormat.GetCompatibilityWarnings (item))
+        warning += msg + "\n";
+      if (warning.Length > 0)
+        warning = warning.Substring (0, warning.Length - 1);
+      
+      labelWarnings.Text = warning;
+      labelMessage.Text = string.Format (labelMessage.Text, item.Name);
+      labelCurrentFormat.Text = item.FileFormat.ProductDescription;
+      
+      foreach (MSBuildFileFormat format in MSBuildFileFormat.GetSupportedFormats (item)) {
+        comboNewFormat.AppendText (format.ProductDescription);
+        formats.Add (format);
+      }
+      comboNewFormat.Active = 0;
+    }
+    
+    public MSBuildFileFormat Format {
+      get {
+        if (comboNewFormat.Active == -1)
+          return null;
+        return formats [comboNewFormat.Active]; 
+      }
+    }
+  }
 }

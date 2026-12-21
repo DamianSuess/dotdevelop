@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ClassLibrary5
 {
-	public class Class5
-	{
-	}
+  public class Class5
+  {
+  }
 }

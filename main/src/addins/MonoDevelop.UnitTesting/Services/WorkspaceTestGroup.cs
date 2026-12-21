@@ -31,55 +31,55 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class WorkspaceTestGroup: UnitTestGroup
-	{
-		Workspace workspace;
-		
-		public WorkspaceTestGroup (Workspace ws): base (ws.Name, ws)
-		{
-			string storeId = ws.Name;
-			string resultsPath = UnitTestService.GetTestResultsDirectory (ws.BaseDirectory);
-			ResultsStore = new BinaryResultsStore (resultsPath, storeId);
-			
-			workspace = ws;
-			workspace.ItemAdded += OnEntryChanged;
-			workspace.ItemRemoved += OnEntryChanged;
-			workspace.NameChanged += OnCombineRenamed;
-		}
-		
-		public static WorkspaceTestGroup CreateTest (Workspace ws)
-		{
-			return new WorkspaceTestGroup (ws);
-		}
-		
-		public override void Dispose ()
-		{
-			workspace.ItemAdded -= OnEntryChanged;
-			workspace.ItemRemoved -= OnEntryChanged;
-			workspace.NameChanged -= OnCombineRenamed;
-			base.Dispose ();
-		}
-		
-		void OnEntryChanged (object sender, WorkspaceItemEventArgs e)
-		{
-			UpdateTests ();
-		}
-		
-		void OnCombineRenamed (object sender, WorkspaceItemRenamedEventArgs e)
-		{
-			UnitTestGroup parent = Parent as UnitTestGroup;
-			if (parent != null)
-				parent.UpdateTests ();
-		}
-		
-		protected override void OnCreateTests ()
-		{
-			foreach (WorkspaceItem e in workspace.Items) {
-				UnitTest t = UnitTestService.BuildTest (e);
-				if (t != null)
-					Tests.Add (t);
-			}
-		}
-	}
+  public class WorkspaceTestGroup: UnitTestGroup
+  {
+    Workspace workspace;
+    
+    public WorkspaceTestGroup (Workspace ws): base (ws.Name, ws)
+    {
+      string storeId = ws.Name;
+      string resultsPath = UnitTestService.GetTestResultsDirectory (ws.BaseDirectory);
+      ResultsStore = new BinaryResultsStore (resultsPath, storeId);
+      
+      workspace = ws;
+      workspace.ItemAdded += OnEntryChanged;
+      workspace.ItemRemoved += OnEntryChanged;
+      workspace.NameChanged += OnCombineRenamed;
+    }
+    
+    public static WorkspaceTestGroup CreateTest (Workspace ws)
+    {
+      return new WorkspaceTestGroup (ws);
+    }
+    
+    public override void Dispose ()
+    {
+      workspace.ItemAdded -= OnEntryChanged;
+      workspace.ItemRemoved -= OnEntryChanged;
+      workspace.NameChanged -= OnCombineRenamed;
+      base.Dispose ();
+    }
+    
+    void OnEntryChanged (object sender, WorkspaceItemEventArgs e)
+    {
+      UpdateTests ();
+    }
+    
+    void OnCombineRenamed (object sender, WorkspaceItemRenamedEventArgs e)
+    {
+      UnitTestGroup parent = Parent as UnitTestGroup;
+      if (parent != null)
+        parent.UpdateTests ();
+    }
+    
+    protected override void OnCreateTests ()
+    {
+      foreach (WorkspaceItem e in workspace.Items) {
+        UnitTest t = UnitTestService.BuildTest (e);
+        if (t != null)
+          Tests.Add (t);
+      }
+    }
+  }
 }
 

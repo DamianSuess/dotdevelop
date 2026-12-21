@@ -31,41 +31,41 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeSourceRepositoryProvider : ISourceRepositoryProvider
-	{
-		public List<SourceRepository> Repositories = new List<SourceRepository> ();
-		public FakePackageSourceProvider FakePackageSourceProvider = new FakePackageSourceProvider ();
+  class FakeSourceRepositoryProvider : ISourceRepositoryProvider
+  {
+    public List<SourceRepository> Repositories = new List<SourceRepository> ();
+    public FakePackageSourceProvider FakePackageSourceProvider = new FakePackageSourceProvider ();
 
-		public IPackageSourceProvider PackageSourceProvider {
-			get { return FakePackageSourceProvider; }
-		}
+    public IPackageSourceProvider PackageSourceProvider {
+      get { return FakePackageSourceProvider; }
+    }
 
-		public SourceRepository CreateRepository (PackageSource source)
-		{
-			return CreateRepository (source, FeedType.Undefined);
-		}
+    public SourceRepository CreateRepository (PackageSource source)
+    {
+      return CreateRepository (source, FeedType.Undefined);
+    }
 
-		public SourceRepository CreateRepository (PackageSource source, FeedType type)
-		{
-			return new SourceRepository (source, new INuGetResourceProvider[0]);
-		}
+    public SourceRepository CreateRepository (PackageSource source, FeedType type)
+    {
+      return new SourceRepository (source, new INuGetResourceProvider[0]);
+    }
 
-		public IEnumerable<SourceRepository> GetRepositories ()
-		{
-			return Repositories;
-		}
+    public IEnumerable<SourceRepository> GetRepositories ()
+    {
+      return Repositories;
+    }
 
-		public void AddRepositories (IEnumerable<PackageSource> sources)
-		{
-			foreach (PackageSource source in sources) {
-				AddRepository (source);
-			}
-		}
+    public void AddRepositories (IEnumerable<PackageSource> sources)
+    {
+      foreach (PackageSource source in sources) {
+        AddRepository (source);
+      }
+    }
 
-		public void AddRepository (PackageSource source)
-		{
-			Repositories.Add (CreateRepository (source));
-		}
-	}
+    public void AddRepository (PackageSource source)
+    {
+      Repositories.Add (CreateRepository (source));
+    }
+  }
 }
 

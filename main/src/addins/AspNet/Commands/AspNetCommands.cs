@@ -26,13 +26,13 @@
 
 namespace MonoDevelop.AspNet.Commands
 {
-	public enum AspNetCommands
-	{
-		AddAspNetDirectory,
-		AddView,
-		AddController,
-		GoToView,
-		GoToController,
-		AddViewFromController
-	}
+  public enum AspNetCommands
+  {
+    AddAspNetDirectory,
+    AddView,
+    AddController,
+    GoToView,
+    GoToController,
+    AddViewFromController
+  }
 }

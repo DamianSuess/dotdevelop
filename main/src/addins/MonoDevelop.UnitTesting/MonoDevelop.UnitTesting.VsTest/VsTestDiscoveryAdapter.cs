@@ -40,124 +40,124 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	class VsTestDiscoveryAdapter : VsTestAdapter
-	{
-		ProgressMonitor monitor;
+  class VsTestDiscoveryAdapter : VsTestAdapter
+  {
+    ProgressMonitor monitor;
 
-		/// <summary>
-		/// Creates the progress monitor if it does not already exist. This is done
-		/// on the UI thread explicitly. The ProgressMonitors is a GuiSyncObject so this
-		/// will be called on the UI thread implicitly otherwise. The progress monitor
-		/// should not be created when the static Instance is created since this can
-		/// result in a UI thread hang if Instance is called by both the UI thread and
-		/// a background thread at the same time.
-		/// </summary>
-		async Task CreateProgressMonitor ()
-		{
-			if (monitor != null)
-				return;
+    /// <summary>
+    /// Creates the progress monitor if it does not already exist. This is done
+    /// on the UI thread explicitly. The ProgressMonitors is a GuiSyncObject so this
+    /// will be called on the UI thread implicitly otherwise. The progress monitor
+    /// should not be created when the static Instance is created since this can
+    /// result in a UI thread hang if Instance is called by both the UI thread and
+    /// a background thread at the same time.
+    /// </summary>
+    async Task CreateProgressMonitor ()
+    {
+      if (monitor != null)
+        return;
 
-			await Runtime.RunInMainThread (() => {
-				if (monitor != null)
-					return;
+      await Runtime.RunInMainThread (() => {
+        if (monitor != null)
+          return;
 
-				monitor = IdeApp.Workbench.ProgressMonitors.GetOutputProgressMonitor (
-					"TestDiscoveryConsole",
-					GettextCatalog.GetString ("Test Discovery Console"),
-					Stock.Console,
-					false,
-					true,
-					false);
-			});
-		}
+        monitor = IdeApp.Workbench.ProgressMonitors.GetOutputProgressMonitor (
+          "TestDiscoveryConsole",
+          GettextCatalog.GetString ("Test Discovery Console"),
+          Stock.Console,
+          false,
+          true,
+          false);
+      });
+    }
 
-		ConcurrentQueue<DiscoveryJob> discoveryQueue = new ConcurrentQueue<DiscoveryJob> ();
-		DiscoveryJob discoveryJobInProgress;
+    ConcurrentQueue<DiscoveryJob> discoveryQueue = new ConcurrentQueue<DiscoveryJob> ();
+    DiscoveryJob discoveryJobInProgress;
 
-		public static VsTestDiscoveryAdapter Instance { get; } = new VsTestDiscoveryAdapter ();
+    public static VsTestDiscoveryAdapter Instance { get; } = new VsTestDiscoveryAdapter ();
 
-		class DiscoveryJob
-		{
-			public Project project;
-			public DiscoveredTests tests = new DiscoveredTests ();
-			public TaskCompletionSource<DiscoveredTests> taskSource = new TaskCompletionSource<DiscoveredTests> ();
-		}
+    class DiscoveryJob
+    {
+      public Project project;
+      public DiscoveredTests tests = new DiscoveredTests ();
+      public TaskCompletionSource<DiscoveredTests> taskSource = new TaskCompletionSource<DiscoveredTests> ();
+    }
 
-		protected override void ProcessMessage (Message message)
-		{
-			switch (message.MessageType) {
-			case MessageType.TestCasesFound:
-				OnTestCasesFound (message);
-				break;
-			case MessageType.DiscoveryComplete:
-				OnDiscoveryCompleted (message);
-				break;
-			case MessageType.TestMessage:
-				OnTestMessage (message);
-				break;
-			default:
-				base.ProcessMessage (message);
-				break;
-			}
-		}
+    protected override void ProcessMessage (Message message)
+    {
+      switch (message.MessageType) {
+      case MessageType.TestCasesFound:
+        OnTestCasesFound (message);
+        break;
+      case MessageType.DiscoveryComplete:
+        OnDiscoveryCompleted (message);
+        break;
+      case MessageType.TestMessage:
+        OnTestMessage (message);
+        break;
+      default:
+        base.ProcessMessage (message);
+        break;
+      }
+    }
 
-		public async Task<DiscoveredTests> DiscoverTestsAsync (Project project)
-		{
-			await CreateProgressMonitor ();
-			await Start ();
-			var job = new DiscoveryJob () { project = project };
-			discoveryQueue.Enqueue (job);
-			ProcessDiscoveryQueue ();
-			return await job.taskSource.Task;
-		}
+    public async Task<DiscoveredTests> DiscoverTestsAsync (Project project)
+    {
+      await CreateProgressMonitor ();
+      await Start ();
+      var job = new DiscoveryJob () { project = project };
+      discoveryQueue.Enqueue (job);
+      ProcessDiscoveryQueue ();
+      return await job.taskSource.Task;
+    }
 
-		void ProcessDiscoveryQueue ()
-		{
-			if (discoveryQueue.IsEmpty)
-				return;
-			if (discoveryJobInProgress != null)
-				return;
-			if (!discoveryQueue.TryDequeue (out var newJob))
-				return;
-			discoveryJobInProgress = newJob;
-			var testAssemblyFile = discoveryJobInProgress.project.GetOutputFileName (IdeApp.Workspace.ActiveConfiguration);
-			if (!File.Exists (testAssemblyFile)) {
-				discoveryJobInProgress.taskSource.SetResult (discoveryJobInProgress.tests);
-				discoveryJobInProgress = null;
-				ProcessDiscoveryQueue ();
-				return;
-			}
-			SendExtensionList (GetTestAdapters (discoveryJobInProgress.project).Split (';'));
-			var message = new DiscoveryRequestPayload {
-				Sources = new string [] { testAssemblyFile },
-				RunSettings = GetRunSettings (discoveryJobInProgress.project)
-			};
-			communicationManager.SendMessage (MessageType.StartDiscovery, message);
-		}
+    void ProcessDiscoveryQueue ()
+    {
+      if (discoveryQueue.IsEmpty)
+        return;
+      if (discoveryJobInProgress != null)
+        return;
+      if (!discoveryQueue.TryDequeue (out var newJob))
+        return;
+      discoveryJobInProgress = newJob;
+      var testAssemblyFile = discoveryJobInProgress.project.GetOutputFileName (IdeApp.Workspace.ActiveConfiguration);
+      if (!File.Exists (testAssemblyFile)) {
+        discoveryJobInProgress.taskSource.SetResult (discoveryJobInProgress.tests);
+        discoveryJobInProgress = null;
+        ProcessDiscoveryQueue ();
+        return;
+      }
+      SendExtensionList (GetTestAdapters (discoveryJobInProgress.project).Split (';'));
+      var message = new DiscoveryRequestPayload {
+        Sources = new string [] { testAssemblyFile },
+        RunSettings = GetRunSettings (discoveryJobInProgress.project)
+      };
+      communicationManager.SendMessage (MessageType.StartDiscovery, message);
+    }
 
-		void OnTestCasesFound (Message message)
-		{
-			var tests = dataSerializer.DeserializePayload<IEnumerable<TestCase>> (message);
-			if (tests.Any ()) {
-				discoveryJobInProgress.tests.Add (tests);
-			}
-		}
+    void OnTestCasesFound (Message message)
+    {
+      var tests = dataSerializer.DeserializePayload<IEnumerable<TestCase>> (message);
+      if (tests.Any ()) {
+        discoveryJobInProgress.tests.Add (tests);
+      }
+    }
 
-		void OnDiscoveryCompleted (Message message)
-		{
-			var discoveryCompletePayload = dataSerializer.DeserializePayload<DiscoveryCompletePayload> (message);
-			if (discoveryCompletePayload.LastDiscoveredTests != null && discoveryCompletePayload.LastDiscoveredTests.Any ()) {
-				discoveryJobInProgress.tests.Add (discoveryCompletePayload.LastDiscoveredTests);
-			}
-			discoveryJobInProgress.taskSource.SetResult (discoveryJobInProgress.tests);
-			discoveryJobInProgress = null;
-			ProcessDiscoveryQueue ();
-		}
+    void OnDiscoveryCompleted (Message message)
+    {
+      var discoveryCompletePayload = dataSerializer.DeserializePayload<DiscoveryCompletePayload> (message);
+      if (discoveryCompletePayload.LastDiscoveredTests != null && discoveryCompletePayload.LastDiscoveredTests.Any ()) {
+        discoveryJobInProgress.tests.Add (discoveryCompletePayload.LastDiscoveredTests);
+      }
+      discoveryJobInProgress.taskSource.SetResult (discoveryJobInProgress.tests);
+      discoveryJobInProgress = null;
+      ProcessDiscoveryQueue ();
+    }
 
-		void OnTestMessage (Message message)
-		{
-			var payload = dataSerializer.DeserializePayload<TestMessagePayload> (message);
-			monitor.Log.WriteLine (payload.Message);
-		}
-	}
+    void OnTestMessage (Message message)
+    {
+      var payload = dataSerializer.DeserializePayload<TestMessagePayload> (message);
+      monitor.Log.WriteLine (payload.Message);
+    }
+  }
 }

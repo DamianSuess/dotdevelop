@@ -2,7 +2,7 @@
 // Test.Rules.NUnit.Helpers
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -32,19 +32,19 @@ using NUnit.Framework;
 
 
 namespace Test.Rules.NUnit {
-	/// <summary>
-	/// This class contains various helpers fot NUnit unit tests.
-	/// </summary>
-	public static class Helpers {
+  /// <summary>
+  /// This class contains various helpers fot NUnit unit tests.
+  /// </summary>
+  public static class Helpers {
 
-		/// <summary>
-		/// Adds NUnit.Framework.TestAttribute to the specified ICustomAttributeProvicer
-		/// </summary>
-		/// <param name="self">ICustomAttributeProvider to which the attribute should be added</param>
-		public static void AddTestAttribute (this ICustomAttributeProvider self)
-		{
-			MethodDefinition ctor = DefinitionLoader.GetMethodDefinition<TestAttribute> (".ctor");
-			self.CustomAttributes.Add (new CustomAttribute (ctor));
-		}
-	}
+    /// <summary>
+    /// Adds NUnit.Framework.TestAttribute to the specified ICustomAttributeProvicer
+    /// </summary>
+    /// <param name="self">ICustomAttributeProvider to which the attribute should be added</param>
+    public static void AddTestAttribute (this ICustomAttributeProvider self)
+    {
+      MethodDefinition ctor = DefinitionLoader.GetMethodDefinition<TestAttribute> (".ctor");
+      self.CustomAttributes.Add (new CustomAttribute (ctor));
+    }
+  }
 }

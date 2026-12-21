@@ -27,21 +27,21 @@
 //
 
 using System;
-	
+  
 namespace MonoDevelop.Core.Execution
 {
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
-	public class AddinDependencyAttribute: Attribute
-	{
-		readonly string addin;
-		
-		public AddinDependencyAttribute (string addinId)
-		{
-			this.addin = addinId;
-		}
-		
-		public string Addin {
-			get { return addin; }
-		}
-	}
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
+  public class AddinDependencyAttribute: Attribute
+  {
+    readonly string addin;
+    
+    public AddinDependencyAttribute (string addinId)
+    {
+      this.addin = addinId;
+    }
+    
+    public string Addin {
+      get { return addin; }
+    }
+  }
 }

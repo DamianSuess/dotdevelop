@@ -2,8 +2,8 @@
 // Gendarme.Rules.Correctness.CallingEqualsWithNullArgRule
 //
 // Authors:
-//	Nidhi Rawal <sonu2404@gmail.com>
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Nidhi Rawal <sonu2404@gmail.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (c) <2007> Nidhi Rawal
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
@@ -38,74 +38,74 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Correctness {
 
-	/// <summary>
-	/// This rule checks for methods that call <c>Equals</c> with a <c>null</c> actual parameter.
-	/// Such calls should always return <c>false</c>.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public void MakeStuff ()
-	/// {
-	///	MyClass myClassInstance = new MyClass ();
-	///	MyClass otherClassInstance = null;
-	///	Console.WriteLine (myClassInstance.Equals (otherClassInstance));
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public void MakeStuff ()
-	/// {
-	///	MyClass myClassInstance = new MyClass ();
-	///	MyClass otherClassInstance = new MyClass ();
-	///	Console.WriteLine (myClassInstance.Equals (otherClassInstance));
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for methods that call <c>Equals</c> with a <c>null</c> actual parameter.
+  /// Such calls should always return <c>false</c>.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public void MakeStuff ()
+  /// {
+  ///  MyClass myClassInstance = new MyClass ();
+  ///  MyClass otherClassInstance = null;
+  ///  Console.WriteLine (myClassInstance.Equals (otherClassInstance));
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public void MakeStuff ()
+  /// {
+  ///  MyClass myClassInstance = new MyClass ();
+  ///  MyClass otherClassInstance = new MyClass ();
+  ///  Console.WriteLine (myClassInstance.Equals (otherClassInstance));
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This method calls Equals(object) with a null argument.")]
-	[Solution ("Either use a different argument or remove the Equals call (it will always return false).")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class CallingEqualsWithNullArgRule: Rule, IMethodRule {
+  [Problem ("This method calls Equals(object) with a null argument.")]
+  [Solution ("Either use a different argument or remove the Equals call (it will always return false).")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class CallingEqualsWithNullArgRule: Rule, IMethodRule {
 
-		// MethodSignatures.Equals check for a System.Object parameter while this rule is more general
-		// and will work as long as there is a single parameter, whatever the type
-		private static readonly new MethodSignature Equals = new MethodSignature ("Equals", "System.Boolean", new string [1]);
+    // MethodSignatures.Equals check for a System.Object parameter while this rule is more general
+    // and will work as long as there is a single parameter, whatever the type
+    private static readonly new MethodSignature Equals = new MethodSignature ("Equals", "System.Boolean", new string [1]);
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			OpCodeBitmask bitmask = OpCodeEngine.GetBitmask (method);
-			// is there any Call or Callvirt instructions in the method ?
-			if (!OpCodeBitmask.Calls.Intersect (bitmask))
-				return RuleResult.DoesNotApply;
-			// is there a Ldnull instruction in the method ?
-			if (!bitmask.Get (Code.Ldnull))
-				return RuleResult.DoesNotApply;
+      OpCodeBitmask bitmask = OpCodeEngine.GetBitmask (method);
+      // is there any Call or Callvirt instructions in the method ?
+      if (!OpCodeBitmask.Calls.Intersect (bitmask))
+        return RuleResult.DoesNotApply;
+      // is there a Ldnull instruction in the method ?
+      if (!bitmask.Get (Code.Ldnull))
+        return RuleResult.DoesNotApply;
 
-			foreach (Instruction ins in method.Body.Instructions) {
-				switch (ins.OpCode.Code) {
-				case Code.Call:
-				case Code.Callvirt:
-					// if we're calling bool type.Equals({anytype})
-					if (!Equals.Matches (ins.Operand as MethodReference))
-						continue;
+      foreach (Instruction ins in method.Body.Instructions) {
+        switch (ins.OpCode.Code) {
+        case Code.Call:
+        case Code.Callvirt:
+          // if we're calling bool type.Equals({anytype})
+          if (!Equals.Matches (ins.Operand as MethodReference))
+            continue;
 
-					// and that the previous, real, instruction is loading a null value
-					// note: check the first parameter (not the instance)
-					Instruction source = ins.TraceBack (method, -1);
-					if ((source != null) && (source.OpCode.Code == Code.Ldnull))
-						Runner.Report (method, ins, Severity.Low, Confidence.High);
+          // and that the previous, real, instruction is loading a null value
+          // note: check the first parameter (not the instance)
+          Instruction source = ins.TraceBack (method, -1);
+          if ((source != null) && (source.OpCode.Code == Code.Ldnull))
+            Runner.Report (method, ins, Severity.Low, Confidence.High);
 
-					break;
-				}
-			}
+          break;
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

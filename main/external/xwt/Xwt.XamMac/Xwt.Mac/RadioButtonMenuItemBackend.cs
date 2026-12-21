@@ -28,11 +28,11 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class RadioButtonMenuItemBackend: MenuItemBackend, IRadioButtonMenuItemBackend
-	{
-		public RadioButtonMenuItemBackend ()
-		{
-		}
-	}
+  public class RadioButtonMenuItemBackend: MenuItemBackend, IRadioButtonMenuItemBackend
+  {
+    public RadioButtonMenuItemBackend ()
+    {
+    }
+  }
 }
 

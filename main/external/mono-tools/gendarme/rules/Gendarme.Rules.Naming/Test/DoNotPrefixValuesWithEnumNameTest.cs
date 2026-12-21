@@ -2,7 +2,7 @@
 // Unit tests for DoNotPrefixValuesWithEnumNameRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2008 Andreas Noever
 //
@@ -39,90 +39,90 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Naming {
 
-	[TestFixture]
-	public class DoNotPrefixValuesWithEnumNameTest {
+  [TestFixture]
+  public class DoNotPrefixValuesWithEnumNameTest {
 
-		private DoNotPrefixValuesWithEnumNameRule rule;
-		private AssemblyDefinition assembly;
-		private TypeDefinition type;
-		private TestRunner runner;
+    private DoNotPrefixValuesWithEnumNameRule rule;
+    private AssemblyDefinition assembly;
+    private TypeDefinition type;
+    private TestRunner runner;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			type = assembly.MainModule.GetType ("Test.Rules.Naming.DoNotPrefixValuesWithEnumNameTest");
-			rule = new DoNotPrefixValuesWithEnumNameRule ();
-			runner = new TestRunner (rule);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      type = assembly.MainModule.GetType ("Test.Rules.Naming.DoNotPrefixValuesWithEnumNameTest");
+      rule = new DoNotPrefixValuesWithEnumNameRule ();
+      runner = new TestRunner (rule);
+    }
 
-		private TypeDefinition GetTest (string name)
-		{
-			foreach (TypeDefinition nestedType in type.NestedTypes) {
-				if (nestedType.Name == name)
-					return nestedType;
-			}
-			return null;
-		}
-
-
-		struct NonEnum {
-			int NonEnum1, NonEnum2;
-		}
-
-		[Test]
-		public void TestNonEnum ()
-		{
-			TypeDefinition type = GetTest ("NonEnum");
-			Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (0, runner.Defects.Count, "Count");
-		}
+    private TypeDefinition GetTest (string name)
+    {
+      foreach (TypeDefinition nestedType in type.NestedTypes) {
+        if (nestedType.Name == name)
+          return nestedType;
+      }
+      return null;
+    }
 
 
-		enum FalsePositive {
-			A,
-			B,
-			C
-		}
+    struct NonEnum {
+      int NonEnum1, NonEnum2;
+    }
 
-		[Test]
-		public void TestFalsePositive ()
-		{
-			TypeDefinition type = GetTest ("FalsePositive");
-			Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (0, runner.Defects.Count, "Count");
-		}
+    [Test]
+    public void TestNonEnum ()
+    {
+      TypeDefinition type = GetTest ("NonEnum");
+      Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (0, runner.Defects.Count, "Count");
+    }
 
 
-		enum SameName {
-			A,
-			B,
-			C,
-			SameName
-		}
+    enum FalsePositive {
+      A,
+      B,
+      C
+    }
 
-		[Test]
-		public void TestSameName ()
-		{
-			TypeDefinition type = GetTest ("SameName");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (1, runner.Defects.Count, "Count");
-		}
+    [Test]
+    public void TestFalsePositive ()
+    {
+      TypeDefinition type = GetTest ("FalsePositive");
+      Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (0, runner.Defects.Count, "Count");
+    }
 
 
-		enum Prefix {
-			A,
-			PREfiXB,
-			C
-		}
+    enum SameName {
+      A,
+      B,
+      C,
+      SameName
+    }
 
-		[Test]
-		public void TestReserved ()
-		{
-			TypeDefinition type = GetTest ("Prefix");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (1, runner.Defects.Count, "Count");
-		}
-	}
+    [Test]
+    public void TestSameName ()
+    {
+      TypeDefinition type = GetTest ("SameName");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (1, runner.Defects.Count, "Count");
+    }
+
+
+    enum Prefix {
+      A,
+      PREfiXB,
+      C
+    }
+
+    [Test]
+    public void TestReserved ()
+    {
+      TypeDefinition type = GetTest ("Prefix");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (1, runner.Defects.Count, "Count");
+    }
+  }
 }

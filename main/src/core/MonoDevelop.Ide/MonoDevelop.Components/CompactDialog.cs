@@ -28,11 +28,11 @@ using Gtk;
 
 namespace MonoDevelop.Components
 {
-	public class CompactDialog: Gtk.Dialog
-	{
-		public CompactDialog ()
-		{
-		}
-	}
+  public class CompactDialog: Gtk.Dialog
+  {
+    public CompactDialog ()
+    {
+    }
+  }
 }
 

@@ -31,125 +31,125 @@ using Foundation;
 
 namespace MonoDevelop.Debugger
 {
-	/// <summary>
-	/// The worker delegate for the Cocoa implementation of the ObjectValueTreeView.
-	/// </summary>
-	class MacObjectValueTreeViewDelegate : NSOutlineViewDelegate
-	{
-		static readonly NSString NSObjectKey = new NSString ("NSObject");
-		readonly MacObjectValueTreeView treeView;
+  /// <summary>
+  /// The worker delegate for the Cocoa implementation of the ObjectValueTreeView.
+  /// </summary>
+  class MacObjectValueTreeViewDelegate : NSOutlineViewDelegate
+  {
+    static readonly NSString NSObjectKey = new NSString ("NSObject");
+    readonly MacObjectValueTreeView treeView;
 
-		public MacObjectValueTreeViewDelegate (MacObjectValueTreeView treeView)
-		{
-			this.treeView = treeView;
-		}
+    public MacObjectValueTreeViewDelegate (MacObjectValueTreeView treeView)
+    {
+      this.treeView = treeView;
+    }
 
-		public override NSView GetView (NSOutlineView outlineView, NSTableColumn tableColumn, NSObject item)
-		{
-			var view = (MacDebuggerObjectCellViewBase) outlineView.MakeView (tableColumn.Identifier, this);
+    public override NSView GetView (NSOutlineView outlineView, NSTableColumn tableColumn, NSObject item)
+    {
+      var view = (MacDebuggerObjectCellViewBase) outlineView.MakeView (tableColumn.Identifier, this);
 
-			switch (tableColumn.Identifier) {
-			case "name":
-				if (view == null)
-					view = new MacDebuggerObjectNameView (treeView);
-				break;
-			case "value":
-				if (view == null)
-					view = new MacDebuggerObjectValueView (treeView);
-				break;
-			case "type":
-				if (view == null)
-					view = new MacDebuggerObjectTypeView (treeView);
-				break;
-			case "pin":
-				if (view == null)
-					view = new MacDebuggerObjectPinView (treeView);
-				break;
-			default:
-				return null;
-			}
+      switch (tableColumn.Identifier) {
+      case "name":
+        if (view == null)
+          view = new MacDebuggerObjectNameView (treeView);
+        break;
+      case "value":
+        if (view == null)
+          view = new MacDebuggerObjectValueView (treeView);
+        break;
+      case "type":
+        if (view == null)
+          view = new MacDebuggerObjectTypeView (treeView);
+        break;
+      case "pin":
+        if (view == null)
+          view = new MacDebuggerObjectPinView (treeView);
+        break;
+      default:
+        return null;
+      }
 
-			view.Row = outlineView.RowForItem (item);
-			view.ObjectValue = item;
+      view.Row = outlineView.RowForItem (item);
+      view.ObjectValue = item;
 
-			return view;
-		}
+      return view;
+    }
 
 #if false
-		public override nfloat GetSizeToFitColumnWidth (NSOutlineView outlineView, nint column)
-		{
-			var columns = outlineView.TableColumns ();
-			var col = columns[column];
-			var columnWidth = col.MinWidth;
+    public override nfloat GetSizeToFitColumnWidth (NSOutlineView outlineView, nint column)
+    {
+      var columns = outlineView.TableColumns ();
+      var col = columns[column];
+      var columnWidth = col.MinWidth;
 
-			for (nint row = 0; row < outlineView.RowCount; row++) {
-				var rowView = outlineView.GetRowView (row, true);
-				var columnView = rowView.ViewAtColumn (column);
-				var width = columnView.Frame.Width;
+      for (nint row = 0; row < outlineView.RowCount; row++) {
+        var rowView = outlineView.GetRowView (row, true);
+        var columnView = rowView.ViewAtColumn (column);
+        var width = columnView.Frame.Width;
 
-				if (column == 0)
-					width += columnView.Frame.X;
+        if (column == 0)
+          width += columnView.Frame.X;
 
-				if (width > columnWidth)
-					columnWidth = NMath.Min (width, col.MaxWidth);
-			}
+        if (width > columnWidth)
+          columnWidth = NMath.Min (width, col.MaxWidth);
+      }
 
-			return columnWidth;
-		}
+      return columnWidth;
+    }
 #endif
 
-		public override void ItemDidCollapse (NSNotification notification)
-		{
-			//var outlineView = (NSOutlineView) notification.Object;
+    public override void ItemDidCollapse (NSNotification notification)
+    {
+      //var outlineView = (NSOutlineView) notification.Object;
 
-			if (!notification.UserInfo.TryGetValue (NSObjectKey, out var value))
-				return;
+      if (!notification.UserInfo.TryGetValue (NSObjectKey, out var value))
+        return;
 
-			var node = (value as MacObjectValueNode)?.Target;
+      var node = (value as MacObjectValueNode)?.Target;
 
-			if (node == null)
-				return;
+      if (node == null)
+        return;
 
-			treeView.CollapseNode (node);
-		}
+      treeView.CollapseNode (node);
+    }
 
-		public override void ItemDidExpand (NSNotification notification)
-		{
-			//var outlineView = (NSOutlineView) notification.Object;
+    public override void ItemDidExpand (NSNotification notification)
+    {
+      //var outlineView = (NSOutlineView) notification.Object;
 
-			if (!notification.UserInfo.TryGetValue (NSObjectKey, out var value))
-				return;
+      if (!notification.UserInfo.TryGetValue (NSObjectKey, out var value))
+        return;
 
-			var node = value as MacObjectValueNode;
+      var node = value as MacObjectValueNode;
 
-			if (node == null)
-				return;
+      if (node == null)
+        return;
 
-			node.HideValueButton = true;
-			treeView.ReloadItem (node, false);
-			treeView.ExpandNode (node.Target);
-		}
+      node.HideValueButton = true;
+      treeView.ReloadItem (node, false);
+      treeView.ExpandNode (node.Target);
+    }
 
-		public override bool ShouldExpandItem (NSOutlineView outlineView, NSObject item)
-		{
-			if (!treeView.AllowExpanding)
-				return false;
+    public override bool ShouldExpandItem (NSOutlineView outlineView, NSObject item)
+    {
+      if (!treeView.AllowExpanding)
+        return false;
 
-			var node = (item as MacObjectValueNode)?.Target;
+      var node = (item as MacObjectValueNode)?.Target;
 
-			return node != null && node.HasChildren;
-		}
+      return node != null && node.HasChildren;
+    }
 
-		public override bool ShouldSelectItem (NSOutlineView outlineView, NSObject item)
-		{
-			return treeView.AllowsSelection;
-		}
+    public override bool ShouldSelectItem (NSOutlineView outlineView, NSObject item)
+    {
+      return treeView.AllowsSelection;
+    }
 
-		public event EventHandler SelectionChanged;
+    public event EventHandler SelectionChanged;
 
-		public override void SelectionDidChange (NSNotification notification)
-		{
-			SelectionChanged?.Invoke (this, EventArgs.Empty);
-		}
-	}
+    public override void SelectionDidChange (NSNotification notification)
+    {
+      SelectionChanged?.Invoke (this, EventArgs.Empty);
+    }
+  }
 }

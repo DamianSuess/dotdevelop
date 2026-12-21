@@ -33,51 +33,51 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.VersionControl
 {
-	public class LockCommand
-	{
-		public static async Task<bool> LockAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
-		{
-			foreach (var item in items) {
-				var info = await item.GetVersionInfoAsync (cancellationToken);
-				if (!info.CanLock)
-					return false;
-			}
-			if (test)
-				return true;
+  public class LockCommand
+  {
+    public static async Task<bool> LockAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
+    {
+      foreach (var item in items) {
+        var info = await item.GetVersionInfoAsync (cancellationToken);
+        if (!info.CanLock)
+          return false;
+      }
+      if (test)
+        return true;
 
-			await new LockWorker (items).StartAsync (cancellationToken).ConfigureAwait (false);
-			return true;
-		}
+      await new LockWorker (items).StartAsync (cancellationToken).ConfigureAwait (false);
+      return true;
+    }
 
-		private class LockWorker : VersionControlTask
-		{
-			VersionControlItemList items;
+    private class LockWorker : VersionControlTask
+    {
+      VersionControlItemList items;
 
-			public LockWorker (VersionControlItemList items) {
-				this.items = items;
-			}
+      public LockWorker (VersionControlItemList items) {
+        this.items = items;
+      }
 
-			protected override string GetDescription() {
-				return GettextCatalog.GetString ("Locking...");
-			}
+      protected override string GetDescription() {
+        return GettextCatalog.GetString ("Locking...");
+      }
 
-			protected override Task RunAsync ()
-			{
-				foreach (VersionControlItemList list in items.SplitByRepository ()) {
-					try {
-						list [0].Repository.Lock (Monitor, list.Paths);
-					} catch (Exception ex) {
-						LoggingService.LogError ("Lock operation failed", ex);
-						Monitor.ReportError (ex.Message, null);
-						return Task.CompletedTask;
-					}
-				}
-				Gtk.Application.Invoke ((o, args) => {
-					VersionControlService.NotifyFileStatusChanged (items);
-				});
-				Monitor.ReportSuccess (GettextCatalog.GetString ("Lock operation completed."));
-				return Task.CompletedTask;
-			}
-		}
-	}
+      protected override Task RunAsync ()
+      {
+        foreach (VersionControlItemList list in items.SplitByRepository ()) {
+          try {
+            list [0].Repository.Lock (Monitor, list.Paths);
+          } catch (Exception ex) {
+            LoggingService.LogError ("Lock operation failed", ex);
+            Monitor.ReportError (ex.Message, null);
+            return Task.CompletedTask;
+          }
+        }
+        Gtk.Application.Invoke ((o, args) => {
+          VersionControlService.NotifyFileStatusChanged (items);
+        });
+        Monitor.ReportSuccess (GettextCatalog.GetString ("Lock operation completed."));
+        return Task.CompletedTask;
+      }
+    }
+  }
 }

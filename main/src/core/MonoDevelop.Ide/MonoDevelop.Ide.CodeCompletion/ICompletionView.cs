@@ -33,42 +33,42 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	interface ICompletionView
-	{
-		void Initialize (IListDataProvider provider, ICompletionViewEventSink eventSink);
-		void ShowFilteredItems (CompletionListFilterResult filterResult);
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  interface ICompletionView
+  {
+    void Initialize (IListDataProvider provider, ICompletionViewEventSink eventSink);
+    void ShowFilteredItems (CompletionListFilterResult filterResult);
 
-		void MoveCursor (int relative);
-		void PageDown ();
-		void PageUp ();
+    void MoveCursor (int relative);
+    void PageDown ();
+    void PageUp ();
 
-		void ResetState ();
-		void ResetSizes ();
+    void ResetState ();
+    void ResetSizes ();
 
-		void ShowLoadingMessage ();
-		void HideLoadingMessage ();
+    void ShowLoadingMessage ();
+    void HideLoadingMessage ();
 
-		void Show ();
-		void Hide ();
-		void Destroy ();
+    void Show ();
+    void Hide ();
+    void Destroy ();
 
-		void Reposition (int triggerX, int triggerY, int triggerHeight, bool force);
-		void RepositionWindow (Xwt.Rectangle? r);
+    void Reposition (int triggerX, int triggerY, int triggerHeight, bool force);
+    void RepositionWindow (Xwt.Rectangle? r);
 
-		void ShowPreviewCompletionEntry ();
-		bool RepositionDeclarationViewWindow (TooltipInformationWindow declarationviewwindow, int selectedItem);
+    void ShowPreviewCompletionEntry ();
+    bool RepositionDeclarationViewWindow (TooltipInformationWindow declarationviewwindow, int selectedItem);
 
-		int SelectedItemIndex { get; set; }
-		bool InCategoryMode { get; set; }
-		bool SelectionEnabled { get; set; }
+    int SelectedItemIndex { get; set; }
+    bool InCategoryMode { get; set; }
+    bool SelectionEnabled { get; set; }
 
-		bool Visible { get; }
+    bool Visible { get; }
 
-		Xwt.Rectangle Allocation { get; }
-		int X { get; }
-		int Y { get; }
+    Xwt.Rectangle Allocation { get; }
+    int X { get; }
+    int Y { get; }
 
-		Gtk.Window TransientFor { get; set; }
-	}
+    Gtk.Window TransientFor { get; set; }
+  }
 }

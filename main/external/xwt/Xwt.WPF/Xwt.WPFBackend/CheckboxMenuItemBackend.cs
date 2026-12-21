@@ -28,12 +28,12 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	public class CheckboxMenuItemBackend
-		: MenuItemBackend, ICheckBoxMenuItemBackend
-	{
-		public CheckboxMenuItemBackend()
-		{
-			MenuItem.IsCheckable = true;
-		}
-	}
+  public class CheckboxMenuItemBackend
+    : MenuItemBackend, ICheckBoxMenuItemBackend
+  {
+    public CheckboxMenuItemBackend()
+    {
+      MenuItem.IsCheckable = true;
+    }
+  }
 }

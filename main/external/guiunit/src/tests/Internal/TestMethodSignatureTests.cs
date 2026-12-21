@@ -29,28 +29,28 @@ using NUnit.TestUtilities;
 
 namespace NUnit.Framework.Internal
 {
-	[TestFixture]
-	public class TestMethodSignatureTests
-	{
+  [TestFixture]
+  public class TestMethodSignatureTests
+  {
         private static Type fixtureType = typeof(TestMethodSignatureFixture);
 
         [Test]
-		public void InstanceTestMethodIsRunnable()
-		{
+    public void InstanceTestMethodIsRunnable()
+    {
             TestAssert.IsRunnable(fixtureType, "InstanceTestMethod", ResultState.Success);
-		}
+    }
 
-		[Test]
-		public void StaticTestMethodIsRunnable()
-		{
+    [Test]
+    public void StaticTestMethodIsRunnable()
+    {
             TestAssert.IsRunnable(fixtureType, "StaticTestMethod", ResultState.Success);
-		}
+    }
 
-		[Test]
-		public void TestMethodWithoutParametersWithArgumentsProvidedIsNotRunnable()
-		{
-			TestAssert.FirstChildIsNotRunnable(fixtureType, "TestMethodWithoutParametersWithArgumentsProvided");
-		}
+    [Test]
+    public void TestMethodWithoutParametersWithArgumentsProvidedIsNotRunnable()
+    {
+      TestAssert.FirstChildIsNotRunnable(fixtureType, "TestMethodWithoutParametersWithArgumentsProvided");
+    }
 
         [Test]
         public void TestMethodWithArgumentsNotProvidedIsNotRunnable()
@@ -113,32 +113,32 @@ namespace NUnit.Framework.Internal
         }
 
         [Test]
-		public void ProtectedTestMethodIsNotRunnable()
-		{
-			TestAssert.IsNotRunnable( fixtureType, "ProtectedTestMethod" );
-		}
+    public void ProtectedTestMethodIsNotRunnable()
+    {
+      TestAssert.IsNotRunnable( fixtureType, "ProtectedTestMethod" );
+    }
 
-		[Test]
-		public void PrivateTestMethodIsNotRunnable()
-		{
-			TestAssert.IsNotRunnable( fixtureType, "PrivateTestMethod" );
-		}
+    [Test]
+    public void PrivateTestMethodIsNotRunnable()
+    {
+      TestAssert.IsNotRunnable( fixtureType, "PrivateTestMethod" );
+    }
 
-		[Test]
-		public void TestMethodWithReturnTypeIsNotRunnable()
-		{
-			TestAssert.IsNotRunnable( fixtureType, "TestMethodWithReturnType" );
-		}
+    [Test]
+    public void TestMethodWithReturnTypeIsNotRunnable()
+    {
+      TestAssert.IsNotRunnable( fixtureType, "TestMethodWithReturnType" );
+    }
 
-		[Test]
-		public void TestMethodWithMultipleTestCasesExecutesMultipleTimes()
-		{
+    [Test]
+    public void TestMethodWithMultipleTestCasesExecutesMultipleTimes()
+    {
             ITestResult result = TestBuilder.RunTestCase(fixtureType, "TestMethodWithMultipleTestCases");
 
-			Assert.That( result.ResultState, Is.EqualTo(ResultState.Success) );
+      Assert.That( result.ResultState, Is.EqualTo(ResultState.Success) );
             ResultSummary summary = new ResultSummary(result);
             Assert.That(summary.TestsRun, Is.EqualTo(3));
-		}
+    }
 
         [Test]
         public void TestMethodWithMultipleTestCasesUsesCorrectNames()

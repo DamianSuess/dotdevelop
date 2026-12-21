@@ -31,90 +31,90 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Debugger
 {
-	public class PreviewWindowManager
-	{
-		static PreviewVisualizerWindow wnd;
+  public class PreviewWindowManager
+  {
+    static PreviewVisualizerWindow wnd;
 
-		public static bool IsVisible {
-			get {
-				return wnd != null && wnd.Visible;
-			}
-		}
+    public static bool IsVisible {
+      get {
+        return wnd != null && wnd.Visible;
+      }
+    }
 
-		public static void Show (ObjectValue val, Control widget, Gdk.Rectangle previewButtonArea)
-		{
-			DestroyWindow ();
-			wnd = new PreviewVisualizerWindow (val, widget);
-			IdeApp.CommandService.RegisterTopWindow (wnd);
-			wnd.ShowPopup (widget, previewButtonArea, PopupPosition.Left);
-			wnd.FocusOutEvent += HandleFocusOutEvent;
-			wnd.Destroyed += HandleDestroyed;
-			OnWindowShown (EventArgs.Empty);
-		}
+    public static void Show (ObjectValue val, Control widget, Gdk.Rectangle previewButtonArea)
+    {
+      DestroyWindow ();
+      wnd = new PreviewVisualizerWindow (val, widget);
+      IdeApp.CommandService.RegisterTopWindow (wnd);
+      wnd.ShowPopup (widget, previewButtonArea, PopupPosition.Left);
+      wnd.FocusOutEvent += HandleFocusOutEvent;
+      wnd.Destroyed += HandleDestroyed;
+      OnWindowShown (EventArgs.Empty);
+    }
 
-		private static void HandleFocusOutEvent (object o, Gtk.FocusOutEventArgs args)
-		{
-			DestroyWindow ();
-		}
+    private static void HandleFocusOutEvent (object o, Gtk.FocusOutEventArgs args)
+    {
+      DestroyWindow ();
+    }
 
-		static void HandleDestroyed (object sender, EventArgs e)
-		{
-			wnd = null;
-			OnWindowClosed (EventArgs.Empty);
-		}
+    static void HandleDestroyed (object sender, EventArgs e)
+    {
+      wnd = null;
+      OnWindowClosed (EventArgs.Empty);
+    }
 
-		public static void RepositionWindow (Gdk.Rectangle? newCaret = null)
-		{
-			if (!IsVisible)
-				return;
-			wnd.RepositionWindow (newCaret);
-		}
+    public static void RepositionWindow (Gdk.Rectangle? newCaret = null)
+    {
+      if (!IsVisible)
+        return;
+      wnd.RepositionWindow (newCaret);
+    }
 
-		static PreviewWindowManager ()
-		{
-			if (IdeApp.Workbench != null) {
-				IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => DestroyWindow ();
-			}
-			IdeApp.CommandService.KeyPressed += HandleKeyPressed;
-			DebuggingService.StoppedEvent += delegate {
-				DestroyWindow ();
-			};
-		}
+    static PreviewWindowManager ()
+    {
+      if (IdeApp.Workbench != null) {
+        IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => DestroyWindow ();
+      }
+      IdeApp.CommandService.KeyPressed += HandleKeyPressed;
+      DebuggingService.StoppedEvent += delegate {
+        DestroyWindow ();
+      };
+    }
 
-		static void HandleKeyPressed (object sender, KeyPressArgs e)
-		{
-			if (e.Key == Gdk.Key.Escape) {
-				DestroyWindow ();
-			}
-		}
+    static void HandleKeyPressed (object sender, KeyPressArgs e)
+    {
+      if (e.Key == Gdk.Key.Escape) {
+        DestroyWindow ();
+      }
+    }
 
-		public static void DestroyWindow ()
-		{
-			if (wnd != null) {
-				wnd.FocusOutEvent -= HandleFocusOutEvent;
-				wnd.Destroyed -= HandleDestroyed;
-				wnd.Destroy ();
-				wnd = null;
-			}
-		}
+    public static void DestroyWindow ()
+    {
+      if (wnd != null) {
+        wnd.FocusOutEvent -= HandleFocusOutEvent;
+        wnd.Destroyed -= HandleDestroyed;
+        wnd.Destroy ();
+        wnd = null;
+      }
+    }
 
-		static void OnWindowClosed (EventArgs e)
-		{
-			var handler = WindowClosed;
-			if (handler != null)
-				handler (null, e);
-		}
+    static void OnWindowClosed (EventArgs e)
+    {
+      var handler = WindowClosed;
+      if (handler != null)
+        handler (null, e);
+    }
 
-		public static event EventHandler WindowClosed;
+    public static event EventHandler WindowClosed;
 
-		static void OnWindowShown (EventArgs e)
-		{
-			var handler = WindowShown;
-			if (handler != null)
-				handler (null, e);
-		}
+    static void OnWindowShown (EventArgs e)
+    {
+      var handler = WindowShown;
+      if (handler != null)
+        handler (null, e);
+    }
 
-		public static event EventHandler WindowShown;
-	}
+    public static event EventHandler WindowShown;
+  }
 }
 

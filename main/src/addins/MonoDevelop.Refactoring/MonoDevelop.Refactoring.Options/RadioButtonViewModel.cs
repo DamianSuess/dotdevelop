@@ -28,21 +28,21 @@ using Microsoft.CodeAnalysis.Options;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	internal class RadioButtonViewModel<TOption> : AbstractRadioButtonViewModel
-	{
-		private readonly Option<TOption> _option;
-		private readonly TOption _value;
+  internal class RadioButtonViewModel<TOption> : AbstractRadioButtonViewModel
+  {
+    private readonly Option<TOption> _option;
+    private readonly TOption _value;
 
-		public RadioButtonViewModel (string description, string preview, string group, TOption value, Option<TOption> option, AbstractOptionPreviewViewModel info, OptionSet options)
-			: base (description, preview, info, options, isChecked: BooleanCodeStyleOptionViewModel.GetOptionOrDefault (options, option, info.Language).Equals (value), group: group)
-		{
-			_value = value;
-			_option = option;
-		}
+    public RadioButtonViewModel (string description, string preview, string group, TOption value, Option<TOption> option, AbstractOptionPreviewViewModel info, OptionSet options)
+      : base (description, preview, info, options, isChecked: BooleanCodeStyleOptionViewModel.GetOptionOrDefault (options, option, info.Language).Equals (value), group: group)
+    {
+      _value = value;
+      _option = option;
+    }
 
-		internal override void SetOptionAndUpdatePreview (AbstractOptionPreviewViewModel info, string preview)
-		{
-			info.SetOptionAndUpdatePreview (_value, _option, preview);
-		}
-	}
+    internal override void SetOptionAndUpdatePreview (AbstractOptionPreviewViewModel info, string preview)
+    {
+      info.SetOptionAndUpdatePreview (_value, _option, preview);
+    }
+  }
 }

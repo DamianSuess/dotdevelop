@@ -16,14 +16,14 @@ using System.Windows.Shapes;
 
 namespace WindowsPlatform.MainToolbar
 {
-	/// <summary>
-	/// Interaction logic for Toolbar.xaml
-	/// </summary>
-	public partial class ToolBar : UserControl
-	{
-		public ToolBar ()
-		{
-			InitializeComponent ();
-		}
-	}
+  /// <summary>
+  /// Interaction logic for Toolbar.xaml
+  /// </summary>
+  public partial class ToolBar : UserControl
+  {
+    public ToolBar ()
+    {
+      InitializeComponent ();
+    }
+  }
 }

@@ -30,11 +30,11 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public interface IMementoCapable
-	{
-		ICustomXmlSerializer Memento {
-			get;
-			set;
-		}
-	}
+  public interface IMementoCapable
+  {
+    ICustomXmlSerializer Memento {
+      get;
+      set;
+    }
+  }
 }

@@ -30,33 +30,33 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PendingPackageActionsHandler
-	{
-		/// <summary>
-		/// Returns true if the solution can be closed.
-		/// </summary>
-		public static bool OnSolutionClosing ()
-		{
-			if (!PackageManagementServices.BackgroundPackageActionRunner.IsRunning)
-				return true;
+  class PendingPackageActionsHandler
+  {
+    /// <summary>
+    /// Returns true if the solution can be closed.
+    /// </summary>
+    public static bool OnSolutionClosing ()
+    {
+      if (!PackageManagementServices.BackgroundPackageActionRunner.IsRunning)
+        return true;
 
-			var pendingInfo = PackageManagementServices.BackgroundPackageActionRunner.GetPendingActionsInfo ();
-			if (pendingInfo.IsInstallPending)
-				return AskToStopCurrentPackageActions (true);
-			else if (pendingInfo.IsUninstallPending)
-				return AskToStopCurrentPackageActions (false);
-			else if (pendingInfo.IsRestorePending)
-				PackageManagementServices.BackgroundPackageActionRunner.Cancel ();
+      var pendingInfo = PackageManagementServices.BackgroundPackageActionRunner.GetPendingActionsInfo ();
+      if (pendingInfo.IsInstallPending)
+        return AskToStopCurrentPackageActions (true);
+      else if (pendingInfo.IsUninstallPending)
+        return AskToStopCurrentPackageActions (false);
+      else if (pendingInfo.IsRestorePending)
+        PackageManagementServices.BackgroundPackageActionRunner.Cancel ();
 
-			return true;
-		}
+      return true;
+    }
 
-		static bool AskToStopCurrentPackageActions (bool installing)
-		{
-			using (var dialog = new SolutionClosingDialog (installing)) {
-				dialog.ShowWithParent ();
-				return !dialog.KeepSolutionOpen;
-			}
-		}
-	}
+    static bool AskToStopCurrentPackageActions (bool installing)
+    {
+      using (var dialog = new SolutionClosingDialog (installing)) {
+        dialog.ShowWithParent ();
+        return !dialog.KeepSolutionOpen;
+      }
+    }
+  }
 }

@@ -33,77 +33,77 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects
 {
-	class SdkProjectReader : WorkspaceObjectReader
-	{
-		public override bool CanRead (FilePath file, Type expectedType)
-		{
-			if (!expectedType.IsAssignableFrom (typeof (SolutionItem)))
-				return false;
+  class SdkProjectReader : WorkspaceObjectReader
+  {
+    public override bool CanRead (FilePath file, Type expectedType)
+    {
+      if (!expectedType.IsAssignableFrom (typeof (SolutionItem)))
+        return false;
 
-			if (SdkProjectExtension.IsSupportedProjectFileExtension (file))
-				return IsSdkProjectFile (file);
+      if (SdkProjectExtension.IsSupportedProjectFileExtension (file))
+        return IsSdkProjectFile (file);
 
-			return false;
-		}
+      return false;
+    }
 
-		/// <summary>
-		/// Check the Project element contains an Sdk and ToolsVersion attribute.
-		/// </summary>
-		static bool IsSdkProjectFile (FilePath file)
-		{
-			return GetSdk (file) != null;
-		}
+    /// <summary>
+    /// Check the Project element contains an Sdk and ToolsVersion attribute.
+    /// </summary>
+    static bool IsSdkProjectFile (FilePath file)
+    {
+      return GetSdk (file) != null;
+    }
 
-		/// <summary>
-		/// Returns the first Sdk property defined by the project, if any exists
-		/// </summary>
-		static string GetSdk (FilePath file)
-		{
-			try {
-				// A .NET Core project can define an sdk in any of the following ways
-				// 1) An Sdk attribute on the Project node
-				// 2) An Sdk node as a child of the Project node
-				// 3) An Sdk attribute on any Import node
-				var document = new XmlDocument ();
-				using (var sr = new StreamReader (file))
-					document.Load (sr);
-				XmlNode projectNode = document.SelectSingleNode ("/Project");
-				if (projectNode != null) {
-					XmlAttribute sdkAttr = projectNode.Attributes ["Sdk"];
-					if (sdkAttr != null) {
-						// Found an Sdk definition on the root Project node
-						return sdkAttr.Value;
-					}
+    /// <summary>
+    /// Returns the first Sdk property defined by the project, if any exists
+    /// </summary>
+    static string GetSdk (FilePath file)
+    {
+      try {
+        // A .NET Core project can define an sdk in any of the following ways
+        // 1) An Sdk attribute on the Project node
+        // 2) An Sdk node as a child of the Project node
+        // 3) An Sdk attribute on any Import node
+        var document = new XmlDocument ();
+        using (var sr = new StreamReader (file))
+          document.Load (sr);
+        XmlNode projectNode = document.SelectSingleNode ("/Project");
+        if (projectNode != null) {
+          XmlAttribute sdkAttr = projectNode.Attributes ["Sdk"];
+          if (sdkAttr != null) {
+            // Found an Sdk definition on the root Project node
+            return sdkAttr.Value;
+          }
 
-					var childSdkNode = projectNode.SelectSingleNode ("Sdk");
-					if (childSdkNode != null) {
-						var name = childSdkNode.Attributes ["Name"];
-						if (name != null) {
-							// Found an Sdk definition on an Sdk node
-							return name.Value;
-						}
-					}
+          var childSdkNode = projectNode.SelectSingleNode ("Sdk");
+          if (childSdkNode != null) {
+            var name = childSdkNode.Attributes ["Name"];
+            if (name != null) {
+              // Found an Sdk definition on an Sdk node
+              return name.Value;
+            }
+          }
 
-					foreach (XmlNode importNode in projectNode.SelectNodes ("//Import")) {
-						sdkAttr = importNode.Attributes ["Sdk"];
-						if (sdkAttr != null) {
-							return sdkAttr.Value;
-						}
-					}
-				}
-			} catch {
-				// Ignore
-			}
-			return null;
-		}
+          foreach (XmlNode importNode in projectNode.SelectNodes ("//Import")) {
+            sdkAttr = importNode.Attributes ["Sdk"];
+            if (sdkAttr != null) {
+              return sdkAttr.Value;
+            }
+          }
+        }
+      } catch {
+        // Ignore
+      }
+      return null;
+    }
 
-		public override async Task<SolutionItem> LoadSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName, MSBuildFileFormat expectedFormat, string typeGuid, string itemGuid)
-		{
-			if (CanRead (fileName, typeof (SolutionItem))) {
-				return await MSBuildProjectService.LoadItem (monitor, fileName, MSBuildFileFormat.VS2012, typeGuid, itemGuid, ctx);
-			}
+    public override async Task<SolutionItem> LoadSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName, MSBuildFileFormat expectedFormat, string typeGuid, string itemGuid)
+    {
+      if (CanRead (fileName, typeof (SolutionItem))) {
+        return await MSBuildProjectService.LoadItem (monitor, fileName, MSBuildFileFormat.VS2012, typeGuid, itemGuid, ctx);
+      }
 
-			throw new NotSupportedException ();
-		}
-	}
+      throw new NotSupportedException ();
+    }
+  }
 }

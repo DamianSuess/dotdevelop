@@ -29,47 +29,47 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class ToggleButtonBackend: ButtonBackend, IToggleButtonBackend
-	{
-		NSCellStateValue lastState;
+  public class ToggleButtonBackend: ButtonBackend, IToggleButtonBackend
+  {
+    NSCellStateValue lastState;
 
-		public bool Active {
-			get { return Widget.State == NSCellStateValue.On; }
-			set {
-				Widget.State = value? NSCellStateValue.On : NSCellStateValue.Off;
-				NotifyToggle ();
-			}
-		}
+    public bool Active {
+      get { return Widget.State == NSCellStateValue.On; }
+      set {
+        Widget.State = value? NSCellStateValue.On : NSCellStateValue.Off;
+        NotifyToggle ();
+      }
+    }
 
-		public new IToggleButtonEventSink EventSink {
-			get { return (IToggleButtonEventSink) base.EventSink; }
-		}
+    public new IToggleButtonEventSink EventSink {
+      get { return (IToggleButtonEventSink) base.EventSink; }
+    }
 
-		public ToggleButtonBackend ()
-		{
-		}
-		
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			Widget.SetButtonType (NSButtonType.PushOnPushOff);
-			lastState = Widget.State = NSCellStateValue.Off;
-			((MacButton)Widget).ActivatedInternal += (obj) => NotifyToggle();
-		}
+    public ToggleButtonBackend ()
+    {
+    }
+    
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      Widget.SetButtonType (NSButtonType.PushOnPushOff);
+      lastState = Widget.State = NSCellStateValue.Off;
+      ((MacButton)Widget).ActivatedInternal += (obj) => NotifyToggle();
+    }
 
-		internal void NotifyToggle ()
-		{
-			if (lastState != Widget.State) {
-				switch (((Button)Frontend).Style) {
-				case ButtonStyle.Borderless:
-				case ButtonStyle.Flat:
-					Widget.ShowsBorderOnlyWhileMouseInside = !Active;
-					break;
-				}
-				lastState = Widget.State;
-				ApplicationContext.InvokeUserCode (EventSink.OnToggled);
-			}
-		}
-	}
+    internal void NotifyToggle ()
+    {
+      if (lastState != Widget.State) {
+        switch (((Button)Frontend).Style) {
+        case ButtonStyle.Borderless:
+        case ButtonStyle.Flat:
+          Widget.ShowsBorderOnlyWhileMouseInside = !Active;
+          break;
+        }
+        lastState = Widget.State;
+        ApplicationContext.InvokeUserCode (EventSink.OnToggled);
+      }
+    }
+  }
 }
 

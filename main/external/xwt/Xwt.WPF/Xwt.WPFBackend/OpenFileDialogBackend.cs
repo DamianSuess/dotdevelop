@@ -30,14 +30,14 @@ using WindowsOpenFileDialog = Microsoft.Win32.OpenFileDialog;
 
 namespace Xwt.WPFBackend
 {
-	public class OpenFileDialogBackend
-		: FileDialogBackend<WindowsOpenFileDialog>, IOpenFileDialogBackend
-	{
-		public override void Initialize (IEnumerable<FileDialogFilter> newFilters, bool multiselect, string initialFileName)
-		{
-			this.dialog = new WindowsOpenFileDialog();
-			base.Initialize (newFilters, multiselect, initialFileName);
-			this.dialog.Multiselect = multiselect;
-		}
-	}
+  public class OpenFileDialogBackend
+    : FileDialogBackend<WindowsOpenFileDialog>, IOpenFileDialogBackend
+  {
+    public override void Initialize (IEnumerable<FileDialogFilter> newFilters, bool multiselect, string initialFileName)
+    {
+      this.dialog = new WindowsOpenFileDialog();
+      base.Initialize (newFilters, multiselect, initialFileName);
+      this.dialog.Multiselect = multiselect;
+    }
+  }
 }

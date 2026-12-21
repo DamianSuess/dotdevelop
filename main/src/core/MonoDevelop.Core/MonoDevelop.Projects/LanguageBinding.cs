@@ -32,77 +32,77 @@ using System.Linq;
 
 namespace MonoDevelop.Projects
 {
-	public class LanguageBinding
-	{
-		string[] fileExtensions;
-		string codeDomTypeName;
-		RuntimeAddin addin;
-		CodeDomProvider codeDomProvider;
-		bool? supportsPartialTypes;
+  public class LanguageBinding
+  {
+    string[] fileExtensions;
+    string codeDomTypeName;
+    RuntimeAddin addin;
+    CodeDomProvider codeDomProvider;
+    bool? supportsPartialTypes;
 
-		public string Language { get; protected set; }
-			
-		public string SingleLineCommentTag { get; protected set; }
+    public string Language { get; protected set; }
+      
+    public string SingleLineCommentTag { get; protected set; }
 
-		public string BlockCommentStartTag { get; protected set; }
+    public string BlockCommentStartTag { get; protected set; }
 
-		public string BlockCommentEndTag { get; protected set; }
+    public string BlockCommentEndTag { get; protected set; }
 
-		public bool SupportsPartialTypes {
-			get {
-				if (!supportsPartialTypes.HasValue && codeDomTypeName != null)
-					supportsPartialTypes = GetCodeDomProvider ().Supports (GeneratorSupport.PartialTypes);
-				return supportsPartialTypes ?? false;
-			}
-			set {
-				supportsPartialTypes = value;
-			}
-		}
+    public bool SupportsPartialTypes {
+      get {
+        if (!supportsPartialTypes.HasValue && codeDomTypeName != null)
+          supportsPartialTypes = GetCodeDomProvider ().Supports (GeneratorSupport.PartialTypes);
+        return supportsPartialTypes ?? false;
+      }
+      set {
+        supportsPartialTypes = value;
+      }
+    }
 
-		public virtual bool IsSourceCodeFile (FilePath fileName)
-		{
-			if (fileExtensions != null && fileExtensions.Length > 0)
-				return fileExtensions.Any (ex => StringComparer.OrdinalIgnoreCase.Equals (fileName.Extension, ex));
-			throw new NotImplementedException ();
-		}
+    public virtual bool IsSourceCodeFile (FilePath fileName)
+    {
+      if (fileExtensions != null && fileExtensions.Length > 0)
+        return fileExtensions.Any (ex => StringComparer.OrdinalIgnoreCase.Equals (fileName.Extension, ex));
+      throw new NotImplementedException ();
+    }
 
-		public virtual FilePath GetFileName (FilePath fileNameWithoutExtension)
-		{
-			if (fileExtensions != null && fileExtensions.Length > 0)
-				return fileNameWithoutExtension + fileExtensions [0];
-			throw new NotImplementedException ();
-		}
+    public virtual FilePath GetFileName (FilePath fileNameWithoutExtension)
+    {
+      if (fileExtensions != null && fileExtensions.Length > 0)
+        return fileNameWithoutExtension + fileExtensions [0];
+      throw new NotImplementedException ();
+    }
 
-		public virtual CodeDomProvider GetCodeDomProvider ()
-		{
-			if (codeDomTypeName != null) {
-				if (codeDomProvider == null)
-					codeDomProvider = (CodeDomProvider) addin.CreateInstance (codeDomTypeName, true);
-				return codeDomProvider;
-			}
-			return null;
-		}
+    public virtual CodeDomProvider GetCodeDomProvider ()
+    {
+      if (codeDomTypeName != null) {
+        if (codeDomProvider == null)
+          codeDomProvider = (CodeDomProvider) addin.CreateInstance (codeDomTypeName, true);
+        return codeDomProvider;
+      }
+      return null;
+    }
 
-		internal void InitFromNode (LanguageBindingExtensionNode node)
-		{
-			Language = node.Id;
+    internal void InitFromNode (LanguageBindingExtensionNode node)
+    {
+      Language = node.Id;
 
-			if (!string.IsNullOrEmpty (node.SingleLineCommentTag))
-				SingleLineCommentTag = node.SingleLineCommentTag;
-			
-			if (!string.IsNullOrEmpty (node.BlockCommentStartTag))
-				BlockCommentStartTag = node.BlockCommentStartTag;
-			
-			if (!string.IsNullOrEmpty (node.BlockCommentEndTag))
-				BlockCommentEndTag = node.BlockCommentEndTag;
-			
-			if (node.SupportedExtensions != null && node.SupportedExtensions.Length > 0)
-				fileExtensions = node.SupportedExtensions;
-			
-			if (!string.IsNullOrEmpty (node.CodeDomType)) {
-				codeDomTypeName = node.CodeDomType;
-				addin = node.Addin;
-			}
-		}
-	}
+      if (!string.IsNullOrEmpty (node.SingleLineCommentTag))
+        SingleLineCommentTag = node.SingleLineCommentTag;
+      
+      if (!string.IsNullOrEmpty (node.BlockCommentStartTag))
+        BlockCommentStartTag = node.BlockCommentStartTag;
+      
+      if (!string.IsNullOrEmpty (node.BlockCommentEndTag))
+        BlockCommentEndTag = node.BlockCommentEndTag;
+      
+      if (node.SupportedExtensions != null && node.SupportedExtensions.Length > 0)
+        fileExtensions = node.SupportedExtensions;
+      
+      if (!string.IsNullOrEmpty (node.CodeDomType)) {
+        codeDomTypeName = node.CodeDomType;
+        addin = node.Addin;
+      }
+    }
+  }
 }

@@ -28,16 +28,16 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class SeparatorBackend: WidgetBackend, ISeparatorBackend
-	{
-		public void Initialize (Orientation dir)
-		{
-			if (dir == Orientation.Horizontal)
-				Widget = new Gtk.HSeparator ();
-			else
-				Widget = new Gtk.VSeparator ();
-			Widget.Show ();
-		}
-	}
+  public class SeparatorBackend: WidgetBackend, ISeparatorBackend
+  {
+    public void Initialize (Orientation dir)
+    {
+      if (dir == Orientation.Horizontal)
+        Widget = new Gtk.HSeparator ();
+      else
+        Widget = new Gtk.VSeparator ();
+      Widget.Show ();
+    }
+  }
 }
 

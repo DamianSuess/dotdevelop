@@ -37,40 +37,40 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.DesignerSupport
 {
-	public class SwitchBetweenRelatedFilesCommand : CommandHandler
-	{
-		IEnumerable<ProjectFile> GetFileGroup (ProjectFile currentFile)
-		{
-			var parent = currentFile.DependsOnFile ?? currentFile;
-			var children = parent.DependentChildren;
-			if (children != null) {
-				yield return parent;
-				foreach (var c in children)
-					if (!CodeBehind.IsDesignerFile (c.FilePath))
-						yield return c;
-			}
-		}
+  public class SwitchBetweenRelatedFilesCommand : CommandHandler
+  {
+    IEnumerable<ProjectFile> GetFileGroup (ProjectFile currentFile)
+    {
+      var parent = currentFile.DependsOnFile ?? currentFile;
+      var children = parent.DependentChildren;
+      if (children != null) {
+        yield return parent;
+        foreach (var c in children)
+          if (!CodeBehind.IsDesignerFile (c.FilePath))
+            yield return c;
+      }
+    }
 
-		protected override void Run ()
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			var projectFile = ((Project)doc.Owner).GetProjectFile (doc.FileName);
-			var files = GetFileGroup (projectFile).ToList ();
-			for (int i = 0; i < files.Count; i++) {
-				if (projectFile.Equals (files[i]))
-					IdeApp.Workbench.OpenDocument (files[(i+1)%(files.Count)].FilePath, null, true);
-			}
-		}
+    protected override void Run ()
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      var projectFile = ((Project)doc.Owner).GetProjectFile (doc.FileName);
+      var files = GetFileGroup (projectFile).ToList ();
+      for (int i = 0; i < files.Count; i++) {
+        if (projectFile.Equals (files[i]))
+          IdeApp.Workbench.OpenDocument (files[(i+1)%(files.Count)].FilePath, null, true);
+      }
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = info.Visible = false;
-			var doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.Owner == null)
-				return;
-			
-			var projectFile = (doc.Owner as Project)?.GetProjectFile (doc.FileName);
-			info.Enabled = info.Visible = projectFile != null && GetFileGroup (projectFile).Count () > 1;
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = info.Visible = false;
+      var doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.Owner == null)
+        return;
+      
+      var projectFile = (doc.Owner as Project)?.GetProjectFile (doc.FileName);
+      info.Enabled = info.Visible = projectFile != null && GetFileGroup (projectFile).Count () > 1;
+    }
+  }
 }

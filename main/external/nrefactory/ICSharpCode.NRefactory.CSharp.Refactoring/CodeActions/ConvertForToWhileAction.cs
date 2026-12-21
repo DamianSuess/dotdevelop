@@ -28,29 +28,29 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Convert 'for' loop to 'while'", Description = "Works on 'for' loops.")]
-	public class ConvertForToWhileAction : SpecializedCodeAction<ForStatement>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, ForStatement node)
-		{
-			if (!node.ForToken.Contains(context.Location))
-				return null;
-			return new CodeAction(
-				context.TranslateString("Convert to 'while'"),
-				script => {
-					var body = node.EmbeddedStatement.Clone();
-					var blockStatement = body as BlockStatement ?? new BlockStatement { Statements = { body } };
-					blockStatement.Statements.AddRange(node.Iterators.Select(i => i.Clone ()));
-					var whileStatement = new WhileStatement(node.Condition.IsNull ? new PrimitiveExpression(true) : node.Condition.Clone(), blockStatement);
-					foreach (var init in node.Initializers) {
-						var stmt = init.Clone();
-						stmt.Role = BlockStatement.StatementRole;
-						script.InsertBefore(node, stmt);
-					}
-					script.Replace(node, whileStatement);
-				},
-				node
-			);
-		}
-	}
+  [ContextAction("Convert 'for' loop to 'while'", Description = "Works on 'for' loops.")]
+  public class ConvertForToWhileAction : SpecializedCodeAction<ForStatement>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, ForStatement node)
+    {
+      if (!node.ForToken.Contains(context.Location))
+        return null;
+      return new CodeAction(
+        context.TranslateString("Convert to 'while'"),
+        script => {
+          var body = node.EmbeddedStatement.Clone();
+          var blockStatement = body as BlockStatement ?? new BlockStatement { Statements = { body } };
+          blockStatement.Statements.AddRange(node.Iterators.Select(i => i.Clone ()));
+          var whileStatement = new WhileStatement(node.Condition.IsNull ? new PrimitiveExpression(true) : node.Condition.Clone(), blockStatement);
+          foreach (var init in node.Initializers) {
+            var stmt = init.Clone();
+            stmt.Role = BlockStatement.StatementRole;
+            script.InsertBefore(node, stmt);
+          }
+          script.Replace(node, whileStatement);
+        },
+        node
+      );
+    }
+  }
 }

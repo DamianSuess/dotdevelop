@@ -30,25 +30,25 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	[Obsolete]
-	public class RecentPackageInfo
-	{
-		string version;
-		
-		public RecentPackageInfo()
-		{
-		}
-		
-		public string Id { get; set; }
-		
-		public string Version {
-			get { return version; }
-			set { version = value; }
-		}
-		
-		public override string ToString()
-		{
-			return String.Format("[RecentPackageInfo Id={0}, Version={1}]", Id, Version);
-		}
-	}
+  [Obsolete]
+  public class RecentPackageInfo
+  {
+    string version;
+    
+    public RecentPackageInfo()
+    {
+    }
+    
+    public string Id { get; set; }
+    
+    public string Version {
+      get { return version; }
+      set { version = value; }
+    }
+    
+    public override string ToString()
+    {
+      return String.Format("[RecentPackageInfo Id={0}, Version={1}]", Id, Version);
+    }
+  }
 }

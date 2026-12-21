@@ -30,15 +30,15 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface ITask<TResult>
-	{
-		void Start();
-		void Cancel();
-		
-		TResult Result { get; }
-		
-		bool IsCancelled { get; }
-		bool IsFaulted { get; }
-		AggregateException Exception { get; }
-	}
+  internal interface ITask<TResult>
+  {
+    void Start();
+    void Cancel();
+    
+    TResult Result { get; }
+    
+    bool IsCancelled { get; }
+    bool IsFaulted { get; }
+    AggregateException Exception { get; }
+  }
 }

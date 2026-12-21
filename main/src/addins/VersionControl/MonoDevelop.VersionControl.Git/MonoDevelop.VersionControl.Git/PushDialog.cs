@@ -34,93 +34,93 @@ using System.Threading;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	partial class PushDialog : Gtk.Dialog
-	{
-		readonly GitRepository repo;
+  partial class PushDialog : Gtk.Dialog
+  {
+    readonly GitRepository repo;
 
-		public PushDialog (GitRepository repo)
-		{
-			this.Build ();
-			this.repo = repo;
-			//HasSeparator = false;
+    public PushDialog (GitRepository repo)
+    {
+      this.Build ();
+      this.repo = repo;
+      //HasSeparator = false;
 
-			this.UseNativeContextMenus ();
+      this.UseNativeContextMenus ();
 
-			//changeList.DiffLoader = DiffLoader;
-			var token = destroyTokenSource.Token;
+      //changeList.DiffLoader = DiffLoader;
+      var token = destroyTokenSource.Token;
 
-			Task.Run (async () => (await repo.GetRemotesAsync (token), await repo.GetCurrentRemoteAsync (token))).ContinueWith (t => {
-				if (token.IsCancellationRequested)
-					return;
-				var tuple = t.Result;
+      Task.Run (async () => (await repo.GetRemotesAsync (token), await repo.GetCurrentRemoteAsync (token))).ContinueWith (t => {
+        if (token.IsCancellationRequested)
+          return;
+        var tuple = t.Result;
 
-				var list = new List<string> (tuple.Item1.Select (r => r.Name));
-				//foreach (string s in list)
-					//remoteCombo.AppendText (s);
-				remoteCombo.Active = list.IndexOf (t.Result.Item2);
-			}, token, TaskContinuationOptions.NotOnCanceled, Runtime.MainTaskScheduler).Ignore ();
+        var list = new List<string> (tuple.Item1.Select (r => r.Name));
+        //foreach (string s in list)
+          //remoteCombo.AppendText (s);
+        remoteCombo.Active = list.IndexOf (t.Result.Item2);
+      }, token, TaskContinuationOptions.NotOnCanceled, Runtime.MainTaskScheduler).Ignore ();
 
-			UpdateChangeSet ();
-		}
+      UpdateChangeSet ();
+    }
 
-		//public string SelectedRemote {
-			//get { return remoteCombo.ActiveText; }
-		//}
+    //public string SelectedRemote {
+      //get { return remoteCombo.ActiveText; }
+    //}
 
-		// public string SelectedRemoteBranch {
-		// 	get { return branchCombo.ActiveText; }
-		// }
+    // public string SelectedRemoteBranch {
+    //   get { return branchCombo.ActiveText; }
+    // }
 
-		void UpdateRemoteBranches ()
-		{
-			((Gtk.ListStore)branchCombo.Model).Clear ();
-			if (remoteCombo.Active == -1) {
-				branchCombo.Sensitive = false;
-				return;
-			}
-			branchCombo.Sensitive = true;
-			var token = destroyTokenSource.Token;
-			//repo.GetRemoteBranchesAsync (remoteCombo.ActiveText).ContinueWith (t => {
-			//	if (token.IsCancellationRequested)
-			//		return;
-			//	var list = t.Result;
-				//foreach (string s in list)
-				//	branchCombo.AppendText (s);
-			//	branchCombo.Active = list.IndexOf (repo.GetCurrentBranch ());
-			//}, token, TaskContinuationOptions.NotOnCanceled, Runtime.MainTaskScheduler).Ignore ();
-		}
+    void UpdateRemoteBranches ()
+    {
+      ((Gtk.ListStore)branchCombo.Model).Clear ();
+      if (remoteCombo.Active == -1) {
+        branchCombo.Sensitive = false;
+        return;
+      }
+      branchCombo.Sensitive = true;
+      var token = destroyTokenSource.Token;
+      //repo.GetRemoteBranchesAsync (remoteCombo.ActiveText).ContinueWith (t => {
+      //  if (token.IsCancellationRequested)
+      //    return;
+      //  var list = t.Result;
+        //foreach (string s in list)
+        //  branchCombo.AppendText (s);
+      //  branchCombo.Active = list.IndexOf (repo.GetCurrentBranch ());
+      //}, token, TaskContinuationOptions.NotOnCanceled, Runtime.MainTaskScheduler).Ignore ();
+    }
 
-		void UpdateChangeSet ()
-		{
-			if (remoteCombo.Active == -1 || branchCombo.Active == -1) {
-				changeList.Clear ();
-				return;
-			}
-			//ChangeSet changeSet = repo.GetPushChangeSet (remoteCombo.ActiveText, branchCombo.ActiveText);
-			//changeList.Load (changeSet);
-		}
+    void UpdateChangeSet ()
+    {
+      if (remoteCombo.Active == -1 || branchCombo.Active == -1) {
+        changeList.Clear ();
+        return;
+      }
+      //ChangeSet changeSet = repo.GetPushChangeSet (remoteCombo.ActiveText, branchCombo.ActiveText);
+      //changeList.Load (changeSet);
+    }
 
-		// DiffInfo[] DiffLoader (FilePath path)
-		// {
-		// 	return repo.GetPushDiff (remoteCombo.ActiveText, branchCombo.ActiveText);
-		// }
+    // DiffInfo[] DiffLoader (FilePath path)
+    // {
+    //   return repo.GetPushDiff (remoteCombo.ActiveText, branchCombo.ActiveText);
+    // }
 
-		protected virtual void OnRemoteComboChanged (object sender, System.EventArgs e)
-		{
-			UpdateRemoteBranches ();
-		}
+    protected virtual void OnRemoteComboChanged (object sender, System.EventArgs e)
+    {
+      UpdateRemoteBranches ();
+    }
 
-		protected virtual void OnBranchComboChanged (object sender, System.EventArgs e)
-		{
-			UpdateChangeSet ();
-		}
+    protected virtual void OnBranchComboChanged (object sender, System.EventArgs e)
+    {
+      UpdateChangeSet ();
+    }
 
-		CancellationTokenSource destroyTokenSource = new CancellationTokenSource ();
+    CancellationTokenSource destroyTokenSource = new CancellationTokenSource ();
 
-		protected override void OnDestroyed ()
-		{
-			destroyTokenSource.Cancel ();
-			base.OnDestroyed ();
-		}
-	}
+    protected override void OnDestroyed ()
+    {
+      destroyTokenSource.Cancel ();
+      base.OnDestroyed ();
+    }
+  }
 }

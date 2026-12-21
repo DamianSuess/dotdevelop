@@ -28,14 +28,14 @@ using System;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	[AttributeUsage (AttributeTargets.Class)]
-	public class MSBuildImportAttribute: Attribute
-	{
-		public MSBuildImportAttribute (string project)
-		{
-			Project = project;
-		}
-		
-		public string Project { get; set; }
-	}
+  [AttributeUsage (AttributeTargets.Class)]
+  public class MSBuildImportAttribute: Attribute
+  {
+    public MSBuildImportAttribute (string project)
+    {
+      Project = project;
+    }
+    
+    public string Project { get; set; }
+  }
 }

@@ -31,60 +31,60 @@ using MonoDevelop.Ide.Editor;
 namespace Mono.TextEditor
 {
 
-	interface ITextEditorOptions : IDisposable
-	{
-		double Zoom { get; set; }
-		bool CanZoomIn { get; }
-		bool CanZoomOut { get; }
-		bool CanResetZoom { get; }
-		void ZoomIn ();
-		void ZoomOut ();
-		void ZoomReset ();
+  interface ITextEditorOptions : IDisposable
+  {
+    double Zoom { get; set; }
+    bool CanZoomIn { get; }
+    bool CanZoomOut { get; }
+    bool CanResetZoom { get; }
+    void ZoomIn ();
+    void ZoomOut ();
+    void ZoomReset ();
 
-		string IndentationString { get; }
+    string IndentationString { get; }
 
-		IWordFindStrategy WordFindStrategy { get; set; }
+    IWordFindStrategy WordFindStrategy { get; set; }
 
-		bool AllowTabsAfterNonTabs { get; set; }
-		bool HighlightMatchingBracket { get; set; }
-		bool TabsToSpaces { get; set; }
-		int IndentationSize { get; set; }
-		int TabSize { get; set; }
-		bool ShowIconMargin { get; set; }
-		bool ShowLineNumberMargin { get; set; }
-		bool ShowFoldMargin { get; set; }
-		bool HighlightCaretLine { get; set; }
-		int RulerColumn { get; set; }
-		bool ShowRuler { get; set; }
-		IndentStyle IndentStyle { get; set; }
-		bool OverrideDocumentEolMarker { get; set; }
-		bool EnableSyntaxHighlighting { get; set; }
-		bool EnableAnimations { get; }
-		bool EnableSelectionWrappingKeys { get; }
-		bool SmartBackspace { get; }
+    bool AllowTabsAfterNonTabs { get; set; }
+    bool HighlightMatchingBracket { get; set; }
+    bool TabsToSpaces { get; set; }
+    int IndentationSize { get; set; }
+    int TabSize { get; set; }
+    bool ShowIconMargin { get; set; }
+    bool ShowLineNumberMargin { get; set; }
+    bool ShowFoldMargin { get; set; }
+    bool HighlightCaretLine { get; set; }
+    int RulerColumn { get; set; }
+    bool ShowRuler { get; set; }
+    IndentStyle IndentStyle { get; set; }
+    bool OverrideDocumentEolMarker { get; set; }
+    bool EnableSyntaxHighlighting { get; set; }
+    bool EnableAnimations { get; }
+    bool EnableSelectionWrappingKeys { get; }
+    bool SmartBackspace { get; }
 
-		bool EnableQuickDiff { get; set; }
+    bool EnableQuickDiff { get; set; }
 
-		bool DrawIndentationMarkers { get; set; }
+    bool DrawIndentationMarkers { get; set; }
 
-		bool WrapLines { get; set; }
-		string FontName { get; set; }
-		Pango.FontDescription Font { get; }
+    bool WrapLines { get; set; }
+    string FontName { get; set; }
+    Pango.FontDescription Font { get; }
 
-		string GutterFontName { get; set; }
-		Pango.FontDescription GutterFont { get; }
+    string GutterFontName { get; set; }
+    Pango.FontDescription GutterFont { get; }
 
-		string EditorThemeName { get; set; }
-		string DefaultEolMarker { get; set; }
+    string EditorThemeName { get; set; }
+    string DefaultEolMarker { get; set; }
 
-		ShowWhitespaces ShowWhitespaces { get; set; }
-		IncludeWhitespaces IncludeWhitespaces { get; set; }
+    ShowWhitespaces ShowWhitespaces { get; set; }
+    IncludeWhitespaces IncludeWhitespaces { get; set; }
 
-		bool GenerateFormattingUndoStep { get; set; }
-		event EventHandler ZoomChanged;
+    bool GenerateFormattingUndoStep { get; set; }
+    event EventHandler ZoomChanged;
 
-		MonoDevelop.Ide.Editor.Highlighting.EditorTheme GetEditorTheme ();
+    MonoDevelop.Ide.Editor.Highlighting.EditorTheme GetEditorTheme ();
 
-		event EventHandler Changed;
-	}
+    event EventHandler Changed;
+  }
 }

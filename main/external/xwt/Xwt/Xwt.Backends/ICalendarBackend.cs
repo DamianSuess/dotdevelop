@@ -27,22 +27,22 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICalendarBackend : IWidgetBackend
-	{
-		DateTime Date { get; set; }
+  public interface ICalendarBackend : IWidgetBackend
+  {
+    DateTime Date { get; set; }
 
-		DateTime MinimumDate { get; set; }
+    DateTime MinimumDate { get; set; }
 
-		DateTime MaximumDate { get; set; }
-	}
+    DateTime MaximumDate { get; set; }
+  }
 
-	public interface ICalendarEventSink: IWidgetEventSink
-	{
-		void OnValueChanged ();
-	}
+  public interface ICalendarEventSink: IWidgetEventSink
+  {
+    void OnValueChanged ();
+  }
 
-	public enum CalendarEvent
-	{
-		ValueChanged,
-	}
+  public enum CalendarEvent
+  {
+    ValueChanged,
+  }
 }

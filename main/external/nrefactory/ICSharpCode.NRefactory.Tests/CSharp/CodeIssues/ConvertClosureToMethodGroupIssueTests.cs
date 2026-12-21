@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertClosureToMethodGroupIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleVoidLambda ()
-		{
-			var input = @"using System;
+  [TestFixture]
+  public class ConvertClosureToMethodGroupIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleVoidLambda ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -45,11 +45,11 @@ class Foo
 	}
 	void MyMethod(int foo, int bar) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -58,12 +58,12 @@ class Foo
 	}
 	void MyMethod(int foo, int bar) {}
 }");
-		}
-		
-		[Test]
-		public void TestSimpleBoolLambda ()
-		{
-			var input = @"using System;
+    }
+    
+    [Test]
+    public void TestSimpleBoolLambda ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -72,11 +72,11 @@ class Foo
 	}
 	bool MyMethod(int foo, int bar) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -85,12 +85,12 @@ class Foo
 	}
 	bool MyMethod(int foo, int bar) {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLambdaWithBody ()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestLambdaWithBody ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -99,11 +99,11 @@ class Foo
 	}
 	void MyMethod(int foo, int bar) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -112,12 +112,12 @@ class Foo
 	}
 	void MyMethod(int foo, int bar) {}
 }");
-		}
+    }
 
-		[Test]
-		public void Lambda_SwapParameterOrder ()
-		{
-			var input = @"using System;
+    [Test]
+    public void Lambda_SwapParameterOrder ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -126,16 +126,16 @@ class Foo
 	}
 	void MyMethod(int foo, int bar) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestSimpleAnonymousMethod ()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestSimpleAnonymousMethod ()
+    {
+      var input = @"using System;
 class Foo
 {
 	int MyMethod (int x, int y) { return x * y; }
@@ -145,11 +145,11 @@ class Foo
 		Func<int, int, int> action = $delegate(int foo, int bar) { return MyMethod (foo, bar); };
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"using System;
 class Foo
 {
 	int MyMethod (int x, int y) { return x * y; }
@@ -159,12 +159,12 @@ class Foo
 		Func<int, int, int> action = MyMethod;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipComplexCase ()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestSkipComplexCase ()
+    {
+      var input = @"using System;
 using System.Linq;
 
 class Foo
@@ -176,16 +176,16 @@ class Foo
 		Func<char[]> action = $() => str.Where (c => c != 'a').ToArray ();
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void CallInvolvesOptionalParameter ()
-		{
-			var input = @"using System;
+    [Test]
+    public void CallInvolvesOptionalParameter ()
+    {
+      var input = @"using System;
 class Foo
 {
 	int MyMethod (int x, int y = 1) { return x * y; }
@@ -195,16 +195,16 @@ class Foo
 		Func<int, int> action = $foo => MyMethod (foo);
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void CallExpandsParams ()
-		{
-			var input = @"using System;
+    [Test]
+    public void CallExpandsParams ()
+    {
+      var input = @"using System;
 class Foo
 {
 	int MyMethod (params object[] args) { return 0; }
@@ -214,19 +214,19 @@ class Foo
 		Func<string, int> action = $foo => MyMethod (foo);
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		/// <summary>
-		/// Bug 12184 - Expression can be reduced to delegate fix can create ambiguity
-		/// </summary>
-		[Test]
-		public void TestBug12184 ()
-		{
-			var input = @"using System;
+    /// <summary>
+    /// Bug 12184 - Expression can be reduced to delegate fix can create ambiguity
+    /// </summary>
+    [Test]
+    public void TestBug12184 ()
+    {
+      var input = @"using System;
 using System.Threading.Tasks;
 
 class C
@@ -239,28 +239,28 @@ class C
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-/*			CheckFix (context, issues, @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+/*      CheckFix (context, issues, @"using System;
 using System.Threading.Tasks;
 
 class C
 {
-	public static C GetResponse () { return null; }
+  public static C GetResponse () { return null; }
 
-	public static void Foo ()
-	{
-		Task.Factory.StartNew ((Func<C>)GetResponse);
-	}
+  public static void Foo ()
+  {
+    Task.Factory.StartNew ((Func<C>)GetResponse);
+  }
 }");*/
 
-		}
+    }
 
-		[Test]
-		public void Return_ReferenceConversion ()
-		{
-			var input = @"using System;
+    [Test]
+    public void Return_ReferenceConversion ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -269,16 +269,16 @@ class Foo
 	}
 	string MyMethod(int foo) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
-		
-		[Test]
-		public void Return_BoxingConversion ()
-		{
-			var input = @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
+    
+    [Test]
+    public void Return_BoxingConversion ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -287,16 +287,16 @@ class Foo
 	}
 	bool MyMethod(int foo) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void Parameter_ReferenceConversion ()
-		{
-			var input = @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void Parameter_ReferenceConversion ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -305,16 +305,16 @@ class Foo
 	}
 	void MyMethod(object foo) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
-		
-		[Test]
-		public void Parameter_BoxingConversion ()
-		{
-			var input = @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
+    
+    [Test]
+    public void Parameter_BoxingConversion ()
+    {
+      var input = @"using System;
 class Foo
 {
 	void Bar (string str)
@@ -323,19 +323,19 @@ class Foo
 	}
 	void MyMethod(object foo) {}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertClosureToMethodGroupIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		/// <summary>
-		/// Bug 14759 - Lambda expression can be simplified to method group issue
-		/// </summary>
-		[Test]
-		public void TestBug14759 ()
-		{
-			TestWrongContext<ConvertClosureToMethodGroupIssue>(@"using System;
+    /// <summary>
+    /// Bug 14759 - Lambda expression can be simplified to method group issue
+    /// </summary>
+    [Test]
+    public void TestBug14759 ()
+    {
+      TestWrongContext<ConvertClosureToMethodGroupIssue>(@"using System;
 using System.Collections.Generic;
 
 class C
@@ -353,12 +353,12 @@ class C
 		list.ForEach (u => DoStuff (u));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTargetCollision ()
-		{
-			TestWrongContext<ConvertClosureToMethodGroupIssue>(@"
+    [Test]
+    public void TestTargetCollision ()
+    {
+      TestWrongContext<ConvertClosureToMethodGroupIssue>(@"
 using System;
 
 class Program
@@ -371,15 +371,15 @@ class Program
 		Foo (i => Console.WriteLine (i));
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 15868 - Wrong context for Anonymous method can be simplified to method group
-		/// </summary>
-		[Test]
-		public void TestBug15868 ()
-		{
-			TestWrongContext<ConvertClosureToMethodGroupIssue>(@"
+    /// <summary>
+    /// Bug 15868 - Wrong context for Anonymous method can be simplified to method group
+    /// </summary>
+    [Test]
+    public void TestBug15868 ()
+    {
+      TestWrongContext<ConvertClosureToMethodGroupIssue>(@"
 using System;
 
 delegate bool FooBar ();
@@ -394,11 +394,11 @@ public class MyClass
 	}
 }
 ");
-		}
-		[Test]
-		public void TestBug15868Case2 ()
-		{
-			Test<ConvertClosureToMethodGroupIssue>(@"
+    }
+    [Test]
+    public void TestBug15868Case2 ()
+    {
+      Test<ConvertClosureToMethodGroupIssue>(@"
 using System;
 
 delegate bool FooBar ();
@@ -427,8 +427,8 @@ public class MyClass
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

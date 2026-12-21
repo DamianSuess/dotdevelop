@@ -31,131 +31,131 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring.ExtractMethod
 {
-	
-	public enum VariableState {
-		None,
-		Used,
-		Changed
-	}
-	
-	
-	public class VariableUsageAnalyzation : DepthFirstAstVisitor
-	{
-		readonly RefactoringContext context;
-		readonly List<IVariable> usedVariables;
-		
-		Dictionary<IVariable, VariableState> states = new Dictionary<IVariable, VariableState> ();
-		
-		TextLocation startLocation = TextLocation.Empty;
-		TextLocation endLocation = TextLocation.Empty;
-		
-		public VariableUsageAnalyzation (RefactoringContext context, List<IVariable> usedVariables)
-		{
-			this.context = context;
-			this.usedVariables = usedVariables;
-		}
+  
+  public enum VariableState {
+    None,
+    Used,
+    Changed
+  }
+  
+  
+  public class VariableUsageAnalyzation : DepthFirstAstVisitor
+  {
+    readonly RefactoringContext context;
+    readonly List<IVariable> usedVariables;
+    
+    Dictionary<IVariable, VariableState> states = new Dictionary<IVariable, VariableState> ();
+    
+    TextLocation startLocation = TextLocation.Empty;
+    TextLocation endLocation = TextLocation.Empty;
+    
+    public VariableUsageAnalyzation (RefactoringContext context, List<IVariable> usedVariables)
+    {
+      this.context = context;
+      this.usedVariables = usedVariables;
+    }
 
-		public bool Has(IVariable variable)
-		{
-			return states.ContainsKey (variable);
-		}
-		
-		public void SetAnalyzedRange(AstNode start, AstNode end, bool startInclusive = true, bool endInclusive = true)
-		{
-			if (start == null)
-				throw new ArgumentNullException("start");
-			if (end == null)
-				throw new ArgumentNullException("end");
-			startLocation = startInclusive ? start.StartLocation : start.EndLocation;
-			endLocation = endInclusive ? end.EndLocation : end.StartLocation;
-			states.Clear ();
-		}
-		
-		public VariableState GetStatus (IVariable variable)
-		{
-			VariableState state;
-			if (!states.TryGetValue (variable, out state))
-				return VariableState.None;
-			return state;
-		}
-		
-		void SetState (string identifier, VariableState state)
-		{
-			var variable = usedVariables.FirstOrDefault (v => v.Name == identifier);
-			if (variable == null)
-				return;
-			VariableState oldState;
-			if (states.TryGetValue (variable, out oldState)) {
-				if (oldState < state)
-					states [variable] = state;
-			} else {
-				states [variable] = state;
-			}
-		}
-		
-		public override void VisitIdentifierExpression(IdentifierExpression identifierExpression)
-		{
-			if (startLocation.IsEmpty || startLocation <= identifierExpression.StartLocation && identifierExpression.EndLocation <= endLocation) {
-				var result = context.Resolve(identifierExpression) as LocalResolveResult;
-				if (result != null && usedVariables.Contains (result.Variable))
-					SetState (identifierExpression.Identifier, VariableState.Used);
-			}
-		}
-		
-		public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
-		{
-			if (startLocation.IsEmpty || startLocation <= assignmentExpression.StartLocation && assignmentExpression.EndLocation <= endLocation) {
-				var left = assignmentExpression.Left as IdentifierExpression;
-				if (left != null) {
-					var result = context.Resolve(left) as LocalResolveResult;
-					if (result != null && usedVariables.Contains (result.Variable))
-						SetState(left.Identifier, VariableState.Changed);
-				}
-			}
-			base.VisitAssignmentExpression (assignmentExpression);
-		}
-		
-		public override void VisitDirectionExpression(DirectionExpression directionExpression)
-		{
-			if (startLocation.IsEmpty || startLocation <= directionExpression.StartLocation && directionExpression.EndLocation <= endLocation) {
-				var expr = directionExpression.Expression as IdentifierExpression;
-				if (expr != null) {
-					var result = context.Resolve(expr) as LocalResolveResult;
-					if (result != null && usedVariables.Contains (result.Variable))
-						SetState(expr.Identifier, VariableState.Changed);
-				}
-			}
-			base.VisitDirectionExpression (directionExpression);
-		}
+    public bool Has(IVariable variable)
+    {
+      return states.ContainsKey (variable);
+    }
+    
+    public void SetAnalyzedRange(AstNode start, AstNode end, bool startInclusive = true, bool endInclusive = true)
+    {
+      if (start == null)
+        throw new ArgumentNullException("start");
+      if (end == null)
+        throw new ArgumentNullException("end");
+      startLocation = startInclusive ? start.StartLocation : start.EndLocation;
+      endLocation = endInclusive ? end.EndLocation : end.StartLocation;
+      states.Clear ();
+    }
+    
+    public VariableState GetStatus (IVariable variable)
+    {
+      VariableState state;
+      if (!states.TryGetValue (variable, out state))
+        return VariableState.None;
+      return state;
+    }
+    
+    void SetState (string identifier, VariableState state)
+    {
+      var variable = usedVariables.FirstOrDefault (v => v.Name == identifier);
+      if (variable == null)
+        return;
+      VariableState oldState;
+      if (states.TryGetValue (variable, out oldState)) {
+        if (oldState < state)
+          states [variable] = state;
+      } else {
+        states [variable] = state;
+      }
+    }
+    
+    public override void VisitIdentifierExpression(IdentifierExpression identifierExpression)
+    {
+      if (startLocation.IsEmpty || startLocation <= identifierExpression.StartLocation && identifierExpression.EndLocation <= endLocation) {
+        var result = context.Resolve(identifierExpression) as LocalResolveResult;
+        if (result != null && usedVariables.Contains (result.Variable))
+          SetState (identifierExpression.Identifier, VariableState.Used);
+      }
+    }
+    
+    public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
+    {
+      if (startLocation.IsEmpty || startLocation <= assignmentExpression.StartLocation && assignmentExpression.EndLocation <= endLocation) {
+        var left = assignmentExpression.Left as IdentifierExpression;
+        if (left != null) {
+          var result = context.Resolve(left) as LocalResolveResult;
+          if (result != null && usedVariables.Contains (result.Variable))
+            SetState(left.Identifier, VariableState.Changed);
+        }
+      }
+      base.VisitAssignmentExpression (assignmentExpression);
+    }
+    
+    public override void VisitDirectionExpression(DirectionExpression directionExpression)
+    {
+      if (startLocation.IsEmpty || startLocation <= directionExpression.StartLocation && directionExpression.EndLocation <= endLocation) {
+        var expr = directionExpression.Expression as IdentifierExpression;
+        if (expr != null) {
+          var result = context.Resolve(expr) as LocalResolveResult;
+          if (result != null && usedVariables.Contains (result.Variable))
+            SetState(expr.Identifier, VariableState.Changed);
+        }
+      }
+      base.VisitDirectionExpression (directionExpression);
+    }
 
-		public override void VisitVariableInitializer(VariableInitializer variableInitializer)
-		{
-			if (startLocation.IsEmpty || startLocation <= variableInitializer.StartLocation && variableInitializer.EndLocation <= endLocation) {
-				var result = context.Resolve(variableInitializer) as LocalResolveResult;
-				if (result != null && usedVariables.Contains (result.Variable)) {
-					SetState(variableInitializer.Name, variableInitializer.Initializer.IsNull ?  VariableState.None : VariableState.Changed);
-				}
-			}
+    public override void VisitVariableInitializer(VariableInitializer variableInitializer)
+    {
+      if (startLocation.IsEmpty || startLocation <= variableInitializer.StartLocation && variableInitializer.EndLocation <= endLocation) {
+        var result = context.Resolve(variableInitializer) as LocalResolveResult;
+        if (result != null && usedVariables.Contains (result.Variable)) {
+          SetState(variableInitializer.Name, variableInitializer.Initializer.IsNull ?  VariableState.None : VariableState.Changed);
+        }
+      }
 
-			base.VisitVariableInitializer(variableInitializer);
-		}
+      base.VisitVariableInitializer(variableInitializer);
+    }
 
-		public override void VisitUnaryOperatorExpression(UnaryOperatorExpression unaryOperatorExpression)
-		{
-			if (startLocation.IsEmpty || startLocation <= unaryOperatorExpression.StartLocation && unaryOperatorExpression.EndLocation <= endLocation) {
-				if (unaryOperatorExpression.Operator == UnaryOperatorType.Increment || unaryOperatorExpression.Operator == UnaryOperatorType.Decrement ||
-					unaryOperatorExpression.Operator == UnaryOperatorType.PostIncrement || unaryOperatorExpression.Operator == UnaryOperatorType.PostDecrement) {
-					var expr = unaryOperatorExpression.Expression as IdentifierExpression;
-					if (expr != null) {
-						var result = context.Resolve(expr) as LocalResolveResult;
-						if (result != null && usedVariables.Contains (result.Variable))
-							SetState(expr.Identifier, VariableState.Changed);
-					}
-				}
-			}
-			base.VisitUnaryOperatorExpression (unaryOperatorExpression);
-		}
-		
-	}
+    public override void VisitUnaryOperatorExpression(UnaryOperatorExpression unaryOperatorExpression)
+    {
+      if (startLocation.IsEmpty || startLocation <= unaryOperatorExpression.StartLocation && unaryOperatorExpression.EndLocation <= endLocation) {
+        if (unaryOperatorExpression.Operator == UnaryOperatorType.Increment || unaryOperatorExpression.Operator == UnaryOperatorType.Decrement ||
+          unaryOperatorExpression.Operator == UnaryOperatorType.PostIncrement || unaryOperatorExpression.Operator == UnaryOperatorType.PostDecrement) {
+          var expr = unaryOperatorExpression.Expression as IdentifierExpression;
+          if (expr != null) {
+            var result = context.Resolve(expr) as LocalResolveResult;
+            if (result != null && usedVariables.Contains (result.Variable))
+              SetState(expr.Identifier, VariableState.Changed);
+          }
+        }
+      }
+      base.VisitUnaryOperatorExpression (unaryOperatorExpression);
+    }
+    
+  }
 }
 

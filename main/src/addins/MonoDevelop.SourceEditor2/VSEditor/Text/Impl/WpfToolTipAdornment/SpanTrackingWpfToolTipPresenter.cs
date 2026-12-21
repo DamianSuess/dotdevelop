@@ -6,9 +6,9 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
     using System.Windows.Input;
     using Microsoft.VisualStudio.Text.Adornments;
     using Microsoft.VisualStudio.Text.Editor;
-	using MonoDevelop.Components;
+  using MonoDevelop.Components;
 
-	internal sealed class SpanTrackingWpfToolTipPresenter : BaseWpfToolTipPresenter
+  internal sealed class SpanTrackingWpfToolTipPresenter : BaseWpfToolTipPresenter
     {
         public SpanTrackingWpfToolTipPresenter(
             IViewElementFactoryService viewElementFactoryService,
@@ -37,10 +37,10 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
         public override void StartOrUpdate(ITrackingSpan applicableToSpan, IEnumerable<object> content)
         {
             this.applicableToSpan = applicableToSpan;
-			this.popup.TransientFor = Xwt.Toolkit.CurrentEngine.WrapWidget (this.WpfTextView.VisualElement).ParentWindow;
+      this.popup.TransientFor = Xwt.Toolkit.CurrentEngine.WrapWidget (this.WpfTextView.VisualElement).ParentWindow;
             //this.popup.HorizontalAlignment = HorizontalAlignment.Left;
             //this.popup.VerticalAlignment = VerticalAlignment.Top;
-			
+      
             if (!this.popup.Visible)
             {
                 this.popup.BoundsChanged += this.OnLayoutUpdated;
@@ -98,16 +98,16 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
                         verticalOffset = (startLine.Bottom - this.textView.ViewportTop);
                     }
 
-					// WPF seems to have a bug where if the offsets are the same, the control doesn't move, even
-					// if its relative target did. Force the popup to move by toggling the offsets.
-					this.popup.Location = ((IMdTextView)textView).VisualElement.GetScreenCoordinates (new Gdk.Point ((int)(startLine.GetCharacterBounds (startPoint).Leading - this.textView.ViewportLeft), (int)verticalOffset)).ToXwtPoint ();
+          // WPF seems to have a bug where if the offsets are the same, the control doesn't move, even
+          // if its relative target did. Force the popup to move by toggling the offsets.
+          this.popup.Location = ((IMdTextView)textView).VisualElement.GetScreenCoordinates (new Gdk.Point ((int)(startLine.GetCharacterBounds (startPoint).Leading - this.textView.ViewportLeft), (int)verticalOffset)).ToXwtPoint ();
 
                     return;
                 }
-			}
-			else {
-				Console.WriteLine ();
-			}
+      }
+      else {
+        Console.WriteLine ();
+      }
 
             this.Dismiss();
         }

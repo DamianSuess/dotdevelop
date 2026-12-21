@@ -30,11 +30,11 @@ using MonoDevelop.TextEditor;
 
 namespace MonoDevelop.CSharp
 {
-	[Export (typeof (IEditorContentProvider))]
-	[ContentType (ContentTypeNames.CSharpContentType)]
-	[TextViewRole (PredefinedTextViewRoles.PrimaryDocument)]
-	class CSharpOutlineTextEditorExtensionProvider : EditorContentInstanceProvider<CSharpOutlineTextEditorExtension>
-	{
-		protected override CSharpOutlineTextEditorExtension CreateInstance (ITextView view) => new CSharpOutlineTextEditorExtension (view);
-	}
+  [Export (typeof (IEditorContentProvider))]
+  [ContentType (ContentTypeNames.CSharpContentType)]
+  [TextViewRole (PredefinedTextViewRoles.PrimaryDocument)]
+  class CSharpOutlineTextEditorExtensionProvider : EditorContentInstanceProvider<CSharpOutlineTextEditorExtension>
+  {
+    protected override CSharpOutlineTextEditorExtension CreateInstance (ITextView view) => new CSharpOutlineTextEditorExtension (view);
+  }
 }

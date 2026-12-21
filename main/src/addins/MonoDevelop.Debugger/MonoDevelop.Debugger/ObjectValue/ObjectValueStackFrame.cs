@@ -32,74 +32,74 @@ using Mono.Debugging.Client;
 
 namespace MonoDevelop.Debugger
 {
-	sealed class ProxyStackFrame : IStackFrame
-	{
-		readonly Dictionary<string, ObjectValue> cachedValues = new Dictionary<string, ObjectValue> ();
+  sealed class ProxyStackFrame : IStackFrame
+  {
+    readonly Dictionary<string, ObjectValue> cachedValues = new Dictionary<string, ObjectValue> ();
 
-		public ProxyStackFrame (StackFrame frame)
-		{
-			StackFrame = frame;
-		}
+    public ProxyStackFrame (StackFrame frame)
+    {
+      StackFrame = frame;
+    }
 
-		public StackFrame StackFrame {
-			get; private set;
-		}
+    public StackFrame StackFrame {
+      get; private set;
+    }
 
-		public EvaluationOptions CloneSessionEvaluationOpions ()
-		{
-			return StackFrame.DebuggerSession.Options.EvaluationOptions.Clone ();
-		}
+    public EvaluationOptions CloneSessionEvaluationOpions ()
+    {
+      return StackFrame.DebuggerSession.Options.EvaluationOptions.Clone ();
+    }
 
-		public ObjectValueNode EvaluateExpression (string expression)
-		{
-			if (cachedValues.TryGetValue (expression, out var value))
-				return new DebuggerObjectValueNode (value);
+    public ObjectValueNode EvaluateExpression (string expression)
+    {
+      if (cachedValues.TryGetValue (expression, out var value))
+        return new DebuggerObjectValueNode (value);
 
-			if (StackFrame != null)
-				value = StackFrame.GetExpressionValue (expression, true);
-			else
-				value = ObjectValue.CreateUnknown (expression);
+      if (StackFrame != null)
+        value = StackFrame.GetExpressionValue (expression, true);
+      else
+        value = ObjectValue.CreateUnknown (expression);
 
-			cachedValues[expression] = value;
+      cachedValues[expression] = value;
 
-			return new DebuggerObjectValueNode (value);
-		}
+      return new DebuggerObjectValueNode (value);
+    }
 
-		public ObjectValueNode[] EvaluateExpressions (IList<string> expressions)
-		{
-			var values = new ObjectValue[expressions.Count];
-			var unknown = new List<string> ();
+    public ObjectValueNode[] EvaluateExpressions (IList<string> expressions)
+    {
+      var values = new ObjectValue[expressions.Count];
+      var unknown = new List<string> ();
 
-			for (int i = 0; i < expressions.Count; i++) {
-				if (!cachedValues.TryGetValue (expressions[i], out var value))
-					unknown.Add (expressions[i]);
-				else
-					values[i] = value;
-			}
+      for (int i = 0; i < expressions.Count; i++) {
+        if (!cachedValues.TryGetValue (expressions[i], out var value))
+          unknown.Add (expressions[i]);
+        else
+          values[i] = value;
+      }
 
-			ObjectValue[] qvalues;
+      ObjectValue[] qvalues;
 
-			if (StackFrame != null) {
-				using (var timer = StackFrame.DebuggerSession.WatchExpressionStats.StartTimer ()) {
-					qvalues = StackFrame.GetExpressionValues (unknown.ToArray (), true);
-					timer.Success = true;
-				}
-			} else {
-				qvalues = new ObjectValue[unknown.Count];
-				for (int i = 0; i < qvalues.Length; i++)
-					qvalues[i] = ObjectValue.CreateUnknown (unknown[i]);
-			}
+      if (StackFrame != null) {
+        using (var timer = StackFrame.DebuggerSession.WatchExpressionStats.StartTimer ()) {
+          qvalues = StackFrame.GetExpressionValues (unknown.ToArray (), true);
+          timer.Success = true;
+        }
+      } else {
+        qvalues = new ObjectValue[unknown.Count];
+        for (int i = 0; i < qvalues.Length; i++)
+          qvalues[i] = ObjectValue.CreateUnknown (unknown[i]);
+      }
 
-			for (int i = 0, v = 0; i < values.Length; i++) {
-				if (values[i] == null) {
-					var value = qvalues[v++];
+      for (int i = 0, v = 0; i < values.Length; i++) {
+        if (values[i] == null) {
+          var value = qvalues[v++];
 
-					cachedValues[expressions[i]] = value;
-					values[i] = value;
-				}
-			}
+          cachedValues[expressions[i]] = value;
+          values[i] = value;
+        }
+      }
 
-			return values.Select (v => new DebuggerObjectValueNode (v)).ToArray ();
-		}
-	}
+      return values.Select (v => new DebuggerObjectValueNode (v)).ToArray ();
+    }
+  }
 }

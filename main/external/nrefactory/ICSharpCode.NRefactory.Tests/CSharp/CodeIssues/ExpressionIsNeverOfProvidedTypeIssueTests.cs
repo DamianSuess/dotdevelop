@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ExpressionIsNeverOfProvidedTypeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestClass ()
-		{
-			var input = @"
+  [TestFixture]
+  public class ExpressionIsNeverOfProvidedTypeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestClass ()
+    {
+      var input = @"
 class AnotherClass { }
 class TestClass
 {
@@ -44,13 +44,13 @@ class TestClass
 		if (x is TestClass) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestClassNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestClassNoIssue ()
+    {
+      var input = @"
 interface ITest { }
 class TestClass
 {
@@ -60,13 +60,13 @@ class TestClass
 		if (x is TestClass) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestSealedClass ()
-		{
-			var input = @"
+    [Test]
+    public void TestSealedClass ()
+    {
+      var input = @"
 interface ITest { }
 sealed class TestClass
 {
@@ -75,13 +75,13 @@ sealed class TestClass
 		if (x is ITest) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestNull ()
-		{
-			var input = @"
+    [Test]
+    public void TestNull ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -89,13 +89,13 @@ class TestClass
 		if (null is object) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestObjectToInt ()
-		{
-			var input = @"
+    [Test]
+    public void TestObjectToInt ()
+    {
+      var input = @"
 sealed class TestClass
 {
 	void TestMethod (object x)
@@ -103,13 +103,13 @@ sealed class TestClass
 		if (x is int) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestClassIsTypeParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestClassIsTypeParameter ()
+    {
+      var input = @"
 class TestClass2 { }
 class TestClass
 {
@@ -119,13 +119,13 @@ class TestClass
 		if (x is T2) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 2);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestClassIsTypeParameter2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestClassIsTypeParameter2 ()
+    {
+      var input = @"
 interface ITest { }
 class TestBase { }
 class TestClass2 : TestClass { }
@@ -136,13 +136,13 @@ class TestClass : TestBase
 		if (x is T3) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestStructIsTypeParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestStructIsTypeParameter ()
+    {
+      var input = @"
 interface ITest { }
 struct TestStruct : ITest { }
 class TestClass
@@ -152,13 +152,13 @@ class TestClass
 		if (x is T) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestStructIsTypeParameter2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestStructIsTypeParameter2 ()
+    {
+      var input = @"
 struct TestStruct { }
 class TestClass
 {
@@ -167,14 +167,14 @@ class TestClass
 		if (x is T) ;
 	}
 }";
-			// this is possible with T==object
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
+      // this is possible with T==object
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestTypeParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestTypeParameter ()
+    {
+      var input = @"
 class TestClass2 { }
 class TestClass
 {
@@ -183,13 +183,13 @@ class TestClass
 		if (x is TestClass) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestTypeParameter2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestTypeParameter2 ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod<T> (T x) where T : struct
@@ -197,13 +197,13 @@ class TestClass
 		if (x is TestClass) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestTypeParameter3 ()
-		{
-			var input = @"
+    [Test]
+    public void TestTypeParameter3 ()
+    {
+      var input = @"
 interface ITest { }
 class TestClass
 {
@@ -212,13 +212,13 @@ class TestClass
 		if (x is TestClass) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestTypeParameter4 ()
-		{
-			var input = @"
+    [Test]
+    public void TestTypeParameter4 ()
+    {
+      var input = @"
 interface ITest { }
 sealed class TestClass
 {
@@ -227,13 +227,13 @@ sealed class TestClass
 		if (x is TestClass) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestTypeParameterIsTypeParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestTypeParameterIsTypeParameter ()
+    {
+      var input = @"
 class TestClass2 { }
 class TestClass
 {
@@ -242,13 +242,13 @@ class TestClass
 		if (x is T2) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
-		}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestTypeParameterIsTypeParameter2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestTypeParameterIsTypeParameter2 ()
+    {
+      var input = @"
 interface ITest { }
 class TestClass
 {
@@ -257,13 +257,13 @@ class TestClass
 		if (x is T2) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestObjectArrayToStringArray ()
-		{
-			var input = @"
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestObjectArrayToStringArray ()
+    {
+      var input = @"
 sealed class TestClass
 {
 	void TestMethod (object[] x)
@@ -271,13 +271,13 @@ sealed class TestClass
 		if (x is string[]) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
-		
-		[Test]
-		public void UnknownExpression()
-		{
-			var input = @"
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
+    
+    [Test]
+    public void UnknownExpression()
+    {
+      var input = @"
 sealed class TestClass
 {
 	void TestMethod ()
@@ -285,13 +285,13 @@ sealed class TestClass
 		if (unknown is string) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
-		
-		[Test]
-		public void UnknownType()
-		{
-			var input = @"
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
+    
+    [Test]
+    public void UnknownType()
+    {
+      var input = @"
 sealed class TestClass
 {
 	void TestMethod (int x)
@@ -299,7 +299,7 @@ sealed class TestClass
 		if (x is unknown) ;
 	}
 }";
-			Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
-		}
-	}
+      Test<ExpressionIsNeverOfProvidedTypeIssue> (input, 0);
+    }
+  }
 }

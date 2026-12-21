@@ -29,9 +29,9 @@ using System.Runtime.InteropServices;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	public interface IAutoTestSessionDebug<T> where T : MarshalByRefObject
-	{
-		void Debug (string message);
-	}
+  public interface IAutoTestSessionDebug<T> where T : MarshalByRefObject
+  {
+    void Debug (string message);
+  }
 }
 

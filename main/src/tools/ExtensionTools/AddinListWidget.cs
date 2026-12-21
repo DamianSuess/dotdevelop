@@ -29,40 +29,40 @@ using Xwt;
 
 namespace MonoDevelop.ExtensionTools
 {
-	class AddinListWidget : Widget
-	{
-		readonly ListStore listStore;
-		readonly ListView listView;
-		readonly DataField<string> labelField = new DataField<string> ();
-		readonly Label summary = new Label ();
+  class AddinListWidget : Widget
+  {
+    readonly ListStore listStore;
+    readonly ListView listView;
+    readonly DataField<string> labelField = new DataField<string> ();
+    readonly Label summary = new Label ();
 
-		public AddinListWidget (Addin[] addins = null)
-		{
-			addins = addins ?? AddinManager.Registry.GetAllAddins (x => x.Name);
+    public AddinListWidget (Addin[] addins = null)
+    {
+      addins = addins ?? AddinManager.Registry.GetAllAddins (x => x.Name);
 
-			listStore = new ListStore (labelField);
-			listView = new ListView (listStore);
+      listStore = new ListStore (labelField);
+      listView = new ListView (listStore);
 
-			var col = listView.Columns.Add ("Name", labelField);
-			col.Expands = true;
+      var col = listView.Columns.Add ("Name", labelField);
+      col.Expands = true;
 
-			FillData (addins);
+      FillData (addins);
 
-			var vbox = new VBox ();
-			vbox.PackStart (summary, false);
-			vbox.PackStart (listView, true);
-			Content = vbox;
-		}
+      var vbox = new VBox ();
+      vbox.PackStart (summary, false);
+      vbox.PackStart (listView, true);
+      Content = vbox;
+    }
 
-		void FillData (Addin[] addins)
-		{
-			summary.Text = $"Count: {addins.Length}";
+    void FillData (Addin[] addins)
+    {
+      summary.Text = $"Count: {addins.Length}";
 
-			foreach (var addin in addins) {
-				int row = listStore.AddRow ();
-				listStore.SetValue (row, labelField, addin.Name);
-			}
-			// TODO: clicking a node should open addin info tab
-		}
-	}
+      foreach (var addin in addins) {
+        int row = listStore.AddRow ();
+        listStore.SetValue (row, labelField, addin.Name);
+      }
+      // TODO: clicking a node should open addin info tab
+    }
+  }
 }

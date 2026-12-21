@@ -1,4 +1,4 @@
 ﻿public class MyClass
 {
-	public const string Message = "Hello";
+  public const string Message = "Hello";
 }

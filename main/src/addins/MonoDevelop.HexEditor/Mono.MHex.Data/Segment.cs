@@ -28,37 +28,37 @@ using System;
 
 namespace Mono.MHex.Data
 {
-	class Segment : ISegment
-	{
-		public long Offset {
-			get;
-			set;
-		}
-		
-		public long Length {
-			get;
-			set;
-		}
-		
-		public long EndOffset {
-			get {
-				return Offset + Length;
-			}
-		}
-		
-		protected Segment ()
-		{
-		}
-		
-		public Segment (long offset, long length)
-		{
-			this.Offset = offset;
-			this.Length = length;
-		}
-		
-		public override string ToString ()
-		{
-			return string.Format ("[Segment: Offset={0}, Length={1}]", Offset, Length);
-		}
-	}
+  class Segment : ISegment
+  {
+    public long Offset {
+      get;
+      set;
+    }
+    
+    public long Length {
+      get;
+      set;
+    }
+    
+    public long EndOffset {
+      get {
+        return Offset + Length;
+      }
+    }
+    
+    protected Segment ()
+    {
+    }
+    
+    public Segment (long offset, long length)
+    {
+      this.Offset = offset;
+      this.Length = length;
+    }
+    
+    public override string ToString ()
+    {
+      return string.Format ("[Segment: Offset={0}, Length={1}]", Offset, Length);
+    }
+  }
 }

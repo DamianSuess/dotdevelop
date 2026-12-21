@@ -30,70 +30,70 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	public class FileTypeCondition: ConditionType
-	{
-		string fileName;
-		List<string> mimeTypeChain;
+  public class FileTypeCondition: ConditionType
+  {
+    string fileName;
+    List<string> mimeTypeChain;
 
-		public FileTypeCondition ()
-		{
-		}
+    public FileTypeCondition ()
+    {
+    }
 
-		public FileTypeCondition (string file)
-		{
-			SetFileName (file);
-		}
+    public FileTypeCondition (string file)
+    {
+      SetFileName (file);
+    }
 
-		public void SetFileName (string file)
-		{
-			if (file != fileName) {
-				fileName = file;
-				mimeTypeChain = null;
-				NotifyChanged ();
-			}
-		}
-		
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			if (fileName == null)
-				return false;
+    public void SetFileName (string file)
+    {
+      if (file != fileName) {
+        fileName = file;
+        mimeTypeChain = null;
+        NotifyChanged ();
+      }
+    }
+    
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      if (fileName == null)
+        return false;
 
-			
-			string [] allowedExtensions = conditionNode.GetAttribute ("fileExtensions").Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
-			if (allowedExtensions.Length > 0) {
-				string ext = System.IO.Path.GetExtension (fileName);
-				foreach (var allowedExtension in allowedExtensions) {
-					if (string.Equals (ext, allowedExtension, StringComparison.OrdinalIgnoreCase)) {
-						return true;
-					}
-				}
-			}
+      
+      string [] allowedExtensions = conditionNode.GetAttribute ("fileExtensions").Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
+      if (allowedExtensions.Length > 0) {
+        string ext = System.IO.Path.GetExtension (fileName);
+        foreach (var allowedExtension in allowedExtensions) {
+          if (string.Equals (ext, allowedExtension, StringComparison.OrdinalIgnoreCase)) {
+            return true;
+          }
+        }
+      }
 
-			string[] allowedMimes = conditionNode.GetAttribute ("mimeTypes").Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
-			if (allowedMimes.Length > 0) {
-				if (mimeTypeChain == null) {
-					mimeTypeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChainForFile (fileName).ToList ();
-				}
-				foreach (var mimeType in mimeTypeChain) {
-					foreach (var allowedMime in allowedMimes) {
-						if (mimeType == allowedMime) {
-							return true;
-						}
-					}
-				}
-			}
+      string[] allowedMimes = conditionNode.GetAttribute ("mimeTypes").Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
+      if (allowedMimes.Length > 0) {
+        if (mimeTypeChain == null) {
+          mimeTypeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChainForFile (fileName).ToList ();
+        }
+        foreach (var mimeType in mimeTypeChain) {
+          foreach (var allowedMime in allowedMimes) {
+            if (mimeType == allowedMime) {
+              return true;
+            }
+          }
+        }
+      }
 
-			string[] allowedNames = conditionNode.GetAttribute ("name").Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
-			if (allowedNames.Length > 0) {
-				string name = System.IO.Path.GetFileName (fileName);
-				foreach (var allowedName in allowedNames) {
-					if (string.Equals (name, allowedName, StringComparison.OrdinalIgnoreCase)) {
-						return true;
-					}
-				}
-			}
+      string[] allowedNames = conditionNode.GetAttribute ("name").Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
+      if (allowedNames.Length > 0) {
+        string name = System.IO.Path.GetFileName (fileName);
+        foreach (var allowedName in allowedNames) {
+          if (string.Equals (name, allowedName, StringComparison.OrdinalIgnoreCase)) {
+            return true;
+          }
+        }
+      }
 
-			return false;
-		}
-	}
+      return false;
+    }
+  }
 }

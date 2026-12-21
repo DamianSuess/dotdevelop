@@ -31,21 +31,21 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class BaseTypeFolder : IDisposable
-	{
-		public ITypeDefinition Type {
-			get;
-			private set;
-		}
-		
-		public BaseTypeFolder (ITypeDefinition type)
-		{
-			this.Type = type;
-		}
-		
-		public void Dispose ()
-		{
-			Type = null;
-		}
-	}
+  class BaseTypeFolder : IDisposable
+  {
+    public ITypeDefinition Type {
+      get;
+      private set;
+    }
+    
+    public BaseTypeFolder (ITypeDefinition type)
+    {
+      this.Type = type;
+    }
+    
+    public void Dispose ()
+    {
+      Type = null;
+    }
+  }
 }

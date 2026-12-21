@@ -25,76 +25,76 @@ using System.Collections.Generic;
 using Mono.Profiler;
 
 namespace Mono.Profiler.Widgets {
-	
-	internal class CallsStore : ProfileStore {
+  
+  internal class CallsStore : ProfileStore {
 
-		class CallsNode : Node {
-		
-			List<Node> children;
-			StackTrace frame;
-			
-			public CallsNode (ProfileStore store, Node parent, StackTrace frame) : base (store, parent)
-			{
-				this.frame = frame;
-			}
-			
-			public override List<Node> Children {
-				get {
-					if (children == null) {
-						children = new List<Node> ();
-						bool filter = Store.Options.Filters.Contains (frame.TopMethod.Class.Assembly.BaseName);
-						foreach (StackTrace child in frame.CalledFrames) {
-							if (filter)
-								RecursiveAddFilteredChildren (child);
-							else
-								children.Add (new CallsNode (Store, this, child));
-						}
-					}
-					return children;
-				}
-			}
-			
-			void RecursiveAddFilteredChildren (StackTrace trace)
-			{
-				if (Store.Options.Filters.Contains (trace.TopMethod.Class.Assembly.BaseName))
-					foreach (StackTrace child in trace.CalledFrames)
-						RecursiveAddFilteredChildren (child);
-				else
-					children.Add (new CallsNode (Store, this, trace));
-			}
-			
-			public override string Name {
-				get { return frame.TopMethod.Class.Name + "." + frame.TopMethod.Name; }
-			}
-			
-			public override ulong Value {
-				get { return frame.Clicks; }
-			}
-		}
-		
-		ulong total_clicks;
+    class CallsNode : Node {
+    
+      List<Node> children;
+      StackTrace frame;
+      
+      public CallsNode (ProfileStore store, Node parent, StackTrace frame) : base (store, parent)
+      {
+        this.frame = frame;
+      }
+      
+      public override List<Node> Children {
+        get {
+          if (children == null) {
+            children = new List<Node> ();
+            bool filter = Store.Options.Filters.Contains (frame.TopMethod.Class.Assembly.BaseName);
+            foreach (StackTrace child in frame.CalledFrames) {
+              if (filter)
+                RecursiveAddFilteredChildren (child);
+              else
+                children.Add (new CallsNode (Store, this, child));
+            }
+          }
+          return children;
+        }
+      }
+      
+      void RecursiveAddFilteredChildren (StackTrace trace)
+      {
+        if (Store.Options.Filters.Contains (trace.TopMethod.Class.Assembly.BaseName))
+          foreach (StackTrace child in trace.CalledFrames)
+            RecursiveAddFilteredChildren (child);
+        else
+          children.Add (new CallsNode (Store, this, trace));
+      }
+      
+      public override string Name {
+        get { return frame.TopMethod.Class.Name + "." + frame.TopMethod.Name; }
+      }
+      
+      public override ulong Value {
+        get { return frame.Clicks; }
+      }
+    }
+    
+    ulong total_clicks;
 
-		public CallsStore (ProfilerEventHandler data, DisplayOptions options) : base (data, options)
-		{
-			if (data == null || (data.Flags & ProfilerFlags.METHOD_EVENTS) == 0)
-				return;
-			
-			nodes = new List<Node> ();
-			foreach (StackTrace frame in data.RootFrames) {
-				total_clicks += frame.TopMethod.Clicks;
-				nodes.Add (new CallsNode (this, null, frame));
-			}
-		}
+    public CallsStore (ProfilerEventHandler data, DisplayOptions options) : base (data, options)
+    {
+      if (data == null || (data.Flags & ProfilerFlags.METHOD_EVENTS) == 0)
+        return;
+      
+      nodes = new List<Node> ();
+      foreach (StackTrace frame in data.RootFrames) {
+        total_clicks += frame.TopMethod.Clicks;
+        nodes.Add (new CallsNode (this, null, frame));
+      }
+    }
 
-		public override void GetValue (Gtk.TreeIter iter, int column, ref GLib.Value val)
-		{
-			Node node = (Node) iter;
-			if (column == 0)
-				val = new GLib.Value (node.Name);
-			else if (column == 1) {
-				double percent = (double) node.Value / (double) total_clicks * 100.0;
-				val = new GLib.Value (String.Format ("{0,5:F2}% ({1:F6}s)", percent, ProfileData.ClicksToSeconds (node.Value)));
-			}
-		}		
-	}
+    public override void GetValue (Gtk.TreeIter iter, int column, ref GLib.Value val)
+    {
+      Node node = (Node) iter;
+      if (column == 0)
+        val = new GLib.Value (node.Name);
+      else if (column == 1) {
+        double percent = (double) node.Value / (double) total_clicks * 100.0;
+        val = new GLib.Value (String.Format ("{0,5:F2}% ({1:F6}s)", percent, ProfileData.ClicksToSeconds (node.Value)));
+      }
+    }    
+  }
 }

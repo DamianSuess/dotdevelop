@@ -35,87 +35,87 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	[Obsolete ("Old editor")]
-	public sealed class HighlightedLine
-	{
-		public ISegment TextSegment { get; }
-		/// <summary>
-		/// The segment offsets are 0 at line start regardless of where the line is inside the document.
-		/// </summary>
-		public IReadOnlyList<ColoredSegment> Segments { get; private set; }
+  [Obsolete ("Old editor")]
+  public sealed class HighlightedLine
+  {
+    public ISegment TextSegment { get; }
+    /// <summary>
+    /// The segment offsets are 0 at line start regardless of where the line is inside the document.
+    /// </summary>
+    public IReadOnlyList<ColoredSegment> Segments { get; private set; }
 
-		bool? isContinuedBeyondLineEnd;
-		public bool? IsContinuedBeyondLineEnd {
-			get {
-				if (isContinuedBeyondLineEnd.HasValue)
-					return isContinuedBeyondLineEnd.Value;
-				var result = Segments.Count > 0 ? TextSegment.Length < Segments.Last ().EndOffset : false;
-				return isContinuedBeyondLineEnd = result;
-			}
-			set {
-				isContinuedBeyondLineEnd = value;
-			}
-		}
+    bool? isContinuedBeyondLineEnd;
+    public bool? IsContinuedBeyondLineEnd {
+      get {
+        if (isContinuedBeyondLineEnd.HasValue)
+          return isContinuedBeyondLineEnd.Value;
+        var result = Segments.Count > 0 ? TextSegment.Length < Segments.Last ().EndOffset : false;
+        return isContinuedBeyondLineEnd = result;
+      }
+      set {
+        isContinuedBeyondLineEnd = value;
+      }
+    }
 
-		public HighlightedLine (ISegment textSegment, IReadOnlyList<ColoredSegment> segments)
-		{
-			TextSegment = textSegment;
-			Segments = segments;
-		}
+    public HighlightedLine (ISegment textSegment, IReadOnlyList<ColoredSegment> segments)
+    {
+      TextSegment = textSegment;
+      Segments = segments;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[HighlightedLine: TextSegment={0}, #Segments={1}, IsContinuedBeyondLineEnd={2}]", TextSegment, Segments?.Count, IsContinuedBeyondLineEnd);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("[HighlightedLine: TextSegment={0}, #Segments={1}, IsContinuedBeyondLineEnd={2}]", TextSegment, Segments?.Count, IsContinuedBeyondLineEnd);
+    }
+  }
 
-	/// <summary>
-	/// The basic interface for all syntax modes
-	/// </summary>
-	[Obsolete ("Old editor")]
-	public interface ISyntaxHighlighting : IDisposable
-	{
-		/// <summary>
-		/// Gets colorized segments (aka chunks) from offset to offset + length.
-		/// </summary>
-		/// <param name='line'>
-		/// The starting line at (offset). This is the same as Document.GetLineByOffset (offset).
-		/// </param>
-		Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken);
-		Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken);
+  /// <summary>
+  /// The basic interface for all syntax modes
+  /// </summary>
+  [Obsolete ("Old editor")]
+  public interface ISyntaxHighlighting : IDisposable
+  {
+    /// <summary>
+    /// Gets colorized segments (aka chunks) from offset to offset + length.
+    /// </summary>
+    /// <param name='line'>
+    /// The starting line at (offset). This is the same as Document.GetLineByOffset (offset).
+    /// </param>
+    Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken);
+    Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken);
 
-		event EventHandler<LineEventArgs> HighlightingStateChanged;
-	}
+    event EventHandler<LineEventArgs> HighlightingStateChanged;
+  }
 
-	[Obsolete ("Old editor")]
-	interface ISyntaxHighlighting2 : ISyntaxHighlighting
-	{
-		bool IsUpdatingOnTextChange { get; }
-	}
+  [Obsolete ("Old editor")]
+  interface ISyntaxHighlighting2 : ISyntaxHighlighting
+  {
+    bool IsUpdatingOnTextChange { get; }
+  }
 
-	[Obsolete ("Old editor")]
-	public sealed class DefaultSyntaxHighlighting : ISyntaxHighlighting
-	{
-		public static readonly DefaultSyntaxHighlighting Instance = new DefaultSyntaxHighlighting ();
+  [Obsolete ("Old editor")]
+  public sealed class DefaultSyntaxHighlighting : ISyntaxHighlighting
+  {
+    public static readonly DefaultSyntaxHighlighting Instance = new DefaultSyntaxHighlighting ();
 
-		DefaultSyntaxHighlighting ()
-		{
-		}
+    DefaultSyntaxHighlighting ()
+    {
+    }
 
-		public Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
-		{
-			return Task.FromResult (new HighlightedLine (line, new [] { new ColoredSegment (0, line.Length, ScopeStack.Empty) }));
-		}
+    public Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
+    {
+      return Task.FromResult (new HighlightedLine (line, new [] { new ColoredSegment (0, line.Length, ScopeStack.Empty) }));
+    }
 
-		public Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken)
-		{
-			return Task.FromResult (ScopeStack.Empty);
-		}
+    public Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken)
+    {
+      return Task.FromResult (ScopeStack.Empty);
+    }
 
-		public event EventHandler<LineEventArgs> HighlightingStateChanged { add { } remove { } }
+    public event EventHandler<LineEventArgs> HighlightingStateChanged { add { } remove { } }
 
-		public void Dispose()
-		{
-		}
-	}
+    public void Dispose()
+    {
+    }
+  }
 }

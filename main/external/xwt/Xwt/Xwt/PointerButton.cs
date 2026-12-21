@@ -27,13 +27,13 @@ using System;
 
 namespace Xwt
 {
-	public enum PointerButton
-	{
-		Left = 1,
-		Middle = 2,
-		Right = 3,
-		ExtendedButton1 = 4,
-		ExtendedButton2 = 5
-	}
+  public enum PointerButton
+  {
+    Left = 1,
+    Middle = 2,
+    Right = 3,
+    ExtendedButton1 = 4,
+    ExtendedButton2 = 5
+  }
 }
 

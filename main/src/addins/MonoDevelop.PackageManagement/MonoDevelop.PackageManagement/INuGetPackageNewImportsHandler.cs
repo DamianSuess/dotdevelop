@@ -29,9 +29,9 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface INuGetPackageNewImportsHandler : IDisposable
-	{
-		void AddImportIfMissing (string name, string condition, ImportLocation location);
-	}
+  internal interface INuGetPackageNewImportsHandler : IDisposable
+  {
+    void AddImportIfMissing (string name, string condition, ImportLocation location);
+  }
 }
 

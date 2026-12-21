@@ -26,11 +26,11 @@
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	// Field to represent a forced command line argument with no UI
-	class ArgumentField : ScaffolderField
-	{
-		public ArgumentField (string commandLineName) : base (commandLineName, null)
-		{
-		}
-	}
+  // Field to represent a forced command line argument with no UI
+  class ArgumentField : ScaffolderField
+  {
+    public ArgumentField (string commandLineName) : base (commandLineName, null)
+    {
+    }
+  }
 }

@@ -30,12 +30,12 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	public class DuplicatedLinqToListOrArrayTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestDisabledForSingleUse()
-		{
-			Test<DuplicatedLinqToListOrArrayIssue>(@"
+  public class DuplicatedLinqToListOrArrayTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestDisabledForSingleUse()
+    {
+      Test<DuplicatedLinqToListOrArrayIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -44,12 +44,12 @@ class TestClass
 		var x = new int[0].ToList ();
 	}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<DuplicatedLinqToListOrArrayIssue>(@"
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<DuplicatedLinqToListOrArrayIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -66,12 +66,12 @@ class TestClass
 		var x = new int[0].ToList ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestToArray()
-		{
-			Test<DuplicatedLinqToListOrArrayIssue>(@"
+    [Test]
+    public void TestToArray()
+    {
+      Test<DuplicatedLinqToListOrArrayIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -88,12 +88,12 @@ class TestClass
 		var x = new int[0].ToArray ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMixed()
-		{
-			Test<DuplicatedLinqToListOrArrayIssue>(@"
+    [Test]
+    public void TestMixed()
+    {
+      Test<DuplicatedLinqToListOrArrayIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -110,12 +110,12 @@ class TestClass
 		var x = new int[0].ToArray ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestParenthesis()
-		{
-			Test<DuplicatedLinqToListOrArrayIssue>(@"
+    [Test]
+    public void TestParenthesis()
+    {
+      Test<DuplicatedLinqToListOrArrayIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -132,12 +132,12 @@ class TestClass
 		var x = (new int[0]).ToArray ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTriple()
-		{
-			Test<DuplicatedLinqToListOrArrayIssue>(@"
+    [Test]
+    public void TestTriple()
+    {
+      Test<DuplicatedLinqToListOrArrayIssue>(@"
 using System.Linq;
 class TestClass
 {
@@ -154,6 +154,6 @@ class TestClass
 		var x = new int[0].ToArray ();
 	}
 }");
-		}
-	}
+    }
+  }
 }

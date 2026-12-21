@@ -28,54 +28,54 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.DotNetCore
 {
-	static class TargetFrameworkMonikerExtensions
-	{
-		public static bool IsNetFramework (this TargetFrameworkMoniker framework)
-		{
-			return framework.Identifier == ".NETFramework";
-		}
+  static class TargetFrameworkMonikerExtensions
+  {
+    public static bool IsNetFramework (this TargetFrameworkMoniker framework)
+    {
+      return framework.Identifier == ".NETFramework";
+    }
 
-		public static bool IsNetCoreApp (this TargetFrameworkMoniker framework)
-		{
-			return framework.Identifier == ".NETCoreApp";
-		}
+    public static bool IsNetCoreApp (this TargetFrameworkMoniker framework)
+    {
+      return framework.Identifier == ".NETCoreApp";
+    }
 
-		public static bool IsNetStandard (this TargetFrameworkMoniker framework)
-		{
-			return framework.Identifier == ".NETStandard";
-		}
+    public static bool IsNetStandard (this TargetFrameworkMoniker framework)
+    {
+      return framework.Identifier == ".NETStandard";
+    }
 
-		public static bool IsNetStandardOrNetCoreApp (this TargetFrameworkMoniker framework)
-		{
-			return framework.IsNetStandard () || framework.IsNetCoreApp ();
-		}
+    public static bool IsNetStandardOrNetCoreApp (this TargetFrameworkMoniker framework)
+    {
+      return framework.IsNetStandard () || framework.IsNetCoreApp ();
+    }
 
-		static bool IsVersionOrHigher (this TargetFrameworkMoniker framework, DotNetCoreVersion version)
-		{
-			DotNetCoreVersion.TryParse (framework.Version, out var dotNetCoreVersion);
-			if (dotNetCoreVersion == null)
-				return false;
+    static bool IsVersionOrHigher (this TargetFrameworkMoniker framework, DotNetCoreVersion version)
+    {
+      DotNetCoreVersion.TryParse (framework.Version, out var dotNetCoreVersion);
+      if (dotNetCoreVersion == null)
+        return false;
 
-			// Only compare $major.$minor, as Version parsing sets some fields to -1
-			// (Build), which gives false positives/negatives when comparing, for instance,
-			// 3.1.100-preview1-014459 with an unsupported 3.1, and we're really only
-			// interested in the target framework version, which only uses $major.$minor.
-			if (dotNetCoreVersion.Major > version.Major)
-				return true;
-			if (dotNetCoreVersion.Major < version.Major)
-				return false;
+      // Only compare $major.$minor, as Version parsing sets some fields to -1
+      // (Build), which gives false positives/negatives when comparing, for instance,
+      // 3.1.100-preview1-014459 with an unsupported 3.1, and we're really only
+      // interested in the target framework version, which only uses $major.$minor.
+      if (dotNetCoreVersion.Major > version.Major)
+        return true;
+      if (dotNetCoreVersion.Major < version.Major)
+        return false;
 
-			return dotNetCoreVersion.Minor >= version.Minor;
-		}
+      return dotNetCoreVersion.Minor >= version.Minor;
+    }
 
-		public static bool IsNetCoreAppOrHigher (this TargetFrameworkMoniker framework, DotNetCoreVersion version)
-		{
-			return framework.IsNetCoreApp () && framework.IsVersionOrHigher (version);
-		}
+    public static bool IsNetCoreAppOrHigher (this TargetFrameworkMoniker framework, DotNetCoreVersion version)
+    {
+      return framework.IsNetCoreApp () && framework.IsVersionOrHigher (version);
+    }
 
-		public static bool IsNetStandardOrHigher (this TargetFrameworkMoniker framework, DotNetCoreVersion version)
-		{
-			return framework.IsNetStandard () && framework.IsVersionOrHigher (version);
-		}
-	}
+    public static bool IsNetStandardOrHigher (this TargetFrameworkMoniker framework, DotNetCoreVersion version)
+    {
+      return framework.IsNetStandard () && framework.IsVersionOrHigher (version);
+    }
+  }
 }

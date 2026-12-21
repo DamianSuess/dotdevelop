@@ -25,25 +25,25 @@ using System;
 
 namespace NUnit.Framework.Assertions
 {
-	[TestFixture]
-	public class NotSameFixture : MessageChecker
-	{
-		private readonly string s1 = "S1";
-		private readonly string s2 = "S2";
+  [TestFixture]
+  public class NotSameFixture : MessageChecker
+  {
+    private readonly string s1 = "S1";
+    private readonly string s2 = "S2";
 
-		[Test]
-		public void NotSame()
-		{
-			Assert.AreNotSame(s1, s2);
-		}
+    [Test]
+    public void NotSame()
+    {
+      Assert.AreNotSame(s1, s2);
+    }
 
-		[Test,ExpectedException(typeof(AssertionException))]
-		public void NotSameFails()
-		{
-			expectedMessage =
-				"  Expected: not same as \"S1\"" + Env.NewLine +
-				"  But was:  \"S1\"" + Env.NewLine;
-			Assert.AreNotSame( s1, s1 );
-		}
-	}
+    [Test,ExpectedException(typeof(AssertionException))]
+    public void NotSameFails()
+    {
+      expectedMessage =
+        "  Expected: not same as \"S1\"" + Env.NewLine +
+        "  But was:  \"S1\"" + Env.NewLine;
+      Assert.AreNotSame( s1, s1 );
+    }
+  }
 }

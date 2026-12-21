@@ -29,21 +29,21 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Packaging
 {
-	[ExportProjectItemType ("ReferenceAssemblyFramework")]
-	class ReferenceAssemblyFramework : ProjectItem
-	{
-		public ReferenceAssemblyFramework ()
-		{
-		}
+  [ExportProjectItemType ("ReferenceAssemblyFramework")]
+  class ReferenceAssemblyFramework : ProjectItem
+  {
+    public ReferenceAssemblyFramework ()
+    {
+    }
 
-		public ReferenceAssemblyFramework (TargetFrameworkMoniker targetFramework)
-		{
-			Include = targetFramework.ToString ();
-		}
+    public ReferenceAssemblyFramework (TargetFrameworkMoniker targetFramework)
+    {
+      Include = targetFramework.ToString ();
+    }
 
-		public TargetFrameworkMoniker GetTargetFrameworkMoniker ()
-		{
-			return TargetFrameworkMoniker.Parse (Include);
-		}
-	}
+    public TargetFrameworkMoniker GetTargetFrameworkMoniker ()
+    {
+      return TargetFrameworkMoniker.Parse (Include);
+    }
+  }
 }

@@ -38,320 +38,320 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeNuGetPackageManager : INuGetPackageManager
-	{
-		public INuGetProjectContext ClearDirectInstallProjectContext;
+  class FakeNuGetPackageManager : INuGetPackageManager
+  {
+    public INuGetProjectContext ClearDirectInstallProjectContext;
 
-		public void ClearDirectInstall (INuGetProjectContext nuGetProjectContext)
-		{
-			ClearDirectInstallProjectContext = nuGetProjectContext;
-		}
+    public void ClearDirectInstall (INuGetProjectContext nuGetProjectContext)
+    {
+      ClearDirectInstallProjectContext = nuGetProjectContext;
+    }
 
-		public PackageIdentity SetDirectInstallPackageIdentity;
-		public INuGetProjectContext SetDirectInstallProjectContext;
+    public PackageIdentity SetDirectInstallPackageIdentity;
+    public INuGetProjectContext SetDirectInstallProjectContext;
 
-		public void SetDirectInstall (PackageIdentity directInstall, INuGetProjectContext nuGetProjectContext)
-		{
-			SetDirectInstallPackageIdentity = directInstall;
-			SetDirectInstallProjectContext = nuGetProjectContext;
-		}
+    public void SetDirectInstall (PackageIdentity directInstall, INuGetProjectContext nuGetProjectContext)
+    {
+      SetDirectInstallPackageIdentity = directInstall;
+      SetDirectInstallProjectContext = nuGetProjectContext;
+    }
 
-		public NuGetProject ExecutedNuGetProject;
-		public List<NuGetProjectAction> ExecutedActions;
-		public INuGetProjectContext ExecutedProjectContext;
-		public SourceCacheContext ExecutedSourceCacheContext;
-		public CancellationToken ExecutedCancellationToken;
+    public NuGetProject ExecutedNuGetProject;
+    public List<NuGetProjectAction> ExecutedActions;
+    public INuGetProjectContext ExecutedProjectContext;
+    public SourceCacheContext ExecutedSourceCacheContext;
+    public CancellationToken ExecutedCancellationToken;
 
-		public Action BeforeExecuteAction = () => { };
-		public Func<Task> BeforeExecuteActionTask;
+    public Action BeforeExecuteAction = () => { };
+    public Func<Task> BeforeExecuteActionTask;
 
-		public Task ExecuteNuGetProjectActionsAsync (
-			NuGetProject nuGetProject,
-			IEnumerable<NuGetProjectAction> nuGetProjectActions,
-			INuGetProjectContext nuGetProjectContext,
-			SourceCacheContext sourceCacheContext,
-			CancellationToken token)
-		{
-			ExecutedNuGetProject = nuGetProject;
-			ExecutedActions = nuGetProjectActions.ToList ();
-			ExecutedProjectContext = nuGetProjectContext;
-			ExecutedSourceCacheContext = sourceCacheContext;
-			ExecutedCancellationToken = token;
+    public Task ExecuteNuGetProjectActionsAsync (
+      NuGetProject nuGetProject,
+      IEnumerable<NuGetProjectAction> nuGetProjectActions,
+      INuGetProjectContext nuGetProjectContext,
+      SourceCacheContext sourceCacheContext,
+      CancellationToken token)
+    {
+      ExecutedNuGetProject = nuGetProject;
+      ExecutedActions = nuGetProjectActions.ToList ();
+      ExecutedProjectContext = nuGetProjectContext;
+      ExecutedSourceCacheContext = sourceCacheContext;
+      ExecutedCancellationToken = token;
 
-			BeforeExecuteAction ();
+      BeforeExecuteAction ();
 
-			if (BeforeExecuteActionTask != null)
-				return BeforeExecuteActionTask.Invoke ();
+      if (BeforeExecuteActionTask != null)
+        return BeforeExecuteActionTask.Invoke ();
 
-			return Task.FromResult (0);
-		}
+      return Task.FromResult (0);
+    }
 
-		public List<NuGetProject> ExecutedNuGetProjects;
+    public List<NuGetProject> ExecutedNuGetProjects;
 
-		public Task ExecuteNuGetProjectActionsAsync (
-			IEnumerable<NuGetProject> nuGetProjects,
-			IEnumerable<NuGetProjectAction> nuGetProjectActions,
-			INuGetProjectContext nuGetProjectContext,
-			SourceCacheContext sourceCacheContext,
-			CancellationToken token)
-		{
-			ExecutedNuGetProjects = nuGetProjects.ToList ();
+    public Task ExecuteNuGetProjectActionsAsync (
+      IEnumerable<NuGetProject> nuGetProjects,
+      IEnumerable<NuGetProjectAction> nuGetProjectActions,
+      INuGetProjectContext nuGetProjectContext,
+      SourceCacheContext sourceCacheContext,
+      CancellationToken token)
+    {
+      ExecutedNuGetProjects = nuGetProjects.ToList ();
 
-			return ExecuteNuGetProjectActionsAsync (
-				(NuGetProject)null,
-				nuGetProjectActions,
-				nuGetProjectContext,
-				sourceCacheContext,
-				token);
-		}
+      return ExecuteNuGetProjectActionsAsync (
+        (NuGetProject)null,
+        nuGetProjectActions,
+        nuGetProjectContext,
+        sourceCacheContext,
+        token);
+    }
 
-		public NuGetVersion LatestVersion = new NuGetVersion ("1.2.3");
-		public string GetLatestVersionPackageId;
-		public NuGetProject GetLatestVersionProject;
-		public ResolutionContext GetLatestVersionResolutionContext;
-		public List<SourceRepository> GetLatestVersionSources;
-		public ILogger GetLatestVersionLogger;
-		public CancellationToken GetLatestVersionCancellationToken;
+    public NuGetVersion LatestVersion = new NuGetVersion ("1.2.3");
+    public string GetLatestVersionPackageId;
+    public NuGetProject GetLatestVersionProject;
+    public ResolutionContext GetLatestVersionResolutionContext;
+    public List<SourceRepository> GetLatestVersionSources;
+    public ILogger GetLatestVersionLogger;
+    public CancellationToken GetLatestVersionCancellationToken;
 
-		public Task<ResolvedPackage> GetLatestVersionAsync (
-			string packageId,
-			NuGetProject project,
-			ResolutionContext resolutionContext,
-			IEnumerable<SourceRepository> sources,
-			ILogger log,
-			CancellationToken token)
-		{
-			GetLatestVersionPackageId = packageId;
-			GetLatestVersionProject = project;
-			GetLatestVersionResolutionContext = resolutionContext;
-			GetLatestVersionSources = sources.ToList ();
-			GetLatestVersionLogger = log;
-			GetLatestVersionCancellationToken = token;
+    public Task<ResolvedPackage> GetLatestVersionAsync (
+      string packageId,
+      NuGetProject project,
+      ResolutionContext resolutionContext,
+      IEnumerable<SourceRepository> sources,
+      ILogger log,
+      CancellationToken token)
+    {
+      GetLatestVersionPackageId = packageId;
+      GetLatestVersionProject = project;
+      GetLatestVersionResolutionContext = resolutionContext;
+      GetLatestVersionSources = sources.ToList ();
+      GetLatestVersionLogger = log;
+      GetLatestVersionCancellationToken = token;
 
-			token.ThrowIfCancellationRequested ();
+      token.ThrowIfCancellationRequested ();
 
-			var resolvedPackage = new ResolvedPackage (LatestVersion, true);
-			return Task.FromResult (resolvedPackage);
-		}
+      var resolvedPackage = new ResolvedPackage (LatestVersion, true);
+      return Task.FromResult (resolvedPackage);
+    }
 
-		public List<FakeNuGetProjectAction> InstallActions = new List<FakeNuGetProjectAction> ();
+    public List<FakeNuGetProjectAction> InstallActions = new List<FakeNuGetProjectAction> ();
 
-		public NuGetProject PreviewInstallProject;
-		public PackageIdentity PreviewInstallPackageIdentity;
-		public ResolutionContext PreviewInstallResolutionContext;
-		public List<SourceRepository> PreviewInstallPrimarySources;
-		public IEnumerable<SourceRepository> PreviewInstallSecondarySources;
-		public CancellationToken PreviewInstallCancellationToken;
+    public NuGetProject PreviewInstallProject;
+    public PackageIdentity PreviewInstallPackageIdentity;
+    public ResolutionContext PreviewInstallResolutionContext;
+    public List<SourceRepository> PreviewInstallPrimarySources;
+    public IEnumerable<SourceRepository> PreviewInstallSecondarySources;
+    public CancellationToken PreviewInstallCancellationToken;
 
-		public Action BeforePreviewInstallPackageAsyncAction = () => { };
+    public Action BeforePreviewInstallPackageAsyncAction = () => { };
 
-		public Task<IEnumerable<NuGetProjectAction>> PreviewInstallPackageAsync (
-			NuGetProject nuGetProject,
-			PackageIdentity packageIdentity,
-			ResolutionContext resolutionContext,
-			INuGetProjectContext nuGetProjectContext,
-			IEnumerable<SourceRepository> primarySources,
-			IEnumerable<SourceRepository> secondarySources,
-			CancellationToken token)
-		{
-			PreviewInstallProject = nuGetProject;
-			PreviewInstallPackageIdentity = packageIdentity;
-			PreviewInstallResolutionContext = resolutionContext;
-			PreviewInstallPrimarySources = primarySources.ToList ();
-			PreviewInstallSecondarySources = secondarySources;
-			PreviewInstallCancellationToken = token;
+    public Task<IEnumerable<NuGetProjectAction>> PreviewInstallPackageAsync (
+      NuGetProject nuGetProject,
+      PackageIdentity packageIdentity,
+      ResolutionContext resolutionContext,
+      INuGetProjectContext nuGetProjectContext,
+      IEnumerable<SourceRepository> primarySources,
+      IEnumerable<SourceRepository> secondarySources,
+      CancellationToken token)
+    {
+      PreviewInstallProject = nuGetProject;
+      PreviewInstallPackageIdentity = packageIdentity;
+      PreviewInstallResolutionContext = resolutionContext;
+      PreviewInstallPrimarySources = primarySources.ToList ();
+      PreviewInstallSecondarySources = secondarySources;
+      PreviewInstallCancellationToken = token;
 
-			BeforePreviewInstallPackageAsyncAction ();
+      BeforePreviewInstallPackageAsyncAction ();
 
-			token.ThrowIfCancellationRequested ();
+      token.ThrowIfCancellationRequested ();
 
-			IEnumerable<NuGetProjectAction> actions = InstallActions.ToArray ();
-			return Task.FromResult (actions);
-		}
+      IEnumerable<NuGetProjectAction> actions = InstallActions.ToArray ();
+      return Task.FromResult (actions);
+    }
 
-		public List<PackageIdentity> PackagesInPackagesFolder = new List<PackageIdentity> ();
+    public List<PackageIdentity> PackagesInPackagesFolder = new List<PackageIdentity> ();
 
-		public bool PackageExistsInPackagesFolder (PackageIdentity packageIdentity)
-		{
-			return PackagesInPackagesFolder.Contains (packageIdentity);
-		}
+    public bool PackageExistsInPackagesFolder (PackageIdentity packageIdentity)
+    {
+      return PackagesInPackagesFolder.Contains (packageIdentity);
+    }
 
-		public List<FakeNuGetProjectAction> UpdateActions = new List<FakeNuGetProjectAction> ();
+    public List<FakeNuGetProjectAction> UpdateActions = new List<FakeNuGetProjectAction> ();
 
-		public NuGetProject PreviewUpdateProject;
-		public string PreviewUpdatePackageId;
-		public ResolutionContext PreviewUpdateResolutionContext;
-		public List<SourceRepository> PreviewUpdatePrimarySources;
-		public IEnumerable<SourceRepository> PreviewUpdateSecondarySources;
-		public CancellationToken PreviewUpdateCancellationToken;
+    public NuGetProject PreviewUpdateProject;
+    public string PreviewUpdatePackageId;
+    public ResolutionContext PreviewUpdateResolutionContext;
+    public List<SourceRepository> PreviewUpdatePrimarySources;
+    public IEnumerable<SourceRepository> PreviewUpdateSecondarySources;
+    public CancellationToken PreviewUpdateCancellationToken;
 
-		public Task<IEnumerable<NuGetProjectAction>> PreviewUpdatePackagesAsync (
-			string packageId,
-			NuGetProject nuGetProject,
-			ResolutionContext resolutionContext,
-			INuGetProjectContext nuGetProjectContext,
-			IEnumerable<SourceRepository> primarySources,
-			IEnumerable<SourceRepository> secondarySources,
-			CancellationToken token)
-		{
-			PreviewUpdateProject = nuGetProject;
-			PreviewUpdatePackageId = packageId;
-			PreviewUpdateResolutionContext = resolutionContext;
-			PreviewUpdatePrimarySources = primarySources.ToList ();
-			PreviewUpdateSecondarySources = secondarySources;
-			PreviewUpdateCancellationToken = token;
+    public Task<IEnumerable<NuGetProjectAction>> PreviewUpdatePackagesAsync (
+      string packageId,
+      NuGetProject nuGetProject,
+      ResolutionContext resolutionContext,
+      INuGetProjectContext nuGetProjectContext,
+      IEnumerable<SourceRepository> primarySources,
+      IEnumerable<SourceRepository> secondarySources,
+      CancellationToken token)
+    {
+      PreviewUpdateProject = nuGetProject;
+      PreviewUpdatePackageId = packageId;
+      PreviewUpdateResolutionContext = resolutionContext;
+      PreviewUpdatePrimarySources = primarySources.ToList ();
+      PreviewUpdateSecondarySources = secondarySources;
+      PreviewUpdateCancellationToken = token;
 
-			IEnumerable<NuGetProjectAction> actions = UpdateActions.ToArray ();
-			return Task.FromResult (actions);
-		}
+      IEnumerable<NuGetProjectAction> actions = UpdateActions.ToArray ();
+      return Task.FromResult (actions);
+    }
 
-		public Task<IEnumerable<NuGetProjectAction>> PreviewUpdatePackagesAsync (
-			NuGetProject nuGetProject,
-			ResolutionContext resolutionContext,
-			INuGetProjectContext nuGetProjectContext,
-			IEnumerable<SourceRepository> primarySources,
-			IEnumerable<SourceRepository> secondarySources,
-			CancellationToken token)
-		{
-			return PreviewUpdatePackagesAsync (
-				null,
-				nuGetProject,
-				resolutionContext,
-				nuGetProjectContext,
-				primarySources,
-				secondarySources,
-				token
-			);
-		}
+    public Task<IEnumerable<NuGetProjectAction>> PreviewUpdatePackagesAsync (
+      NuGetProject nuGetProject,
+      ResolutionContext resolutionContext,
+      INuGetProjectContext nuGetProjectContext,
+      IEnumerable<SourceRepository> primarySources,
+      IEnumerable<SourceRepository> secondarySources,
+      CancellationToken token)
+    {
+      return PreviewUpdatePackagesAsync (
+        null,
+        nuGetProject,
+        resolutionContext,
+        nuGetProjectContext,
+        primarySources,
+        secondarySources,
+        token
+      );
+    }
 
-		public List<PackageIdentity> PreviewUpdatePackages;
-		public List<NuGetProject> PreviewUpdateProjects;
+    public List<PackageIdentity> PreviewUpdatePackages;
+    public List<NuGetProject> PreviewUpdateProjects;
 
-		public Task<IEnumerable<NuGetProjectAction>> PreviewUpdatePackagesAsync (
-			List<PackageIdentity> packageIdentities,
-			IEnumerable<NuGetProject> nuGetProjects,
-			ResolutionContext resolutionContext,
-			INuGetProjectContext nuGetProjectContext,
-			IEnumerable<SourceRepository> primarySources,
-			IEnumerable<SourceRepository> secondarySources,
-			CancellationToken token)
-		{
-			PreviewUpdatePackages = packageIdentities;
-			PreviewUpdateProjects = nuGetProjects.ToList ();
+    public Task<IEnumerable<NuGetProjectAction>> PreviewUpdatePackagesAsync (
+      List<PackageIdentity> packageIdentities,
+      IEnumerable<NuGetProject> nuGetProjects,
+      ResolutionContext resolutionContext,
+      INuGetProjectContext nuGetProjectContext,
+      IEnumerable<SourceRepository> primarySources,
+      IEnumerable<SourceRepository> secondarySources,
+      CancellationToken token)
+    {
+      PreviewUpdatePackages = packageIdentities;
+      PreviewUpdateProjects = nuGetProjects.ToList ();
 
-			return PreviewUpdatePackagesAsync (
-				null,
-				resolutionContext,
-				nuGetProjectContext,
-				primarySources,
-				secondarySources,
-				token);
-		}
+      return PreviewUpdatePackagesAsync (
+        null,
+        resolutionContext,
+        nuGetProjectContext,
+        primarySources,
+        secondarySources,
+        token);
+    }
 
-		public void AddPackageToPackagesFolder (string packageId, string version)
-		{
-			var package = new PackageIdentity (packageId, new NuGetVersion (version));
-			PackagesInPackagesFolder.Add (package);
-		}
+    public void AddPackageToPackagesFolder (string packageId, string version)
+    {
+      var package = new PackageIdentity (packageId, new NuGetVersion (version));
+      PackagesInPackagesFolder.Add (package);
+    }
 
-		public List<FakeNuGetProjectAction> UninstallActions = new List<FakeNuGetProjectAction> ();
+    public List<FakeNuGetProjectAction> UninstallActions = new List<FakeNuGetProjectAction> ();
 
-		public NuGetProject PreviewUninstallProject;
-		public string PreviewUninstallPackageId;
-		public UninstallationContext PreviewUninstallContext;
-		public INuGetProjectContext PreviewUninstallProjectContext;
-		public CancellationToken PreviewUninstallCancellationToken;
+    public NuGetProject PreviewUninstallProject;
+    public string PreviewUninstallPackageId;
+    public UninstallationContext PreviewUninstallContext;
+    public INuGetProjectContext PreviewUninstallProjectContext;
+    public CancellationToken PreviewUninstallCancellationToken;
 
-		public Action BeforePreviewUninstallPackagesAsync = () => { };
+    public Action BeforePreviewUninstallPackagesAsync = () => { };
 
-		public Task<IEnumerable<NuGetProjectAction>> PreviewUninstallPackageAsync (
-			NuGetProject nuGetProject,
-			string packageId,
-			UninstallationContext uninstallationContext,
-			INuGetProjectContext nuGetProjectContext,
-			CancellationToken token)
-		{
-			PreviewUninstallProject = nuGetProject;
-			PreviewUninstallPackageId = packageId;
-			PreviewUninstallContext = uninstallationContext;
-			PreviewUninstallProjectContext = nuGetProjectContext;
-			PreviewUninstallCancellationToken = token;
+    public Task<IEnumerable<NuGetProjectAction>> PreviewUninstallPackageAsync (
+      NuGetProject nuGetProject,
+      string packageId,
+      UninstallationContext uninstallationContext,
+      INuGetProjectContext nuGetProjectContext,
+      CancellationToken token)
+    {
+      PreviewUninstallProject = nuGetProject;
+      PreviewUninstallPackageId = packageId;
+      PreviewUninstallContext = uninstallationContext;
+      PreviewUninstallProjectContext = nuGetProjectContext;
+      PreviewUninstallCancellationToken = token;
 
-			BeforePreviewUninstallPackagesAsync ();
+      BeforePreviewUninstallPackagesAsync ();
 
-			IEnumerable<NuGetProjectAction> actions = UninstallActions.ToArray ();
-			return Task.FromResult (actions);
-		}
+      IEnumerable<NuGetProjectAction> actions = UninstallActions.ToArray ();
+      return Task.FromResult (actions);
+    }
 
-		public NuGetProject OpenReadmeFilesForProject;
-		public List<NuGetProject> OpenReadmeFilesForProjects;
-		public List<PackageIdentity> OpenReadmeFilesForPackages;
-		public INuGetProjectContext OpenReadmeFilesWithProjectContext;
-		public CancellationToken OpenReadmeFilesWithCancellationToken;
+    public NuGetProject OpenReadmeFilesForProject;
+    public List<NuGetProject> OpenReadmeFilesForProjects;
+    public List<PackageIdentity> OpenReadmeFilesForPackages;
+    public INuGetProjectContext OpenReadmeFilesWithProjectContext;
+    public CancellationToken OpenReadmeFilesWithCancellationToken;
 
-		public Task OpenReadmeFiles (
-			NuGetProject project,
-			IEnumerable<PackageIdentity> packages,
-			INuGetProjectContext nuGetProjectContext,
-			CancellationToken token)
-		{
-			OpenReadmeFilesForProject = project;
-			OpenReadmeFilesForPackages = packages.ToList ();
-			OpenReadmeFilesWithProjectContext = nuGetProjectContext;
-			OpenReadmeFilesWithCancellationToken = token;
+    public Task OpenReadmeFiles (
+      NuGetProject project,
+      IEnumerable<PackageIdentity> packages,
+      INuGetProjectContext nuGetProjectContext,
+      CancellationToken token)
+    {
+      OpenReadmeFilesForProject = project;
+      OpenReadmeFilesForPackages = packages.ToList ();
+      OpenReadmeFilesWithProjectContext = nuGetProjectContext;
+      OpenReadmeFilesWithCancellationToken = token;
 
-			return Task.FromResult (0);
-		}
+      return Task.FromResult (0);
+    }
 
-		public Task OpenReadmeFiles (
-			IEnumerable<NuGetProject> projects,
-			IEnumerable<PackageIdentity> packages,
-			INuGetProjectContext nuGetProjectContext,
-			CancellationToken token)
-		{
-			OpenReadmeFilesForProjects = projects.ToList ();
-			OpenReadmeFilesForPackages = packages.ToList ();
-			OpenReadmeFilesWithProjectContext = nuGetProjectContext;
-			OpenReadmeFilesWithCancellationToken = token;
+    public Task OpenReadmeFiles (
+      IEnumerable<NuGetProject> projects,
+      IEnumerable<PackageIdentity> packages,
+      INuGetProjectContext nuGetProjectContext,
+      CancellationToken token)
+    {
+      OpenReadmeFilesForProjects = projects.ToList ();
+      OpenReadmeFilesForPackages = packages.ToList ();
+      OpenReadmeFilesWithProjectContext = nuGetProjectContext;
+      OpenReadmeFilesWithCancellationToken = token;
 
-			return Task.FromResult (0);
-		}
+      return Task.FromResult (0);
+    }
 
-		public IBuildIntegratedNuGetProject PreviewBuildIntegratedProject;
-		public List<NuGetProjectAction> PreviewBuildIntegratedProjectActions;
-		public INuGetProjectContext PreviewBuildIntegratedContext;
-		public CancellationToken PreviewBuildIntegratedCancellationToken;
-		public BuildIntegratedProjectAction BuildIntegratedProjectAction;
+    public IBuildIntegratedNuGetProject PreviewBuildIntegratedProject;
+    public List<NuGetProjectAction> PreviewBuildIntegratedProjectActions;
+    public INuGetProjectContext PreviewBuildIntegratedContext;
+    public CancellationToken PreviewBuildIntegratedCancellationToken;
+    public BuildIntegratedProjectAction BuildIntegratedProjectAction;
 
-		public Task<BuildIntegratedProjectAction> PreviewBuildIntegratedProjectActionsAsync (
-			IBuildIntegratedNuGetProject buildIntegratedProject,
-			IEnumerable<NuGetProjectAction> nuGetProjectActions,
-			INuGetProjectContext nuGetProjectContext,
-			CancellationToken token)
-		{
-			PreviewBuildIntegratedProject = buildIntegratedProject;
-			PreviewBuildIntegratedProjectActions = nuGetProjectActions.ToList ();
-			PreviewBuildIntegratedContext = nuGetProjectContext;
-			PreviewBuildIntegratedCancellationToken = token;
+    public Task<BuildIntegratedProjectAction> PreviewBuildIntegratedProjectActionsAsync (
+      IBuildIntegratedNuGetProject buildIntegratedProject,
+      IEnumerable<NuGetProjectAction> nuGetProjectActions,
+      INuGetProjectContext nuGetProjectContext,
+      CancellationToken token)
+    {
+      PreviewBuildIntegratedProject = buildIntegratedProject;
+      PreviewBuildIntegratedProjectActions = nuGetProjectActions.ToList ();
+      PreviewBuildIntegratedContext = nuGetProjectContext;
+      PreviewBuildIntegratedCancellationToken = token;
 
-			BeforePreviewUninstallPackagesAsync ();
+      BeforePreviewUninstallPackagesAsync ();
 
-			return Task.FromResult (BuildIntegratedProjectAction);
-		}
+      return Task.FromResult (BuildIntegratedProjectAction);
+    }
 
-		public INuGetProjectContext RunPostProcessAsyncProjectContext;
-		public List<NuGetProject> RunPostProcessAsyncProjects;
+    public INuGetProjectContext RunPostProcessAsyncProjectContext;
+    public List<NuGetProject> RunPostProcessAsyncProjects;
 
-		public Task RunPostProcessAsync (
-			List<NuGetProject> nuGetProjects,
-			INuGetProjectContext nuGetProjectContext,
-			CancellationToken token)
-		{
-			RunPostProcessAsyncProjectContext = nuGetProjectContext;
-			RunPostProcessAsyncProjects = nuGetProjects;
+    public Task RunPostProcessAsync (
+      List<NuGetProject> nuGetProjects,
+      INuGetProjectContext nuGetProjectContext,
+      CancellationToken token)
+    {
+      RunPostProcessAsyncProjectContext = nuGetProjectContext;
+      RunPostProcessAsyncProjects = nuGetProjects;
 
-			return Task.CompletedTask;
-		}
-	}
+      return Task.CompletedTask;
+    }
+  }
 }
 

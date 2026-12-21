@@ -37,60 +37,60 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class SolutionFolderTestGroup: UnitTestGroup
-	{
-		SolutionFolder folder;
-		
-		public SolutionFolderTestGroup (SolutionFolder c): base (c.Name, c)
-		{
-			string storeId = c.ItemId;
-			string resultsPath = UnitTestService.GetTestResultsDirectory (c.BaseDirectory);
-			ResultsStore = new BinaryResultsStore (resultsPath, storeId);
-			
-			folder = c;
-			folder.NameChanged += OnCombineRenamed;
+  public class SolutionFolderTestGroup: UnitTestGroup
+  {
+    SolutionFolder folder;
+    
+    public SolutionFolderTestGroup (SolutionFolder c): base (c.Name, c)
+    {
+      string storeId = c.ItemId;
+      string resultsPath = UnitTestService.GetTestResultsDirectory (c.BaseDirectory);
+      ResultsStore = new BinaryResultsStore (resultsPath, storeId);
+      
+      folder = c;
+      folder.NameChanged += OnCombineRenamed;
 
-			if (c.IsRoot) {
-				folder.ParentSolution.SolutionItemAdded += OnEntryChanged;
-				folder.ParentSolution.SolutionItemRemoved += OnEntryChanged;
-			}
-		}
-		
-		public static SolutionFolderTestGroup CreateTest (SolutionFolder c)
-		{
-			return new SolutionFolderTestGroup (c);
-		}
-		
-		public override void Dispose ()
-		{
-			folder.NameChanged -= OnCombineRenamed;
-			if (folder.IsRoot && folder.ParentSolution != null) {
-				folder.ParentSolution.SolutionItemAdded -= OnEntryChanged;
-				folder.ParentSolution.SolutionItemRemoved -= OnEntryChanged;
-			}
-			base.Dispose ();
-		}
+      if (c.IsRoot) {
+        folder.ParentSolution.SolutionItemAdded += OnEntryChanged;
+        folder.ParentSolution.SolutionItemRemoved += OnEntryChanged;
+      }
+    }
+    
+    public static SolutionFolderTestGroup CreateTest (SolutionFolder c)
+    {
+      return new SolutionFolderTestGroup (c);
+    }
+    
+    public override void Dispose ()
+    {
+      folder.NameChanged -= OnCombineRenamed;
+      if (folder.IsRoot && folder.ParentSolution != null) {
+        folder.ParentSolution.SolutionItemAdded -= OnEntryChanged;
+        folder.ParentSolution.SolutionItemRemoved -= OnEntryChanged;
+      }
+      base.Dispose ();
+    }
 
-		void OnEntryChanged (object sender, SolutionItemEventArgs e)
-		{
-			UpdateTests ();
-		}
-		
-		void OnCombineRenamed (object sender, SolutionItemRenamedEventArgs e)
-		{
-			UnitTestGroup parent = Parent as UnitTestGroup;
-			if (parent != null)
-				parent.UpdateTests ();
-		}
-		
-		protected override void OnCreateTests ()
-		{
-			foreach (SolutionFolderItem e in folder.Items) {
-				UnitTest t = UnitTestService.BuildTest (e);
-				if (t != null)
-					Tests.Add (t);
-			}
-		}
-	}
+    void OnEntryChanged (object sender, SolutionItemEventArgs e)
+    {
+      UpdateTests ();
+    }
+    
+    void OnCombineRenamed (object sender, SolutionItemRenamedEventArgs e)
+    {
+      UnitTestGroup parent = Parent as UnitTestGroup;
+      if (parent != null)
+        parent.UpdateTests ();
+    }
+    
+    protected override void OnCreateTests ()
+    {
+      foreach (SolutionFolderItem e in folder.Items) {
+        UnitTest t = UnitTestService.BuildTest (e);
+        if (t != null)
+          Tests.Add (t);
+      }
+    }
+  }
 }
 

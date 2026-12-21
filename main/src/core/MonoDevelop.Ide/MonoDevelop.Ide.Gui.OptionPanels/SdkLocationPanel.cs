@@ -33,184 +33,184 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	/// <summary>
-	/// Panel that allows the user to specify the location of an SDK.
-	/// </summary>
-	public abstract class SdkLocationPanel : OptionsPanel
-	{
-		SdkLocationWidget w;
-		
-		public override Control CreatePanelWidget ()
-		{
-			return w = new SdkLocationWidget (this);
-		}
-		
-		public override void ApplyChanges ()
-		{
-			w.ApplyChanges ();
-		}
-		
-		/// <summary>
-		/// The panel's header label.
-		/// </summary>
-		public abstract string Label { get; }
+  /// <summary>
+  /// Panel that allows the user to specify the location of an SDK.
+  /// </summary>
+  public abstract class SdkLocationPanel : OptionsPanel
+  {
+    SdkLocationWidget w;
+    
+    public override Control CreatePanelWidget ()
+    {
+      return w = new SdkLocationWidget (this);
+    }
+    
+    public override void ApplyChanges ()
+    {
+      w.ApplyChanges ();
+    }
+    
+    /// <summary>
+    /// The panel's header label.
+    /// </summary>
+    public abstract string Label { get; }
 
-		/// <summary>
-		/// The default SDK locations that will be searched if the value is blank.
-		/// </summary>
-		public virtual FilePath[] DefaultSdkLocations {
-			get {
-				return new FilePath[0];
-			}
-		}
+    /// <summary>
+    /// The default SDK locations that will be searched if the value is blank.
+    /// </summary>
+    public virtual FilePath[] DefaultSdkLocations {
+      get {
+        return new FilePath[0];
+      }
+    }
 
-		/// <summary>
-		/// Checks whether or not a restart is needed when the SDK location is changed.
-		/// </summary>
-		/// <value><c>true</c> if a change requires a restart; otherwise, <c>false</c>.</value>
-		public virtual bool RequiresRestart {
-			get {
-				return false;
-			}
-		}
-		
-		/// <summary>
-		/// Check whether the SDK exists at a location.
-		/// </summary>
-		public abstract bool ValidateSdkLocation (FilePath location);
-		
-		/// <summary>
-		/// Loads the SDK location setting. A null value means that the default should be used.
-		/// </summary>
-		public abstract FilePath LoadSdkLocationSetting ();
-		
-		/// <summary>
-		/// Saves the SDK location setting. A null value means that the default should be used.
-		/// </summary>
-		public abstract void SaveSdkLocationSetting (FilePath location);
-	}
-	
-	class SdkLocationWidget : VBox
-	{
-		FolderEntry locationEntry = new FolderEntry ();
-		Label messageLabel = new Label ();
-		ImageView messageIcon = new ImageView ();
-		SdkLocationPanel panel;
-		
-		public SdkLocationWidget (SdkLocationPanel panel) : base (false, 12)
-		{
-			this.panel = panel;
-			
-			this.PackStart (new Label () {
-				Markup = "<b>" + GLib.Markup.EscapeText (panel.Label) + "</b>",
-					Xalign = 0f,
-			}, false, true, 0);
-			var alignment = new Alignment (0f, 0f, 1f, 1f) { LeftPadding = 24 };
-			this.PackStart (alignment, false, true, 0);
-			var vbox = new VBox (false , 6);
-			var locationBox = new HBox (false, 6);
-			var messageBox = new HBox (false, 6);
-			alignment.Add (vbox);
-			vbox.PackStart (messageBox, false, false, 0);
-			vbox.PackStart (locationBox, false, false, 0);
-			locationBox.PackStart (new Label (GettextCatalog.GetString ("Location:")), false, false, 0);
-			locationBox.PackStart (locationEntry, true, true, 0);
-			messageBox.PackStart (messageIcon, false, false, 0);
-			messageBox.PackStart (messageLabel, true, true, 0);
-			messageLabel.Xalign = 0f;
-			
-			string location = panel.LoadSdkLocationSetting ();
-			locationEntry.Path = location ?? "";
-			
-			locationEntry.PathChanged += delegate {
-				Validate ();
-			};
-			Validate ();
+    /// <summary>
+    /// Checks whether or not a restart is needed when the SDK location is changed.
+    /// </summary>
+    /// <value><c>true</c> if a change requires a restart; otherwise, <c>false</c>.</value>
+    public virtual bool RequiresRestart {
+      get {
+        return false;
+      }
+    }
+    
+    /// <summary>
+    /// Check whether the SDK exists at a location.
+    /// </summary>
+    public abstract bool ValidateSdkLocation (FilePath location);
+    
+    /// <summary>
+    /// Loads the SDK location setting. A null value means that the default should be used.
+    /// </summary>
+    public abstract FilePath LoadSdkLocationSetting ();
+    
+    /// <summary>
+    /// Saves the SDK location setting. A null value means that the default should be used.
+    /// </summary>
+    public abstract void SaveSdkLocationSetting (FilePath location);
+  }
+  
+  class SdkLocationWidget : VBox
+  {
+    FolderEntry locationEntry = new FolderEntry ();
+    Label messageLabel = new Label ();
+    ImageView messageIcon = new ImageView ();
+    SdkLocationPanel panel;
+    
+    public SdkLocationWidget (SdkLocationPanel panel) : base (false, 12)
+    {
+      this.panel = panel;
+      
+      this.PackStart (new Label () {
+        Markup = "<b>" + GLib.Markup.EscapeText (panel.Label) + "</b>",
+          Xalign = 0f,
+      }, false, true, 0);
+      var alignment = new Alignment (0f, 0f, 1f, 1f) { LeftPadding = 24 };
+      this.PackStart (alignment, false, true, 0);
+      var vbox = new VBox (false , 6);
+      var locationBox = new HBox (false, 6);
+      var messageBox = new HBox (false, 6);
+      alignment.Add (vbox);
+      vbox.PackStart (messageBox, false, false, 0);
+      vbox.PackStart (locationBox, false, false, 0);
+      locationBox.PackStart (new Label (GettextCatalog.GetString ("Location:")), false, false, 0);
+      locationBox.PackStart (locationEntry, true, true, 0);
+      messageBox.PackStart (messageIcon, false, false, 0);
+      messageBox.PackStart (messageLabel, true, true, 0);
+      messageLabel.Xalign = 0f;
+      
+      string location = panel.LoadSdkLocationSetting ();
+      locationEntry.Path = location ?? "";
+      
+      locationEntry.PathChanged += delegate {
+        Validate ();
+      };
+      Validate ();
 
-			if (panel.RequiresRestart) {
-				PackStart (new HSeparator (), false, false, 0);
+      if (panel.RequiresRestart) {
+        PackStart (new HSeparator (), false, false, 0);
 
-				var tableRestart = new RestartPanel ();
-				tableRestart.RestartRequested += (sender, e) => {
-					ApplyChanges ();
-					IdeApp.Restart (true).Ignore();
-				};
+        var tableRestart = new RestartPanel ();
+        tableRestart.RestartRequested += (sender, e) => {
+          ApplyChanges ();
+          IdeApp.Restart (true).Ignore();
+        };
 
-				PackStart (tableRestart, false, false, 0);
-			}
+        PackStart (tableRestart, false, false, 0);
+      }
 
-			ShowAll ();
-		}
+      ShowAll ();
+    }
 
-		void UpdateIconAccessibility (bool found)
-		{
-			messageIcon.SetCommonAccessibilityAttributes ("LocationImage",
-			                                              found ? GettextCatalog.GetString ("A Tick") : GettextCatalog.GetString ("A Cross"),
-			                                              found ? GettextCatalog.GetString ("The SDK was found") : GettextCatalog.GetString ("The SDK was not found"));
-		}
+    void UpdateIconAccessibility (bool found)
+    {
+      messageIcon.SetCommonAccessibilityAttributes ("LocationImage",
+                                                    found ? GettextCatalog.GetString ("A Tick") : GettextCatalog.GetString ("A Cross"),
+                                                    found ? GettextCatalog.GetString ("The SDK was found") : GettextCatalog.GetString ("The SDK was not found"));
+    }
 
-		void Validate ()
-		{
-			FilePath location = CleanPath (locationEntry.Path);
-			if (!location.IsNullOrEmpty) {
-				if (panel.ValidateSdkLocation (location)) {
-					messageLabel.Text = GettextCatalog.GetString ("SDK found at specified location.");
-					messageIcon.SetIcon (Gtk.Stock.Apply, IconSize.Menu);
-					UpdateIconAccessibility (true);
-					return;
-				}
-				messageLabel.Text = GettextCatalog.GetString ("No SDK found at specified location.");
-				messageIcon.SetIcon (Gtk.Stock.Cancel, IconSize.Menu);
-				UpdateIconAccessibility (false);
-				return;
-			}
+    void Validate ()
+    {
+      FilePath location = CleanPath (locationEntry.Path);
+      if (!location.IsNullOrEmpty) {
+        if (panel.ValidateSdkLocation (location)) {
+          messageLabel.Text = GettextCatalog.GetString ("SDK found at specified location.");
+          messageIcon.SetIcon (Gtk.Stock.Apply, IconSize.Menu);
+          UpdateIconAccessibility (true);
+          return;
+        }
+        messageLabel.Text = GettextCatalog.GetString ("No SDK found at specified location.");
+        messageIcon.SetIcon (Gtk.Stock.Cancel, IconSize.Menu);
+        UpdateIconAccessibility (false);
+        return;
+      }
 
-			foreach (var loc in panel.DefaultSdkLocations) {
-				if (panel.ValidateSdkLocation (loc)) {
-					messageLabel.Text = GettextCatalog.GetString ("SDK found at default location.");
-					messageIcon.SetIcon (Gtk.Stock.Apply, IconSize.Menu);
-					UpdateIconAccessibility (true);
-					return;
-				}
-			}
+      foreach (var loc in panel.DefaultSdkLocations) {
+        if (panel.ValidateSdkLocation (loc)) {
+          messageLabel.Text = GettextCatalog.GetString ("SDK found at default location.");
+          messageIcon.SetIcon (Gtk.Stock.Apply, IconSize.Menu);
+          UpdateIconAccessibility (true);
+          return;
+        }
+      }
 
-			messageLabel.Text = GettextCatalog.GetString ("No SDK found at default location.");
-			messageIcon.SetIcon (Gtk.Stock.Cancel, IconSize.Menu);
-			UpdateIconAccessibility (false);
-		}
-		
-		FilePath CleanPath (FilePath path)
-		{
-			if (path.IsNullOrEmpty) {
-				return null;
-			}
+      messageLabel.Text = GettextCatalog.GetString ("No SDK found at default location.");
+      messageIcon.SetIcon (Gtk.Stock.Cancel, IconSize.Menu);
+      UpdateIconAccessibility (false);
+    }
+    
+    FilePath CleanPath (FilePath path)
+    {
+      if (path.IsNullOrEmpty) {
+        return null;
+      }
 
-			try {
-				path = path.FullPath;
-			} catch {
-				return null;
-			}
+      try {
+        path = path.FullPath;
+      } catch {
+        return null;
+      }
 
-			//if it's a default path, blank it *unless* it overrides a higher priority default path
-			bool overridesHigherPriorityDefault = false;
-			foreach (var loc in panel.DefaultSdkLocations) {
-				if (path == loc) {
-					if (overridesHigherPriorityDefault) {
-						break;
-					}
-					return null;
-				}
-				if (panel.ValidateSdkLocation (loc)) {
-					overridesHigherPriorityDefault = true;
-				}
-			}
+      //if it's a default path, blank it *unless* it overrides a higher priority default path
+      bool overridesHigherPriorityDefault = false;
+      foreach (var loc in panel.DefaultSdkLocations) {
+        if (path == loc) {
+          if (overridesHigherPriorityDefault) {
+            break;
+          }
+          return null;
+        }
+        if (panel.ValidateSdkLocation (loc)) {
+          overridesHigherPriorityDefault = true;
+        }
+      }
 
-			return path;
-		}
-		
-		public void ApplyChanges ()
-		{
-			panel.SaveSdkLocationSetting (CleanPath (locationEntry.Path));
-		}
-	}
+      return path;
+    }
+    
+    public void ApplyChanges ()
+    {
+      panel.SaveSdkLocationSetting (CleanPath (locationEntry.Path));
+    }
+  }
 }

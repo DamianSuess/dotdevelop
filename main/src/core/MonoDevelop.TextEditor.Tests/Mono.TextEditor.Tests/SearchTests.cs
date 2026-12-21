@@ -31,131 +31,131 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture()]
-	public class SearchTests
-	{
-		static TextEditorData Create (string content)
-		{
-			return new TextEditorData (new TextDocument(content));
-		}
+  [TestFixture()]
+  public class SearchTests
+  {
+    static TextEditorData Create (string content)
+    {
+      return new TextEditorData (new TextDocument(content));
+    }
 
-		[Test()]
-		public void TestSearchForward ()
-		{
-			TextEditorData data = Create (@"ababab");
-			data.SearchEngine.SearchRequest.SearchPattern = "ab";
-			SearchResult result = data.SearchForward (0);
-			Assert.AreEqual (0, result.Offset);
-			Assert.AreEqual (2, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			
-			result = data.SearchForward (1);
-			Assert.AreEqual (2, result.Offset);
-			Assert.AreEqual (4, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			
-			result = data.SearchForward (4);
-			Assert.AreEqual (4, result.Offset);
-			Assert.AreEqual (6, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			
-			result = data.SearchForward (5);
-			Assert.AreEqual (0, result.Offset);
-			Assert.AreEqual (2, result.EndOffset);
-			Assert.IsTrue (result.SearchWrapped);
-		}
-		
-		[Test()]
-		public void TestSearchBackward ()
-		{
-			TextEditorData data = Create (@"ababab");
-			data.SearchEngine.SearchRequest.SearchPattern = "ab";
-			SearchResult result = data.SearchBackward (0);
-			Assert.AreEqual (4, result.Offset);
-			Assert.AreEqual (6, result.EndOffset);
-			Assert.IsTrue (result.SearchWrapped);
-			
-			result = data.SearchBackward (4);
-			Assert.AreEqual (2, result.Offset);
-			Assert.AreEqual (4, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			
-			result = data.SearchBackward (2);
-			Assert.AreEqual (0, result.Offset);
-			Assert.AreEqual (2, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-		}
-		
-		[Test()]
-		public void TestFindNext ()
-		{
-			TextEditorData data = Create (@"ababab");
-			data.SearchEngine.SearchRequest.SearchPattern = "ab";
-			
-			data.Caret.Offset = 0;
-			SearchResult result = data.FindNext (true);
-			Assert.AreEqual (0, result.Offset);
-			Assert.AreEqual (2, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
-			Assert.AreEqual (result.Length, data.SelectionRange.Length);
-			Assert.AreEqual (result.EndOffset, data.Caret.Offset);
-			
-			result = data.FindNext (true);
-			Assert.AreEqual (2, result.Offset);
-			Assert.AreEqual (4, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
-			Assert.AreEqual (result.Length, data.SelectionRange.Length);
-			Assert.AreEqual (result.EndOffset, data.Caret.Offset);
-			
-			result = data.FindNext (true);
-			Assert.AreEqual (4, result.Offset);
-			Assert.AreEqual (6, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
-			Assert.AreEqual (result.Length, data.SelectionRange.Length);
-			Assert.AreEqual (result.EndOffset, data.Caret.Offset);
-			
-			result = data.FindNext (true);
-			Assert.AreEqual (0, result.Offset);
-			Assert.AreEqual (2, result.EndOffset);
-			Assert.IsTrue (result.SearchWrapped);
-			Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
-			Assert.AreEqual (result.Length, data.SelectionRange.Length);
-			Assert.AreEqual (result.EndOffset, data.Caret.Offset);
-		}
-		
-		[Test()]
-		public void TestFindPrev ()
-		{
-			TextEditorData data = Create (@"ababab");
-			data.SearchEngine.SearchRequest.SearchPattern = "ab";
-			
-			data.Caret.Offset = 0;
-			SearchResult result = data.FindPrevious (true);
-			Assert.AreEqual (4, result.Offset);
-			Assert.AreEqual (6, result.EndOffset);
-			Assert.IsTrue (result.SearchWrapped);
-			Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
-			Assert.AreEqual (result.Length, data.SelectionRange.Length);
-			Assert.AreEqual (result.EndOffset, data.Caret.Offset);
-			
-			result = data.FindPrevious (true);
-			Assert.AreEqual (2, result.Offset);
-			Assert.AreEqual (4, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
-			Assert.AreEqual (result.Length, data.SelectionRange.Length);
-			Assert.AreEqual (result.EndOffset, data.Caret.Offset);
-			
-			result = data.FindPrevious (true);
-			Assert.AreEqual (0, result.Offset);
-			Assert.AreEqual (2, result.EndOffset);
-			Assert.IsFalse (result.SearchWrapped);
-			Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
-			Assert.AreEqual (result.Length, data.SelectionRange.Length);
-			Assert.AreEqual (result.EndOffset, data.Caret.Offset);
-		}
-	}
+    [Test()]
+    public void TestSearchForward ()
+    {
+      TextEditorData data = Create (@"ababab");
+      data.SearchEngine.SearchRequest.SearchPattern = "ab";
+      SearchResult result = data.SearchForward (0);
+      Assert.AreEqual (0, result.Offset);
+      Assert.AreEqual (2, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      
+      result = data.SearchForward (1);
+      Assert.AreEqual (2, result.Offset);
+      Assert.AreEqual (4, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      
+      result = data.SearchForward (4);
+      Assert.AreEqual (4, result.Offset);
+      Assert.AreEqual (6, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      
+      result = data.SearchForward (5);
+      Assert.AreEqual (0, result.Offset);
+      Assert.AreEqual (2, result.EndOffset);
+      Assert.IsTrue (result.SearchWrapped);
+    }
+    
+    [Test()]
+    public void TestSearchBackward ()
+    {
+      TextEditorData data = Create (@"ababab");
+      data.SearchEngine.SearchRequest.SearchPattern = "ab";
+      SearchResult result = data.SearchBackward (0);
+      Assert.AreEqual (4, result.Offset);
+      Assert.AreEqual (6, result.EndOffset);
+      Assert.IsTrue (result.SearchWrapped);
+      
+      result = data.SearchBackward (4);
+      Assert.AreEqual (2, result.Offset);
+      Assert.AreEqual (4, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      
+      result = data.SearchBackward (2);
+      Assert.AreEqual (0, result.Offset);
+      Assert.AreEqual (2, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+    }
+    
+    [Test()]
+    public void TestFindNext ()
+    {
+      TextEditorData data = Create (@"ababab");
+      data.SearchEngine.SearchRequest.SearchPattern = "ab";
+      
+      data.Caret.Offset = 0;
+      SearchResult result = data.FindNext (true);
+      Assert.AreEqual (0, result.Offset);
+      Assert.AreEqual (2, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
+      Assert.AreEqual (result.Length, data.SelectionRange.Length);
+      Assert.AreEqual (result.EndOffset, data.Caret.Offset);
+      
+      result = data.FindNext (true);
+      Assert.AreEqual (2, result.Offset);
+      Assert.AreEqual (4, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
+      Assert.AreEqual (result.Length, data.SelectionRange.Length);
+      Assert.AreEqual (result.EndOffset, data.Caret.Offset);
+      
+      result = data.FindNext (true);
+      Assert.AreEqual (4, result.Offset);
+      Assert.AreEqual (6, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
+      Assert.AreEqual (result.Length, data.SelectionRange.Length);
+      Assert.AreEqual (result.EndOffset, data.Caret.Offset);
+      
+      result = data.FindNext (true);
+      Assert.AreEqual (0, result.Offset);
+      Assert.AreEqual (2, result.EndOffset);
+      Assert.IsTrue (result.SearchWrapped);
+      Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
+      Assert.AreEqual (result.Length, data.SelectionRange.Length);
+      Assert.AreEqual (result.EndOffset, data.Caret.Offset);
+    }
+    
+    [Test()]
+    public void TestFindPrev ()
+    {
+      TextEditorData data = Create (@"ababab");
+      data.SearchEngine.SearchRequest.SearchPattern = "ab";
+      
+      data.Caret.Offset = 0;
+      SearchResult result = data.FindPrevious (true);
+      Assert.AreEqual (4, result.Offset);
+      Assert.AreEqual (6, result.EndOffset);
+      Assert.IsTrue (result.SearchWrapped);
+      Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
+      Assert.AreEqual (result.Length, data.SelectionRange.Length);
+      Assert.AreEqual (result.EndOffset, data.Caret.Offset);
+      
+      result = data.FindPrevious (true);
+      Assert.AreEqual (2, result.Offset);
+      Assert.AreEqual (4, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
+      Assert.AreEqual (result.Length, data.SelectionRange.Length);
+      Assert.AreEqual (result.EndOffset, data.Caret.Offset);
+      
+      result = data.FindPrevious (true);
+      Assert.AreEqual (0, result.Offset);
+      Assert.AreEqual (2, result.EndOffset);
+      Assert.IsFalse (result.SearchWrapped);
+      Assert.AreEqual (result.Offset, data.SelectionRange.Offset);
+      Assert.AreEqual (result.Length, data.SelectionRange.Length);
+      Assert.AreEqual (result.EndOffset, data.Caret.Offset);
+    }
+  }
 }

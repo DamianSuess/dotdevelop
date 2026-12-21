@@ -31,47 +31,47 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class SettingsLoader
-	{
-		public static ISettings LoadDefaultSettings (bool reportError = false, bool throwError = false)
-		{
-			return LoadDefaultSettings (null, reportError, throwError);
-		}
+  internal static class SettingsLoader
+  {
+    public static ISettings LoadDefaultSettings (bool reportError = false, bool throwError = false)
+    {
+      return LoadDefaultSettings (null, reportError, throwError);
+    }
 
-		public static ISettings LoadDefaultSettings (string rootDirectory, bool reportError = false, bool throwError = false)
-		{
-			try {
-				return Settings.LoadDefaultSettings (rootDirectory, null, null);
-			} catch (Exception ex) {
-				if (reportError) {
-					ShowReadNuGetConfigFileError (ex);
-				} else if (throwError) {
-					throw;
-				} else {
-					LoggingService.LogError ("Unable to load global NuGet.Config.", ex);
-				}
-			}
+    public static ISettings LoadDefaultSettings (string rootDirectory, bool reportError = false, bool throwError = false)
+    {
+      try {
+        return Settings.LoadDefaultSettings (rootDirectory, null, null);
+      } catch (Exception ex) {
+        if (reportError) {
+          ShowReadNuGetConfigFileError (ex);
+        } else if (throwError) {
+          throw;
+        } else {
+          LoggingService.LogError ("Unable to load global NuGet.Config.", ex);
+        }
+      }
 
-			return NullSettings.Instance;
-		}
+      return NullSettings.Instance;
+    }
 
-		static void ShowReadNuGetConfigFileError (Exception ex)
-		{
-			Ide.MessageService.ShowError (
-				GettextCatalog.GetString ("Unable to read the NuGet.Config file"),
-				String.Format (GetReadNuGetConfigFileErrorMessage (ex),
-					ex.Message),
-				ex);
-		}
+    static void ShowReadNuGetConfigFileError (Exception ex)
+    {
+      Ide.MessageService.ShowError (
+        GettextCatalog.GetString ("Unable to read the NuGet.Config file"),
+        String.Format (GetReadNuGetConfigFileErrorMessage (ex),
+          ex.Message),
+        ex);
+    }
 
-		static string GetReadNuGetConfigFileErrorMessage (Exception ex)
-		{
-			if (ex is CryptographicException) {
-				return GettextCatalog.GetString ("Unable to decrypt passwords stored in the NuGet.Config file. The NuGet.Config file will be treated as read-only.");
-			}
+    static string GetReadNuGetConfigFileErrorMessage (Exception ex)
+    {
+      if (ex is CryptographicException) {
+        return GettextCatalog.GetString ("Unable to decrypt passwords stored in the NuGet.Config file. The NuGet.Config file will be treated as read-only.");
+      }
 
-			return GettextCatalog.GetString ("An error occurred when trying to read the NuGet.Config file. The NuGet.Config file will be treated as read-only.\n\n{0}");
-		}
-	}
+      return GettextCatalog.GetString ("An error occurred when trying to read the NuGet.Config file. The NuGet.Config file will be treated as read-only.\n\n{0}");
+    }
+  }
 }
 

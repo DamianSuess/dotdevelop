@@ -2,7 +2,7 @@
 // Unit tests for FeatureRequiresRootPrivilegeOnUnixRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2007 Andreas Noever
 //
@@ -38,117 +38,117 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Portability {
 
-	class MyPing : Ping { } //MyPing..ctor calls Ping..ctor, this triggers the rule.
-	class MyProcess : Process { } //Using MyProcess.PriorityClass calls Process.PriorityClass. The property is not virtual.
+  class MyPing : Ping { } //MyPing..ctor calls Ping..ctor, this triggers the rule.
+  class MyProcess : Process { } //Using MyProcess.PriorityClass calls Process.PriorityClass. The property is not virtual.
 
-	class ProcessLookAlike {
-		public ProcessPriorityClass PriorityClass { get; set; }
-	}
+  class ProcessLookAlike {
+    public ProcessPriorityClass PriorityClass { get; set; }
+  }
 
-	[TestFixture]
-	public class FeatureRequiresRootPrivilegeOnUnixTest : MethodRuleTestFixture<FeatureRequiresRootPrivilegeOnUnixRule> {
+  [TestFixture]
+  public class FeatureRequiresRootPrivilegeOnUnixTest : MethodRuleTestFixture<FeatureRequiresRootPrivilegeOnUnixRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
 
-		public void SetPriority ()
-		{
-			Process p = new Process ();
-			p.PriorityClass = ProcessPriorityClass.AboveNormal;
-		}
+    public void SetPriority ()
+    {
+      Process p = new Process ();
+      p.PriorityClass = ProcessPriorityClass.AboveNormal;
+    }
 
-		public void SetPriorityNormal ()
-		{
-			Process p = new Process ();
-			p.PriorityClass = ProcessPriorityClass.Normal;
-		}
+    public void SetPriorityNormal ()
+    {
+      Process p = new Process ();
+      p.PriorityClass = ProcessPriorityClass.Normal;
+    }
 
-		public void SetMyPriority ()
-		{
-			MyProcess p = new MyProcess ();
-			p.PriorityClass = ProcessPriorityClass.AboveNormal;
-		}
+    public void SetMyPriority ()
+    {
+      MyProcess p = new MyProcess ();
+      p.PriorityClass = ProcessPriorityClass.AboveNormal;
+    }
 
-		public void SetLookAlikePriority ()
-		{
-			ProcessLookAlike p = new ProcessLookAlike ();
-			p.PriorityClass = ProcessPriorityClass.AboveNormal;
-		}
+    public void SetLookAlikePriority ()
+    {
+      ProcessLookAlike p = new ProcessLookAlike ();
+      p.PriorityClass = ProcessPriorityClass.AboveNormal;
+    }
 
-		[Test]
-		public void TestSetPriority ()
-		{
-			AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriority", 1);
-			AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("SetMyPriority", 1);
-			AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityNormal");
-			AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetLookAlikePriority");
-		}
+    [Test]
+    public void TestSetPriority ()
+    {
+      AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriority", 1);
+      AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("SetMyPriority", 1);
+      AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityNormal");
+      AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetLookAlikePriority");
+    }
 
-		public void SetPriorityUnknown (ProcessPriorityClass priority)
-		{
-			Process p = new Process ();
-			p.PriorityClass = priority;
-		}
+    public void SetPriorityUnknown (ProcessPriorityClass priority)
+    {
+      Process p = new Process ();
+      p.PriorityClass = priority;
+    }
 
-		public void SetPriorityNormalVariable ()
-		{
-			ProcessPriorityClass priority = ProcessPriorityClass.Normal;
-			Process p = new Process ();
-			p.PriorityClass = priority;
-		}
+    public void SetPriorityNormalVariable ()
+    {
+      ProcessPriorityClass priority = ProcessPriorityClass.Normal;
+      Process p = new Process ();
+      p.PriorityClass = priority;
+    }
 
-		public void SetPriorityAboveNormalVariable ()
-		{
-			ProcessPriorityClass priority = ProcessPriorityClass.AboveNormal;
-			Process p = new Process ();
-			p.PriorityClass = priority;
-		}
+    public void SetPriorityAboveNormalVariable ()
+    {
+      ProcessPriorityClass priority = ProcessPriorityClass.AboveNormal;
+      Process p = new Process ();
+      p.PriorityClass = priority;
+    }
 
-		[Test]
-		public void TestSetPriorityVariable ()
-		{
-			AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityNormalVariable");
-			AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityUnknown");
-		}
+    [Test]
+    public void TestSetPriorityVariable ()
+    {
+      AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityNormalVariable");
+      AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityUnknown");
+    }
 
-		[Test]
-		[Ignore ("we don't track variables value")]
-		public void TestSetPriorityAboveVariable ()
-		{
-			AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityAboveNormalVariable", 1);
-		}
+    [Test]
+    [Ignore ("we don't track variables value")]
+    public void TestSetPriorityAboveVariable ()
+    {
+      AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("SetPriorityAboveNormalVariable", 1);
+    }
 
-		public void CreatePing ()
-		{
-			new Ping ();
-		}
+    public void CreatePing ()
+    {
+      new Ping ();
+    }
 
-		public void UsePing (Ping ping)
-		{
-			// e.g. Ping could be supplied from another assembly
-			// but Gendarme should still flag it's usage inside the analyzed assembly
-			ping.Send ("127.0.0.1");
-		}
+    public void UsePing (Ping ping)
+    {
+      // e.g. Ping could be supplied from another assembly
+      // but Gendarme should still flag it's usage inside the analyzed assembly
+      ping.Send ("127.0.0.1");
+    }
 
-		[Test]
-		public void TestCreatePing ()
-		{
-			AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("CreatePing", 1);
-			AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("UsePing", 1);
-		}
+    [Test]
+    public void TestCreatePing ()
+    {
+      AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("CreatePing", 1);
+      AssertRuleFailure<FeatureRequiresRootPrivilegeOnUnixTest> ("UsePing", 1);
+    }
 
-		public void CreateObject ()
-		{
-			new object ();
-		}
+    public void CreateObject ()
+    {
+      new object ();
+    }
 
-		[Test]
-		public void TestCreate ()
-		{
-			AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("CreateObject");
-		}
-	}
+    [Test]
+    public void TestCreate ()
+    {
+      AssertRuleSuccess<FeatureRequiresRootPrivilegeOnUnixTest> ("CreateObject");
+    }
+  }
 }

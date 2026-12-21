@@ -30,31 +30,31 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class AccessToModifiedClosureTests : InspectionActionTestBase
-	{
-		static void Test(string input, int issueCount, string output = null, int fixIndex = -1)
-		{
-			TestRefactoringContext context;
-			var issues = GetIssues (new AccessToModifiedClosureIssue (), input, out context);
-			Assert.AreEqual (issueCount, issues.Count);
-			if (issueCount > 0) {
-				if (output != null) {
-					if (fixIndex == -1)
-						CheckFix (context, issues, output);
-					else
-						CheckFix (context, issues [fixIndex], output);
-				} else {
-					foreach (var issue in issues)
-						Assert.AreEqual (0, issue.Actions.Count);
-				}
-			}
-		}
+  [TestFixture]
+  public class AccessToModifiedClosureTests : InspectionActionTestBase
+  {
+    static void Test(string input, int issueCount, string output = null, int fixIndex = -1)
+    {
+      TestRefactoringContext context;
+      var issues = GetIssues (new AccessToModifiedClosureIssue (), input, out context);
+      Assert.AreEqual (issueCount, issues.Count);
+      if (issueCount > 0) {
+        if (output != null) {
+          if (fixIndex == -1)
+            CheckFix (context, issues, output);
+          else
+            CheckFix (context, issues [fixIndex], output);
+        } else {
+          foreach (var issue in issues)
+            Assert.AreEqual (0, issue.Actions.Count);
+        }
+      }
+    }
 
-		[Test]
-		public void TestForeachVariable ()
-		{
-			var input = @"
+    [Test]
+    public void TestForeachVariable ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -64,7 +64,7 @@ class TestClass
 			f = new System.Func<int, int> (x => x + i);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -76,13 +76,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestFor ()
-		{
-			var input = @"
+    [Test]
+    public void TestFor ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -92,7 +92,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -103,13 +103,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
-	
-		[Test]
-		public void TestForInitializer ()
-		{
-			var input = @"
+      Test (input, 1, output);
+    }
+  
+    [Test]
+    public void TestForInitializer ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int j)
@@ -120,13 +120,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 0);
-		}
+      Test (input, 0);
+    }
 
-		[Test]
-		public void TestForBody ()
-		{
-			var input = @"
+    [Test]
+    public void TestForBody ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -137,7 +137,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -149,13 +149,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
-		
-		[Test]
-		public void TestWhileBody ()
-		{
-			var input = @"
+      Test (input, 1, output);
+    }
+    
+    [Test]
+    public void TestWhileBody ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -167,7 +167,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -180,13 +180,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
-		
-		[Test]
-		public void TestWhileCondition ()
-		{
-			var input = @"
+      Test (input, 1, output);
+    }
+    
+    [Test]
+    public void TestWhileCondition ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -197,7 +197,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -209,13 +209,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestDoWhileBody ()
-		{
-			var input = @"
+    [Test]
+    public void TestDoWhileBody ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -227,7 +227,7 @@ class TestClass
 		} while (i < 10);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -240,13 +240,13 @@ class TestClass
 		} while (i < 10);
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestDoWhileCondition ()
-		{
-			var input = @"
+    [Test]
+    public void TestDoWhileCondition ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -257,7 +257,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -269,13 +269,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestMultipleLambdas ()
-		{
-			var input = @"
+    [Test]
+    public void TestMultipleLambdas ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -286,7 +286,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -299,13 +299,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 2, output);
-		}
+      Test (input, 2, output);
+    }
 
-		[Test]
-		public void TestFixAllInLambda ()
-		{
-			var input = @"
+    [Test]
+    public void TestFixAllInLambda ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] array)
@@ -319,7 +319,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int[] array)
@@ -334,13 +334,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 3, output, 0);
-		}
-		
-		[Test]
-		public void TestModifiedInLambda ()
-		{
-			var input = @"
+      Test (input, 3, output, 0);
+    }
+    
+    [Test]
+    public void TestModifiedInLambda ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] array)
@@ -355,8 +355,8 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 0);
-			input = @"
+      Test (input, 0);
+      input = @"
 class TestClass
 {
 	void TestMethod (int[] array)
@@ -372,7 +372,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int[] array)
@@ -389,13 +389,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
-		
-		[Test]
-		public void TestNestedLambda ()
-		{
-			var input = @"
+      Test (input, 1, output);
+    }
+    
+    [Test]
+    public void TestNestedLambda ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -408,7 +408,7 @@ class TestClass
 		}
 	}
 }";
-			var output1 = @"
+      var output1 = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -422,8 +422,8 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 2, output1, 1);
-			var output2 = @"
+      Test (input, 2, output1, 1);
+      var output2 = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -437,13 +437,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 2, output2, 0);
-		}
-	
-		[Test]
-		public void TestMultipleVariables ()
-		{
-			var input = @"
+      Test (input, 2, output2, 0);
+    }
+  
+    [Test]
+    public void TestMultipleVariables ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -455,7 +455,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -469,13 +469,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 2, output);
-		}
+      Test (input, 2, output);
+    }
 
-		[Test]
-		public void TestModificationAfterLambdaDecl ()
-		{
-			var input = @"
+    [Test]
+    public void TestModificationAfterLambdaDecl ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -485,7 +485,7 @@ class TestClass
 		i += 1;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -496,13 +496,13 @@ class TestClass
 		i += 1;
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestModificationBeforeLambdaDecl ()
-		{
-			var input = @"
+    [Test]
+    public void TestModificationBeforeLambdaDecl ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -512,13 +512,13 @@ class TestClass
 		System.Func<int, int> f = x => i + x;
 	}
 }";
-			Test (input, 0);
-		}
+      Test (input, 0);
+    }
 
-		[Test]
-		public void TestUnreachable ()
-		{
-			var returnCase = @"
+    [Test]
+    public void TestUnreachable ()
+    {
+      var returnCase = @"
 class TestClass
 {
 	void TestMethod ()
@@ -529,7 +529,7 @@ class TestClass
 		i += 1;
 	}
 }";
-			var ifCase = @"
+      var ifCase = @"
 class TestClass
 {
 	void TestMethod ()
@@ -542,14 +542,14 @@ class TestClass
 			i += 1;
 	}
 }";
-			Test (returnCase, 0);
-			Test (ifCase, 0);
-		}
+      Test (returnCase, 0);
+      Test (ifCase, 0);
+    }
 
-		[Test]
-		public void TestParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestParameter ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -558,7 +558,7 @@ class TestClass
 		i += 1;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -568,13 +568,13 @@ class TestClass
 		i += 1;
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestModificationInSameStatement ()
-		{
-			var input1 = @"
+    [Test]
+    public void TestModificationInSameStatement ()
+    {
+      var input1 = @"
 class TestClass
 {
 	void TestMethod2 (int b, System.Func<int, int> a)
@@ -582,7 +582,7 @@ class TestClass
 		TestMethod2 (b++, c => c + b);
 	}
 }";
-			var input2 = @"
+      var input2 = @"
 class TestClass
 {
 	void TestMethod3 (System.Func<int, int> a, int b)
@@ -590,7 +590,7 @@ class TestClass
 		TestMethod3 (c => c + b, b++);
 	}
 }";
-			var output2 = @"
+      var output2 = @"
 class TestClass
 {
 	void TestMethod3 (System.Func<int, int> a, int b)
@@ -599,14 +599,14 @@ class TestClass
 		TestMethod3 (c => c + b1, b++);
 	}
 }";
-			Test (input1, 0);
-			Test (input2, 1, output2);
-		}
-		
-		[Test]
-		public void TestInsertion ()
-		{
-			var input1 = @"
+      Test (input1, 0);
+      Test (input2, 1, output2);
+    }
+    
+    [Test]
+    public void TestInsertion ()
+    {
+      var input1 = @"
 class TestClass
 {
 	void TestMethod ()
@@ -617,7 +617,7 @@ class TestClass
 			i++;
 	}
 }";
-			var output1 = @"
+      var output1 = @"
 class TestClass
 {
 	void TestMethod ()
@@ -629,9 +629,9 @@ class TestClass
 			i++;
 	}
 }";
-			Test (input1, 1, output1);
+      Test (input1, 1, output1);
 
-			var input2 = @"
+      var input2 = @"
 class TestClass
 {
 	void TestMethod (int k)
@@ -646,7 +646,7 @@ class TestClass
 		i++;
 	}
 }";
-			var output2 = @"
+      var output2 = @"
 class TestClass
 {
 	void TestMethod (int k)
@@ -662,13 +662,13 @@ class TestClass
 		i++;
 	}
 }";
-			Test (input2, 1, output2);
-		}
+      Test (input2, 1, output2);
+    }
 
-		[Test]
-		public void TestLambdaInLoopCondition ()
-		{
-			var forCase = @"
+    [Test]
+    public void TestLambdaInLoopCondition ()
+    {
+      var forCase = @"
 class TestClass
 {
 	void TestMethod ()
@@ -678,7 +678,7 @@ class TestClass
 		}
 	}
 }";
-			var whileCase = @"
+      var whileCase = @"
 class TestClass
 {
 	void TestMethod ()
@@ -688,7 +688,7 @@ class TestClass
 		while (i < 10 && (f = x => x + i) != null) i++;
 	}
 }";
-			var doWhileCase = @"
+      var doWhileCase = @"
 class TestClass
 {
 	void TestMethod ()
@@ -698,16 +698,16 @@ class TestClass
 		do { i++; } while (i < 10 && (f = x => x + i) != null);
 	}
 }";
-			Test (forCase, 1);
-			Test (whileCase, 1);
-			Test (doWhileCase, 1);
-		}
+      Test (forCase, 1);
+      Test (whileCase, 1);
+      Test (doWhileCase, 1);
+    }
 
-		[Test]
-		public void TestLambdaInForIterator ()
-		{
+    [Test]
+    public void TestLambdaInForIterator ()
+    {
 
-			var input = @"
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -717,13 +717,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1);
-		}
+      Test (input, 1);
+    }
 
-		[Test]
-		public void TestExistingVariableName ()
-		{
-			var input = @"
+    [Test]
+    public void TestExistingVariableName ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -734,7 +734,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int[] a)
@@ -746,13 +746,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestConstructor ()
-		{
-			var input = @"
+    [Test]
+    public void TestConstructor ()
+    {
+      var input = @"
 class TestClass
 {
 	public TestClass (int[] a)
@@ -763,7 +763,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	public TestClass (int[] a)
@@ -775,13 +775,13 @@ class TestClass
 		}
 	}
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		[Test]
-		public void TestField ()
-		{
-			var input = @"
+    [Test]
+    public void TestField ()
+    {
+      var input = @"
 class TestClass
 {
 	System.Action<int> a = i =>
@@ -790,7 +790,7 @@ class TestClass
 		i++;
 	};
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	System.Action<int> a = i =>
@@ -800,9 +800,9 @@ class TestClass
 		i++;
 	};
 }";
-			Test (input, 1, output);
-		}
+      Test (input, 1, output);
+    }
 
-		
-	}
+    
+  }
 }

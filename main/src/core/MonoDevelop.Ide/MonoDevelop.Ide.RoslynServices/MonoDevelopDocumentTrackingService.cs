@@ -35,91 +35,91 @@ using Roslyn.Utilities;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[ExportWorkspaceServiceFactory (typeof (IDocumentTrackingService), ServiceLayer.Host), Shared]
-	sealed class MonoDevelopDocumentTrackingServiceFactory : IWorkspaceServiceFactory
-	{
-		IDocumentTrackingService service;
+  [ExportWorkspaceServiceFactory (typeof (IDocumentTrackingService), ServiceLayer.Host), Shared]
+  sealed class MonoDevelopDocumentTrackingServiceFactory : IWorkspaceServiceFactory
+  {
+    IDocumentTrackingService service;
 
-		public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
-		{
-			return service ?? (service = new MonoDevelopDocumentTrackingService ());
-		}
-	}
+    public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
+    {
+      return service ?? (service = new MonoDevelopDocumentTrackingService ());
+    }
+  }
 
-	sealed class MonoDevelopDocumentTrackingService : IDocumentTrackingService, IDisposable
-	{
-		Gui.Document activeDocument = null;
-		public MonoDevelopDocumentTrackingService ()
-		{
-			IdeApp.Initialized += (o, args) => {
-				activeDocument = IdeApp.Workbench.ActiveDocument;
-				IdeApp.Workbench.ActiveDocumentChanged += OnActiveDocumentChanged;
+  sealed class MonoDevelopDocumentTrackingService : IDocumentTrackingService, IDisposable
+  {
+    Gui.Document activeDocument = null;
+    public MonoDevelopDocumentTrackingService ()
+    {
+      IdeApp.Initialized += (o, args) => {
+        activeDocument = IdeApp.Workbench.ActiveDocument;
+        IdeApp.Workbench.ActiveDocumentChanged += OnActiveDocumentChanged;
 
-				IdeApp.Workbench.DocumentOpened += OnDocumentOpened;
-				IdeApp.Workbench.DocumentClosed += OnDocumentClosed;
-			};
-		}
+        IdeApp.Workbench.DocumentOpened += OnDocumentOpened;
+        IdeApp.Workbench.DocumentClosed += OnDocumentClosed;
+      };
+    }
 
-		void OnDocumentOpened (object sender, Gui.DocumentEventArgs e)
-		{
-			// TODO: Figure out how to detect this is a non-roslyn document.
-			//e.Document.Editor.TextView.TextBuffer.PostChanged += OnNonRoslynBufferChanged;
-		}
+    void OnDocumentOpened (object sender, Gui.DocumentEventArgs e)
+    {
+      // TODO: Figure out how to detect this is a non-roslyn document.
+      //e.Document.Editor.TextView.TextBuffer.PostChanged += OnNonRoslynBufferChanged;
+    }
 
-		void OnDocumentClosed (object sender, Gui.DocumentEventArgs e)
-		{
-			// TODO: Figure out how to detect this is a non-roslyn document.
-			//e.Document.Editor.TextView.TextBuffer.PostChanged -= OnNonRoslynBufferChanged;
-		}
+    void OnDocumentClosed (object sender, Gui.DocumentEventArgs e)
+    {
+      // TODO: Figure out how to detect this is a non-roslyn document.
+      //e.Document.Editor.TextView.TextBuffer.PostChanged -= OnNonRoslynBufferChanged;
+    }
 
-		void OnActiveDocumentChanged (object sender, Gui.DocumentEventArgs e)
-		{
-			activeDocument = e.Document;
-			ActiveDocumentChanged?.Invoke (this, TryGetActiveDocument ());
-		}
+    void OnActiveDocumentChanged (object sender, Gui.DocumentEventArgs e)
+    {
+      activeDocument = e.Document;
+      ActiveDocumentChanged?.Invoke (this, TryGetActiveDocument ());
+    }
 
-		public event EventHandler<DocumentId> ActiveDocumentChanged;
+    public event EventHandler<DocumentId> ActiveDocumentChanged;
 
-		/// <summary>
-		/// Get the <see cref="DocumentId"/> of the active document. May be called from any thread.
-		/// May return null if there is no active document or the active document is not part of this
-		/// workspace.
-		/// </summary>
-		/// <returns>The ID of the active document (if any)</returns>
-		public DocumentId TryGetActiveDocument ()
-		{
-			return activeDocument?.DocumentContext?.AnalysisDocument?.Id;
-		}
+    /// <summary>
+    /// Get the <see cref="DocumentId"/> of the active document. May be called from any thread.
+    /// May return null if there is no active document or the active document is not part of this
+    /// workspace.
+    /// </summary>
+    /// <returns>The ID of the active document (if any)</returns>
+    public DocumentId TryGetActiveDocument ()
+    {
+      return activeDocument?.DocumentContext?.AnalysisDocument?.Id;
+    }
 
-		/// <summary>
-		/// Get a read only collection of the <see cref="DocumentId"/>s of all the visible documents in the workspace.
-		/// </summary>
-		public ImmutableArray<DocumentId> GetVisibleDocuments ()
-		{
-			var docs = IdeApp.Workbench?.Documents;
-			if (docs == null)
-				return ImmutableArray<DocumentId>.Empty;
+    /// <summary>
+    /// Get a read only collection of the <see cref="DocumentId"/>s of all the visible documents in the workspace.
+    /// </summary>
+    public ImmutableArray<DocumentId> GetVisibleDocuments ()
+    {
+      var docs = IdeApp.Workbench?.Documents;
+      if (docs == null)
+        return ImmutableArray<DocumentId>.Empty;
 
-			var ids = ArrayBuilder<DocumentId>.GetInstance (docs.Count);
-			foreach (var doc in docs)
-				if (doc.DocumentContext?.AnalysisDocument != null)
-					ids.Add (doc.DocumentContext?.AnalysisDocument.Id);
+      var ids = ArrayBuilder<DocumentId>.GetInstance (docs.Count);
+      foreach (var doc in docs)
+        if (doc.DocumentContext?.AnalysisDocument != null)
+          ids.Add (doc.DocumentContext?.AnalysisDocument.Id);
 
-			return ids.ToImmutableAndFree ();
-		}
+      return ids.ToImmutableAndFree ();
+    }
 
-		public event EventHandler<EventArgs> NonRoslynBufferTextChanged;
+    public event EventHandler<EventArgs> NonRoslynBufferTextChanged;
 
-		void OnNonRoslynBufferChanged (object sender, EventArgs e)
-		{
-			NonRoslynBufferTextChanged?.Invoke (sender, e);
-		}
+    void OnNonRoslynBufferChanged (object sender, EventArgs e)
+    {
+      NonRoslynBufferTextChanged?.Invoke (sender, e);
+    }
 
-		public void Dispose ()
-		{
-			IdeApp.Workbench.ActiveDocumentChanged -= OnActiveDocumentChanged;
-			IdeApp.Workbench.DocumentOpened -= OnDocumentOpened;
-			IdeApp.Workbench.DocumentClosed -= OnDocumentClosed;
-		}
-	}
+    public void Dispose ()
+    {
+      IdeApp.Workbench.ActiveDocumentChanged -= OnActiveDocumentChanged;
+      IdeApp.Workbench.DocumentOpened -= OnDocumentOpened;
+      IdeApp.Workbench.DocumentClosed -= OnDocumentClosed;
+    }
+  }
 }

@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertIfDoToWhileIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			Test<ConvertIfDoToWhileIssue>(@"class FooBar
+  [TestFixture]
+  public class ConvertIfDoToWhileIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      Test<ConvertIfDoToWhileIssue>(@"class FooBar
 {
 	public void FooFoo (int x)
 	{
@@ -55,12 +55,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWithoutBlocks ()
-		{
-			Test<ConvertIfDoToWhileIssue>(@"class FooBar
+    [Test]
+    public void TestWithoutBlocks ()
+    {
+      Test<ConvertIfDoToWhileIssue>(@"class FooBar
 {
 	public void FooFoo (int x)
 	{
@@ -77,12 +77,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			Console.WriteLine (x++);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase ()
-		{
-			TestWrongContext<ConvertIfDoToWhileIssue>(@"class FooBar
+    [Test]
+    public void TestInvalidCase ()
+    {
+      TestWrongContext<ConvertIfDoToWhileIssue>(@"class FooBar
 {
 	public void FooFoo (int x)
 	{
@@ -93,13 +93,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertIfDoToWhileIssue>(@"class FooBar
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertIfDoToWhileIssue>(@"class FooBar
 {
 	public void FooFoo (int x)
 	{
@@ -111,7 +111,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

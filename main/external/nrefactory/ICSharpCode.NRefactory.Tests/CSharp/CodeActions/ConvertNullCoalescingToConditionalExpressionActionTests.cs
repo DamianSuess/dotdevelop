@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertNullCoalescingToConditionalExpressionActionTests: ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			Test<ConvertNullCoalescingToConditionalExpressionAction>(@"
+  [TestFixture]
+  public class ConvertNullCoalescingToConditionalExpressionActionTests: ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      Test<ConvertNullCoalescingToConditionalExpressionAction>(@"
 class Test
 {
 	object Foo (object o, object p)
@@ -51,7 +51,7 @@ class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

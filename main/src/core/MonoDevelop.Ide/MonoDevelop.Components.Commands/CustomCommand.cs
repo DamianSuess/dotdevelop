@@ -30,27 +30,27 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public class CustomCommand: Command
-	{
-		Type widgetType;
-		
-		public CustomCommand ()
-		{
-		}
-		
-		public CustomCommand (object id, string text, Type widgetType): base (id, text)
-		{
-			WidgetType = widgetType;
-		}
-		
-		public Type WidgetType {
-			get { return widgetType; }
-			set {
-				if (!typeof(Gtk.Widget).IsAssignableFrom (value))
-					throw new ArgumentException ("Value is not a subclass of Gtk.Widget.");
-				widgetType = value;
-			}
-		}
-	}
+  public class CustomCommand: Command
+  {
+    Type widgetType;
+    
+    public CustomCommand ()
+    {
+    }
+    
+    public CustomCommand (object id, string text, Type widgetType): base (id, text)
+    {
+      WidgetType = widgetType;
+    }
+    
+    public Type WidgetType {
+      get { return widgetType; }
+      set {
+        if (!typeof(Gtk.Widget).IsAssignableFrom (value))
+          throw new ArgumentException ("Value is not a subclass of Gtk.Widget.");
+        widgetType = value;
+      }
+    }
+  }
 }
 

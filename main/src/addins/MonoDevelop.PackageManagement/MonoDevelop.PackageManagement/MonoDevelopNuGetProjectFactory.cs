@@ -35,83 +35,83 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class MonoDevelopNuGetProjectFactory
-	{
-		ISettings settings;
-		ConfigurationSelector configuration;
+  internal class MonoDevelopNuGetProjectFactory
+  {
+    ISettings settings;
+    ConfigurationSelector configuration;
 
-		public MonoDevelopNuGetProjectFactory ()
-			: this (SettingsLoader.LoadDefaultSettings (), ConfigurationSelector.Default)
-		{
-		}
+    public MonoDevelopNuGetProjectFactory ()
+      : this (SettingsLoader.LoadDefaultSettings (), ConfigurationSelector.Default)
+    {
+    }
 
-		public MonoDevelopNuGetProjectFactory (ISettings settings, ConfigurationSelector configuration)
-		{
-			this.settings = settings;
-			this.configuration = configuration;
-		}
+    public MonoDevelopNuGetProjectFactory (ISettings settings, ConfigurationSelector configuration)
+    {
+      this.settings = settings;
+      this.configuration = configuration;
+    }
 
-		public NuGetProject CreateNuGetProject (IDotNetProject project)
-		{
-			return CreateNuGetProject (project.DotNetProject);
-		}
+    public NuGetProject CreateNuGetProject (IDotNetProject project)
+    {
+      return CreateNuGetProject (project.DotNetProject);
+    }
 
-		public NuGetProject CreateNuGetProject (DotNetProject project)
-		{
-			return CreateNuGetProject (project, new EmptyNuGetProjectContext ());
-		}
+    public NuGetProject CreateNuGetProject (DotNetProject project)
+    {
+      return CreateNuGetProject (project, new EmptyNuGetProjectContext ());
+    }
 
-		public NuGetProject CreateNuGetProject (IDotNetProject project, INuGetProjectContext context)
-		{
-			return CreateNuGetProject (project.DotNetProject, context);
-		}
+    public NuGetProject CreateNuGetProject (IDotNetProject project, INuGetProjectContext context)
+    {
+      return CreateNuGetProject (project.DotNetProject, context);
+    }
 
-		public NuGetProject CreateNuGetProject (DotNetProject project, INuGetProjectContext context)
-		{
-			var nugetAwareProject = project as INuGetAwareProject;
-			if (nugetAwareProject != null)
-				return nugetAwareProject.CreateNuGetProject ();
+    public NuGetProject CreateNuGetProject (DotNetProject project, INuGetProjectContext context)
+    {
+      var nugetAwareProject = project as INuGetAwareProject;
+      if (nugetAwareProject != null)
+        return nugetAwareProject.CreateNuGetProject ();
 
-			NuGetProject dotNetCoreProject = DotNetCoreNuGetProject.Create (project, configuration);
-			if (dotNetCoreProject != null)
-				return dotNetCoreProject;
+      NuGetProject dotNetCoreProject = DotNetCoreNuGetProject.Create (project, configuration);
+      if (dotNetCoreProject != null)
+        return dotNetCoreProject;
 
-			NuGetProject packageReferenceProject = PackageReferenceNuGetProject.Create (project, configuration);
-			if (packageReferenceProject != null)
-				return packageReferenceProject;
+      NuGetProject packageReferenceProject = PackageReferenceNuGetProject.Create (project, configuration);
+      if (packageReferenceProject != null)
+        return packageReferenceProject;
 
-			var projectSystem = new MonoDevelopMSBuildNuGetProjectSystem (project, context);
+      var projectSystem = new MonoDevelopMSBuildNuGetProjectSystem (project, context);
 
-			string projectJsonPath = ProjectJsonPathUtilities.GetProjectConfigPath (project.BaseDirectory, project.Name);
+      string projectJsonPath = ProjectJsonPathUtilities.GetProjectConfigPath (project.BaseDirectory, project.Name);
 
-			if (File.Exists (projectJsonPath)) {
-				return new ProjectJsonBuildIntegratedNuGetProject (
-					projectJsonPath,
-					project.FileName,
-					project,
-					settings);
-			}
+      if (File.Exists (projectJsonPath)) {
+        return new ProjectJsonBuildIntegratedNuGetProject (
+          projectJsonPath,
+          project.FileName,
+          project,
+          settings);
+      }
 
-			string baseDirectory = GetBaseDirectory (project);
-			string folderNuGetProjectFullPath = PackagesFolderPathUtility.GetPackagesFolderPath (baseDirectory, settings);
+      string baseDirectory = GetBaseDirectory (project);
+      string folderNuGetProjectFullPath = PackagesFolderPathUtility.GetPackagesFolderPath (baseDirectory, settings);
 
-			string packagesConfigFolderPath = project.BaseDirectory;
+      string packagesConfigFolderPath = project.BaseDirectory;
 
-			return new MonoDevelopMSBuildNuGetProject (
-				projectSystem, 
-				folderNuGetProjectFullPath, 
-				packagesConfigFolderPath);
-		}
+      return new MonoDevelopMSBuildNuGetProject (
+        projectSystem, 
+        folderNuGetProjectFullPath, 
+        packagesConfigFolderPath);
+    }
 
-		static string GetBaseDirectory (DotNetProject project)
-		{
-			if (project.ParentSolution != null)
-				return project.ParentSolution.BaseDirectory;
+    static string GetBaseDirectory (DotNetProject project)
+    {
+      if (project.ParentSolution != null)
+        return project.ParentSolution.BaseDirectory;
 
-			LoggingService.LogWarning ("Project has no solution. Using project directory as base directory for NuGet. Project: '{0}'", project.FileName);
+      LoggingService.LogWarning ("Project has no solution. Using project directory as base directory for NuGet. Project: '{0}'", project.FileName);
 
-			return project.BaseDirectory;
-		}
-	}
+      return project.BaseDirectory;
+    }
+  }
 }
 

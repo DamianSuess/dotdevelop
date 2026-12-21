@@ -32,40 +32,40 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Execution
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class MonoExecutionParametersWidget : Gtk.Bin
-	{
-		MonoExecutionParameters config;
-		public MonoExecutionParametersWidget ()
-		{
-			this.Build ();
-		}
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class MonoExecutionParametersWidget : Gtk.Bin
+  {
+    MonoExecutionParameters config;
+    public MonoExecutionParametersWidget ()
+    {
+      this.Build ();
+    }
 
-		public void Load (MonoExecutionParameters config)
-		{
-			this.config = config;
-			propertyGrid.CurrentObject = config;
-		}
-		
-		public object Save ()
-		{
-			return config;
-		}
+    public void Load (MonoExecutionParameters config)
+    {
+      this.config = config;
+      propertyGrid.CurrentObject = config;
+    }
+    
+    public object Save ()
+    {
+      return config;
+    }
 
-		protected virtual void OnButtonPreviewClicked (object sender, System.EventArgs e)
-		{
-			propertyGrid.CommitPendingChanges ();
-			using (var dlg = new MonoExecutionParametersPreview (config))
-				MessageService.ShowCustomDialog (dlg, this.Toplevel as Gtk.Window);
-		}
+    protected virtual void OnButtonPreviewClicked (object sender, System.EventArgs e)
+    {
+      propertyGrid.CommitPendingChanges ();
+      using (var dlg = new MonoExecutionParametersPreview (config))
+        MessageService.ShowCustomDialog (dlg, this.Toplevel as Gtk.Window);
+    }
 
-		protected virtual void OnButtonResetClicked (object sender, System.EventArgs e)
-		{
-			propertyGrid.CommitPendingChanges ();
-			if (!MessageService.Confirm (GettextCatalog.GetString ("Are you sure you want to clear all specified options?"), AlertButton.Clear))
-				return;
-			config.ResetProperties ();
-			propertyGrid.Refresh ();
-		}
-	}
+    protected virtual void OnButtonResetClicked (object sender, System.EventArgs e)
+    {
+      propertyGrid.CommitPendingChanges ();
+      if (!MessageService.Confirm (GettextCatalog.GetString ("Are you sure you want to clear all specified options?"), AlertButton.Clear))
+        return;
+      config.ResetProperties ();
+      propertyGrid.Refresh ();
+    }
+  }
 }

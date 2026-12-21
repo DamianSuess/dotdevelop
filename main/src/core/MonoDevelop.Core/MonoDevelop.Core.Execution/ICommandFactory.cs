@@ -27,17 +27,17 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	/// <summary>
-	/// Used to create commands from file paths
-	/// </summary>
-	public interface ICommandFactory
-	{
-		/// <summary>
-		/// Creates a command, or returns null if a command can't be created from the given path
-		/// </summary>
-		/// <returns>The command, or null if a command can't be created from the given path</returns>
-		/// <param name="path">Path.</param>
-		ProcessExecutionCommand CreateCommand (string path);
-	}
+  /// <summary>
+  /// Used to create commands from file paths
+  /// </summary>
+  public interface ICommandFactory
+  {
+    /// <summary>
+    /// Creates a command, or returns null if a command can't be created from the given path
+    /// </summary>
+    /// <returns>The command, or null if a command can't be created from the given path</returns>
+    /// <param name="path">Path.</param>
+    ProcessExecutionCommand CreateCommand (string path);
+  }
 }
 

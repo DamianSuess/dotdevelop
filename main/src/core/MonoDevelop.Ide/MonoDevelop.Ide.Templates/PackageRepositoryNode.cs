@@ -30,26 +30,26 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class PackageRepositoryNode : ExtensionNode
-	{
-		#pragma warning disable 0649
+  public class PackageRepositoryNode : ExtensionNode
+  {
+    #pragma warning disable 0649
 
-		[NodeAttribute ("path", Required=false)]
-		string directoryPath;
+    [NodeAttribute ("path", Required=false)]
+    string directoryPath;
 
-		[NodeAttribute ("url", Required=false)]
-		string url;
+    [NodeAttribute ("url", Required=false)]
+    string url;
 
-		#pragma warning restore 0649
+    #pragma warning restore 0649
 
-		public string Source {
-			get {
-				if (!String.IsNullOrEmpty(url)) {
-					return url;
-				}
-				return Addin.GetFilePath (directoryPath);
-			}
-		}
-	}
+    public string Source {
+      get {
+        if (!String.IsNullOrEmpty(url)) {
+          return url;
+        }
+        return Addin.GetFilePath (directoryPath);
+      }
+    }
+  }
 }
 

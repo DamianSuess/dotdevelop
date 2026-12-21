@@ -30,37 +30,37 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0127ReturnMustNotBeFollowedByAnyExpressionTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			var input = @"class Foo
+  [TestFixture]
+  public class CS0127ReturnMustNotBeFollowedByAnyExpressionTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		return str;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
 		return;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestReturnTypeFix ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestReturnTypeFix ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -68,38 +68,38 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	string Bar (string str)
 	{
 		return str;
 	}
 }", 1);
-		}
+    }
 
-		[Test]
-		public void TestSimpleInvalidCase ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestSimpleInvalidCase ()
+    {
+      var input = @"class Foo
 {
 	string Bar (string str)
 	{
 		return str;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestProperty ()
-		{
-			var input = @"class Foo {
+    [Test]
+    public void TestProperty ()
+    {
+      var input = @"class Foo {
 	string Bar 
 	{
 		get {
@@ -107,16 +107,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestIndexer ()
-		{
-			var input = @"class Foo {
+    [Test]
+    public void TestIndexer ()
+    {
+      var input = @"class Foo {
 	string this [int idx]
 	{
 		get {
@@ -124,16 +124,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestIndexerSetter ()
-		{
-			var input = @"class Foo {
+    [Test]
+    public void TestIndexerSetter ()
+    {
+      var input = @"class Foo {
 	string this [int idx]
 	{
 		set {
@@ -142,16 +142,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
 
-		[Test]
-		public void TestAnonymousMethod ()
-		{
-			Test<CS0127ReturnMustNotBeFollowedByAnyExpression>(@"class Foo
+    [Test]
+    public void TestAnonymousMethod ()
+    {
+      Test<CS0127ReturnMustNotBeFollowedByAnyExpression>(@"class Foo
 {
 	void Bar (string str)
 	{
@@ -168,12 +168,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAnonymousMethodReturningValue ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestAnonymousMethodReturningValue ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -182,16 +182,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		};
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void TestLambdaMethod ()
-		{
-			var input = @"class Foo
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void TestLambdaMethod ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -200,65 +200,65 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		};
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void TestOperatorFalsePositives ()
-		{
-			var input = @"class Foo
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void TestOperatorFalsePositives ()
+    {
+      var input = @"class Foo
 {
 	public static bool operator == (Foo left, Foo right)
 	{
 		return true;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestConstructor ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestConstructor ()
+    {
+      var input = @"class Foo
 {
 	Foo ()
 	{
 		return 1;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
-		
-		[Test]
-		public void TestDestructor ()
-		{
-			var input = @"class Foo
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
+    
+    [Test]
+    public void TestDestructor ()
+    {
+      var input = @"class Foo
 {
 	~Foo ()
 	{
 		return 1;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
-	
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
+  
 
-		[Test]
-		public void TestDontShowUpOnUndecidableCase ()
-		{
-			TestWrongContext<CS0127ReturnMustNotBeFollowedByAnyExpression>(@"
+    [Test]
+    public void TestDontShowUpOnUndecidableCase ()
+    {
+      TestWrongContext<CS0127ReturnMustNotBeFollowedByAnyExpression>(@"
 using System;
 
 class Test
@@ -273,17 +273,17 @@ class Test
 		});
 	}
 }");
-		}
+    }
 
 
 
-		/// <summary>
-		/// Bug 14843 - CS0127ReturnMustNotBeFollowedByAnyExpression Code Issue false positive
-		/// </summary>
-		[Test]
-		public void TestBug14843 ()
-		{
-			TestWrongContext<CS0127ReturnMustNotBeFollowedByAnyExpression>(@"
+    /// <summary>
+    /// Bug 14843 - CS0127ReturnMustNotBeFollowedByAnyExpression Code Issue false positive
+    /// </summary>
+    [Test]
+    public void TestBug14843 ()
+    {
+      TestWrongContext<CS0127ReturnMustNotBeFollowedByAnyExpression>(@"
 using System;
 
 class Foo {
@@ -300,12 +300,12 @@ class Bar
 		};
 	}
 }");
-		}
-		
-		[Test]
-		public void TestAsyncMethod_Void()
-		{
-			var input = @"using System;
+    }
+    
+    [Test]
+    public void TestAsyncMethod_Void()
+    {
+      var input = @"using System;
 using System.Threading.Tasks;
 
 class Test
@@ -316,15 +316,15 @@ class Test
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
-		
-		[Test]
-		public void TestAsyncMethod_Task()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
+    
+    [Test]
+    public void TestAsyncMethod_Task()
+    {
+      var input = @"using System;
 using System.Threading.Tasks;
 
 class Test
@@ -335,15 +335,15 @@ class Test
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
-		
-		[Test]
-		public void TestAsyncMethod_TaskOfInt()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
+    
+    [Test]
+    public void TestAsyncMethod_TaskOfInt()
+    {
+      var input = @"using System;
 using System.Threading.Tasks;
 
 class Test
@@ -354,10 +354,10 @@ class Test
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-	}
+      TestRefactoringContext context;
+      var issues = GetIssues (new CS0127ReturnMustNotBeFollowedByAnyExpression (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+  }
 }
 

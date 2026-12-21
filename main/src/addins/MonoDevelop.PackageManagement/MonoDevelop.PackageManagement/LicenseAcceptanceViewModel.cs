@@ -31,27 +31,27 @@ using System.Linq;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class LicenseAcceptanceViewModel : ViewModelBase<LicenseAcceptanceViewModel>
-	{
-		IList<PackageLicenseViewModel> packages;
+  internal class LicenseAcceptanceViewModel : ViewModelBase<LicenseAcceptanceViewModel>
+  {
+    IList<PackageLicenseViewModel> packages;
 
-		public LicenseAcceptanceViewModel (IEnumerable<NuGetPackageLicense> packageLicenses)
-		{
-			packages = packageLicenses
-				.Select (p => new PackageLicenseViewModel (p))
-				.ToList ();
-		}
-		
-		public IEnumerable<PackageLicenseViewModel> Packages {
-			get { return packages; }
-		}
-		
-		public bool HasOnePackage {
-			get { return packages.Count == 1; }
-		}
-		
-		public bool HasMultiplePackages {
-			get { return packages.Count > 1; }
-		}
-	}
+    public LicenseAcceptanceViewModel (IEnumerable<NuGetPackageLicense> packageLicenses)
+    {
+      packages = packageLicenses
+        .Select (p => new PackageLicenseViewModel (p))
+        .ToList ();
+    }
+    
+    public IEnumerable<PackageLicenseViewModel> Packages {
+      get { return packages; }
+    }
+    
+    public bool HasOnePackage {
+      get { return packages.Count == 1; }
+    }
+    
+    public bool HasMultiplePackages {
+      get { return packages.Count > 1; }
+    }
+  }
 }

@@ -30,15 +30,15 @@ using MonoDevelop.Ide.Gui.Pads.ProjectPad;
 
 namespace MonoDevelop.AspNet.ProjectPad
 {
-	class AspNetFolderNodeBuilderExtension : NodeBuilderExtension
-	{
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof (ProjectFolder).IsAssignableFrom (dataType);
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof (AspNetFolderNodeCommandHandler); }
-		}
-	}
+  class AspNetFolderNodeBuilderExtension : NodeBuilderExtension
+  {
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof (ProjectFolder).IsAssignableFrom (dataType);
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof (AspNetFolderNodeCommandHandler); }
+    }
+  }
 }

@@ -32,103 +32,103 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.DocFood
 {
-	class SwitchStatement : Node
-	{
-		public const string XmlTag = "Switch";
-		
-		public List<Node> CaseSections {
-			get;
-			private set;
-		}
-		
-		public SwitchStatement ()
-		{
-			CaseSections = new List<Node> ();
-		}
-		
-		public override void Run (DocGenerator generator, ISymbol member)
-		{
-			if (!generator.EvaluateCondition (Attributes, member))
-				return;
-			foreach (var caseSection in CaseSections) {
-				if (generator.EvaluateCondition (caseSection.Attributes, member)) {
-					caseSection.Children.ForEach (child => child.Run (generator, member));
-					return;
-				}
-			}
-			Children.ForEach (child => child.Run (generator, member));
-		}
-		
-		public override  void Write (XmlWriter writer)
-		{
-			writer.WriteStartElement (XmlTag);
-			foreach (var pair in Attributes) {
-				writer.WriteAttributeString (pair.Key, pair.Value);
-			}
-			WriteNodeList (writer, CaseSections);
-			if (Children.Count > 0) {
-				writer.WriteStartElement ("Default");
-				WriteNodeList (writer, Children);
-				writer.WriteEndElement ();
-			}
-			writer.WriteEndElement ();
-		}
-		
-		public static SwitchStatement Read (XmlReader reader)
-		{
-			var result = new SwitchStatement ();
-			if (reader.MoveToFirstAttribute ()) {
-				do {
-					result.SetAttribute (reader.LocalName, reader.Value);
-				} while (reader.MoveToNextAttribute ());
-			}
-			XmlReadHelper.ReadList (reader, XmlTag, delegate () {
-				switch (reader.LocalName) {
-				case "Case":
-					result.CaseSections.Add (CaseStatement.Read (reader));
-					return true;
-				case "Default":
-					result.Children = Node.ReadNodeList (reader, "Default");
-					return true;
-				}
-				return false;
-			});
-			
-			return result;
-		}
-		
-		class CaseStatement : Node
-		{
-			public const string XmlTag = "Case";
-			
-			public override void Run (DocGenerator generator, ISymbol member)
-			{
-				if (generator.EvaluateCondition (Attributes, member))
-					Children.ForEach (child => child.Run (generator, member));
-			}
-			
-			public override void Write (XmlWriter writer)
-			{
-				writer.WriteStartElement (XmlTag);
-				foreach (var pair in Attributes) {
-					writer.WriteAttributeString (pair.Key, pair.Value);
-				}
-				WriteNodeList (writer, Children);
-				writer.WriteEndElement ();
-			}
-			
-			public static CaseStatement Read (XmlReader reader)
-			{
-				CaseStatement result = new CaseStatement ();
-				if (reader.MoveToFirstAttribute ()) {
-					do {
-						result.SetAttribute (reader.LocalName, reader.Value);
-					} while (reader.MoveToNextAttribute ());
-				}
-				result.Children = Node.ReadNodeList (reader, XmlTag);
-				return result;
-			}
-		}
-	}
+  class SwitchStatement : Node
+  {
+    public const string XmlTag = "Switch";
+    
+    public List<Node> CaseSections {
+      get;
+      private set;
+    }
+    
+    public SwitchStatement ()
+    {
+      CaseSections = new List<Node> ();
+    }
+    
+    public override void Run (DocGenerator generator, ISymbol member)
+    {
+      if (!generator.EvaluateCondition (Attributes, member))
+        return;
+      foreach (var caseSection in CaseSections) {
+        if (generator.EvaluateCondition (caseSection.Attributes, member)) {
+          caseSection.Children.ForEach (child => child.Run (generator, member));
+          return;
+        }
+      }
+      Children.ForEach (child => child.Run (generator, member));
+    }
+    
+    public override  void Write (XmlWriter writer)
+    {
+      writer.WriteStartElement (XmlTag);
+      foreach (var pair in Attributes) {
+        writer.WriteAttributeString (pair.Key, pair.Value);
+      }
+      WriteNodeList (writer, CaseSections);
+      if (Children.Count > 0) {
+        writer.WriteStartElement ("Default");
+        WriteNodeList (writer, Children);
+        writer.WriteEndElement ();
+      }
+      writer.WriteEndElement ();
+    }
+    
+    public static SwitchStatement Read (XmlReader reader)
+    {
+      var result = new SwitchStatement ();
+      if (reader.MoveToFirstAttribute ()) {
+        do {
+          result.SetAttribute (reader.LocalName, reader.Value);
+        } while (reader.MoveToNextAttribute ());
+      }
+      XmlReadHelper.ReadList (reader, XmlTag, delegate () {
+        switch (reader.LocalName) {
+        case "Case":
+          result.CaseSections.Add (CaseStatement.Read (reader));
+          return true;
+        case "Default":
+          result.Children = Node.ReadNodeList (reader, "Default");
+          return true;
+        }
+        return false;
+      });
+      
+      return result;
+    }
+    
+    class CaseStatement : Node
+    {
+      public const string XmlTag = "Case";
+      
+      public override void Run (DocGenerator generator, ISymbol member)
+      {
+        if (generator.EvaluateCondition (Attributes, member))
+          Children.ForEach (child => child.Run (generator, member));
+      }
+      
+      public override void Write (XmlWriter writer)
+      {
+        writer.WriteStartElement (XmlTag);
+        foreach (var pair in Attributes) {
+          writer.WriteAttributeString (pair.Key, pair.Value);
+        }
+        WriteNodeList (writer, Children);
+        writer.WriteEndElement ();
+      }
+      
+      public static CaseStatement Read (XmlReader reader)
+      {
+        CaseStatement result = new CaseStatement ();
+        if (reader.MoveToFirstAttribute ()) {
+          do {
+            result.SetAttribute (reader.LocalName, reader.Value);
+          } while (reader.MoveToNextAttribute ());
+        }
+        result.Children = Node.ReadNodeList (reader, XmlTag);
+        return result;
+      }
+    }
+  }
 }
 

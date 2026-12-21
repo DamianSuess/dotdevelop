@@ -31,77 +31,77 @@ using System.IO;
 
 namespace MonoDevelop.Core.Logging
 {
-	public class FileLogger : ILogger, IDisposable
-	{
-		TextWriter writer;
-		object lockObject = new object ();
-		
-		public FileLogger (string filename)
-			: this (filename, false)
-		{
-		}
-		
-		public FileLogger (string filename, bool append)
-		{
-			writer = new StreamWriter (filename, append) {
-				AutoFlush = true
-			};
-			Name = filename;
-		}
+  public class FileLogger : ILogger, IDisposable
+  {
+    TextWriter writer;
+    object lockObject = new object ();
+    
+    public FileLogger (string filename)
+      : this (filename, false)
+    {
+    }
+    
+    public FileLogger (string filename, bool append)
+    {
+      writer = new StreamWriter (filename, append) {
+        AutoFlush = true
+      };
+      Name = filename;
+    }
 
-		public void Log (LogLevel level, string message)
-		{
-			string header;
-			
-			switch (level) {
-			case LogLevel.Fatal:
-				header = "FATAL ERROR";
-				break;
-			case LogLevel.Error:
-				header = "ERROR";
-				break;
-			case LogLevel.Warn:
-				header = "WARNING";
-				break;
-			case LogLevel.Info:
-				header = "INFO";
-				break;
-			case LogLevel.Debug:
-				header = "DEBUG";
-				break;
-			default:
-				header = "LOG";
-				break;
-			}
+    public void Log (LogLevel level, string message)
+    {
+      string header;
+      
+      switch (level) {
+      case LogLevel.Fatal:
+        header = "FATAL ERROR";
+        break;
+      case LogLevel.Error:
+        header = "ERROR";
+        break;
+      case LogLevel.Warn:
+        header = "WARNING";
+        break;
+      case LogLevel.Info:
+        header = "INFO";
+        break;
+      case LogLevel.Debug:
+        header = "DEBUG";
+        break;
+      default:
+        header = "LOG";
+        break;
+      }
 
-			lock (lockObject) {
-				// Can be null if invoked from a finalizer of another object after this one has been disposed/finalized
-				writer?.WriteLine ("{0}[{1}]: {2}", header, DateTime.Now.ToString ("u"), message);
-			}
-		}
+      lock (lockObject) {
+        // Can be null if invoked from a finalizer of another object after this one has been disposed/finalized
+        writer?.WriteLine ("{0}[{1}]: {2}", header, DateTime.Now.ToString ("u"), message);
+      }
+    }
 
-		public EnabledLoggingLevel EnabledLevel { get; set; } = EnabledLoggingLevel.UpToInfo;
-		public string Name { get; set; }
+    public EnabledLoggingLevel EnabledLevel { get; set; } = EnabledLoggingLevel.UpToInfo;
+    public string Name { get; set; }
 
-		public void Dispose ()
-		{
-			Dispose (true);
-			GC.SuppressFinalize (this);
-		}
+    public void Dispose ()
+    {
+      Dispose (true);
+      GC.SuppressFinalize (this);
+    }
 
-		protected void Dispose (bool disposing)
-		{
-			lock (lockObject) {
-				if (disposing && writer != null) {
-					writer.Dispose ();
-				}
-				writer = null;
-			}
-		}
-		
-		~FileLogger ()
-		{
-			Dispose (false);
-		}
-	}
+    protected void Dispose (bool disposing)
+    {
+      lock (lockObject) {
+        if (disposing && writer != null) {
+          writer.Dispose ();
+        }
+        writer = null;
+      }
+    }
+    
+    ~FileLogger ()
+    {
+      Dispose (false);
+    }
+  }
 }

@@ -27,20 +27,20 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	[SetUpFixture]
-	public class MacInit
-	{
-		[SetUp]
-		public void Init ()
-		{
-			Application.Initialize (Xwt.ToolkitType.XamMac);
-			ReferenceImageManager.Init ("MacTestRunner");
-		}
+  [SetUpFixture]
+  public class MacInit
+  {
+    [SetUp]
+    public void Init ()
+    {
+      Application.Initialize (Xwt.ToolkitType.XamMac);
+      ReferenceImageManager.Init ("MacTestRunner");
+    }
 
-		[TearDown]
-		public void Exit ()
-		{
-			Application.Dispose ();
-		}
-	}
+    [TearDown]
+    public void Exit ()
+    {
+      Application.Dispose ();
+    }
+  }
 }

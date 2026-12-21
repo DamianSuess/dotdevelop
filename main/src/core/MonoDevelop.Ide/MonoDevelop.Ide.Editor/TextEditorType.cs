@@ -27,13 +27,13 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Flags]
-	public enum TextEditorType
-	{
-		Default    = 0,
-		Projection = 1,
+  [Flags]
+  public enum TextEditorType
+  {
+    Default    = 0,
+    Projection = 1,
 
-		Visibile = Default,
-		Invisible = Projection
-	}
+    Visibile = Default,
+    Invisible = Projection
+  }
 }

@@ -21,43 +21,43 @@ using System.Globalization;
 
 namespace ICSharpCode.NRefactory.Xml
 {
-	/// <summary>
-	/// Whitespace or character data
-	/// </summary>
-	public class AXmlText : AXmlObject
-	{
-		internal AXmlText(AXmlObject parent, int startOffset, InternalText internalObject)
-			: base(parent, startOffset, internalObject)
-		{
-		}
-		
-//		/// <summary> The type of the text node </summary>
-//		public TextType Type {
-//			get { return ((InternalText)internalObject).Type; }
-//		}
-		
-		/// <summary> The text with all entity references resloved </summary>
-		public string Value {
-			get { return ((InternalText)internalObject).Value; }
-		}
-		
-		/// <summary> True if the text contains only whitespace characters </summary>
-		[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly", MessageId = "Whitespace",
-		                                                 Justification = "System.Xml also uses 'Whitespace'")]
-		public bool ContainsOnlyWhitespace {
-			get { return ((InternalText)internalObject).ContainsOnlyWhitespace; }
-		}
-		
-		/// <inheritdoc/>
-		public override void AcceptVisitor(AXmlVisitor visitor)
-		{
-			visitor.VisitText(this);
-		}
-		
-		/// <inheritdoc/>
-		public override string ToString()
-		{
-			return string.Format(CultureInfo.InvariantCulture, "[{0} Text.Length={1}]", base.ToString(), this.Value.Length);
-		}
-	}
+  /// <summary>
+  /// Whitespace or character data
+  /// </summary>
+  public class AXmlText : AXmlObject
+  {
+    internal AXmlText(AXmlObject parent, int startOffset, InternalText internalObject)
+      : base(parent, startOffset, internalObject)
+    {
+    }
+    
+//    /// <summary> The type of the text node </summary>
+//    public TextType Type {
+//      get { return ((InternalText)internalObject).Type; }
+//    }
+    
+    /// <summary> The text with all entity references resloved </summary>
+    public string Value {
+      get { return ((InternalText)internalObject).Value; }
+    }
+    
+    /// <summary> True if the text contains only whitespace characters </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly", MessageId = "Whitespace",
+                                                     Justification = "System.Xml also uses 'Whitespace'")]
+    public bool ContainsOnlyWhitespace {
+      get { return ((InternalText)internalObject).ContainsOnlyWhitespace; }
+    }
+    
+    /// <inheritdoc/>
+    public override void AcceptVisitor(AXmlVisitor visitor)
+    {
+      visitor.VisitText(this);
+    }
+    
+    /// <inheritdoc/>
+    public override string ToString()
+    {
+      return string.Format(CultureInfo.InvariantCulture, "[{0} Text.Length={1}]", base.ToString(), this.Value.Length);
+    }
+  }
 }

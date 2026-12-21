@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertLamdaToAnonymousDelegateTests : ContextActionTestBase
-	{
-		[Test]
-		public void LambdaBlock ()
-		{
-			Test<ConvertLambdaToAnonymousDelegateAction>(@"
+  [TestFixture]
+  public class ConvertLamdaToAnonymousDelegateTests : ContextActionTestBase
+  {
+    [Test]
+    public void LambdaBlock ()
+    {
+      Test<ConvertLambdaToAnonymousDelegateAction>(@"
 class A
 {
 	void F ()
@@ -51,12 +51,12 @@ class A
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void LambdaExpression ()
-		{
-			Test<ConvertLambdaToAnonymousDelegateAction>(@"
+    [Test]
+    public void LambdaExpression ()
+    {
+      Test<ConvertLambdaToAnonymousDelegateAction>(@"
 class A
 {
 	void F ()
@@ -73,12 +73,12 @@ class A
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void NonVoidExpressionTest ()
-		{
-			Test<ConvertLambdaToAnonymousDelegateAction>(@"
+    [Test]
+    public void NonVoidExpressionTest ()
+    {
+      Test<ConvertLambdaToAnonymousDelegateAction>(@"
 class A
 {
 	void F ()
@@ -95,12 +95,12 @@ class A
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ParameterLessLambdaTest ()
-		{
-			Test<ConvertLambdaToAnonymousDelegateAction>(@"
+    [Test]
+    public void ParameterLessLambdaTest ()
+    {
+      Test<ConvertLambdaToAnonymousDelegateAction>(@"
 class A
 {
 	void F ()
@@ -117,7 +117,7 @@ class A
 		};
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

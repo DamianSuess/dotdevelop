@@ -18,14 +18,14 @@
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
     using System;
-	using System.Text;
-	using System.Collections.Generic;
+  using System.Text;
+  using System.Collections.Generic;
     using System.Collections;
     using System.Globalization;
     
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexWriter
-	{
+  {
         internal int[]       _intStack;
         internal int         _depth;
         internal int[]       _emitted;

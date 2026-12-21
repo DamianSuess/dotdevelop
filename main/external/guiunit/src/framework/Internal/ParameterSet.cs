@@ -185,9 +185,9 @@ namespace NUnit.Framework.Internal
             this.Arguments = data.Arguments;
             this.exceptionData = data.ExceptionData;
             
-			if (data.HasExpectedResult)
+      if (data.HasExpectedResult)
                 this.ExpectedResult = data.ExpectedResult;
-			
+      
             foreach (string key in data.Properties.Keys)
                 this.Properties[key] = data.Properties[key];
         }
@@ -203,7 +203,7 @@ namespace NUnit.Framework.Internal
         public void ApplyToTest(Test test)
         {
             if (this.RunState != RunState.Runnable)
-				test.RunState = this.RunState;
+        test.RunState = this.RunState;
 
             foreach (string key in Properties.Keys)
                 foreach (object value in Properties[key])

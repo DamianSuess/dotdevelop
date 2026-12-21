@@ -32,83 +32,83 @@ using System.Linq;
 
 namespace MonoDevelop.MacIntegration
 {
-	internal enum MacIntegrationCommands
-	{
-		MinimizeWindow,
-		HideWindow,
-		HideOthers,
-		ShowOthers,
-		Services,
-		OrderFrontCharacterPalette,
-	}
-	
-	class MacMinimizeWindowHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeApp.Workbench.RootWindow.Iconify ();
-		}
-	}
-	
-	class MacHideWindowHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			NSApplication.SharedApplication.Hide (NSApplication.SharedApplication);
-		}
+  internal enum MacIntegrationCommands
+  {
+    MinimizeWindow,
+    HideWindow,
+    HideOthers,
+    ShowOthers,
+    Services,
+    OrderFrontCharacterPalette,
+  }
+  
+  class MacMinimizeWindowHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      IdeApp.Workbench.RootWindow.Iconify ();
+    }
+  }
+  
+  class MacHideWindowHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      NSApplication.SharedApplication.Hide (NSApplication.SharedApplication);
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = NSWorkspace.SharedWorkspace.RunningApplications.Any (a =>
-				!a.Hidden &&
-				a.ActivationPolicy == NSApplicationActivationPolicy.Regular &&
-				a.ProcessIdentifier != NSRunningApplication.CurrentApplication.ProcessIdentifier
-			);
-		}
-	}
-	
-	class MacHideOthersHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			NSApplication.SharedApplication.HideOtherApplications (NSApplication.SharedApplication);
-		}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = NSWorkspace.SharedWorkspace.RunningApplications.Any (a =>
+        !a.Hidden &&
+        a.ActivationPolicy == NSApplicationActivationPolicy.Regular &&
+        a.ProcessIdentifier != NSRunningApplication.CurrentApplication.ProcessIdentifier
+      );
+    }
+  }
+  
+  class MacHideOthersHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      NSApplication.SharedApplication.HideOtherApplications (NSApplication.SharedApplication);
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = NSWorkspace.SharedWorkspace.RunningApplications.Any (a =>
-				!a.Hidden &&
-				a.ActivationPolicy == NSApplicationActivationPolicy.Regular &&
-				a.ProcessIdentifier != NSRunningApplication.CurrentApplication.ProcessIdentifier
-			);
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = NSWorkspace.SharedWorkspace.RunningApplications.Any (a =>
+        !a.Hidden &&
+        a.ActivationPolicy == NSApplicationActivationPolicy.Regular &&
+        a.ProcessIdentifier != NSRunningApplication.CurrentApplication.ProcessIdentifier
+      );
+    }
+  }
 
-	class MacShowOthersHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			NSApplication.SharedApplication.UnhideAllApplications (NSApplication.SharedApplication);
-		}
+  class MacShowOthersHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      NSApplication.SharedApplication.UnhideAllApplications (NSApplication.SharedApplication);
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = NSWorkspace.SharedWorkspace.RunningApplications.Any (a => a.Hidden);
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = NSWorkspace.SharedWorkspace.RunningApplications.Any (a => a.Hidden);
+    }
+  }
 
-	class MacZoomWindowHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			NSWindow w = GtkQuartz.GetWindow (IdeApp.Workbench.RootWindow);
-			w.PerformZoom (w);
-		}
-	}
+  class MacZoomWindowHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      NSWindow w = GtkQuartz.GetWindow (IdeApp.Workbench.RootWindow);
+      w.PerformZoom (w);
+    }
+  }
 
-	class MacOrderFrontCharacterPaletteHandler : CommandHandler
-	{
-		protected override void Run ()
-			=> NSApplication.SharedApplication.OrderFrontCharacterPalette (NSApplication.SharedApplication);
-	}
+  class MacOrderFrontCharacterPaletteHandler : CommandHandler
+  {
+    protected override void Run ()
+      => NSApplication.SharedApplication.OrderFrontCharacterPalette (NSApplication.SharedApplication);
+  }
 }

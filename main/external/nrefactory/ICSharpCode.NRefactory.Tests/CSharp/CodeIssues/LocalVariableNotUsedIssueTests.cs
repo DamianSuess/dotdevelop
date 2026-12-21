@@ -29,28 +29,28 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class LocalVariableNotUsedIssueTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class LocalVariableNotUsedIssueTests : InspectionActionTestBase
+  {
 
-		[Test]
-		public void TestUnusedVariable ()
-		{
-			var input = @"
+    [Test]
+    public void TestUnusedVariable ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod ()
 	{
 		int i;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass {
 	void TestMethod ()
 	{
 	}
 }";
-			Test<LocalVariableNotUsedIssue> (input, 1, output);
-			var input2 = @"
+      Test<LocalVariableNotUsedIssue> (input, 1, output);
+      var input2 = @"
 class TestClass {
 	void TestMethod ()
 	{
@@ -58,7 +58,7 @@ class TestClass {
 		j = 1;
 	}
 }";
-			var output2 = @"
+      var output2 = @"
 class TestClass {
 	void TestMethod ()
 	{
@@ -66,20 +66,20 @@ class TestClass {
 		j = 1;
 	}
 }";
-			Test<LocalVariableNotUsedIssue> (input2, 1, output2);
-		}
+      Test<LocalVariableNotUsedIssue> (input2, 1, output2);
+    }
 
-		[Test]
-		public void TestUsedVariable ()
-		{
-			var input1 = @"
+    [Test]
+    public void TestUsedVariable ()
+    {
+      var input1 = @"
 class TestClass {
 	void TestMethod ()
 	{
 		int i = 0;
 	}
 }";
-			var input2 = @"
+      var input2 = @"
 class TestClass {
 	void TestMethod ()
 	{
@@ -87,14 +87,14 @@ class TestClass {
 		i = 0;
 	}
 }";
-			Test<LocalVariableNotUsedIssue> (input1, 0);
-			Test<LocalVariableNotUsedIssue> (input2, 0);
-		}
+      Test<LocalVariableNotUsedIssue> (input1, 0);
+      Test<LocalVariableNotUsedIssue> (input2, 0);
+    }
 
-		[Test]
-		public void TestUnusedForeachVariable ()
-		{
-			var input = @"
+    [Test]
+    public void TestUnusedForeachVariable ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod ()
 	{
@@ -103,14 +103,14 @@ class TestClass {
 		}
 	}
 }";
-			Test<LocalVariableNotUsedIssue> (input, 1);
+      Test<LocalVariableNotUsedIssue> (input, 1);
 
-		}
+    }
 
-		[Test]
-		public void TestUsedForeachVariable ()
-		{
-			var input = @"
+    [Test]
+    public void TestUsedForeachVariable ()
+    {
+      var input = @"
 class TestClass {
 	void TestMethod ()
 	{
@@ -121,8 +121,8 @@ class TestClass {
 		}
 	}
 }";
-			Test<LocalVariableNotUsedIssue> (input, 0);
-		}
+      Test<LocalVariableNotUsedIssue> (input, 0);
+    }
 
-	}
+  }
 }

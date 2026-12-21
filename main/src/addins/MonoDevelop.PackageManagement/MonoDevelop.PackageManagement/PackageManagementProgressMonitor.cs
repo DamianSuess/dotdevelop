@@ -32,95 +32,95 @@ using System.Threading;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementProgressMonitor : ProgressMonitor
-	{
-		OutputProgressMonitor consoleMonitor;
-		CancellationTokenRegistration consoleMonitorReg;
-		CancellationTokenRegistration statusMonitorReg;
+  internal class PackageManagementProgressMonitor : ProgressMonitor
+  {
+    OutputProgressMonitor consoleMonitor;
+    CancellationTokenRegistration consoleMonitorReg;
+    CancellationTokenRegistration statusMonitorReg;
 
-		public ProgressMonitor ConsoleMonitor {
-			get { return consoleMonitor; }
-		}
+    public ProgressMonitor ConsoleMonitor {
+      get { return consoleMonitor; }
+    }
 
-		public OperationConsole Console {
-			get { return consoleMonitor.Console; }
-		}
+    public OperationConsole Console {
+      get { return consoleMonitor.Console; }
+    }
 
-		public PackageManagementProgressMonitor (
-			OutputProgressMonitor consoleMonitor,
-			ProgressMonitor statusMonitor,
-			CancellationTokenSource cancellationTokenSource)
-			: base (cancellationTokenSource)
-		{
-			AddFollowerMonitor (statusMonitor);
-			this.consoleMonitor = consoleMonitor;
+    public PackageManagementProgressMonitor (
+      OutputProgressMonitor consoleMonitor,
+      ProgressMonitor statusMonitor,
+      CancellationTokenSource cancellationTokenSource)
+      : base (cancellationTokenSource)
+    {
+      AddFollowerMonitor (statusMonitor);
+      this.consoleMonitor = consoleMonitor;
 
-			consoleMonitorReg = consoleMonitor.CancellationToken.Register (OnCancelRequested);
-			statusMonitorReg = statusMonitor.CancellationToken.Register (OnCancelRequested);
-		}
+      consoleMonitorReg = consoleMonitor.CancellationToken.Register (OnCancelRequested);
+      statusMonitorReg = statusMonitor.CancellationToken.Register (OnCancelRequested);
+    }
 
-		protected override void OnWriteLog (string message)
-		{
-			consoleMonitor.Log.Write (message);
-		}
+    protected override void OnWriteLog (string message)
+    {
+      consoleMonitor.Log.Write (message);
+    }
 
-		protected override void OnWriteErrorLog (string message)
-		{
-			consoleMonitor.ErrorLog.Write (message);
-		}
+    protected override void OnWriteErrorLog (string message)
+    {
+      consoleMonitor.ErrorLog.Write (message);
+    }
 
-		protected override void OnDispose (bool disposing)
-		{
-			consoleMonitorReg.Dispose ();
-			statusMonitorReg.Dispose ();
+    protected override void OnDispose (bool disposing)
+    {
+      consoleMonitorReg.Dispose ();
+      statusMonitorReg.Dispose ();
 
-			foreach (var m in SuccessMessages)
-				consoleMonitor.ReportSuccess (m);
+      foreach (var m in SuccessMessages)
+        consoleMonitor.ReportSuccess (m);
 
-			// Do not report warnings if there are errors otherwise the warnings will
-			// appear at the end of the Package Console and hide the error which 
-			// should be the last line of text visible to the user.
-			if (Errors.Length == 0) {
-				ReportAllWarningsButLastToConsole ();
-			}
+      // Do not report warnings if there are errors otherwise the warnings will
+      // appear at the end of the Package Console and hide the error which 
+      // should be the last line of text visible to the user.
+      if (Errors.Length == 0) {
+        ReportAllWarningsButLastToConsole ();
+      }
 
-			ReportAllErrorsButLastToConsole ();
+      ReportAllErrorsButLastToConsole ();
 
-			consoleMonitor.Dispose ();
+      consoleMonitor.Dispose ();
 
-			base.OnDispose (disposing);
-		}
+      base.OnDispose (disposing);
+    }
 
-		void ReportAllWarningsButLastToConsole ()
-		{
-			var warnings = Warnings.Distinct ().ToList ();
-			RemoveLastItem (warnings);
-			warnings.ForEach (warning => consoleMonitor.ReportWarning (warning));
-		}
+    void ReportAllWarningsButLastToConsole ()
+    {
+      var warnings = Warnings.Distinct ().ToList ();
+      RemoveLastItem (warnings);
+      warnings.ForEach (warning => consoleMonitor.ReportWarning (warning));
+    }
 
-		void ReportAllErrorsButLastToConsole ()
-		{
-			var errors = Errors.ToList ();
-			RemoveLastItem (errors);
-			errors.ForEach (error => consoleMonitor.ReportError (error.Message, error.Exception));
-		}
+    void ReportAllErrorsButLastToConsole ()
+    {
+      var errors = Errors.ToList ();
+      RemoveLastItem (errors);
+      errors.ForEach (error => consoleMonitor.ReportError (error.Message, error.Exception));
+    }
 
-		static void RemoveLastItem<T> (List<T> items)
-		{
-			if (items.Count > 0) {
-				items.RemoveAt (items.Count - 1);
-			}
-		}
+    static void RemoveLastItem<T> (List<T> items)
+    {
+      if (items.Count > 0) {
+        items.RemoveAt (items.Count - 1);
+      }
+    }
 
-		public object SyncRoot {
-			get { return this; }
-		}
+    public object SyncRoot {
+      get { return this; }
+    }
 
-		void OnCancelRequested ()
-		{
-			consoleMonitor.Log.WriteLine (GettextCatalog.GetString ("Cancelling operation..."));
-			CancellationTokenSource.Cancel ();
-		}
-	}
+    void OnCancelRequested ()
+    {
+      consoleMonitor.Log.WriteLine (GettextCatalog.GetString ("Cancelling operation..."));
+      CancellationTokenSource.Cancel ();
+    }
+  }
 }
 

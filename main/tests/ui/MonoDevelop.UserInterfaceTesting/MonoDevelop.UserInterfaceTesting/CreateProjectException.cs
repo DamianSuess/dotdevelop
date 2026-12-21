@@ -27,11 +27,11 @@ using System;
 
 namespace MonoDevelop.UserInterfaceTesting
 {
-	public class CreateProjectException : Exception
-	{
-		public CreateProjectException (string message): base (message)
-		{
-		}
-	}
+  public class CreateProjectException : Exception
+  {
+    public CreateProjectException (string message): base (message)
+    {
+    }
+  }
 }
 

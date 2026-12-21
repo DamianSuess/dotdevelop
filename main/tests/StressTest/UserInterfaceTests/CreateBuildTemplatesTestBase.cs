@@ -30,21 +30,21 @@ using System.Text.RegularExpressions;
 
 namespace UserInterfaceTests
 {
-	public class CreateBuildTemplatesTestBase
-	{
-		public string GeneralKindRoot { get { return "General"; } }
+  public class CreateBuildTemplatesTestBase
+  {
+    public string GeneralKindRoot { get { return "General"; } }
 
-		public string OtherCategoryRoot { get { return "Other"; } }
+    public string OtherCategoryRoot { get { return "Other"; } }
 
-		public readonly static Action EmptyAction = Ide.EmptyAction;
+    public readonly static Action EmptyAction = Ide.EmptyAction;
 
-		static Regex cleanSpecialChars = new Regex ("[^0-9a-zA-Z]+", RegexOptions.Compiled);
+    static Regex cleanSpecialChars = new Regex ("[^0-9a-zA-Z]+", RegexOptions.Compiled);
 
-		public readonly static Action WaitForPackageUpdate = Ide.WaitForPackageUpdate;
+    public readonly static Action WaitForPackageUpdate = Ide.WaitForPackageUpdate;
 
-		public static string GenerateProjectName (string templateName)
-		{
-			return cleanSpecialChars.Replace (templateName, string.Empty);
-		}
-	}
+    public static string GenerateProjectName (string templateName)
+    {
+      return cleanSpecialChars.Replace (templateName, string.Empty);
+    }
+  }
 }

@@ -31,44 +31,44 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'if' statement can be re-written as '??' expression",
-	                  Description="Convert 'if' to '??'",
-	                  Category = IssueCategories.Opportunities,
-	                  Severity = Severity.Hint,
-	                  AnalysisDisableKeyword = "ConvertIfStatementToNullCoalescingExpression")]
-	public class ConvertIfStatementToNullCoalescingExpressionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("'if' statement can be re-written as '??' expression",
+                    Description="Convert 'if' to '??'",
+                    Category = IssueCategories.Opportunities,
+                    Severity = Severity.Hint,
+                    AnalysisDisableKeyword = "ConvertIfStatementToNullCoalescingExpression")]
+  public class ConvertIfStatementToNullCoalescingExpressionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConvertIfStatementToNullCoalescingExpressionIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConvertIfStatementToNullCoalescingExpressionIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
-				Expression rightSide;
-				var leftSide = ConvertIfStatementToNullCoalescingExpressionAction.CheckNode(ifElseStatement, out rightSide);
-				if (leftSide == null)
-					return;
-				if (ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(leftSide) || 
-				    ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(rightSide))
-					return;
-				var previousNode = ifElseStatement.GetPrevSibling(sibling => sibling is Statement) as VariableDeclarationStatement;
-				if (previousNode == null || ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(previousNode))
-					return;
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
+        Expression rightSide;
+        var leftSide = ConvertIfStatementToNullCoalescingExpressionAction.CheckNode(ifElseStatement, out rightSide);
+        if (leftSide == null)
+          return;
+        if (ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(leftSide) || 
+            ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(rightSide))
+          return;
+        var previousNode = ifElseStatement.GetPrevSibling(sibling => sibling is Statement) as VariableDeclarationStatement;
+        if (previousNode == null || ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(previousNode))
+          return;
 
-				AddIssue(new CodeIssue(
-					ifElseStatement.IfToken,
-					ctx.TranslateString("Convert to '??' expresssion")
-				){ IssueMarker = IssueMarker.DottedLine, ActionProvider = { typeof(ConvertIfStatementToNullCoalescingExpressionAction) } });
-			}
-		}
-	}
+        AddIssue(new CodeIssue(
+          ifElseStatement.IfToken,
+          ctx.TranslateString("Convert to '??' expresssion")
+        ){ IssueMarker = IssueMarker.DottedLine, ActionProvider = { typeof(ConvertIfStatementToNullCoalescingExpressionAction) } });
+      }
+    }
+  }
 }
 

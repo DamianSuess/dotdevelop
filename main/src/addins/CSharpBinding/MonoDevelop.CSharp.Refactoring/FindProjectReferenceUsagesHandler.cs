@@ -39,40 +39,40 @@ using MonoDevelop.Refactoring;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	sealed class FindProjectReferenceUsagesHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			var currentProject = IdeApp.ProjectOperations.CurrentSelectedProject;
-			if (currentProject == null) {
-				info.Enabled = false;
-				return;
-			}
+  sealed class FindProjectReferenceUsagesHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      var currentProject = IdeApp.ProjectOperations.CurrentSelectedProject;
+      if (currentProject == null) {
+        info.Enabled = false;
+        return;
+      }
 
-			var pad = IdeApp.Workbench.GetPad<ProjectSolutionPad> ().Content as ProjectSolutionPad;
-			var selectedNodes = pad.TreeView.GetSelectedNodes ();
-			if (selectedNodes == null || selectedNodes.Length != 1) {
-				info.Enabled = false;
-				return;
-			}
-			info.Enabled = true;
-		}
+      var pad = IdeApp.Workbench.GetPad<ProjectSolutionPad> ().Content as ProjectSolutionPad;
+      var selectedNodes = pad.TreeView.GetSelectedNodes ();
+      if (selectedNodes == null || selectedNodes.Length != 1) {
+        info.Enabled = false;
+        return;
+      }
+      info.Enabled = true;
+    }
 
-		protected async override void Run ()
-		{
-			var currentProject = IdeApp.ProjectOperations.CurrentSelectedProject;
-			if (currentProject == null)
-				return;
-			var pad = IdeApp.Workbench.GetPad<ProjectSolutionPad> ().Content as ProjectSolutionPad;
-			var selectedNodes = pad.TreeView.GetSelectedNodes ();
-			if (selectedNodes == null || selectedNodes.Length != 1)
-				return;
-			var dataItem = selectedNodes[0].DataItem;
+    protected async override void Run ()
+    {
+      var currentProject = IdeApp.ProjectOperations.CurrentSelectedProject;
+      if (currentProject == null)
+        return;
+      var pad = IdeApp.Workbench.GetPad<ProjectSolutionPad> ().Content as ProjectSolutionPad;
+      var selectedNodes = pad.TreeView.GetSelectedNodes ();
+      if (selectedNodes == null || selectedNodes.Length != 1)
+        return;
+      var dataItem = selectedNodes[0].DataItem;
 
-			var projectRef = dataItem as ProjectReference;
-			if (projectRef != null) {
-				await RefactoringService.FindReferenceUsagesAsync(projectRef);
-			}
-		}
-	}
+      var projectRef = dataItem as ProjectReference;
+      if (projectRef != null) {
+        await RefactoringService.FindReferenceUsagesAsync(projectRef);
+      }
+    }
+  }
 }

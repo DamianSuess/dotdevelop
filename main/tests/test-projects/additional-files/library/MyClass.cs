@@ -3,11 +3,11 @@ using System;
 namespace Library
 {
 
-	public class MyClass
-	{
+  public class MyClass
+  {
 
-		public MyClass()
-		{
-		}
-	}
+    public MyClass()
+    {
+    }
+  }
 }

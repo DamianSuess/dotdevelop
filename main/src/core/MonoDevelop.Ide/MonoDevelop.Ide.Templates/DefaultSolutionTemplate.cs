@@ -28,45 +28,45 @@ using System;
 
 namespace MonoDevelop.Ide.Templates
 {
-	internal class DefaultSolutionTemplate : SolutionTemplate
-	{
-		readonly ProjectTemplate template;
+  internal class DefaultSolutionTemplate : SolutionTemplate
+  {
+    readonly ProjectTemplate template;
 
-		internal DefaultSolutionTemplate (ProjectTemplate template)
-			: base (template.Id, template.Name, template.Icon.ToString ())
-		{
-			this.template = template;
+    internal DefaultSolutionTemplate (ProjectTemplate template)
+      : base (template.Id, template.Name, template.Icon.ToString ())
+    {
+      this.template = template;
 
-			Description = template.Description;
-			Category = template.Category;
-			Language = template.LanguageName;
-			GroupId = template.GroupId;
-			Condition = template.Condition;
-			ProjectFileExtension = template.FileExtension;
-			Wizard = template.WizardPath;
-			SupportedParameters = template.SupportedParameters;
-			DefaultParameters = template.DefaultParameters;
-			ImageId = template.ImageId;
-			ImageFile = template.ImageFile;
-			Visibility = GetVisibility (template.Visibility);
+      Description = template.Description;
+      Category = template.Category;
+      Language = template.LanguageName;
+      GroupId = template.GroupId;
+      Condition = template.Condition;
+      ProjectFileExtension = template.FileExtension;
+      Wizard = template.WizardPath;
+      SupportedParameters = template.SupportedParameters;
+      DefaultParameters = template.DefaultParameters;
+      ImageId = template.ImageId;
+      ImageFile = template.ImageFile;
+      Visibility = GetVisibility (template.Visibility);
 
-			HasProjects = (template.SolutionDescriptor.EntryDescriptors.Length > 0);
-		}
+      HasProjects = (template.SolutionDescriptor.EntryDescriptors.Length > 0);
+    }
 
-		SolutionTemplateVisibility GetVisibility (string value)
-		{
-			if (!String.IsNullOrEmpty (value)) {
-				SolutionTemplateVisibility visibility;
-				if (Enum.TryParse (value, true, out visibility)) {
-					return visibility;
-				}
-			}
-			return SolutionTemplateVisibility.All;
-		}
+    SolutionTemplateVisibility GetVisibility (string value)
+    {
+      if (!String.IsNullOrEmpty (value)) {
+        SolutionTemplateVisibility visibility;
+        if (Enum.TryParse (value, true, out visibility)) {
+          return visibility;
+        }
+      }
+      return SolutionTemplateVisibility.All;
+    }
 
-		internal ProjectTemplate Template {
-			get { return template; }
-		}
-	}
+    internal ProjectTemplate Template {
+      get { return template; }
+    }
+  }
 }
 

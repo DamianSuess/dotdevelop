@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class CanvasTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new Canvas ();
-		}
-	}
+  public class CanvasTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new Canvas ();
+    }
+  }
 }
 

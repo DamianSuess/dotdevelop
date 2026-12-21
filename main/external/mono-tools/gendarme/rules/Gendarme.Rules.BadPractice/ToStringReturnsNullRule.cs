@@ -2,8 +2,8 @@
 // Gendarme.Rules.BadPractice.ToStringShouldNotReturnNullRule
 //
 // Authors:
-//	Nidhi Rawal <sonu2404@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Nidhi Rawal <sonu2404@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (c) <2007> Nidhi Rawal
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -35,49 +35,49 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.BadPractice {
 
-	/// <summary>
-	/// This rule checks for overridden <c>ToString()</c> methods which return <c>null</c>.
-	/// An appropriately descriptive string, or <c>string.Empty</c>, should be returned
-	/// instead in order to make the value more useful (especially in debugging).
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public override string ToString ()
-	/// {
-	///	return (count == 0) ? null : count.ToString ();
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public override string ToString ()
-	/// {
-	///	return count.ToString ();
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>Before Gendarme 2.4 this rule was named ToStringReturnsNull.</remarks>
+  /// <summary>
+  /// This rule checks for overridden <c>ToString()</c> methods which return <c>null</c>.
+  /// An appropriately descriptive string, or <c>string.Empty</c>, should be returned
+  /// instead in order to make the value more useful (especially in debugging).
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public override string ToString ()
+  /// {
+  ///  return (count == 0) ? null : count.ToString ();
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public override string ToString ()
+  /// {
+  ///  return count.ToString ();
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>Before Gendarme 2.4 this rule was named ToStringReturnsNull.</remarks>
 
-	[Problem ("This type contains a ToString() method that could return null.")]
-	[Solution ("Return an appropriately descriptive string or an empty string instead of returning null.")]
-	public class ToStringShouldNotReturnNullRule: ReturnNullRule, ITypeRule {
+  [Problem ("This type contains a ToString() method that could return null.")]
+  [Solution ("Return an appropriately descriptive string or an empty string instead of returning null.")]
+  public class ToStringShouldNotReturnNullRule: ReturnNullRule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rules applies to types that overrides System.Object.Equals(object)
-			MethodDefinition method = type.GetMethod (MethodSignatures.ToString);
-			if ((method == null) || !method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rules applies to types that overrides System.Object.Equals(object)
+      MethodDefinition method = type.GetMethod (MethodSignatures.ToString);
+      if ((method == null) || !method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			// call base class to detect if the method can return null
-			return CheckMethod (method);
-		}
+      // call base class to detect if the method can return null
+      return CheckMethod (method);
+    }
 
-		protected override void Report (MethodDefinition method, Instruction ins)
-		{
-			Runner.Report (method, ins, Severity.High, Confidence.Normal);
-		}
-	}
+    protected override void Report (MethodDefinition method, Instruction ins)
+    {
+      Runner.Report (method, ins, Severity.High, Confidence.Normal);
+    }
+  }
 }

@@ -29,15 +29,15 @@ using System;
 
 namespace MonoDevelop.Ide.Projects
 {
-	internal partial class DeleteConfigDialog: Gtk.Dialog
-	{
-		public DeleteConfigDialog()
-		{
-			Build ();
-		}
-		
-		public bool DeleteChildren {
-			get { return deleteChildrenCheck.Active; }
-		}
-	}
+  internal partial class DeleteConfigDialog: Gtk.Dialog
+  {
+    public DeleteConfigDialog()
+    {
+      Build ();
+    }
+    
+    public bool DeleteChildren {
+      get { return deleteChildrenCheck.Active; }
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // StreamLineReader - A StringReader-like class that avoid creating string
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -31,92 +31,92 @@ using System.IO;
 
 namespace Gendarme.Framework.Helpers {
 
-	// note: inheriting from StreamReader was not possible since we cannot
-	// override EndOfStream and ensure integrity with other Read ops
-	public class StreamLineReader : IDisposable {
+  // note: inheriting from StreamReader was not possible since we cannot
+  // override EndOfStream and ensure integrity with other Read ops
+  public class StreamLineReader : IDisposable {
 
-		StreamReader sr;
-		char [] buff;
-		int n;
-		int max;
+    StreamReader sr;
+    char [] buff;
+    int n;
+    int max;
 
-		public StreamLineReader (string fileName)
-		{
-			sr = new StreamReader (fileName);
-			Initialize ();
-		}
+    public StreamLineReader (string fileName)
+    {
+      sr = new StreamReader (fileName);
+      Initialize ();
+    }
 
-		public StreamLineReader (Stream stream)
-		{
-			sr = new StreamReader (stream);
-			Initialize ();
-		}
+    public StreamLineReader (Stream stream)
+    {
+      sr = new StreamReader (stream);
+      Initialize ();
+    }
 
-		void Initialize ()
-		{
-			buff = new char [4096];
-			max = n = buff.Length;
-		}
+    void Initialize ()
+    {
+      buff = new char [4096];
+      max = n = buff.Length;
+    }
 
-		public bool EndOfStream {
-			get { return (n == max || max == 0) && sr.EndOfStream; }
-		}
+    public bool EndOfStream {
+      get { return (n == max || max == 0) && sr.EndOfStream; }
+    }
 
-		public int ReadLine (char [] buffer, int index, int count)
-		{
-			if (Disposed)
-				throw new ObjectDisposedException ("StreamLineReader");
-			if (buffer == null)
-				throw new ArgumentNullException ("buffer");
-			if (index < 0)
-				throw new ArgumentOutOfRangeException ("index", "< 0");
-			if (count < 0)
-				throw new ArgumentOutOfRangeException ("count", "< 0");
-			// ordered to avoid possible integer overflow
-			if (index > buffer.Length - count)
-				throw new ArgumentException ("index + count > buffer.Length");
+    public int ReadLine (char [] buffer, int index, int count)
+    {
+      if (Disposed)
+        throw new ObjectDisposedException ("StreamLineReader");
+      if (buffer == null)
+        throw new ArgumentNullException ("buffer");
+      if (index < 0)
+        throw new ArgumentOutOfRangeException ("index", "< 0");
+      if (count < 0)
+        throw new ArgumentOutOfRangeException ("count", "< 0");
+      // ordered to avoid possible integer overflow
+      if (index > buffer.Length - count)
+        throw new ArgumentException ("index + count > buffer.Length");
 
-			int len = 0;
-			while (len < count) {
-				if (n == max) {
-					max = sr.ReadBlock (buff, 0, buff.Length);
-					if (max == 0) break;
-					n = 0;
-				}
-				char c = buff [n++];
-				switch (c) {
-				case '\r':
-					continue;
-				case '\n':
-					Array.Clear (buffer, len, buffer.Length - len);
-					return len;
-				default:
-					buffer [index++] = c;
-					len++;
-					break;
-				}
-			}
-			return len;
-		}
+      int len = 0;
+      while (len < count) {
+        if (n == max) {
+          max = sr.ReadBlock (buff, 0, buff.Length);
+          if (max == 0) break;
+          n = 0;
+        }
+        char c = buff [n++];
+        switch (c) {
+        case '\r':
+          continue;
+        case '\n':
+          Array.Clear (buffer, len, buffer.Length - len);
+          return len;
+        default:
+          buffer [index++] = c;
+          len++;
+          break;
+        }
+      }
+      return len;
+    }
 
-		public void Dispose ()
-		{
-			Dispose (true);
-			GC.SuppressFinalize (this);
-		}
+    public void Dispose ()
+    {
+      Dispose (true);
+      GC.SuppressFinalize (this);
+    }
 
-		protected virtual void Dispose (bool disposing)
-		{
-			try {
-				if (!Disposed)
-					sr.Dispose ();
-			}
-			finally {
-				Disposed = true;
-			}
-		}
+    protected virtual void Dispose (bool disposing)
+    {
+      try {
+        if (!Disposed)
+          sr.Dispose ();
+      }
+      finally {
+        Disposed = true;
+      }
+    }
 
-		protected bool Disposed { get; private set; }
-	}
+    protected bool Disposed { get; private set; }
+  }
 }
 

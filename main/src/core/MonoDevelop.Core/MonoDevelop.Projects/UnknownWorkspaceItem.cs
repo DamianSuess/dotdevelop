@@ -31,44 +31,44 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	
-	
-	public class UnknownWorkspaceItem: WorkspaceItem
-	{
-		string loadError = string.Empty;
-		bool unloaded;
-		
-		public UnknownWorkspaceItem ()
-		{
-			Initialize (this);
-			Name = GettextCatalog.GetString ("Unknown entry");
-		}
+  
+  
+  public class UnknownWorkspaceItem: WorkspaceItem
+  {
+    string loadError = string.Empty;
+    bool unloaded;
+    
+    public UnknownWorkspaceItem ()
+    {
+      Initialize (this);
+      Name = GettextCatalog.GetString ("Unknown entry");
+    }
 
-		protected override void OnExtensionChainInitialized ()
-		{
-			base.OnExtensionChainInitialized ();
-			NeedsReload = false;
-		}
-		
-		public string LoadError {
-			get { return loadError; }
-			set { loadError = value; }
-		}
-		
-		public bool UnloadedEntry {
-			get { return unloaded; }
-			set { unloaded = value; }
-		}
-		
-		public override FilePath FileName {
-			get {
-				return base.FileName;
-			}
-			set {
-				base.FileName = value;
-				if (!FileName.IsNullOrEmpty)
-					Name = FileName.FileNameWithoutExtension;
-			}
-		}
-	}
+    protected override void OnExtensionChainInitialized ()
+    {
+      base.OnExtensionChainInitialized ();
+      NeedsReload = false;
+    }
+    
+    public string LoadError {
+      get { return loadError; }
+      set { loadError = value; }
+    }
+    
+    public bool UnloadedEntry {
+      get { return unloaded; }
+      set { unloaded = value; }
+    }
+    
+    public override FilePath FileName {
+      get {
+        return base.FileName;
+      }
+      set {
+        base.FileName = value;
+        if (!FileName.IsNullOrEmpty)
+          Name = FileName.FileNameWithoutExtension;
+      }
+    }
+  }
 }

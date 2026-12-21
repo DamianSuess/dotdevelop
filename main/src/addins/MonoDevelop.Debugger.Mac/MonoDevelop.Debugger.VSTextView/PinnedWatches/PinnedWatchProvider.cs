@@ -32,23 +32,23 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.Debugger.VSTextView.PinnedWatches
 {
-	[Export (typeof (ICocoaTextViewCreationListener))]
-	[ContentType ("text")]
-	[TextViewRole (PredefinedTextViewRoles.Debuggable)]
-	sealed class PinnedWatchProvider : ICocoaTextViewCreationListener
-	{
-		[Import]
-		internal ICocoaViewFactory cocoaViewFactory;
+  [Export (typeof (ICocoaTextViewCreationListener))]
+  [ContentType ("text")]
+  [TextViewRole (PredefinedTextViewRoles.Debuggable)]
+  sealed class PinnedWatchProvider : ICocoaTextViewCreationListener
+  {
+    [Import]
+    internal ICocoaViewFactory cocoaViewFactory;
 
-		public void TextViewCreated (ICocoaTextView textView)
-		{
-			var manager = new PinnedWatchAdornmentManager (cocoaViewFactory, textView);
-			textView.Closed += (s, e) => manager.Dispose ();
-		}
+    public void TextViewCreated (ICocoaTextView textView)
+    {
+      var manager = new PinnedWatchAdornmentManager (cocoaViewFactory, textView);
+      textView.Closed += (s, e) => manager.Dispose ();
+    }
 
-		[Export]
-		[Name ("PinnedWatch")]
-		[Order (After = PredefinedAdornmentLayers.Caret)]
-		internal AdornmentLayerDefinition visibleWhitespaceLayer;
-	}
+    [Export]
+    [Name ("PinnedWatch")]
+    [Order (After = PredefinedAdornmentLayers.Caret)]
+    internal AdornmentLayerDefinition visibleWhitespaceLayer;
+  }
 }

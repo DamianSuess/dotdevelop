@@ -35,84 +35,84 @@ using MonoDevelop.AspNet.WebForms.Dom;
 using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.AspNet.WebForms.Parser
-{	
-	public class WebFormsDirectiveState : XmlParserState
-	{
-		readonly XmlAttributeState AttributeState;
-		readonly XmlNameState NameState;
-		
-		public WebFormsDirectiveState () : this (
-			new XmlNameState (),
-			new XmlAttributeState (new XmlNameState (), new WebFormsDirectiveAttributeState ())
-			)
-		{
-		}
-		
-		public WebFormsDirectiveState (XmlNameState nameState, XmlAttributeState attributeState)
-		{
-			this.AttributeState = attributeState;
-			this.NameState = nameState;
-			
-			Adopt (this.AttributeState);
-			Adopt (this.NameState);
+{  
+  public class WebFormsDirectiveState : XmlParserState
+  {
+    readonly XmlAttributeState AttributeState;
+    readonly XmlNameState NameState;
+    
+    public WebFormsDirectiveState () : this (
+      new XmlNameState (),
+      new XmlAttributeState (new XmlNameState (), new WebFormsDirectiveAttributeState ())
+      )
+    {
+    }
+    
+    public WebFormsDirectiveState (XmlNameState nameState, XmlAttributeState attributeState)
+    {
+      this.AttributeState = attributeState;
+      this.NameState = nameState;
+      
+      Adopt (this.AttributeState);
+      Adopt (this.NameState);
 
-		}
-		
-		const int ENDING = 1;
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			var directive = context.Nodes.Peek () as WebFormsDirective;
-			
-			if (directive == null || directive.IsComplete) {
-				directive = new WebFormsDirective (context.LocationMinus (4)); // 4 == <%@ + current char
-				context.Nodes.Push (directive);
-			}
-			
-			if (c == '<') {
-				context.LogError (GettextCatalog.GetString ("Unexpected '<' in directive."));
-				rollback = string.Empty;
-				return Parent;
-			}
-			
-			Debug.Assert (!directive.IsComplete);
-			
-			if (context.StateTag != ENDING && c == '%') {
-				context.StateTag = ENDING;
-				return null;
-			}
-			
-			
-			if (context.StateTag == ENDING) {
-				if (c == '>') {
-					//have already checked that directive is not null, i.e. top of stack is our directive
-					context.Nodes.Pop ();
-					
-					if (!directive.IsNamed) {
-						context.LogError (GettextCatalog.GetString ("Directive closed prematurely."));
-					} else {
-						directive.End (context.Location);
-						if (context.BuildTree) {
-							var container = (XContainer)context.Nodes.Peek ();
-							container.AddChildNode (directive);
-						}
-					}
-					return Parent;
-				}
-				//ending but not '>'? Error; go to end.
-			} else if (char.IsLetter (c)) {
-				rollback = string.Empty;
-				if (!directive.IsNamed) {
-					return NameState;
-				} else {
-					return AttributeState;
-				}
-			} else if (char.IsWhiteSpace (c))
-				return null;
-			
-			rollback = string.Empty;
-			context.LogError (GettextCatalog.GetString ("Unexpected character '{0}' in tag.", c));
-			return Parent;
-		}
-	}
+    }
+    
+    const int ENDING = 1;
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      var directive = context.Nodes.Peek () as WebFormsDirective;
+      
+      if (directive == null || directive.IsComplete) {
+        directive = new WebFormsDirective (context.LocationMinus (4)); // 4 == <%@ + current char
+        context.Nodes.Push (directive);
+      }
+      
+      if (c == '<') {
+        context.LogError (GettextCatalog.GetString ("Unexpected '<' in directive."));
+        rollback = string.Empty;
+        return Parent;
+      }
+      
+      Debug.Assert (!directive.IsComplete);
+      
+      if (context.StateTag != ENDING && c == '%') {
+        context.StateTag = ENDING;
+        return null;
+      }
+      
+      
+      if (context.StateTag == ENDING) {
+        if (c == '>') {
+          //have already checked that directive is not null, i.e. top of stack is our directive
+          context.Nodes.Pop ();
+          
+          if (!directive.IsNamed) {
+            context.LogError (GettextCatalog.GetString ("Directive closed prematurely."));
+          } else {
+            directive.End (context.Location);
+            if (context.BuildTree) {
+              var container = (XContainer)context.Nodes.Peek ();
+              container.AddChildNode (directive);
+            }
+          }
+          return Parent;
+        }
+        //ending but not '>'? Error; go to end.
+      } else if (char.IsLetter (c)) {
+        rollback = string.Empty;
+        if (!directive.IsNamed) {
+          return NameState;
+        } else {
+          return AttributeState;
+        }
+      } else if (char.IsWhiteSpace (c))
+        return null;
+      
+      rollback = string.Empty;
+      context.LogError (GettextCatalog.GetString ("Unexpected character '{0}' in tag.", c));
+      return Parent;
+    }
+  }
 }

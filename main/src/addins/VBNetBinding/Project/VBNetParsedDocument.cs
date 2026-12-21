@@ -39,60 +39,60 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.VBNetBinding
 {
-	class VBNetParsedDocument : ParsedDocument
-	{
-		static string[] tagComments;
+  class VBNetParsedDocument : ParsedDocument
+  {
+    static string[] tagComments;
 
-		internal DocumentId DocumentId {
-			get;
-			set;
-		}
+    internal DocumentId DocumentId {
+      get;
+      set;
+    }
 
-		static VBNetParsedDocument ()
-		{
-			UpdateTags ();
-			MonoDevelop.Ide.Tasks.CommentTag.SpecialCommentTagsChanged += delegate {
-				UpdateTags ();
-			};
-		}
+    static VBNetParsedDocument ()
+    {
+      UpdateTags ();
+      MonoDevelop.Ide.Tasks.CommentTag.SpecialCommentTagsChanged += delegate {
+        UpdateTags ();
+      };
+    }
 
-		static void UpdateTags ()
-		{
-			tagComments = MonoDevelop.Ide.Tasks.CommentTag.SpecialCommentTags.Select (t => t.Tag).ToArray ();
-		}
-		bool isAdHocProject;
+    static void UpdateTags ()
+    {
+      tagComments = MonoDevelop.Ide.Tasks.CommentTag.SpecialCommentTags.Select (t => t.Tag).ToArray ();
+    }
+    bool isAdHocProject;
 
-		public VBNetParsedDocument (Ide.TypeSystem.ParseOptions options,  string fileName) : base (fileName)
-		{
-			isAdHocProject = options.IsAdhocProject;
-			Flags |= ParsedDocumentFlags.SkipFoldings;
-		}
+    public VBNetParsedDocument (Ide.TypeSystem.ParseOptions options,  string fileName) : base (fileName)
+    {
+      isAdHocProject = options.IsAdhocProject;
+      Flags |= ParsedDocumentFlags.SkipFoldings;
+    }
 
-		#region implemented abstract members of ParsedDocument
+    #region implemented abstract members of ParsedDocument
 
-		IReadOnlyList<Comment> comments = new Comment[0];
+    IReadOnlyList<Comment> comments = new Comment[0];
 
-		public override Task<IReadOnlyList<Comment>> GetCommentsAsync (CancellationToken cancellationToken = default(CancellationToken))
-		{
-			return Task.FromResult (comments);
-		}
+    public override Task<IReadOnlyList<Comment>> GetCommentsAsync (CancellationToken cancellationToken = default(CancellationToken))
+    {
+      return Task.FromResult (comments);
+    }
 
-		// Tags are done via Ide.Tasks.CommentTasksProvider.
-		public override Task<IReadOnlyList<Tag>> GetTagCommentsAsync (CancellationToken cancellationToken = default(CancellationToken))
-		{
-			return Task.FromResult<IReadOnlyList<Tag>> (null);
-		}
+    // Tags are done via Ide.Tasks.CommentTasksProvider.
+    public override Task<IReadOnlyList<Tag>> GetTagCommentsAsync (CancellationToken cancellationToken = default(CancellationToken))
+    {
+      return Task.FromResult<IReadOnlyList<Tag>> (null);
+    }
 
-		static readonly Task<IReadOnlyList<FoldingRegion>> foldings  = Task.FromResult((IReadOnlyList<FoldingRegion>)new FoldingRegion[0]);
+    static readonly Task<IReadOnlyList<FoldingRegion>> foldings  = Task.FromResult((IReadOnlyList<FoldingRegion>)new FoldingRegion[0]);
 
-		public override Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (CancellationToken cancellationToken = default (CancellationToken)) => foldings;
+    public override Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (CancellationToken cancellationToken = default (CancellationToken)) => foldings;
 
-		static readonly IReadOnlyList<Error> emptyErrors = Array.Empty<Error> ();
+    static readonly IReadOnlyList<Error> emptyErrors = Array.Empty<Error> ();
 
-		public override async Task<IReadOnlyList<Error>> GetErrorsAsync (CancellationToken cancellationToken = default(CancellationToken))
-		{
-			return emptyErrors;
-		}
-		#endregion
-	}
+    public override async Task<IReadOnlyList<Error>> GetErrorsAsync (CancellationToken cancellationToken = default(CancellationToken))
+    {
+      return emptyErrors;
+    }
+    #endregion
+  }
 }

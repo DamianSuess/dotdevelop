@@ -35,32 +35,32 @@ using MonoDevelop.Core.AddIns;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	public class ItemOptionsDialog: OptionsDialog
-	{
-		public ItemOptionsDialog (): base ("/MonoDevelop/ProjectModel/Gui/ItemOptionPanels")
-		{
-		}
-		
-		public ItemOptionsDialog (Window parentWindow, object dataObject)
-			: base (parentWindow, dataObject, "/MonoDevelop/ProjectModel/Gui/ItemOptionPanels")
-		{
-		}
-		
-		protected override void InitializeContext (ExtensionContext extensionContext)
-		{
-			base.InitializeContext (extensionContext);
-			extensionContext.RegisterCondition ("ItemType", new ItemTypeCondition (DataObject.GetType ()));
-			extensionContext.RegisterCondition ("ActiveLanguage", new ProjectLanguageCondition (DataObject));
-			if (DataObject is Project) {
-				extensionContext.RegisterCondition ("AppliesTo", new AppliesToCondition ((Project)DataObject));
-				extensionContext.RegisterCondition ("FlavorType", new FlavorTypeCondition ((Project)DataObject));
-				extensionContext.RegisterCondition ("ProjectTypeId", new ProjectTypeIdCondition ((Project)DataObject));
-				extensionContext.RegisterCondition ("SupportsTarget", new SupportsTargetCondition ((Project)DataObject));
-			} else {
-				extensionContext.RegisterCondition ("AppliesTo", FalseCondition.Instance);
-				extensionContext.RegisterCondition ("FlavorType", FalseCondition.Instance);
-				extensionContext.RegisterCondition ("ProjectTypeId", FalseCondition.Instance);
-			}
-		}
-	}
+  public class ItemOptionsDialog: OptionsDialog
+  {
+    public ItemOptionsDialog (): base ("/MonoDevelop/ProjectModel/Gui/ItemOptionPanels")
+    {
+    }
+    
+    public ItemOptionsDialog (Window parentWindow, object dataObject)
+      : base (parentWindow, dataObject, "/MonoDevelop/ProjectModel/Gui/ItemOptionPanels")
+    {
+    }
+    
+    protected override void InitializeContext (ExtensionContext extensionContext)
+    {
+      base.InitializeContext (extensionContext);
+      extensionContext.RegisterCondition ("ItemType", new ItemTypeCondition (DataObject.GetType ()));
+      extensionContext.RegisterCondition ("ActiveLanguage", new ProjectLanguageCondition (DataObject));
+      if (DataObject is Project) {
+        extensionContext.RegisterCondition ("AppliesTo", new AppliesToCondition ((Project)DataObject));
+        extensionContext.RegisterCondition ("FlavorType", new FlavorTypeCondition ((Project)DataObject));
+        extensionContext.RegisterCondition ("ProjectTypeId", new ProjectTypeIdCondition ((Project)DataObject));
+        extensionContext.RegisterCondition ("SupportsTarget", new SupportsTargetCondition ((Project)DataObject));
+      } else {
+        extensionContext.RegisterCondition ("AppliesTo", FalseCondition.Instance);
+        extensionContext.RegisterCondition ("FlavorType", FalseCondition.Instance);
+        extensionContext.RegisterCondition ("ProjectTypeId", FalseCondition.Instance);
+      }
+    }
+  }
 }

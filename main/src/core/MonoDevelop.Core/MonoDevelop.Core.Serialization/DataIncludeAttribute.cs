@@ -32,18 +32,18 @@ using System.Collections;
 
 namespace MonoDevelop.Core.Serialization
 {
-	[AttributeUsage (AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Field, AllowMultiple=true)]
-	public class DataIncludeAttribute: Attribute
-	{
-		Type type;
-		
-		public DataIncludeAttribute (Type type)
-		{
-			this.type = type;
-		}
-		
-		public Type Type {
-			get { return type; }
-		}
-	}
+  [AttributeUsage (AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Field, AllowMultiple=true)]
+  public class DataIncludeAttribute: Attribute
+  {
+    Type type;
+    
+    public DataIncludeAttribute (Type type)
+    {
+      this.type = type;
+    }
+    
+    public Type Type {
+      get { return type; }
+    }
+  }
 }

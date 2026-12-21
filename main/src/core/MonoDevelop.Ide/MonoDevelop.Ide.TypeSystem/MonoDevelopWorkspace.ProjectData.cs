@@ -32,76 +32,76 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	public partial class MonoDevelopWorkspace
-	{
-		internal class ProjectData
-		{
-			readonly WeakReference<MonoDevelopWorkspace> workspaceRef;
-			readonly ProjectId projectId;
-			readonly List<MonoDevelopMetadataReference> metadataReferences;
-			internal DocumentMap DocumentData { get; }
+  public partial class MonoDevelopWorkspace
+  {
+    internal class ProjectData
+    {
+      readonly WeakReference<MonoDevelopWorkspace> workspaceRef;
+      readonly ProjectId projectId;
+      readonly List<MonoDevelopMetadataReference> metadataReferences;
+      internal DocumentMap DocumentData { get; }
 
-			public ProjectData (ProjectId projectId, ImmutableArray<MonoDevelopMetadataReference> metadataReferences, MonoDevelopWorkspace ws)
-			{
-				this.projectId = projectId;
-				workspaceRef = new WeakReference<MonoDevelopWorkspace> (ws);
-				DocumentData = new DocumentMap (projectId);
-				this.metadataReferences = new List<MonoDevelopMetadataReference> (metadataReferences);
-			}
+      public ProjectData (ProjectId projectId, ImmutableArray<MonoDevelopMetadataReference> metadataReferences, MonoDevelopWorkspace ws)
+      {
+        this.projectId = projectId;
+        workspaceRef = new WeakReference<MonoDevelopWorkspace> (ws);
+        DocumentData = new DocumentMap (projectId);
+        this.metadataReferences = new List<MonoDevelopMetadataReference> (metadataReferences);
+      }
 
-			internal void Connect ()
-			{
-				if (!workspaceRef.TryGetTarget (out var ws))
-					return;
+      internal void Connect ()
+      {
+        if (!workspaceRef.TryGetTarget (out var ws))
+          return;
 
-				lock (metadataReferences) {
-					foreach (var metadataReference in metadataReferences) {
-						metadataReference.SnapshotUpdated += OnMetadataReferenceUpdated;
-					}
-				}
-			}
+        lock (metadataReferences) {
+          foreach (var metadataReference in metadataReferences) {
+            metadataReference.SnapshotUpdated += OnMetadataReferenceUpdated;
+          }
+        }
+      }
 
-			void OnMetadataReferenceUpdated (object sender, MetadataReferenceUpdatedEventArgs args)
-			{
-				var reference = (MonoDevelopMetadataReference)sender;
-				// If we didn't contain the reference, bail
-				if (!workspaceRef.TryGetTarget (out var workspace))
-					return;
+      void OnMetadataReferenceUpdated (object sender, MetadataReferenceUpdatedEventArgs args)
+      {
+        var reference = (MonoDevelopMetadataReference)sender;
+        // If we didn't contain the reference, bail
+        if (!workspaceRef.TryGetTarget (out var workspace))
+          return;
 
-				lock (metadataReferences) {
-					if (!RemoveMetadataReference_NoLock (reference))
-						return;
-					workspace.OnMetadataReferenceRemoved (projectId, args.OldSnapshot);
+        lock (metadataReferences) {
+          if (!RemoveMetadataReference_NoLock (reference))
+            return;
+          workspace.OnMetadataReferenceRemoved (projectId, args.OldSnapshot);
 
-					AddMetadataReference_NoLock (reference);
-					workspace.OnMetadataReferenceAdded (projectId, args.NewSnapshot.Value);
-				}
-			}
+          AddMetadataReference_NoLock (reference);
+          workspace.OnMetadataReferenceAdded (projectId, args.NewSnapshot.Value);
+        }
+      }
 
-			void AddMetadataReference_NoLock (MonoDevelopMetadataReference metadataReference)
-			{
-				System.Diagnostics.Debug.Assert (Monitor.IsEntered (metadataReferences));
+      void AddMetadataReference_NoLock (MonoDevelopMetadataReference metadataReference)
+      {
+        System.Diagnostics.Debug.Assert (Monitor.IsEntered (metadataReferences));
 
-				metadataReferences.Add (metadataReference);
-				metadataReference.SnapshotUpdated += OnMetadataReferenceUpdated;
-			}
+        metadataReferences.Add (metadataReference);
+        metadataReference.SnapshotUpdated += OnMetadataReferenceUpdated;
+      }
 
-			bool RemoveMetadataReference_NoLock (MonoDevelopMetadataReference metadataReference)
-			{
-				System.Diagnostics.Debug.Assert (Monitor.IsEntered (metadataReferences));
+      bool RemoveMetadataReference_NoLock (MonoDevelopMetadataReference metadataReference)
+      {
+        System.Diagnostics.Debug.Assert (Monitor.IsEntered (metadataReferences));
 
-				metadataReference.SnapshotUpdated -= OnMetadataReferenceUpdated;
-				return metadataReferences.Remove (metadataReference);
-			}
+        metadataReference.SnapshotUpdated -= OnMetadataReferenceUpdated;
+        return metadataReferences.Remove (metadataReference);
+      }
 
-			public void Disconnect ()
-			{
-				lock (metadataReferences) {
-					foreach (var reference in metadataReferences)
-						reference.SnapshotUpdated -= OnMetadataReferenceUpdated;
-					metadataReferences.Clear ();
-				}
-			}
-		}
-	}
+      public void Disconnect ()
+      {
+        lock (metadataReferences) {
+          foreach (var reference in metadataReferences)
+            reference.SnapshotUpdated -= OnMetadataReferenceUpdated;
+          metadataReferences.Clear ();
+        }
+      }
+    }
+  }
 }

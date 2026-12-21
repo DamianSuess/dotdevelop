@@ -28,29 +28,29 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Core.Execution
 {
-	/// <summary>
-	/// Set of parameters to be used to execute a file or project
-	/// </summary>
-	/// <remarks>
-	/// This is the base class for types of commands that can be used
-	/// to run a project or file. This class only contains the data
-	/// required to run the project, but not the actual execution logic.
-	/// The execution logic is provided by classes that implement
-	/// IExecutionHandler. A project generates an ExecutionCommand
-	/// instance, and a user can select a IExecutionHandler to
-	/// run it.
-	/// </remarks>
-	public abstract class ExecutionCommand
-	{
-		/// <summary>
-		/// Execution target. For example, a specific device.
-		/// </summary>
-		public ExecutionTarget Target { get; set; }
+  /// <summary>
+  /// Set of parameters to be used to execute a file or project
+  /// </summary>
+  /// <remarks>
+  /// This is the base class for types of commands that can be used
+  /// to run a project or file. This class only contains the data
+  /// required to run the project, but not the actual execution logic.
+  /// The execution logic is provided by classes that implement
+  /// IExecutionHandler. A project generates an ExecutionCommand
+  /// instance, and a user can select a IExecutionHandler to
+  /// run it.
+  /// </remarks>
+  public abstract class ExecutionCommand
+  {
+    /// <summary>
+    /// Execution target. For example, a specific device.
+    /// </summary>
+    public ExecutionTarget Target { get; set; }
 
-		/// <summary>
-		/// IRunTarget item associated with this execution command. This allows the DebuggerSession to be
-		/// associated with an IRunTarget (typically a Project).
-		/// </summary>
-		public IRunTarget RunTarget { get; set; }
-	}
+    /// <summary>
+    /// IRunTarget item associated with this execution command. This allows the DebuggerSession to be
+    /// associated with an IRunTarget (typically a Project).
+    /// </summary>
+    public IRunTarget RunTarget { get; set; }
+  }
 }

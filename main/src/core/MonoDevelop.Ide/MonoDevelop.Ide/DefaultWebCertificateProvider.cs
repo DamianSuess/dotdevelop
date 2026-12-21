@@ -31,35 +31,35 @@ using System.Net;
 
 namespace MonoDevelop.Ide
 {
-	public class DefaultWebCertificateProvider : IWebCertificateProvider
-	{
-		Dictionary<string, bool> TrustedCertificates;
-		
-		public DefaultWebCertificateProvider ()
-		{
-			TrustedCertificates = new Dictionary<string, bool> ();
-		}
-		
-		public bool GetIsCertificateTrusted (string uri, string certificateFingerprint)
-		{
-			bool value;
-			
-			if (!TrustedCertificates.TryGetValue (certificateFingerprint, out value)) {
-				using (var handle = new System.Threading.ManualResetEvent (false)) {
-					Gtk.Application.Invoke ((o, args) => {
-						value = MessageService.AskQuestion (
-							GettextCatalog.GetString ("Untrusted HTTP certificate detected"),
-							GettextCatalog.GetString ("Do you want to temporarily trust this certificate in order to connect to the server at {0}?", uri),
-							AlertButton.Yes, AlertButton.No) == AlertButton.Yes;
-						TrustedCertificates [certificateFingerprint] = value;
-						handle.Set ();
-					});
-					handle.WaitOne ();
-				}
-			}
+  public class DefaultWebCertificateProvider : IWebCertificateProvider
+  {
+    Dictionary<string, bool> TrustedCertificates;
+    
+    public DefaultWebCertificateProvider ()
+    {
+      TrustedCertificates = new Dictionary<string, bool> ();
+    }
+    
+    public bool GetIsCertificateTrusted (string uri, string certificateFingerprint)
+    {
+      bool value;
+      
+      if (!TrustedCertificates.TryGetValue (certificateFingerprint, out value)) {
+        using (var handle = new System.Threading.ManualResetEvent (false)) {
+          Gtk.Application.Invoke ((o, args) => {
+            value = MessageService.AskQuestion (
+              GettextCatalog.GetString ("Untrusted HTTP certificate detected"),
+              GettextCatalog.GetString ("Do you want to temporarily trust this certificate in order to connect to the server at {0}?", uri),
+              AlertButton.Yes, AlertButton.No) == AlertButton.Yes;
+            TrustedCertificates [certificateFingerprint] = value;
+            handle.Set ();
+          });
+          handle.WaitOne ();
+        }
+      }
 
-			return value;
-		}
-	}
+      return value;
+    }
+  }
 }
 

@@ -29,22 +29,22 @@ using Mono.MHex.Data;
 
 namespace Mono.MHex
 {
-	static class MiscActions
-	{
-		public static void SwitchCaretMode (HexEditorData data)
-		{
-			data.Caret.IsInsertMode = !data.Caret.IsInsertMode;
-			data.UpdateLine (data.Caret.Line);
-		}
-		
-		public static void Undo (HexEditorData data)
-		{
-			data.ByteBuffer.Undo ();
-		}
-		
-		public static void Redo (HexEditorData data)
-		{
-			data.ByteBuffer.Redo ();
-		}
-	}
+  static class MiscActions
+  {
+    public static void SwitchCaretMode (HexEditorData data)
+    {
+      data.Caret.IsInsertMode = !data.Caret.IsInsertMode;
+      data.UpdateLine (data.Caret.Line);
+    }
+    
+    public static void Undo (HexEditorData data)
+    {
+      data.ByteBuffer.Undo ();
+    }
+    
+    public static void Redo (HexEditorData data)
+    {
+      data.ByteBuffer.Redo ();
+    }
+  }
 }

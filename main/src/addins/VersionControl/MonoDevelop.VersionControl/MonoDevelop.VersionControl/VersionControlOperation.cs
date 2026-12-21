@@ -27,19 +27,19 @@ using System;
 
 namespace MonoDevelop.VersionControl
 {
-	[Flags]
-	public enum VersionControlOperation
-	{
-		None = 0x0,
-		Add = 0x1,
-		Remove = 0x2,
-		Commit = 0x4,
-		Revert = 0x8,
-		Update = 0x10,
-		Lock = 0x20,
-		Unlock = 0x40,
-		Annotate = 0x80,
-		Log = 0x100
-	}
+  [Flags]
+  public enum VersionControlOperation
+  {
+    None = 0x0,
+    Add = 0x1,
+    Remove = 0x2,
+    Commit = 0x4,
+    Revert = 0x8,
+    Update = 0x10,
+    Lock = 0x20,
+    Unlock = 0x40,
+    Annotate = 0x80,
+    Log = 0x100
+  }
 }
 

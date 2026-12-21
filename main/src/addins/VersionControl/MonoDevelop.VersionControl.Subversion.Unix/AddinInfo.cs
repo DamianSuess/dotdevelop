@@ -4,9 +4,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("VersionControl.Subversion.Unix", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Version Control")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Version Control")]
 
 [assembly:AddinName ("Subversion support")]
 [assembly:AddinDescription ("Subversion support for Linux and MacOSX")]

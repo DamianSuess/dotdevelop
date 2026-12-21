@@ -29,12 +29,12 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CompareOfFloatsByEqualityOperatorIssueTests : InspectionActionTestBase
-	{
-		static void Test (string inputOp, string outputOp)
-		{
-			var input = @"
+  [TestFixture]
+  public class CompareOfFloatsByEqualityOperatorIssueTests : InspectionActionTestBase
+  {
+    static void Test (string inputOp, string outputOp)
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -44,7 +44,7 @@ class TestClass
 		bool test2 = x " + inputOp + @" 1ul;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -54,25 +54,25 @@ class TestClass
 		bool test2 = System.Math.Abs (x - 1ul) " + outputOp + @" EPSILON;
 	}
 }";
-			Test<CompareOfFloatsByEqualityOperatorIssue> (input, 2, output);
-		}
+      Test<CompareOfFloatsByEqualityOperatorIssue> (input, 2, output);
+    }
 
-		[Test]
-		public void TestEquality ()
-		{
-			Test ("==", "<");
-		}
+    [Test]
+    public void TestEquality ()
+    {
+      Test ("==", "<");
+    }
 
-		[Test]
-		public void TestInequality ()
-		{
-			Test ("!=", ">");
-		}
+    [Test]
+    public void TestInequality ()
+    {
+      Test ("!=", ">");
+    }
 
-		[Test]
-		public void TestZero ()
-		{
-			Test<CompareOfFloatsByEqualityOperatorIssue> (@"
+    [Test]
+    public void TestZero ()
+    {
+      Test<CompareOfFloatsByEqualityOperatorIssue> (@"
 class TestClass
 {
 	void TestMethod (double x, float y)
@@ -93,12 +93,12 @@ class TestClass
 		bool test4 = System.Math.Abs (y) > EPSILON;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNaN ()
-		{
-			Test<CompareOfFloatsByEqualityOperatorIssue> (@"
+    [Test]
+    public void TestNaN ()
+    {
+      Test<CompareOfFloatsByEqualityOperatorIssue> (@"
 class TestClass
 {
 	void TestMethod (double x, float y)
@@ -119,14 +119,14 @@ class TestClass
 		bool test4 = !double.IsNaN (x);
 	}
 }");
-		}
-		
-		
-		[Test]
-		public void TestPositiveInfinity ()
-		{
+    }
+    
+    
+    [Test]
+    public void TestPositiveInfinity ()
+    {
 
-			Test<CompareOfFloatsByEqualityOperatorIssue> (@"
+      Test<CompareOfFloatsByEqualityOperatorIssue> (@"
 class TestClass
 {
 	void TestMethod (double x, float y)
@@ -147,12 +147,12 @@ class TestClass
 		bool test4 = !double.IsPositiveInfinity (x);
 	}
 }");
-		}
-		
-		[Test]
-		public void TestNegativeInfinity ()
-		{
-			Test<CompareOfFloatsByEqualityOperatorIssue> (@"
+    }
+    
+    [Test]
+    public void TestNegativeInfinity ()
+    {
+      Test<CompareOfFloatsByEqualityOperatorIssue> (@"
 class TestClass
 {
 	void TestMethod (double x, float y)
@@ -173,12 +173,12 @@ class TestClass
 		bool test4 = !double.IsNegativeInfinity (x);
 	}
 }");
-		}
-	
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<CompareOfFloatsByEqualityOperatorIssue> (@"
+    }
+  
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<CompareOfFloatsByEqualityOperatorIssue> (@"
 class TestClass
 {
 	void TestMethod (double x, float y)
@@ -189,6 +189,6 @@ class TestClass
 	}
 }");
 
-		}
-	}
+    }
+  }
 }

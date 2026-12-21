@@ -37,88 +37,88 @@ namespace ICSharpCode.NRefactory.CSharp.Refactoring
     [IssueDescription("Replace with single call to Any(...)",
                       Description = "Replace with single call to Any(...)",
                       Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
+                    Severity = Severity.Suggestion,
                       AnalysisDisableKeyword = "ReplaceWithSingleCallToAny")]
     public class ReplaceWithSingleCallToAnyIssue : GatherVisitorCodeIssueProvider
-	{
-		static readonly AstNode pattern =
-			new InvocationExpression (
-				new MemberReferenceExpression (
-					new NamedNode ("whereInvoke",
-					               new InvocationExpression (
-					               	new MemberReferenceExpression (new AnyNode ("target"), "Where"),
-					               	new AnyNode ())),
-					Pattern.AnyString));
-		
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor<ReplaceWithSingleCallToAnyIssue>(context, "Any");
-		}
-		
-		internal class GatherVisitor<T> : GatherVisitorBase<T> where T : GatherVisitorCodeIssueProvider
-		{
-			readonly string member;
+  {
+    static readonly AstNode pattern =
+      new InvocationExpression (
+        new MemberReferenceExpression (
+          new NamedNode ("whereInvoke",
+                         new InvocationExpression (
+                           new MemberReferenceExpression (new AnyNode ("target"), "Where"),
+                           new AnyNode ())),
+          Pattern.AnyString));
+    
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor<ReplaceWithSingleCallToAnyIssue>(context, "Any");
+    }
+    
+    internal class GatherVisitor<T> : GatherVisitorBase<T> where T : GatherVisitorCodeIssueProvider
+    {
+      readonly string member;
 
-			public GatherVisitor (BaseRefactoringContext ctx, string member) : base (ctx)
-			{
-				this.member = member;
-			}
+      public GatherVisitor (BaseRefactoringContext ctx, string member) : base (ctx)
+      {
+        this.member = member;
+      }
 
-			public override void VisitInvocationExpression (InvocationExpression anyInvoke)
-			{
-				base.VisitInvocationExpression (anyInvoke);
-				
-				var match = pattern.Match (anyInvoke);
-				if (!match.Success)
-					return;
-				
-				var anyResolve = ctx.Resolve (anyInvoke) as InvocationResolveResult;
-				if (anyResolve == null || !HasPredicateVersion(anyResolve.Member))
-					return;
-				var whereInvoke = match.Get<InvocationExpression> ("whereInvoke").Single ();
-				var whereResolve = ctx.Resolve (whereInvoke) as InvocationResolveResult;
-				if (whereResolve == null || whereResolve.Member.Name != "Where" || !IsQueryExtensionClass(whereResolve.Member.DeclaringTypeDefinition))
-					return;
-				if (whereResolve.Member.Parameters.Count != 2)
-					return;
-				var predResolve = whereResolve.Member.Parameters [1];
-				if (predResolve.Type.TypeParameterCount != 2)
-					return;
-				
-				AddIssue(new CodeIssue(
-					anyInvoke, string.Format(ctx.TranslateString("Redundant Where() call with predicate followed by {0}()"), anyResolve.Member.Name),
-					new CodeAction (
-						string.Format(ctx.TranslateString("Replace with single call to '{0}'"), anyResolve.Member.Name),
-						script => {
-							var arg = whereInvoke.Arguments.Single ().Clone ();
-							var target = match.Get<Expression> ("target").Single ().Clone ();
-							script.Replace (anyInvoke, new InvocationExpression (new MemberReferenceExpression (target, anyResolve.Member.Name), arg));
-						},
-						anyInvoke
-					)
-				));
-			}
-			
-			bool IsQueryExtensionClass(ITypeDefinition typeDef)
-			{
-				if (typeDef == null || typeDef.Namespace != "System.Linq")
-					return false;
-				switch (typeDef.Name) {
-					case "Enumerable":
-					case "ParallelEnumerable":
-					case "Queryable":
-						return true;
-					default:
-						return false;
-				}
-			}
-			
-			bool HasPredicateVersion(IParameterizedMember member)
-			{
-				if (!IsQueryExtensionClass(member.DeclaringTypeDefinition))
-					return false;
-			    return member.Name == this.member;
-			}
-		}
-	}
+      public override void VisitInvocationExpression (InvocationExpression anyInvoke)
+      {
+        base.VisitInvocationExpression (anyInvoke);
+        
+        var match = pattern.Match (anyInvoke);
+        if (!match.Success)
+          return;
+        
+        var anyResolve = ctx.Resolve (anyInvoke) as InvocationResolveResult;
+        if (anyResolve == null || !HasPredicateVersion(anyResolve.Member))
+          return;
+        var whereInvoke = match.Get<InvocationExpression> ("whereInvoke").Single ();
+        var whereResolve = ctx.Resolve (whereInvoke) as InvocationResolveResult;
+        if (whereResolve == null || whereResolve.Member.Name != "Where" || !IsQueryExtensionClass(whereResolve.Member.DeclaringTypeDefinition))
+          return;
+        if (whereResolve.Member.Parameters.Count != 2)
+          return;
+        var predResolve = whereResolve.Member.Parameters [1];
+        if (predResolve.Type.TypeParameterCount != 2)
+          return;
+        
+        AddIssue(new CodeIssue(
+          anyInvoke, string.Format(ctx.TranslateString("Redundant Where() call with predicate followed by {0}()"), anyResolve.Member.Name),
+          new CodeAction (
+            string.Format(ctx.TranslateString("Replace with single call to '{0}'"), anyResolve.Member.Name),
+            script => {
+              var arg = whereInvoke.Arguments.Single ().Clone ();
+              var target = match.Get<Expression> ("target").Single ().Clone ();
+              script.Replace (anyInvoke, new InvocationExpression (new MemberReferenceExpression (target, anyResolve.Member.Name), arg));
+            },
+            anyInvoke
+          )
+        ));
+      }
+      
+      bool IsQueryExtensionClass(ITypeDefinition typeDef)
+      {
+        if (typeDef == null || typeDef.Namespace != "System.Linq")
+          return false;
+        switch (typeDef.Name) {
+          case "Enumerable":
+          case "ParallelEnumerable":
+          case "Queryable":
+            return true;
+          default:
+            return false;
+        }
+      }
+      
+      bool HasPredicateVersion(IParameterizedMember member)
+      {
+        if (!IsQueryExtensionClass(member.DeclaringTypeDefinition))
+          return false;
+          return member.Name == this.member;
+      }
+    }
+  }
 }

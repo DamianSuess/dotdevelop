@@ -30,19 +30,19 @@ using System;
 
 namespace MonoDevelop.Core.Instrumentation
 {
-	public class MemoryProbe
-	{
-		readonly Counter c;
-		
-		public MemoryProbe (Counter c)
-		{
-			this.c = c;
-			c.Inc ();
-		}
-		
-		~MemoryProbe ()
-		{
-			c.Dec ();
-		}
-	}
+  public class MemoryProbe
+  {
+    readonly Counter c;
+    
+    public MemoryProbe (Counter c)
+    {
+      this.c = c;
+      c.Inc ();
+    }
+    
+    ~MemoryProbe ()
+    {
+      c.Dec ();
+    }
+  }
 }

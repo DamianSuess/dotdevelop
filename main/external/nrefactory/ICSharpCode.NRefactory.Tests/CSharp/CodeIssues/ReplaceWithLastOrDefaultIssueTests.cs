@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReplaceWithLastOrDefaultIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			Test<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
+  [TestFixture]
+  public class ReplaceWithLastOrDefaultIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      Test<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
 class Bar
 {
 	public void FooBar(string[] args)
@@ -51,12 +51,12 @@ class Bar
 		var first = args.LastOrDefault ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBasicCaseWithExpression ()
-		{
-			Test<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
+    [Test]
+    public void TestBasicCaseWithExpression ()
+    {
+      Test<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
 class Bar
 {
 	public void FooBar(string[] args)
@@ -71,12 +71,12 @@ class Bar
 		args.LastOrDefault (a => a != null);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBasicCaseWithDefault ()
-		{
-			Test<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
+    [Test]
+    public void TestBasicCaseWithDefault ()
+    {
+      Test<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
 class Bar
 {
 	public void FooBar<T>(T[] args)
@@ -91,12 +91,12 @@ class Bar
 		var first = args.LastOrDefault ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ReplaceWithLastOrDefaultIssue>(@"using System.Linq;
 class Bar
 {
 	public void FooBar(string[] args)
@@ -105,7 +105,7 @@ class Bar
 		var first = args.Any () ? args.Last () : null;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

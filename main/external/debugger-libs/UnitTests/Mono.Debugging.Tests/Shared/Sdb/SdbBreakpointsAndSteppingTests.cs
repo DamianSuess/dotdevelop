@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests.Soft
 {
-	[TestFixture]
-	public class SdbBreakpointsAndSteppingTests: BreakpointsAndSteppingTests
-	{
-		public SdbBreakpointsAndSteppingTests () : base ("Mono.Debugger.Soft")
-		{
-		}
-	}
+  [TestFixture]
+  public class SdbBreakpointsAndSteppingTests: BreakpointsAndSteppingTests
+  {
+    public SdbBreakpointsAndSteppingTests () : base ("Mono.Debugger.Soft")
+    {
+    }
+  }
 }
 

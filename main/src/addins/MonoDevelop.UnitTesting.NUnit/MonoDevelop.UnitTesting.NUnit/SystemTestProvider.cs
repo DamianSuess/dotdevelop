@@ -32,41 +32,41 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.UnitTesting.NUnit
 {
-	public class SystemTestProvider: ITestProvider
-	{
-		public SystemTestProvider ()
-		{
-			IdeApp.Workspace.ReferenceAddedToProject += OnReferenceChanged;
-			IdeApp.Workspace.ReferenceRemovedFromProject += OnReferenceChanged;
-		}
+  public class SystemTestProvider: ITestProvider
+  {
+    public SystemTestProvider ()
+    {
+      IdeApp.Workspace.ReferenceAddedToProject += OnReferenceChanged;
+      IdeApp.Workspace.ReferenceRemovedFromProject += OnReferenceChanged;
+    }
 
-		public UnitTest CreateUnitTest (WorkspaceObject entry)
-		{
-			UnitTest test = null;
-			
-			if (entry is DotNetProject)
-				test = NUnitProjectTestSuite.CreateTest ((DotNetProject)entry);
-			
-			UnitTestGroup grp = test as UnitTestGroup;
-			if (grp != null && !grp.HasTests) {
-				test.Dispose ();
-				return null;
-			}
-			
-			return test;
-		}
+    public UnitTest CreateUnitTest (WorkspaceObject entry)
+    {
+      UnitTest test = null;
+      
+      if (entry is DotNetProject)
+        test = NUnitProjectTestSuite.CreateTest ((DotNetProject)entry);
+      
+      UnitTestGroup grp = test as UnitTestGroup;
+      if (grp != null && !grp.HasTests) {
+        test.Dispose ();
+        return null;
+      }
+      
+      return test;
+    }
 
-		void OnReferenceChanged (object s, ProjectReferenceEventArgs args)
-		{
-			if (NUnitProjectTestSuite.IsNUnitReference (args.ProjectReference))
-				UnitTestService.ReloadTests ();
-		}
+    void OnReferenceChanged (object s, ProjectReferenceEventArgs args)
+    {
+      if (NUnitProjectTestSuite.IsNUnitReference (args.ProjectReference))
+        UnitTestService.ReloadTests ();
+    }
 
-		public void Dispose ()
-		{
-			IdeApp.Workspace.ReferenceAddedToProject -= OnReferenceChanged;
-			IdeApp.Workspace.ReferenceRemovedFromProject -= OnReferenceChanged;
-		}
-	}
+    public void Dispose ()
+    {
+      IdeApp.Workspace.ReferenceAddedToProject -= OnReferenceChanged;
+      IdeApp.Workspace.ReferenceRemovedFromProject -= OnReferenceChanged;
+    }
+  }
 }
 

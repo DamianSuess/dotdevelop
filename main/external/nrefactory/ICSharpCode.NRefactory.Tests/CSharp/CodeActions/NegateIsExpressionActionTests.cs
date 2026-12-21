@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class NegateIsExpressionActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			Test<NegateIsExpressionAction> (@"
+  [TestFixture]
+  public class NegateIsExpressionActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      Test<NegateIsExpressionAction> (@"
 class TestClass
 {
 	void Test (object x)
@@ -49,12 +49,12 @@ class TestClass
 		var b = !(x is TestClass);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestReverse ()
-		{
-			Test<NegateIsExpressionAction> (@"
+    [Test]
+    public void TestReverse ()
+    {
+      Test<NegateIsExpressionAction> (@"
 class TestClass
 {
 	void Test (object x)
@@ -69,8 +69,8 @@ class TestClass
 		var b = x is TestClass;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

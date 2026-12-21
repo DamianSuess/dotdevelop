@@ -30,13 +30,13 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class DotNetCoreProjectNodeCommandHandler : NodeCommandHandler
-	{
-		public override void RefreshItem ()
-		{
-			var project = (DotNetProject)CurrentNode.DataItem;
-			if (project.HasFlavor<DotNetCoreProjectExtension> ())
-				project.ReevaluateProject (new ProgressMonitor ());
-		}
-	}
+  class DotNetCoreProjectNodeCommandHandler : NodeCommandHandler
+  {
+    public override void RefreshItem ()
+    {
+      var project = (DotNetProject)CurrentNode.DataItem;
+      if (project.HasFlavor<DotNetCoreProjectExtension> ())
+        project.ReevaluateProject (new ProgressMonitor ());
+    }
+  }
 }

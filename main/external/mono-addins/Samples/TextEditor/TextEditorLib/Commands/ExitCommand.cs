@@ -3,11 +3,11 @@ using System;
 
 namespace TextEditor
 {
-	public class ExitCommand: ICommand
-	{
-		public void Run ()
-		{
-			Gtk.Application.Quit ();
-		}
-	}
+  public class ExitCommand: ICommand
+  {
+    public void Run ()
+    {
+      Gtk.Application.Quit ();
+    }
+  }
 }

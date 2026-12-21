@@ -44,83 +44,83 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.WebForms
 {
-	//purpose is to find all named tags for code completion and compilation of base class
-	class WebFormsMemberListBuilder
-	{
-		readonly WebFormsTypeContext docRefMan;
-		XDocument xDocument;
-		
-		public IDictionary<string,CodeBehindMember> Members { get; private set; }
-		public IList<Error> Errors { get; private set; }
-		
-		public WebFormsMemberListBuilder (WebFormsTypeContext refMan, XDocument xDoc)
-		{
-			docRefMan = refMan;
-			xDocument = xDoc;
-			
-			Errors = new List<Error> ();
-			Members = new Dictionary<string,CodeBehindMember> ();
-		}
-		
-		public void Build ()
-		{
-			try {
-				foreach (XElement el in xDocument.Nodes.OfType<XElement> ())
-					AddMember (el);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Unknown parser error: {0}", ex);
-				Errors.Add (new Error (ErrorType.Error, GettextCatalog.GetString ("Unknown parser error: {0}", ex.Message)));
-			}
-		}
-		
-		void AddMember (XElement element)
-		{
-			string id;
-			if (element.IsRunatServer () && !string.IsNullOrEmpty (id = element.GetId ())) {
-				
-				if (Members.ContainsKey (id)) {
-					Errors.Add (new Error (
-						ErrorType.Error,
-						GettextCatalog.GetString ("Tag ID must be unique within the document: '{0}'.", id),
-						element.Region
-					)
-					);
-				} else {
-					string controlType = element.Attributes.GetValue (new XName ("type"), true);
-					var type = docRefMan.GetType (element.Name.Prefix, element.Name.Name, controlType);
-	
-					if (type == null) {
-						Errors.Add (
-							new Error (
-								ErrorType.Error,
-								GettextCatalog.GetString ("The tag type '{0}{1}{2}' has not been registered.", 
-						                          element.Name.Prefix, 
-						                          element.Name.HasPrefix ? string.Empty : ":", 
-						                          element.Name.Name),
-								element.Region
-							)
-						);
-					} else
-						Members [id] = new CodeBehindMember (id, type, element.Region.Begin);
-				}
+  //purpose is to find all named tags for code completion and compilation of base class
+  class WebFormsMemberListBuilder
+  {
+    readonly WebFormsTypeContext docRefMan;
+    XDocument xDocument;
+    
+    public IDictionary<string,CodeBehindMember> Members { get; private set; }
+    public IList<Error> Errors { get; private set; }
+    
+    public WebFormsMemberListBuilder (WebFormsTypeContext refMan, XDocument xDoc)
+    {
+      docRefMan = refMan;
+      xDocument = xDoc;
+      
+      Errors = new List<Error> ();
+      Members = new Dictionary<string,CodeBehindMember> ();
+    }
+    
+    public void Build ()
+    {
+      try {
+        foreach (XElement el in xDocument.Nodes.OfType<XElement> ())
+          AddMember (el);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Unknown parser error: {0}", ex);
+        Errors.Add (new Error (ErrorType.Error, GettextCatalog.GetString ("Unknown parser error: {0}", ex.Message)));
+      }
+    }
+    
+    void AddMember (XElement element)
+    {
+      string id;
+      if (element.IsRunatServer () && !string.IsNullOrEmpty (id = element.GetId ())) {
+        
+        if (Members.ContainsKey (id)) {
+          Errors.Add (new Error (
+            ErrorType.Error,
+            GettextCatalog.GetString ("Tag ID must be unique within the document: '{0}'.", id),
+            element.Region
+          )
+          );
+        } else {
+          string controlType = element.Attributes.GetValue (new XName ("type"), true);
+          var type = docRefMan.GetType (element.Name.Prefix, element.Name.Name, controlType);
+  
+          if (type == null) {
+            Errors.Add (
+              new Error (
+                ErrorType.Error,
+                GettextCatalog.GetString ("The tag type '{0}{1}{2}' has not been registered.", 
+                                      element.Name.Prefix, 
+                                      element.Name.HasPrefix ? string.Empty : ":", 
+                                      element.Name.Name),
+                element.Region
+              )
+            );
+          } else
+            Members [id] = new CodeBehindMember (id, type, element.Region.Begin);
+        }
 
-			}
-			foreach (XElement child in element.Nodes.OfType<XElement> ())
-				AddMember (child);
-		}
-	}
-	
-	public class CodeBehindMember
-	{
-		public CodeBehindMember (string name, INamedTypeSymbol type, DocumentLocation location)
-		{
-			this.Name = name;
-			this.Type = type;
-			this.Location = location;
-		}		
-		
-		public string Name { get; private set; }
-		public INamedTypeSymbol Type { get; private set; }
-		public DocumentLocation Location { get; private set; }
-	}
+      }
+      foreach (XElement child in element.Nodes.OfType<XElement> ())
+        AddMember (child);
+    }
+  }
+  
+  public class CodeBehindMember
+  {
+    public CodeBehindMember (string name, INamedTypeSymbol type, DocumentLocation location)
+    {
+      this.Name = name;
+      this.Type = type;
+      this.Location = location;
+    }    
+    
+    public string Name { get; private set; }
+    public INamedTypeSymbol Type { get; private set; }
+    public DocumentLocation Location { get; private set; }
+  }
 }

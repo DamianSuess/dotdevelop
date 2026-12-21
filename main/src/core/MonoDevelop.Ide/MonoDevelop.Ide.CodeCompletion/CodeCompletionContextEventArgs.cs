@@ -27,30 +27,30 @@ using System;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	public class CodeCompletionContextEventArgs : EventArgs
-	{
-		internal ICompletionWidget Widget {
-			get;
-			set;
-		}
+  public class CodeCompletionContextEventArgs : EventArgs
+  {
+    internal ICompletionWidget Widget {
+      get;
+      set;
+    }
 
-		[Obsolete]
-		public CodeCompletionContext CodeCompletionContext {
-			get;
-			set;
-		}
-		
-		public string CompletedWord {
-			get;
-			set;
-		}
-		
-		internal CodeCompletionContextEventArgs (ICompletionWidget widget, string completedWord)
-		{
-			this.Widget = widget;
-			this.CompletedWord = completedWord;
-		}
-		
-	}
+    [Obsolete]
+    public CodeCompletionContext CodeCompletionContext {
+      get;
+      set;
+    }
+    
+    public string CompletedWord {
+      get;
+      set;
+    }
+    
+    internal CodeCompletionContextEventArgs (ICompletionWidget widget, string completedWord)
+    {
+      this.Widget = widget;
+      this.CompletedWord = completedWord;
+    }
+    
+  }
 }
 

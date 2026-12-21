@@ -31,76 +31,76 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakePackageManagementProjectService : IPackageManagementProjectService
-	{
-		public IProject CurrentProject { get; set; }
-		public ISolution OpenSolution { get; set; }
+  class FakePackageManagementProjectService : IPackageManagementProjectService
+  {
+    public IProject CurrentProject { get; set; }
+    public ISolution OpenSolution { get; set; }
 
-		public ISolution SavedSolution;
+    public ISolution SavedSolution;
 
-		public void Save (ISolution solution)
-		{
-			SavedSolution = solution;
-		}
+    public void Save (ISolution solution)
+    {
+      SavedSolution = solution;
+    }
 
-		public List<IDotNetProject> OpenProjects = new List<IDotNetProject> ();
+    public List<IDotNetProject> OpenProjects = new List<IDotNetProject> ();
 
-		public IEnumerable<IDotNetProject> GetOpenProjects ()
-		{
-			return OpenProjects;
-		}
+    public IEnumerable<IDotNetProject> GetOpenProjects ()
+    {
+      return OpenProjects;
+    }
 
-		Dictionary<string, string> defaultCustomTools = new Dictionary<string, string> ();
+    Dictionary<string, string> defaultCustomTools = new Dictionary<string, string> ();
 
-		public void AddCustomToolForFileName (string fileName, string customTool)
-		{
-			defaultCustomTools.Add (fileName, customTool);
-		}
+    public void AddCustomToolForFileName (string fileName, string customTool)
+    {
+      defaultCustomTools.Add (fileName, customTool);
+    }
 
-		public string GetDefaultCustomToolForFileName (ProjectFile projectItem)
-		{
-			if (defaultCustomTools.ContainsKey (projectItem.FilePath.ToString ())) {
-				return defaultCustomTools [projectItem.FilePath.ToString ()];
-			}
-			return String.Empty;
-		}
+    public string GetDefaultCustomToolForFileName (ProjectFile projectItem)
+    {
+      if (defaultCustomTools.ContainsKey (projectItem.FilePath.ToString ())) {
+        return defaultCustomTools [projectItem.FilePath.ToString ()];
+      }
+      return String.Empty;
+    }
 
-		public event EventHandler SolutionLoaded;
-		public event EventHandler SolutionUnloaded;
+    public event EventHandler SolutionLoaded;
+    public event EventHandler SolutionUnloaded;
 
-		public void RaiseSolutionLoadedEvent ()
-		{
-			RaiseSolutionLoadedEvent (new FakeSolution ());
-		}
+    public void RaiseSolutionLoadedEvent ()
+    {
+      RaiseSolutionLoadedEvent (new FakeSolution ());
+    }
 
-		public void RaiseSolutionLoadedEvent (ISolution solution)
-		{
-			if (SolutionLoaded != null) {
-				SolutionLoaded (this, new DotNetSolutionEventArgs (solution));
-			}
-		}
+    public void RaiseSolutionLoadedEvent (ISolution solution)
+    {
+      if (SolutionLoaded != null) {
+        SolutionLoaded (this, new DotNetSolutionEventArgs (solution));
+      }
+    }
 
-		public void RaiseSolutionUnloadedEvent ()
-		{
-			RaiseSolutionUnloadedEvent (new FakeSolution ());
-		}
+    public void RaiseSolutionUnloadedEvent ()
+    {
+      RaiseSolutionUnloadedEvent (new FakeSolution ());
+    }
 
-		public void RaiseSolutionUnloadedEvent (ISolution solution)
-		{
-			if (SolutionUnloaded != null) {
-				SolutionUnloaded (this, new DotNetSolutionEventArgs (solution));
-			}
-		}
+    public void RaiseSolutionUnloadedEvent (ISolution solution)
+    {
+      if (SolutionUnloaded != null) {
+        SolutionUnloaded (this, new DotNetSolutionEventArgs (solution));
+      }
+    }
 
-		public event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
+    public event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
 
-		public void RaiseProjectReloadedEvent (IDotNetProject oldProject, IDotNetProject newProject)
-		{
-			if (ProjectReloaded != null) {
-				ProjectReloaded (this, new ProjectReloadedEventArgs (oldProject, newProject));
-			}
-		}
-	}
+    public void RaiseProjectReloadedEvent (IDotNetProject oldProject, IDotNetProject newProject)
+    {
+      if (ProjectReloaded != null) {
+        ProjectReloaded (this, new ProjectReloadedEventArgs (oldProject, newProject));
+      }
+    }
+  }
 }
 
 

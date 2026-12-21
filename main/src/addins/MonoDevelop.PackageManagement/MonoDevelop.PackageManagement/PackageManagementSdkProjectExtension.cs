@@ -33,158 +33,158 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageManagementSdkProjectExtension : SdkProjectExtension
-	{
-		bool itemReady;
+  class PackageManagementSdkProjectExtension : SdkProjectExtension
+  {
+    bool itemReady;
 
-		public PackageManagementSdkProjectExtension ()
-		{
-			SdkProjectReloadMonitor.Initialize ();
-		}
+    public PackageManagementSdkProjectExtension ()
+    {
+      SdkProjectReloadMonitor.Initialize ();
+    }
 
-		protected override void OnItemReady ()
-		{
-			base.OnItemReady ();
-			itemReady = true;
+    protected override void OnItemReady ()
+    {
+      base.OnItemReady ();
+      itemReady = true;
 
-			if (IdeApp.IsInitialized)
-				PackageManagementServices.ProjectTargetFrameworkMonitor.ProjectTargetFrameworkChanged += ProjectTargetFrameworkChanged;
-		}
+      if (IdeApp.IsInitialized)
+        PackageManagementServices.ProjectTargetFrameworkMonitor.ProjectTargetFrameworkChanged += ProjectTargetFrameworkChanged;
+    }
 
-		public override void Dispose ()
-		{
-			if (IdeApp.IsInitialized)
-				PackageManagementServices.ProjectTargetFrameworkMonitor.ProjectTargetFrameworkChanged -= ProjectTargetFrameworkChanged;
+    public override void Dispose ()
+    {
+      if (IdeApp.IsInitialized)
+        PackageManagementServices.ProjectTargetFrameworkMonitor.ProjectTargetFrameworkChanged -= ProjectTargetFrameworkChanged;
 
-			base.Dispose ();
-		}
+      base.Dispose ();
+    }
 
-		/// <summary>
-		/// This event is fired after the project is saved. Runs a restore if the project was
-		/// not reloaded.
-		/// </summary>
-		void ProjectTargetFrameworkChanged (object sender, ProjectTargetFrameworkChangedEventArgs e)
-		{
-			if (e.IsReload || e.Project.Name != Project.Name) {
-				// Ignore. A restore will occur on reload elsewhere.
-				return;
-			}
+    /// <summary>
+    /// This event is fired after the project is saved. Runs a restore if the project was
+    /// not reloaded.
+    /// </summary>
+    void ProjectTargetFrameworkChanged (object sender, ProjectTargetFrameworkChangedEventArgs e)
+    {
+      if (e.IsReload || e.Project.Name != Project.Name) {
+        // Ignore. A restore will occur on reload elsewhere.
+        return;
+      }
 
-			// Need to re-evaluate before restoring to ensure the implicit package references are correct after
-			// the target framework has changed.
-			RestorePackagesInProjectHandler.Run (Project, restoreTransitiveProjectReferences: true, reevaluateBeforeRestore: true);
-		}
+      // Need to re-evaluate before restoring to ensure the implicit package references are correct after
+      // the target framework has changed.
+      RestorePackagesInProjectHandler.Run (Project, restoreTransitiveProjectReferences: true, reevaluateBeforeRestore: true);
+    }
 
-		protected override void OnModified (SolutionItemModifiedEventArgs args)
-		{
-			base.OnModified (args);
+    protected override void OnModified (SolutionItemModifiedEventArgs args)
+    {
+      base.OnModified (args);
 
-			if (Project.Loading || !itemReady)
-				return;
+      if (Project.Loading || !itemReady)
+        return;
 
-			var fileNameChange = args.LastOrDefault (arg => arg.Hint == "FileName");
-			if (fileNameChange != null) {
-				SdkProjectFileRenamedHandler.OnProjectFileRenamed (Project);
-			}
-		}
+      var fileNameChange = args.LastOrDefault (arg => arg.Hint == "FileName");
+      if (fileNameChange != null) {
+        SdkProjectFileRenamedHandler.OnProjectFileRenamed (Project);
+      }
+    }
 
-		/// <summary>
-		/// Handle a new project being created and added to a new solution. In this case
-		/// the NuGet packages should be restored. Need to avoid running a restore when
-		/// a solution is being opened so check that project's parent solution is open in
-		/// the IDE.
-		/// </summary>
-		protected override void OnBoundToSolution ()
-		{
-			base.OnBoundToSolution ();
+    /// <summary>
+    /// Handle a new project being created and added to a new solution. In this case
+    /// the NuGet packages should be restored. Need to avoid running a restore when
+    /// a solution is being opened so check that project's parent solution is open in
+    /// the IDE.
+    /// </summary>
+    protected override void OnBoundToSolution ()
+    {
+      base.OnBoundToSolution ();
 
-			if (Project.Loading)
-				return;
+      if (Project.Loading)
+        return;
 
-			if (!IdeApp.IsInitialized)
-				return;
+      if (!IdeApp.IsInitialized)
+        return;
 
-			if (IdeApp.ProjectOperations.CurrentSelectedSolution != Project.ParentSolution)
-				return;
+      if (IdeApp.ProjectOperations.CurrentSelectedSolution != Project.ParentSolution)
+        return;
 
-			if (!Project.NuGetAssetsFileExists ())
-				RestorePackagesInProjectHandler.Run (Project);
-		}
+      if (!Project.NuGetAssetsFileExists ())
+        RestorePackagesInProjectHandler.Run (Project);
+    }
 
-		BuildResult CreateNuGetRestoreRequiredBuildResult ()
-		{
-			return CreateBuildError (GettextCatalog.GetString ("NuGet packages need to be restored before building. NuGet MSBuild targets are missing and are needed for building. The NuGet MSBuild targets are generated when the NuGet packages are restored."));
-		}
+    BuildResult CreateNuGetRestoreRequiredBuildResult ()
+    {
+      return CreateBuildError (GettextCatalog.GetString ("NuGet packages need to be restored before building. NuGet MSBuild targets are missing and are needed for building. The NuGet MSBuild targets are generated when the NuGet packages are restored."));
+    }
 
-		BuildResult CreateBuildError (string message)
-		{
-			var result = new BuildResult ();
-			result.SourceTarget = Project;
-			result.AddError (message);
-			return result;
-		}
+    BuildResult CreateBuildError (string message)
+    {
+      var result = new BuildResult ();
+      result.SourceTarget = Project;
+      result.AddError (message);
+      return result;
+    }
 
-		protected override Task<BuildResult> OnClean (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
-		{
-			BuildResult result = CheckCanRunCleanOrBuild ();
-			if (result != null) {
-				return Task.FromResult (result);
-			}
-			return base.OnClean (monitor, configuration, operationContext);
-		}
+    protected override Task<BuildResult> OnClean (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
+    {
+      BuildResult result = CheckCanRunCleanOrBuild ();
+      if (result != null) {
+        return Task.FromResult (result);
+      }
+      return base.OnClean (monitor, configuration, operationContext);
+    }
 
-		protected override Task<BuildResult> OnBuild (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
-		{
-			BuildResult result = CheckCanRunCleanOrBuild ();
-			if (result != null) {
-				return Task.FromResult (result);
-			}
-			return base.OnBuild (monitor, configuration, operationContext);
-		}
+    protected override Task<BuildResult> OnBuild (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
+    {
+      BuildResult result = CheckCanRunCleanOrBuild ();
+      if (result != null) {
+        return Task.FromResult (result);
+      }
+      return base.OnBuild (monitor, configuration, operationContext);
+    }
 
-		BuildResult CheckCanRunCleanOrBuild ()
-		{
-			if (!Project.NuGetAssetsFileExists ()) {
-				return CreateNuGetRestoreRequiredBuildResult ();
-			}
-			return null;
-		}
+    BuildResult CheckCanRunCleanOrBuild ()
+    {
+      if (!Project.NuGetAssetsFileExists ()) {
+        return CreateNuGetRestoreRequiredBuildResult ();
+      }
+      return null;
+    }
 
-		/// <summary>
-		/// Shared projects can trigger a reference change during re-evaluation so do not
-		/// restore if the project is being re-evaluated. Otherwise this could cause the
-		/// restore to be run repeatedly.
-		/// </summary>
-		protected override void OnReferenceAddedToProject (ProjectReferenceEventArgs e)
-		{
-			base.OnReferenceAddedToProject (e);
+    /// <summary>
+    /// Shared projects can trigger a reference change during re-evaluation so do not
+    /// restore if the project is being re-evaluated. Otherwise this could cause the
+    /// restore to be run repeatedly.
+    /// </summary>
+    protected override void OnReferenceAddedToProject (ProjectReferenceEventArgs e)
+    {
+      base.OnReferenceAddedToProject (e);
 
-			if (!IsLoadingOrReevaluating ())
-				RestoreNuGetPackages ();
-		}
+      if (!IsLoadingOrReevaluating ())
+        RestoreNuGetPackages ();
+    }
 
-		/// <summary>
-		/// Shared projects can trigger a reference change during re-evaluation so do not
-		/// restore if the project is being re-evaluated. Otherwise this could cause the
-		/// restore to be run repeatedly.
-		/// </summary>
-		protected override void OnReferenceRemovedFromProject (ProjectReferenceEventArgs e)
-		{
-			base.OnReferenceRemovedFromProject (e);
+    /// <summary>
+    /// Shared projects can trigger a reference change during re-evaluation so do not
+    /// restore if the project is being re-evaluated. Otherwise this could cause the
+    /// restore to be run repeatedly.
+    /// </summary>
+    protected override void OnReferenceRemovedFromProject (ProjectReferenceEventArgs e)
+    {
+      base.OnReferenceRemovedFromProject (e);
 
-			if (!IsLoadingOrReevaluating ())
-				RestoreNuGetPackages ();
-		}
+      if (!IsLoadingOrReevaluating ())
+        RestoreNuGetPackages ();
+    }
 
-		bool IsLoadingOrReevaluating ()
-		{
-			return Project.Loading || Project.IsReevaluating;
-		}
+    bool IsLoadingOrReevaluating ()
+    {
+      return Project.Loading || Project.IsReevaluating;
+    }
 
-		void RestoreNuGetPackages ()
-		{
-			Runtime.AssertMainThread ();
-			RestorePackagesInProjectHandler.Run (Project);
-		}
-	}
+    void RestoreNuGetPackages ()
+    {
+      Runtime.AssertMainThread ();
+      RestorePackagesInProjectHandler.Run (Project);
+    }
+  }
 }

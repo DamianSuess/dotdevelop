@@ -38,55 +38,55 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	class CSharpFindReferenceUsagesProvider : FindReferenceUsagesProvider
-	{
-		public override async Task FindReferences(ProjectReference projectReference, SearchProgressMonitor monitor)
-		{
-			await Task.Run (delegate {
-				var currentProject = IdeApp.ProjectOperations.CurrentSelectedProject;
-				if (currentProject == null)
-					return;
-				var analysisProject = IdeApp.TypeSystemService.GetCodeAnalysisProject (currentProject);
-				if (analysisProject == null)
-					return;
+  class CSharpFindReferenceUsagesProvider : FindReferenceUsagesProvider
+  {
+    public override async Task FindReferences(ProjectReference projectReference, SearchProgressMonitor monitor)
+    {
+      await Task.Run (delegate {
+        var currentProject = IdeApp.ProjectOperations.CurrentSelectedProject;
+        if (currentProject == null)
+          return;
+        var analysisProject = IdeApp.TypeSystemService.GetCodeAnalysisProject (currentProject);
+        if (analysisProject == null)
+          return;
 
-				monitor.BeginTask (GettextCatalog.GetString ("Analyzing project"), analysisProject.Documents.Count ());
-				Parallel.ForEach (analysisProject.Documents, async document => {
-					try {
-						var model = await document.GetSemanticModelAsync (monitor.CancellationToken).ConfigureAwait (false);
-						if (monitor.CancellationToken.IsCancellationRequested)
-							return;
+        monitor.BeginTask (GettextCatalog.GetString ("Analyzing project"), analysisProject.Documents.Count ());
+        Parallel.ForEach (analysisProject.Documents, async document => {
+          try {
+            var model = await document.GetSemanticModelAsync (monitor.CancellationToken).ConfigureAwait (false);
+            if (monitor.CancellationToken.IsCancellationRequested)
+              return;
 
-						var root = await model.SyntaxTree.GetRootAsync (monitor.CancellationToken).ConfigureAwait (false);
-						if (monitor.CancellationToken.IsCancellationRequested)
-							return;
+            var root = await model.SyntaxTree.GetRootAsync (monitor.CancellationToken).ConfigureAwait (false);
+            if (monitor.CancellationToken.IsCancellationRequested)
+              return;
 
-						root.DescendantNodes (node => {
-							if (monitor.CancellationToken.IsCancellationRequested)
-								return false;
+            root.DescendantNodes (node => {
+              if (monitor.CancellationToken.IsCancellationRequested)
+                return false;
 
-							if (node is ExpressionSyntax expr) {
-								var info = model.GetSymbolInfo (expr);
-								if (info.Symbol == null || info.Symbol.ContainingAssembly == null)
-									return true;
-								if (projectReference.Reference.IndexOf (',') >= 0) {
-									if (!string.Equals (info.Symbol.ContainingAssembly.ToString (), projectReference.Reference, StringComparison.OrdinalIgnoreCase))
-										return true;
-								} else {
-									if (!info.Symbol.ContainingAssembly.ToString ().StartsWith (projectReference.Reference, StringComparison.OrdinalIgnoreCase))
-										return true;
-								}
-								monitor.ReportResult (new MemberReference (info.Symbol, document.FilePath, node.Span.Start, node.Span.Length));
-								return false;
-							}
-							return true;
-						}).Count ();
-					} finally {
-						monitor.Step ();
-					}
-				});
-				monitor.EndTask ();
-			});		
-		}
-	}
+              if (node is ExpressionSyntax expr) {
+                var info = model.GetSymbolInfo (expr);
+                if (info.Symbol == null || info.Symbol.ContainingAssembly == null)
+                  return true;
+                if (projectReference.Reference.IndexOf (',') >= 0) {
+                  if (!string.Equals (info.Symbol.ContainingAssembly.ToString (), projectReference.Reference, StringComparison.OrdinalIgnoreCase))
+                    return true;
+                } else {
+                  if (!info.Symbol.ContainingAssembly.ToString ().StartsWith (projectReference.Reference, StringComparison.OrdinalIgnoreCase))
+                    return true;
+                }
+                monitor.ReportResult (new MemberReference (info.Symbol, document.FilePath, node.Span.Start, node.Span.Length));
+                return false;
+              }
+              return true;
+            }).Count ();
+          } finally {
+            monitor.Step ();
+          }
+        });
+        monitor.EndTask ();
+      });    
+    }
+  }
 }

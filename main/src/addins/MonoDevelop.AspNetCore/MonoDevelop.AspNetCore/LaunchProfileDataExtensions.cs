@@ -30,38 +30,38 @@ using System.Linq;
 
 namespace MonoDevelop.AspNetCore
 {
-	internal static class LaunchProfileDataExtensions
-	{
-		public static T TryGetOtherSettings<T> (this LaunchProfileData launchProfile, string otherSetting)
-		{
-			if (launchProfile.OtherSettings != null && launchProfile.OtherSettings.TryGetValue (otherSetting, out var value))
-				return (T)value;
+  internal static class LaunchProfileDataExtensions
+  {
+    public static T TryGetOtherSettings<T> (this LaunchProfileData launchProfile, string otherSetting)
+    {
+      if (launchProfile.OtherSettings != null && launchProfile.OtherSettings.TryGetValue (otherSetting, out var value))
+        return (T)value;
 
-			return default;
-		}
+      return default;
+    }
 
-		public static string TryGetApplicationUrl (this LaunchProfileData launchProfile)
-		{
-			return TryGetOtherSettings <string> (launchProfile, "applicationUrl") ?? string.Empty;
-		}
+    public static string TryGetApplicationUrl (this LaunchProfileData launchProfile)
+    {
+      return TryGetOtherSettings <string> (launchProfile, "applicationUrl") ?? string.Empty;
+    }
 
-		public static string GetFirstApplicationUrl (this string urls)
-		{
-			if (string.IsNullOrEmpty (urls) || !urls.Contains (';'))
-				return urls;
+    public static string GetFirstApplicationUrl (this string urls)
+    {
+      if (string.IsNullOrEmpty (urls) || !urls.Contains (';'))
+        return urls;
 
-			return urls.Split (';').FirstOrDefault ();
-		}
+      return urls.Split (';').FirstOrDefault ();
+    }
 
-		public static IDictionary<string, Dictionary<string, object>> ToSerializableForm (this IDictionary<string, LaunchProfileData> profiles)
-		{
-			var profileData = new Dictionary<string, Dictionary<string, object>> (StringComparer.Ordinal);
-			foreach (var profile in profiles) {
-				var launch = new LaunchProfile (profile.Value);
-				profileData.Add (profile.Key, LaunchProfileData.ToSerializableForm (launch));
-			}
+    public static IDictionary<string, Dictionary<string, object>> ToSerializableForm (this IDictionary<string, LaunchProfileData> profiles)
+    {
+      var profileData = new Dictionary<string, Dictionary<string, object>> (StringComparer.Ordinal);
+      foreach (var profile in profiles) {
+        var launch = new LaunchProfile (profile.Value);
+        profileData.Add (profile.Key, LaunchProfileData.ToSerializableForm (launch));
+      }
 
-			return profileData;
-		}
-	}
+      return profileData;
+    }
+  }
 }

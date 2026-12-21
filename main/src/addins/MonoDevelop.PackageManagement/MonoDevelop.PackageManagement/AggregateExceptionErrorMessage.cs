@@ -32,45 +32,45 @@ using System.Text;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class AggregateExceptionErrorMessage
-	{
-		AggregateException ex;
-		StringBuilder errorMessage = new StringBuilder();
+  internal class AggregateExceptionErrorMessage
+  {
+    AggregateException ex;
+    StringBuilder errorMessage = new StringBuilder();
 
-		public AggregateExceptionErrorMessage(AggregateException ex)
-			: this (null, ex)
-		{
-		}
+    public AggregateExceptionErrorMessage(AggregateException ex)
+      : this (null, ex)
+    {
+    }
 
-		public AggregateExceptionErrorMessage (string message, AggregateException ex)
-		{
-			this.ex = ex;
-			BuildErrorMessage (message);
-		}
-		
-		void BuildErrorMessage (string message)
-		{
-			if (!String.IsNullOrEmpty (message)) {
-				errorMessage.AppendLine (message);
-			}
-			BuildErrorMessage(ex.InnerExceptions);
-		}
-		
-		void BuildErrorMessage(IEnumerable<Exception> exceptions)
-		{
-			foreach (Exception ex in exceptions) {
-				var aggregateEx = ex as AggregateException;
-				if (aggregateEx != null) {
-					BuildErrorMessage(aggregateEx.InnerExceptions);
-				} else {
-					errorMessage.AppendLine(ex.Message);
-				}
-			}
-		}
-		
-		public override string ToString()
-		{
-			return errorMessage.ToString().TrimEnd();
-		}
-	}
+    public AggregateExceptionErrorMessage (string message, AggregateException ex)
+    {
+      this.ex = ex;
+      BuildErrorMessage (message);
+    }
+    
+    void BuildErrorMessage (string message)
+    {
+      if (!String.IsNullOrEmpty (message)) {
+        errorMessage.AppendLine (message);
+      }
+      BuildErrorMessage(ex.InnerExceptions);
+    }
+    
+    void BuildErrorMessage(IEnumerable<Exception> exceptions)
+    {
+      foreach (Exception ex in exceptions) {
+        var aggregateEx = ex as AggregateException;
+        if (aggregateEx != null) {
+          BuildErrorMessage(aggregateEx.InnerExceptions);
+        } else {
+          errorMessage.AppendLine(ex.Message);
+        }
+      }
+    }
+    
+    public override string ToString()
+    {
+      return errorMessage.ToString().TrimEnd();
+    }
+  }
 }

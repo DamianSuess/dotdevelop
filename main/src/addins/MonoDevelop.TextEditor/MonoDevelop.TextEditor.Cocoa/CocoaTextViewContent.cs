@@ -38,273 +38,273 @@ using ObjCRuntime;
 
 namespace MonoDevelop.TextEditor
 {
-	[Export (typeof (EditorFormatDefinition))]
-	[ClassificationType (ClassificationTypeNames = ClassificationTypeNames.Text)]
-	[Name (ClassificationTypeNames.Text)]
-	[Order (After = Priority.Default, Before = Priority.High)]
-	[UserVisible (true)]
-	class ClassificationFormatDefinitionFromPreferences : ClassificationFormatDefinition
-	{
-		public ClassificationFormatDefinitionFromPreferences ()
-		{
-			nfloat fontSize = -1;
-			var fontName = Ide.Editor.DefaultSourceEditorOptions.Instance.FontName;
+  [Export (typeof (EditorFormatDefinition))]
+  [ClassificationType (ClassificationTypeNames = ClassificationTypeNames.Text)]
+  [Name (ClassificationTypeNames.Text)]
+  [Order (After = Priority.Default, Before = Priority.High)]
+  [UserVisible (true)]
+  class ClassificationFormatDefinitionFromPreferences : ClassificationFormatDefinition
+  {
+    public ClassificationFormatDefinitionFromPreferences ()
+    {
+      nfloat fontSize = -1;
+      var fontName = Ide.Editor.DefaultSourceEditorOptions.Instance.FontName;
 
-			if (!string.IsNullOrEmpty (fontName)) {
-				var sizeStartOffset = fontName.LastIndexOf (' ');
-				if (sizeStartOffset >= 0) {
-					nfloat.TryParse (fontName.Substring (sizeStartOffset + 1), out fontSize);
-					fontName = fontName.Substring (0, sizeStartOffset);
-				}
-			}
+      if (!string.IsNullOrEmpty (fontName)) {
+        var sizeStartOffset = fontName.LastIndexOf (' ');
+        if (sizeStartOffset >= 0) {
+          nfloat.TryParse (fontName.Substring (sizeStartOffset + 1), out fontSize);
+          fontName = fontName.Substring (0, sizeStartOffset);
+        }
+      }
 
-			if (string.IsNullOrEmpty (fontName))
-				fontName = "Menlo";
+      if (string.IsNullOrEmpty (fontName))
+        fontName = "Menlo";
 
-			if (fontSize <= 1)
-				fontSize = 12;
+      if (fontSize <= 1)
+        fontSize = 12;
 
-			FontTypeface = NSFontWorkarounds.FromFontName (fontName, fontSize);
-		}
-	}
+      FontTypeface = NSFontWorkarounds.FromFontName (fontName, fontSize);
+    }
+  }
 
-	class CocoaTextViewContent :
-		TextViewContent<ICocoaTextView, CocoaTextViewImports>,
-		IToolboxDynamicProvider
-	{
-		ICocoaTextViewHost textViewHost;
-		NSView textViewHostControl;
-		GtkNSViewHostControl embeddedControl;
+  class CocoaTextViewContent :
+    TextViewContent<ICocoaTextView, CocoaTextViewImports>,
+    IToolboxDynamicProvider
+  {
+    ICocoaTextViewHost textViewHost;
+    NSView textViewHostControl;
+    GtkNSViewHostControl embeddedControl;
 
-		static readonly Lazy<bool> useLegacyGtkNSViewHost = new Lazy<bool> (
-			() => FeatureSwitchService.IsFeatureEnabled ("LegacyGtkNSViewHost").GetValueOrDefault ());
+    static readonly Lazy<bool> useLegacyGtkNSViewHost = new Lazy<bool> (
+      () => FeatureSwitchService.IsFeatureEnabled ("LegacyGtkNSViewHost").GetValueOrDefault ());
 
-		public event EventHandler ItemsChanged;
+    public event EventHandler ItemsChanged;
 
-		abstract class GtkNSViewHostControl : Control
-		{
-			public Gtk.Widget GtkView { get; protected set; }
-		}
+    abstract class GtkNSViewHostControl : Control
+    {
+      public Gtk.Widget GtkView { get; protected set; }
+    }
 
-		sealed class ManagedGtkNSViewHostControl : GtkNSViewHostControl
-		{
-			public ManagedGtkNSViewHostControl (ICocoaTextViewHost textViewHost)
-			{
-				if (textViewHost == null)
-					throw new ArgumentNullException (nameof (textViewHost));
+    sealed class ManagedGtkNSViewHostControl : GtkNSViewHostControl
+    {
+      public ManagedGtkNSViewHostControl (ICocoaTextViewHost textViewHost)
+      {
+        if (textViewHost == null)
+          throw new ArgumentNullException (nameof (textViewHost));
 
-				GtkView = new Gtk.GtkNSViewHost (
-					textViewHost.HostControl,
-					disposeViewOnGtkDestroy: true);
+        GtkView = new Gtk.GtkNSViewHost (
+          textViewHost.HostControl,
+          disposeViewOnGtkDestroy: true);
 
-				GtkView.Show ();
-			}
+        GtkView.Show ();
+      }
 
-			protected override object CreateNativeWidget<T> ()
-				=> GtkView;
+      protected override object CreateNativeWidget<T> ()
+        => GtkView;
 
-			public override bool HasFocus
-				=> GtkView.HasFocus;
+      public override bool HasFocus
+        => GtkView.HasFocus;
 
-			public override void GrabFocus ()
-				=> GtkView.GrabFocus ();
-		}
+      public override void GrabFocus ()
+        => GtkView.GrabFocus ();
+    }
 
-		sealed class LegacyGtkNSViewHostControl : GtkNSViewHostControl
-		{
-			readonly ICocoaTextViewHost textViewHost;
-			readonly NSView nsView;
+    sealed class LegacyGtkNSViewHostControl : GtkNSViewHostControl
+    {
+      readonly ICocoaTextViewHost textViewHost;
+      readonly NSView nsView;
 
-			bool nativeViewNeedsFocus;
+      bool nativeViewNeedsFocus;
 
-			public bool IsGrabbingFocus { get; private set; }
+      public bool IsGrabbingFocus { get; private set; }
 
-			public LegacyGtkNSViewHostControl (ICocoaTextViewHost textViewHost)
-			{
-				this.textViewHost = textViewHost ?? throw new ArgumentNullException (nameof (textViewHost));
-				this.nsView = textViewHost.HostControl;
+      public LegacyGtkNSViewHostControl (ICocoaTextViewHost textViewHost)
+      {
+        this.textViewHost = textViewHost ?? throw new ArgumentNullException (nameof (textViewHost));
+        this.nsView = textViewHost.HostControl;
 
-				GtkView = this.GetNativeWidget<Gtk.Widget> ();
-				GtkView.CanFocus = true;
+        GtkView = this.GetNativeWidget<Gtk.Widget> ();
+        GtkView.CanFocus = true;
 
-				textViewHost.HostControlMovedToWindow += OnNativeViewMovedToWindow;
-			}
+        textViewHost.HostControlMovedToWindow += OnNativeViewMovedToWindow;
+      }
 
-			protected override void Dispose (bool disposing)
-			{
-				if (disposing)
-					textViewHost.HostControlMovedToWindow -= OnNativeViewMovedToWindow;
+      protected override void Dispose (bool disposing)
+      {
+        if (disposing)
+          textViewHost.HostControlMovedToWindow -= OnNativeViewMovedToWindow;
 
-				base.Dispose (disposing);
-			}
+        base.Dispose (disposing);
+      }
 
-			protected override object CreateNativeWidget<T> ()
-				=> nsView;
+      protected override object CreateNativeWidget<T> ()
+        => nsView;
 
-			// NOTE: Doesn't seem to be used in any vital way?
-			public override bool HasFocus => base.HasFocus;
+      // NOTE: Doesn't seem to be used in any vital way?
+      public override bool HasFocus => base.HasFocus;
 
-			public override void GrabFocus ()
-			{
-				if (IsGrabbingFocus)
-					return;
+      public override void GrabFocus ()
+      {
+        if (IsGrabbingFocus)
+          return;
 
-				IsGrabbingFocus = true;
-				GtkView.GrabFocus ();
+        IsGrabbingFocus = true;
+        GtkView.GrabFocus ();
 
-				if (nsView.Window != null)
-					FocusEditor ();
-				else
-					nativeViewNeedsFocus = true;
-			}
+        if (nsView.Window != null)
+          FocusEditor ();
+        else
+          nativeViewNeedsFocus = true;
+      }
 
-			private void OnNativeViewMovedToWindow (object sender, EventArgs e)
-			{
-				if (!nativeViewNeedsFocus || nsView.Window == null)
-					return;
+      private void OnNativeViewMovedToWindow (object sender, EventArgs e)
+      {
+        if (!nativeViewNeedsFocus || nsView.Window == null)
+          return;
 
-				FocusEditor ();
-			}
+        FocusEditor ();
+      }
 
-			private void FocusEditor ()
-			{
-				// We really want the nsView (our grid view) to be first responder,
-				// so focus returns to find widget or whatever. But it's not working
-				// for some reason I can't figure out.
-				//if (!nsView.Window.MakeFirstResponder (nsView))
-				textViewHost.TextView.Focus ();
+      private void FocusEditor ()
+      {
+        // We really want the nsView (our grid view) to be first responder,
+        // so focus returns to find widget or whatever. But it's not working
+        // for some reason I can't figure out.
+        //if (!nsView.Window.MakeFirstResponder (nsView))
+        textViewHost.TextView.Focus ();
 
-				// This is necessary to get focus back when using the navigation/breadcrumb bar
-				nsView.Window.MakeKeyAndOrderFront (nsView.Window);
+        // This is necessary to get focus back when using the navigation/breadcrumb bar
+        nsView.Window.MakeKeyAndOrderFront (nsView.Window);
 
-				IsGrabbingFocus = false;
-			}
-		}
+        IsGrabbingFocus = false;
+      }
+    }
 
-		public CocoaTextViewContent (CocoaTextViewImports imports)
-			: base (imports)
-		{
-		}
+    public CocoaTextViewContent (CocoaTextViewImports imports)
+      : base (imports)
+    {
+    }
 
-		protected override ICocoaTextView CreateTextView (ITextViewModel viewModel, ITextViewRoleSet roles)
-			=> Imports.TextEditorFactoryService.CreateTextView (viewModel, roles, Imports.EditorOptionsFactoryService.GlobalOptions);
+    protected override ICocoaTextView CreateTextView (ITextViewModel viewModel, ITextViewRoleSet roles)
+      => Imports.TextEditorFactoryService.CreateTextView (viewModel, roles, Imports.EditorOptionsFactoryService.GlobalOptions);
 
-		protected override ITextViewRoleSet GetAllPredefinedRoles ()
-			=> Imports.TextEditorFactoryService.AllPredefinedRoles;
+    protected override ITextViewRoleSet GetAllPredefinedRoles ()
+      => Imports.TextEditorFactoryService.AllPredefinedRoles;
 
-		protected override Control CreateControl ()
-		{
-			textViewHost = Imports.TextEditorFactoryService.CreateTextViewHost (TextView, setFocus: true);
-			textViewHostControl = textViewHost.HostControl;
-			textViewHostControl.AccessibilityTitle = GettextCatalog.GetString ("Source Editor Group");
+    protected override Control CreateControl ()
+    {
+      textViewHost = Imports.TextEditorFactoryService.CreateTextViewHost (TextView, setFocus: true);
+      textViewHostControl = textViewHost.HostControl;
+      textViewHostControl.AccessibilityTitle = GettextCatalog.GetString ("Source Editor Group");
 
-			if (!useLegacyGtkNSViewHost.Value) {
-				embeddedControl = new ManagedGtkNSViewHostControl (textViewHost);
+      if (!useLegacyGtkNSViewHost.Value) {
+        embeddedControl = new ManagedGtkNSViewHostControl (textViewHost);
 
-				TextView.GotAggregateFocus += (sender, e)
-					=> embeddedControl.GtkView.GrabFocus ();
-			} else {
-				var legacyEmbeddedControl = new LegacyGtkNSViewHostControl (textViewHost);
-				embeddedControl = legacyEmbeddedControl;
+        TextView.GotAggregateFocus += (sender, e)
+          => embeddedControl.GtkView.GrabFocus ();
+      } else {
+        var legacyEmbeddedControl = new LegacyGtkNSViewHostControl (textViewHost);
+        embeddedControl = legacyEmbeddedControl;
 
-				TextView.GotAggregateFocus += (sender, e) => {
-					if (!legacyEmbeddedControl.IsGrabbingFocus)
-						embeddedControl.GtkView.GrabFocus ();
-				};
-			}
+        TextView.GotAggregateFocus += (sender, e) => {
+          if (!legacyEmbeddedControl.IsGrabbingFocus)
+            embeddedControl.GtkView.GrabFocus ();
+        };
+      }
 
-			TextView.Properties.AddProperty (typeof (Gtk.Widget), embeddedControl.GtkView);
-			TextBuffer.ContentTypeChanged += TextBuffer_ContentTypeChanged;
-			return embeddedControl;
-		}
+      TextView.Properties.AddProperty (typeof (Gtk.Widget), embeddedControl.GtkView);
+      TextBuffer.ContentTypeChanged += TextBuffer_ContentTypeChanged;
+      return embeddedControl;
+    }
 
-		private void TextBuffer_ContentTypeChanged (object sender, Microsoft.VisualStudio.Text.ContentTypeChangedEventArgs e)
-		{
-			ItemsChanged?.Invoke (this, EventArgs.Empty);
-		}
+    private void TextBuffer_ContentTypeChanged (object sender, Microsoft.VisualStudio.Text.ContentTypeChangedEventArgs e)
+    {
+      ItemsChanged?.Invoke (this, EventArgs.Empty);
+    }
 
-		protected override void OnGrabFocus (DocumentView view)
-		{
-			embeddedControl.GrabFocus ();
-			base.OnGrabFocus (view);
-		}
+    protected override void OnGrabFocus (DocumentView view)
+    {
+      embeddedControl.GrabFocus ();
+      base.OnGrabFocus (view);
+    }
 
-		protected override void OnDispose ()
-		{
-			if (TextBuffer != null)
-				TextBuffer.ContentTypeChanged -= TextBuffer_ContentTypeChanged;
-			base.OnDispose ();
-			if (textViewHost != null) {
-				textViewHost.Close ();
-				textViewHost = null;
-			}
-		}
+    protected override void OnDispose ()
+    {
+      if (TextBuffer != null)
+        TextBuffer.ContentTypeChanged -= TextBuffer_ContentTypeChanged;
+      base.OnDispose ();
+      if (textViewHost != null) {
+        textViewHost.Close ();
+        textViewHost = null;
+      }
+    }
 
-		protected override void InstallAdditionalEditorOperationsCommands ()
-		{
-			base.InstallAdditionalEditorOperationsCommands ();
+    protected override void InstallAdditionalEditorOperationsCommands ()
+    {
+      base.InstallAdditionalEditorOperationsCommands ();
 
-			EditorOperationCommands.Add (SearchCommands.Find, new EditorOperationCommand (
-				_ => HandleTextFinderAction (
-					TextFinderAction.ShowFindInterface,
-					perform: true),
-				(_, info) => info.Enabled = HandleTextFinderAction (
-					TextFinderAction.ShowFindInterface,
-					perform: false)));
+      EditorOperationCommands.Add (SearchCommands.Find, new EditorOperationCommand (
+        _ => HandleTextFinderAction (
+          TextFinderAction.ShowFindInterface,
+          perform: true),
+        (_, info) => info.Enabled = HandleTextFinderAction (
+          TextFinderAction.ShowFindInterface,
+          perform: false)));
 
-			EditorOperationCommands.Add (SearchCommands.Replace, new EditorOperationCommand (
-				_ => HandleTextFinderAction (
-					TextFinderAction.ShowReplaceInterface,
-					perform: true),
-				(_, info) => info.Enabled = HandleTextFinderAction (
-					TextFinderAction.ShowReplaceInterface,
-					perform: false)));
+      EditorOperationCommands.Add (SearchCommands.Replace, new EditorOperationCommand (
+        _ => HandleTextFinderAction (
+          TextFinderAction.ShowReplaceInterface,
+          perform: true),
+        (_, info) => info.Enabled = HandleTextFinderAction (
+          TextFinderAction.ShowReplaceInterface,
+          perform: false)));
 
-			bool HandleTextFinderAction (TextFinderAction action, bool perform)
-			{
-				var responder = textViewHostControl?.Window?.FirstResponder;
+      bool HandleTextFinderAction (TextFinderAction action, bool perform)
+      {
+        var responder = textViewHostControl?.Window?.FirstResponder;
 
-				if (responder != null && responder.RespondsToSelector (action.Action)) {
-					if (perform)
-						responder.PerformTextFinderAction (action);
-					return true;
-				}
+        if (responder != null && responder.RespondsToSelector (action.Action)) {
+          if (perform)
+            responder.PerformTextFinderAction (action);
+          return true;
+        }
 
-				return false;
-			}
-		}
+        return false;
+      }
+    }
 
-		static string category = GettextCatalog.GetString ("Text Snippets");
-		public IEnumerable<ItemToolboxNode> GetDynamicItems (IToolboxConsumer consumer)
-		{
-			var contentType = TextView?.TextBuffer?.ContentType;
-			if (contentType == null)
-				yield break;
-			foreach (var template in Imports.ExpansionManager.EnumerateExpansions (contentType, false, null, true, false)) {
-				yield return new SnippetToolboxNode (template) {
-					Category = category,
-					Icon = ImageService.GetIcon ("md-template", Gtk.IconSize.Menu)
-				};
-			}
-		}
+    static string category = GettextCatalog.GetString ("Text Snippets");
+    public IEnumerable<ItemToolboxNode> GetDynamicItems (IToolboxConsumer consumer)
+    {
+      var contentType = TextView?.TextBuffer?.ContentType;
+      if (contentType == null)
+        yield break;
+      foreach (var template in Imports.ExpansionManager.EnumerateExpansions (contentType, false, null, true, false)) {
+        yield return new SnippetToolboxNode (template) {
+          Category = category,
+          Icon = ImageService.GetIcon ("md-template", Gtk.IconSize.Menu)
+        };
+      }
+    }
 
-		sealed class TextFinderAction : Foundation.NSObject, INSValidatedUserInterfaceItem
-		{
-			public static readonly TextFinderAction ShowFindInterface
-				= new TextFinderAction (NSTextFinderAction.ShowFindInterface);
+    sealed class TextFinderAction : Foundation.NSObject, INSValidatedUserInterfaceItem
+    {
+      public static readonly TextFinderAction ShowFindInterface
+        = new TextFinderAction (NSTextFinderAction.ShowFindInterface);
 
-			public static readonly TextFinderAction ShowReplaceInterface
-				= new TextFinderAction (NSTextFinderAction.ShowReplaceInterface);
+      public static readonly TextFinderAction ShowReplaceInterface
+        = new TextFinderAction (NSTextFinderAction.ShowReplaceInterface);
 
-			public Selector Action { get; } = new Selector ("performTextFinderAction:");
-			public nint Tag { get; }
+      public Selector Action { get; } = new Selector ("performTextFinderAction:");
+      public nint Tag { get; }
 
-			TextFinderAction (IntPtr handle) : base (handle)
-			{
-			}
+      TextFinderAction (IntPtr handle) : base (handle)
+      {
+      }
 
-			TextFinderAction (NSTextFinderAction action)
-				=> Tag = (int)action;
-		}
-	}
+      TextFinderAction (NSTextFinderAction action)
+        => Tag = (int)action;
+    }
+  }
 }

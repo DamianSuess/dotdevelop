@@ -28,12 +28,12 @@ using System;
 
 namespace MonoDevelop.Components.Docking
 {
-	public enum DockPositionType
-	{
-		Left,
-		Right,
-		Top,
-		Bottom
-	}
+  public enum DockPositionType
+  {
+    Left,
+    Right,
+    Top,
+    Bottom
+  }
 }
 

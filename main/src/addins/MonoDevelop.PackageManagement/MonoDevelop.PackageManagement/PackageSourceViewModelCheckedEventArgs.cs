@@ -29,25 +29,25 @@ using MonoDevelop.PackageManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageSourceViewModelCheckedEventArgs : EventArgs
-	{
-		public PackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource)
-			: this (packageSource, "")
-		{
-		}
+  internal class PackageSourceViewModelCheckedEventArgs : EventArgs
+  {
+    public PackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource)
+      : this (packageSource, "")
+    {
+    }
 
-		public PackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, string errorMessage)
-		{
-			PackageSource = packageSource;
-			ValidationFailureMessage = errorMessage;
-		}
+    public PackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, string errorMessage)
+    {
+      PackageSource = packageSource;
+      ValidationFailureMessage = errorMessage;
+    }
 
-		public PackageSourceViewModel PackageSource { get; private set; }
-		public string ValidationFailureMessage { get; set; }
+    public PackageSourceViewModel PackageSource { get; private set; }
+    public string ValidationFailureMessage { get; set; }
 
-		public bool IsValid {
-			get { return String.IsNullOrEmpty(ValidationFailureMessage); }
-		}
-	}
+    public bool IsValid {
+      get { return String.IsNullOrEmpty(ValidationFailureMessage); }
+    }
+  }
 }
 

@@ -37,75 +37,75 @@ using MonoDevelop.Core.AddIns;
 
 namespace MonoDevelop.AnalysisCore
 {
-	[Export(typeof(IWorkspaceDiagnosticAnalyzerProviderService))]
-	partial class MonoDevelopWorkspaceDiagnosticAnalyzerProviderService : IWorkspaceDiagnosticAnalyzerProviderService
-	{
-		static readonly AnalyzerAssemblyLoader analyzerAssemblyLoader = new AnalyzerAssemblyLoader ();
-		readonly static string diagnosticAnalyzerAssembly = typeof (DiagnosticAnalyzerAttribute).Assembly.GetName ().Name;
+  [Export(typeof(IWorkspaceDiagnosticAnalyzerProviderService))]
+  partial class MonoDevelopWorkspaceDiagnosticAnalyzerProviderService : IWorkspaceDiagnosticAnalyzerProviderService
+  {
+    static readonly AnalyzerAssemblyLoader analyzerAssemblyLoader = new AnalyzerAssemblyLoader ();
+    readonly static string diagnosticAnalyzerAssembly = typeof (DiagnosticAnalyzerAttribute).Assembly.GetName ().Name;
 
-		private TaskCompletionSource<OptionsTable> optionsCompletionSource = new TaskCompletionSource<OptionsTable> ();
-		internal Task<OptionsTable> GetOptionsAsync () => optionsCompletionSource.Task;
-		readonly Task<ImmutableArray<HostDiagnosticAnalyzerPackage>> hostDiagnosticAnalyzerInfoTask;
+    private TaskCompletionSource<OptionsTable> optionsCompletionSource = new TaskCompletionSource<OptionsTable> ();
+    internal Task<OptionsTable> GetOptionsAsync () => optionsCompletionSource.Task;
+    readonly Task<ImmutableArray<HostDiagnosticAnalyzerPackage>> hostDiagnosticAnalyzerInfoTask;
 
-		const string extensionPath = "/MonoDevelop/Refactoring/AnalyzerAssemblies";
-		string [] RuntimeEnabledAssemblies;
-		public MonoDevelopWorkspaceDiagnosticAnalyzerProviderService ()
-		{
-			hostDiagnosticAnalyzerInfoTask = Task.Run (() => CreateHostDiagnosticAnalyzerPackages ());
-		}
+    const string extensionPath = "/MonoDevelop/Refactoring/AnalyzerAssemblies";
+    string [] RuntimeEnabledAssemblies;
+    public MonoDevelopWorkspaceDiagnosticAnalyzerProviderService ()
+    {
+      hostDiagnosticAnalyzerInfoTask = Task.Run (() => CreateHostDiagnosticAnalyzerPackages ());
+    }
 
-		void LoadAnalyzerAssemblies()
-		{
-			RuntimeEnabledAssemblies = AddinManager.GetExtensionNodes<AssemblyExtensionNode> (extensionPath).Select (b => b.FileName).ToArray ();
-		}
+    void LoadAnalyzerAssemblies()
+    {
+      RuntimeEnabledAssemblies = AddinManager.GetExtensionNodes<AssemblyExtensionNode> (extensionPath).Select (b => b.FileName).ToArray ();
+    }
 
-		public IAnalyzerAssemblyLoader GetAnalyzerAssemblyLoader ()
-		{
-			return analyzerAssemblyLoader;
-		}
+    public IAnalyzerAssemblyLoader GetAnalyzerAssemblyLoader ()
+    {
+      return analyzerAssemblyLoader;
+    }
 
-		public IEnumerable<HostDiagnosticAnalyzerPackage> GetHostDiagnosticAnalyzerPackages ()
-		{
-			return hostDiagnosticAnalyzerInfoTask.Result;
-		}
+    public IEnumerable<HostDiagnosticAnalyzerPackage> GetHostDiagnosticAnalyzerPackages ()
+    {
+      return hostDiagnosticAnalyzerInfoTask.Result;
+    }
 
-		ImmutableArray<HostDiagnosticAnalyzerPackage> CreateHostDiagnosticAnalyzerPackages ()
-		{
-			LoadAnalyzerAssemblies ();
-			var builder = ImmutableArray.CreateBuilder<HostDiagnosticAnalyzerPackage> ();
-			var assemblies = ImmutableArray.CreateBuilder<string> ();
-			var options = new OptionsTable ();
-			foreach (var asm in AppDomain.CurrentDomain.GetAssemblies ()) {
-				try {
-					var assemblyName = asm.GetName ().Name;
-					if (Array.IndexOf (RuntimeEnabledAssemblies, assemblyName) == -1) {
-						switch (assemblyName) {
-						//blacklist
-						case "FSharpBinding":
-						// WPF editor exports depend on Visual Studio-only UI types and are not analyzers.
-						case "Microsoft.CodeAnalysis.EditorFeatures.Wpf":
-							continue;
-						//addin assemblies that reference roslyn
-						default:
-							var refAsm = asm.GetReferencedAssemblies ();
-							if (refAsm.Any (a => a.Name == diagnosticAnalyzerAssembly))
-								break;
-							continue;
-						}
-					}
+    ImmutableArray<HostDiagnosticAnalyzerPackage> CreateHostDiagnosticAnalyzerPackages ()
+    {
+      LoadAnalyzerAssemblies ();
+      var builder = ImmutableArray.CreateBuilder<HostDiagnosticAnalyzerPackage> ();
+      var assemblies = ImmutableArray.CreateBuilder<string> ();
+      var options = new OptionsTable ();
+      foreach (var asm in AppDomain.CurrentDomain.GetAssemblies ()) {
+        try {
+          var assemblyName = asm.GetName ().Name;
+          if (Array.IndexOf (RuntimeEnabledAssemblies, assemblyName) == -1) {
+            switch (assemblyName) {
+            //blacklist
+            case "FSharpBinding":
+            // WPF editor exports depend on Visual Studio-only UI types and are not analyzers.
+            case "Microsoft.CodeAnalysis.EditorFeatures.Wpf":
+              continue;
+            //addin assemblies that reference roslyn
+            default:
+              var refAsm = asm.GetReferencedAssemblies ();
+              if (refAsm.Any (a => a.Name == diagnosticAnalyzerAssembly))
+                break;
+              continue;
+            }
+          }
 
-					// Figure out a way to disable E&C analyzers.
-					assemblies.Add (asm.Location);
-					options.ProcessAssembly (asm);
-				} catch (Exception e) {
-					LoggingService.LogError ("Error while loading diagnostics in " + asm.FullName, e);
-				}
-			}
-			optionsCompletionSource.SetResult (options);
-			builder.Add (new HostDiagnosticAnalyzerPackage ("MonoDevelop", assemblies.AsImmutable ()));
+          // Figure out a way to disable E&C analyzers.
+          assemblies.Add (asm.Location);
+          options.ProcessAssembly (asm);
+        } catch (Exception e) {
+          LoggingService.LogError ("Error while loading diagnostics in " + asm.FullName, e);
+        }
+      }
+      optionsCompletionSource.SetResult (options);
+      builder.Add (new HostDiagnosticAnalyzerPackage ("MonoDevelop", assemblies.AsImmutable ()));
 
-			// Go through all providers
-			return builder.AsImmutable ();
-		}
-	}
+      // Go through all providers
+      return builder.AsImmutable ();
+    }
+  }
 }

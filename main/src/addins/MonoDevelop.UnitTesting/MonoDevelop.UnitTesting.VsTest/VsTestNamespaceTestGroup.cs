@@ -33,73 +33,73 @@ using MonoDevelop.UnitTesting;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	class VsTestNamespaceTestGroup : UnitTestGroup, IVsTestTestProvider
-	{
-		public Project Project { get; private set; }
-		VsTestNamespaceTestGroup currentNamespace;
-		VsTestTestClass currentClass;
-		IVsTestTestRunner testRunner;
+  class VsTestNamespaceTestGroup : UnitTestGroup, IVsTestTestProvider
+  {
+    public Project Project { get; private set; }
+    VsTestNamespaceTestGroup currentNamespace;
+    VsTestTestClass currentClass;
+    IVsTestTestRunner testRunner;
 
-		public VsTestNamespaceTestGroup (IVsTestTestRunner testRunner, UnitTestGroup parent, Project project, string name)
-			: base (name)
-		{
-			this.Project = project;
-			currentNamespace = this;
-			this.testRunner = testRunner;
+    public VsTestNamespaceTestGroup (IVsTestTestRunner testRunner, UnitTestGroup parent, Project project, string name)
+      : base (name)
+    {
+      this.Project = project;
+      currentNamespace = this;
+      this.testRunner = testRunner;
 
-			if (parent == null || String.IsNullOrEmpty (parent.FixtureTypeNamespace)) {
-				FixtureTypeNamespace = name;
-			} else {
-				FixtureTypeNamespace = parent.FixtureTypeNamespace + "." + name;
-			}
-		}
+      if (parent == null || String.IsNullOrEmpty (parent.FixtureTypeNamespace)) {
+        FixtureTypeNamespace = name;
+      } else {
+        FixtureTypeNamespace = parent.FixtureTypeNamespace + "." + name;
+      }
+    }
 
-		public void AddTests (IEnumerable<TestCase> tests)
-		{
-			foreach (TestCase test in tests) {
-				var VsTestTest = new VsTestUnitTest (testRunner, test, Project);
-				AddTest (VsTestTest);
-			}
-		}
+    public void AddTests (IEnumerable<TestCase> tests)
+    {
+      foreach (TestCase test in tests) {
+        var VsTestTest = new VsTestUnitTest (testRunner, test, Project);
+        AddTest (VsTestTest);
+      }
+    }
 
-		internal void AddTest (VsTestUnitTest VsTestTest)
-		{
-			string childNamespace = VsTestTest.FixtureTypeNamespace;
+    internal void AddTest (VsTestUnitTest VsTestTest)
+    {
+      string childNamespace = VsTestTest.FixtureTypeNamespace;
 
-			if (currentNamespace == null || currentNamespace.Name != childNamespace) {
-				currentNamespace = new VsTestNamespaceTestGroup (testRunner, currentNamespace, Project, childNamespace);
-				currentNamespace.AddTest (VsTestTest);
-				Tests.Add (currentNamespace);
-			} else {
-				if (currentNamespace.currentClass == null || currentNamespace.currentClass.FixtureTypeName != VsTestTest.FixtureTypeName) {
-					currentNamespace.currentClass = new VsTestTestClass (testRunner, Project, VsTestTest);
-					currentNamespace.Tests.Add (currentNamespace.currentClass);
-				}
-				currentNamespace.currentClass.Tests.Add (VsTestTest);
-			}
-		}
+      if (currentNamespace == null || currentNamespace.Name != childNamespace) {
+        currentNamespace = new VsTestNamespaceTestGroup (testRunner, currentNamespace, Project, childNamespace);
+        currentNamespace.AddTest (VsTestTest);
+        Tests.Add (currentNamespace);
+      } else {
+        if (currentNamespace.currentClass == null || currentNamespace.currentClass.FixtureTypeName != VsTestTest.FixtureTypeName) {
+          currentNamespace.currentClass = new VsTestTestClass (testRunner, Project, VsTestTest);
+          currentNamespace.Tests.Add (currentNamespace.currentClass);
+        }
+        currentNamespace.currentClass.Tests.Add (VsTestTest);
+      }
+    }
 
-		protected override bool OnCanRun (IExecutionHandler executionContext)
-		{
-			return testRunner.CanRunTests (executionContext);
-		}
+    protected override bool OnCanRun (IExecutionHandler executionContext)
+    {
+      return testRunner.CanRunTests (executionContext);
+    }
 
-		public override bool HasTests {
-			get { return true; }
-		}
+    public override bool HasTests {
+      get { return true; }
+    }
 
-		protected override UnitTestResult OnRun (TestContext testContext)
-		{
-			return testRunner.RunTest (testContext, this).Result;
-		}
+    protected override UnitTestResult OnRun (TestContext testContext)
+    {
+      return testRunner.RunTest (testContext, this).Result;
+    }
 
-		public IEnumerable<TestCase> GetTests ()
-		{
-			foreach (IVsTestTestProvider testProvider in Tests) {
-				foreach (TestCase childTest in testProvider.GetTests ()) {
-					yield return childTest;
-				}
-			}
-		}
-	}
+    public IEnumerable<TestCase> GetTests ()
+    {
+      foreach (IVsTestTestProvider testProvider in Tests) {
+        foreach (TestCase childTest in testProvider.GetTests ()) {
+          yield return childTest;
+        }
+      }
+    }
+  }
 }

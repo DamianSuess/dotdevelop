@@ -30,9 +30,9 @@ using Xwt.Drawing;
 namespace Xwt.Backends
 {
 
-	public interface IChildPlacementHandler
-	{
-		void UpdateChildPlacement (IWidgetBackend childBackend);
-	}
-	
+  public interface IChildPlacementHandler
+  {
+    void UpdateChildPlacement (IWidgetBackend childBackend);
+  }
+  
 }

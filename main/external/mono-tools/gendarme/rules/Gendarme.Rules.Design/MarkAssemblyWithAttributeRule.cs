@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.MarkAssemblyWithAttributeRule abstract rule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,23 +36,23 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	abstract public class MarkAssemblyWithAttributeRule : Rule, IAssemblyRule {
+  abstract public class MarkAssemblyWithAttributeRule : Rule, IAssemblyRule {
 
-		abstract protected string AttributeNamespace { get; }
-		abstract protected string AttributeName { get; }
+    abstract protected string AttributeNamespace { get; }
+    abstract protected string AttributeName { get; }
 
-		abstract protected Severity Severity { get; }
+    abstract protected Severity Severity { get; }
 
-		public RuleResult CheckAssembly (AssemblyDefinition assembly)
-		{
-			if (!assembly.HasCustomAttributes)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckAssembly (AssemblyDefinition assembly)
+    {
+      if (!assembly.HasCustomAttributes)
+        return RuleResult.DoesNotApply;
 
-			if (assembly.HasAttribute (AttributeNamespace, AttributeName))
-				return RuleResult.Success;
+      if (assembly.HasAttribute (AttributeNamespace, AttributeName))
+        return RuleResult.Success;
 
-			Runner.Report (assembly, Severity, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (assembly, Severity, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

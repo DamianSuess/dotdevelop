@@ -32,7 +32,7 @@ using System.Collections.Generic;
 
 namespace Xwt
 {
-	public interface TreePosition
-	{
-	}
+  public interface TreePosition
+  {
+  }
 }

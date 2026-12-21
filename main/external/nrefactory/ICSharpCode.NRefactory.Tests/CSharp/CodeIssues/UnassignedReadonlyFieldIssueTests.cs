@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UnassignedReadonlyFieldIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestField ()
-		{
-			Test<UnassignedReadonlyFieldIssue>(@"class Test
+  [TestFixture]
+  public class UnassignedReadonlyFieldIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestField ()
+    {
+      Test<UnassignedReadonlyFieldIssue>(@"class Test
 {
 	readonly object fooBar;
 }", @"class Test
@@ -45,12 +45,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 	readonly object fooBar;
 }");
-		}
+    }
 
-		[Test]
-		public void TestValueTypeField ()
-		{
-			Test<UnassignedReadonlyFieldIssue>(@"class Test
+    [Test]
+    public void TestValueTypeField ()
+    {
+      Test<UnassignedReadonlyFieldIssue>(@"class Test
 {
 	readonly int fooBar;
 }", @"class Test
@@ -61,35 +61,35 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 	readonly int fooBar;
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<UnassignedReadonlyFieldIssue>(@"class Test
+    
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<UnassignedReadonlyFieldIssue>(@"class Test
 {
 	// ReSharper disable once UnassignedReadonlyField.Compiler
 	readonly object fooBar;
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestPragmaDisable ()
-		{
-			TestWrongContext<UnassignedReadonlyFieldIssue>(@"class Test
+    
+    [Test]
+    public void TestPragmaDisable ()
+    {
+      TestWrongContext<UnassignedReadonlyFieldIssue>(@"class Test
 {
 	#pragma warning disable 649
 	readonly int test;
 	#pragma warning restore 649
 }");
-		}
+    }
 
-		[Test]
-		public void TestAlreadyInitalized ()
-		{
-			TestWrongContext<UnassignedReadonlyFieldIssue>(@"class Test
+    [Test]
+    public void TestAlreadyInitalized ()
+    {
+      TestWrongContext<UnassignedReadonlyFieldIssue>(@"class Test
 {
 	public Test (object fooBar)
 	{
@@ -97,12 +97,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 	readonly object fooBar;
 }");
-		}
+    }
 
-		[Test]
-		public void TestAlreadyInitalizedCase2 ()
-		{
-			TestWrongContext<UnassignedReadonlyFieldIssue>(@"
+    [Test]
+    public void TestAlreadyInitalizedCase2 ()
+    {
+      TestWrongContext<UnassignedReadonlyFieldIssue>(@"
 using System;
 public class FooBar
 {
@@ -119,16 +119,16 @@ public class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPartial ()
-		{
-			TestWrongContext<UnassignedReadonlyFieldIssue>(@"partial class Test
+    [Test]
+    public void TestPartial ()
+    {
+      TestWrongContext<UnassignedReadonlyFieldIssue>(@"partial class Test
 {
 	readonly object fooBar;
 }");
-		}
-	}
+    }
+  }
 }
 

@@ -30,30 +30,30 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public delegate void SolutionItemRenamedEventHandler (object sender, SolutionItemRenamedEventArgs e);
-	
-	public class SolutionItemRenamedEventArgs : SolutionItemEventArgs
-	{ 
-		string oldName;
-		string newName;
-		
-		public SolutionItemRenamedEventArgs (SolutionFolderItem node, string oldName, string newName)
-		: base (node)
-		{
-			this.oldName = oldName;
-			this.newName = newName;
-		}
-		
-		public string OldName {
-			get {
-				return oldName;
-			}
-		}
-		
-		public string NewName {
-			get {
-				return newName;
-			}
-		}
-	}
+  public delegate void SolutionItemRenamedEventHandler (object sender, SolutionItemRenamedEventArgs e);
+  
+  public class SolutionItemRenamedEventArgs : SolutionItemEventArgs
+  { 
+    string oldName;
+    string newName;
+    
+    public SolutionItemRenamedEventArgs (SolutionFolderItem node, string oldName, string newName)
+    : base (node)
+    {
+      this.oldName = oldName;
+      this.newName = newName;
+    }
+    
+    public string OldName {
+      get {
+        return oldName;
+      }
+    }
+    
+    public string NewName {
+      get {
+        return newName;
+      }
+    }
+  }
 }

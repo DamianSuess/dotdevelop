@@ -37,110 +37,110 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	[DefaultServiceImplementation]
-	public class HelpService: Service
-	{
-		RootTree helpTree;
-		bool helpTreeInitialized;
-		object helpTreeLock = new object ();
-		HashSet<string> sources = new HashSet<string> ();
+  [DefaultServiceImplementation]
+  public class HelpService: Service
+  {
+    RootTree helpTree;
+    bool helpTreeInitialized;
+    object helpTreeLock = new object ();
+    HashSet<string> sources = new HashSet<string> ();
 
-		protected override Task OnInitialize (ServiceProvider serviceProvider)
-		{
-			// Starts loading the MonoDoc tree in the background.
-			ThreadPool.QueueUserWorkItem (delegate {
-				// Load the help tree asynchronously. Reduces startup time.
-				InitializeHelpTree ();
-			});
-			return Task.CompletedTask;
-		}
-		
-		//FIXME: allow adding sources without restart when extension installed (will need to be async)
-		// will also be tricky we cause we'll also have update any running MonoDoc viewer
-		void InitializeHelpTree ()
-		{
-			lock (helpTreeLock) {
-				if (helpTreeInitialized)
-					return;
+    protected override Task OnInitialize (ServiceProvider serviceProvider)
+    {
+      // Starts loading the MonoDoc tree in the background.
+      ThreadPool.QueueUserWorkItem (delegate {
+        // Load the help tree asynchronously. Reduces startup time.
+        InitializeHelpTree ();
+      });
+      return Task.CompletedTask;
+    }
+    
+    //FIXME: allow adding sources without restart when extension installed (will need to be async)
+    // will also be tricky we cause we'll also have update any running MonoDoc viewer
+    void InitializeHelpTree ()
+    {
+      lock (helpTreeLock) {
+        if (helpTreeInitialized)
+          return;
 
-				// Only attempt on Windows if we can find monodoc.xml (currently not the case).
-				// This avoids a first-chance FileNotFoundException in LoadTree.
-				if (Platform.IsWindows && !File.Exists (Path.Combine (AppDomain.CurrentDomain.BaseDirectory, "monodoc.xml"))) {
-					LoggingService.LogInfo ("Optional local Monodoc documentation is not installed.");
-					helpTreeInitialized = true;
-					return;
-				}
+        // Only attempt on Windows if we can find monodoc.xml (currently not the case).
+        // This avoids a first-chance FileNotFoundException in LoadTree.
+        if (Platform.IsWindows && !File.Exists (Path.Combine (AppDomain.CurrentDomain.BaseDirectory, "monodoc.xml"))) {
+          LoggingService.LogInfo ("Optional local Monodoc documentation is not installed.");
+          helpTreeInitialized = true;
+          return;
+        }
 
-				var timer = Counters.HelpServiceInitialization.BeginTiming ();
-				
-				try {
-					helpTree = RootTree.LoadTree ();
-					
-					foreach (var node in AddinManager.GetExtensionNodes ("/MonoDevelop/ProjectModel/MonoDocSources"))
-						sources.Add (((MonoDocSourceNode)node).Directory);
+        var timer = Counters.HelpServiceInitialization.BeginTiming ();
+        
+        try {
+          helpTree = RootTree.LoadTree ();
+          
+          foreach (var node in AddinManager.GetExtensionNodes ("/MonoDevelop/ProjectModel/MonoDocSources"))
+            sources.Add (((MonoDocSourceNode)node).Directory);
 
-					if (Platform.IsWindows) {
-						// windoc defines a special external directory used by XA. we need to read these docs too.
-						// Not sure why it wasn't defined in monodoc.dll
-						var commonAppData = Environment.GetFolderPath (Environment.SpecialFolder.CommonApplicationData);
-						sources.Add (Path.Combine (commonAppData, "Monodoc"));
-					}
-					
-					//remove nonexistent sources
-					foreach (var s in sources.ToList ().Where (d => !Directory.Exists (d)))
-						sources.Remove (s);
-					
-					foreach (var s in sources)
-						helpTree.AddSource (s);
-							
-				} catch (Exception ex) {
-					if (!(ex is ThreadAbortException) && !(ex.InnerException is ThreadAbortException))
-						LoggingService.LogError ("Monodoc documentation tree could not be loaded.", ex);
-				} finally {
-					helpTreeInitialized = true;
-					timer.End ();
-				}
-			}
-		}
-		
-		/// <summary>
-		/// A MonoDoc docs tree.
-		/// </summary>
-		/// <remarks>
-		/// The tree is background-loaded the help service, and accessing the property will block until it is finished 
-		/// loading. If you don't wish to block, check the <see cref="TreeInitialized"/> property first.
-		///  </remarks>
-		public RootTree HelpTree {
-			get {
-				lock (helpTreeLock) {
-					if (!helpTreeInitialized)
-						InitializeHelpTree ();
-					return helpTree;
-				}
-			}
-		}
-		
-		/// <summary>
-		/// Whether the MonoDoc docs tree has finished loading.
-		/// </summary>
-		public bool TreeInitialized {
-			get {
-				return helpTreeInitialized;
-			}
-		}
-		
-		public IEnumerable<string> Sources {
-			get { return sources; }
-		}
-		
-		//note: this method is very careful to check that the generated URLs exist in MonoDoc
-		//because if we send nonexistent URLS to MonoDoc, it shows empty pages
-		public string GetMonoDocHelpUrl (Microsoft.CodeAnalysis.ISymbol result)
-		{
-			if (result == null)
-				return null;
-			return result.GetDocumentationCommentId ();
-		}
-	}
+          if (Platform.IsWindows) {
+            // windoc defines a special external directory used by XA. we need to read these docs too.
+            // Not sure why it wasn't defined in monodoc.dll
+            var commonAppData = Environment.GetFolderPath (Environment.SpecialFolder.CommonApplicationData);
+            sources.Add (Path.Combine (commonAppData, "Monodoc"));
+          }
+          
+          //remove nonexistent sources
+          foreach (var s in sources.ToList ().Where (d => !Directory.Exists (d)))
+            sources.Remove (s);
+          
+          foreach (var s in sources)
+            helpTree.AddSource (s);
+              
+        } catch (Exception ex) {
+          if (!(ex is ThreadAbortException) && !(ex.InnerException is ThreadAbortException))
+            LoggingService.LogError ("Monodoc documentation tree could not be loaded.", ex);
+        } finally {
+          helpTreeInitialized = true;
+          timer.End ();
+        }
+      }
+    }
+    
+    /// <summary>
+    /// A MonoDoc docs tree.
+    /// </summary>
+    /// <remarks>
+    /// The tree is background-loaded the help service, and accessing the property will block until it is finished 
+    /// loading. If you don't wish to block, check the <see cref="TreeInitialized"/> property first.
+    ///  </remarks>
+    public RootTree HelpTree {
+      get {
+        lock (helpTreeLock) {
+          if (!helpTreeInitialized)
+            InitializeHelpTree ();
+          return helpTree;
+        }
+      }
+    }
+    
+    /// <summary>
+    /// Whether the MonoDoc docs tree has finished loading.
+    /// </summary>
+    public bool TreeInitialized {
+      get {
+        return helpTreeInitialized;
+      }
+    }
+    
+    public IEnumerable<string> Sources {
+      get { return sources; }
+    }
+    
+    //note: this method is very careful to check that the generated URLs exist in MonoDoc
+    //because if we send nonexistent URLS to MonoDoc, it shows empty pages
+    public string GetMonoDocHelpUrl (Microsoft.CodeAnalysis.ISymbol result)
+    {
+      if (result == null)
+        return null;
+      return result.GetDocumentationCommentId ();
+    }
+  }
 }
 

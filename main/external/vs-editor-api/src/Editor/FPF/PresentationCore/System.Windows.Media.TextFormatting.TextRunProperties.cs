@@ -20,15 +20,15 @@ using System.Windows;
 
 namespace System.Windows.Media.TextFormatting
 {
-	/// <summary>
-	/// Properties that can change from one run to the next, such as typeface or foreground brush.
-	/// </summary>
-	/// <remarks>
-	/// The client provides a concrete implementation of this abstract run properties class. This
-	/// allows client to implement their run properties the way that fits with their run formatting
-	/// store.
-	/// </remarks>
-	public abstract class TextRunProperties
-	{
-	}
+  /// <summary>
+  /// Properties that can change from one run to the next, such as typeface or foreground brush.
+  /// </summary>
+  /// <remarks>
+  /// The client provides a concrete implementation of this abstract run properties class. This
+  /// allows client to implement their run properties the way that fits with their run formatting
+  /// store.
+  /// </remarks>
+  public abstract class TextRunProperties
+  {
+  }
 }

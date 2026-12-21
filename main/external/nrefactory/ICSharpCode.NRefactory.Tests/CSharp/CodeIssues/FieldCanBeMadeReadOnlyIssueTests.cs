@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class FieldCanBeMadeReadOnlyIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInitializedField ()
-		{
-			Test<FieldCanBeMadeReadOnlyIssue>(@"class Test
+  [TestFixture]
+  public class FieldCanBeMadeReadOnlyIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInitializedField ()
+    {
+      Test<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	object fooBar = new object ();
 	public static void Main (string[] args)
@@ -49,12 +49,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFieldAssignedInConstructor ()
-		{
-			Test<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    [Test]
+    public void TestFieldAssignedInConstructor ()
+    {
+      Test<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	object fooBar;
 	public Test ()
@@ -77,12 +77,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
-	
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    }
+  
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	// ReSharper disable once FieldCanBeMadeReadOnly.Local
 	object fooBar = new object ();
@@ -91,13 +91,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestFactoryMethod ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    [Test]
+    public void TestFactoryMethod ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	object fooBar;
 	
@@ -108,12 +108,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFactoryMethodCase2 ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    [Test]
+    public void TestFactoryMethodCase2 ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	object fooBar;
 	
@@ -123,13 +123,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestUninitalizedValueTypeField ()
-		{
-			Test<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    [Test]
+    public void TestUninitalizedValueTypeField ()
+    {
+      Test<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	int fooBar;
 	public Test ()
@@ -144,13 +144,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		fooBar = 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInitalizedValueTypeField ()
-		{
-			// Is handled by the 'to const' issue.
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    [Test]
+    public void TestInitalizedValueTypeField ()
+    {
+      // Is handled by the 'to const' issue.
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	int fooBar = 12;
 	public void FooBar ()
@@ -158,13 +158,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		System.Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestSpecializedFieldBug ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"
+    [Test]
+    public void TestSpecializedFieldBug ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"
 using System;
 class Test<T> where T : IDisposable
 {
@@ -174,13 +174,13 @@ class Test<T> where T : IDisposable
 		fooBar = null;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestFieldAssignedInConstructorLambda ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"
+    [Test]
+    public void TestFieldAssignedInConstructorLambda ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"
 using System;
 
 class Test
@@ -192,12 +192,12 @@ class Test
 		act = o => { fooBar = o; };
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void MutableStruct ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    [Test]
+    public void MutableStruct ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	MutableStruct m;
 	public static void Main (string[] args)
@@ -212,21 +212,21 @@ struct MutableStruct {
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestUnassignedField ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
+    [Test]
+    public void TestUnassignedField ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"class Test
 {
 	object fooBar;
 }");
-		}
+    }
 
-		[Test]
-		public void TestPartial ()
-		{
-			TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"partial class Test
+    [Test]
+    public void TestPartial ()
+    {
+      TestWrongContext<FieldCanBeMadeReadOnlyIssue>(@"partial class Test
 {
 	object fooBar = new object ();
 	public static void Main (string[] args)
@@ -234,7 +234,7 @@ struct MutableStruct {
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

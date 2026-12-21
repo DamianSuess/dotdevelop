@@ -29,14 +29,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateEnumValueTests: ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleEnum()
-		{
-			Test<CreateEnumValue>(
-				@"enum Foo
+  [TestFixture]
+  public class CreateEnumValueTests: ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleEnum()
+    {
+      Test<CreateEnumValue>(
+        @"enum Foo
 {
     Bar
 }
@@ -76,15 +76,15 @@ class Program
     }
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 16663 - Enum constants with Flags are not recognized
-		/// </summary>
-		[Test]
-		public void TestBug16663()
-		{
-			Test<CreateEnumValue>(@"
+    /// <summary>
+    /// Bug 16663 - Enum constants with Flags are not recognized
+    /// </summary>
+    [Test]
+    public void TestBug16663()
+    {
+      Test<CreateEnumValue>(@"
 public enum MyEnum
 {
 }
@@ -110,13 +110,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestBug16663_Case2()
-		{
-			Test<CreateEnumValue>(@"
+    [Test]
+    public void TestBug16663_Case2()
+    {
+      Test<CreateEnumValue>(@"
 public enum MyEnum
 {
 }
@@ -142,7 +142,7 @@ class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

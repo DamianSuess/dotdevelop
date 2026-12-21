@@ -36,100 +36,100 @@ using System.Text;
 
 namespace MonoDevelop.MacIntegration
 {
-	class SelectEncodingPopUpButton : NSPopUpButton
-	{
-		ObjCRuntime.Selector itemActivationSel = new ObjCRuntime.Selector ("itemActivated:");
-		ObjCRuntime.Selector addRemoveActivationSel = new ObjCRuntime.Selector ("addRemoveActivated:");
-		
-		NSMenuItem autoDetectedItem, addRemoveItem;
-		
-		public SelectEncodingPopUpButton (bool showAutoDetected)
-		{
-			Cell.UsesItemFromMenu = false;
-			
-			if (showAutoDetected) {
-				autoDetectedItem = new NSMenuItem {
-					Title = GettextCatalog.GetString ("Auto Detected"),
-					Tag = -1,
-					Target = this,
-					Action = itemActivationSel,
-				};
-			}
-			
-			addRemoveItem = new NSMenuItem {
-				Title = GettextCatalog.GetString ("Add or Remove..."),
-				Tag = -20,
-				Target = this,
-				Action = addRemoveActivationSel,
-			};
-			
-			Populate (false);
-		}
-		
-		public TextEncoding SelectedEncoding {
-			get {
-				var idx = Cell.MenuItem.Tag;
-				if (idx <= 0)
-					return null;
-				return TextEncoding.ConversionEncodings [idx - 1];
-			}
-			set {
-				NSMenuItem item = null;
-				int i = 1;
-				foreach (var e in TextEncoding.ConversionEncodings) {
-					if (e == value) {
-						item = Menu.ItemWithTag (i);
-						break;
-					}
-					i++;
-				}
-				Cell.SelectItem (Cell.MenuItem = item ?? Cell.Menu.ItemAt (0));
-			}
-		}
-		
-		void Populate (bool clear)
-		{
-			if (clear)
-				Menu.RemoveAllItems ();
-				
+  class SelectEncodingPopUpButton : NSPopUpButton
+  {
+    ObjCRuntime.Selector itemActivationSel = new ObjCRuntime.Selector ("itemActivated:");
+    ObjCRuntime.Selector addRemoveActivationSel = new ObjCRuntime.Selector ("addRemoveActivated:");
+    
+    NSMenuItem autoDetectedItem, addRemoveItem;
+    
+    public SelectEncodingPopUpButton (bool showAutoDetected)
+    {
+      Cell.UsesItemFromMenu = false;
+      
+      if (showAutoDetected) {
+        autoDetectedItem = new NSMenuItem {
+          Title = GettextCatalog.GetString ("Auto Detected"),
+          Tag = -1,
+          Target = this,
+          Action = itemActivationSel,
+        };
+      }
+      
+      addRemoveItem = new NSMenuItem {
+        Title = GettextCatalog.GetString ("Add or Remove..."),
+        Tag = -20,
+        Target = this,
+        Action = addRemoveActivationSel,
+      };
+      
+      Populate (false);
+    }
+    
+    public TextEncoding SelectedEncoding {
+      get {
+        var idx = Cell.MenuItem.Tag;
+        if (idx <= 0)
+          return null;
+        return TextEncoding.ConversionEncodings [idx - 1];
+      }
+      set {
+        NSMenuItem item = null;
+        int i = 1;
+        foreach (var e in TextEncoding.ConversionEncodings) {
+          if (e == value) {
+            item = Menu.ItemWithTag (i);
+            break;
+          }
+          i++;
+        }
+        Cell.SelectItem (Cell.MenuItem = item ?? Cell.Menu.ItemAt (0));
+      }
+    }
+    
+    void Populate (bool clear)
+    {
+      if (clear)
+        Menu.RemoveAllItems ();
+        
 
-			if (autoDetectedItem != null) {
-				Menu.AddItem (autoDetectedItem);
-				Cell.MenuItem = autoDetectedItem;
-				Menu.AddItem (NSMenuItem.SeparatorItem);
-			}
-			
-			int i = 1;
-			foreach (var e in TextEncoding.ConversionEncodings) {
-				Menu.AddItem (new NSMenuItem {
-					Title = string.Format ("{0} ({1})", e.Name, e.Id),
-					Tag = i++,
-					Target = this,
-					Action = itemActivationSel,
-				});
-			}
-			
-			Menu.AddItem (NSMenuItem.SeparatorItem);
-			Menu.AddItem (addRemoveItem);
-		}
-		
-		[Export ("addRemoveActivated:")]
-		void HandleAddRemoveItemActivated (NSObject sender)
-		{
-			Cell.SelectItem (Cell.MenuItem);
-			
-			var selection = SelectedEncoding;
-			var dlg = new SelectEncodingPanel ();
-			if (dlg.RunModalSheet (Window) != 0) {
-				Populate (true);
-				SelectedEncoding = selection;
-			}
-		}
-		
-		[Export ("itemActivated:")]
-		void HandleItemActivated (NSObject sender)
-		{
-			Cell.MenuItem = (NSMenuItem)sender;
-		}
-	}
+      if (autoDetectedItem != null) {
+        Menu.AddItem (autoDetectedItem);
+        Cell.MenuItem = autoDetectedItem;
+        Menu.AddItem (NSMenuItem.SeparatorItem);
+      }
+      
+      int i = 1;
+      foreach (var e in TextEncoding.ConversionEncodings) {
+        Menu.AddItem (new NSMenuItem {
+          Title = string.Format ("{0} ({1})", e.Name, e.Id),
+          Tag = i++,
+          Target = this,
+          Action = itemActivationSel,
+        });
+      }
+      
+      Menu.AddItem (NSMenuItem.SeparatorItem);
+      Menu.AddItem (addRemoveItem);
+    }
+    
+    [Export ("addRemoveActivated:")]
+    void HandleAddRemoveItemActivated (NSObject sender)
+    {
+      Cell.SelectItem (Cell.MenuItem);
+      
+      var selection = SelectedEncoding;
+      var dlg = new SelectEncodingPanel ();
+      if (dlg.RunModalSheet (Window) != 0) {
+        Populate (true);
+        SelectedEncoding = selection;
+      }
+    }
+    
+    [Export ("itemActivated:")]
+    void HandleItemActivated (NSObject sender)
+    {
+      Cell.MenuItem = (NSMenuItem)sender;
+    }
+  }
 }

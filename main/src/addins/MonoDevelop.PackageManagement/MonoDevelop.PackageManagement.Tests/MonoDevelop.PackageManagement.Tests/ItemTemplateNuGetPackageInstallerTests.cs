@@ -36,179 +36,179 @@ using UnitTests;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class ItemTemplateNuGetPackageInstallerTests : TestBase
-	{
-		ItemTemplateNuGetPackageInstaller installer;
-		FakeBackgroundPackageActionRunner runner;
-		DummyDotNetProject dotNetProject;
-		List<InstallNuGetPackageAction> actionsRun;
-		InstallNuGetPackageAction installActionRun;
-		ProgressMonitorStatusMessage statusMessage;
+  [TestFixture]
+  public class ItemTemplateNuGetPackageInstallerTests : TestBase
+  {
+    ItemTemplateNuGetPackageInstaller installer;
+    FakeBackgroundPackageActionRunner runner;
+    DummyDotNetProject dotNetProject;
+    List<InstallNuGetPackageAction> actionsRun;
+    InstallNuGetPackageAction installActionRun;
+    ProgressMonitorStatusMessage statusMessage;
 
-		void CreateInstaller ()
-		{
-			dotNetProject = CreateDotNetProject ();
+    void CreateInstaller ()
+    {
+      dotNetProject = CreateDotNetProject ();
 
-			actionsRun = new List<InstallNuGetPackageAction> ();
-			runner = new FakeBackgroundPackageActionRunner ();
-			runner.RunActions = OnBackgroundActionRunActions;
+      actionsRun = new List<InstallNuGetPackageAction> ();
+      runner = new FakeBackgroundPackageActionRunner ();
+      runner.RunActions = OnBackgroundActionRunActions;
 
-			installer = new ItemTemplateNuGetPackageInstaller (runner);
-		}
+      installer = new ItemTemplateNuGetPackageInstaller (runner);
+    }
 
-		void OnBackgroundActionRunActions (ProgressMonitorStatusMessage message, IEnumerable<IPackageAction> actions, bool clearConsole)
-		{
-			statusMessage = message;
-			actionsRun = actions.OfType<InstallNuGetPackageAction> ().ToList ();
-			installActionRun = actions.FirstOrDefault () as InstallNuGetPackageAction;
-		}
+    void OnBackgroundActionRunActions (ProgressMonitorStatusMessage message, IEnumerable<IPackageAction> actions, bool clearConsole)
+    {
+      statusMessage = message;
+      actionsRun = actions.OfType<InstallNuGetPackageAction> ().ToList ();
+      installActionRun = actions.FirstOrDefault () as InstallNuGetPackageAction;
+    }
 
-		static DummyDotNetProject CreateDotNetProject (string projectName = "MyProject")
-		{
-			FilePath directory = Util.CreateTmpDir (projectName);
-			var fileName = directory.Combine (projectName + ".csproj");
+    static DummyDotNetProject CreateDotNetProject (string projectName = "MyProject")
+    {
+      FilePath directory = Util.CreateTmpDir (projectName);
+      var fileName = directory.Combine (projectName + ".csproj");
 
-			var project = new DummyDotNetProject ();
-			project.Name = projectName;
-			project.FileName = fileName;
+      var project = new DummyDotNetProject ();
+      project.Name = projectName;
+      project.FileName = fileName;
 
-			var solution = new Solution ();
-			solution.FileName = fileName.ChangeExtension (".sln");
-			solution.RootFolder.AddItem (project);
+      var solution = new Solution ();
+      solution.FileName = fileName.ChangeExtension (".sln");
+      solution.RootFolder.AddItem (project);
 
-			return project;
-		}
+      return project;
+    }
 
-		Task InstallOneNuGetPackage (string packageId, string packageVersion)
-		{
-			var packageReference = new TemplatePackageReference (packageId, packageVersion);
+    Task InstallOneNuGetPackage (string packageId, string packageVersion)
+    {
+      var packageReference = new TemplatePackageReference (packageId, packageVersion);
 
-			return installer.Run (dotNetProject, new [] { packageReference });
-		}
+      return installer.Run (dotNetProject, new [] { packageReference });
+    }
 
-		Task InstallTwoNuGetPackages (string packageId1, string packageVersion1, string packageId2, string packageVersion2)
-		{
-			var packages = new [] {
-				new TemplatePackageReference (packageId1, packageVersion1),
-				new TemplatePackageReference (packageId2, packageVersion2)
-			};
+    Task InstallTwoNuGetPackages (string packageId1, string packageVersion1, string packageId2, string packageVersion2)
+    {
+      var packages = new [] {
+        new TemplatePackageReference (packageId1, packageVersion1),
+        new TemplatePackageReference (packageId2, packageVersion2)
+      };
 
-			return installer.Run (dotNetProject, packages);
-		}
+      return installer.Run (dotNetProject, packages);
+    }
 
-		void AddPackageToProject (string packageId, string packageVersion)
-		{
-			var packageReference = ProjectPackageReference.Create (packageId, packageVersion);
-			dotNetProject.Items.Add (packageReference);
-		}
+    void AddPackageToProject (string packageId, string packageVersion)
+    {
+      var packageReference = ProjectPackageReference.Create (packageId, packageVersion);
+      dotNetProject.Items.Add (packageReference);
+    }
 
-		[TearDown]
-		public override void TearDown ()
-		{
-			base.TearDown ();
+    [TearDown]
+    public override void TearDown ()
+    {
+      base.TearDown ();
 
-			statusMessage = null;
-			installActionRun = null;
-		}
+      statusMessage = null;
+      installActionRun = null;
+    }
 
-		[Test]
-		public async Task InstallOneNuGetPackage ()
-		{
-			CreateInstaller ();
+    [Test]
+    public async Task InstallOneNuGetPackage ()
+    {
+      CreateInstaller ();
 
-			await InstallOneNuGetPackage ("Test", "1.2");
+      await InstallOneNuGetPackage ("Test", "1.2");
 
-			Assert.AreEqual ("Test", installActionRun.PackageId);
-			Assert.AreEqual ("1.2", installActionRun.Version.ToString ());
-			Assert.AreEqual ("Adding Test...", statusMessage.Status);
-		}
+      Assert.AreEqual ("Test", installActionRun.PackageId);
+      Assert.AreEqual ("1.2", installActionRun.Version.ToString ());
+      Assert.AreEqual ("Adding Test...", statusMessage.Status);
+    }
 
-		[Test]
-		public async Task InstallTwoNuGetPackages ()
-		{
-			CreateInstaller ();
+    [Test]
+    public async Task InstallTwoNuGetPackages ()
+    {
+      CreateInstaller ();
 
-			await InstallTwoNuGetPackages ("TestA", "1.2", "TestB", "2.3");
+      await InstallTwoNuGetPackages ("TestA", "1.2", "TestB", "2.3");
 
-			Assert.AreEqual ("TestA", actionsRun [0].PackageId);
-			Assert.AreEqual ("1.2", actionsRun [0].Version.ToString ());
-			Assert.AreEqual ("TestB", actionsRun [1].PackageId);
-			Assert.AreEqual ("2.3", actionsRun [1].Version.ToString ());
-			Assert.AreEqual ("Adding 2 packages...", statusMessage.Status);
-		}
+      Assert.AreEqual ("TestA", actionsRun [0].PackageId);
+      Assert.AreEqual ("1.2", actionsRun [0].Version.ToString ());
+      Assert.AreEqual ("TestB", actionsRun [1].PackageId);
+      Assert.AreEqual ("2.3", actionsRun [1].Version.ToString ());
+      Assert.AreEqual ("Adding 2 packages...", statusMessage.Status);
+    }
 
-		[Test]
-		public async Task NoPackages_NoBackgroundActionStarted ()
-		{
-			CreateInstaller ();
+    [Test]
+    public async Task NoPackages_NoBackgroundActionStarted ()
+    {
+      CreateInstaller ();
 
-			await installer.Run (dotNetProject, new TemplatePackageReference [0]);
+      await installer.Run (dotNetProject, new TemplatePackageReference [0]);
 
-			Assert.IsNull (statusMessage);
-		}
+      Assert.IsNull (statusMessage);
+    }
 
-		[Test]
-		public async Task InstallOneNuGetPackage_PackageAlreadyInstalled_PackageIsNotInstalled ()
-		{
-			CreateInstaller ();
-			AddPackageToProject ("Test", "1.2");
+    [Test]
+    public async Task InstallOneNuGetPackage_PackageAlreadyInstalled_PackageIsNotInstalled ()
+    {
+      CreateInstaller ();
+      AddPackageToProject ("Test", "1.2");
 
-			await InstallOneNuGetPackage ("Test", "1.2");
+      await InstallOneNuGetPackage ("Test", "1.2");
 
-			Assert.AreEqual (0, actionsRun.Count);
-			Assert.IsNull (installActionRun);
-		}
+      Assert.AreEqual (0, actionsRun.Count);
+      Assert.IsNull (installActionRun);
+    }
 
-		[Test]
-		public async Task InstallOneNuGetPackage_PackageAlreadyInstalledWithDifferentCase_PackageIsNotInstalled ()
-		{
-			CreateInstaller ();
-			AddPackageToProject ("TEST", "1.2");
+    [Test]
+    public async Task InstallOneNuGetPackage_PackageAlreadyInstalledWithDifferentCase_PackageIsNotInstalled ()
+    {
+      CreateInstaller ();
+      AddPackageToProject ("TEST", "1.2");
 
-			await InstallOneNuGetPackage ("Test", "1.2");
+      await InstallOneNuGetPackage ("Test", "1.2");
 
-			Assert.AreEqual (0, actionsRun.Count);
-			Assert.IsNull (installActionRun);
-		}
+      Assert.AreEqual (0, actionsRun.Count);
+      Assert.IsNull (installActionRun);
+    }
 
-		[Test]
-		public async Task InstallOneNuGetPackage_OlderPackageInstalled_PackageIsInstalled ()
-		{
-			CreateInstaller ();
-			AddPackageToProject ("Test", "1.1");
+    [Test]
+    public async Task InstallOneNuGetPackage_OlderPackageInstalled_PackageIsInstalled ()
+    {
+      CreateInstaller ();
+      AddPackageToProject ("Test", "1.1");
 
-			await InstallOneNuGetPackage ("Test", "1.2");
+      await InstallOneNuGetPackage ("Test", "1.2");
 
-			Assert.AreEqual (1, actionsRun.Count);
-			Assert.AreEqual ("Test", installActionRun.PackageId);
-			Assert.AreEqual ("1.2", installActionRun.Version.ToString ());
-		}
+      Assert.AreEqual (1, actionsRun.Count);
+      Assert.AreEqual ("Test", installActionRun.PackageId);
+      Assert.AreEqual ("1.2", installActionRun.Version.ToString ());
+    }
 
-		[Test]
-		public async Task InstallOnePrereleaseNuGetPackage_OlderPrereleasePackageInstalled_PackageIsInstalled ()
-		{
-			CreateInstaller ();
-			AddPackageToProject ("Test", "1.1-beta1");
+    [Test]
+    public async Task InstallOnePrereleaseNuGetPackage_OlderPrereleasePackageInstalled_PackageIsInstalled ()
+    {
+      CreateInstaller ();
+      AddPackageToProject ("Test", "1.1-beta1");
 
-			await InstallOneNuGetPackage ("Test", "1.1-beta2");
+      await InstallOneNuGetPackage ("Test", "1.1-beta2");
 
-			Assert.AreEqual (1, actionsRun.Count);
-			Assert.AreEqual ("Test", installActionRun.PackageId);
-			Assert.AreEqual ("1.1-beta2", installActionRun.Version.ToString ());
-		}
+      Assert.AreEqual (1, actionsRun.Count);
+      Assert.AreEqual ("Test", installActionRun.PackageId);
+      Assert.AreEqual ("1.1-beta2", installActionRun.Version.ToString ());
+    }
 
-		[Test]
-		public async Task InstallOneNuGetPackage_PrereleasePackageInstalled_PackageIsInstalled ()
-		{
-			CreateInstaller ();
-			AddPackageToProject ("Test", "1.1-beta1");
+    [Test]
+    public async Task InstallOneNuGetPackage_PrereleasePackageInstalled_PackageIsInstalled ()
+    {
+      CreateInstaller ();
+      AddPackageToProject ("Test", "1.1-beta1");
 
-			await InstallOneNuGetPackage ("Test", "1.1");
+      await InstallOneNuGetPackage ("Test", "1.1");
 
-			Assert.AreEqual (1, actionsRun.Count);
-			Assert.AreEqual ("Test", installActionRun.PackageId);
-			Assert.AreEqual ("1.1", installActionRun.Version.ToString ());
-		}
-	}
+      Assert.AreEqual (1, actionsRun.Count);
+      Assert.AreEqual ("Test", installActionRun.PackageId);
+      Assert.AreEqual ("1.1", installActionRun.Version.ToString ());
+    }
+  }
 }

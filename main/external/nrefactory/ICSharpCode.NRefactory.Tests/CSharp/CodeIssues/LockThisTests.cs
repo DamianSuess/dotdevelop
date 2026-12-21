@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class LockThisTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestLockThisInMethod ()
-		{
-			var input = @"
+  [TestFixture]
+  public class LockThisTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestLockThisInMethod ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -44,7 +44,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -55,13 +55,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLockThisInGetter ()
-		{
-			var input = @"
+    [Test]
+    public void TestLockThisInGetter ()
+    {
+      var input = @"
 class TestClass
 {
 	int MyProperty {
@@ -73,7 +73,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -86,13 +86,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLockThisInSetter ()
-		{
-			var input = @"
+    [Test]
+    public void TestLockThisInSetter ()
+    {
+      var input = @"
 class TestClass
 {
 	int MyProperty {
@@ -103,7 +103,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -115,13 +115,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLockThisInConstructor ()
-		{
-			var input = @"
+    [Test]
+    public void TestLockThisInConstructor ()
+    {
+      var input = @"
 class TestClass
 {
 	TestClass()
@@ -131,7 +131,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -142,13 +142,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLockThisInDelegate ()
-		{
-			var input = @"
+    [Test]
+    public void TestLockThisInDelegate ()
+    {
+      var input = @"
 class TestClass
 {
 	TestClass()
@@ -161,7 +161,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -175,13 +175,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLockThisInLambda ()
-		{
-			var input = @"
+    [Test]
+    public void TestLockThisInLambda ()
+    {
+      var input = @"
 class TestClass
 {
 	TestClass()
@@ -194,7 +194,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -208,13 +208,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLockParenthesizedThis ()
-		{
-			var input = @"
+    [Test]
+    public void TestLockParenthesizedThis ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -224,7 +224,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -235,13 +235,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestFixMultipleLockThis ()
-		{
-			var input = @"
+    [Test]
+    public void TestFixMultipleLockThis ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -257,7 +257,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -274,12 +274,12 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 2, output, 0);
-		}
-		[Test]
-		public void TestFixMixedLocks ()
-		{
-			var input = @"
+      Test<LockThisIssue> (input, 2, output, 0);
+    }
+    [Test]
+    public void TestFixMixedLocks ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -296,7 +296,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	object locker = new object ();
@@ -314,13 +314,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestLockNonThis ()
-		{
-			var input = @"
+    [Test]
+    public void TestLockNonThis ()
+    {
+      var input = @"
 class TestClass
 {
 	object locker = new object ();
@@ -332,13 +332,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 0);
-		}
+      Test<LockThisIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestNestedTypeLock ()
-		{
-			var input = @"
+    [Test]
+    public void TestNestedTypeLock ()
+    {
+      var input = @"
 class TestClass
 {
 	class Nested
@@ -351,7 +351,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 class TestClass
 {
 	class Nested
@@ -365,13 +365,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue>(input, 1, output);
-		}
+      Test<LockThisIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestMethodSynchronized ()
-		{
-			var input = @"
+    [Test]
+    public void TestMethodSynchronized ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -382,7 +382,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -395,13 +395,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestMethodWithSynchronizedValue ()
-		{
-			var input = @"
+    [Test]
+    public void TestMethodWithSynchronizedValue ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -412,7 +412,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -425,13 +425,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestMethodHasSynchronized ()
-		{
-			var input = @"
+    [Test]
+    public void TestMethodHasSynchronized ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -442,7 +442,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -456,13 +456,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestMethodNotSynchronized ()
-		{
-			var input = @"
+    [Test]
+    public void TestMethodNotSynchronized ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -473,13 +473,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 0);
-		}
+      Test<LockThisIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestAbstractSynchronized ()
-		{
-			var input = @"
+    [Test]
+    public void TestAbstractSynchronized ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
@@ -487,20 +487,20 @@ abstract class TestClass
 	public abstract void TestMethod ();
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
 	public abstract void TestMethod ();
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestDoubleLocking ()
-		{
-			var input = @"
+    [Test]
+    public void TestDoubleLocking ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
@@ -512,7 +512,7 @@ abstract class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
@@ -526,13 +526,13 @@ abstract class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 2, output, 0);
-		}
+      Test<LockThisIssue> (input, 2, output, 0);
+    }
 
-		[Test]
-		public void TestDelegateLocking ()
-		{
-			var input = @"
+    [Test]
+    public void TestDelegateLocking ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
@@ -546,7 +546,7 @@ abstract class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
@@ -562,13 +562,13 @@ abstract class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 2, output, 0);
-		}
+      Test<LockThisIssue> (input, 2, output, 0);
+    }
 
-		[Test]
-		public void TestLambdaLocking ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambdaLocking ()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
@@ -582,7 +582,7 @@ abstract class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 abstract class TestClass
 {
@@ -598,13 +598,13 @@ abstract class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 2, output, 0);
-		}
+      Test<LockThisIssue> (input, 2, output, 0);
+    }
 
-		[Test]
-		public void TestStaticMethod()
-		{
-			var input = @"
+    [Test]
+    public void TestStaticMethod()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -615,7 +615,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -628,13 +628,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestStaticProperty()
-		{
-			var input = @"
+    [Test]
+    public void TestStaticProperty()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -647,7 +647,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -662,13 +662,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
+      Test<LockThisIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestMixedStaticMethod()
-		{
-			var input = @"
+    [Test]
+    public void TestMixedStaticMethod()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -685,7 +685,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -704,13 +704,13 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 2, output, 0);
-		}
+      Test<LockThisIssue> (input, 2, output, 0);
+    }
 
-		[Test]
-		public void TestNewNameLock()
-		{
-			var input = @"
+    [Test]
+    public void TestNewNameLock()
+    {
+      var input = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -722,7 +722,7 @@ class TestClass
 	}
 }";
 
-			var output = @"
+      var output = @"
 using System.Runtime.CompilerServices;
 class TestClass
 {
@@ -736,7 +736,7 @@ class TestClass
 	}
 }";
 
-			Test<LockThisIssue> (input, 1, output);
-		}
-	}
+      Test<LockThisIssue> (input, 1, output);
+    }
+  }
 }

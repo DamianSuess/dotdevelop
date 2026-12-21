@@ -2,7 +2,7 @@
 // Unit tests for CustomAttributeRocks
 //
 // Authors:
-//	N Lum <nol888@gmail.com>
+//  N Lum <nol888@gmail.com>
 //
 // Copyright (C) 2010 N Lum
 //
@@ -36,26 +36,26 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Interoperability.Com {
 
-	[System.Runtime.InteropServices.ComVisible (true)]
-	public class ExplicitComVisibleClass {
-	}
-	[System.Runtime.InteropServices.ComVisible (false)]
-	public class ExplicitComInvisibleClass {
-	}
+  [System.Runtime.InteropServices.ComVisible (true)]
+  public class ExplicitComVisibleClass {
+  }
+  [System.Runtime.InteropServices.ComVisible (false)]
+  public class ExplicitComInvisibleClass {
+  }
 
-	[TestFixture]
-	public class ComRocksTest {
+  [TestFixture]
+  public class ComRocksTest {
 
-		[Test]
-		public void IsComVisible()
-		{
-			TypeDefinition type = DefinitionLoader.GetTypeDefinition<ExplicitComVisibleClass> ();
-			Assert.IsTrue (type.IsComVisible () ?? false, "true");
-			type = SimpleTypes.Class;
-			Assert.IsNull (type.IsComVisible (), "null");
-			type = DefinitionLoader.GetTypeDefinition<ExplicitComInvisibleClass> ();
-			Assert.IsFalse (type.IsComVisible () ?? true, "false");
-		}
+    [Test]
+    public void IsComVisible()
+    {
+      TypeDefinition type = DefinitionLoader.GetTypeDefinition<ExplicitComVisibleClass> ();
+      Assert.IsTrue (type.IsComVisible () ?? false, "true");
+      type = SimpleTypes.Class;
+      Assert.IsNull (type.IsComVisible (), "null");
+      type = DefinitionLoader.GetTypeDefinition<ExplicitComInvisibleClass> ();
+      Assert.IsFalse (type.IsComVisible () ?? true, "false");
+    }
 
-	}
+  }
 }

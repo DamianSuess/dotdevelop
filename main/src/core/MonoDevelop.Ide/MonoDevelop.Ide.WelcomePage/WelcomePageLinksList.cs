@@ -31,17 +31,17 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomePageLinksList : WelcomePageSection
-	{
-		public WelcomePageLinksList (string title = null, Gtk.IconSize iconSize = IconSize.Menu, bool homogeneous = false, params WelcomePageLinkButton[] links): base (title)
-		{
-			Gtk.VBox box = new VBox ();
-			box.Homogeneous = homogeneous;
-			
-			foreach (var button in links)
-				box.PackStart (button, true, false, 0);
+  public class WelcomePageLinksList : WelcomePageSection
+  {
+    public WelcomePageLinksList (string title = null, Gtk.IconSize iconSize = IconSize.Menu, bool homogeneous = false, params WelcomePageLinkButton[] links): base (title)
+    {
+      Gtk.VBox box = new VBox ();
+      box.Homogeneous = homogeneous;
+      
+      foreach (var button in links)
+        box.PackStart (button, true, false, 0);
 
-			SetContent (box);
-		}
-	}
+      SetContent (box);
+    }
+  }
 }

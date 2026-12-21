@@ -35,62 +35,62 @@ using Roslyn.Utilities;
 
 namespace ICSharpCode.NRefactory6.CSharp
 {
-	static class GeneratedCodeRecognitionService
-	{
-		public static bool IsFileNameForGeneratedCode(string fileName)
-		{
-			if (fileName.StartsWith("TemporaryGeneratedFile_", StringComparison.OrdinalIgnoreCase))
-			{
-				return true;
-			}
+  static class GeneratedCodeRecognitionService
+  {
+    public static bool IsFileNameForGeneratedCode(string fileName)
+    {
+      if (fileName.StartsWith("TemporaryGeneratedFile_", StringComparison.OrdinalIgnoreCase))
+      {
+        return true;
+      }
 
-			string extension = Path.GetExtension(fileName);
-			if (extension != string.Empty)
-			{
-				fileName = Path.GetFileNameWithoutExtension(fileName);
+      string extension = Path.GetExtension(fileName);
+      if (extension != string.Empty)
+      {
+        fileName = Path.GetFileNameWithoutExtension(fileName);
 
-				if (fileName.EndsWith("AssemblyInfo", StringComparison.OrdinalIgnoreCase) ||
-					fileName.EndsWith(".designer", StringComparison.OrdinalIgnoreCase) ||
-					fileName.EndsWith(".generated", StringComparison.OrdinalIgnoreCase) ||
-					fileName.EndsWith(".g", StringComparison.OrdinalIgnoreCase) ||
-					fileName.EndsWith(".g.i", StringComparison.OrdinalIgnoreCase) ||
-					fileName.EndsWith(".AssemblyAttributes", StringComparison.OrdinalIgnoreCase))
-				{
-					return true;
-				}
-			}
+        if (fileName.EndsWith("AssemblyInfo", StringComparison.OrdinalIgnoreCase) ||
+          fileName.EndsWith(".designer", StringComparison.OrdinalIgnoreCase) ||
+          fileName.EndsWith(".generated", StringComparison.OrdinalIgnoreCase) ||
+          fileName.EndsWith(".g", StringComparison.OrdinalIgnoreCase) ||
+          fileName.EndsWith(".g.i", StringComparison.OrdinalIgnoreCase) ||
+          fileName.EndsWith(".AssemblyAttributes", StringComparison.OrdinalIgnoreCase))
+        {
+          return true;
+        }
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		private static IEnumerable<Location> GetPreferredSourceLocations(ISymbol symbol)
-		{
-			var locations = symbol.Locations;
+    private static IEnumerable<Location> GetPreferredSourceLocations(ISymbol symbol)
+    {
+      var locations = symbol.Locations;
 
-			// First return visible source locations if we have them.  Else, go to the non-visible 
-			// source locations.  
-			var visibleSourceLocations = locations.Where(LocationExtensions.IsVisibleSourceLocation);
-			return visibleSourceLocations.Any()
-				? visibleSourceLocations
-					: locations.Where(loc => loc.IsInSource);
-		}
+      // First return visible source locations if we have them.  Else, go to the non-visible 
+      // source locations.  
+      var visibleSourceLocations = locations.Where(LocationExtensions.IsVisibleSourceLocation);
+      return visibleSourceLocations.Any()
+        ? visibleSourceLocations
+          : locations.Where(loc => loc.IsInSource);
+    }
 
-		public static IEnumerable<Location> GetPreferredSourceLocations(Solution solution, ISymbol symbol)
-		{
-			// Prefer non-generated source locations over generated ones.
+    public static IEnumerable<Location> GetPreferredSourceLocations(Solution solution, ISymbol symbol)
+    {
+      // Prefer non-generated source locations over generated ones.
 
-			var sourceLocations = GetPreferredSourceLocations(symbol);
+      var sourceLocations = GetPreferredSourceLocations(symbol);
 
-			var candidateLocationGroups = from c in sourceLocations
-				let doc = solution.GetDocument(c.SourceTree)
-					where doc != null
-				group c by IsFileNameForGeneratedCode(doc.FilePath);
+      var candidateLocationGroups = from c in sourceLocations
+        let doc = solution.GetDocument(c.SourceTree)
+          where doc != null
+        group c by IsFileNameForGeneratedCode(doc.FilePath);
 
-			var generatedSourceLocations = candidateLocationGroups.SingleOrDefault(g => g.Key) ?? SpecializedCollections.EmptyEnumerable<Location>();
-			var nonGeneratedSourceLocations = candidateLocationGroups.SingleOrDefault(g => !g.Key) ?? SpecializedCollections.EmptyEnumerable<Location>();
+      var generatedSourceLocations = candidateLocationGroups.SingleOrDefault(g => g.Key) ?? SpecializedCollections.EmptyEnumerable<Location>();
+      var nonGeneratedSourceLocations = candidateLocationGroups.SingleOrDefault(g => !g.Key) ?? SpecializedCollections.EmptyEnumerable<Location>();
 
-			return nonGeneratedSourceLocations.Any() ? nonGeneratedSourceLocations : generatedSourceLocations;
-		}
-	}
+      return nonGeneratedSourceLocations.Any() ? nonGeneratedSourceLocations : generatedSourceLocations;
+    }
+  }
 }
 

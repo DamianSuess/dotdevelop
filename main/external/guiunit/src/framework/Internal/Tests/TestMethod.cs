@@ -38,14 +38,14 @@ namespace NUnit.Framework.Internal
     /// the Test interface might make it easier to process exceptions
     /// in an object that aggregates a TestMethod in the future.
     /// </summary>
-	public class TestMethod : Test
-	{
-		#region Fields
+  public class TestMethod : Test
+  {
+    #region Fields
 
-		/// <summary>
-		/// The test method
-		/// </summary>
-		internal MethodInfo method;
+    /// <summary>
+    /// The test method
+    /// </summary>
+    internal MethodInfo method;
 
         /// <summary>
         /// A list of all decorators applied to the test by attributes or parameterset arguments
@@ -63,7 +63,7 @@ namespace NUnit.Framework.Internal
 
         #endregion
 
-		#region Constructor
+    #region Constructor
 
         /// <summary>
         /// Initializes a new instance of the <see cref="TestMethod"/> class.
@@ -71,8 +71,8 @@ namespace NUnit.Framework.Internal
         /// <param name="method">The method to be used as a test.</param>
         /// <param name="parentSuite">The suite or fixture to which the new test will be added</param>
         public TestMethod(MethodInfo method, Test parentSuite) 
-			: base( method.ReflectedType ) 
-		{
+      : base( method.ReflectedType ) 
+    {
             this.Name = method.Name;
             this.FullName += "." + this.Name;
 
@@ -93,7 +93,7 @@ namespace NUnit.Framework.Internal
             this.method = method;
         }
 
-		#endregion
+    #endregion
 
         #region Properties
 
@@ -101,10 +101,10 @@ namespace NUnit.Framework.Internal
         /// Gets the method.
         /// </summary>
         /// <value>The method that performs the test.</value>
-		public MethodInfo Method
-		{
-			get { return method; }
-		}
+    public MethodInfo Method
+    {
+      get { return method; }
+    }
 
         /// <summary>
         /// Gets a list of custom decorators for this test.

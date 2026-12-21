@@ -6,12 +6,12 @@ using Mono.Addins;
 
 namespace SnippetsAddin
 {
-	/// <summary>
-	/// Extension point for snippet providers.
-	/// </summary>
-	[TypeExtensionPoint]
-	public interface ISnippetProvider
-	{
-		string GetText (string shortcut);
-	}
+  /// <summary>
+  /// Extension point for snippet providers.
+  /// </summary>
+  [TypeExtensionPoint]
+  public interface ISnippetProvider
+  {
+    string GetText (string shortcut);
+  }
 }

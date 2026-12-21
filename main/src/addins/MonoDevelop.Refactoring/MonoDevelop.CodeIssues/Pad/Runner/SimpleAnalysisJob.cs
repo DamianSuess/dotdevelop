@@ -33,110 +33,110 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace MonoDevelop.CodeIssues
 {
-	/// <summary>
-	/// A simple analysis job.
-	/// </summary>
-	public class SimpleAnalysisJob : IAnalysisJob
-	{
-		object _lock = new object ();
+  /// <summary>
+  /// A simple analysis job.
+  /// </summary>
+  public class SimpleAnalysisJob : IAnalysisJob
+  {
+    object _lock = new object ();
 
-		readonly IList<ProjectFile> files;
+    readonly IList<ProjectFile> files;
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="MonoDevelop.CodeIssues.SimpleAnalysisJob"/> class.
-		/// </summary>
-		/// <param name="files">The files to analyze.</param>
-		public SimpleAnalysisJob (IList<ProjectFile> files)
-		{
-			if (files == null)
-				throw new ArgumentNullException (nameof(files));
-			this.files = files;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MonoDevelop.CodeIssues.SimpleAnalysisJob"/> class.
+    /// </summary>
+    /// <param name="files">The files to analyze.</param>
+    public SimpleAnalysisJob (IList<ProjectFile> files)
+    {
+      if (files == null)
+        throw new ArgumentNullException (nameof(files));
+      this.files = files;
+    }
 
-		public bool IsCompleted {
-			get;
-			private set;
-		}
+    public bool IsCompleted {
+      get;
+      private set;
+    }
 
-		bool IsCancelled {
-			get;
-			set;
-		}
+    bool IsCancelled {
+      get;
+      set;
+    }
 
-		#region IAnalysisJob implementation
+    #region IAnalysisJob implementation
 
-		public event EventHandler<CodeIssueEventArgs> CodeIssueAdded;
+    public event EventHandler<CodeIssueEventArgs> CodeIssueAdded;
 
-		protected virtual void OnCodeIssueAdded (CodeIssueEventArgs args)
-		{
-			var handler = CodeIssueAdded;
-			if (handler != null)
-				handler(this, args);
-		}
+    protected virtual void OnCodeIssueAdded (CodeIssueEventArgs args)
+    {
+      var handler = CodeIssueAdded;
+      if (handler != null)
+        handler(this, args);
+    }
 
-		public IEnumerable<ProjectFile> GetFiles ()
-		{
-			return files;
-		}
+    public IEnumerable<ProjectFile> GetFiles ()
+    {
+      return files;
+    }
 
-		public IEnumerable<BaseCodeIssueProvider> GetIssueProviders (ProjectFile file)
-		{
-			return RefactoringService.GetInspectors (IdeServices.DesktopService.GetMimeTypeForUri (file.Name))
-				.Where (provider => {
-					var severity = provider.GetSeverity ();
-					if (severity == Severity.None || !provider.GetIsEnabled ())
-						return false;
-					return true;
-				});
-		}
+    public IEnumerable<BaseCodeIssueProvider> GetIssueProviders (ProjectFile file)
+    {
+      return RefactoringService.GetInspectors (IdeServices.DesktopService.GetMimeTypeForUri (file.Name))
+        .Where (provider => {
+          var severity = provider.GetSeverity ();
+          if (severity == Severity.None || !provider.GetIsEnabled ())
+            return false;
+          return true;
+        });
+    }
 
-		public void AddResult (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> issues)
-		{
-			OnCodeIssueAdded (new CodeIssueEventArgs(file, provider, issues));
-		}
+    public void AddResult (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> issues)
+    {
+      OnCodeIssueAdded (new CodeIssueEventArgs(file, provider, issues));
+    }
 
-		public void AddError (ProjectFile file, BaseCodeIssueProvider provider)
-		{
-		}
+    public void AddError (ProjectFile file, BaseCodeIssueProvider provider)
+    {
+    }
 
-		public void NotifyCancelled ()
-		{
-			lock (_lock) {
-				IsCancelled = true;
-			}
-		}
+    public void NotifyCancelled ()
+    {
+      lock (_lock) {
+        IsCancelled = true;
+      }
+    }
 
-		event EventHandler<EventArgs> completed;
-		public event EventHandler<EventArgs> Completed {
-			add {
-				completed += value;
-				if (IsCompleted && !IsCancelled)
-					OnCompleted (new EventArgs());
-			}
-			remove {
-				completed += value;
-			}
-		}
+    event EventHandler<EventArgs> completed;
+    public event EventHandler<EventArgs> Completed {
+      add {
+        completed += value;
+        if (IsCompleted && !IsCancelled)
+          OnCompleted (new EventArgs());
+      }
+      remove {
+        completed += value;
+      }
+    }
 
-		protected virtual void OnCompleted (EventArgs e)
-		{
-			var handler = completed;
-			if (handler != null)
-				handler (this, e);
-		}
+    protected virtual void OnCompleted (EventArgs e)
+    {
+      var handler = completed;
+      if (handler != null)
+        handler (this, e);
+    }
 
-		public void SetCompleted ()
-		{
-			bool runEventHandler;
-			lock (_lock) {
-				IsCompleted = true;
-				runEventHandler = !IsCancelled && !IsCompleted;
-			}
-			if (runEventHandler)
-				OnCompleted (new EventArgs());
-		}
+    public void SetCompleted ()
+    {
+      bool runEventHandler;
+      lock (_lock) {
+        IsCompleted = true;
+        runEventHandler = !IsCancelled && !IsCompleted;
+      }
+      if (runEventHandler)
+        OnCompleted (new EventArgs());
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

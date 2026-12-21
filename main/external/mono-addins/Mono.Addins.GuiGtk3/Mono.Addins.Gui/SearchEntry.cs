@@ -32,95 +32,95 @@ using Gtk;
 
 namespace Mono.Addins.GuiGtk3
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	class SearchEntry : EventBox
-	{
-		HBox box = new HBox ();
-		Gtk.Entry entry = new Gtk.Entry ();
-		HoverImageButton iconFind;
-		HoverImageButton iconClean;
-		const int notifyDelay = 50;
-		bool notifying;
-		
-		public SearchEntry ()
-		{
-			entry.HasFrame = false;
-			box.PackStart (entry, true, true, 0);
-			iconFind = new HoverImageButton (IconSize.Menu, Gtk.Stock.Find);
-			box.PackStart (iconFind, false, false, 0);
-			iconClean = new HoverImageButton (IconSize.Menu, Gtk.Stock.Clear);
-			box.PackStart (iconClean, false, false, 0);
-			box.BorderWidth = 1;
-			
-			HeaderBox hbox = new HeaderBox (1,1,1,1);
-			hbox.Show ();
-			hbox.Add (box);
-			Add (hbox);
-			
-			iconClean.BorderWidth = 1;
-			iconClean.CanFocus = false;
-			iconFind.BorderWidth = 1;
-			iconFind.CanFocus = false;
-			
-			iconClean.Clicked += delegate {
-				entry.Text = string.Empty;
-			};
-			
-			iconFind.Clicked += delegate {
-				FireSearch ();
-			};
-			
-			entry.Activated += delegate {
-				FireSearch ();
-			};
-			
-			ShowAll ();
-			UpdateIcon ();
-			
-			entry.Changed += delegate {
-				UpdateIcon ();
-				FireSearch ();
-			};
-		}
-		
-		public event EventHandler TextChanged;
-		
-		public Gtk.Entry Entry {
-			get {
-				return this.entry;
-			}
-			set {
-				entry = value;
-			}
-		}
-		
-		public string Text {
-			get { return entry.Text; }
-		}
-		
-		void UpdateIcon ()
-		{
-			if (entry.Text.Length > 0) {
-				iconFind.Hide ();
-				iconClean.Show ();
-			}
-			else {
-				iconFind.Show ();
-				iconClean.Hide ();
-			}
-		}
-		
-		void FireSearch ()
-		{
-			if (!notifying) {
-				notifying = true;
-				GLib.Timeout.Add (notifyDelay, delegate {
-					notifying = false;
-					if (TextChanged != null)
-						TextChanged (this, EventArgs.Empty);
-					return false;
-				});
-			}
-		}
-	}
+  [System.ComponentModel.ToolboxItem(true)]
+  class SearchEntry : EventBox
+  {
+    HBox box = new HBox ();
+    Gtk.Entry entry = new Gtk.Entry ();
+    HoverImageButton iconFind;
+    HoverImageButton iconClean;
+    const int notifyDelay = 50;
+    bool notifying;
+    
+    public SearchEntry ()
+    {
+      entry.HasFrame = false;
+      box.PackStart (entry, true, true, 0);
+      iconFind = new HoverImageButton (IconSize.Menu, Gtk.Stock.Find);
+      box.PackStart (iconFind, false, false, 0);
+      iconClean = new HoverImageButton (IconSize.Menu, Gtk.Stock.Clear);
+      box.PackStart (iconClean, false, false, 0);
+      box.BorderWidth = 1;
+      
+      HeaderBox hbox = new HeaderBox (1,1,1,1);
+      hbox.Show ();
+      hbox.Add (box);
+      Add (hbox);
+      
+      iconClean.BorderWidth = 1;
+      iconClean.CanFocus = false;
+      iconFind.BorderWidth = 1;
+      iconFind.CanFocus = false;
+      
+      iconClean.Clicked += delegate {
+        entry.Text = string.Empty;
+      };
+      
+      iconFind.Clicked += delegate {
+        FireSearch ();
+      };
+      
+      entry.Activated += delegate {
+        FireSearch ();
+      };
+      
+      ShowAll ();
+      UpdateIcon ();
+      
+      entry.Changed += delegate {
+        UpdateIcon ();
+        FireSearch ();
+      };
+    }
+    
+    public event EventHandler TextChanged;
+    
+    public Gtk.Entry Entry {
+      get {
+        return this.entry;
+      }
+      set {
+        entry = value;
+      }
+    }
+    
+    public string Text {
+      get { return entry.Text; }
+    }
+    
+    void UpdateIcon ()
+    {
+      if (entry.Text.Length > 0) {
+        iconFind.Hide ();
+        iconClean.Show ();
+      }
+      else {
+        iconFind.Show ();
+        iconClean.Hide ();
+      }
+    }
+    
+    void FireSearch ()
+    {
+      if (!notifying) {
+        notifying = true;
+        GLib.Timeout.Add (notifyDelay, delegate {
+          notifying = false;
+          if (TextChanged != null)
+            TextChanged (this, EventArgs.Empty);
+          return false;
+        });
+      }
+    }
+  }
 }

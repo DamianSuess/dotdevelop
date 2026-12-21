@@ -31,69 +31,69 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	public enum CommentType
-	{
-		Block,
-		SingleLine,
-		Documentation
-	}
+  public enum CommentType
+  {
+    Block,
+    SingleLine,
+    Documentation
+  }
 
-	[Serializable]
-	public class Comment
-	{
-		public string OpenTag {
-			get;
-			set;
-		}
+  [Serializable]
+  public class Comment
+  {
+    public string OpenTag {
+      get;
+      set;
+    }
 
-		public string ClosingTag {
-			get;
-			set;
-		}
+    public string ClosingTag {
+      get;
+      set;
+    }
 
-		public string Text {
-			get;
-			set;
-		}
+    public string Text {
+      get;
+      set;
+    }
 
-		public bool HasRegion {
-			get {
-				return !Region.IsEmpty;
-			}
-		}
+    public bool HasRegion {
+      get {
+        return !Region.IsEmpty;
+      }
+    }
 
-		public DocumentRegion Region {
-			get;
-			set;
-		}
+    public DocumentRegion Region {
+      get;
+      set;
+    }
 
-		public bool IsDocumentation {
-			get;
-			set;
-		}
-		
-		public bool CommentStartsLine {
-			get;
-			set;
-		}
-		
-		public CommentType CommentType {
-			get;
-			set;
-		}
-		
-		public Comment ()
-		{
-		}
-		
-		public Comment (string text)
-		{
-			this.Text = text;
-		}
-		
-		public override string ToString ()
-		{
-			return $"[Comment: OpenTag={OpenTag}, ClosingTag={ClosingTag}, Region={Region}, Text={Text}, IsDocumentation={IsDocumentation}, CommentStartsLine={CommentStartsLine}, CommentType={CommentType}]";
-		}
-	}
+    public bool IsDocumentation {
+      get;
+      set;
+    }
+    
+    public bool CommentStartsLine {
+      get;
+      set;
+    }
+    
+    public CommentType CommentType {
+      get;
+      set;
+    }
+    
+    public Comment ()
+    {
+    }
+    
+    public Comment (string text)
+    {
+      this.Text = text;
+    }
+    
+    public override string ToString ()
+    {
+      return $"[Comment: OpenTag={OpenTag}, ClosingTag={ClosingTag}, Region={Region}, Text={Text}, IsDocumentation={IsDocumentation}, CommentStartsLine={CommentStartsLine}, CommentType={CommentType}]";
+    }
+  }
 }

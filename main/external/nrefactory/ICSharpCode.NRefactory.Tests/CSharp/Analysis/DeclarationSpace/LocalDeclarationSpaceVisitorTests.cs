@@ -28,22 +28,22 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.Analysis
 {
-	[TestFixture]
-	public class LocalDeclarationSpaceVisitorTests
-	{
-		static LocalDeclarationSpaceVisitor GetVisitor(out TestRefactoringContext context, string input)
-		{
-			context = TestRefactoringContext.Create(input);
-			var visitor = new LocalDeclarationSpaceVisitor();
-			context.RootNode.AcceptVisitor(visitor);
-			return visitor;
-		}
+  [TestFixture]
+  public class LocalDeclarationSpaceVisitorTests
+  {
+    static LocalDeclarationSpaceVisitor GetVisitor(out TestRefactoringContext context, string input)
+    {
+      context = TestRefactoringContext.Create(input);
+      var visitor = new LocalDeclarationSpaceVisitor();
+      context.RootNode.AcceptVisitor(visitor);
+      return visitor;
+    }
 
-		[Test]
-		public void SimpleDeclaration()
-		{
-			TestRefactoringContext context;
-			var visitor = GetVisitor(out context, @"
+    [Test]
+    public void SimpleDeclaration()
+    {
+      TestRefactoringContext context;
+      var visitor = GetVisitor(out context, @"
 class A
 {
 	void B()
@@ -51,15 +51,15 @@ class A
 		int $c = 1;
 	}
 }");
-			var declarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
-			Assert.That(declarationSpace.ContainsName("c", false), "The variable name was missing in the declaration space.");
-		}
+      var declarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
+      Assert.That(declarationSpace.ContainsName("c", false), "The variable name was missing in the declaration space.");
+    }
 
-		[Test]
-		public void FieldDeclaration()
-		{
-			TestRefactoringContext context;
-			var visitor = GetVisitor(out context, @"
+    [Test]
+    public void FieldDeclaration()
+    {
+      TestRefactoringContext context;
+      var visitor = GetVisitor(out context, @"
 class A
 {
 	int $c = 1;
@@ -67,15 +67,15 @@ class A
 	{
 	}
 }");
-			var declarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
-			Assert.IsNull(declarationSpace);
-		}
+      var declarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
+      Assert.IsNull(declarationSpace);
+    }
 
-		[Test]
-		public void MethodWithParameters()
-		{
-			TestRefactoringContext context;
-			var visitor = GetVisitor(out context, @"
+    [Test]
+    public void MethodWithParameters()
+    {
+      TestRefactoringContext context;
+      var visitor = GetVisitor(out context, @"
 class A
 {
 	void B(int c)
@@ -83,20 +83,20 @@ class A
 		int $d = 0;
 	}
 }");
-			var bodyDeclarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
-			Assert.That(bodyDeclarationSpace.ContainsName("d", false), "The variable 'd' was not in the declaration space.");
-			Assert.That(!bodyDeclarationSpace.ContainsName("c", false), "The variable 'c' was in the wrong declaration space.");
+      var bodyDeclarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
+      Assert.That(bodyDeclarationSpace.ContainsName("d", false), "The variable 'd' was not in the declaration space.");
+      Assert.That(!bodyDeclarationSpace.ContainsName("c", false), "The variable 'c' was in the wrong declaration space.");
 
-			var methodDeclarationSpace = bodyDeclarationSpace.Parent;
-			Assert.NotNull(methodDeclarationSpace, "The declaration space did not have a parent.");
-			Assert.That(methodDeclarationSpace.ContainsName("c", false), "The variable 'c' was not in the declaration space.");
-		}
+      var methodDeclarationSpace = bodyDeclarationSpace.Parent;
+      Assert.NotNull(methodDeclarationSpace, "The declaration space did not have a parent.");
+      Assert.That(methodDeclarationSpace.ContainsName("c", false), "The variable 'c' was not in the declaration space.");
+    }
 
-		[Test]
-		public void CustomEventDeclaration()
-		{
-			TestRefactoringContext context;
-			var visitor = GetVisitor(out context, @"
+    [Test]
+    public void CustomEventDeclaration()
+    {
+      TestRefactoringContext context;
+      var visitor = GetVisitor(out context, @"
 class A
 {
 	event Action SomethingHappened
@@ -109,10 +109,10 @@ class A
 		}
 	}
 }");
-			var bodyDeclarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
-			Assert.That(bodyDeclarationSpace.ContainsName("i", false), "The variable 'i' was not in the declaration space.");
-			Assert.AreEqual(2, bodyDeclarationSpace.Parent.Children.Count, "Wrong number of child declaration spaces in the event declaration");
-		}
-	}
+      var bodyDeclarationSpace = visitor.GetDeclarationSpace(context.GetNode<VariableInitializer>());
+      Assert.That(bodyDeclarationSpace.ContainsName("i", false), "The variable 'i' was not in the declaration space.");
+      Assert.AreEqual(2, bodyDeclarationSpace.Parent.Children.Count, "Wrong number of child declaration spaces in the event declaration");
+    }
+  }
 }
 

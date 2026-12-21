@@ -34,61 +34,61 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProjectTargetFramework
-	{
-		IDotNetProject project;
-		FrameworkName targetFramework;
+  internal class ProjectTargetFramework
+  {
+    IDotNetProject project;
+    FrameworkName targetFramework;
 
-		public ProjectTargetFramework (IDotNetProject project)
-		{
-			this.project = project;
-			GetTargetFramework();
-		}
-		
-		void GetTargetFramework()
-		{
-			string identifier = GetTargetFrameworkIdentifier();
-			string version = GetTargetFrameworkVersion();
-			string profile = GetTargetFrameworkProfile();
-			
-			GetTargetFramework(identifier, version, profile);
-		}
-		
-		void GetTargetFramework(string identifier, string version, string profile)
-		{
-			string name = String.Format("{0}, Version={1}, Profile={2}", identifier, version, profile);
-			targetFramework = new FrameworkName(name);
-		}
-		
-		string GetTargetFrameworkIdentifier()
-		{
-			return UseDefaultIfNullOrEmpty(TargetFrameworkMoniker.Identifier, ".NETFramework");
-		}
-		
-		TargetFrameworkMoniker TargetFrameworkMoniker {
-			get { return project.TargetFrameworkMoniker; }
-		}
-		
-		string UseDefaultIfNullOrEmpty(string value, string defaultValue)
-		{
-			if (String.IsNullOrEmpty(value)) {
-				return defaultValue;
-			}
-			return value;
-		}
-		
-		string GetTargetFrameworkVersion()
-		{
-			return TargetFrameworkMoniker.Version;
-		}
-		
-		string GetTargetFrameworkProfile()
-		{
-			return UseDefaultIfNullOrEmpty(TargetFrameworkMoniker.Profile, String.Empty);
-		}
-		
-		public FrameworkName TargetFrameworkName {
-			get { return targetFramework; }
-		}
-	}
+    public ProjectTargetFramework (IDotNetProject project)
+    {
+      this.project = project;
+      GetTargetFramework();
+    }
+    
+    void GetTargetFramework()
+    {
+      string identifier = GetTargetFrameworkIdentifier();
+      string version = GetTargetFrameworkVersion();
+      string profile = GetTargetFrameworkProfile();
+      
+      GetTargetFramework(identifier, version, profile);
+    }
+    
+    void GetTargetFramework(string identifier, string version, string profile)
+    {
+      string name = String.Format("{0}, Version={1}, Profile={2}", identifier, version, profile);
+      targetFramework = new FrameworkName(name);
+    }
+    
+    string GetTargetFrameworkIdentifier()
+    {
+      return UseDefaultIfNullOrEmpty(TargetFrameworkMoniker.Identifier, ".NETFramework");
+    }
+    
+    TargetFrameworkMoniker TargetFrameworkMoniker {
+      get { return project.TargetFrameworkMoniker; }
+    }
+    
+    string UseDefaultIfNullOrEmpty(string value, string defaultValue)
+    {
+      if (String.IsNullOrEmpty(value)) {
+        return defaultValue;
+      }
+      return value;
+    }
+    
+    string GetTargetFrameworkVersion()
+    {
+      return TargetFrameworkMoniker.Version;
+    }
+    
+    string GetTargetFrameworkProfile()
+    {
+      return UseDefaultIfNullOrEmpty(TargetFrameworkMoniker.Profile, String.Empty);
+    }
+    
+    public FrameworkName TargetFrameworkName {
+      get { return targetFramework; }
+    }
+  }
 }

@@ -29,23 +29,23 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
 {
-	class SyntaxModeChangeEventArgs : EventArgs
-	{
-		public ISyntaxHighlighting OldMode {
-			get;
-			private set;
-		}
-		
-		public ISyntaxHighlighting NewMode {
-			get;
-			private set;
-		}
+  class SyntaxModeChangeEventArgs : EventArgs
+  {
+    public ISyntaxHighlighting OldMode {
+      get;
+      private set;
+    }
+    
+    public ISyntaxHighlighting NewMode {
+      get;
+      private set;
+    }
 
-		public SyntaxModeChangeEventArgs (ISyntaxHighlighting oldMode, ISyntaxHighlighting newMode)
-		{
-			OldMode = oldMode;
-			NewMode = newMode;
-		}
-	}
+    public SyntaxModeChangeEventArgs (ISyntaxHighlighting oldMode, ISyntaxHighlighting newMode)
+    {
+      OldMode = oldMode;
+      NewMode = newMode;
+    }
+  }
 }
 

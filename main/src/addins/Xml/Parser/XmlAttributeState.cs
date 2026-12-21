@@ -31,94 +31,94 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Parser
 {
-	public class XmlAttributeState : XmlParserState
-	{
-		readonly XmlNameState XmlNameState;
-		readonly XmlAttributeValueState AttributeValueState;
-		
-		const int NAMING = 0;
-		const int GETTINGEQ = 1;
-		const int GETTINGVAL = 2;
-		
-		public XmlAttributeState () : this (
-			new XmlNameState (),
-			new XmlAttributeValueState ())
-		{}
-		
-		public XmlAttributeState (
-			XmlNameState nameState,
-			XmlAttributeValueState attributeValueState)
-		{
-			this.XmlNameState = nameState;
-			this.AttributeValueState = attributeValueState;
-			
-			Adopt (this.XmlNameState);
-			Adopt (this.AttributeValueState);
-		}
+  public class XmlAttributeState : XmlParserState
+  {
+    readonly XmlNameState XmlNameState;
+    readonly XmlAttributeValueState AttributeValueState;
+    
+    const int NAMING = 0;
+    const int GETTINGEQ = 1;
+    const int GETTINGVAL = 2;
+    
+    public XmlAttributeState () : this (
+      new XmlNameState (),
+      new XmlAttributeValueState ())
+    {}
+    
+    public XmlAttributeState (
+      XmlNameState nameState,
+      XmlAttributeValueState attributeValueState)
+    {
+      this.XmlNameState = nameState;
+      this.AttributeValueState = attributeValueState;
+      
+      Adopt (this.XmlNameState);
+      Adopt (this.AttributeValueState);
+    }
 
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			var att = context.Nodes.Peek () as XAttribute;
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      var att = context.Nodes.Peek () as XAttribute;
 
-			//state has just been entered
-			if (context.CurrentStateLength == 1)  {
-				if (context.PreviousState is XmlNameState) {
-					//error parsing name
-					if (!att.IsNamed) {
-						context.Nodes.Pop ();
-						rollback = string.Empty;
-						return Parent;
-					}
-					context.StateTag = GETTINGEQ;
-				}
-				else if (context.PreviousState is XmlAttributeValueState) {
-					//Got value, so end attribute
-					context.Nodes.Pop ();
-					att.End (context.LocationMinus (1));
-					IAttributedXObject element = (IAttributedXObject) context.Nodes.Peek ();
-					if (element.Attributes.Get (att.Name, false) != null) {
-						context.LogError ("'" + att.Name + "' is a duplicate attribute name.", att.Region);
-					}
-					element.Attributes.AddAttribute (att);
-					rollback = string.Empty;
-					return Parent;
-				}
-				else {
-					//starting a new attribute
-					Debug.Assert (att == null);
-					Debug.Assert (context.StateTag == NAMING);
-					att = new XAttribute (context.LocationMinus (1));
-					context.Nodes.Push (att);
-					rollback = string.Empty;
-					return XmlNameState;
-				}
-			}
+      //state has just been entered
+      if (context.CurrentStateLength == 1)  {
+        if (context.PreviousState is XmlNameState) {
+          //error parsing name
+          if (!att.IsNamed) {
+            context.Nodes.Pop ();
+            rollback = string.Empty;
+            return Parent;
+          }
+          context.StateTag = GETTINGEQ;
+        }
+        else if (context.PreviousState is XmlAttributeValueState) {
+          //Got value, so end attribute
+          context.Nodes.Pop ();
+          att.End (context.LocationMinus (1));
+          IAttributedXObject element = (IAttributedXObject) context.Nodes.Peek ();
+          if (element.Attributes.Get (att.Name, false) != null) {
+            context.LogError ("'" + att.Name + "' is a duplicate attribute name.", att.Region);
+          }
+          element.Attributes.AddAttribute (att);
+          rollback = string.Empty;
+          return Parent;
+        }
+        else {
+          //starting a new attribute
+          Debug.Assert (att == null);
+          Debug.Assert (context.StateTag == NAMING);
+          att = new XAttribute (context.LocationMinus (1));
+          context.Nodes.Push (att);
+          rollback = string.Empty;
+          return XmlNameState;
+        }
+      }
 
-			if (context.StateTag == GETTINGEQ) {
-				if (char.IsWhiteSpace (c)) {
-					return null;
-				}
-				if (c == '=') {
-					context.StateTag = GETTINGVAL;
-					return null;
-				}
-				context.LogError ("Expecting = in attribute, got '" + c + "'.");
-			} else if (context.StateTag == GETTINGVAL) {
-				if (char.IsWhiteSpace (c)) {
-					return null;
-				}
-				rollback = string.Empty;
-				return AttributeValueState;
-			} else if (c != '<') {
-				//parent handles message for '<'
-				context.LogError ("Unexpected character '" + c + "' in attribute.");
-			}
+      if (context.StateTag == GETTINGEQ) {
+        if (char.IsWhiteSpace (c)) {
+          return null;
+        }
+        if (c == '=') {
+          context.StateTag = GETTINGVAL;
+          return null;
+        }
+        context.LogError ("Expecting = in attribute, got '" + c + "'.");
+      } else if (context.StateTag == GETTINGVAL) {
+        if (char.IsWhiteSpace (c)) {
+          return null;
+        }
+        rollback = string.Empty;
+        return AttributeValueState;
+      } else if (c != '<') {
+        //parent handles message for '<'
+        context.LogError ("Unexpected character '" + c + "' in attribute.");
+      }
 
-			if (att != null)
-				context.Nodes.Pop ();
-			
-			rollback = string.Empty;
-			return Parent;
-		}
-	}
+      if (att != null)
+        context.Nodes.Pop ();
+      
+      rollback = string.Empty;
+      return Parent;
+    }
+  }
 }

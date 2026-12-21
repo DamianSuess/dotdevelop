@@ -36,43 +36,43 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakePackageMetadataProvider : IPackageMetadataProvider
-	{
-		public Task<IPackageSearchMetadata> GetLatestPackageMetadataAsync (PackageIdentity identity, bool includePrerelease, CancellationToken cancellationToken)
-		{
-			throw new NotImplementedException ();
-		}
+  public class FakePackageMetadataProvider : IPackageMetadataProvider
+  {
+    public Task<IPackageSearchMetadata> GetLatestPackageMetadataAsync (PackageIdentity identity, bool includePrerelease, CancellationToken cancellationToken)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Task<IPackageSearchMetadata> GetLocalPackageMetadataAsync (PackageIdentity identity, bool includePrerelease, CancellationToken cancellationToken)
-		{
-			return GetPackageMetadataAsync (identity, includePrerelease, cancellationToken);
-		}
+    public Task<IPackageSearchMetadata> GetLocalPackageMetadataAsync (PackageIdentity identity, bool includePrerelease, CancellationToken cancellationToken)
+    {
+      return GetPackageMetadataAsync (identity, includePrerelease, cancellationToken);
+    }
 
-		public Task<IPackageSearchMetadata> GetPackageMetadataAsync (PackageIdentity identity, bool includePrerelease, CancellationToken cancellationToken)
-		{
-			var metadata = new FakePackageSearchMetadata {
-				Identity = identity
-			};
-			return Task.FromResult<IPackageSearchMetadata> (metadata);
-		}
+    public Task<IPackageSearchMetadata> GetPackageMetadataAsync (PackageIdentity identity, bool includePrerelease, CancellationToken cancellationToken)
+    {
+      var metadata = new FakePackageSearchMetadata {
+        Identity = identity
+      };
+      return Task.FromResult<IPackageSearchMetadata> (metadata);
+    }
 
-		public Task<IEnumerable<IPackageSearchMetadata>> GetPackageMetadataListAsync (string packageId, bool includePrerelease, bool includeUnlisted, CancellationToken cancellationToken)
-		{
-			return Task.FromResult (packageMetadataList.AsEnumerable ());
-		}
+    public Task<IEnumerable<IPackageSearchMetadata>> GetPackageMetadataListAsync (string packageId, bool includePrerelease, bool includeUnlisted, CancellationToken cancellationToken)
+    {
+      return Task.FromResult (packageMetadataList.AsEnumerable ());
+    }
 
-		List<IPackageSearchMetadata> packageMetadataList = new List<IPackageSearchMetadata> ();
+    List<IPackageSearchMetadata> packageMetadataList = new List<IPackageSearchMetadata> ();
 
-		public FakePackageSearchMetadata AddPackageMetadata (string id, string version)
-		{
-			var metadata = new FakePackageSearchMetadata {
-				Identity = new PackageIdentity (id, new NuGetVersion (version))
-			};
+    public FakePackageSearchMetadata AddPackageMetadata (string id, string version)
+    {
+      var metadata = new FakePackageSearchMetadata {
+        Identity = new PackageIdentity (id, new NuGetVersion (version))
+      };
 
-			packageMetadataList.Add (metadata);
+      packageMetadataList.Add (metadata);
 
-			return metadata;
-		}
-	}
+      return metadata;
+    }
+  }
 }
 

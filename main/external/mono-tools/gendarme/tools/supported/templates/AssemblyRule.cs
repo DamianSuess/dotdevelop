@@ -2,7 +2,7 @@
 // $rootnamespace$.$safeitemname$
 //
 // Authors:
-//	$name$ <$email$>
+//  $name$ <$email$>
 //
 // Copyright (C) $year$ $name$
 //
@@ -36,30 +36,30 @@ using Gendarme.Framework.Rocks;
 
 namespace $rootnamespace$ {
 
-	/// <summary>
-	/// TODO: Add a summary of the rule.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// TODO: Add an example where the rule would fail.
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// TODO: Show how to fix the bad example.
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// TODO: Add a summary of the rule.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// TODO: Add an example where the rule would fail.
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// TODO: Show how to fix the bad example.
+  /// </code>
+  /// </example>
 
-	// TODO: Describe the problem and solution
-	[Problem ("")]
-	[Solution ("")]
-	public class $safeitemname$ : Rule, IAssemblyRule {
-		public RuleResult CheckAssembly (AssemblyDefinition assembly)
-		{
-			// TODO: Write the rule.
-			return RuleResult.Success;
-		}
-	}
+  // TODO: Describe the problem and solution
+  [Problem ("")]
+  [Solution ("")]
+  public class $safeitemname$ : Rule, IAssemblyRule {
+    public RuleResult CheckAssembly (AssemblyDefinition assembly)
+    {
+      // TODO: Write the rule.
+      return RuleResult.Success;
+    }
+  }
 }

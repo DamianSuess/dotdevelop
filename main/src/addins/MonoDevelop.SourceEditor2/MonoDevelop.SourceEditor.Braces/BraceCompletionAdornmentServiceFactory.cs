@@ -7,31 +7,31 @@
 //
 namespace MonoDevelop.SourceEditor.Braces
 {
-	using Microsoft.VisualStudio.Text.Classification;
-	using Microsoft.VisualStudio.Text.Editor;
-	using Microsoft.VisualStudio.Utilities;
-	using System.ComponentModel.Composition;
+  using Microsoft.VisualStudio.Text.Classification;
+  using Microsoft.VisualStudio.Text.Editor;
+  using Microsoft.VisualStudio.Utilities;
+  using System.ComponentModel.Composition;
 
-	[Export (typeof (IBraceCompletionAdornmentServiceFactory))]
-	internal class BraceCompletionAdornmentServiceFactory : IBraceCompletionAdornmentServiceFactory
-	{
-		//[Export]
-		//[Name(PredefinedAdornmentLayers.BraceCompletion)]
-		//[Order(After = PredefinedAdornmentLayers.DifferenceSpace)]
-		//public AdornmentLayerDefinition braceCompletionAdornmentLayerDefinition;
+  [Export (typeof (IBraceCompletionAdornmentServiceFactory))]
+  internal class BraceCompletionAdornmentServiceFactory : IBraceCompletionAdornmentServiceFactory
+  {
+    //[Export]
+    //[Name(PredefinedAdornmentLayers.BraceCompletion)]
+    //[Order(After = PredefinedAdornmentLayers.DifferenceSpace)]
+    //public AdornmentLayerDefinition braceCompletionAdornmentLayerDefinition;
 
-		//[Import]
-		//private IEditorFormatMapService _editorFormatMapService;
+    //[Import]
+    //private IEditorFormatMapService _editorFormatMapService;
 
-		#region IBraceCompletionAdornmentServiceFactory
+    #region IBraceCompletionAdornmentServiceFactory
 
-		public IBraceCompletionAdornmentService GetOrCreateService (ITextView textView)
-		{
-			// Get the service from the view's property bag
-			return textView.Properties.GetOrCreateSingletonProperty<IBraceCompletionAdornmentService> (
-				() => new BraceCompletionAdornmentService (textView));//, _editorFormatMapService.GetEditorFormatMap(textView)));
-		}
+    public IBraceCompletionAdornmentService GetOrCreateService (ITextView textView)
+    {
+      // Get the service from the view's property bag
+      return textView.Properties.GetOrCreateSingletonProperty<IBraceCompletionAdornmentService> (
+        () => new BraceCompletionAdornmentService (textView));//, _editorFormatMapService.GetEditorFormatMap(textView)));
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

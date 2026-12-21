@@ -11,15 +11,15 @@ using Mono.Addins;
 
 namespace DateAddin
 {
-	[Extension]
-	public class DateSnippet: ISnippetProvider
-	{
-		public string GetText (string shortcut)
-		{
-			if (shortcut == "date")
-				return DateTime.Now.ToShortDateString ();
-			else
-				return null;
-		}
-	}
+  [Extension]
+  public class DateSnippet: ISnippetProvider
+  {
+    public string GetText (string shortcut)
+    {
+      if (shortcut == "date")
+        return DateTime.Now.ToShortDateString ();
+      else
+        return null;
+    }
+  }
 }

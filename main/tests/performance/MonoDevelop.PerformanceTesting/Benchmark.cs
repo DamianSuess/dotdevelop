@@ -30,15 +30,15 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PerformanceTesting
 {
-	public class Benchmark
-	{
-		public static void SetTime (double time)
-		{
-			var sb = (StringBuilder)TestContext.CurrentContext.Test.Properties ["Time"];
-			if (sb != null)
-				sb.Append (time.ToString (CultureInfo.InvariantCulture));
-		}
+  public class Benchmark
+  {
+    public static void SetTime (double time)
+    {
+      var sb = (StringBuilder)TestContext.CurrentContext.Test.Properties ["Time"];
+      if (sb != null)
+        sb.Append (time.ToString (CultureInfo.InvariantCulture));
+    }
 
-		public static void SetTime (long timeInMillis) => SetTime ((double)timeInMillis / 1000d);
-	}
+    public static void SetTime (long timeInMillis) => SetTime ((double)timeInMillis / 1000d);
+  }
 }

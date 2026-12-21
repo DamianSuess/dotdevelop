@@ -29,36 +29,36 @@ using Mono.Addins;
 
 namespace MonoDevelop.ExtensionTools
 {
-	static class AddinRegistryExtensions
-	{
-		public static Addin[] GetAllAddins (this AddinRegistry registry, Func<Addin, string> sortItemSelector = null)
-		{
-			if (sortItemSelector == null)
-				sortItemSelector = x => x.Id;
+  static class AddinRegistryExtensions
+  {
+    public static Addin[] GetAllAddins (this AddinRegistry registry, Func<Addin, string> sortItemSelector = null)
+    {
+      if (sortItemSelector == null)
+        sortItemSelector = x => x.Id;
 
-			var array = registry.GetModules (AddinSearchFlags.IncludeAll | AddinSearchFlags.LatestVersionsOnly);
+      var array = registry.GetModules (AddinSearchFlags.IncludeAll | AddinSearchFlags.LatestVersionsOnly);
 
-			var comparer = new NameComparer (sortItemSelector);
-			Array.Sort (array, comparer);
+      var comparer = new NameComparer (sortItemSelector);
+      Array.Sort (array, comparer);
 
-			return array;
-		}
+      return array;
+    }
 
-		class NameComparer : IComparer<Addin>
-		{
-			readonly Func<Addin, string> selector;
+    class NameComparer : IComparer<Addin>
+    {
+      readonly Func<Addin, string> selector;
 
-			public NameComparer (Func<Addin, string> selector)
-			{
-				this.selector = selector;
-			}
+      public NameComparer (Func<Addin, string> selector)
+      {
+        this.selector = selector;
+      }
 
-			public int Compare (Addin x, Addin y)
-			{
-				var xString = selector (x);
-				var yString = selector (y);
-				return string.Compare (xString, yString, StringComparison.Ordinal);
-			}
-		}
-	}
+      public int Compare (Addin x, Addin y)
+      {
+        var xString = selector (x);
+        var yString = selector (y);
+        return string.Compare (xString, yString, StringComparison.Ordinal);
+      }
+    }
+  }
 }

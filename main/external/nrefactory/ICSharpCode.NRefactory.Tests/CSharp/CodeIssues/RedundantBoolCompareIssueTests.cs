@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantBoolCompareIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantBoolCompareIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (bool x)
@@ -47,7 +47,7 @@ class TestClass
 		y = x != true;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (bool x)
@@ -59,13 +59,13 @@ class TestClass
 		y = !x;
 	}
 }";
-			Test<RedundantBoolCompareIssue> (input, 4, output);
-		}
+      Test<RedundantBoolCompareIssue> (input, 4, output);
+    }
 
-		[Test]
-		public void TestInsertParentheses ()
-		{
-			var input = @"
+    [Test]
+    public void TestInsertParentheses ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -73,7 +73,7 @@ class TestClass
 		bool y = 2 > 1 == false;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -81,13 +81,13 @@ class TestClass
 		bool y = !(2 > 1);
 	}
 }";
-			Test<RedundantBoolCompareIssue> (input, 1, output);
-		}
+      Test<RedundantBoolCompareIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestInvalid ()
-		{
-			TestWrongContext<RedundantBoolCompareIssue> (@"
+    [Test]
+    public void TestInvalid ()
+    {
+      TestWrongContext<RedundantBoolCompareIssue> (@"
 class TestClass
 {
 	void TestMethod (bool? x)
@@ -99,12 +99,12 @@ class TestClass
 		y = x != true;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullable ()
-		{
-			var input = @"
+    [Test]
+    public void TestNullable ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (bool? x)
@@ -112,7 +112,7 @@ class TestClass
 		var y = x == false;
 	}
 }";
-			Test<RedundantBoolCompareIssue> (input, 0);
-		}
-	}
+      Test<RedundantBoolCompareIssue> (input, 0);
+    }
+  }
 }

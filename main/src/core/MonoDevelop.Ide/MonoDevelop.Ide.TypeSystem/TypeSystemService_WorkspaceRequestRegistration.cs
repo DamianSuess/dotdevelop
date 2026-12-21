@@ -32,62 +32,62 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	public partial class TypeSystemService
-	{
-		internal sealed class WorkspaceRequestRegistration : IDisposable
-		{
-			readonly List<TaskCompletionSource<MonoDevelopWorkspace>> requests = new List<TaskCompletionSource<MonoDevelopWorkspace>> ();
-			CancellationTokenSource src;
-			readonly CancellationToken disposeToken;
+  public partial class TypeSystemService
+  {
+    internal sealed class WorkspaceRequestRegistration : IDisposable
+    {
+      readonly List<TaskCompletionSource<MonoDevelopWorkspace>> requests = new List<TaskCompletionSource<MonoDevelopWorkspace>> ();
+      CancellationTokenSource src;
+      readonly CancellationToken disposeToken;
 
-			public WorkspaceRequestRegistration ()
-			{
-				src = new CancellationTokenSource ();
-				disposeToken = src.Token;
-			}
+      public WorkspaceRequestRegistration ()
+      {
+        src = new CancellationTokenSource ();
+        disposeToken = src.Token;
+      }
 
-			internal async Task<MonoDevelopWorkspace> GetWorkspaceAsync (CancellationToken token)
-			{
-				var tcs = new TaskCompletionSource<MonoDevelopWorkspace> ();
-				lock (requests) {
-					requests.Add (tcs);
-				}
+      internal async Task<MonoDevelopWorkspace> GetWorkspaceAsync (CancellationToken token)
+      {
+        var tcs = new TaskCompletionSource<MonoDevelopWorkspace> ();
+        lock (requests) {
+          requests.Add (tcs);
+        }
 
-				try {
-					using var linkedTokenSource = CancellationTokenSource.CreateLinkedTokenSource (disposeToken, token);
-					using (linkedTokenSource.Token.Register (() => tcs.TrySetCanceled (linkedTokenSource.Token))) {
-						var workspace = await tcs.Task;
-						return workspace;
-					}
-				} finally {
-					lock (requests) {
-						requests.Remove (tcs);
-					}
-				}
-			}
+        try {
+          using var linkedTokenSource = CancellationTokenSource.CreateLinkedTokenSource (disposeToken, token);
+          using (linkedTokenSource.Token.Register (() => tcs.TrySetCanceled (linkedTokenSource.Token))) {
+            var workspace = await tcs.Task;
+            return workspace;
+          }
+        } finally {
+          lock (requests) {
+            requests.Remove (tcs);
+          }
+        }
+      }
 
-			internal void Complete (MonoDevelopWorkspace workspace)
-			{
-				if (workspace == null)
-					throw new ArgumentNullException (nameof (workspace));
+      internal void Complete (MonoDevelopWorkspace workspace)
+      {
+        if (workspace == null)
+          throw new ArgumentNullException (nameof (workspace));
 
-				lock (requests) {
-					foreach (var request in requests.ToList ()) {
-						// Requests are removed when completed.
-						request.TrySetResult (workspace);
-					}
-				}
-			}
+        lock (requests) {
+          foreach (var request in requests.ToList ()) {
+            // Requests are removed when completed.
+            request.TrySetResult (workspace);
+          }
+        }
+      }
 
-			public void Dispose ()
-			{
-				if (src != null) {
-					// Requests are removed when canceled.
-					src.Cancel ();
-					src.Dispose ();
-					src = null;
-				}
-			}
-		}
-	}
+      public void Dispose ()
+      {
+        if (src != null) {
+          // Requests are removed when canceled.
+          src.Cancel ();
+          src.Dispose ();
+          src = null;
+        }
+      }
+    }
+  }
 }

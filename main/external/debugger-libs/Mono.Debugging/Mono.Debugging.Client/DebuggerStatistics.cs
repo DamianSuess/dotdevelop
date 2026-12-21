@@ -30,162 +30,162 @@ using System.Collections.Generic;
 
 namespace Mono.Debugging.Client
 {
-	public class DebuggerStatistics
-	{
-		static readonly int[] UpperTimeLimits = { 10, 50, 100, 250, 500, 1000, 1500, 2000, 5000, 10000 };
+  public class DebuggerStatistics
+  {
+    static readonly int[] UpperTimeLimits = { 10, 50, 100, 250, 500, 1000, 1500, 2000, 5000, 10000 };
 
-		readonly int[] buckets = new int[UpperTimeLimits.Length + 1];
-		readonly object mutex = new object ();
-		TimeSpan minTime = TimeSpan.MaxValue;
-		TimeSpan maxTime, totalTime;
+    readonly int[] buckets = new int[UpperTimeLimits.Length + 1];
+    readonly object mutex = new object ();
+    TimeSpan minTime = TimeSpan.MaxValue;
+    TimeSpan maxTime, totalTime;
 
-		public double MaxTime {
-			get { return maxTime.TotalMilliseconds; }
-		}
+    public double MaxTime {
+      get { return maxTime.TotalMilliseconds; }
+    }
 
-		public double MinTime {
-			get { return minTime.TotalMilliseconds; }
-		}
+    public double MinTime {
+      get { return minTime.TotalMilliseconds; }
+    }
 
-		public double AverageTime {
-			get {
-				if (TimingsCount > 0)
-					return totalTime.TotalMilliseconds / TimingsCount;
+    public double AverageTime {
+      get {
+        if (TimingsCount > 0)
+          return totalTime.TotalMilliseconds / TimingsCount;
 
-				return 0;
-			}
-		}
+        return 0;
+      }
+    }
 
-		public int TimingsCount { get; private set; }
+    public int TimingsCount { get; private set; }
 
-		public int FailureCount { get; private set; }
+    public int FailureCount { get; private set; }
 
-		public DebuggerTimer StartTimer ()
-		{
-			var timer = new DebuggerTimer (this);
-			timer.Start ();
-			return timer;
-		}
+    public DebuggerTimer StartTimer ()
+    {
+      var timer = new DebuggerTimer (this);
+      timer.Start ();
+      return timer;
+    }
 
-		int GetBucketIndex (TimeSpan duration)
-		{
-			var ms = (long) duration.TotalMilliseconds;
+    int GetBucketIndex (TimeSpan duration)
+    {
+      var ms = (long) duration.TotalMilliseconds;
 
-			for (var bucket = 0; bucket < UpperTimeLimits.Length; bucket++) {
-				if (ms <= UpperTimeLimits[bucket])
-					return bucket;
-			}
+      for (var bucket = 0; bucket < UpperTimeLimits.Length; bucket++) {
+        if (ms <= UpperTimeLimits[bucket])
+          return bucket;
+      }
 
-			return buckets.Length - 1;
-		}
+      return buckets.Length - 1;
+    }
 
-		public void AddTime (TimeSpan duration)
-		{
-			lock (mutex) {
-				if (duration > maxTime)
-					maxTime = duration;
+    public void AddTime (TimeSpan duration)
+    {
+      lock (mutex) {
+        if (duration > maxTime)
+          maxTime = duration;
 
-				if (duration < minTime)
-					minTime = duration;
+        if (duration < minTime)
+          minTime = duration;
 
-				buckets[GetBucketIndex (duration)]++;
+        buckets[GetBucketIndex (duration)]++;
 
-				totalTime += duration;
-				TimingsCount++;
-			}
-		}
+        totalTime += duration;
+        TimingsCount++;
+      }
+    }
 
-		public void IncrementFailureCount ()
-		{
-			lock (mutex) {
-				FailureCount++;
-			}
-		}
+    public void IncrementFailureCount ()
+    {
+      lock (mutex) {
+        FailureCount++;
+      }
+    }
 
-		public void Serialize (Dictionary<string, object> metadata)
-		{
-			metadata["AverageDuration"] = AverageTime;
-			metadata["MaximumDuration"] = MaxTime;
-			metadata["MinimumDuration"] = MinTime;
-			metadata["FailureCount"] = FailureCount;
-			metadata["SuccessCount"] = TimingsCount;
+    public void Serialize (Dictionary<string, object> metadata)
+    {
+      metadata["AverageDuration"] = AverageTime;
+      metadata["MaximumDuration"] = MaxTime;
+      metadata["MinimumDuration"] = MinTime;
+      metadata["FailureCount"] = FailureCount;
+      metadata["SuccessCount"] = TimingsCount;
 
-			for (int i = 0; i < buckets.Length; i++)
-				metadata[$"Bucket{i}"] = buckets[i];
-		}
-	}
+      for (int i = 0; i < buckets.Length; i++)
+        metadata[$"Bucket{i}"] = buckets[i];
+    }
+  }
 
-	public class DebuggerTimer : IDisposable
-	{
-		readonly DebuggerStatistics stats;
-		readonly Stopwatch stopwatch;
+  public class DebuggerTimer : IDisposable
+  {
+    readonly DebuggerStatistics stats;
+    readonly Stopwatch stopwatch;
 
-		public DebuggerTimer (DebuggerStatistics stats)
-		{
-			stopwatch = new Stopwatch ();
-			this.stats = stats;
-		}
+    public DebuggerTimer (DebuggerStatistics stats)
+    {
+      stopwatch = new Stopwatch ();
+      this.stats = stats;
+    }
 
-		/// <summary>
-		/// Indicates if the debugger operation was successful. If this is false the
-		/// timing will not be reported and a failure will be indicated.
-		/// </summary>
-		public bool Success { get; set; }
+    /// <summary>
+    /// Indicates if the debugger operation was successful. If this is false the
+    /// timing will not be reported and a failure will be indicated.
+    /// </summary>
+    public bool Success { get; set; }
 
-		public TimeSpan Elapsed {
-			get { return stopwatch.Elapsed; }
-		}
+    public TimeSpan Elapsed {
+      get { return stopwatch.Elapsed; }
+    }
 
-		public void Start ()
-		{
-			stopwatch.Start ();
-		}
+    public void Start ()
+    {
+      stopwatch.Start ();
+    }
 
-		public void Stop (bool success)
-		{
-			stopwatch.Stop ();
+    public void Stop (bool success)
+    {
+      stopwatch.Stop ();
 
-			Success = success;
+      Success = success;
 
-			if (stats == null)
-				return;
+      if (stats == null)
+        return;
 
-			if (success)
-				stats.AddTime (stopwatch.Elapsed);
-			else
-				stats.IncrementFailureCount ();
-		}
+      if (success)
+        stats.AddTime (stopwatch.Elapsed);
+      else
+        stats.IncrementFailureCount ();
+    }
 
-		public void Stop (ObjectValue val)
-		{
-			stopwatch.Stop ();
+    public void Stop (ObjectValue val)
+    {
+      stopwatch.Stop ();
 
-			if (stats == null)
-				return;
+      if (stats == null)
+        return;
 
-			if (val.IsEvaluating || val.IsEvaluatingGroup) {
-				// Do not capture timing - evaluation not finished.
-			} else if (val.IsError || val.IsImplicitNotSupported || val.IsNotSupported || val.IsUnknown) {
-				stats.IncrementFailureCount ();
-			} else {
-				// Success
-				stats.AddTime (stopwatch.Elapsed);
-			}
-		}
+      if (val.IsEvaluating || val.IsEvaluatingGroup) {
+        // Do not capture timing - evaluation not finished.
+      } else if (val.IsError || val.IsImplicitNotSupported || val.IsNotSupported || val.IsUnknown) {
+        stats.IncrementFailureCount ();
+      } else {
+        // Success
+        stats.AddTime (stopwatch.Elapsed);
+      }
+    }
 
-		public void Dispose ()
-		{
-			if (stopwatch.IsRunning) {
-				stopwatch.Stop ();
+    public void Dispose ()
+    {
+      if (stopwatch.IsRunning) {
+        stopwatch.Stop ();
 
-				if (stats == null)
-					return;
+        if (stats == null)
+          return;
 
-				if (Success)
-					stats.AddTime (stopwatch.Elapsed);
-				else
-					stats.IncrementFailureCount ();
-			}
-		}
-	}
+        if (Success)
+          stats.AddTime (stopwatch.Elapsed);
+        else
+          stats.IncrementFailureCount ();
+      }
+    }
+  }
 }

@@ -30,35 +30,35 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	internal class MenuToolButton: Gtk.ToolButton
-	{
-		Gtk.Menu menu;
-		
-		public MenuToolButton (Gtk.Menu menu, string icon): base (icon)
-		{
-			this.menu = menu;
-			Child.ButtonPressEvent += new Gtk.ButtonPressEventHandler (OnButtonPress);
-			
-			if (string.IsNullOrEmpty (icon)) {
-				this.Expand = false;
-				this.Homogeneous = false;
-				this.IconWidget = new Gtk.Arrow (Gtk.ArrowType.Down, Gtk.ShadowType.None);
-			}
-		}
-		
-		[GLib.ConnectBeforeAttribute]
-		void OnButtonPress (object sender, Gtk.ButtonPressEventArgs e)
-		{
-			menu.Popup (null, null, new Gtk.MenuPositionFunc (OnPosition), 3, Gtk.Global.CurrentEventTime);
-			e.RetVal = true;
-		}
-		
-		void OnPosition (Gtk.Menu menu, out int x, out int y, out bool pushIn)
-		{
-			this.ParentWindow.GetOrigin (out x, out y);
-			x += this.Allocation.X;
-			y += this.Allocation.Y + this.Allocation.Height;
-			pushIn = true;
-		}
-	}
+  internal class MenuToolButton: Gtk.ToolButton
+  {
+    Gtk.Menu menu;
+    
+    public MenuToolButton (Gtk.Menu menu, string icon): base (icon)
+    {
+      this.menu = menu;
+      Child.ButtonPressEvent += new Gtk.ButtonPressEventHandler (OnButtonPress);
+      
+      if (string.IsNullOrEmpty (icon)) {
+        this.Expand = false;
+        this.Homogeneous = false;
+        this.IconWidget = new Gtk.Arrow (Gtk.ArrowType.Down, Gtk.ShadowType.None);
+      }
+    }
+    
+    [GLib.ConnectBeforeAttribute]
+    void OnButtonPress (object sender, Gtk.ButtonPressEventArgs e)
+    {
+      menu.Popup (null, null, new Gtk.MenuPositionFunc (OnPosition), 3, Gtk.Global.CurrentEventTime);
+      e.RetVal = true;
+    }
+    
+    void OnPosition (Gtk.Menu menu, out int x, out int y, out bool pushIn)
+    {
+      this.ParentWindow.GetOrigin (out x, out y);
+      x += this.Allocation.X;
+      y += this.Allocation.Y + this.Allocation.Height;
+      pushIn = true;
+    }
+  }
 }

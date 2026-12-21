@@ -26,15 +26,15 @@
 
 namespace MonoDevelop.Debugger
 {
-	/// <summary>
-	/// Internal interface to support the notion that the debugging service might return a placeholder
-	/// object for all locals for instance. 
-	/// </summary>
-	interface ISupportChildObjectValueNodeReplacement
-	{
-		/// <summary>
-		/// Replaces the given child node with a new set of nodes
-		/// </summary>
-		void ReplaceChildNode (ObjectValueNode node, ObjectValueNode[] newNodes);
-	}
+  /// <summary>
+  /// Internal interface to support the notion that the debugging service might return a placeholder
+  /// object for all locals for instance. 
+  /// </summary>
+  interface ISupportChildObjectValueNodeReplacement
+  {
+    /// <summary>
+    /// Replaces the given child node with a new set of nodes
+    /// </summary>
+    void ReplaceChildNode (ObjectValueNode node, ObjectValueNode[] newNodes);
+  }
 }

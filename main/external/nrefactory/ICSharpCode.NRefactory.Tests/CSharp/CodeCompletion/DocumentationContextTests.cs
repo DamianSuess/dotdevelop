@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class DocumentationContextTests
-	{
-		[Test]
-		public void TestClosingTag()
-		{
-			CodeCompletionBugTests.CombinedProviderTest(
+  [TestFixture]
+  public class DocumentationContextTests
+  {
+    [Test]
+    public void TestClosingTag()
+    {
+      CodeCompletionBugTests.CombinedProviderTest(
 @"using System;
 
 public class Test
@@ -46,15 +46,15 @@ public class Test
 	}
 }
 ", provider => {
-				Assert.IsNotNull(provider.Find("/summary>"));
-			});
-		}
+        Assert.IsNotNull(provider.Find("/summary>"));
+      });
+    }
 
-		[Test]
-		public void TestClosingTagMultiLine()
-		{
-			CodeCompletionBugTests.CombinedProviderTest(
-				@"using System;
+    [Test]
+    public void TestClosingTagMultiLine()
+    {
+      CodeCompletionBugTests.CombinedProviderTest(
+        @"using System;
 
 public class Test
 {
@@ -66,18 +66,18 @@ public class Test
 	}
 }
 ", provider => {
-				Assert.IsNotNull(provider.Find("/summary>"));
-			});
-		}
+        Assert.IsNotNull(provider.Find("/summary>"));
+      });
+    }
 
-		/// <summary>
-		/// Bug 9998 - Doc comments completion offers </para> as end tag for <param>
-		/// </summary>
-		[Test]
-		public void TestBug9998()
-		{
-			CodeCompletionBugTests.CombinedProviderTest(
-				@"using System;
+    /// <summary>
+    /// Bug 9998 - Doc comments completion offers </para> as end tag for <param>
+    /// </summary>
+    [Test]
+    public void TestBug9998()
+    {
+      CodeCompletionBugTests.CombinedProviderTest(
+        @"using System;
 
 public class Test
 {
@@ -90,9 +90,9 @@ public class Test
 		}
 }
 ", provider => {
-				Assert.IsNotNull(provider.Find("/param>"));
-			});
-		}
-	}
+        Assert.IsNotNull(provider.Find("/param>"));
+      });
+    }
+  }
 }
 

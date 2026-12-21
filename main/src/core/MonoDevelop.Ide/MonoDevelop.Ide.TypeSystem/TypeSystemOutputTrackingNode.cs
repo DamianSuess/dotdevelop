@@ -32,30 +32,30 @@ using MonoDevelop.Core.StringParsing;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	class TypeSystemOutputTrackingNode : ExtensionNode
-	{
-		[NodeAttribute (Description="The project type.")]
-		string projectType;
+  class TypeSystemOutputTrackingNode : ExtensionNode
+  {
+    [NodeAttribute (Description="The project type.")]
+    string projectType;
 
-		public string ProjectType {
-			get {
-				return projectType;
-			}
-			set {
-				projectType = value;
-			}
-		}
+    public string ProjectType {
+      get {
+        return projectType;
+      }
+      set {
+        projectType = value;
+      }
+    }
 
-		[NodeAttribute (Description="The language name.")]
-		string languageName;
+    [NodeAttribute (Description="The language name.")]
+    string languageName;
 
-		public string LanguageName {
-			get {
-				return languageName;
-			}
-			set {
-				languageName = value;
-			}
-		}
-	}
+    public string LanguageName {
+      get {
+        return languageName;
+      }
+      set {
+        languageName = value;
+      }
+    }
+  }
 }

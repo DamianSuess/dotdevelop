@@ -31,48 +31,48 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant explicit nullable type creation",
-		Description= "Value types are implicitly convertible to nullables",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RedundantExplicitNullableCreation")]
-	public class RedundantExplicitNullableCreationIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant explicit nullable type creation",
+    Description= "Value types are implicitly convertible to nullables",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RedundantExplicitNullableCreation")]
+  public class RedundantExplicitNullableCreationIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantExplicitNullableCreationIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantExplicitNullableCreationIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base(ctx)
+      {
+      }
 
-			public override void VisitObjectCreateExpression(ObjectCreateExpression objectCreateExpression)
-			{
-				base.VisitObjectCreateExpression(objectCreateExpression);
+      public override void VisitObjectCreateExpression(ObjectCreateExpression objectCreateExpression)
+      {
+        base.VisitObjectCreateExpression(objectCreateExpression);
 
-				// test for var foo = new ... 
-				var parentVarDecl = objectCreateExpression.Parent.Parent as VariableDeclarationStatement;
-				if (parentVarDecl != null && parentVarDecl.Type.IsVar())
-					return;
+        // test for var foo = new ... 
+        var parentVarDecl = objectCreateExpression.Parent.Parent as VariableDeclarationStatement;
+        if (parentVarDecl != null && parentVarDecl.Type.IsVar())
+          return;
 
-				var rr = ctx.Resolve(objectCreateExpression);
-				if (!NullableType.IsNullable(rr.Type))
-					return;
-				var arg = objectCreateExpression.Arguments.FirstOrDefault();
-				if (arg == null)
-					return;
-				AddIssue(new CodeIssue(
-					objectCreateExpression.StartLocation,
-					objectCreateExpression.Type.EndLocation,
-					ctx.TranslateString("Redundant explicit nullable type creation"),
-					ctx.TranslateString("Remove redundant 'new'"),
-					s => s.Replace(objectCreateExpression, arg.Clone())
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+        var rr = ctx.Resolve(objectCreateExpression);
+        if (!NullableType.IsNullable(rr.Type))
+          return;
+        var arg = objectCreateExpression.Arguments.FirstOrDefault();
+        if (arg == null)
+          return;
+        AddIssue(new CodeIssue(
+          objectCreateExpression.StartLocation,
+          objectCreateExpression.Type.EndLocation,
+          ctx.TranslateString("Redundant explicit nullable type creation"),
+          ctx.TranslateString("Remove redundant 'new'"),
+          s => s.Replace(objectCreateExpression, arg.Clone())
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }
 

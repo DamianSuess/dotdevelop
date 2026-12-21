@@ -2,7 +2,7 @@
 // Unit tests for CustomAttributeRocks
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007, 2010 Novell, Inc (http://www.novell.com)
 //
@@ -36,43 +36,43 @@ using NUnit.Framework;
 
 namespace Test.Framework.Rocks {
 
-	[TestFixture]
-	public class CustomAttributeRocksTest {
+  [TestFixture]
+  public class CustomAttributeRocksTest {
 
-		private AssemblyDefinition assembly;
+    private AssemblyDefinition assembly;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+    }
 
-		[Test]
-		[ExpectedException (typeof (ArgumentNullException))]
-		public void HasAttribute_Namespace_Null ()
-		{
-			TypeDefinition type = assembly.MainModule.GetType ("Test.Framework.Rocks.CustomAttributeRocksTest");
-			type.HasAttribute (null, "a");
-		}
+    [Test]
+    [ExpectedException (typeof (ArgumentNullException))]
+    public void HasAttribute_Namespace_Null ()
+    {
+      TypeDefinition type = assembly.MainModule.GetType ("Test.Framework.Rocks.CustomAttributeRocksTest");
+      type.HasAttribute (null, "a");
+    }
 
-		[Test]
-		[ExpectedException (typeof (ArgumentNullException))]
-		public void HasAttribute_Name_Null ()
-		{
-			TypeDefinition type = assembly.MainModule.GetType ("Test.Framework.Rocks.CustomAttributeRocksTest");
-			type.HasAttribute ("a", null);
-		}
-		
-		[Test]
-		public void HasAttribute ()
-		{
-			TypeDefinition type = null;
-			Assert.IsFalse (type.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"), "null-type");
+    [Test]
+    [ExpectedException (typeof (ArgumentNullException))]
+    public void HasAttribute_Name_Null ()
+    {
+      TypeDefinition type = assembly.MainModule.GetType ("Test.Framework.Rocks.CustomAttributeRocksTest");
+      type.HasAttribute ("a", null);
+    }
+    
+    [Test]
+    public void HasAttribute ()
+    {
+      TypeDefinition type = null;
+      Assert.IsFalse (type.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"), "null-type");
 
-			type = assembly.MainModule.GetType ("Test.Framework.Rocks.CustomAttributeRocksTest");
-			Assert.IsTrue (type.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"), "true");
-			Assert.IsFalse (type.HasAttribute ("NUnit.Framework", "TestAttribute"), "false");
-		}
-	}
+      type = assembly.MainModule.GetType ("Test.Framework.Rocks.CustomAttributeRocksTest");
+      Assert.IsTrue (type.HasAttribute ("NUnit.Framework", "TestFixtureAttribute"), "true");
+      Assert.IsFalse (type.HasAttribute ("NUnit.Framework", "TestAttribute"), "false");
+    }
+  }
 }

@@ -1,59 +1,59 @@
 ﻿namespace InheritStatements
 {
-	class A<T> : B where T : B
-	{
-		A() : base()
-		{
-			base();
-		}
-	}
+  class A<T> : B where T : B
+  {
+    A() : base()
+    {
+      base();
+    }
+  }
 
-	class C<T> 
-		: D where T 
-		: D
-	{
-		C()
-			: this(this.ToString())
-		{
-			throw this;
-		}
+  class C<T> 
+    : D where T 
+    : D
+  {
+    C()
+      : this(this.ToString())
+    {
+      throw this;
+    }
 
-		C(object c)
-			: base()
-		{
-			base();
-		}
-	}
+    C(object c)
+      : base()
+    {
+      base();
+    }
+  }
 
-	class E<T> : 
-	F 
-		where T : F
-	{
-		E() : 
-		base()
-		{
-			base();
-		}
-	}
+  class E<T> : 
+  F 
+    where T : F
+  {
+    E() : 
+    base()
+    {
+      base();
+    }
+  }
 
-	class X
-	{
-		X()
-		{
-			var t = this.ToString();
-			var b = t == "X"
-				? true
-				: false;
+  class X
+  {
+    X()
+    {
+      var t = this.ToString();
+      var b = t == "X"
+        ? true
+        : false;
 
-			if (b) goto x;
+      if (b) goto x;
 
-			switch (t)
-			{
-			default:
-				y: throw null;
-			}
+      switch (t)
+      {
+      default:
+        y: throw null;
+      }
 
-			x: ;
-		}
-	}
+      x: ;
+    }
+  }
 }

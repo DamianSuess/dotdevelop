@@ -29,14 +29,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ExtensionMethodInvocationToStaticMethodInvocationTests : ContextActionTestBase
-	{
+  [TestFixture]
+  public class ExtensionMethodInvocationToStaticMethodInvocationTests : ContextActionTestBase
+  {
 
-		[Test]
-		public void HandlesBasicCase()
-		{
-			Test<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
+    [Test]
+    public void HandlesBasicCase()
+    {
+      Test<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
 class A { }
 static class B
 {
@@ -63,12 +63,12 @@ class C
 		B.Ext (a, 1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesReturnValueUsage()
-		{
-			Test<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
+    [Test]
+    public void HandlesReturnValueUsage()
+    {
+      Test<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
 class A { }
 static class B
 {
@@ -103,12 +103,12 @@ class C
 			return;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresStaticMethodCalls()
-		{
-			TestWrongContext<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
+    [Test]
+    public void IgnoresStaticMethodCalls()
+    {
+      TestWrongContext<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
 class A { }
 static class B
 {
@@ -121,12 +121,12 @@ class C
 		B.Ext (a, 1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresRegularMemberMethodCalls()
-		{
-			TestWrongContext<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
+    [Test]
+    public void IgnoresRegularMemberMethodCalls()
+    {
+      TestWrongContext<ExtensionMethodInvocationToStaticMethodInvocationAction>(@"
 class A
 {
 	public void Ext (int i);
@@ -139,7 +139,7 @@ class C
 		a.Ext (1);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

@@ -32,117 +32,117 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	class ProcessRunConfigurationEditor: RunConfigurationEditor
-	{
-		ProcessRunConfigurationEditorWidget widget;
+  class ProcessRunConfigurationEditor: RunConfigurationEditor
+  {
+    ProcessRunConfigurationEditorWidget widget;
 
-		public ProcessRunConfigurationEditor ()
-		{
-			widget = new ProcessRunConfigurationEditorWidget ();
-			widget.Changed += (sender, e) => NotifyChanged ();
-		}
+    public ProcessRunConfigurationEditor ()
+    {
+      widget = new ProcessRunConfigurationEditorWidget ();
+      widget.Changed += (sender, e) => NotifyChanged ();
+    }
 
-		public override Control CreateControl ()
-		{
-			return new XwtControl (widget);
-		}
+    public override Control CreateControl ()
+    {
+      return new XwtControl (widget);
+    }
 
-		public override void Load (Project project, SolutionItemRunConfiguration config)
-		{
-			widget.Load ((ProcessRunConfiguration)config);
-		}
+    public override void Load (Project project, SolutionItemRunConfiguration config)
+    {
+      widget.Load ((ProcessRunConfiguration)config);
+    }
 
-		public override void Save ()
-		{
-			widget.Save ();
-		}
-	}
+    public override void Save ()
+    {
+      widget.Save ();
+    }
+  }
 
-	class ProcessRunConfigurationEditorWidget : VBox
-	{
-		TextEntry argumentsEntry;
-		FolderSelector workingDir;
-		EnvironmentVariableCollectionEditor envVars;
-		ProcessRunConfiguration config;
-		CheckBox externalConsole;
-		CheckBox pauseConsole;
+  class ProcessRunConfigurationEditorWidget : VBox
+  {
+    TextEntry argumentsEntry;
+    FolderSelector workingDir;
+    EnvironmentVariableCollectionEditor envVars;
+    ProcessRunConfiguration config;
+    CheckBox externalConsole;
+    CheckBox pauseConsole;
 
-		public ProcessRunConfigurationEditorWidget ()
-		{
-			VBox mainBox = this;
+    public ProcessRunConfigurationEditorWidget ()
+    {
+      VBox mainBox = this;
 
-			mainBox.Margin = 12;
-			var table = new Table ();
+      mainBox.Margin = 12;
+      var table = new Table ();
 
-			var argumentsLabel = new Label (GettextCatalog.GetString ("Arguments:"));
-			table.Add (argumentsLabel, 0, 0);
-			table.Add (argumentsEntry = new TextEntry (), 1, 0, hexpand:true);
-			argumentsEntry.Accessible.LabelWidget = argumentsLabel;
-			argumentsEntry.Accessible.Description = GettextCatalog.GetString ("Set any additional arguments to pass to the project.");
+      var argumentsLabel = new Label (GettextCatalog.GetString ("Arguments:"));
+      table.Add (argumentsLabel, 0, 0);
+      table.Add (argumentsEntry = new TextEntry (), 1, 0, hexpand:true);
+      argumentsEntry.Accessible.LabelWidget = argumentsLabel;
+      argumentsEntry.Accessible.Description = GettextCatalog.GetString ("Set any additional arguments to pass to the project.");
 
-			var workingDirLabel = new Label (GettextCatalog.GetString ("Run in directory:"));
-			table.Add (workingDirLabel, 0, 1);
-			table.Add (workingDir = new FolderSelector (), 1, 1, hexpand: true);
-			workingDir.Accessible.LabelWidget = workingDirLabel;
-			workingDir.Accessible.Description = GettextCatalog.GetString ("Choose the directory to run the project in.");
+      var workingDirLabel = new Label (GettextCatalog.GetString ("Run in directory:"));
+      table.Add (workingDirLabel, 0, 1);
+      table.Add (workingDir = new FolderSelector (), 1, 1, hexpand: true);
+      workingDir.Accessible.LabelWidget = workingDirLabel;
+      workingDir.Accessible.Description = GettextCatalog.GetString ("Choose the directory to run the project in.");
 
-			mainBox.PackStart (table);
+      mainBox.PackStart (table);
 
-			mainBox.PackStart (new HSeparator () { MarginTop = 8, MarginBottom = 8 });
+      mainBox.PackStart (new HSeparator () { MarginTop = 8, MarginBottom = 8 });
 
-			var envVarsLabel = new Label (GettextCatalog.GetString ("Environment Variables"));
-			mainBox.PackStart (envVarsLabel);
-			envVars = new EnvironmentVariableCollectionEditor ();
-			envVars.Accessible.LabelWidget = envVarsLabel;
-			envVars.Accessible.Description = GettextCatalog.GetString ("Set additional environment variables for the project.");
+      var envVarsLabel = new Label (GettextCatalog.GetString ("Environment Variables"));
+      mainBox.PackStart (envVarsLabel);
+      envVars = new EnvironmentVariableCollectionEditor ();
+      envVars.Accessible.LabelWidget = envVarsLabel;
+      envVars.Accessible.Description = GettextCatalog.GetString ("Set additional environment variables for the project.");
 
-			mainBox.PackStart (envVars, true);
+      mainBox.PackStart (envVars, true);
 
-			mainBox.PackStart (new HSeparator () { MarginTop = 8, MarginBottom = 8 });
+      mainBox.PackStart (new HSeparator () { MarginTop = 8, MarginBottom = 8 });
 
-			HBox cbox = new HBox ();
-			cbox.PackStart (externalConsole = new CheckBox (GettextCatalog.GetString ("Run on external console")));
-			cbox.PackStart (pauseConsole = new CheckBox (GettextCatalog.GetString ("Pause console output")));
-			mainBox.PackStart (cbox);
+      HBox cbox = new HBox ();
+      cbox.PackStart (externalConsole = new CheckBox (GettextCatalog.GetString ("Run on external console")));
+      cbox.PackStart (pauseConsole = new CheckBox (GettextCatalog.GetString ("Pause console output")));
+      mainBox.PackStart (cbox);
 
-			argumentsEntry.Changed += (s, a) => NotifyChanged ();
-			workingDir.FolderChanged += (s, a) => NotifyChanged ();
-			envVars.Changed += (s, a) => NotifyChanged ();
-			externalConsole.Toggled += (s, a) => NotifyChanged ();
-			pauseConsole.Toggled += (s, a) => NotifyChanged ();
-		}
+      argumentsEntry.Changed += (s, a) => NotifyChanged ();
+      workingDir.FolderChanged += (s, a) => NotifyChanged ();
+      envVars.Changed += (s, a) => NotifyChanged ();
+      externalConsole.Toggled += (s, a) => NotifyChanged ();
+      pauseConsole.Toggled += (s, a) => NotifyChanged ();
+    }
 
-		public void Load (ProcessRunConfiguration config)
-		{
-			this.config = config;
-			argumentsEntry.Text = config.StartArguments;
-			workingDir.Folder = config.StartWorkingDirectory;
-			envVars.LoadValues (config.EnvironmentVariables);
-			externalConsole.Active = config.ExternalConsole;
-			pauseConsole.Active = config.PauseConsoleOutput;
-			UpdateStatus ();
-		}
+    public void Load (ProcessRunConfiguration config)
+    {
+      this.config = config;
+      argumentsEntry.Text = config.StartArguments;
+      workingDir.Folder = config.StartWorkingDirectory;
+      envVars.LoadValues (config.EnvironmentVariables);
+      externalConsole.Active = config.ExternalConsole;
+      pauseConsole.Active = config.PauseConsoleOutput;
+      UpdateStatus ();
+    }
 
-		void UpdateStatus ()
-		{
-			pauseConsole.Sensitive = externalConsole.Active;
-		}
+    void UpdateStatus ()
+    {
+      pauseConsole.Sensitive = externalConsole.Active;
+    }
 
-		public void Save ()
-		{
-			config.StartArguments = argumentsEntry.Text;
-			config.StartWorkingDirectory = workingDir.Folder;
-			config.ExternalConsole = externalConsole.Active;
-			config.PauseConsoleOutput = pauseConsole.Active;
-			envVars.StoreValues (config.EnvironmentVariables);
-		}
+    public void Save ()
+    {
+      config.StartArguments = argumentsEntry.Text;
+      config.StartWorkingDirectory = workingDir.Folder;
+      config.ExternalConsole = externalConsole.Active;
+      config.PauseConsoleOutput = pauseConsole.Active;
+      envVars.StoreValues (config.EnvironmentVariables);
+    }
 
-		void NotifyChanged ()
-		{
-			Changed?.Invoke (this, EventArgs.Empty);
-		}
+    void NotifyChanged ()
+    {
+      Changed?.Invoke (this, EventArgs.Empty);
+    }
 
-		public event EventHandler Changed;
-	}
+    public event EventHandler Changed;
+  }
 }
 

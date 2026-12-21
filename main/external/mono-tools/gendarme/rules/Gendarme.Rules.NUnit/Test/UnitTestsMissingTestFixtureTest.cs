@@ -2,7 +2,7 @@
 // Test.Rules.NUnit.UnitTestsMissingTestFixtureTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -37,68 +37,68 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.NUnit {
 
-	[TestFixture]
-	public class UnitTestsMissingTestFixtureTest : TypeRuleTestFixture<UnitTestsMissingTestFixtureRule> {
+  [TestFixture]
+  public class UnitTestsMissingTestFixtureTest : TypeRuleTestFixture<UnitTestsMissingTestFixtureRule> {
 
-		abstract class AbstractClass {
-		}
+    abstract class AbstractClass {
+    }
 
-		[TestFixture]
-		class TestFixtureClass {
-			// [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
-			public void TestMethod ()
-			{
-			}
-		}
+    [TestFixture]
+    class TestFixtureClass {
+      // [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
+      public void TestMethod ()
+      {
+      }
+    }
 
-		class InheritsFromTestFixtureClass : TestFixtureClass {
-			// [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
-			public void AnotherTestMethod ()
-			{
-			}
-		}
+    class InheritsFromTestFixtureClass : TestFixtureClass {
+      // [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
+      public void AnotherTestMethod ()
+      {
+      }
+    }
 
-		class NoTestFixtureClass {
-			// [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
-			public void TestMethod ()
-			{
-			}
-		}
+    class NoTestFixtureClass {
+      // [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
+      public void TestMethod ()
+      {
+      }
+    }
 
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply<AbstractClass> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply<AbstractClass> ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			// self-testing, TestFixture present
-			AssertRuleSuccess<TestFixtureClass> ();
-			AssertRuleSuccess<InheritsFromTestFixtureClass> ();
+    [Test]
+    public void Good ()
+    {
+      // self-testing, TestFixture present
+      AssertRuleSuccess<TestFixtureClass> ();
+      AssertRuleSuccess<InheritsFromTestFixtureClass> ();
 
-			DefinitionLoader.GetMethodDefinition<TestFixtureClass> ("TestMethod").AddTestAttribute ();
-			DefinitionLoader.GetMethodDefinition<InheritsFromTestFixtureClass> ("AnotherTestMethod").AddTestAttribute ();
-			AssertRuleSuccess<TestFixtureClass> ();
-			AssertRuleSuccess<InheritsFromTestFixtureClass> ();
+      DefinitionLoader.GetMethodDefinition<TestFixtureClass> ("TestMethod").AddTestAttribute ();
+      DefinitionLoader.GetMethodDefinition<InheritsFromTestFixtureClass> ("AnotherTestMethod").AddTestAttribute ();
+      AssertRuleSuccess<TestFixtureClass> ();
+      AssertRuleSuccess<InheritsFromTestFixtureClass> ();
 
-			// no TestFixture and no Test attributes
-			AssertRuleSuccess (SimpleTypes.Class);
+      // no TestFixture and no Test attributes
+      AssertRuleSuccess (SimpleTypes.Class);
 
-			// deep (more than one) hierarchy / loop
-			AssertRuleSuccess<UnitTestsMissingTestFixtureRule> ();
-		}
+      // deep (more than one) hierarchy / loop
+      AssertRuleSuccess<UnitTestsMissingTestFixtureRule> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			DefinitionLoader.GetMethodDefinition<NoTestFixtureClass> ("TestMethod").AddTestAttribute ();
-			AssertRuleFailure<NoTestFixtureClass> ();
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      DefinitionLoader.GetMethodDefinition<NoTestFixtureClass> ("TestMethod").AddTestAttribute ();
+      AssertRuleFailure<NoTestFixtureClass> ();
+    }
+  }
 }

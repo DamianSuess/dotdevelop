@@ -33,91 +33,91 @@ using MonoDevelop.Ide.Gui;
 
 namespace IdeUnitTests
 {
-	public class MockProgressMonitorManager: ProgressMonitorManager
-	{
-		public ProgressMonitor BackgroundProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public ProgressMonitor BuildProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public ProgressMonitor CleanProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public ProgressMonitor LoadProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public ProgressMonitor ProjectLoadProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public OutputProgressMonitor OutputProgressMonitor { get; set; } = new MockOutputProgressMonitor ();
-		public ProgressMonitor RebuildProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public OutputProgressMonitor RunProgressMonitor { get; set; } = new MockOutputProgressMonitor ();
-		public ProgressMonitor SaveProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public SearchProgressMonitor SearchProgressMonitor { get; set; } = new SearchProgressMonitor ();
-		public ProgressMonitor StatusProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
-		public OutputProgressMonitor ToolOutputProgressMonitor { get; set; } = new MockOutputProgressMonitor ();
+  public class MockProgressMonitorManager: ProgressMonitorManager
+  {
+    public ProgressMonitor BackgroundProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public ProgressMonitor BuildProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public ProgressMonitor CleanProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public ProgressMonitor LoadProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public ProgressMonitor ProjectLoadProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public OutputProgressMonitor OutputProgressMonitor { get; set; } = new MockOutputProgressMonitor ();
+    public ProgressMonitor RebuildProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public OutputProgressMonitor RunProgressMonitor { get; set; } = new MockOutputProgressMonitor ();
+    public ProgressMonitor SaveProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public SearchProgressMonitor SearchProgressMonitor { get; set; } = new SearchProgressMonitor ();
+    public ProgressMonitor StatusProgressMonitor { get; set; } = new ConsoleProgressMonitor ();
+    public OutputProgressMonitor ToolOutputProgressMonitor { get; set; } = new MockOutputProgressMonitor ();
 
-		public new OperationConsoleFactory ConsoleFactory { get; set; }
+    public new OperationConsoleFactory ConsoleFactory { get; set; }
 
-		protected override OperationConsole OnCreateConsole (bool closeOnDispose, CancellationToken cancellationToken)
-		{
-			return new MockOperationConsole ();
-		}
+    protected override OperationConsole OnCreateConsole (bool closeOnDispose, CancellationToken cancellationToken)
+    {
+      return new MockOperationConsole ();
+    }
 
-		protected override ProgressMonitor OnGetBackgroundProgressMonitor (string title, IconId icon)
-		{
-			return BackgroundProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetBackgroundProgressMonitor (string title, IconId icon)
+    {
+      return BackgroundProgressMonitor;
+    }
 
-		protected override ProgressMonitor OnGetBuildProgressMonitor ()
-		{
-			return BuildProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetBuildProgressMonitor ()
+    {
+      return BuildProgressMonitor;
+    }
 
-		protected override ProgressMonitor OnGetCleanProgressMonitor ()
-		{
-			return CleanProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetCleanProgressMonitor ()
+    {
+      return CleanProgressMonitor;
+    }
 
-		protected override OperationConsoleFactory OnGetConsoleFactory ()
-		{
-			return ConsoleFactory;
-		}
+    protected override OperationConsoleFactory OnGetConsoleFactory ()
+    {
+      return ConsoleFactory;
+    }
 
-		protected override ProgressMonitor OnGetLoadProgressMonitor (bool lockGui)
-		{
-			return LoadProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetLoadProgressMonitor (bool lockGui)
+    {
+      return LoadProgressMonitor;
+    }
 
-		protected override OutputProgressMonitor OnGetOutputProgressMonitor (string id, string title, IconId icon, bool bringToFront, bool allowMonitorReuse, string titleSuffix, bool visible)
-		{
-			return OutputProgressMonitor;
-		}
+    protected override OutputProgressMonitor OnGetOutputProgressMonitor (string id, string title, IconId icon, bool bringToFront, bool allowMonitorReuse, string titleSuffix, bool visible)
+    {
+      return OutputProgressMonitor;
+    }
 
-		protected override ProgressMonitor OnGetProjectLoadProgressMonitor (bool lockGui)
-		{
-			return ProjectLoadProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetProjectLoadProgressMonitor (bool lockGui)
+    {
+      return ProjectLoadProgressMonitor;
+    }
 
-		protected override ProgressMonitor OnGetRebuildProgressMonitor ()
-		{
-			return RebuildProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetRebuildProgressMonitor ()
+    {
+      return RebuildProgressMonitor;
+    }
 
-		protected override OutputProgressMonitor OnGetRunProgressMonitor (string titleSuffix)
-		{
-			return RunProgressMonitor;
-		}
+    protected override OutputProgressMonitor OnGetRunProgressMonitor (string titleSuffix)
+    {
+      return RunProgressMonitor;
+    }
 
-		protected override ProgressMonitor OnGetSaveProgressMonitor (bool lockGui)
-		{
-			return SaveProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetSaveProgressMonitor (bool lockGui)
+    {
+      return SaveProgressMonitor;
+    }
 
-		protected override SearchProgressMonitor OnGetSearchProgressMonitor (bool bringToFront, bool focusPad, CancellationTokenSource cancellationTokenSource)
-		{
-			return SearchProgressMonitor;
-		}
+    protected override SearchProgressMonitor OnGetSearchProgressMonitor (bool bringToFront, bool focusPad, CancellationTokenSource cancellationTokenSource)
+    {
+      return SearchProgressMonitor;
+    }
 
-		protected override ProgressMonitor OnGetStatusProgressMonitor (string title, IconId icon, bool showErrorDialogs, bool showTaskTitle, bool lockGui, Pad statusSourcePad, bool showCancelButton)
-		{
-			return StatusProgressMonitor;
-		}
+    protected override ProgressMonitor OnGetStatusProgressMonitor (string title, IconId icon, bool showErrorDialogs, bool showTaskTitle, bool lockGui, Pad statusSourcePad, bool showCancelButton)
+    {
+      return StatusProgressMonitor;
+    }
 
-		protected override OutputProgressMonitor OnGetToolOutputProgressMonitor (bool bringToFront, CancellationTokenSource cs)
-		{
-			return ToolOutputProgressMonitor;
-		}
-	}
+    protected override OutputProgressMonitor OnGetToolOutputProgressMonitor (bool bringToFront, CancellationTokenSource cs)
+    {
+      return ToolOutputProgressMonitor;
+    }
+  }
 }

@@ -27,28 +27,28 @@ using System;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Convert '??' to '?:'",
-	               Description = "Convert '??' to '?:'")]
-	public class ConvertNullCoalescingToConditionalExpressionAction : SpecializedCodeAction<BinaryOperatorExpression>
-	{
-		protected override CodeAction GetAction(RefactoringContext ctx, BinaryOperatorExpression node)
-		{
-			if (node.Operator != BinaryOperatorType.NullCoalescing || !node.OperatorToken.Contains(ctx.Location))
-				return null;
-			return new CodeAction(
-				ctx.TranslateString("Replace with '?:' expression"),
-				script => {
-					Expression expr = new ConditionalExpression (
-						new BinaryOperatorExpression(node.Left.Clone(), BinaryOperatorType.InEquality, new NullReferenceExpression ()),
-						node.Left.Clone(),
-						node.Right.Clone()
-					);
-					script.Replace(node, expr);
-				},
-				node
-			);
-		}
+  [ContextAction("Convert '??' to '?:'",
+                 Description = "Convert '??' to '?:'")]
+  public class ConvertNullCoalescingToConditionalExpressionAction : SpecializedCodeAction<BinaryOperatorExpression>
+  {
+    protected override CodeAction GetAction(RefactoringContext ctx, BinaryOperatorExpression node)
+    {
+      if (node.Operator != BinaryOperatorType.NullCoalescing || !node.OperatorToken.Contains(ctx.Location))
+        return null;
+      return new CodeAction(
+        ctx.TranslateString("Replace with '?:' expression"),
+        script => {
+          Expression expr = new ConditionalExpression (
+            new BinaryOperatorExpression(node.Left.Clone(), BinaryOperatorType.InEquality, new NullReferenceExpression ()),
+            node.Left.Clone(),
+            node.Right.Clone()
+          );
+          script.Replace(node, expr);
+        },
+        node
+      );
+    }
 
-	}
+  }
 }
 

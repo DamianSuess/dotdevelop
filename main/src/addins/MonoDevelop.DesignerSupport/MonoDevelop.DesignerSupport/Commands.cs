@@ -34,17 +34,17 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.DesignerSupport
 {
-	public enum Commands
-	{
-		SelectItems,
-		SwitchBetweenRelatedFiles
-	}
-	
-	public class SelectItemsCommandHandler: CommandHandler
-	{
-		protected override async void Run ()
-		{
-			await MonoDevelop.DesignerSupport.DesignerSupport.Service.ToolboxService.AddUserItems ();
-		}
-	}
+  public enum Commands
+  {
+    SelectItems,
+    SwitchBetweenRelatedFiles
+  }
+  
+  public class SelectItemsCommandHandler: CommandHandler
+  {
+    protected override async void Run ()
+    {
+      await MonoDevelop.DesignerSupport.DesignerSupport.Service.ToolboxService.AddUserItems ();
+    }
+  }
 }

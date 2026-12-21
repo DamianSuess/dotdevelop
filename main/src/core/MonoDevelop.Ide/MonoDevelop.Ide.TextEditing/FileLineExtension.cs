@@ -33,48 +33,48 @@ using MonoDevelop.Projects.Text;
 namespace MonoDevelop.Ide.TextEditing
 {
 
-	public abstract class FileLineExtension: FileExtension
-	{
-		int line;
+  public abstract class FileLineExtension: FileExtension
+  {
+    int line;
 
-		public int Line {
-			get { return line; }
-			set {
-				line = value;
-				OnLineChanged ();
-			}
-		}
+    public int Line {
+      get { return line; }
+      set {
+        line = value;
+        OnLineChanged ();
+      }
+    }
 
-		public int Column { get; set; }
-		internal int OriginalLine { get; set; }
+    public int Column { get; set; }
+    internal int OriginalLine { get; set; }
 
-		public bool TrackLinePosition { get; set; }
+    public bool TrackLinePosition { get; set; }
 
-		public event EventHandler LineDeleted;
-		public event EventHandler LineChanged;
+    public event EventHandler LineDeleted;
+    public event EventHandler LineChanged;
 
-		public FileLineExtension ()
-		{
-			TrackLinePosition = true;
-			OriginalLine = -1;
-		}
+    public FileLineExtension ()
+    {
+      TrackLinePosition = true;
+      OriginalLine = -1;
+    }
 
-		internal void NotifyDeleted ()
-		{
-			OnLineDeleted ();
-		}
+    internal void NotifyDeleted ()
+    {
+      OnLineDeleted ();
+    }
 
-		protected virtual void OnLineDeleted ()
-		{
-			if (LineDeleted != null)
-				LineDeleted (this, EventArgs.Empty);
-		}
+    protected virtual void OnLineDeleted ()
+    {
+      if (LineDeleted != null)
+        LineDeleted (this, EventArgs.Empty);
+    }
 
-		protected virtual void OnLineChanged ()
-		{
-			if (LineChanged != null)
-				LineChanged (this, EventArgs.Empty);
-		}
-	}
-	
-	}
+    protected virtual void OnLineChanged ()
+    {
+      if (LineChanged != null)
+        LineChanged (this, EventArgs.Empty);
+    }
+  }
+  
+  }

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertSwitchToIfTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestReturn ()
-		{
-			Test<ConvertSwitchToIfAction> (@"
+  [TestFixture]
+  public class ConvertSwitchToIfTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestReturn ()
+    {
+      Test<ConvertSwitchToIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -70,12 +70,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWithoutDefault ()
-		{
-			Test<ConvertSwitchToIfAction> (@"
+    [Test]
+    public void TestWithoutDefault ()
+    {
+      Test<ConvertSwitchToIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -106,12 +106,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBreak ()
-		{
-			Test<ConvertSwitchToIfAction> (@"
+    [Test]
+    public void TestBreak ()
+    {
+      Test<ConvertSwitchToIfAction> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -144,12 +144,12 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void TestOperatorPriority ()
-		{
-			Test<ConvertSwitchToIfAction> (@"
+    }
+    
+    [Test]
+    public void TestOperatorPriority ()
+    {
+      Test<ConvertSwitchToIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -177,12 +177,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEmptySwitch ()
-		{
-			TestWrongContext<ConvertSwitchToIfAction> (@"
+    [Test]
+    public void TestEmptySwitch ()
+    {
+      TestWrongContext<ConvertSwitchToIfAction> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -192,12 +192,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSwitchWithDefaultOnly ()
-		{
-			TestWrongContext<ConvertSwitchToIfAction> (@"
+    [Test]
+    public void TestSwitchWithDefaultOnly ()
+    {
+      TestWrongContext<ConvertSwitchToIfAction> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -210,12 +210,12 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void TestNonTrailingBreak ()
-		{
-			TestWrongContext<ConvertSwitchToIfAction> (@"
+    }
+    
+    [Test]
+    public void TestNonTrailingBreak ()
+    {
+      TestWrongContext<ConvertSwitchToIfAction> (@"
 class TestClass
 {
 	void TestMethod (int a, int b)
@@ -231,7 +231,7 @@ class TestClass
 		}
 	}
 }");
-		}
-	
-	}
+    }
+  
+  }
 }

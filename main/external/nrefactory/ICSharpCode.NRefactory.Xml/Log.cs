@@ -22,67 +22,67 @@ using System.Runtime.Serialization;
 
 namespace ICSharpCode.NRefactory.Xml
 {
-	static class Log
-	{
-		/// <summary> Throws exception if condition is false </summary>
-		internal static void Assert(bool condition, string message)
-		{
-			if (!condition) {
-				throw new InternalException("Assertion failed: " + message);
-			}
-		}
+  static class Log
+  {
+    /// <summary> Throws exception if condition is false </summary>
+    internal static void Assert(bool condition, string message)
+    {
+      if (!condition) {
+        throw new InternalException("Assertion failed: " + message);
+      }
+    }
 
-		/// <summary> Throws exception if condition is false </summary>
-		[Conditional("DEBUG")]
-		internal static void DebugAssert(bool condition, string message)
-		{
-			if (!condition) {
-				throw new InternalException("Assertion failed: " + message);
-			}
-		}
+    /// <summary> Throws exception if condition is false </summary>
+    [Conditional("DEBUG")]
+    internal static void DebugAssert(bool condition, string message)
+    {
+      if (!condition) {
+        throw new InternalException("Assertion failed: " + message);
+      }
+    }
 
-		[Conditional("DEBUG")]
-		internal static void WriteLine(string text, params object[] pars)
-		{
-			//System.Diagnostics.Debug.WriteLine(string.Format(CultureInfo.InvariantCulture, "XML: " + text, pars));
-		}
-	}
-	
-	
-	/// <summary>
-	/// Exception used for internal errors in XML parser.
-	/// This exception indicates a bug in NRefactory.
-	/// </summary>
-	[Serializable]
-	[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1064:ExceptionsShouldBePublic", Justification = "This exception is not public because it is not supposed to be caught by user code - it indicates a bug in AvalonEdit.")]
-	class InternalException : Exception
-	{
-		/// <summary>
-		/// Creates a new InternalException instance.
-		/// </summary>
-		public InternalException() : base()
-		{
-		}
-		
-		/// <summary>
-		/// Creates a new InternalException instance.
-		/// </summary>
-		public InternalException(string message) : base(message)
-		{
-		}
-		
-		/// <summary>
-		/// Creates a new InternalException instance.
-		/// </summary>
-		public InternalException(string message, Exception innerException) : base(message, innerException)
-		{
-		}
-		
-		/// <summary>
-		/// Creates a new InternalException instance.
-		/// </summary>
-		protected InternalException(SerializationInfo info, StreamingContext context) : base(info, context)
-		{
-		}
-	}
+    [Conditional("DEBUG")]
+    internal static void WriteLine(string text, params object[] pars)
+    {
+      //System.Diagnostics.Debug.WriteLine(string.Format(CultureInfo.InvariantCulture, "XML: " + text, pars));
+    }
+  }
+  
+  
+  /// <summary>
+  /// Exception used for internal errors in XML parser.
+  /// This exception indicates a bug in NRefactory.
+  /// </summary>
+  [Serializable]
+  [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1064:ExceptionsShouldBePublic", Justification = "This exception is not public because it is not supposed to be caught by user code - it indicates a bug in AvalonEdit.")]
+  class InternalException : Exception
+  {
+    /// <summary>
+    /// Creates a new InternalException instance.
+    /// </summary>
+    public InternalException() : base()
+    {
+    }
+    
+    /// <summary>
+    /// Creates a new InternalException instance.
+    /// </summary>
+    public InternalException(string message) : base(message)
+    {
+    }
+    
+    /// <summary>
+    /// Creates a new InternalException instance.
+    /// </summary>
+    public InternalException(string message, Exception innerException) : base(message, innerException)
+    {
+    }
+    
+    /// <summary>
+    /// Creates a new InternalException instance.
+    /// </summary>
+    protected InternalException(SerializationInfo info, StreamingContext context) : base(info, context)
+    {
+    }
+  }
 }

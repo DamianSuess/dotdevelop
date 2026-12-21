@@ -28,16 +28,16 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public class XCData : XNode
-	{
-		public XCData (DocumentLocation start) : base (start) {}
-		public XCData (DocumentRegion region) : base (region) {}
+  public class XCData : XNode
+  {
+    public XCData (DocumentLocation start) : base (start) {}
+    public XCData (DocumentRegion region) : base (region) {}
 
-		protected XCData () {}
-		protected override XObject NewInstance () { return new XCData (); }
+    protected XCData () {}
+    protected override XObject NewInstance () { return new XCData (); }
 
-		public override string FriendlyPathRepresentation {
-			get { return "<![CDATA[ ]]>"; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "<![CDATA[ ]]>"; }
+    }
+  }
 }

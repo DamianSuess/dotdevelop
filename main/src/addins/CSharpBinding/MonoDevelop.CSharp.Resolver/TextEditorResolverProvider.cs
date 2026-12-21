@@ -31,63 +31,63 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.CSharp.Resolver
 {
-	class TextEditorResolverProvider : ITextEditorResolverProvider
-	{
-		#region ITextEditorResolverProvider implementation
+  class TextEditorResolverProvider : ITextEditorResolverProvider
+  {
+    #region ITextEditorResolverProvider implementation
 
-		public ISymbol GetLanguageItem (MonoDevelop.Ide.Gui.Document document, int offset, out DocumentRegion expressionRegion)
-		{
-			expressionRegion = DocumentRegion.Empty;
-			var parsedDocument = document.DocumentContext.AnalysisDocument;
-			if (parsedDocument == null)
-				return null;
-			var model = parsedDocument.GetSemanticModelAsync ().WaitAndGetResult ();
-			if (model == null)
-				return null;
-			foreach (var symbol in model.LookupSymbols (offset)) {
-				var firstDeclaration = symbol.DeclaringSyntaxReferences.FirstOrDefault ();
-				if (firstDeclaration != null) {
-					expressionRegion = new DocumentRegion (
-						document.Editor.OffsetToLocation (firstDeclaration.Span.Start),
-						document.Editor.OffsetToLocation (firstDeclaration.Span.End));
-				}
-				return symbol;
-			}
-			return null;
-		}
+    public ISymbol GetLanguageItem (MonoDevelop.Ide.Gui.Document document, int offset, out DocumentRegion expressionRegion)
+    {
+      expressionRegion = DocumentRegion.Empty;
+      var parsedDocument = document.DocumentContext.AnalysisDocument;
+      if (parsedDocument == null)
+        return null;
+      var model = parsedDocument.GetSemanticModelAsync ().WaitAndGetResult ();
+      if (model == null)
+        return null;
+      foreach (var symbol in model.LookupSymbols (offset)) {
+        var firstDeclaration = symbol.DeclaringSyntaxReferences.FirstOrDefault ();
+        if (firstDeclaration != null) {
+          expressionRegion = new DocumentRegion (
+            document.Editor.OffsetToLocation (firstDeclaration.Span.Start),
+            document.Editor.OffsetToLocation (firstDeclaration.Span.End));
+        }
+        return symbol;
+      }
+      return null;
+    }
 
-		public ISymbol GetLanguageItem (MonoDevelop.Ide.Gui.Document document, int offset, string identifier)
-		{
-			if (document.DocumentContext.AnalysisDocument == null)
-				return null;
-			var model = document.DocumentContext.AnalysisDocument.GetSemanticModelAsync ().WaitAndGetResult ();
-			if (model == null)
-				return null;
+    public ISymbol GetLanguageItem (MonoDevelop.Ide.Gui.Document document, int offset, string identifier)
+    {
+      if (document.DocumentContext.AnalysisDocument == null)
+        return null;
+      var model = document.DocumentContext.AnalysisDocument.GetSemanticModelAsync ().WaitAndGetResult ();
+      if (model == null)
+        return null;
 
-			int index = identifier.LastIndexOf ("`", System.StringComparison.Ordinal);
-			int arity = 0;
-			if (index != -1) {
-				try {
-					arity = int.Parse (identifier.Substring (index + 1));
-				} catch {
-					return null;
-				}
-				identifier = identifier.Remove (index);
-			}
+      int index = identifier.LastIndexOf ("`", System.StringComparison.Ordinal);
+      int arity = 0;
+      if (index != -1) {
+        try {
+          arity = int.Parse (identifier.Substring (index + 1));
+        } catch {
+          return null;
+        }
+        identifier = identifier.Remove (index);
+      }
 
-			foreach (var symbol in model.LookupSymbols (offset, name: identifier)) {
-				var typeSymbol = symbol as INamedTypeSymbol;
-				if (typeSymbol != null && (arity == 0 || arity == typeSymbol.Arity)) {
-					return symbol;
-				}
-				var namespaceSymbol = symbol as INamespaceSymbol;
-				if (namespaceSymbol != null) {
-					return namespaceSymbol;
-				}
-			}
-			return null;
-		}
+      foreach (var symbol in model.LookupSymbols (offset, name: identifier)) {
+        var typeSymbol = symbol as INamedTypeSymbol;
+        if (typeSymbol != null && (arity == 0 || arity == typeSymbol.Arity)) {
+          return symbol;
+        }
+        var namespaceSymbol = symbol as INamespaceSymbol;
+        if (namespaceSymbol != null) {
+          return namespaceSymbol;
+        }
+      }
+      return null;
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

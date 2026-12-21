@@ -30,90 +30,90 @@ using Library2;
 
 namespace Library1
 {
-	public class SubGenericWidget: GenericWidget
-	{
-	}
+  public class SubGenericWidget: GenericWidget
+  {
+  }
 
-	public class SubGenericWidget<T>: GenericWidget<T>
-	{
-	}
+  public class SubGenericWidget<T>: GenericWidget<T>
+  {
+  }
 
-	public class SubGenericWidget<T1,T2>: GenericWidget<T1,T2>
-	{
-	}
+  public class SubGenericWidget<T1,T2>: GenericWidget<T1,T2>
+  {
+  }
 
-	public class SubGenericBin: GenericBin
-	{
-	}
+  public class SubGenericBin: GenericBin
+  {
+  }
 
-	public class SubGenericBin<T>: GenericBin<T>
-	{
-	}
+  public class SubGenericBin<T>: GenericBin<T>
+  {
+  }
 
-	public class SubGenericBin<T1,T2>: GenericBin<T1,T2>
-	{
-	}
+  public class SubGenericBin<T1,T2>: GenericBin<T1,T2>
+  {
+  }
 
-	public class SubGenericBinInt1: GenericWidget<int>
-	{
-	}
+  public class SubGenericBinInt1: GenericWidget<int>
+  {
+  }
 
-	public class SubGenericBinInt2: GenericBinInt
-	{
-	}
+  public class SubGenericBinInt2: GenericBinInt
+  {
+  }
 
-	public class SubGenericBinInt<T>: GenericBinInt<T>
-	{
-	}
+  public class SubGenericBinInt<T>: GenericBinInt<T>
+  {
+  }
 
-	public class SubGenericBinStringInt1: GenericBinStringInt
-	{
-	}
+  public class SubGenericBinStringInt1: GenericBinStringInt
+  {
+  }
 
-	public class SubGenericBinStringInt2: GenericWidget<string,int>
-	{
-	}
+  public class SubGenericBinStringInt2: GenericWidget<string,int>
+  {
+  }
 
-	public class SubGenericBinStringIntGen1<T>: GenericBinStringInt<T>
-	{
-	}
+  public class SubGenericBinStringIntGen1<T>: GenericBinStringInt<T>
+  {
+  }
 
-	public class SubGenericBinStringIntGen1: GenericBinStringInt<int>
-	{
-	}
-	
-	public class SubInnerClass<T>: Container.InnerClass1<T>
-	{
-	}
+  public class SubGenericBinStringIntGen1: GenericBinStringInt<int>
+  {
+  }
+  
+  public class SubInnerClass<T>: Container.InnerClass1<T>
+  {
+  }
 
-	public class SubGenericWidgetStringNull<T>: GenericWidget<string,T>
-	{
-	}
+  public class SubGenericWidgetStringNull<T>: GenericWidget<string,T>
+  {
+  }
 
-	public class SubGenericWidgetNullInt<T>: GenericWidget<T,int>
-	{
-	}
+  public class SubGenericWidgetNullInt<T>: GenericWidget<T,int>
+  {
+  }
 
-	public class SubGenericWidgetSwapped<T1,T2>: GenericWidget<T2,T1>
-	{
-	}
+  public class SubGenericWidgetSwapped<T1,T2>: GenericWidget<T2,T1>
+  {
+  }
 
-	public class SubContainer
-	{
-		public class InnerClass1<T>: GenericWidget<T>
-		{
-		}
+  public class SubContainer
+  {
+    public class InnerClass1<T>: GenericWidget<T>
+    {
+    }
 
-		public class InnerClass2: GenericWidget<int>
-		{
-		}
+    public class InnerClass2: GenericWidget<int>
+    {
+    }
 
-		public class InnerClass3: InnerClass1<int>
-		{
-		}
+    public class InnerClass3: InnerClass1<int>
+    {
+    }
 
-		public class InnerClass4: InnerClass2
-		{
-		}
-	}
+    public class InnerClass4: InnerClass2
+    {
+    }
+  }
 }

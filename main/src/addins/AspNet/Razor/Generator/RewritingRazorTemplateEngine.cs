@@ -34,53 +34,53 @@ using System.Web.Razor.Parser;
 
 namespace MonoDevelop.AspNet.Razor.Generator
 {
-	class RewritingRazorTemplateEngine : RazorTemplateEngine
-	{
-		public RewritingRazorTemplateEngine (RazorEngineHost host, params ISyntaxTreeRewriter[] rewriters) : base (host)
-		{
-			this.Rewriters = rewriters;
-		}
+  class RewritingRazorTemplateEngine : RazorTemplateEngine
+  {
+    public RewritingRazorTemplateEngine (RazorEngineHost host, params ISyntaxTreeRewriter[] rewriters) : base (host)
+    {
+      this.Rewriters = rewriters;
+    }
 
-		internal IList<ISyntaxTreeRewriter> Rewriters { get; private set; }
+    internal IList<ISyntaxTreeRewriter> Rewriters { get; private set; }
 
-		protected override ParserResults ParseTemplateCore (ITextDocument input, CancellationToken? cancelToken)
-		{
-			var results = base.ParseTemplateCore (input, cancelToken);
-			if (Host.DesignTimeMode || !results.Success || cancelToken.HasValue && cancelToken.Value.IsCancellationRequested)
-				return results;
+    protected override ParserResults ParseTemplateCore (ITextDocument input, CancellationToken? cancelToken)
+    {
+      var results = base.ParseTemplateCore (input, cancelToken);
+      if (Host.DesignTimeMode || !results.Success || cancelToken.HasValue && cancelToken.Value.IsCancellationRequested)
+        return results;
 
-			var current = results.Document;
-			foreach (ISyntaxTreeRewriter rewriter in Rewriters)
-				current = rewriter.Rewrite (current);
+      var current = results.Document;
+      foreach (ISyntaxTreeRewriter rewriter in Rewriters)
+        current = rewriter.Rewrite (current);
 
-			return new ParserResults (current, results.ParserErrors);
-		}
+      return new ParserResults (current, results.ParserErrors);
+    }
 
-		//copied from base impl in RazorTemplateEngine.ParseTemplateCore, only change is that it actually calls ParseTemplateCore
-		protected override GeneratorResults GenerateCodeCore (ITextDocument input, string className, string rootNamespace, string sourceFileName, CancellationToken? cancelToken)
-		{
-			className = (className ?? Host.DefaultClassName) ?? DefaultClassName;
-			rootNamespace = (rootNamespace ?? Host.DefaultNamespace) ?? DefaultNamespace;
+    //copied from base impl in RazorTemplateEngine.ParseTemplateCore, only change is that it actually calls ParseTemplateCore
+    protected override GeneratorResults GenerateCodeCore (ITextDocument input, string className, string rootNamespace, string sourceFileName, CancellationToken? cancelToken)
+    {
+      className = (className ?? Host.DefaultClassName) ?? DefaultClassName;
+      rootNamespace = (rootNamespace ?? Host.DefaultNamespace) ?? DefaultNamespace;
 
-			ParserResults results = ParseTemplateCore (input, cancelToken);
+      ParserResults results = ParseTemplateCore (input, cancelToken);
 
-			// Generate code
-			RazorCodeGenerator generator = CreateCodeGenerator(className, rootNamespace, sourceFileName);
-			generator.DesignTimeMode = Host.DesignTimeMode;
-			generator.Visit(results);
+      // Generate code
+      RazorCodeGenerator generator = CreateCodeGenerator(className, rootNamespace, sourceFileName);
+      generator.DesignTimeMode = Host.DesignTimeMode;
+      generator.Visit(results);
 
-			// Post process code
-			Host.PostProcessGeneratedCode(generator.Context);
+      // Post process code
+      Host.PostProcessGeneratedCode(generator.Context);
 
-			// Extract design-time mappings
-			IDictionary<int, GeneratedCodeMapping> designTimeLineMappings = null;
-			if (Host.DesignTimeMode)
-			{
-				designTimeLineMappings = generator.Context.CodeMappings;
-			}
+      // Extract design-time mappings
+      IDictionary<int, GeneratedCodeMapping> designTimeLineMappings = null;
+      if (Host.DesignTimeMode)
+      {
+        designTimeLineMappings = generator.Context.CodeMappings;
+      }
 
-			// Collect results and return
-			return new GeneratorResults(results, generator.Context.CompileUnit, designTimeLineMappings);
-		}
-	}
+      // Collect results and return
+      return new GeneratorResults(results, generator.Context.CompileUnit, designTimeLineMappings);
+    }
+  }
 }

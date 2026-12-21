@@ -29,29 +29,29 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestablePackageReferenceNuGetProject : PackageReferenceNuGetProject
-	{
-		public TestablePackageReferenceNuGetProject (DotNetProject project)
-			: this (project, new PackageManagementEvents ())
-		{
-		}
+  class TestablePackageReferenceNuGetProject : PackageReferenceNuGetProject
+  {
+    public TestablePackageReferenceNuGetProject (DotNetProject project)
+      : this (project, new PackageManagementEvents ())
+    {
+    }
 
-		public TestablePackageReferenceNuGetProject (
-			DotNetProject project,
-			PackageManagementEvents packageManagementEvents)
-			: base (project, ConfigurationSelector.Default, packageManagementEvents)
-		{
-			PackageManagementEvents = packageManagementEvents;
-		}
+    public TestablePackageReferenceNuGetProject (
+      DotNetProject project,
+      PackageManagementEvents packageManagementEvents)
+      : base (project, ConfigurationSelector.Default, packageManagementEvents)
+    {
+      PackageManagementEvents = packageManagementEvents;
+    }
 
-		public PackageManagementEvents PackageManagementEvents { get; set; }
+    public PackageManagementEvents PackageManagementEvents { get; set; }
 
-		public bool IsSaved { get; set; }
+    public bool IsSaved { get; set; }
 
-		public override Task SaveProject ()
-		{
-			IsSaved = true;
-			return Task.FromResult (0);
-		}
-	}
+    public override Task SaveProject ()
+    {
+      IsSaved = true;
+      return Task.FromResult (0);
+    }
+  }
 }

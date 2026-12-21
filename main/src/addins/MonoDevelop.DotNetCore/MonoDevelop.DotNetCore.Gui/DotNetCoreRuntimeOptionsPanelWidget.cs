@@ -33,74 +33,74 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.Gui
 {
-	partial class DotNetCoreRuntimeOptionsPanelWidget
-	{
-		readonly List<TargetFramework> knownFrameworks;
-		readonly DotNetProject project;
-		readonly DotNetCoreProjectExtension dotNetCoreProject;
+  partial class DotNetCoreRuntimeOptionsPanelWidget
+  {
+    readonly List<TargetFramework> knownFrameworks;
+    readonly DotNetProject project;
+    readonly DotNetCoreProjectExtension dotNetCoreProject;
 
-		public DotNetCoreRuntimeOptionsPanelWidget (DotNetProject project)
-		{
-			Build ();
+    public DotNetCoreRuntimeOptionsPanelWidget (DotNetProject project)
+    {
+      Build ();
 
-			this.project = project;
-			if (project == null) {
-				Sensitive = false;
-				return;
-			}
+      this.project = project;
+      if (project == null) {
+        Sensitive = false;
+        return;
+      }
 
-			if (project.HasMultipleTargetFrameworks) {
-				//runtimeVersionCombo.AppendText (GettextCatalog.GetString ("(Multiple Frameworks)"));
-				runtimeVersionCombo.Active = 0;
-				Sensitive = false;
-			} else {
-				dotNetCoreProject = project.GetFlavor<DotNetCoreProjectExtension> ();
-				var supportedTargetFrameworks = new DotNetCoreProjectSupportedTargetFrameworks (project);
-				var installedFrameworks = supportedTargetFrameworks.GetFrameworks ().ToList ();
-				knownFrameworks = supportedTargetFrameworks.GetKnownFrameworks ()
-					.Concat (installedFrameworks)
-					.Distinct ()
-					.ToList ();
+      if (project.HasMultipleTargetFrameworks) {
+        //runtimeVersionCombo.AppendText (GettextCatalog.GetString ("(Multiple Frameworks)"));
+        runtimeVersionCombo.Active = 0;
+        Sensitive = false;
+      } else {
+        dotNetCoreProject = project.GetFlavor<DotNetCoreProjectExtension> ();
+        var supportedTargetFrameworks = new DotNetCoreProjectSupportedTargetFrameworks (project);
+        var installedFrameworks = supportedTargetFrameworks.GetFrameworks ().ToList ();
+        knownFrameworks = supportedTargetFrameworks.GetKnownFrameworks ()
+          .Concat (installedFrameworks)
+          .Distinct ()
+          .ToList ();
 
-				if (!knownFrameworks.Any (fx => fx.Id == project.TargetFramework.Id)) {
-					knownFrameworks.Add (project.TargetFramework);
-				}
+        if (!knownFrameworks.Any (fx => fx.Id == project.TargetFramework.Id)) {
+          knownFrameworks.Add (project.TargetFramework);
+        }
 
-				//sort by id ascending, version descending
-				knownFrameworks.Sort ((x, y) => {
-					var cmp = string.CompareOrdinal (x.Id.Identifier, y.Id.Identifier);
-					if (cmp != 0)
-						return cmp;
-					return string.CompareOrdinal (y.Id.Version, x.Id.Version);
-				});
+        //sort by id ascending, version descending
+        knownFrameworks.Sort ((x, y) => {
+          var cmp = string.CompareOrdinal (x.Id.Identifier, y.Id.Identifier);
+          if (cmp != 0)
+            return cmp;
+          return string.CompareOrdinal (y.Id.Version, x.Id.Version);
+        });
 
-				for (int i = 0; i < knownFrameworks.Count; i++) {
-					var fx = knownFrameworks[i];
-					//if (installedFrameworks.Any (f => f.Id == fx.Id)) {
-						//runtimeVersionCombo.AppendText (fx.GetDisplayName ());
-					//} else {
-						//runtimeVersionCombo.AppendText (GettextCatalog.GetString ("{0} (Not installed)", fx.GetDisplayName ()));
-					//}
+        for (int i = 0; i < knownFrameworks.Count; i++) {
+          var fx = knownFrameworks[i];
+          //if (installedFrameworks.Any (f => f.Id == fx.Id)) {
+            //runtimeVersionCombo.AppendText (fx.GetDisplayName ());
+          //} else {
+            //runtimeVersionCombo.AppendText (GettextCatalog.GetString ("{0} (Not installed)", fx.GetDisplayName ()));
+          //}
 
-					if (project.TargetFramework.Id == fx.Id) {
-						runtimeVersionCombo.Active = i;
-					}
-				}
+          if (project.TargetFramework.Id == fx.Id) {
+            runtimeVersionCombo.Active = i;
+          }
+        }
 
-				Sensitive = knownFrameworks.Count > 1;
-			}
-		}
+        Sensitive = knownFrameworks.Count > 1;
+      }
+    }
 
-		public void Store ()
-		{
-			if (project == null || runtimeVersionCombo.Active == -1 || project.HasMultipleTargetFrameworks)
-				return;
+    public void Store ()
+    {
+      if (project == null || runtimeVersionCombo.Active == -1 || project.HasMultipleTargetFrameworks)
+        return;
 
-			TargetFramework framework = knownFrameworks [runtimeVersionCombo.Active];
+      TargetFramework framework = knownFrameworks [runtimeVersionCombo.Active];
 
-			if (framework != project.TargetFramework) {
-				project.TargetFramework = knownFrameworks [runtimeVersionCombo.Active];
-			}
-		}
-	}
+      if (framework != project.TargetFramework) {
+        project.TargetFramework = knownFrameworks [runtimeVersionCombo.Active];
+      }
+    }
+  }
 }

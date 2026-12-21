@@ -30,104 +30,104 @@ using System.Threading.Tasks;
 
 namespace Mono.MHex.Data
 {
-	interface IBuffer
-	{
-		long Length {
-			get;
-		}
+  interface IBuffer
+  {
+    long Length {
+      get;
+    }
 
-		byte[] GetBytes (long offset, int count);
-	}
-	
-	class ArrayBuffer : IBuffer
-	{
-		byte[] content;
+    byte[] GetBytes (long offset, int count);
+  }
+  
+  class ArrayBuffer : IBuffer
+  {
+    byte[] content;
 
-		public ArrayBuffer (byte[] buffer)
-		{
-			content = buffer;
-		}
-		
-		public long Length {
-			get {
-				return content.Length;
-			}
-		}
-		
-		public byte[] Bytes {
-			get {
-				return content;
-			}
-		}
-		
-		public byte[] GetBytes (long offset, int count)
-		{
-			byte[] result = new byte[count];
-			for (int i = 0; i < result.Length; i++) {
-				result[i] = content[offset + i];
-			}
-			return result;
-		}
-		
-		public static IBuffer Load (Stream stream)
-		{
-			int count = (int) stream.Length;
-			byte[] buf= new byte[count];
+    public ArrayBuffer (byte[] buffer)
+    {
+      content = buffer;
+    }
+    
+    public long Length {
+      get {
+        return content.Length;
+      }
+    }
+    
+    public byte[] Bytes {
+      get {
+        return content;
+      }
+    }
+    
+    public byte[] GetBytes (long offset, int count)
+    {
+      byte[] result = new byte[count];
+      for (int i = 0; i < result.Length; i++) {
+        result[i] = content[offset + i];
+      }
+      return result;
+    }
+    
+    public static IBuffer Load (Stream stream)
+    {
+      int count = (int) stream.Length;
+      byte[] buf= new byte[count];
 
-			stream.Read (buf, 0, count);
+      stream.Read (buf, 0, count);
 
-			return new ArrayBuffer (buf);
-		}
-		
-		public static async Task<IBuffer> LoadAsync (Stream stream)
-		{
-			int count = (int) stream.Length;
-			byte[] buf = new byte[count];
+      return new ArrayBuffer (buf);
+    }
+    
+    public static async Task<IBuffer> LoadAsync (Stream stream)
+    {
+      int count = (int) stream.Length;
+      byte[] buf = new byte[count];
 
-			await stream.ReadAsync (buf, 0, count);
+      await stream.ReadAsync (buf, 0, count);
 
-			return new ArrayBuffer (buf);
-		}
+      return new ArrayBuffer (buf);
+    }
 
-		public static IBuffer Load (string fileName)
-		{
-			using (Stream stream = File.OpenRead (fileName)) {
-				return Load (stream);
-			}
-		}
-	}
-	
-	class FileBuffer : IBuffer
-	{
-		FileStream stream;
-		
-		public long Length {
-			get {
-				return stream.Length;
-			}
-		}
-		
-		public byte[] Bytes {
-			get {
-				return GetBytes (0, (int)stream.Length);
-			}
-		}
-		
-		
-		public byte[] GetBytes (long offset, int count)
-		{
-			stream.Position = offset;
-			byte[] result = new byte[(int)count];
-			if (count != stream.Read (result, 0, count))
-				throw new IOException ("can't read enough bytes from input stream"); 
-			return result;
-		}
-		
-		public static IBuffer Load (string fileName)
-		{
-			FileBuffer result =  new FileBuffer ();
-			result.stream = File.OpenRead (fileName);
-			return result;
-		}
-	}
+    public static IBuffer Load (string fileName)
+    {
+      using (Stream stream = File.OpenRead (fileName)) {
+        return Load (stream);
+      }
+    }
+  }
+  
+  class FileBuffer : IBuffer
+  {
+    FileStream stream;
+    
+    public long Length {
+      get {
+        return stream.Length;
+      }
+    }
+    
+    public byte[] Bytes {
+      get {
+        return GetBytes (0, (int)stream.Length);
+      }
+    }
+    
+    
+    public byte[] GetBytes (long offset, int count)
+    {
+      stream.Position = offset;
+      byte[] result = new byte[(int)count];
+      if (count != stream.Read (result, 0, count))
+        throw new IOException ("can't read enough bytes from input stream"); 
+      return result;
+    }
+    
+    public static IBuffer Load (string fileName)
+    {
+      FileBuffer result =  new FileBuffer ();
+      result.stream = File.OpenRead (fileName);
+      return result;
+    }
+  }
 }

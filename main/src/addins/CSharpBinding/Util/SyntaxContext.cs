@@ -35,147 +35,147 @@ using Microsoft.CodeAnalysis.Shared.Extensions;
 
 namespace ICSharpCode.NRefactory6.CSharp
 {
-	class SyntaxContext
-	{
-		readonly CSharpSyntaxContext ctx;
-		readonly List<ITypeSymbol> inferredTypes;
+  class SyntaxContext
+  {
+    readonly CSharpSyntaxContext ctx;
+    readonly List<ITypeSymbol> inferredTypes;
 
-		public CSharpSyntaxContext CSharpSyntaxContext {
-			get {
-				return ctx;
-			}
-		}
-
-
-		public SemanticModel SemanticModel { get; internal set; }
-
-		public List<ITypeSymbol> InferredTypes {
-			get {
-				return inferredTypes;
-			}
-		}
-		
-		public SyntaxToken LeftToken {
-			get {
-				return ctx.LeftToken;
-			}
-		}
-		
-		public SyntaxToken TargetToken {
-			get {
-				return ctx.TargetToken;
-			}
-		}
-
-		public bool IsIsOrAsTypeContext {
-			get {
-				return ctx.IsIsOrAsTypeContext;
-			}
-		}
-
-		public bool IsInstanceContext {
-			get {
-				return ctx.IsInstanceContext;
-			}
-		}
-
-		public bool IsNonAttributeExpressionContext {
-			get {
-				return ctx.IsNonAttributeExpressionContext;
-			}
-		}
-
-		public bool IsPreProcessorKeywordContext {
-			get {
-				return ctx.IsPreProcessorKeywordContext;
-			}
-		}
-
-		public bool IsPreProcessorExpressionContext {
-			get {
-				return ctx.IsPreProcessorExpressionContext;
-			}
-		}
-
-		public TypeDeclarationSyntax ContainingTypeDeclaration {
-			get {
-				return ctx.ContainingTypeDeclaration;
-			}
-		}
-
-		public bool IsGlobalStatementContext {
-			get {
-				return ctx.IsGlobalStatementContext;
-			}
-		}
-
-		public bool IsParameterTypeContext {
-			get {
-				return ctx.IsParameterTypeContext;
-			}
-		}
-		
-		public SyntaxTree SyntaxTree {
-			get {
-				return ctx.SyntaxTree;
-			}
-		}
-
-		public bool IsInsideNamingContext (bool isRightAfterIdentifier)
-		{
-			var parent = ctx.TargetToken.Parent;
-			if (isRightAfterIdentifier) {
-				return parent.IsKind(SyntaxKind.IdentifierName) ||
-					parent.IsKind(SyntaxKind.PredefinedType);
-			}
-			if (parent.IsKind(SyntaxKind.NamespaceDeclaration)) {
-				return !ctx.TargetToken.IsKind(SyntaxKind.OpenBraceToken);
-			}
-			return parent.IsKind(SyntaxKind.IdentifierName) && (
-			    parent.Parent.IsKind(SyntaxKind.Parameter) ||
-			    parent.Parent.IsKind(SyntaxKind.ArrayType) ||
-				parent.Parent.IsKind(SyntaxKind.VariableDeclaration) ||
-				parent.Parent.IsKind(SyntaxKind.ForEachStatement)
-			);
-		}
-
-		SyntaxContext(CSharpSyntaxContext ctx, List<ITypeSymbol> inferredTypes)
-		{
-			this.inferredTypes = inferredTypes;
-			this.ctx = ctx;
-		}
-
-		static readonly CSharpTypeInferenceService inferenceService = new CSharpTypeInferenceService ();
-
-		public static CSharpTypeInferenceService InferenceService {
-			get {
-				return inferenceService;
-			}
-		}
-
-		public static SyntaxContext Create(Workspace workspace, Document document, SemanticModel semanticModel, int position, CancellationToken cancellationToken)
-		{
-			return new SyntaxContext(
-				CSharpSyntaxContext.CreateContext(workspace, semanticModel, position, cancellationToken),
-				inferenceService.InferTypes(semanticModel, position, cancellationToken).ToList()
-			);
-		}
-
-		public ITypeSymbol GetCurrentType(SemanticModel semanticModel)
-		{
-			foreach (var f in semanticModel.Compilation.GlobalNamespace.GetMembers()) {
-				foreach (var loc in f.Locations) {
-					if (loc.SourceTree.FilePath == SyntaxTree.FilePath) {
-						if (loc.SourceSpan == ContainingTypeDeclaration.Identifier.Span) {
-							return f as ITypeSymbol;
-						}
-					}
-				}
-			}
-			return null;
-		}
+    public CSharpSyntaxContext CSharpSyntaxContext {
+      get {
+        return ctx;
+      }
+    }
 
 
-	}
+    public SemanticModel SemanticModel { get; internal set; }
+
+    public List<ITypeSymbol> InferredTypes {
+      get {
+        return inferredTypes;
+      }
+    }
+    
+    public SyntaxToken LeftToken {
+      get {
+        return ctx.LeftToken;
+      }
+    }
+    
+    public SyntaxToken TargetToken {
+      get {
+        return ctx.TargetToken;
+      }
+    }
+
+    public bool IsIsOrAsTypeContext {
+      get {
+        return ctx.IsIsOrAsTypeContext;
+      }
+    }
+
+    public bool IsInstanceContext {
+      get {
+        return ctx.IsInstanceContext;
+      }
+    }
+
+    public bool IsNonAttributeExpressionContext {
+      get {
+        return ctx.IsNonAttributeExpressionContext;
+      }
+    }
+
+    public bool IsPreProcessorKeywordContext {
+      get {
+        return ctx.IsPreProcessorKeywordContext;
+      }
+    }
+
+    public bool IsPreProcessorExpressionContext {
+      get {
+        return ctx.IsPreProcessorExpressionContext;
+      }
+    }
+
+    public TypeDeclarationSyntax ContainingTypeDeclaration {
+      get {
+        return ctx.ContainingTypeDeclaration;
+      }
+    }
+
+    public bool IsGlobalStatementContext {
+      get {
+        return ctx.IsGlobalStatementContext;
+      }
+    }
+
+    public bool IsParameterTypeContext {
+      get {
+        return ctx.IsParameterTypeContext;
+      }
+    }
+    
+    public SyntaxTree SyntaxTree {
+      get {
+        return ctx.SyntaxTree;
+      }
+    }
+
+    public bool IsInsideNamingContext (bool isRightAfterIdentifier)
+    {
+      var parent = ctx.TargetToken.Parent;
+      if (isRightAfterIdentifier) {
+        return parent.IsKind(SyntaxKind.IdentifierName) ||
+          parent.IsKind(SyntaxKind.PredefinedType);
+      }
+      if (parent.IsKind(SyntaxKind.NamespaceDeclaration)) {
+        return !ctx.TargetToken.IsKind(SyntaxKind.OpenBraceToken);
+      }
+      return parent.IsKind(SyntaxKind.IdentifierName) && (
+          parent.Parent.IsKind(SyntaxKind.Parameter) ||
+          parent.Parent.IsKind(SyntaxKind.ArrayType) ||
+        parent.Parent.IsKind(SyntaxKind.VariableDeclaration) ||
+        parent.Parent.IsKind(SyntaxKind.ForEachStatement)
+      );
+    }
+
+    SyntaxContext(CSharpSyntaxContext ctx, List<ITypeSymbol> inferredTypes)
+    {
+      this.inferredTypes = inferredTypes;
+      this.ctx = ctx;
+    }
+
+    static readonly CSharpTypeInferenceService inferenceService = new CSharpTypeInferenceService ();
+
+    public static CSharpTypeInferenceService InferenceService {
+      get {
+        return inferenceService;
+      }
+    }
+
+    public static SyntaxContext Create(Workspace workspace, Document document, SemanticModel semanticModel, int position, CancellationToken cancellationToken)
+    {
+      return new SyntaxContext(
+        CSharpSyntaxContext.CreateContext(workspace, semanticModel, position, cancellationToken),
+        inferenceService.InferTypes(semanticModel, position, cancellationToken).ToList()
+      );
+    }
+
+    public ITypeSymbol GetCurrentType(SemanticModel semanticModel)
+    {
+      foreach (var f in semanticModel.Compilation.GlobalNamespace.GetMembers()) {
+        foreach (var loc in f.Locations) {
+          if (loc.SourceTree.FilePath == SyntaxTree.FilePath) {
+            if (loc.SourceSpan == ContainingTypeDeclaration.Identifier.Span) {
+              return f as ITypeSymbol;
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+
+  }
 }
 

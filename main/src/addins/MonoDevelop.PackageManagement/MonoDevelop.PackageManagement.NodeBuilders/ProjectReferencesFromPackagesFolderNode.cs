@@ -31,50 +31,50 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class ProjectReferencesFromPackagesFolderNode
-	{
-		public static readonly string NodeName = "From Packages";
+  internal class ProjectReferencesFromPackagesFolderNode
+  {
+    public static readonly string NodeName = "From Packages";
 
-		public ProjectReferencesFromPackagesFolderNode (
-			ProjectPackagesFolderNode packagesFolder,
-			ProjectReferenceCollection projectReferences)
-			: this (
-				packagesFolder.DotNetProject,
-				projectReferences,
-				packagesFolder.PackagesFolderPath)
-		{
-		}
+    public ProjectReferencesFromPackagesFolderNode (
+      ProjectPackagesFolderNode packagesFolder,
+      ProjectReferenceCollection projectReferences)
+      : this (
+        packagesFolder.DotNetProject,
+        projectReferences,
+        packagesFolder.PackagesFolderPath)
+    {
+    }
 
-		public ProjectReferencesFromPackagesFolderNode (
-			DotNetProject project,
-			ProjectReferenceCollection projectReferences,
-			FilePath packagesFolderPath)
-		{
-			Project = project;
-			References = projectReferences;
-			PackagesFolderPath = packagesFolderPath;
-		}
+    public ProjectReferencesFromPackagesFolderNode (
+      DotNetProject project,
+      ProjectReferenceCollection projectReferences,
+      FilePath packagesFolderPath)
+    {
+      Project = project;
+      References = projectReferences;
+      PackagesFolderPath = packagesFolderPath;
+    }
 
-		public DotNetProject Project { get; private set; }
-		public ProjectReferenceCollection References { get; private set; }
-		public FilePath PackagesFolderPath { get; private set; }
+    public DotNetProject Project { get; private set; }
+    public ProjectReferenceCollection References { get; private set; }
+    public FilePath PackagesFolderPath { get; private set; }
 
-		public bool AnyReferencesFromPackages () 
-		{ 
-			return GetReferencesFromPackages ().Any (); 
-		} 
+    public bool AnyReferencesFromPackages () 
+    { 
+      return GetReferencesFromPackages ().Any (); 
+    } 
 
-		public IEnumerable<ProjectReference> GetReferencesFromPackages ()
-		{
-			foreach (ProjectReference projectReference in References.Where (IsReferenceFromPackage)) {
-				yield return projectReference;
-			}
-		}
+    public IEnumerable<ProjectReference> GetReferencesFromPackages ()
+    {
+      foreach (ProjectReference projectReference in References.Where (IsReferenceFromPackage)) {
+        yield return projectReference;
+      }
+    }
 
-		bool IsReferenceFromPackage (ProjectReference reference)
-		{
-			return reference.IsReferenceFromPackage (PackagesFolderPath);
-		}
-	}
+    bool IsReferenceFromPackage (ProjectReference reference)
+    {
+      return reference.IsReferenceFromPackage (PackagesFolderPath);
+    }
+  }
 }
 

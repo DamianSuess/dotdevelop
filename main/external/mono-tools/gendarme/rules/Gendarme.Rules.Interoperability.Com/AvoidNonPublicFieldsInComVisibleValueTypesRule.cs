@@ -2,7 +2,7 @@
 // Gendarme.Rules.Interoperability.Com.AvoidNonPublicFieldsInComVisibleValueTypesRule
 //
 // Authors:
-//	N Lum <nol888@gmail.com>
+//  N Lum <nol888@gmail.com>
 // 
 // Copyright (C) 2010 N Lum
 //
@@ -35,57 +35,57 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Interoperability.Com {
 
-	/// <summary>
-	/// This rule checks for ComVisible value types which contain fields that are non-public.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// [assembly: ComVisible (false)]
-	/// namespace InteropLibrary {
-	///	[ComVisible (true)]
-	///	public struct BadStruct {
-	///		internal int SomeValue;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [assembly: ComVisible (false)]
-	/// namespace InteropLibrary {
-	///	[ComVisible (true)]
-	///	public struct BadStruct {
-	///		public int SomeValue;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for ComVisible value types which contain fields that are non-public.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// [assembly: ComVisible (false)]
+  /// namespace InteropLibrary {
+  ///  [ComVisible (true)]
+  ///  public struct BadStruct {
+  ///    internal int SomeValue;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [assembly: ComVisible (false)]
+  /// namespace InteropLibrary {
+  ///  [ComVisible (true)]
+  ///  public struct BadStruct {
+  ///    public int SomeValue;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("ComVisible value types which contain non-public fields will have such fields exposed to COM clients.")]
-	[Solution ("Review fields for sensitive information, and either make the type a reference type, or remove the ComVisibleAttribute from the type")]
-	[FxCopCompatibility ("Microsoft.Interoperability", "CA1413:AvoidNonpublicFieldsInComVisibleValueTypes")]
-	public class AvoidNonPublicFieldsInComVisibleValueTypesRule : Rule, ITypeRule {
+  [Problem ("ComVisible value types which contain non-public fields will have such fields exposed to COM clients.")]
+  [Solution ("Review fields for sensitive information, and either make the type a reference type, or remove the ComVisibleAttribute from the type")]
+  [FxCopCompatibility ("Microsoft.Interoperability", "CA1413:AvoidNonpublicFieldsInComVisibleValueTypes")]
+  public class AvoidNonPublicFieldsInComVisibleValueTypesRule : Rule, ITypeRule {
 
-		private const string ComVisible = "System.Runtime.InteropServices.ComVisibleAttribute";
+    private const string ComVisible = "System.Runtime.InteropServices.ComVisibleAttribute";
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// Only check for value types and types with fields.
-			// But also for types with attributes, since FXCop only issues a warning if ComVisible is explicitly defined.
-			if (!type.IsValueType || !type.HasCustomAttributes || !type.HasFields)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // Only check for value types and types with fields.
+      // But also for types with attributes, since FXCop only issues a warning if ComVisible is explicitly defined.
+      if (!type.IsValueType || !type.HasCustomAttributes || !type.HasFields)
+        return RuleResult.DoesNotApply;
 
-			if (!type.IsTypeComVisible ())
-				return RuleResult.DoesNotApply;
+      if (!type.IsTypeComVisible ())
+        return RuleResult.DoesNotApply;
 
-			// If we find any, low severity as the code works, but it's bad practice.
-			foreach (FieldDefinition field in type.Fields)
-				if (!field.IsPublic)
-					Runner.Report (field, Severity.Low, Confidence.Total);
+      // If we find any, low severity as the code works, but it's bad practice.
+      foreach (FieldDefinition field in type.Fields)
+        if (!field.IsPublic)
+          Runner.Report (field, Severity.Low, Confidence.Total);
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

@@ -29,10 +29,10 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Projects
 {
-	public interface IAssemblyProject
-	{
-		TargetFramework TargetFramework { get; }
-		TargetRuntime TargetRuntime { get; }
-	}
+  public interface IAssemblyProject
+  {
+    TargetFramework TargetFramework { get; }
+    TargetRuntime TargetRuntime { get; }
+  }
 }
 

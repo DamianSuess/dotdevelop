@@ -32,155 +32,155 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class LinkLabelBackend : LabelBackend, ILinkLabelBackend
-	{
-		Uri uri;
+  public class LinkLabelBackend : LabelBackend, ILinkLabelBackend
+  {
+    Uri uri;
 
-		new ILinkLabelEventSink EventSink {
-			get { return (ILinkLabelEventSink)base.EventSink; }
-		}
+    new ILinkLabelEventSink EventSink {
+      get { return (ILinkLabelEventSink)base.EventSink; }
+    }
 
-		public Uri Uri {
-			get { return uri; }
-			set {
-				uri = value;
-				if (value != null) {
-					Widget.AccessibilityRole = NSAccessibilityRoles.LinkRole;
-					Widget.AccessibilityUrl = value;
-				} else {
-					Widget.AccessibilityRole = NSAccessibilityRoles.StaticTextRole;
-					if (Widget.AccessibilityUrl != null)
-						Widget.AccessibilityUrl = new NSUrl (string.Empty);
-				}
-			}
-		}
+    public Uri Uri {
+      get { return uri; }
+      set {
+        uri = value;
+        if (value != null) {
+          Widget.AccessibilityRole = NSAccessibilityRoles.LinkRole;
+          Widget.AccessibilityUrl = value;
+        } else {
+          Widget.AccessibilityRole = NSAccessibilityRoles.StaticTextRole;
+          if (Widget.AccessibilityUrl != null)
+            Widget.AccessibilityUrl = new NSUrl (string.Empty);
+        }
+      }
+    }
 
-		public override string Text {
-			get { return base.Text; }
-			set {
-				base.Text = value;
-				Widget.Cell.AttributedStringValue = GetAttributedString (value);
-				Widget.AccessibilityTitle = value;
-			}
-		}
+    public override string Text {
+      get { return base.Text; }
+      set {
+        base.Text = value;
+        Widget.Cell.AttributedStringValue = GetAttributedString (value);
+        Widget.AccessibilityTitle = value;
+      }
+    }
 
-		public LinkLabelBackend () : base (new LinkLabelView ())
-		{
-		}
+    public LinkLabelBackend () : base (new LinkLabelView ())
+    {
+    }
 
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			CanGetFocus = true;
-			Widget.AllowsEditingTextAttributes = true;
-		}
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      CanGetFocus = true;
+      Widget.AllowsEditingTextAttributes = true;
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is LinkLabelEvent) {
-				switch ((LinkLabelEvent) eventId) {
-				case LinkLabelEvent.NavigateToUrl:
-					((LinkLabelView)Widget).Clicked += HandleClicked;
-					break;
-				}
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is LinkLabelEvent) {
+        switch ((LinkLabelEvent) eventId) {
+        case LinkLabelEvent.NavigateToUrl:
+          ((LinkLabelView)Widget).Clicked += HandleClicked;
+          break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is LinkLabelEvent) {
-				switch ((LinkLabelEvent) eventId) {
-				case LinkLabelEvent.NavigateToUrl:
-					((LinkLabelView)Widget).Clicked -= HandleClicked;
-					break;
-				}
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is LinkLabelEvent) {
+        switch ((LinkLabelEvent) eventId) {
+        case LinkLabelEvent.NavigateToUrl:
+          ((LinkLabelView)Widget).Clicked -= HandleClicked;
+          break;
+        }
+      }
+    }
 
-		void HandleClicked (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (() => {
-				EventSink.OnNavigateToUrl (uri);
-			});
-		}
+    void HandleClicked (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (() => {
+        EventSink.OnNavigateToUrl (uri);
+      });
+    }
 
-		static NSAttributedString GetAttributedString (string text)
-		{
-			var attrStr = new NSMutableAttributedString (text);
-			var range = new NSRange (0, attrStr.Length);
+    static NSAttributedString GetAttributedString (string text)
+    {
+      var attrStr = new NSMutableAttributedString (text);
+      var range = new NSRange (0, attrStr.Length);
 
-			var singleUnderlineStyle = NSNumber.FromInt32 ((int)NSUnderlineStyle.Single);
-			attrStr.AddAttribute (NSStringAttributeKey.ForegroundColor, Toolkit.CurrentEngine.Defaults.FallbackLinkColor.ToNSColor (), range);
-			attrStr.AddAttribute (NSStringAttributeKey.UnderlineStyle, singleUnderlineStyle, range);
+      var singleUnderlineStyle = NSNumber.FromInt32 ((int)NSUnderlineStyle.Single);
+      attrStr.AddAttribute (NSStringAttributeKey.ForegroundColor, Toolkit.CurrentEngine.Defaults.FallbackLinkColor.ToNSColor (), range);
+      attrStr.AddAttribute (NSStringAttributeKey.UnderlineStyle, singleUnderlineStyle, range);
 
-			return attrStr;
-		}
+      return attrStr;
+    }
 
-		bool canGetFocus;
-		public override bool CanGetFocus
-		{
-			get { return canGetFocus; }
-			set { canGetFocus = value; }
-		}
+    bool canGetFocus;
+    public override bool CanGetFocus
+    {
+      get { return canGetFocus; }
+      set { canGetFocus = value; }
+    }
 
-		public override void SetFocus()
-		{
-			if (Widget.Window != null && CanGetFocus)
-				Widget.Window.MakeFirstResponder(Widget);
-		}
+    public override void SetFocus()
+    {
+      if (Widget.Window != null && CanGetFocus)
+        Widget.Window.MakeFirstResponder(Widget);
+    }
 
-		public override bool HasFocus
-		{
-			get {
-				return Widget.Window != null && Widget.Window.FirstResponder == Widget;
-			}
-		}
-	}
+    public override bool HasFocus
+    {
+      get {
+        return Widget.Window != null && Widget.Window.FirstResponder == Widget;
+      }
+    }
+  }
 
-	class LinkLabelView : TextFieldView
-	{
-		public event EventHandler Clicked;
+  class LinkLabelView : TextFieldView
+  {
+    public event EventHandler Clicked;
 
-		public LinkLabelView ()
-		{
-			FocusRingType = NSFocusRingType.Default;
-		}
+    public LinkLabelView ()
+    {
+      FocusRingType = NSFocusRingType.Default;
+    }
 
-		public override void ResetCursorRects ()
-		{
-			AddCursorRect (Bounds, NSCursor.PointingHandCursor);
-		}
+    public override void ResetCursorRects ()
+    {
+      AddCursorRect (Bounds, NSCursor.PointingHandCursor);
+    }
 
-		public override void MouseUp (NSEvent theEvent)
-		{
-			// Unfortunately, cocoa calls MouseUp even if the mouse is not still over this control so we have to check that
-			var location = ConvertPointFromView (theEvent.LocationInWindow, null);
-			if (Clicked != null && IsMouseInRect (location, Cell.DrawingRectForBounds (Bounds)))
-				Clicked (this, EventArgs.Empty);
-		}
+    public override void MouseUp (NSEvent theEvent)
+    {
+      // Unfortunately, cocoa calls MouseUp even if the mouse is not still over this control so we have to check that
+      var location = ConvertPointFromView (theEvent.LocationInWindow, null);
+      if (Clicked != null && IsMouseInRect (location, Cell.DrawingRectForBounds (Bounds)))
+        Clicked (this, EventArgs.Empty);
+    }
 
-		public override void KeyDown (NSEvent theEvent)
-		{
-			var key = theEvent.ToXwtKeyEventArgs ().Key;
-			if ((key == Key.Return || key == Key.Space) && Clicked != null)
-				Clicked(this, EventArgs.Empty);
-			else
-				base.KeyDown(theEvent);
-		}
+    public override void KeyDown (NSEvent theEvent)
+    {
+      var key = theEvent.ToXwtKeyEventArgs ().Key;
+      if ((key == Key.Return || key == Key.Space) && Clicked != null)
+        Clicked(this, EventArgs.Empty);
+      else
+        base.KeyDown(theEvent);
+    }
 
-		public override bool AcceptsFirstResponder ()
-		{
-			return Backend?.CanGetFocus ?? false;
-		}
+    public override bool AcceptsFirstResponder ()
+    {
+      return Backend?.CanGetFocus ?? false;
+    }
 
-		public override CGRect FocusRingMaskBounds { get { return Bounds; } }
+    public override CGRect FocusRingMaskBounds { get { return Bounds; } }
 
-		public override void DrawFocusRingMask ()
-		{
-			NSGraphicsContext.CurrentContext.GraphicsPort.FillRect (Bounds);
-		}
-	}
+    public override void DrawFocusRingMask ()
+    {
+      NSGraphicsContext.CurrentContext.GraphicsPort.FillRect (Bounds);
+    }
+  }
 }
 

@@ -39,175 +39,175 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement.Gui
 {
-	internal class PackageSourcesOptionsPanel : OptionsPanel
-	{
-		RegisteredPackageSourcesViewModel viewModel;
-		PackageSourcesWidget packageSourcesWidget;
-		bool loadError;
+  internal class PackageSourcesOptionsPanel : OptionsPanel
+  {
+    RegisteredPackageSourcesViewModel viewModel;
+    PackageSourcesWidget packageSourcesWidget;
+    bool loadError;
 
-		public override Control CreatePanelWidget()
-		{
-			try {
-				return CreatePackageSourcesWidget ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("Unable to show package sources in NuGet.Config file.", ex);
+    public override Control CreatePanelWidget()
+    {
+      try {
+        return CreatePackageSourcesWidget ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("Unable to show package sources in NuGet.Config file.", ex);
 
-				loadError = true;
+        loadError = true;
 
-				return new PackageSourcesLoadErrorWidget (
-					GetLoadErrorMessage (ex),
-					ex.Message,
-					GetGlobalNuGetConfigFileName ());
-			}
-		}
+        return new PackageSourcesLoadErrorWidget (
+          GetLoadErrorMessage (ex),
+          ex.Message,
+          GetGlobalNuGetConfigFileName ());
+      }
+    }
 
-		PackageSourcesWidget CreatePackageSourcesWidget ()
-		{
-			var settings = SettingsLoader.LoadDefaultSettings (throwError: true);
-			var repositoryProvider = SourceRepositoryProviderFactory.CreateSourceRepositoryProvider (settings);
-			viewModel = new RegisteredPackageSourcesViewModel (repositoryProvider);
-			viewModel.Load ();
-			
-			packageSourcesWidget = new PackageSourcesWidget (viewModel);
-			return packageSourcesWidget;
-		}
+    PackageSourcesWidget CreatePackageSourcesWidget ()
+    {
+      var settings = SettingsLoader.LoadDefaultSettings (throwError: true);
+      var repositoryProvider = SourceRepositoryProviderFactory.CreateSourceRepositoryProvider (settings);
+      viewModel = new RegisteredPackageSourcesViewModel (repositoryProvider);
+      viewModel.Load ();
+      
+      packageSourcesWidget = new PackageSourcesWidget (viewModel);
+      return packageSourcesWidget;
+    }
 
-		string GetLoadErrorMessage (Exception ex)
-		{
-			if (ex is CryptographicException)
-				return GettextCatalog.GetString ("Unable to decrypt passwords stored in the NuGet.Config file.");
+    string GetLoadErrorMessage (Exception ex)
+    {
+      if (ex is CryptographicException)
+        return GettextCatalog.GetString ("Unable to decrypt passwords stored in the NuGet.Config file.");
 
-			return GettextCatalog.GetString ("Unable to read the NuGet.Config file.");
-		}
+      return GettextCatalog.GetString ("Unable to read the NuGet.Config file.");
+    }
 
-		/// <summary>
-		/// Check that mono can encrypt package source passwords. This can fail if the
-		/// "~/.config/.mono/keypairs" directory has incorrect permissions.
-		/// 
-		/// The keypairs directory will be created by the HttpWebRequest when a 
-		/// request is made to url using https. The keypairs directory created has the
-		/// wrong permissions so NuGet will fail to encrypt any passwords.
-		/// 
-		/// Use the following to fix the permissions:
-		/// 
-		/// chmod u=rwx,go= keypairs
-		/// 
-		/// This check is done here instead of in ApplyChanges so the user is presented
-		/// with a slightly better error message and the user can try to fix the problem
-		/// without losing their changes.
-		/// </summary>
-		public override bool ValidateChanges ()
-		{
-			if (Platform.IsWindows || loadError) {
-				return true;
-			}
+    /// <summary>
+    /// Check that mono can encrypt package source passwords. This can fail if the
+    /// "~/.config/.mono/keypairs" directory has incorrect permissions.
+    /// 
+    /// The keypairs directory will be created by the HttpWebRequest when a 
+    /// request is made to url using https. The keypairs directory created has the
+    /// wrong permissions so NuGet will fail to encrypt any passwords.
+    /// 
+    /// Use the following to fix the permissions:
+    /// 
+    /// chmod u=rwx,go= keypairs
+    /// 
+    /// This check is done here instead of in ApplyChanges so the user is presented
+    /// with a slightly better error message and the user can try to fix the problem
+    /// without losing their changes.
+    /// </summary>
+    public override bool ValidateChanges ()
+    {
+      if (Platform.IsWindows || loadError) {
+        return true;
+      }
 
-			try {
-				if (AnyPasswordsToBeEncrypted ()) {
-					CheckPasswordEncryptionIsWorking ();
-				}
-			} catch (CryptographicException ex) {
-				LoggingService.LogError ("Unable to encrypt NuGet Package Source passwords.", ex);
+      try {
+        if (AnyPasswordsToBeEncrypted ()) {
+          CheckPasswordEncryptionIsWorking ();
+        }
+      } catch (CryptographicException ex) {
+        LoggingService.LogError ("Unable to encrypt NuGet Package Source passwords.", ex);
 
-				MessageService.ShowMessage (
-					GettextCatalog.GetString ("Unable to encrypt Package Source passwords."),
-					GetEncryptionFailureMessage (ex));
+        MessageService.ShowMessage (
+          GettextCatalog.GetString ("Unable to encrypt Package Source passwords."),
+          GetEncryptionFailureMessage (ex));
 
-				return false;
-			}
-			return true;
-		}
+        return false;
+      }
+      return true;
+    }
 
-		bool AnyPasswordsToBeEncrypted ()
-		{
-			return viewModel
-				.PackageSourceViewModels
-				.Any (packageSource => packageSource.HasPassword ());
-		}
+    bool AnyPasswordsToBeEncrypted ()
+    {
+      return viewModel
+        .PackageSourceViewModels
+        .Any (packageSource => packageSource.HasPassword ());
+    }
 
-		/// <summary>
-		/// Try encrypting some data the same way NuGet does when it 
-		/// encrypts passwords in the NuGet.config file.
-		/// 
-		/// If the ~/.config/.mono/keypairs directory 
-		/// has incorrect permissions or has a corrupt key value pair then
-		/// ProtectedData.Protect (...) will throw an exception.
-		/// </summary>
-		void CheckPasswordEncryptionIsWorking ()
-		{
-			var userData = new byte [] { 0xFF };
-			ProtectedData.Protect (userData, null, DataProtectionScope.CurrentUser);
-		}
+    /// <summary>
+    /// Try encrypting some data the same way NuGet does when it 
+    /// encrypts passwords in the NuGet.config file.
+    /// 
+    /// If the ~/.config/.mono/keypairs directory 
+    /// has incorrect permissions or has a corrupt key value pair then
+    /// ProtectedData.Protect (...) will throw an exception.
+    /// </summary>
+    void CheckPasswordEncryptionIsWorking ()
+    {
+      var userData = new byte [] { 0xFF };
+      ProtectedData.Protect (userData, null, DataProtectionScope.CurrentUser);
+    }
 
-		string GetEncryptionFailureMessage (Exception ex)
-		{
-			if (ex.InnerException != null) {
-				return ex.InnerException.Message;
-			}
+    string GetEncryptionFailureMessage (Exception ex)
+    {
+      if (ex.InnerException != null) {
+        return ex.InnerException.Message;
+      }
 
-			return ex.Message;
-		}
+      return ex.Message;
+    }
 
-		public override void ApplyChanges()
-		{
-			if (loadError)
-				return;
+    public override void ApplyChanges()
+    {
+      if (loadError)
+        return;
 
-			try {
-				if (packageSourcesWidget.HasPackageSourcesOrderChanged) {
-					viewModel.Save (
-						packageSourcesWidget.GetOrderedPackageSources ());
-				} else {
-					viewModel.Save ();
-				}
-				PackageManagementServices.Workspace.ReloadSettings ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("Unable to save NuGet.config changes", ex);
-				MessageService.ShowError (
-					GettextCatalog.GetString ("Unable to save package source changes.{0}{0}{1}",
-					Environment.NewLine,
-					GetSaveNuGetConfigFileErrorMessage ()));
-			}
-		}
+      try {
+        if (packageSourcesWidget.HasPackageSourcesOrderChanged) {
+          viewModel.Save (
+            packageSourcesWidget.GetOrderedPackageSources ());
+        } else {
+          viewModel.Save ();
+        }
+        PackageManagementServices.Workspace.ReloadSettings ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("Unable to save NuGet.config changes", ex);
+        MessageService.ShowError (
+          GettextCatalog.GetString ("Unable to save package source changes.{0}{0}{1}",
+          Environment.NewLine,
+          GetSaveNuGetConfigFileErrorMessage ()));
+      }
+    }
 
-		/// <summary>
-		/// Returns a non-Windows specific error message instead of the one NuGet returns.
-		/// 
-		/// NuGet returns a Windows specific error:
-		/// 
-		/// "DeleteSection" cannot be called on a NullSettings. This may be caused on account of 
-		/// insufficient permissions to read or write to "%AppData%\NuGet\NuGet.config".
-		/// </summary>
-		string GetSaveNuGetConfigFileErrorMessage ()
-		{
-			string path = Path.Combine (
-				Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData),
-				"NuGet",
-				"NuGet.config");
-			return GettextCatalog.GetString ("Unable to read or write to \"{0}\".", path);
-		}
+    /// <summary>
+    /// Returns a non-Windows specific error message instead of the one NuGet returns.
+    /// 
+    /// NuGet returns a Windows specific error:
+    /// 
+    /// "DeleteSection" cannot be called on a NullSettings. This may be caused on account of 
+    /// insufficient permissions to read or write to "%AppData%\NuGet\NuGet.config".
+    /// </summary>
+    string GetSaveNuGetConfigFileErrorMessage ()
+    {
+      string path = Path.Combine (
+        Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData),
+        "NuGet",
+        "NuGet.config");
+      return GettextCatalog.GetString ("Unable to read or write to \"{0}\".", path);
+    }
 
-		public override void Dispose ()
-		{
-			if (packageSourcesWidget != null) {
-				packageSourcesWidget.Dispose ();
-			}
-			base.Dispose ();
-		}
+    public override void Dispose ()
+    {
+      if (packageSourcesWidget != null) {
+        packageSourcesWidget.Dispose ();
+      }
+      base.Dispose ();
+    }
 
-		string GetGlobalNuGetConfigFileName ()
-		{
-			try {
-				FilePath fileName = GlobalNuGetConfigFilePath.GetFileName ();
-				if (fileName.IsNotNull) {
-					if (File.Exists (fileName))
-						return fileName;
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("Failed to get global NuGet.Config filename.", ex);
-			}
-			return null;
-		}
-	}
+    string GetGlobalNuGetConfigFileName ()
+    {
+      try {
+        FilePath fileName = GlobalNuGetConfigFilePath.GetFileName ();
+        if (fileName.IsNotNull) {
+          if (File.Exists (fileName))
+            return fileName;
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("Failed to get global NuGet.Config filename.", ex);
+      }
+      return null;
+    }
+  }
 }
 

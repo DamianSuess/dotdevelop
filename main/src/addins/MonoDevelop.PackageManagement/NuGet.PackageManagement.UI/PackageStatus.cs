@@ -3,14 +3,14 @@
 
 namespace NuGet.PackageManagement.UI
 {
-	internal enum PackageStatus
-	{
-		NotInstalled,
+  internal enum PackageStatus
+  {
+    NotInstalled,
 
-		// the latest applicable version is installed.
-		Installed,
+    // the latest applicable version is installed.
+    Installed,
 
-		UpdateAvailable
-	}
+    UpdateAvailable
+  }
 }
 

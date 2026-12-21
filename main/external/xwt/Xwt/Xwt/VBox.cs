@@ -28,11 +28,11 @@ using System;
 
 namespace Xwt
 {
-	public class VBox: Box
-	{
-		public VBox (): base (Xwt.Backends.Orientation.Vertical)
-		{
-		}
-	}
+  public class VBox: Box
+  {
+    public VBox (): base (Xwt.Backends.Orientation.Vertical)
+    {
+    }
+  }
 }
 

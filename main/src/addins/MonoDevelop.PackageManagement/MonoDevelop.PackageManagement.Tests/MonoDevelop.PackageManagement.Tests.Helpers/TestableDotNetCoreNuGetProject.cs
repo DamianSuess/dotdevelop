@@ -29,35 +29,35 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableDotNetCoreNuGetProject : DotNetCoreNuGetProject
-	{
-		public TestableDotNetCoreNuGetProject (DotNetProject project)
-			: base (project, new [] { "netcoreapp1.0" }, ConfigurationSelector.Default)
-		{
-			BuildIntegratedRestorer = new FakeMonoDevelopBuildIntegratedRestorer ();
-		}
+  class TestableDotNetCoreNuGetProject : DotNetCoreNuGetProject
+  {
+    public TestableDotNetCoreNuGetProject (DotNetProject project)
+      : base (project, new [] { "netcoreapp1.0" }, ConfigurationSelector.Default)
+    {
+      BuildIntegratedRestorer = new FakeMonoDevelopBuildIntegratedRestorer ();
+    }
 
-		public bool IsSaved { get; set; }
+    public bool IsSaved { get; set; }
 
-		public bool CallBaseSaveProject { get; set; }
+    public bool CallBaseSaveProject { get; set; }
 
-		public override Task SaveProject ()
-		{
-			IsSaved = true;
+    public override Task SaveProject ()
+    {
+      IsSaved = true;
 
-			if (CallBaseSaveProject)
-				return base.SaveProject ();
+      if (CallBaseSaveProject)
+        return base.SaveProject ();
 
-			return Task.FromResult (0);
-		}
+      return Task.FromResult (0);
+    }
 
-		public FakeMonoDevelopBuildIntegratedRestorer BuildIntegratedRestorer;
-		public Solution SolutionUsedToCreateBuildIntegratedRestorer;
+    public FakeMonoDevelopBuildIntegratedRestorer BuildIntegratedRestorer;
+    public Solution SolutionUsedToCreateBuildIntegratedRestorer;
 
-		protected override IMonoDevelopBuildIntegratedRestorer CreateBuildIntegratedRestorer (Solution solution)
-		{
-			SolutionUsedToCreateBuildIntegratedRestorer = solution;
-			return BuildIntegratedRestorer;
-		}
-	}
+    protected override IMonoDevelopBuildIntegratedRestorer CreateBuildIntegratedRestorer (Solution solution)
+    {
+      SolutionUsedToCreateBuildIntegratedRestorer = solution;
+      return BuildIntegratedRestorer;
+    }
+  }
 }

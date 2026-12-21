@@ -35,99 +35,99 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	public abstract class ContextActionTestBase
-	{
-		protected CSharpFormattingOptions formattingOptions;
-		
-		[SetUp]
-		public virtual void SetUp()
-		{
-			formattingOptions = FormattingOptionsFactory.CreateMono();
-		}
-		
-		internal static string HomogenizeEol (string str)
-		{
-			var sb = new StringBuilder ();
-			for (int i = 0; i < str.Length; i++) {
-				var ch = str [i];
-				var possibleNewline = NewLine.GetDelimiterLength(ch, i + 1 < str.Length ? str [i + 1] : '\0');
-				if (possibleNewline > 0) {
-					sb.AppendLine ();
-					if (possibleNewline == 2)
-						i++;
-				} else {
-					sb.Append (ch);
-				}
-			}
-			return sb.ToString ();
-		}
+  public abstract class ContextActionTestBase
+  {
+    protected CSharpFormattingOptions formattingOptions;
+    
+    [SetUp]
+    public virtual void SetUp()
+    {
+      formattingOptions = FormattingOptionsFactory.CreateMono();
+    }
+    
+    internal static string HomogenizeEol (string str)
+    {
+      var sb = new StringBuilder ();
+      for (int i = 0; i < str.Length; i++) {
+        var ch = str [i];
+        var possibleNewline = NewLine.GetDelimiterLength(ch, i + 1 < str.Length ? str [i + 1] : '\0');
+        if (possibleNewline > 0) {
+          sb.AppendLine ();
+          if (possibleNewline == 2)
+            i++;
+        } else {
+          sb.Append (ch);
+        }
+      }
+      return sb.ToString ();
+    }
 
-		public void Test<T> (string input, string output, int action = 0, bool expectErrors = false)
-			where T : CodeActionProvider, new ()
-		{
-			Test(new T(), input, output, action, expectErrors);
-		}
-		
-		public void Test (CodeActionProvider provider, string input, string output, int action = 0, bool expectErrors = false)
-		{
-			string result = RunContextAction (provider, HomogenizeEol (input), action, expectErrors);
-			bool passed = result == output;
-			if (!passed) {
-				Console.WriteLine ("-----------Expected:");
-				Console.WriteLine (output);
-				Console.WriteLine ("-----------Got:");
-				Console.WriteLine (result);
-			}
-			Assert.AreEqual (HomogenizeEol (output), result);
-		}
+    public void Test<T> (string input, string output, int action = 0, bool expectErrors = false)
+      where T : CodeActionProvider, new ()
+    {
+      Test(new T(), input, output, action, expectErrors);
+    }
+    
+    public void Test (CodeActionProvider provider, string input, string output, int action = 0, bool expectErrors = false)
+    {
+      string result = RunContextAction (provider, HomogenizeEol (input), action, expectErrors);
+      bool passed = result == output;
+      if (!passed) {
+        Console.WriteLine ("-----------Expected:");
+        Console.WriteLine (output);
+        Console.WriteLine ("-----------Got:");
+        Console.WriteLine (result);
+      }
+      Assert.AreEqual (HomogenizeEol (output), result);
+    }
 
-		protected string RunContextAction (CodeActionProvider action, string input,
-		                                          int actionIndex = 0, bool expectErrors = false)
-		{
-			var context = TestRefactoringContext.Create (input, expectErrors);
-			context.FormattingOptions = formattingOptions;
-			bool isValid = action.GetActions (context).Any ();
+    protected string RunContextAction (CodeActionProvider action, string input,
+                                              int actionIndex = 0, bool expectErrors = false)
+    {
+      var context = TestRefactoringContext.Create (input, expectErrors);
+      context.FormattingOptions = formattingOptions;
+      bool isValid = action.GetActions (context).Any ();
 
-			if (!isValid)
-				Console.WriteLine ("invalid node is:" + context.GetNode ());
-			Assert.IsTrue (isValid, action.GetType () + " is invalid.");
-			using (var script = context.StartScript ()) {
-				action.GetActions (context).Skip (actionIndex).First ().Run (script);
-			}
+      if (!isValid)
+        Console.WriteLine ("invalid node is:" + context.GetNode ());
+      Assert.IsTrue (isValid, action.GetType () + " is invalid.");
+      using (var script = context.StartScript ()) {
+        action.GetActions (context).Skip (actionIndex).First ().Run (script);
+      }
 
-			return context.doc.Text;
-		}
-		
-		protected void TestWrongContext<T> (string input) where T : CodeActionProvider, new ()
-		{
-			TestWrongContext (new T(), input);
-		}
-		
-		protected void TestWrongContext (CodeActionProvider action, string input)
-		{
-			var context = TestRefactoringContext.Create (input);
-			context.FormattingOptions = formattingOptions;
-			bool isValid = action.GetActions (context).Any ();
-			if (isValid)
-				Console.WriteLine ("valid node is:" + context.GetNode ());
-			Assert.IsTrue (!isValid, action.GetType () + " shouldn't be valid there.");
-		}
+      return context.doc.Text;
+    }
+    
+    protected void TestWrongContext<T> (string input) where T : CodeActionProvider, new ()
+    {
+      TestWrongContext (new T(), input);
+    }
+    
+    protected void TestWrongContext (CodeActionProvider action, string input)
+    {
+      var context = TestRefactoringContext.Create (input);
+      context.FormattingOptions = formattingOptions;
+      bool isValid = action.GetActions (context).Any ();
+      if (isValid)
+        Console.WriteLine ("valid node is:" + context.GetNode ());
+      Assert.IsTrue (!isValid, action.GetType () + " shouldn't be valid there.");
+    }
 
-		protected List<CodeAction> GetActions<T> (string input) where T : CodeActionProvider, new ()
-		{
-			var ctx = TestRefactoringContext.Create(input);
-			ctx.FormattingOptions = formattingOptions;
-			return new T().GetActions(ctx).ToList();
-		}
+    protected List<CodeAction> GetActions<T> (string input) where T : CodeActionProvider, new ()
+    {
+      var ctx = TestRefactoringContext.Create(input);
+      ctx.FormattingOptions = formattingOptions;
+      return new T().GetActions(ctx).ToList();
+    }
 
-		protected void TestActionDescriptions (CodeActionProvider provider, string input, params string[] expected)
-		{
-			var ctx = TestRefactoringContext.Create(input);
-			ctx.FormattingOptions = formattingOptions;
-			var actions = provider.GetActions(ctx).ToList();
-			Assert.AreEqual(
-				expected,
-				actions.Select(a => a.Description).ToArray());
-		}
-	}
+    protected void TestActionDescriptions (CodeActionProvider provider, string input, params string[] expected)
+    {
+      var ctx = TestRefactoringContext.Create(input);
+      ctx.FormattingOptions = formattingOptions;
+      var actions = provider.GetActions(ctx).ToList();
+      Assert.AreEqual(
+        expected,
+        actions.Select(a => a.Description).ToArray());
+    }
+  }
 }

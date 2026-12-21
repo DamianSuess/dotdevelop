@@ -36,98 +36,98 @@ using Mono.Addins.Setup;
 using Mono.Addins.Description;
 namespace Mono.Addins.GuiGtk3
 {
-	class InstallMonitor: IProgressStatus, IDisposable
-	{
-		Label progressLabel;
-		ProgressBar progressBar;
-		StringCollection errors = new StringCollection ();
-		StringCollection warnings = new StringCollection ();
-		bool canceled;
-		bool done;
-		string mainOperation;
-		
-		public InstallMonitor (Label progressLabel, ProgressBar progressBar, string mainOperation)
-		{
-			this.progressLabel = progressLabel;
-			this.progressBar = progressBar;
-			this.mainOperation = mainOperation;
-		}
-		
-		public InstallMonitor ()
-		{
-		}
-		
-		public void SetMessage (string msg)
-		{
-			if (progressLabel != null)
-				progressLabel.Markup = "<b>" + GLib.Markup.EscapeText (mainOperation) + "</b>\n" + GLib.Markup.EscapeText (msg);
-			RunPendingEvents ();
-		}
-		
-		public void SetProgress (double progress)
-		{
-			if (progressBar != null)
-				progressBar.Fraction = progress;
-			RunPendingEvents ();
-		}
-		
-		public void Log (string msg)
-		{
-			Console.WriteLine (msg);
-		}
-		
-		public void ReportWarning (string message)
-		{
-			warnings.Add (message);
-		}
-		
-		public void ReportError (string message, Exception exception)
-		{
-			errors.Add (message);
-		}
-		
-		public bool IsCanceled {
-			get { return canceled; }
-		}
-		
-		public StringCollection Errors {
-			get { return errors; }
-		}
-		
-		public StringCollection Warnings {
-			get { return warnings; }
-		}
-		
-		public void Cancel ()
-		{
-			canceled = true;
-		}
-		
-		public int LogLevel {
-			get { return 1; }
-		}
-		
-		public void Dispose ()
-		{
-			done = true;
-		}
-		
-		public void WaitForCompleted ()
-		{
-			while (!done) {
-				RunPendingEvents ();
-				Thread.Sleep (50);
-			}
-		}
-		
-		public bool Success {
-			get { return errors.Count == 0; }
-		}
-		
-		void RunPendingEvents ()
-		{
-			while (Gtk.Application.EventsPending ())
-				Gtk.Application.RunIteration ();
-		}
-	}
+  class InstallMonitor: IProgressStatus, IDisposable
+  {
+    Label progressLabel;
+    ProgressBar progressBar;
+    StringCollection errors = new StringCollection ();
+    StringCollection warnings = new StringCollection ();
+    bool canceled;
+    bool done;
+    string mainOperation;
+    
+    public InstallMonitor (Label progressLabel, ProgressBar progressBar, string mainOperation)
+    {
+      this.progressLabel = progressLabel;
+      this.progressBar = progressBar;
+      this.mainOperation = mainOperation;
+    }
+    
+    public InstallMonitor ()
+    {
+    }
+    
+    public void SetMessage (string msg)
+    {
+      if (progressLabel != null)
+        progressLabel.Markup = "<b>" + GLib.Markup.EscapeText (mainOperation) + "</b>\n" + GLib.Markup.EscapeText (msg);
+      RunPendingEvents ();
+    }
+    
+    public void SetProgress (double progress)
+    {
+      if (progressBar != null)
+        progressBar.Fraction = progress;
+      RunPendingEvents ();
+    }
+    
+    public void Log (string msg)
+    {
+      Console.WriteLine (msg);
+    }
+    
+    public void ReportWarning (string message)
+    {
+      warnings.Add (message);
+    }
+    
+    public void ReportError (string message, Exception exception)
+    {
+      errors.Add (message);
+    }
+    
+    public bool IsCanceled {
+      get { return canceled; }
+    }
+    
+    public StringCollection Errors {
+      get { return errors; }
+    }
+    
+    public StringCollection Warnings {
+      get { return warnings; }
+    }
+    
+    public void Cancel ()
+    {
+      canceled = true;
+    }
+    
+    public int LogLevel {
+      get { return 1; }
+    }
+    
+    public void Dispose ()
+    {
+      done = true;
+    }
+    
+    public void WaitForCompleted ()
+    {
+      while (!done) {
+        RunPendingEvents ();
+        Thread.Sleep (50);
+      }
+    }
+    
+    public bool Success {
+      get { return errors.Count == 0; }
+    }
+    
+    void RunPendingEvents ()
+    {
+      while (Gtk.Application.EventsPending ())
+        Gtk.Application.RunIteration ();
+    }
+  }
 }

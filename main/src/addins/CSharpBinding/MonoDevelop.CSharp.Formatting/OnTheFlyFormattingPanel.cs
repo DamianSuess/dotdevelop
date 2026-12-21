@@ -37,94 +37,94 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.SourceEditor.OptionPanels
 {
-	class OnTheFlyFormattingPanel : OptionsPanel
-	{
-		OnTheFlyFormattingPanelWidget widget;
+  class OnTheFlyFormattingPanel : OptionsPanel
+  {
+    OnTheFlyFormattingPanelWidget widget;
 
-		public override void ApplyChanges ()
-		{
-			widget?.ApplyChanges ();
-		}
+    public override void ApplyChanges ()
+    {
+      widget?.ApplyChanges ();
+    }
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new OnTheFlyFormattingPanelWidget ();
-			if (Xwt.Toolkit.CurrentEngine.Type != Xwt.ToolkitType.Gtk) {
-				LoggingService.LogError ("OnTheFlyFormattingPanel: Xwt.Toolkit.CurrentEngine.Type != Xwt.ToolkitType.Gtk - currently unsupported");
-				return null;
-			}
-			return (Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (widget);
-		}
+    public override Control CreatePanelWidget ()
+    {
+      widget = new OnTheFlyFormattingPanelWidget ();
+      if (Xwt.Toolkit.CurrentEngine.Type != Xwt.ToolkitType.Gtk) {
+        LoggingService.LogError ("OnTheFlyFormattingPanel: Xwt.Toolkit.CurrentEngine.Type != Xwt.ToolkitType.Gtk - currently unsupported");
+        return null;
+      }
+      return (Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (widget);
+    }
 
-		class OnTheFlyFormattingPanelWidget : VBox
-		{
-			readonly IOptionService OptionService;
+    class OnTheFlyFormattingPanelWidget : VBox
+    {
+      readonly IOptionService OptionService;
 
-			readonly CheckBox formatOnTypeCheckBox;
-			readonly CheckBox formatOnSemicolonCheckBox;
-			readonly CheckBox formatOnCloseBraceCheckBox;
-			readonly CheckBox formatOnReturnCheckBox;
-			readonly CheckBox formatOnPasteCheckBox;
-			readonly CheckBox showFilterButtonsCheckBox;
-			readonly CheckBox triggerCompletionOnDeletionCheckBox;
-			readonly Ide.RoslynServices.Options.RoslynPreferences.PerLanguagePreferences preferences;
+      readonly CheckBox formatOnTypeCheckBox;
+      readonly CheckBox formatOnSemicolonCheckBox;
+      readonly CheckBox formatOnCloseBraceCheckBox;
+      readonly CheckBox formatOnReturnCheckBox;
+      readonly CheckBox formatOnPasteCheckBox;
+      readonly CheckBox showFilterButtonsCheckBox;
+      readonly CheckBox triggerCompletionOnDeletionCheckBox;
+      readonly Ide.RoslynServices.Options.RoslynPreferences.PerLanguagePreferences preferences;
 
-			public OnTheFlyFormattingPanelWidget ()
-			{
-				preferences = IdeApp.Preferences.Roslyn.CSharp;
+      public OnTheFlyFormattingPanelWidget ()
+      {
+        preferences = IdeApp.Preferences.Roslyn.CSharp;
 
-				OptionService = IdeApp.TypeSystemService.Workspace.Services.GetService<IOptionService> ();
-				formatOnTypeCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format when typing"));
-				formatOnTypeCheckBox.Active = preferences.AutoFormattingOnTyping;
-				formatOnTypeCheckBox.Toggled += FormatOnTypeCheckBox_Toggled;
-				PackStart (formatOnTypeCheckBox);
+        OptionService = IdeApp.TypeSystemService.Workspace.Services.GetService<IOptionService> ();
+        formatOnTypeCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format when typing"));
+        formatOnTypeCheckBox.Active = preferences.AutoFormattingOnTyping;
+        formatOnTypeCheckBox.Toggled += FormatOnTypeCheckBox_Toggled;
+        PackStart (formatOnTypeCheckBox);
 
-				formatOnSemicolonCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format statement on ;"));
-				formatOnSemicolonCheckBox.Active = preferences.AutoFormattingOnSemicolon;
-				formatOnSemicolonCheckBox.MarginLeft = 18;
-				PackStart (formatOnSemicolonCheckBox);
+        formatOnSemicolonCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format statement on ;"));
+        formatOnSemicolonCheckBox.Active = preferences.AutoFormattingOnSemicolon;
+        formatOnSemicolonCheckBox.MarginLeft = 18;
+        PackStart (formatOnSemicolonCheckBox);
 
-				formatOnCloseBraceCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format block on }"));
-				formatOnCloseBraceCheckBox.Active = preferences.AutoFormattingOnCloseBrace;
-				formatOnCloseBraceCheckBox.MarginLeft = 18;
-				PackStart (formatOnCloseBraceCheckBox);
+        formatOnCloseBraceCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format block on }"));
+        formatOnCloseBraceCheckBox.Active = preferences.AutoFormattingOnCloseBrace;
+        formatOnCloseBraceCheckBox.MarginLeft = 18;
+        PackStart (formatOnCloseBraceCheckBox);
 
-				formatOnReturnCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format on return"));
-				formatOnReturnCheckBox.Active = preferences.AutoFormattingOnReturn;
-				PackStart (formatOnReturnCheckBox);
+        formatOnReturnCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format on return"));
+        formatOnReturnCheckBox.Active = preferences.AutoFormattingOnReturn;
+        PackStart (formatOnReturnCheckBox);
 
-				formatOnPasteCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format on paste"));
-				formatOnPasteCheckBox.Active = preferences.FormatOnPaste;
-				PackStart (formatOnPasteCheckBox);
-				FormatOnTypeCheckBox_Toggled (this, EventArgs.Empty);
+        formatOnPasteCheckBox = new CheckBox (GettextCatalog.GetString ("Automatically format on paste"));
+        formatOnPasteCheckBox.Active = preferences.FormatOnPaste;
+        PackStart (formatOnPasteCheckBox);
+        FormatOnTypeCheckBox_Toggled (this, EventArgs.Empty);
 
-				showFilterButtonsCheckBox = new CheckBox (GettextCatalog.GetString ("Show completion item filters"));
-				showFilterButtonsCheckBox.Active = preferences.ShowCompletionItemFilters;
-				PackStart (showFilterButtonsCheckBox);
+        showFilterButtonsCheckBox = new CheckBox (GettextCatalog.GetString ("Show completion item filters"));
+        showFilterButtonsCheckBox.Active = preferences.ShowCompletionItemFilters;
+        PackStart (showFilterButtonsCheckBox);
 
-				triggerCompletionOnDeletionCheckBox = new CheckBox (GettextCatalog.GetString ("Show completion list after a character is deleted"));
-				triggerCompletionOnDeletionCheckBox.Active = preferences.TriggerOnDeletion.Value ?? false;
-				PackStart (triggerCompletionOnDeletionCheckBox);
-			}
+        triggerCompletionOnDeletionCheckBox = new CheckBox (GettextCatalog.GetString ("Show completion list after a character is deleted"));
+        triggerCompletionOnDeletionCheckBox.Active = preferences.TriggerOnDeletion.Value ?? false;
+        PackStart (triggerCompletionOnDeletionCheckBox);
+      }
 
-			void FormatOnTypeCheckBox_Toggled (object sender, System.EventArgs e)
-			{
-				formatOnSemicolonCheckBox.Sensitive = formatOnCloseBraceCheckBox.Sensitive = formatOnTypeCheckBox.Active;
-			}
+      void FormatOnTypeCheckBox_Toggled (object sender, System.EventArgs e)
+      {
+        formatOnSemicolonCheckBox.Sensitive = formatOnCloseBraceCheckBox.Sensitive = formatOnTypeCheckBox.Active;
+      }
 
 
-			public void ApplyChanges ()
-			{
-				preferences.AutoFormattingOnTyping.Value = formatOnTypeCheckBox.Active;
-				preferences.AutoFormattingOnSemicolon.Value = formatOnSemicolonCheckBox.Active;
-				preferences.AutoFormattingOnCloseBrace.Value = formatOnCloseBraceCheckBox.Active;
-				preferences.AutoFormattingOnReturn.Value = formatOnReturnCheckBox.Active;
-				preferences.FormatOnPaste.Value = formatOnPasteCheckBox.Active;
-				preferences.ShowCompletionItemFilters.Value = showFilterButtonsCheckBox.Active;
-				preferences.TriggerOnDeletion.Value = triggerCompletionOnDeletionCheckBox.Active;
-				PropertyService.SaveProperties ();
+      public void ApplyChanges ()
+      {
+        preferences.AutoFormattingOnTyping.Value = formatOnTypeCheckBox.Active;
+        preferences.AutoFormattingOnSemicolon.Value = formatOnSemicolonCheckBox.Active;
+        preferences.AutoFormattingOnCloseBrace.Value = formatOnCloseBraceCheckBox.Active;
+        preferences.AutoFormattingOnReturn.Value = formatOnReturnCheckBox.Active;
+        preferences.FormatOnPaste.Value = formatOnPasteCheckBox.Active;
+        preferences.ShowCompletionItemFilters.Value = showFilterButtonsCheckBox.Active;
+        preferences.TriggerOnDeletion.Value = triggerCompletionOnDeletionCheckBox.Active;
+        PropertyService.SaveProperties ();
 
-			}
-		}
-	}
+      }
+    }
+  }
 }

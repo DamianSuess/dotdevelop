@@ -32,172 +32,172 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture()]
-	public class SelectionTests
-	{
-		static TextEditorData Create(string content)
-		{
-			return new TextEditorData (new TextDocument (content));
-		}
+  [TestFixture()]
+  public class SelectionTests
+  {
+    static TextEditorData Create(string content)
+    {
+      return new TextEditorData (new TextDocument (content));
+    }
 
-		static ISegment GetSelection (TextEditorData data, bool reverse)
-		{
-			int offset1 = data.Document.Text.IndexOf ('[');
-			int offset2 = data.Document.Text.IndexOf (']');
-			return new TextSegment (offset1, offset2 - offset1);
-		}
+    static ISegment GetSelection (TextEditorData data, bool reverse)
+    {
+      int offset1 = data.Document.Text.IndexOf ('[');
+      int offset2 = data.Document.Text.IndexOf (']');
+      return new TextSegment (offset1, offset2 - offset1);
+    }
 
-		static void SetSelection (TextEditorData data, bool reverse)
-		{
-			var selection = GetSelection (data, reverse);
-			
-			if (reverse) {
-				data.Caret.Offset = selection.Offset;
-				data.SelectionAnchor = selection.EndOffset;
-				data.ExtendSelectionTo (selection.Offset);
-			} else {
-				data.Caret.Offset = selection.EndOffset;
-				data.SelectionAnchor = selection.Offset;
-				data.ExtendSelectionTo (selection.EndOffset);
-			}
-		}
-		
-		[Test()]
-		public void TestExtendSelectionTo ()
-		{
-			TextEditorData data = Create (
-				@"123456789
+    static void SetSelection (TextEditorData data, bool reverse)
+    {
+      var selection = GetSelection (data, reverse);
+      
+      if (reverse) {
+        data.Caret.Offset = selection.Offset;
+        data.SelectionAnchor = selection.EndOffset;
+        data.ExtendSelectionTo (selection.Offset);
+      } else {
+        data.Caret.Offset = selection.EndOffset;
+        data.SelectionAnchor = selection.Offset;
+        data.ExtendSelectionTo (selection.EndOffset);
+      }
+    }
+    
+    [Test()]
+    public void TestExtendSelectionTo ()
+    {
+      TextEditorData data = Create (
+        @"123456789
 123456789
 123456789
 123456789
 123456789
 123456789"
-			);
+      );
 
-			data.SelectionAnchor = 3;
-			DocumentLine line = data.Document.GetLine (3);
-			
-			Assert.IsFalse (data.IsSomethingSelected);
-			data.ExtendSelectionTo (line.Offset + 3);
-			
-			Assert.IsTrue (data.IsSomethingSelected);
-			
-			Assert.AreEqual (3, data.SelectionRange.Offset);
-			Assert.AreEqual (line.Offset + 3, data.SelectionRange.EndOffset);
-		}
-		
-		[Test()]
-		public void TestSelectedLines ()
-		{
-			TextEditorData data = Create (
-				@"123456789
+      data.SelectionAnchor = 3;
+      DocumentLine line = data.Document.GetLine (3);
+      
+      Assert.IsFalse (data.IsSomethingSelected);
+      data.ExtendSelectionTo (line.Offset + 3);
+      
+      Assert.IsTrue (data.IsSomethingSelected);
+      
+      Assert.AreEqual (3, data.SelectionRange.Offset);
+      Assert.AreEqual (line.Offset + 3, data.SelectionRange.EndOffset);
+    }
+    
+    [Test()]
+    public void TestSelectedLines ()
+    {
+      TextEditorData data = Create (
+        @"123456789
 123[456789
 123456789
 1234]56789
 123456789
 123456789");
 
-			SetSelection (data, false);
-			int lines = data.SelectedLines.Count ();
-			Assert.AreEqual (3, lines);
-		}
-		
-		[Test()]
-		public void TestSelectedLinesReverse ()
-		{
-			TextEditorData data = Create (
-				@"123456789
+      SetSelection (data, false);
+      int lines = data.SelectedLines.Count ();
+      Assert.AreEqual (3, lines);
+    }
+    
+    [Test()]
+    public void TestSelectedLinesReverse ()
+    {
+      TextEditorData data = Create (
+        @"123456789
 123[456789
 123456789
 1234]56789
 123456789
 123456789");
-			SetSelection (data, true);
-			Assert.AreEqual (3, data.SelectedLines.Count ());
-		}
-		
-		[Test()]
-		public void TestSelectedLinesCase2 ()
-		{
-			TextEditorData data = Create (
-				@"123456789
+      SetSelection (data, true);
+      Assert.AreEqual (3, data.SelectedLines.Count ());
+    }
+    
+    [Test()]
+    public void TestSelectedLinesCase2 ()
+    {
+      TextEditorData data = Create (
+        @"123456789
 123[456789
 123456789
 123456789
 ]123456789
 123456789");
-			SetSelection (data, false);
-			Assert.AreEqual (3, data.SelectedLines.Count ());
-		}
-		
-		[Test()]
-		public void TestSelectedLinesCase2Reverse ()
-		{
-			TextEditorData data = Create (
-				@"123456789
+      SetSelection (data, false);
+      Assert.AreEqual (3, data.SelectedLines.Count ());
+    }
+    
+    [Test()]
+    public void TestSelectedLinesCase2Reverse ()
+    {
+      TextEditorData data = Create (
+        @"123456789
 123[456789
 123456789
 123456789
 ]123456789
 123456789");
-			SetSelection (data, true);
-			Assert.AreEqual (3, data.SelectedLines.Count ());
-		}
-		
-		[Test()]
-		public void TestSelectedLinesCase3 ()
-		{
-			TextEditorData data = Create (
-				@"123456789
+      SetSelection (data, true);
+      Assert.AreEqual (3, data.SelectedLines.Count ());
+    }
+    
+    [Test()]
+    public void TestSelectedLinesCase3 ()
+    {
+      TextEditorData data = Create (
+        @"123456789
 [123456789
 123456789
 123]456789
 123456789
 123456789");
-			SetSelection (data, false);
-			Assert.AreEqual (3, data.SelectedLines.Count ());
-		}
-		
-		[Test()]
-		public void TestSelectedLinesCase3Reverse ()
-		{
-			TextEditorData data = Create (
-				@"123456789
+      SetSelection (data, false);
+      Assert.AreEqual (3, data.SelectedLines.Count ());
+    }
+    
+    [Test()]
+    public void TestSelectedLinesCase3Reverse ()
+    {
+      TextEditorData data = Create (
+        @"123456789
 [123456789
 123456789
 123]456789
 123456789
 123456789");
-			SetSelection (data, true);
-			Assert.AreEqual (3, data.SelectedLines.Count ());
-		}
-		
-		[Test()]
-		public void TestSetSelectedLines ()
-		{
-			TextEditorData data = Create (
-				@"1
+      SetSelection (data, true);
+      Assert.AreEqual (3, data.SelectedLines.Count ());
+    }
+    
+    [Test()]
+    public void TestSetSelectedLines ()
+    {
+      TextEditorData data = Create (
+        @"1
 2
 3
 ");
-			data.SetSelectLines (1, 4);
-			Assert.AreEqual (0, data.SelectionAnchor);
-			Assert.AreEqual (0, data.SelectionRange.Offset);
-			Assert.AreEqual (data.Document.Length, data.SelectionRange.EndOffset);
-		}
+      data.SetSelectLines (1, 4);
+      Assert.AreEqual (0, data.SelectionAnchor);
+      Assert.AreEqual (0, data.SelectionRange.Offset);
+      Assert.AreEqual (data.Document.Length, data.SelectionRange.EndOffset);
+    }
 
-		[Test]
-		public void TestSelectionDisablesCurrentLineHighlighting ()
-		{
-			TextEditorData data = Create (
-				@"1
+    [Test]
+    public void TestSelectionDisablesCurrentLineHighlighting ()
+    {
+      TextEditorData data = Create (
+        @"1
 2
 3
 ");
-			data.HighlightCaretLine = true;
-			Assert.AreEqual (true, data.HighlightCaretLine);
-			data.SetSelectLines (1, 4);
-			Assert.AreEqual (false, data.HighlightCaretLine);
-		}
-	}
+      data.HighlightCaretLine = true;
+      Assert.AreEqual (true, data.HighlightCaretLine);
+      data.SetSelectLines (1, 4);
+      Assert.AreEqual (false, data.HighlightCaretLine);
+    }
+  }
 }

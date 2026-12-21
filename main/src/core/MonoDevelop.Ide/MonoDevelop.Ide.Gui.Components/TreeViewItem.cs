@@ -31,63 +31,63 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public class TreeViewItem
-	{
-		string stockIcon;
-		string label;
-		Xwt.Drawing.Image icon;
-		
-		public TreeViewItem (string label, IconId stockIcon)
-		{
-			this.stockIcon = stockIcon;
-			this.label = label;
-		}
+  public class TreeViewItem
+  {
+    string stockIcon;
+    string label;
+    Xwt.Drawing.Image icon;
+    
+    public TreeViewItem (string label, IconId stockIcon)
+    {
+      this.stockIcon = stockIcon;
+      this.label = label;
+    }
 
-		public TreeViewItem (string label, Xwt.Drawing.Image icon)
-		{
-			this.icon = icon;
-			this.label = label;
-		}
-		
-		public TreeViewItem (string label)
-		{
-			this.label = label;
-		}
-		
-		public IconId StockIcon {
-			get { return stockIcon; }
-		}
-		
-		public Xwt.Drawing.Image Icon {
-			get { return icon; }
-		}
-		
-		public string Label {
-			get { return label; }
-		}
-	}
-	
-	internal class TreeViewItemBuilder: TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(TreeViewItem); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			TreeViewItem it = (TreeViewItem) dataObject;
-			return it.Label;
-		}
+    public TreeViewItem (string label, Xwt.Drawing.Image icon)
+    {
+      this.icon = icon;
+      this.label = label;
+    }
+    
+    public TreeViewItem (string label)
+    {
+      this.label = label;
+    }
+    
+    public IconId StockIcon {
+      get { return stockIcon; }
+    }
+    
+    public Xwt.Drawing.Image Icon {
+      get { return icon; }
+    }
+    
+    public string Label {
+      get { return label; }
+    }
+  }
+  
+  internal class TreeViewItemBuilder: TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(TreeViewItem); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      TreeViewItem it = (TreeViewItem) dataObject;
+      return it.Label;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			TreeViewItem it = (TreeViewItem) dataObject;
-			nodeInfo.Label = it.Label;
-			if (!it.StockIcon.IsNull)
-				nodeInfo.Icon = nodeInfo.ClosedIcon = Context.GetIcon (it.StockIcon);
-			else if (it.Icon != null)
-				nodeInfo.Icon = nodeInfo.ClosedIcon = it.Icon;
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      TreeViewItem it = (TreeViewItem) dataObject;
+      nodeInfo.Label = it.Label;
+      if (!it.StockIcon.IsNull)
+        nodeInfo.Icon = nodeInfo.ClosedIcon = Context.GetIcon (it.StockIcon);
+      else if (it.Icon != null)
+        nodeInfo.Icon = nodeInfo.ClosedIcon = it.Icon;
+    }
 
-	}
+  }
 }

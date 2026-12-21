@@ -28,33 +28,33 @@ using System;
 
 namespace Mono.MHex.Data
 {
-	public class ReplaceEventArgs : System.EventArgs
-	{
-		public long Offset {
-			get;
-			private set;
-		}
+  public class ReplaceEventArgs : System.EventArgs
+  {
+    public long Offset {
+      get;
+      private set;
+    }
 
-		public long Count {
-			get;
-			private set;
-		}
-		
-		public byte[] Data {
-			get;
-			set;
-		}
-		
-		public ReplaceEventArgs (long offset, long count, byte[] data)
-		{
-			this.Offset = offset;
-			this.Count = count;
-			this.Data = data;
-		}
-		
-		public override string ToString ()
-		{
-			return string.Format ("[ReplaceEventArgs: Offset={0}, Count={1}, Data={2}]", Offset, Count, Data);
-		}
-	}
+    public long Count {
+      get;
+      private set;
+    }
+    
+    public byte[] Data {
+      get;
+      set;
+    }
+    
+    public ReplaceEventArgs (long offset, long count, byte[] data)
+    {
+      this.Offset = offset;
+      this.Count = count;
+      this.Data = data;
+    }
+    
+    public override string ToString ()
+    {
+      return string.Format ("[ReplaceEventArgs: Offset={0}, Count={1}, Data={2}]", Offset, Count, Data);
+    }
+  }
 }

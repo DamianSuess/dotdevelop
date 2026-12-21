@@ -27,47 +27,47 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Invert logical expression", Description = "Inverts a logical expression")]
-	public class InvertLogicalExpressionAction : CodeActionProvider
-	{
-		public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			Expression expr = null;
-			AstNode token;
-			if (!NegateRelationalExpressionAction.GetLogicalExpression (context, out expr, out token))
-				yield break;
+  [ContextAction("Invert logical expression", Description = "Inverts a logical expression")]
+  public class InvertLogicalExpressionAction : CodeActionProvider
+  {
+    public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      Expression expr = null;
+      AstNode token;
+      if (!NegateRelationalExpressionAction.GetLogicalExpression (context, out expr, out token))
+        yield break;
 
-			var uOp = expr as UnaryOperatorExpression;
-			if (uOp != null) {
-				yield return new CodeAction(
-					string.Format(context.TranslateString("Invert '{0}'"), expr),
-					script => {
-						script.Replace(uOp, CSharpUtil.InvertCondition(CSharpUtil.GetInnerMostExpression(uOp.Expression)));
-					}, token
-				);	
-				yield break;
-			}
+      var uOp = expr as UnaryOperatorExpression;
+      if (uOp != null) {
+        yield return new CodeAction(
+          string.Format(context.TranslateString("Invert '{0}'"), expr),
+          script => {
+            script.Replace(uOp, CSharpUtil.InvertCondition(CSharpUtil.GetInnerMostExpression(uOp.Expression)));
+          }, token
+        );  
+        yield break;
+      }
 
-			var negativeExpression = CSharpUtil.InvertCondition(expr);
-			if (expr.Parent is ParenthesizedExpression && expr.Parent.Parent is UnaryOperatorExpression) {
-				var unaryOperatorExpression = expr.Parent.Parent as UnaryOperatorExpression;
-				if (unaryOperatorExpression.Operator == UnaryOperatorType.Not) {
-					yield return new CodeAction(
-						string.Format(context.TranslateString("Invert '{0}'"), unaryOperatorExpression),
-						script => {
-							script.Replace(unaryOperatorExpression, negativeExpression);
-						}, token
-					);	
-					yield break;
-				}
-			}
-			var newExpression = new UnaryOperatorExpression(UnaryOperatorType.Not, new ParenthesizedExpression(negativeExpression));
-			yield return new CodeAction(
-				string.Format(context.TranslateString("Invert '{0}'"), expr),
-				script => {
-					script.Replace(expr, newExpression);
-				}, token
-			);
-		}
-	}
+      var negativeExpression = CSharpUtil.InvertCondition(expr);
+      if (expr.Parent is ParenthesizedExpression && expr.Parent.Parent is UnaryOperatorExpression) {
+        var unaryOperatorExpression = expr.Parent.Parent as UnaryOperatorExpression;
+        if (unaryOperatorExpression.Operator == UnaryOperatorType.Not) {
+          yield return new CodeAction(
+            string.Format(context.TranslateString("Invert '{0}'"), unaryOperatorExpression),
+            script => {
+              script.Replace(unaryOperatorExpression, negativeExpression);
+            }, token
+          );  
+          yield break;
+        }
+      }
+      var newExpression = new UnaryOperatorExpression(UnaryOperatorType.Not, new ParenthesizedExpression(negativeExpression));
+      yield return new CodeAction(
+        string.Format(context.TranslateString("Invert '{0}'"), expr),
+        script => {
+          script.Replace(expr, newExpression);
+        }, token
+      );
+    }
+  }
 }

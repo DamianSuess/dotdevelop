@@ -28,24 +28,24 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription ("Redundant type arguments in method call",
-//		Description = "Explicit specifiction is redundant because they are inferred from arguments",
-//		Category = IssueCategories.RedundanciesInCode,
-//		Severity = Severity.Hint, 
-//		AnalysisDisableKeyword = "RedundantTypeArgumentsOfMethod" )]
-	public class RedundantTypeArgumentsOfMethodIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+//  [IssueDescription ("Redundant type arguments in method call",
+//    Description = "Explicit specifiction is redundant because they are inferred from arguments",
+//    Category = IssueCategories.RedundanciesInCode,
+//    Severity = Severity.Hint, 
+//    AnalysisDisableKeyword = "RedundantTypeArgumentsOfMethod" )]
+  public class RedundantTypeArgumentsOfMethodIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantTypeArgumentsOfMethodIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
-		}
-	}
+    class GatherVisitor : GatherVisitorBase<RedundantTypeArgumentsOfMethodIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
+    }
+  }
 }
 

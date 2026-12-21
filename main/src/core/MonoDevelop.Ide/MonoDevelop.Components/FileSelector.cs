@@ -33,74 +33,74 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components
 {
-	class FileSelector : FileChooserDialog
-	{
-		const string LastPathProperty = "MonoDevelop.FileSelector.LastPath";
+  class FileSelector : FileChooserDialog
+  {
+    const string LastPathProperty = "MonoDevelop.FileSelector.LastPath";
 
-		public FileSelector () : this (GettextCatalog.GetString ("Open file..."), Gtk.FileChooserAction.Open)
-		{
-		}
+    public FileSelector () : this (GettextCatalog.GetString ("Open file..."), Gtk.FileChooserAction.Open)
+    {
+    }
 
-		public FileSelector (string title) : this (title, Gtk.FileChooserAction.Open)
-		{
-		}
-		
-		//for some reason GTK# needs this to create wrapper objects
-		protected FileSelector (IntPtr ptr) : base (ptr) {}
+    public FileSelector (string title) : this (title, Gtk.FileChooserAction.Open)
+    {
+    }
+    
+    //for some reason GTK# needs this to create wrapper objects
+    protected FileSelector (IntPtr ptr) : base (ptr) {}
 
-		public FileSelector (string title, Gtk.FileChooserAction action) : base (title, null, action)
-		{
-			switch (action) {
-				case Gtk.FileChooserAction.Open:
-					AddButton (Gtk.Stock.Cancel, ResponseType.Cancel);
-					AddButton (Gtk.Stock.Open, ResponseType.Ok);
-					break;
-				case Gtk.FileChooserAction.SelectFolder:
-					AddButton (Gtk.Stock.Cancel, ResponseType.Cancel);
-					AddButton (GettextCatalog.GetString ("Select Folder"), ResponseType.Ok);
-					break;
-				case Gtk.FileChooserAction.Save:
-					AddButton (Gtk.Stock.Cancel, ResponseType.Cancel);
-					AddButton (Gtk.Stock.Save, ResponseType.Ok);
-					break;
-				default:
-					break;
-			}
-			DefaultResponse = ResponseType.Ok;
+    public FileSelector (string title, Gtk.FileChooserAction action) : base (title, null, action)
+    {
+      switch (action) {
+        case Gtk.FileChooserAction.Open:
+          AddButton (Gtk.Stock.Cancel, ResponseType.Cancel);
+          AddButton (Gtk.Stock.Open, ResponseType.Ok);
+          break;
+        case Gtk.FileChooserAction.SelectFolder:
+          AddButton (Gtk.Stock.Cancel, ResponseType.Cancel);
+          AddButton (GettextCatalog.GetString ("Select Folder"), ResponseType.Ok);
+          break;
+        case Gtk.FileChooserAction.Save:
+          AddButton (Gtk.Stock.Cancel, ResponseType.Cancel);
+          AddButton (Gtk.Stock.Save, ResponseType.Ok);
+          break;
+        default:
+          break;
+      }
+      DefaultResponse = ResponseType.Ok;
 
-			CommonSetup ();
-		}
+      CommonSetup ();
+    }
 
-		void CommonSetup ()
-		{
-			// Restore the last active directory
-			string last = PropertyService.Get<string> (LastPathProperty);
-			if (last != null && last.Length > 0)
-				this.SetCurrentFolder (last);
-			else
-				this.SetCurrentFolder (Environment.GetFolderPath (Environment.SpecialFolder.Personal));
+    void CommonSetup ()
+    {
+      // Restore the last active directory
+      string last = PropertyService.Get<string> (LastPathProperty);
+      if (last != null && last.Length > 0)
+        this.SetCurrentFolder (last);
+      else
+        this.SetCurrentFolder (Environment.GetFolderPath (Environment.SpecialFolder.Personal));
 
-			// add default project path as a MD bookmark
-			string pathName = IdeApp.Preferences.ProjectsDefaultPath;
+      // add default project path as a MD bookmark
+      string pathName = IdeApp.Preferences.ProjectsDefaultPath;
 
-			if (FileService.IsDirectory (pathName)) {
-				try {
-					this.AddShortcutFolder (pathName);
-				} catch {
-					// This may fail if the folder is already registered, and the ShortcutFolders is not
-					// giving the correct values, so there isn't another way to check it.
-				}
-			}
+      if (FileService.IsDirectory (pathName)) {
+        try {
+          this.AddShortcutFolder (pathName);
+        } catch {
+          // This may fail if the folder is already registered, and the ShortcutFolders is not
+          // giving the correct values, so there isn't another way to check it.
+        }
+      }
 
-			// FIXME: only set this once per-dialog
-			// perhaps in Dispose ()? or only when a file or dir is selected
-			this.CurrentFolderChanged += new EventHandler (OnCurrentFolderChanged);
-		}
+      // FIXME: only set this once per-dialog
+      // perhaps in Dispose ()? or only when a file or dir is selected
+      this.CurrentFolderChanged += new EventHandler (OnCurrentFolderChanged);
+    }
 
-		void OnCurrentFolderChanged (object o, EventArgs args)
-		{
-			PropertyService.Set (LastPathProperty, this.CurrentFolder);
-		}
-	}
+    void OnCurrentFolderChanged (object o, EventArgs args)
+    {
+      PropertyService.Set (LastPathProperty, this.CurrentFolder);
+    }
+  }
 }
 

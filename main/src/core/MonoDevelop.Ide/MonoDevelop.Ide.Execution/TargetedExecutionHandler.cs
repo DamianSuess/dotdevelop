@@ -28,25 +28,25 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Ide.Execution
 {
-	class TargetedExecutionHandler : ITargetedExecutionHandler
-	{
-		public ExecutionTarget Target { get; set; }
-		public IExecutionHandler Handler { get; set; }
+  class TargetedExecutionHandler : ITargetedExecutionHandler
+  {
+    public ExecutionTarget Target { get; set; }
+    public IExecutionHandler Handler { get; set; }
 
-		public TargetedExecutionHandler (IExecutionHandler handler, ExecutionTarget target)
-		{
-			Target = target;
-			Handler = handler;
-		}
+    public TargetedExecutionHandler (IExecutionHandler handler, ExecutionTarget target)
+    {
+      Target = target;
+      Handler = handler;
+    }
 
-		public bool CanExecute (ExecutionCommand command)
-		{
-			return Handler.CanExecute (command);
-		}
+    public bool CanExecute (ExecutionCommand command)
+    {
+      return Handler.CanExecute (command);
+    }
 
-		public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
-		{
-			return Handler.Execute (command, console);
-		}
-	}
+    public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
+    {
+      return Handler.Execute (command, console);
+    }
+  }
 }

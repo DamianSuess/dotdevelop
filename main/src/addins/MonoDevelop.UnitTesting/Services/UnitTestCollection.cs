@@ -33,59 +33,59 @@ using System.Collections.ObjectModel;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class UnitTestCollection: Collection<UnitTest>
-	{
-		UnitTestGroup owner;
-		
-		internal UnitTestCollection (UnitTestGroup owner)
-		{
-			this.owner = owner;
-		}
-		
-		public UnitTestCollection ()
-		{
-		}
-		
-		public UnitTest this [string name] {
-			get {
-				for (int n=0; n<Items.Count; n++)
-					if (Items [n].Name == name)
-						return Items [n];
-				return null;
-			}
-		}
-		
-		protected override void SetItem (int index, UnitTest item)
-		{
-			if (owner != null)
-				this[index].SetParent (null);
-			base.SetItem (index, item);
-			if (owner != null)
-				item.SetParent (owner);
-		}
-		
-		protected override void RemoveItem (int index)
-		{
-			if (owner != null)
-				this [index].SetParent (null);
-			base.RemoveItem(index);
-		}
+  public class UnitTestCollection: Collection<UnitTest>
+  {
+    UnitTestGroup owner;
+    
+    internal UnitTestCollection (UnitTestGroup owner)
+    {
+      this.owner = owner;
+    }
+    
+    public UnitTestCollection ()
+    {
+    }
+    
+    public UnitTest this [string name] {
+      get {
+        for (int n=0; n<Items.Count; n++)
+          if (Items [n].Name == name)
+            return Items [n];
+        return null;
+      }
+    }
+    
+    protected override void SetItem (int index, UnitTest item)
+    {
+      if (owner != null)
+        this[index].SetParent (null);
+      base.SetItem (index, item);
+      if (owner != null)
+        item.SetParent (owner);
+    }
+    
+    protected override void RemoveItem (int index)
+    {
+      if (owner != null)
+        this [index].SetParent (null);
+      base.RemoveItem(index);
+    }
 
-		protected override void InsertItem (int index, UnitTest item)
-		{
-			base.InsertItem(index, item);
-			if (owner != null)
-				item.SetParent (owner);
-		}
+    protected override void InsertItem (int index, UnitTest item)
+    {
+      base.InsertItem(index, item);
+      if (owner != null)
+        item.SetParent (owner);
+    }
 
-		protected override void ClearItems ()
-		{
-			if (owner != null) {
-				foreach (UnitTest t in this)
-					t.SetParent (null);
-			}
-			base.ClearItems();
-		}
-	}
+    protected override void ClearItems ()
+    {
+      if (owner != null) {
+        foreach (UnitTest t in this)
+          t.SetParent (null);
+      }
+      base.ClearItems();
+    }
+  }
 }
 

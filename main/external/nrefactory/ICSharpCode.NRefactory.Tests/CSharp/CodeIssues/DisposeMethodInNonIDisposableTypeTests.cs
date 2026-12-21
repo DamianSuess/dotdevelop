@@ -30,35 +30,35 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	public class DisposeMethodInNonIDisposableTypeTests : InspectionActionTestBase
-	{
-		void Test (string input, int issueCount)
-		{
-			TestRefactoringContext context;
-			var issues = GetIssues (new DisposeMethodInNonIDisposableTypeIssue(), input, out context);
-			Assert.AreEqual (issueCount, issues.Count);
-		}
+  public class DisposeMethodInNonIDisposableTypeTests : InspectionActionTestBase
+  {
+    void Test (string input, int issueCount)
+    {
+      TestRefactoringContext context;
+      var issues = GetIssues (new DisposeMethodInNonIDisposableTypeIssue(), input, out context);
+      Assert.AreEqual (issueCount, issues.Count);
+    }
 
-		void TestNoFix (string input, int issueCount)
-		{
-			TestRefactoringContext context;
-			var issues = GetIssues (new DisposeMethodInNonIDisposableTypeIssue(), input, out context);
-			Assert.AreEqual (issueCount, issues.Count);
-			CheckFix (context, issues, input);
-		}
+    void TestNoFix (string input, int issueCount)
+    {
+      TestRefactoringContext context;
+      var issues = GetIssues (new DisposeMethodInNonIDisposableTypeIssue(), input, out context);
+      Assert.AreEqual (issueCount, issues.Count);
+      CheckFix (context, issues, input);
+    }
 
-		void TestFix (string input, int issueCount, string output)
-		{
-			TestRefactoringContext context;
-			var issues = GetIssues (new DisposeMethodInNonIDisposableTypeIssue (), input, out context);
-			Assert.AreEqual (issueCount, issues.Count);
-			CheckFix (context, issues, output);
-		}
+    void TestFix (string input, int issueCount, string output)
+    {
+      TestRefactoringContext context;
+      var issues = GetIssues (new DisposeMethodInNonIDisposableTypeIssue (), input, out context);
+      Assert.AreEqual (issueCount, issues.Count);
+      CheckFix (context, issues, output);
+    }
 
-		[Test]
-		public void IgnoreNonDisposeMethodsTest()
-		{
-			string input = @"
+    [Test]
+    public void IgnoreNonDisposeMethodsTest()
+    {
+      string input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -67,13 +67,13 @@ class TestClass
 }
 ";
 
-			Test(input, 0);
-		}
+      Test(input, 0);
+    }
 
-		[Test]
-		public void IgnoreProperImplementationMethodsTest()
-		{
-			string input = @"
+    [Test]
+    public void IgnoreProperImplementationMethodsTest()
+    {
+      string input = @"
 class TestClass : System.IDisposable
 {
 	public void Dispose ()
@@ -82,13 +82,13 @@ class TestClass : System.IDisposable
 }
 ";
 
-			Test(input, 0);
-		}
+      Test(input, 0);
+    }
 
-		[Test]
-		public void TestInterfaceDispose()
-		{
-			string input = @"
+    [Test]
+    public void TestInterfaceDispose()
+    {
+      string input = @"
 interface Foo
 {
 	void Dispose ();
@@ -100,7 +100,7 @@ class TestClass : Foo
 	}
 }
 ";
-			Test<DisposeMethodInNonIDisposableTypeIssue>(input, 1, @"
+      Test<DisposeMethodInNonIDisposableTypeIssue>(input, 1, @"
 interface Foo : System.IDisposable
 {
 }
@@ -111,12 +111,12 @@ class TestClass : Foo
 	}
 }
 ", 0);
-		}
+    }
 
-		[Test]
-		public void TestMultipleInterfacesDispose()
-		{
-			string input = @"
+    [Test]
+    public void TestMultipleInterfacesDispose()
+    {
+      string input = @"
 using System;
 interface Foo
 {
@@ -136,7 +136,7 @@ class TestClass : Foo, Bar
 	}
 }
 ";
-			Test<DisposeMethodInNonIDisposableTypeIssue>(input, 2, @"
+      Test<DisposeMethodInNonIDisposableTypeIssue>(input, 2, @"
 using System;
 interface Foo : IDisposable
 {
@@ -155,12 +155,12 @@ class TestClass : Foo, Bar
 	}
 }
 ", 0);
-		}
+    }
 
-		[Test]
-		public void TestShortenedInterfaceDispose()
-		{
-			string input = @"
+    [Test]
+    public void TestShortenedInterfaceDispose()
+    {
+      string input = @"
 using System;
 interface Foo
 {
@@ -173,7 +173,7 @@ class TestClass : Foo
 	}
 }
 ";
-			Test<DisposeMethodInNonIDisposableTypeIssue>(input, 1, @"
+      Test<DisposeMethodInNonIDisposableTypeIssue>(input, 1, @"
 using System;
 interface Foo : IDisposable
 {
@@ -185,12 +185,12 @@ class TestClass : Foo
 	}
 }
 ", 0);
-		}
+    }
 
-		[Test]
-		public void IgnoreIndirectImplementationTest()
-		{
-			string input = @"
+    [Test]
+    public void IgnoreIndirectImplementationTest()
+    {
+      string input = @"
 interface Bar : System.IDisposable {}
 class TestClass : Bar
 {
@@ -200,13 +200,13 @@ class TestClass : Bar
 }
 ";
 
-			Test(input, 0);
-		}
+      Test(input, 0);
+    }
 
-		[Test]
-		public void DisposeWithoutIDisposableTest()
-		{
-			string input = @"
+    [Test]
+    public void DisposeWithoutIDisposableTest()
+    {
+      string input = @"
 class TestClass
 {
 	public void Dispose ()
@@ -215,7 +215,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 class TestClass : System.IDisposable
 {
 	public void Dispose ()
@@ -224,13 +224,13 @@ class TestClass : System.IDisposable
 }
 ";
 
-			TestFix(input, 1, output);
-		}
+      TestFix(input, 1, output);
+    }
 
-		[Test]
-		public void DisposeWithUsingTest()
-		{
-			string input = @"
+    [Test]
+    public void DisposeWithUsingTest()
+    {
+      string input = @"
 using System;
 class TestClass
 {
@@ -240,7 +240,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System;
 class TestClass : IDisposable
 {
@@ -250,13 +250,13 @@ class TestClass : IDisposable
 }
 ";
 
-			TestFix(input, 1, output);
-		}
+      TestFix(input, 1, output);
+    }
 
-		[Test]
-		public void NonPublicDisposeTest()
-		{
-			string input = @"
+    [Test]
+    public void NonPublicDisposeTest()
+    {
+      string input = @"
 using System;
 class TestClass
 {
@@ -266,7 +266,7 @@ class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System;
 class TestClass : IDisposable
 {
@@ -276,26 +276,26 @@ class TestClass : IDisposable
 }
 ";
 
-			TestFix(input, 1, output);
-		}
+      TestFix(input, 1, output);
+    }
 
-		[Test]
-		public void DisabledForStaticTest()
-		{
-			string input = @"
+    [Test]
+    public void DisabledForStaticTest()
+    {
+      string input = @"
 class TestType
 {
 	public static void Dispose() {}
 }
 ";
 
-			Test(input, 0);
-		}
+      Test(input, 0);
+    }
 
-		[Test]
-		public void DisabledForArgumentsTest()
-		{
-			string input = @"
+    [Test]
+    public void DisabledForArgumentsTest()
+    {
+      string input = @"
 class TestClass
 {
 	public void Dispose (object arg)
@@ -304,13 +304,13 @@ class TestClass
 }
 ";
 
-			Test(input, 0);
-		}
+      Test(input, 0);
+    }
 
-		[Test]
-		public void DisabledForNonVoidTest()
-		{
-			string input = @"
+    [Test]
+    public void DisabledForNonVoidTest()
+    {
+      string input = @"
 class TestClass
 {
 	public int Dispose ()
@@ -320,8 +320,8 @@ class TestClass
 }
 ";
 
-			Test(input, 0);
-		}
-	}
+      Test(input, 0);
+    }
+  }
 }
 

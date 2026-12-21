@@ -2,7 +2,7 @@
 // Unit Tests for ComVisibleTypesShouldBeCreatableRule
 //
 // Authors:
-//	Nicholas Rioux
+//  Nicholas Rioux
 //
 // Copyright (C) 2010 Nicholas Rioux
 //
@@ -37,85 +37,85 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Interoperability.Com {
 
-	/** pass */
-	[ComVisible (true)]
-	public class ComVisibleCtorsGood {
-		public ComVisibleCtorsGood ()
-		{
-		}
-		public ComVisibleCtorsGood (int param)
-		{
-		}
-	}
+  /** pass */
+  [ComVisible (true)]
+  public class ComVisibleCtorsGood {
+    public ComVisibleCtorsGood ()
+    {
+    }
+    public ComVisibleCtorsGood (int param)
+    {
+    }
+  }
 
-	[ComVisible (true)]
-	public class PrivateCtor {
-		private PrivateCtor (int param)
-		{
-		}
-	}
+  [ComVisible (true)]
+  public class PrivateCtor {
+    private PrivateCtor (int param)
+    {
+    }
+  }
 
-	/** don't apply */
-	[ComVisible (true)]
-	public struct ComVisibleValueType {
-		public ComVisibleValueType (int param)
-		{
-		}
-	}
+  /** don't apply */
+  [ComVisible (true)]
+  public struct ComVisibleValueType {
+    public ComVisibleValueType (int param)
+    {
+    }
+  }
 
-	[ComVisible (false)]
-	public class NotComVisible {
-		public NotComVisible(int param)
-		{
-		}
-	}
+  [ComVisible (false)]
+  public class NotComVisible {
+    public NotComVisible(int param)
+    {
+    }
+  }
 
-	/** fail */
-	[ComVisible (true)]
-	public class ParameterizedCtorBad {
-		public ParameterizedCtorBad (int param)
-		{
-		}
-	}
+  /** fail */
+  [ComVisible (true)]
+  public class ParameterizedCtorBad {
+    public ParameterizedCtorBad (int param)
+    {
+    }
+  }
 
-	[TestFixture]
-	public class ComVisibleTypesShouldBeCreatableTest : TypeRuleTestFixture<ComVisibleTypesShouldBeCreatableRule> {
+  [TestFixture]
+  public class ComVisibleTypesShouldBeCreatableTest : TypeRuleTestFixture<ComVisibleTypesShouldBeCreatableRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// Value type with a parameterized constructor.
-			AssertRuleDoesNotApply<ComVisibleValueType> ();
+    [Test]
+    public void DoesNotApply ()
+    {
+      // Value type with a parameterized constructor.
+      AssertRuleDoesNotApply<ComVisibleValueType> ();
 
-			// Type with ComVisible set to false.
-			AssertRuleDoesNotApply<NotComVisible> ();
+      // Type with ComVisible set to false.
+      AssertRuleDoesNotApply<NotComVisible> ();
 
-			// ComVisible must be explicit.
-			AssertRuleDoesNotApply (SimpleTypes.Class);
+      // ComVisible must be explicit.
+      AssertRuleDoesNotApply (SimpleTypes.Class);
 
-			// Rule only applies to classes.
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+      // Rule only applies to classes.
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			// Type with explicit ComVisible, a default constructor, and a parameterized constructor.
-			AssertRuleSuccess<ComVisibleCtorsGood> ();
+    [Test]
+    public void Good ()
+    {
+      // Type with explicit ComVisible, a default constructor, and a parameterized constructor.
+      AssertRuleSuccess<ComVisibleCtorsGood> ();
 
-			// Type with explicit ComVisible but no public constructors.
-			AssertRuleSuccess<PrivateCtor> ();
-		}
+      // Type with explicit ComVisible but no public constructors.
+      AssertRuleSuccess<PrivateCtor> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			// Type with explicit ComVisible and a public parameterized constructor.
-			AssertRuleFailure<ParameterizedCtorBad> (1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      // Type with explicit ComVisible and a public parameterized constructor.
+      AssertRuleFailure<ParameterizedCtorBad> (1);
+    }
+  }
 }
 

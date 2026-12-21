@@ -28,40 +28,40 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class TypeOperation : Operation, IFilterOperation
-	{
-		Type DesiredType;
-		string Name;
+  public class TypeOperation : Operation, IFilterOperation
+  {
+    Type DesiredType;
+    string Name;
 
-		public TypeOperation (Type desiredType, string name)
-		{
-			DesiredType = desiredType;
-			Name = name;
-		}
+    public TypeOperation (Type desiredType, string name)
+    {
+      DesiredType = desiredType;
+      Name = name;
+    }
 
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			List<AppResult> newResultSet = new List<AppResult> ();
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      List<AppResult> newResultSet = new List<AppResult> ();
 
-			foreach (var result in resultSet) {
-				AppResult newResult = result.CheckType (DesiredType);
-				if (newResult != null) {
-					newResultSet.Add (newResult);
-				}
-			}
+      foreach (var result in resultSet) {
+        AppResult newResult = result.CheckType (DesiredType);
+        if (newResult != null) {
+          newResultSet.Add (newResult);
+        }
+      }
 
-			return newResultSet;
-		}
+      return newResultSet;
+    }
 
-		public AppResult Filter (AppResult result)
-		{
-			return result.CheckType (DesiredType);
-		}
+    public AppResult Filter (AppResult result)
+    {
+      return result.CheckType (DesiredType);
+    }
 
-		public override string ToString ()
-		{
-			return Name != null ? string.Format ("{0} ()", Name) : string.Format ("CheckType (\"{0}\")", DesiredType.FullName);
-		}
-	}
+    public override string ToString ()
+    {
+      return Name != null ? string.Format ("{0} ()", Name) : string.Format ("CheckType (\"{0}\")", DesiredType.FullName);
+    }
+  }
 }
 

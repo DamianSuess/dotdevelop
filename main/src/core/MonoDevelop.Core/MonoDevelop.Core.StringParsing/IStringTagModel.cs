@@ -29,27 +29,27 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.StringParsing
 {
-	public interface IStringTagModel
-	{
-		object GetValue (string name);
-	}
-	
-	class DictionaryStringTagModel<T>: IStringTagModel
-	{
-		Dictionary<string,T> dict;
-		
-		public DictionaryStringTagModel (Dictionary<string, T> dict)
-		{
-			this.dict = new Dictionary<string,T> (dict, StringComparer.InvariantCultureIgnoreCase);
-		}
-		
-		public object GetValue (string name)
-		{
-			T val;
-			if (dict.TryGetValue (name, out val))
-				return val;
-			else
-				return null;
-		}
-	}
+  public interface IStringTagModel
+  {
+    object GetValue (string name);
+  }
+  
+  class DictionaryStringTagModel<T>: IStringTagModel
+  {
+    Dictionary<string,T> dict;
+    
+    public DictionaryStringTagModel (Dictionary<string, T> dict)
+    {
+      this.dict = new Dictionary<string,T> (dict, StringComparer.InvariantCultureIgnoreCase);
+    }
+    
+    public object GetValue (string name)
+    {
+      T val;
+      if (dict.TryGetValue (name, out val))
+        return val;
+      else
+        return null;
+    }
+  }
 }

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConstantConditionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestConditionalExpression ()
-		{
-			var input = @"
+  [TestFixture]
+  public class ConstantConditionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestConditionalExpression ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -44,7 +44,7 @@ class TestClass
 		var b = 1 < 0 ? 1 : 0;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -53,13 +53,13 @@ class TestClass
 		var b = 0;
 	}
 }";
-			Test<ConstantConditionIssue> (input, 2, output);
-		}
+      Test<ConstantConditionIssue> (input, 2, output);
+    }
 
-		[Test]
-		public void TestIf ()
-		{
-			var input = @"
+    [Test]
+    public void TestIf ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -83,7 +83,7 @@ class TestClass
 			i = 0;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -95,13 +95,13 @@ class TestClass
 		i = 0;
 	}
 }";
-			Test<ConstantConditionIssue> (input, 5, output);
-		}
+      Test<ConstantConditionIssue> (input, 5, output);
+    }
 
-		[Test]
-		public void TestFor ()
-		{
-			var input = @"
+    [Test]
+    public void TestFor ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -109,7 +109,7 @@ class TestClass
 		for (int i = 0; 1 > 0; i++) ;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -118,13 +118,13 @@ class TestClass
 			;
 	}
 }";
-			Test<ConstantConditionIssue> (input, 1, output);
-		}
+      Test<ConstantConditionIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestWhile ()
-		{
-			var input = @"
+    [Test]
+    public void TestWhile ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -133,7 +133,7 @@ class TestClass
 			;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -142,13 +142,13 @@ class TestClass
 			;
 	}
 }";
-			Test<ConstantConditionIssue> (input, 1, output);
-		}
+      Test<ConstantConditionIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestDoWhile ()
-		{
-			var input = @"
+    [Test]
+    public void TestDoWhile ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -157,7 +157,7 @@ class TestClass
 		} while (1 < 0);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -166,13 +166,13 @@ class TestClass
 		} while (false);
 	}
 }";
-			Test<ConstantConditionIssue> (input, 1, output);
-		}
+      Test<ConstantConditionIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int x = true)
@@ -182,7 +182,7 @@ class TestClass
 		if (x) ;
 	}
 }";
-			Test<ConstantConditionIssue> (input, 0);
-		}
-	}
+      Test<ConstantConditionIssue> (input, 0);
+    }
+  }
 }

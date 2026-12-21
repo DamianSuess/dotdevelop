@@ -26,9 +26,9 @@
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface INuGetPackageAction : IPackageAction
-	{
-		string PackageId { get; }
-	}
+  internal interface INuGetPackageAction : IPackageAction
+  {
+    string PackageId { get; }
+  }
 }
 

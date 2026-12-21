@@ -34,43 +34,43 @@ using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class ToolbarComboBox: CustomItem
-	{
-		Gtk.Alignment align;
-		Gtk.ComboBoxText combo;
-		Gtk.CellRendererText ctx;
-		
-		public ToolbarComboBox () 
-		{
-			align = new Gtk.Alignment (0.5f, 0.5f, 1.0f, 0f);
-			Add (align);
-			
-			align.LeftPadding = 3;
-			align.RightPadding = 3;
-			
-			combo = new Gtk.ComboBoxText ();
-			combo.Model = new Gtk.ListStore (typeof(string));
-			ctx = new Gtk.CellRendererText ();
-			combo.PackStart (ctx, true);
-			combo.AddAttribute (ctx, "text", 0);
-			
-			align.Add (combo);
-			ShowAll ();
-		}
-		
-		protected Gtk.ComboBoxText Combo {
-			get { return combo; }
-		}
-		
-		public override void SetToolbarStyle (Gtk.Toolbar toolbar)
-		{
-			if (Style != null) {
-				if (toolbar.IconSize == Gtk.IconSize.Menu || toolbar.IconSize == Gtk.IconSize.SmallToolbar) {
-					ctx.FontDesc = IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale11);
-				} //else {
-				//	ctx.FontDesc = Style.FontDescription;
-				//}
-			}
-		}
-	}
+  public class ToolbarComboBox: CustomItem
+  {
+    Gtk.Alignment align;
+    Gtk.ComboBoxText combo;
+    Gtk.CellRendererText ctx;
+    
+    public ToolbarComboBox () 
+    {
+      align = new Gtk.Alignment (0.5f, 0.5f, 1.0f, 0f);
+      Add (align);
+      
+      align.LeftPadding = 3;
+      align.RightPadding = 3;
+      
+      combo = new Gtk.ComboBoxText ();
+      combo.Model = new Gtk.ListStore (typeof(string));
+      ctx = new Gtk.CellRendererText ();
+      combo.PackStart (ctx, true);
+      combo.AddAttribute (ctx, "text", 0);
+      
+      align.Add (combo);
+      ShowAll ();
+    }
+    
+    protected Gtk.ComboBoxText Combo {
+      get { return combo; }
+    }
+    
+    public override void SetToolbarStyle (Gtk.Toolbar toolbar)
+    {
+      if (Style != null) {
+        if (toolbar.IconSize == Gtk.IconSize.Menu || toolbar.IconSize == Gtk.IconSize.SmallToolbar) {
+          ctx.FontDesc = IdeServices.FontService.SansFont.CopyModified (Ide.Gui.Styles.FontScale11);
+        } //else {
+        //  ctx.FontDesc = Style.FontDescription;
+        //}
+      }
+    }
+  }
 }

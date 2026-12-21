@@ -33,150 +33,150 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class ProjectReferenceMaintainerTests
-	{
-		ProjectReferenceMaintainer maintainer;
-		FakeDotNetProject project;
-		FakeNuGetProject nugetProject;
+  [TestFixture]
+  public class ProjectReferenceMaintainerTests
+  {
+    ProjectReferenceMaintainer maintainer;
+    FakeDotNetProject project;
+    FakeNuGetProject nugetProject;
 
-		void CreateProject ()
-		{
-			project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj".ToNativePath ());
-			nugetProject = new FakeNuGetProject (project);
-		}
+    void CreateProject ()
+    {
+      project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj".ToNativePath ());
+      nugetProject = new FakeNuGetProject (project);
+    }
 
-		void CreateProjectReferenceMaintainer (FakeNuGetProject fakeNuGetProject)
-		{
-			maintainer = new ProjectReferenceMaintainer (fakeNuGetProject);
-		}
+    void CreateProjectReferenceMaintainer (FakeNuGetProject fakeNuGetProject)
+    {
+      maintainer = new ProjectReferenceMaintainer (fakeNuGetProject);
+    }
 
-		void CreateProjectReferenceMaintainer ()
-		{
-			CreateProject ();
-			maintainer = new ProjectReferenceMaintainer (nugetProject);
-		}
+    void CreateProjectReferenceMaintainer ()
+    {
+      CreateProject ();
+      maintainer = new ProjectReferenceMaintainer (nugetProject);
+    }
 
-		async Task<ProjectReference> AddAssemblyReferenceToMaintainer (string hintPath)
-		{
-			var reference = ProjectReference.CreateAssemblyFileReference (hintPath);
-			await maintainer.AddReference (reference);
-			return reference;
-		}
+    async Task<ProjectReference> AddAssemblyReferenceToMaintainer (string hintPath)
+    {
+      var reference = ProjectReference.CreateAssemblyFileReference (hintPath);
+      await maintainer.AddReference (reference);
+      return reference;
+    }
 
-		ProjectReference AddReferenceToProject (string hintPath)
-		{
-			var reference = ProjectReference.CreateAssemblyFileReference (hintPath);
-			project.References.Add (reference);
-			return reference;
-		}
+    ProjectReference AddReferenceToProject (string hintPath)
+    {
+      var reference = ProjectReference.CreateAssemblyFileReference (hintPath);
+      project.References.Add (reference);
+      return reference;
+    }
 
-		[Test]
-		public async Task OneReferenceAdded_ReferenceAddedToProject ()
-		{
-			CreateProjectReferenceMaintainer ();
-			string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
-			await AddAssemblyReferenceToMaintainer (hintPath);
+    [Test]
+    public async Task OneReferenceAdded_ReferenceAddedToProject ()
+    {
+      CreateProjectReferenceMaintainer ();
+      string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
+      await AddAssemblyReferenceToMaintainer (hintPath);
 
-			await maintainer.ApplyChanges ();
+      await maintainer.ApplyChanges ();
 
-			var reference = project.References.Single ();
-			Assert.AreEqual ("Test", reference.Reference);
-			Assert.AreEqual (hintPath, reference.HintPath.ToString ());
-		}
+      var reference = project.References.Single ();
+      Assert.AreEqual ("Test", reference.Reference);
+      Assert.AreEqual (hintPath, reference.HintPath.ToString ());
+    }
 
-		[Test]
-		public async Task OneReferenceRemoved_ReferenceRemovedFromProject ()
-		{
-			CreateProjectReferenceMaintainer ();
-			string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
-			var reference = AddReferenceToProject (hintPath);
-			await maintainer.RemoveReference (reference);
+    [Test]
+    public async Task OneReferenceRemoved_ReferenceRemovedFromProject ()
+    {
+      CreateProjectReferenceMaintainer ();
+      string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
+      var reference = AddReferenceToProject (hintPath);
+      await maintainer.RemoveReference (reference);
 
-			await maintainer.ApplyChanges ();
+      await maintainer.ApplyChanges ();
 
-			Assert.AreEqual (0, project.References.Count);
-		}
+      Assert.AreEqual (0, project.References.Count);
+    }
 
-		[Test]
-		public async Task ReferenceRemovedReferenceAdded_ReferenceUpdatedInProject ()
-		{
-			CreateProjectReferenceMaintainer ();
-			string hintPath1 = @"d:\projects\MyProject\packages\1.0\Test.dll".ToNativePath ();
-			var referenceToRemove = AddReferenceToProject (hintPath1);
-			await maintainer.RemoveReference (referenceToRemove);
-			string hintPath2 = @"d:\projects\MyProject\packages\1.1\Test.dll".ToNativePath ();
-			await AddAssemblyReferenceToMaintainer (hintPath2);
+    [Test]
+    public async Task ReferenceRemovedReferenceAdded_ReferenceUpdatedInProject ()
+    {
+      CreateProjectReferenceMaintainer ();
+      string hintPath1 = @"d:\projects\MyProject\packages\1.0\Test.dll".ToNativePath ();
+      var referenceToRemove = AddReferenceToProject (hintPath1);
+      await maintainer.RemoveReference (referenceToRemove);
+      string hintPath2 = @"d:\projects\MyProject\packages\1.1\Test.dll".ToNativePath ();
+      await AddAssemblyReferenceToMaintainer (hintPath2);
 
-			await maintainer.ApplyChanges ();
+      await maintainer.ApplyChanges ();
 
-			var reference = project.References.Single ();
-			Assert.AreEqual ("Test", reference.Reference);
-			Assert.AreEqual (hintPath2, reference.HintPath.ToString ());
-			Assert.AreSame (referenceToRemove, reference);
-		}
+      var reference = project.References.Single ();
+      Assert.AreEqual ("Test", reference.Reference);
+      Assert.AreEqual (hintPath2, reference.HintPath.ToString ());
+      Assert.AreSame (referenceToRemove, reference);
+    }
 
-		[Test]
-		public async Task ReferenceRemovedReferenceAdded_DifferentReferenceCase_ReferenceUpdatedInProject ()
-		{
-			CreateProjectReferenceMaintainer ();
-			string hintPath1 = @"d:\projects\MyProject\packages\1.0\Test.dll".ToNativePath ();
-			var referenceToRemove = AddReferenceToProject (hintPath1);
-			await maintainer.RemoveReference (referenceToRemove);
-			string hintPath2 = @"d:\projects\MyProject\packages\1.1\TEST.dll".ToNativePath ();
-			await AddAssemblyReferenceToMaintainer (hintPath2);
+    [Test]
+    public async Task ReferenceRemovedReferenceAdded_DifferentReferenceCase_ReferenceUpdatedInProject ()
+    {
+      CreateProjectReferenceMaintainer ();
+      string hintPath1 = @"d:\projects\MyProject\packages\1.0\Test.dll".ToNativePath ();
+      var referenceToRemove = AddReferenceToProject (hintPath1);
+      await maintainer.RemoveReference (referenceToRemove);
+      string hintPath2 = @"d:\projects\MyProject\packages\1.1\TEST.dll".ToNativePath ();
+      await AddAssemblyReferenceToMaintainer (hintPath2);
 
-			await maintainer.ApplyChanges ();
+      await maintainer.ApplyChanges ();
 
-			var reference = project.References.Single ();
-			Assert.AreEqual (hintPath2, reference.HintPath.ToString ());
-			Assert.AreSame (referenceToRemove, reference);
-		}
+      var reference = project.References.Single ();
+      Assert.AreEqual (hintPath2, reference.HintPath.ToString ());
+      Assert.AreSame (referenceToRemove, reference);
+    }
 
-		[Test]
-		public async Task OneReferenceAdded_ProjectThrowsOnSaveDuringApplyChanges_ExceptionThrown ()
-		{
-			CreateProjectReferenceMaintainer ();
-			string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
-			await AddAssemblyReferenceToMaintainer (hintPath);
-			var expectedException = new ApplicationException ("Error");
-			project.SaveAction = () => throw expectedException;
+    [Test]
+    public async Task OneReferenceAdded_ProjectThrowsOnSaveDuringApplyChanges_ExceptionThrown ()
+    {
+      CreateProjectReferenceMaintainer ();
+      string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
+      await AddAssemblyReferenceToMaintainer (hintPath);
+      var expectedException = new ApplicationException ("Error");
+      project.SaveAction = () => throw expectedException;
 
-			try {
-				await maintainer.ApplyChanges ();
-				Assert.Fail ("Expected an exception.");
-			} catch (Exception ex) {
-				Assert.AreEqual (expectedException, ex);
-			}
-		}
+      try {
+        await maintainer.ApplyChanges ();
+        Assert.Fail ("Expected an exception.");
+      } catch (Exception ex) {
+        Assert.AreEqual (expectedException, ex);
+      }
+    }
 
-		[Test]
-		public async Task References_OneReferenceRemoved ()
-		{
-			CreateProject ();
-			string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
-			var reference = AddReferenceToProject (hintPath);
-			CreateProjectReferenceMaintainer (nugetProject);
+    [Test]
+    public async Task References_OneReferenceRemoved ()
+    {
+      CreateProject ();
+      string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
+      var reference = AddReferenceToProject (hintPath);
+      CreateProjectReferenceMaintainer (nugetProject);
 
-			Assert.AreEqual (maintainer.GetReferences ().Single (), reference);
+      Assert.AreEqual (maintainer.GetReferences ().Single (), reference);
 
-			await maintainer.RemoveReference (reference);
+      await maintainer.RemoveReference (reference);
 
-			Assert.AreEqual (0, maintainer.GetReferences ().Count ());
-		}
+      Assert.AreEqual (0, maintainer.GetReferences ().Count ());
+    }
 
-		[Test]
-		public async Task References_OneReferenceAdded ()
-		{
-			CreateProjectReferenceMaintainer ();
+    [Test]
+    public async Task References_OneReferenceAdded ()
+    {
+      CreateProjectReferenceMaintainer ();
 
-			Assert.AreEqual (0, maintainer.GetReferences ().Count ());
+      Assert.AreEqual (0, maintainer.GetReferences ().Count ());
 
-			string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
-			await AddAssemblyReferenceToMaintainer (hintPath);
+      string hintPath = @"d:\projects\MyProject\packages\Test.dll".ToNativePath ();
+      await AddAssemblyReferenceToMaintainer (hintPath);
 
-			var reference = maintainer.GetReferences ().Single ();
-			Assert.AreEqual (hintPath, reference.HintPath.ToString ());
-		}
-	}
+      var reference = maintainer.GetReferences ().Single ();
+      Assert.AreEqual (hintPath, reference.HintPath.ToString ());
+    }
+  }
 }

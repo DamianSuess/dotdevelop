@@ -35,96 +35,96 @@ using NUnit.Framework;
  
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class PackageCompatibilityTests
-	{
-		FakePackageFilesReader packageFilesReader;
-		TestablePackageCompatibility packageCompatibility;
-		FakeDotNetProject project;
+  [TestFixture]
+  public class PackageCompatibilityTests
+  {
+    FakePackageFilesReader packageFilesReader;
+    TestablePackageCompatibility packageCompatibility;
+    FakeDotNetProject project;
 
-		void CreateProject (string frameworkVersion)
-		{
-			project = new FakeDotNetProject ();
-			project.TargetFrameworkMoniker = new TargetFrameworkMoniker (frameworkVersion);
-		}
+    void CreateProject (string frameworkVersion)
+    {
+      project = new FakeDotNetProject ();
+      project.TargetFrameworkMoniker = new TargetFrameworkMoniker (frameworkVersion);
+    }
 
-		void CreatePackageCompatibility (string packageFrameworkName)
-		{
-			var packageFramework = NuGetFramework.Parse (packageFrameworkName);
-			var packageReference = new PackageReference (
-				new PackageIdentity ("MyPackage", new NuGetVersion ("1.2.3.4")),
-				packageFramework);
+    void CreatePackageCompatibility (string packageFrameworkName)
+    {
+      var packageFramework = NuGetFramework.Parse (packageFrameworkName);
+      var packageReference = new PackageReference (
+        new PackageIdentity ("MyPackage", new NuGetVersion ("1.2.3.4")),
+        packageFramework);
 
-			var projectFramework = NuGetFramework.Parse (project.TargetFrameworkMoniker.ToString ());
-			packageCompatibility = new TestablePackageCompatibility (projectFramework, packageReference, null);
-			packageFilesReader = packageCompatibility.PackageFilesReader;
-		}
+      var projectFramework = NuGetFramework.Parse (project.TargetFrameworkMoniker.ToString ());
+      packageCompatibility = new TestablePackageCompatibility (projectFramework, packageReference, null);
+      packageFilesReader = packageCompatibility.PackageFilesReader;
+    }
 
-		void AssertReportsAreEqual (string expected, string actual)
-		{
-			expected = expected.Replace ("\r\n", "\n");
-			actual = actual.Replace ("\r\n", "n");
-		}
+    void AssertReportsAreEqual (string expected, string actual)
+    {
+      expected = expected.Replace ("\r\n", "\n");
+      actual = actual.Replace ("\r\n", "n");
+    }
 
-		void AddPackageLibFile (string framework, string fileName)
-		{
-			var files = new List<string> ();
-			files.Add (fileName);
-			var nugetFramework = NuGetFramework.Parse (framework);
-			var item = new FrameworkSpecificGroup (nugetFramework, files);
-			packageFilesReader.LibItems.Add (item);
-		}
+    void AddPackageLibFile (string framework, string fileName)
+    {
+      var files = new List<string> ();
+      files.Add (fileName);
+      var nugetFramework = NuGetFramework.Parse (framework);
+      var item = new FrameworkSpecificGroup (nugetFramework, files);
+      packageFilesReader.LibItems.Add (item);
+    }
 
-		[Test]
-		public void CheckCompatibility_PackageHasNoFiles_PackageShouldNotNeedReinstall ()
-		{
-			CreateProject ("v4.5");
-			CreatePackageCompatibility ("net40");
+    [Test]
+    public void CheckCompatibility_PackageHasNoFiles_PackageShouldNotNeedReinstall ()
+    {
+      CreateProject ("v4.5");
+      CreatePackageCompatibility ("net40");
 
-			packageCompatibility.CheckCompatibility ();
+      packageCompatibility.CheckCompatibility ();
 
-			Assert.IsFalse (packageCompatibility.ShouldReinstallPackage);
-			Assert.IsTrue (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
-		}
+      Assert.IsFalse (packageCompatibility.ShouldReinstallPackage);
+      Assert.IsTrue (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
+    }
 
-		[Test]
-		public void CheckCompatibility_PackageHasFilesForNewerFrameworkVersionComparedToProject_PackageShouldNeedReinstall ()
-		{
-			CreateProject ("v4.0");
-			CreatePackageCompatibility ("net45");
-			AddPackageLibFile ("net45", @"lib\net45\MyPackage.dll");
+    [Test]
+    public void CheckCompatibility_PackageHasFilesForNewerFrameworkVersionComparedToProject_PackageShouldNeedReinstall ()
+    {
+      CreateProject ("v4.0");
+      CreatePackageCompatibility ("net45");
+      AddPackageLibFile ("net45", @"lib\net45\MyPackage.dll");
 
-			packageCompatibility.CheckCompatibility ();
+      packageCompatibility.CheckCompatibility ();
 
-			Assert.IsTrue (packageCompatibility.ShouldReinstallPackage);
-			Assert.IsFalse (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
-		}
+      Assert.IsTrue (packageCompatibility.ShouldReinstallPackage);
+      Assert.IsFalse (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
+    }
 
-		[Test]
-		public void CheckCompatibility_PackageAlreadyInstalledForProjectTargetFramework_PackageShouldNotNeedReinstall ()
-		{
-			CreateProject ("v4.5");
-			CreatePackageCompatibility ("net45");
-			AddPackageLibFile ("net45", @"lib\net45\MyPackage.dll");
+    [Test]
+    public void CheckCompatibility_PackageAlreadyInstalledForProjectTargetFramework_PackageShouldNotNeedReinstall ()
+    {
+      CreateProject ("v4.5");
+      CreatePackageCompatibility ("net45");
+      AddPackageLibFile ("net45", @"lib\net45\MyPackage.dll");
 
-			packageCompatibility.CheckCompatibility ();
+      packageCompatibility.CheckCompatibility ();
 
-			Assert.IsFalse (packageCompatibility.ShouldReinstallPackage);
-			Assert.IsTrue (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
-		}
+      Assert.IsFalse (packageCompatibility.ShouldReinstallPackage);
+      Assert.IsTrue (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
+    }
 
-		[Test]
-		public void CheckCompatibility_PackageHasNoFrameworkSpecificFiles_PackageShouldNotNeedReinstall ()
-		{
-			CreateProject ("v4.0");
-			CreatePackageCompatibility ("net45");
-			AddPackageLibFile ("any", @"lib\MyPackage.dll");
+    [Test]
+    public void CheckCompatibility_PackageHasNoFrameworkSpecificFiles_PackageShouldNotNeedReinstall ()
+    {
+      CreateProject ("v4.0");
+      CreatePackageCompatibility ("net45");
+      AddPackageLibFile ("any", @"lib\MyPackage.dll");
 
-			packageCompatibility.CheckCompatibility ();
+      packageCompatibility.CheckCompatibility ();
 
-			Assert.IsFalse (packageCompatibility.ShouldReinstallPackage);
-			Assert.IsTrue (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
-		}
-	}
+      Assert.IsFalse (packageCompatibility.ShouldReinstallPackage);
+      Assert.IsTrue (packageCompatibility.IsCompatibleWithNewProjectTargetFramework);
+    }
+  }
 }
 

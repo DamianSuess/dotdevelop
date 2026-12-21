@@ -40,196 +40,196 @@ using TreeModel = Gtk.ITreeModel;
 
 namespace MonoDevelop.Ide.CodeTemplates
 {
-	partial class EditTemplateDialog : Gtk.Dialog
-	{
-		CodeTemplate template;
-		TextEditor textEditor = TextEditorFactory.CreateNewEditor ();
+  partial class EditTemplateDialog : Gtk.Dialog
+  {
+    CodeTemplate template;
+    TextEditor textEditor = TextEditorFactory.CreateNewEditor ();
 
-		ListStore variablesListStore;
-		List<CodeTemplateVariable> variables = new List<CodeTemplateVariable> ();
-		MonoDevelop.Components.PropertyGrid.PropertyGrid grid;
+    ListStore variablesListStore;
+    List<CodeTemplateVariable> variables = new List<CodeTemplateVariable> ();
+    MonoDevelop.Components.PropertyGrid.PropertyGrid grid;
 
-		TreeStore variableStore;
+    TreeStore variableStore;
 
-		public EditTemplateDialog (CodeTemplate template, bool isNew)
-		{
-			this.Build();
-			this.Title = isNew ? GettextCatalog.GetString ("New template") : GettextCatalog.GetString ("Edit template");
-			this.template = template;
-			this.entryShortcut1.Text = template.Shortcut  ?? "";
-			this.comboboxentryGroups.Entry.Text = template.Group ?? "";
-			this.comboboxentryMime.Entry.Text = template.MimeType ?? "";
-			this.entryDescription.Text = template.Description ?? "";
-			this.textEditor.MimeType = template.MimeType;
-			this.textEditor.Text = template.Code ?? "";
+    public EditTemplateDialog (CodeTemplate template, bool isNew)
+    {
+      this.Build();
+      this.Title = isNew ? GettextCatalog.GetString ("New template") : GettextCatalog.GetString ("Edit template");
+      this.template = template;
+      this.entryShortcut1.Text = template.Shortcut  ?? "";
+      this.comboboxentryGroups.Entry.Text = template.Group ?? "";
+      this.comboboxentryMime.Entry.Text = template.MimeType ?? "";
+      this.entryDescription.Text = template.Description ?? "";
+      this.textEditor.MimeType = template.MimeType;
+      this.textEditor.Text = template.Code ?? "";
 
-			checkbuttonExpansion.Active = (template.CodeTemplateType & CodeTemplateType.Expansion) == CodeTemplateType.Expansion;
-			checkbuttonSurroundWith.Active = (template.CodeTemplateType & CodeTemplateType.SurroundsWith) == CodeTemplateType.SurroundsWith;
+      checkbuttonExpansion.Active = (template.CodeTemplateType & CodeTemplateType.Expansion) == CodeTemplateType.Expansion;
+      checkbuttonSurroundWith.Active = (template.CodeTemplateType & CodeTemplateType.SurroundsWith) == CodeTemplateType.SurroundsWith;
 
-			Gtk.Widget control = textEditor;
-			scrolledwindow1.AddWithViewport (control);
-			control.ShowAll ();
-			textEditor.CaretPositionChanged += CaretPositionChanged;
-			textEditor.Options = DefaultSourceEditorOptions.PlainEditor;
+      Gtk.Widget control = textEditor;
+      scrolledwindow1.AddWithViewport (control);
+      control.ShowAll ();
+      textEditor.CaretPositionChanged += CaretPositionChanged;
+      textEditor.Options = DefaultSourceEditorOptions.PlainEditor;
 
-			var mimeTypes = new HashSet<string> ();
-			var groups    = new HashSet<string> ();
-			foreach (CodeTemplate ct in CodeTemplateService.Templates) {
-				mimeTypes.Add (ct.MimeType);
-				groups.Add (ct.Group);
-			}
-			comboboxentryMime.AppendText ("");
-			foreach (string mime in mimeTypes) {
-				comboboxentryMime.AppendText (mime);
-			}
-			comboboxentryGroups.AppendText ("");
-			foreach (string group in groups) {
-				comboboxentryGroups.AppendText (group);
-			}
-			textEditor.TextChanged += DocumentTextReplaced;
-			this.buttonOk.Clicked += ButtonOkClicked;
+      var mimeTypes = new HashSet<string> ();
+      var groups    = new HashSet<string> ();
+      foreach (CodeTemplate ct in CodeTemplateService.Templates) {
+        mimeTypes.Add (ct.MimeType);
+        groups.Add (ct.Group);
+      }
+      comboboxentryMime.AppendText ("");
+      foreach (string mime in mimeTypes) {
+        comboboxentryMime.AppendText (mime);
+      }
+      comboboxentryGroups.AppendText ("");
+      foreach (string group in groups) {
+        comboboxentryGroups.AppendText (group);
+      }
+      textEditor.TextChanged += DocumentTextReplaced;
+      this.buttonOk.Clicked += ButtonOkClicked;
 
-			checkbuttonWhiteSpaces.Hide ();
+      checkbuttonWhiteSpaces.Hide ();
 
-			variablesListStore = new ListStore (typeof (string), typeof (CodeTemplateVariable));
-			comboboxVariables.Model = variablesListStore;
-			comboboxVariables.Changed += ComboboxVariablesChanged;
+      variablesListStore = new ListStore (typeof (string), typeof (CodeTemplateVariable));
+      comboboxVariables.Model = variablesListStore;
+      comboboxVariables.Changed += ComboboxVariablesChanged;
 
-			variableStore = new TreeStore (typeof (string), typeof (CodeTemplateVariable), typeof (string), typeof (int));
-			treeviewVariable.Model = variableStore;
-			treeviewVariable.HeadersVisible = false;
+      variableStore = new TreeStore (typeof (string), typeof (CodeTemplateVariable), typeof (string), typeof (int));
+      treeviewVariable.Model = variableStore;
+      treeviewVariable.HeadersVisible = false;
 
-			treeviewVariable.AppendColumn ("", new Gtk.CellRendererText (), "text", 0);
-			CellRendererText nameRenderer = new CellRendererText ();
-			treeviewVariable.AppendColumn ("", nameRenderer, delegate (TreeViewColumn col, CellRenderer cell, ITreeModel model, TreeIter iter) {
-				nameRenderer.Markup = ((string)model.GetValue (iter, 2));
-			});
+      treeviewVariable.AppendColumn ("", new Gtk.CellRendererText (), "text", 0);
+      CellRendererText nameRenderer = new CellRendererText ();
+      treeviewVariable.AppendColumn ("", nameRenderer, delegate (TreeViewColumn col, CellRenderer cell, ITreeModel model, TreeIter iter) {
+        nameRenderer.Markup = ((string)model.GetValue (iter, 2));
+      });
 
-			grid = new MonoDevelop.Components.PropertyGrid.PropertyGrid ();
-			grid.PropertySort = MonoDevelop.Components.PropertyGrid.PropertySort.Alphabetical;
-			grid.ShowHelp = true;
-			grid.ShowAll ();
-			grid.ShowToolbar = false;
+      grid = new MonoDevelop.Components.PropertyGrid.PropertyGrid ();
+      grid.PropertySort = MonoDevelop.Components.PropertyGrid.PropertySort.Alphabetical;
+      grid.ShowHelp = true;
+      grid.ShowAll ();
+      grid.ShowToolbar = false;
 
-			vbox4.Remove (scrolledwindow2);
-			vbox4.PackEnd (grid, true, true, 0);
+      vbox4.Remove (scrolledwindow2);
+      vbox4.PackEnd (grid, true, true, 0);
 
-			UpdateVariables ();
-		}
+      UpdateVariables ();
+    }
 
-		protected override void OnDestroyed ()
-		{
-			textEditor.TextChanged -= DocumentTextReplaced;
-			textEditor.CaretPositionChanged -= CaretPositionChanged;
-			base.OnDestroyed ();
-		}
+    protected override void OnDestroyed ()
+    {
+      textEditor.TextChanged -= DocumentTextReplaced;
+      textEditor.CaretPositionChanged -= CaretPositionChanged;
+      base.OnDestroyed ();
+    }
 
-		void ComboboxVariablesChanged (object sender, EventArgs e)
-		{
-			if (comboboxVariables.Active < 0) {
-				this.FillVariableTree (null);
-				return;
-			}
-			TreeIter iter;
-			if (variablesListStore.GetIterFromString (out iter, comboboxVariables.Active.ToString ())) {
-				this.FillVariableTree ((CodeTemplateVariable)variablesListStore.GetValue (iter, 1));
-			} else {
-				this.FillVariableTree (null);
-			}
-		}
+    void ComboboxVariablesChanged (object sender, EventArgs e)
+    {
+      if (comboboxVariables.Active < 0) {
+        this.FillVariableTree (null);
+        return;
+      }
+      TreeIter iter;
+      if (variablesListStore.GetIterFromString (out iter, comboboxVariables.Active.ToString ())) {
+        this.FillVariableTree ((CodeTemplateVariable)variablesListStore.GetValue (iter, 1));
+      } else {
+        this.FillVariableTree (null);
+      }
+    }
 
-		void ButtonOkClicked (object sender, EventArgs e)
-		{
-			template.Shortcut = this.entryShortcut1.Text.Trim ();
-			template.Group = this.comboboxentryGroups.Entry.Text;
-			template.MimeType = this.comboboxentryMime.Entry.Text;
-			template.Description = this.entryDescription.Text;
-			template.Code = this.textEditor.Text;
-			variables.ForEach (v => template.AddVariable (v));
-			template.CodeTemplateType = CodeTemplateType.Unknown;
-			if (checkbuttonExpansion.Active)
-				template.CodeTemplateType |= CodeTemplateType.Expansion;
-			if (checkbuttonSurroundWith.Active)
-				template.CodeTemplateType |= CodeTemplateType.SurroundsWith;
-		}
+    void ButtonOkClicked (object sender, EventArgs e)
+    {
+      template.Shortcut = this.entryShortcut1.Text.Trim ();
+      template.Group = this.comboboxentryGroups.Entry.Text;
+      template.MimeType = this.comboboxentryMime.Entry.Text;
+      template.Description = this.entryDescription.Text;
+      template.Code = this.textEditor.Text;
+      variables.ForEach (v => template.AddVariable (v));
+      template.CodeTemplateType = CodeTemplateType.Unknown;
+      if (checkbuttonExpansion.Active)
+        template.CodeTemplateType |= CodeTemplateType.Expansion;
+      if (checkbuttonSurroundWith.Active)
+        template.CodeTemplateType |= CodeTemplateType.SurroundsWith;
+    }
 
-		void DocumentTextReplaced (object sender, TextChangeEventArgs e)
-		{
-			List<string> vars = template.ParseVariables (textEditor.Text);
-			foreach (string var in vars) {
-				if (!variables.Any (v => v.Name == var) && !template.Variables.Any (v => v.Name == var)) {
-					variables.Add (new CodeTemplateVariable (var) {
-						Default = GettextCatalog.GetString ("notset")
-					});
-				}
-			}
-			for (int i = 0; i < variables.Count; i++) {
-				CodeTemplateVariable var = variables[i];
-				if (!vars.Any (v => v == var.Name)) {
-					variables.RemoveAt (i);
-					i--;
-				}
-			}
-			this.UpdateVariables ();
-		}
+    void DocumentTextReplaced (object sender, TextChangeEventArgs e)
+    {
+      List<string> vars = template.ParseVariables (textEditor.Text);
+      foreach (string var in vars) {
+        if (!variables.Any (v => v.Name == var) && !template.Variables.Any (v => v.Name == var)) {
+          variables.Add (new CodeTemplateVariable (var) {
+            Default = GettextCatalog.GetString ("notset")
+          });
+        }
+      }
+      for (int i = 0; i < variables.Count; i++) {
+        CodeTemplateVariable var = variables[i];
+        if (!vars.Any (v => v == var.Name)) {
+          variables.RemoveAt (i);
+          i--;
+        }
+      }
+      this.UpdateVariables ();
+    }
 
 
-		void CaretPositionChanged (object sender, EventArgs e)
-		{
-			comboboxVariables.Active = -1;
-			int offset = textEditor.CaretOffset;
-			int start = offset;
-			while (start >= 0 && start < textEditor.Length) { // caret offset may be behind the text
-				char ch = textEditor.GetCharAt (start);
-				if (ch == '$')
-					break;
-				if (!char.IsLetterOrDigit (ch) && ch != '_')
-					return;
-				start--;
-			}
+    void CaretPositionChanged (object sender, EventArgs e)
+    {
+      comboboxVariables.Active = -1;
+      int offset = textEditor.CaretOffset;
+      int start = offset;
+      while (start >= 0 && start < textEditor.Length) { // caret offset may be behind the text
+        char ch = textEditor.GetCharAt (start);
+        if (ch == '$')
+          break;
+        if (!char.IsLetterOrDigit (ch) && ch != '_')
+          return;
+        start--;
+      }
 
-			int end = offset;
-			while (end < textEditor.Length) {
-				char ch = textEditor.GetCharAt (end);
-				if (ch == '$')
-					break;
-				if (!char.IsLetterOrDigit (ch) && ch != '_')
-					return;
-				end++;
-			}
-			if (start >= 0 && end < textEditor.Length) {
-				string varName = textEditor.GetTextBetween (start, end).Trim ('$');
-				TreeIter iter;
-				if (variablesListStore.GetIterFirst (out iter)) {
-					int i = -1;
-					do {
-						i++;
-						CodeTemplateVariable var = (CodeTemplateVariable)variablesListStore.GetValue (iter, 1);
-						if (var.Name == varName) {
-							comboboxVariables.Active = i;
-							break;
-						}
-					} while (variablesListStore.IterNext (ref iter));
-				}
+      int end = offset;
+      while (end < textEditor.Length) {
+        char ch = textEditor.GetCharAt (end);
+        if (ch == '$')
+          break;
+        if (!char.IsLetterOrDigit (ch) && ch != '_')
+          return;
+        end++;
+      }
+      if (start >= 0 && end < textEditor.Length) {
+        string varName = textEditor.GetTextBetween (start, end).Trim ('$');
+        TreeIter iter;
+        if (variablesListStore.GetIterFirst (out iter)) {
+          int i = -1;
+          do {
+            i++;
+            CodeTemplateVariable var = (CodeTemplateVariable)variablesListStore.GetValue (iter, 1);
+            if (var.Name == varName) {
+              comboboxVariables.Active = i;
+              break;
+            }
+          } while (variablesListStore.IterNext (ref iter));
+        }
 
-			}
-		}
+      }
+    }
 
-		void FillVariableTree (CodeTemplateVariable var)
-		{
-			grid.CurrentObject = var;
-		}
+    void FillVariableTree (CodeTemplateVariable var)
+    {
+      grid.CurrentObject = var;
+    }
 
-		void UpdateVariables ()
-		{
-			variablesListStore.Clear ();
-			foreach (CodeTemplateVariable var in variables) {
-				variablesListStore.AppendValues (var.Name, var);
-			}
-			foreach (CodeTemplateVariable var in template.Variables) {
-				variablesListStore.AppendValues (var.Name, var);
-			}
+    void UpdateVariables ()
+    {
+      variablesListStore.Clear ();
+      foreach (CodeTemplateVariable var in variables) {
+        variablesListStore.AppendValues (var.Name, var);
+      }
+      foreach (CodeTemplateVariable var in template.Variables) {
+        variablesListStore.AppendValues (var.Name, var);
+      }
 
-		}
-	}
+    }
+  }
 }

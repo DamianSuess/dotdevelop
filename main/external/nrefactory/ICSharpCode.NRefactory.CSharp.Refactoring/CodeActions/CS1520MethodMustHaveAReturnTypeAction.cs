@@ -33,39 +33,39 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Class, struct or interface method must have a return type", Description = "Found method without return type.")]
-	public class CS1520MethodMustHaveAReturnTypeAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var entity = context.GetNode<ConstructorDeclaration>();
-			if (entity == null)
-				yield break;
-			var type = entity.Parent as TypeDeclaration;
+  [ContextAction("Class, struct or interface method must have a return type", Description = "Found method without return type.")]
+  public class CS1520MethodMustHaveAReturnTypeAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var entity = context.GetNode<ConstructorDeclaration>();
+      if (entity == null)
+        yield break;
+      var type = entity.Parent as TypeDeclaration;
 
-			if (type == null || entity.Name == type.Name)
-				yield break;
+      if (type == null || entity.Name == type.Name)
+        yield break;
 
-			var typeDeclaration = entity.GetParent<TypeDeclaration>();
+      var typeDeclaration = entity.GetParent<TypeDeclaration>();
 
-			yield return new CodeAction(context.TranslateString("This is a constructor"), script => script.Replace(entity.NameToken, Identifier.Create(typeDeclaration.Name, TextLocation.Empty)), entity) {
-				Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error
-			};
+      yield return new CodeAction(context.TranslateString("This is a constructor"), script => script.Replace(entity.NameToken, Identifier.Create(typeDeclaration.Name, TextLocation.Empty)), entity) {
+        Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error
+      };
 
-			yield return new CodeAction(context.TranslateString("This is a void method"), script => {
-				var generatedMethod = new MethodDeclaration();
-				generatedMethod.Modifiers = entity.Modifiers;
-				generatedMethod.ReturnType = new PrimitiveType("void");
-				generatedMethod.Name = entity.Name;
-				generatedMethod.Parameters.AddRange(entity.Parameters.Select(parameter => (ParameterDeclaration)parameter.Clone()));
-				generatedMethod.Body = (BlockStatement)entity.Body.Clone();
-				generatedMethod.Attributes.AddRange(entity.Attributes.Select(attribute => (AttributeSection)attribute.Clone()));
+      yield return new CodeAction(context.TranslateString("This is a void method"), script => {
+        var generatedMethod = new MethodDeclaration();
+        generatedMethod.Modifiers = entity.Modifiers;
+        generatedMethod.ReturnType = new PrimitiveType("void");
+        generatedMethod.Name = entity.Name;
+        generatedMethod.Parameters.AddRange(entity.Parameters.Select(parameter => (ParameterDeclaration)parameter.Clone()));
+        generatedMethod.Body = (BlockStatement)entity.Body.Clone();
+        generatedMethod.Attributes.AddRange(entity.Attributes.Select(attribute => (AttributeSection)attribute.Clone()));
 
-				script.Replace(entity, generatedMethod);
-			}, entity) {
-				Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error
-			};
-		}
-	}
+        script.Replace(entity, generatedMethod);
+      }, entity) {
+        Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error
+      };
+    }
+  }
 }
 

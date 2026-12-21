@@ -31,16 +31,16 @@ using System.Collections;
 
 namespace MonoDevelop.Components.Commands
 {
-	class CustomMenuItem: Gtk.MenuItem
-	{
-		protected override bool OnButtonPressEvent (Gdk.EventButton e)
-		{
-			return true;
-		}
-		
-		protected override bool OnButtonReleaseEvent (Gdk.EventButton e)
-		{
-			return true;
-		}
-	}
+  class CustomMenuItem: Gtk.MenuItem
+  {
+    protected override bool OnButtonPressEvent (Gdk.EventButton e)
+    {
+      return true;
+    }
+    
+    protected override bool OnButtonReleaseEvent (Gdk.EventButton e)
+    {
+      return true;
+    }
+  }
 }

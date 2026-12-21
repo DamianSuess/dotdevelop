@@ -28,17 +28,17 @@ using System;
 
 namespace MonoDevelop.Projects.Policies
 {
-	
-	
-	public class PolicyChangedEventArgs : EventArgs
-	{
-		public PolicyChangedEventArgs (Type policyType, string scope)
-		{
-			this.PolicyType = policyType;
-			this.Scope = scope;
-		}
-		
-		public Type PolicyType { get; private set; }
-		public string Scope { get; private set; }
-	}
+  
+  
+  public class PolicyChangedEventArgs : EventArgs
+  {
+    public PolicyChangedEventArgs (Type policyType, string scope)
+    {
+      this.PolicyType = policyType;
+      this.Scope = scope;
+    }
+    
+    public Type PolicyType { get; private set; }
+    public string Scope { get; private set; }
+  }
 }

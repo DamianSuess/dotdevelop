@@ -29,59 +29,59 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Empty constructor",
-	                   Description = "An empty public constructor without paramaters is redundant.",
-	                   Category = IssueCategories.RedundanciesInDeclarations,
-	                   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "EmptyConstructor")]
-	public class EmptyConstructorIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			var unit = context.RootNode as SyntaxTree;
-			if (unit == null)
-				return null;
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Empty constructor",
+                     Description = "An empty public constructor without paramaters is redundant.",
+                     Category = IssueCategories.RedundanciesInDeclarations,
+                     Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "EmptyConstructor")]
+  public class EmptyConstructorIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      var unit = context.RootNode as SyntaxTree;
+      if (unit == null)
+        return null;
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<EmptyConstructorIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
+    class GatherVisitor : GatherVisitorBase<EmptyConstructorIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
                 : base(ctx)
-			{
-			}
+      {
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typedeclaration)
-			{
-				bool hasEmptyConstructor = false;
-				bool hasUnemptyConstructor = false;
-				ConstructorDeclaration emptyContructorNode = null;
+      public override void VisitTypeDeclaration(TypeDeclaration typedeclaration)
+      {
+        bool hasEmptyConstructor = false;
+        bool hasUnemptyConstructor = false;
+        ConstructorDeclaration emptyContructorNode = null;
 
-				foreach (var child in typedeclaration.Children.OfType<ConstructorDeclaration>()) {
-					if (child.HasModifier(Modifiers.Static)) 
-						continue;
-					if (child.Body.Any() || child.Parameters.Count > 0) {
-						hasUnemptyConstructor = true;
-					} else if (child.HasModifier(Modifiers.Public)) {
-						if (child.Initializer.Arguments.Any())
-							continue;
-						hasEmptyConstructor = true;
-						emptyContructorNode = child;
-					}
-				}
+        foreach (var child in typedeclaration.Children.OfType<ConstructorDeclaration>()) {
+          if (child.HasModifier(Modifiers.Static)) 
+            continue;
+          if (child.Body.Any() || child.Parameters.Count > 0) {
+            hasUnemptyConstructor = true;
+          } else if (child.HasModifier(Modifiers.Public)) {
+            if (child.Initializer.Arguments.Any())
+              continue;
+            hasEmptyConstructor = true;
+            emptyContructorNode = child;
+          }
+        }
 
-				if (!hasUnemptyConstructor && hasEmptyConstructor) {
-					AddIssue(new CodeIssue(
-						emptyContructorNode.NameToken,
-						ctx.TranslateString("Empty constructor is redundant."), 
-						new CodeAction(
-							ctx.TranslateString("Remove redundant constructor"),
-							script => script.Remove(emptyContructorNode),
-							emptyContructorNode.NameToken
-						)
-					) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+        if (!hasUnemptyConstructor && hasEmptyConstructor) {
+          AddIssue(new CodeIssue(
+            emptyContructorNode.NameToken,
+            ctx.TranslateString("Empty constructor is redundant."), 
+            new CodeAction(
+              ctx.TranslateString("Remove redundant constructor"),
+              script => script.Remove(emptyContructorNode),
+              emptyContructorNode.NameToken
+            )
+          ) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }

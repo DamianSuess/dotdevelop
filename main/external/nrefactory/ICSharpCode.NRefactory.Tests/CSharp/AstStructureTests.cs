@@ -22,94 +22,94 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp
 {
-	[TestFixture]
-	public class AstStructureTests
-	{
-		[Test]
-		public void RolesAreStaticReadOnly ()
-		{
-			foreach (Type type in typeof(AstNode).Assembly.GetExportedTypes()) {
-				if (type.IsSubclassOf (typeof(AstNode))) {
-					foreach (FieldInfo field in type.GetFields()) {
-						if (field.FieldType.IsSubclassOf(typeof(Role))) {
-							Assert.IsTrue(field.IsPublic, field + " should be public");
-							Assert.IsTrue(field.IsStatic, field + " should be static");
-							Assert.IsTrue(field.IsInitOnly, field + " should be readonly");
-							Assert.That(field.Name, Is.StringEnding("Role"));
-							Assert.IsNotNull(field.GetValue(null), field + " should not have null value");
-						}
-					}
-				}
-			}
-		}
-		
-		[Test]
-		public void AstNodesDoNotDeriveFromEachOther()
-		{
-			// Ast nodes should derive only from abstract classes; not from concrete types.
-			// For example, we want to avoid that an AST consumer doing "if (node is PropertyDeclaration)"
-			// unknowingly also handles IndexerDeclarations.
-			foreach (Type type in typeof(AstNode).Assembly.GetExportedTypes()) {
-				if (type == typeof(CSharpModifierToken)) // CSharpModifierToken is the exception (though I'm not too happy about that)
-					continue;
-				if (typeof(PreProcessorDirective).IsAssignableFrom (type)) // another exception - is it useful or not ?
-					continue;
-				if (type.IsSubclassOf(typeof(AstNode))) {
-					Assert.IsTrue(type.BaseType.IsAbstract, type.FullName);
-				}
-			}
-		}
-		
-		[Test]
-		public void NullNodesCallVisitNullNode()
-		{
-			foreach (Type type in typeof(AstNode).Assembly.GetExportedTypes()) {
-				if (type.IsSubclassOf(typeof(AstNode))) {
-					var nullField = type.GetField("Null");
-					if (nullField != null) {
-						AstNode nullNode = (AstNode)nullField.GetValue(null);
-						Assert.IsTrue(nullNode.IsNull, nullNode.GetType().Name + " should be a null node");
-						var v1 = new VisitNullNodeTest();
-						var v2 = new VisitNullNodeTest<string>();
-						var v3 = new VisitNullNodeTest<string, string>();
-						nullNode.AcceptVisitor(v1);
-						nullNode.AcceptVisitor(v2);
-						nullNode.AcceptVisitor(v3, null);
-						Assert.IsTrue(v1.called, nullNode.GetType().Name + " should call 'void VisitNullNode();'");
-						Assert.IsTrue(v2.called, nullNode.GetType().Name + " should call 'T VisitNullNode();'");
-						Assert.IsTrue(v3.called, nullNode.GetType().Name + " should call 'S VisitNullNode(T data);'");
-					}
-				}
-			}
-		}
-		
-		class VisitNullNodeTest : DepthFirstAstVisitor 
-		{
-			internal bool called;
-			public override void VisitNullNode(AstNode nullNode)
-			{
-				called = true;
-			}
-		}
-		
-		class VisitNullNodeTest<T> : DepthFirstAstVisitor<T> 
-		{
-			internal bool called;
-			public override T VisitNullNode(AstNode nullNode)
-			{
-				called = true;
-				return base.VisitNullNode(nullNode);
-			}
-		}
-		
-		class VisitNullNodeTest<T, S> : DepthFirstAstVisitor<T, S> 
-		{
-			internal bool called;
-			public override S VisitNullNode(AstNode nullNode, T data)
-			{
-				called = true;
-				return base.VisitNullNode(nullNode, data);
-			}
-		}
-	}
+  [TestFixture]
+  public class AstStructureTests
+  {
+    [Test]
+    public void RolesAreStaticReadOnly ()
+    {
+      foreach (Type type in typeof(AstNode).Assembly.GetExportedTypes()) {
+        if (type.IsSubclassOf (typeof(AstNode))) {
+          foreach (FieldInfo field in type.GetFields()) {
+            if (field.FieldType.IsSubclassOf(typeof(Role))) {
+              Assert.IsTrue(field.IsPublic, field + " should be public");
+              Assert.IsTrue(field.IsStatic, field + " should be static");
+              Assert.IsTrue(field.IsInitOnly, field + " should be readonly");
+              Assert.That(field.Name, Is.StringEnding("Role"));
+              Assert.IsNotNull(field.GetValue(null), field + " should not have null value");
+            }
+          }
+        }
+      }
+    }
+    
+    [Test]
+    public void AstNodesDoNotDeriveFromEachOther()
+    {
+      // Ast nodes should derive only from abstract classes; not from concrete types.
+      // For example, we want to avoid that an AST consumer doing "if (node is PropertyDeclaration)"
+      // unknowingly also handles IndexerDeclarations.
+      foreach (Type type in typeof(AstNode).Assembly.GetExportedTypes()) {
+        if (type == typeof(CSharpModifierToken)) // CSharpModifierToken is the exception (though I'm not too happy about that)
+          continue;
+        if (typeof(PreProcessorDirective).IsAssignableFrom (type)) // another exception - is it useful or not ?
+          continue;
+        if (type.IsSubclassOf(typeof(AstNode))) {
+          Assert.IsTrue(type.BaseType.IsAbstract, type.FullName);
+        }
+      }
+    }
+    
+    [Test]
+    public void NullNodesCallVisitNullNode()
+    {
+      foreach (Type type in typeof(AstNode).Assembly.GetExportedTypes()) {
+        if (type.IsSubclassOf(typeof(AstNode))) {
+          var nullField = type.GetField("Null");
+          if (nullField != null) {
+            AstNode nullNode = (AstNode)nullField.GetValue(null);
+            Assert.IsTrue(nullNode.IsNull, nullNode.GetType().Name + " should be a null node");
+            var v1 = new VisitNullNodeTest();
+            var v2 = new VisitNullNodeTest<string>();
+            var v3 = new VisitNullNodeTest<string, string>();
+            nullNode.AcceptVisitor(v1);
+            nullNode.AcceptVisitor(v2);
+            nullNode.AcceptVisitor(v3, null);
+            Assert.IsTrue(v1.called, nullNode.GetType().Name + " should call 'void VisitNullNode();'");
+            Assert.IsTrue(v2.called, nullNode.GetType().Name + " should call 'T VisitNullNode();'");
+            Assert.IsTrue(v3.called, nullNode.GetType().Name + " should call 'S VisitNullNode(T data);'");
+          }
+        }
+      }
+    }
+    
+    class VisitNullNodeTest : DepthFirstAstVisitor 
+    {
+      internal bool called;
+      public override void VisitNullNode(AstNode nullNode)
+      {
+        called = true;
+      }
+    }
+    
+    class VisitNullNodeTest<T> : DepthFirstAstVisitor<T> 
+    {
+      internal bool called;
+      public override T VisitNullNode(AstNode nullNode)
+      {
+        called = true;
+        return base.VisitNullNode(nullNode);
+      }
+    }
+    
+    class VisitNullNodeTest<T, S> : DepthFirstAstVisitor<T, S> 
+    {
+      internal bool called;
+      public override S VisitNullNode(AstNode nullNode, T data)
+      {
+        called = true;
+        return base.VisitNullNode(nullNode, data);
+      }
+    }
+  }
 }

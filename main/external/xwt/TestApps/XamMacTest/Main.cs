@@ -3,12 +3,12 @@ using Samples;
 
 namespace MacTest
 {
-	class MainClass
-	{
-		static void Main (string [] args)
-		{
-			App.Run (ToolkitType.XamMac);
-		}
-	}
-}	
+  class MainClass
+  {
+    static void Main (string [] args)
+    {
+      App.Run (ToolkitType.XamMac);
+    }
+  }
+}  
 

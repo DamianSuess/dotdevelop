@@ -34,51 +34,51 @@ using MonoDevelop.UnitTesting;
 using MonoDevelop.UnitTesting.NUnit;
 
 namespace MonoDeveloper
-{	
-	class MonoTestProvider: ITestProvider
-	{
-		public UnitTest CreateUnitTest (WorkspaceObject entry)
-		{
-			var ext = entry.GetService<MonoMakefileProjectExtension> ();
-			if (ext != null) {
-				var project = (DotNetProject) entry;
-				if (ext.UnitTest != null)
-					return (UnitTest) ext.UnitTest;
-				string testFileBase = ext.GetTestFileBase ();
-				UnitTest testSuite = new MonoTestSuite (project, project.Name, testFileBase);
-				ext.UnitTest = testSuite;
-				return testSuite;
-			}
-			return null;
-		}
-		
-		public Type[] GetOptionTypes ()
-		{
-			return null;
-		}
+{  
+  class MonoTestProvider: ITestProvider
+  {
+    public UnitTest CreateUnitTest (WorkspaceObject entry)
+    {
+      var ext = entry.GetService<MonoMakefileProjectExtension> ();
+      if (ext != null) {
+        var project = (DotNetProject) entry;
+        if (ext.UnitTest != null)
+          return (UnitTest) ext.UnitTest;
+        string testFileBase = ext.GetTestFileBase ();
+        UnitTest testSuite = new MonoTestSuite (project, project.Name, testFileBase);
+        ext.UnitTest = testSuite;
+        return testSuite;
+      }
+      return null;
+    }
+    
+    public Type[] GetOptionTypes ()
+    {
+      return null;
+    }
 
-		public void Dispose ()
-		{
-		}
-	}
-	
-	class MonoTestSuite: NUnitAssemblyTestSuite
-	{
-		string basePath;
-		
-		public MonoTestSuite (DotNetProject p, string name, string basePath): base (name, p)
-		{
-			this.basePath = basePath;
-		}
-		
-		protected override string AssemblyPath {
-			get {
-				return basePath + "default.dll";
-			}
-		}
-		
-		protected override string TestInfoCachePath {
-			get { return Path.Combine (Path.GetDirectoryName (AssemblyPath), "test-cache"); }
-		}
-	}
+    public void Dispose ()
+    {
+    }
+  }
+  
+  class MonoTestSuite: NUnitAssemblyTestSuite
+  {
+    string basePath;
+    
+    public MonoTestSuite (DotNetProject p, string name, string basePath): base (name, p)
+    {
+      this.basePath = basePath;
+    }
+    
+    protected override string AssemblyPath {
+      get {
+        return basePath + "default.dll";
+      }
+    }
+    
+    protected override string TestInfoCachePath {
+      get { return Path.Combine (Path.GetDirectoryName (AssemblyPath), "test-cache"); }
+    }
+  }
 }

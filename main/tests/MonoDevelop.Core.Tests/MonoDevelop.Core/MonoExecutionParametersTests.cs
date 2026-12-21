@@ -30,24 +30,24 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class MonoExecutionParametersTests
-	{
-		[Test, TestCaseSource ("ExecutionParameters")]
-		public void CheckWeTrimString (MonoExecutionParameters par)
-		{
-			string ops;
-			par.GenerateOptions (new Dictionary<string, string> (), out ops);
+  [TestFixture]
+  public class MonoExecutionParametersTests
+  {
+    [Test, TestCaseSource ("ExecutionParameters")]
+    public void CheckWeTrimString (MonoExecutionParameters par)
+    {
+      string ops;
+      par.GenerateOptions (new Dictionary<string, string> (), out ops);
 
-			Assert.AreEqual (ops.Trim (), ops);
-		}
+      Assert.AreEqual (ops.Trim (), ops);
+    }
 
-		static MonoExecutionParameters [] ExecutionParameters = new[] {
-			new MonoExecutionParameters (),
-			new MonoExecutionParameters { MonoVerboseLevel = 3 },
-			new MonoExecutionParameters { MonoVerboseLevel = 3, MonoDebugMode = true, },
-			new MonoExecutionParameters { MonoDebugMode = true, MonoDebugCasts = true, },
-			new MonoExecutionParameters { MonoDebugMode = true, MonoDebugCasts = true, MonoVerifyAll = true, MonoConfigFile = "test.config" },
-		};
-	}
+    static MonoExecutionParameters [] ExecutionParameters = new[] {
+      new MonoExecutionParameters (),
+      new MonoExecutionParameters { MonoVerboseLevel = 3 },
+      new MonoExecutionParameters { MonoVerboseLevel = 3, MonoDebugMode = true, },
+      new MonoExecutionParameters { MonoDebugMode = true, MonoDebugCasts = true, },
+      new MonoExecutionParameters { MonoDebugMode = true, MonoDebugCasts = true, MonoVerifyAll = true, MonoConfigFile = "test.config" },
+    };
+  }
 }

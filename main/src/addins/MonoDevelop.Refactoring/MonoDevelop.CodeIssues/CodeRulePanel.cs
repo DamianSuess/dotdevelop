@@ -36,53 +36,53 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.CodeIssues
 {
-	class CodeRulePanel : OptionsPanel
-	{
-		CodeRulePanelWidget widget;
+  class CodeRulePanel : OptionsPanel
+  {
+    CodeRulePanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new CodeRulePanelWidget ();
+    public override Control CreatePanelWidget ()
+    {
+      widget = new CodeRulePanelWidget ();
 
-			return widget.TextEditor;
-		}
+      return widget.TextEditor;
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.ApplyChanges ();
-		}
+    public override void ApplyChanges ()
+    {
+      widget.ApplyChanges ();
+    }
 
-		class CodeRulePanelWidget
-		{
-			readonly Encoding encoding;
-			readonly bool loadingError;
+    class CodeRulePanelWidget
+    {
+      readonly Encoding encoding;
+      readonly bool loadingError;
 
-			public Ide.Editor.TextEditor TextEditor { get; private set; }
+      public Ide.Editor.TextEditor TextEditor { get; private set; }
 
-			public CodeRulePanelWidget ()
-			{
-				TextEditor = TextEditorFactory.CreateNewEditor ();
-				TextEditor.MimeType = "application/xml";
-				TextEditor.Options = DefaultSourceEditorOptions.PlainEditor;
-				try {
-					TextEditor.Text = TextFileUtility.GetText (IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName, out encoding);
-				} catch (Exception e) {
-					LoggingService.LogError ("Error while loading global rule set file " + IdeApp.TypeSystemService.RuleSetManager, e);
-					loadingError = true;
-				}
-			}
+      public CodeRulePanelWidget ()
+      {
+        TextEditor = TextEditorFactory.CreateNewEditor ();
+        TextEditor.MimeType = "application/xml";
+        TextEditor.Options = DefaultSourceEditorOptions.PlainEditor;
+        try {
+          TextEditor.Text = TextFileUtility.GetText (IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName, out encoding);
+        } catch (Exception e) {
+          LoggingService.LogError ("Error while loading global rule set file " + IdeApp.TypeSystemService.RuleSetManager, e);
+          loadingError = true;
+        }
+      }
 
-			internal void ApplyChanges ()
-			{
-				if (loadingError)
-					return;
-				try {
-					TextFileUtility.WriteText (IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName, TextEditor.Text, encoding);
-				} catch (Exception e) {
-					LoggingService.LogError ("Error while saving global rule set file " + IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName, e);
-					MessageService.ShowError (GettextCatalog.GetString ("Error while saving global rule set file '{0}'.", IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName));
-				}
-			}
-		}
-	}
+      internal void ApplyChanges ()
+      {
+        if (loadingError)
+          return;
+        try {
+          TextFileUtility.WriteText (IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName, TextEditor.Text, encoding);
+        } catch (Exception e) {
+          LoggingService.LogError ("Error while saving global rule set file " + IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName, e);
+          MessageService.ShowError (GettextCatalog.GetString ("Error while saving global rule set file '{0}'.", IdeApp.TypeSystemService.RuleSetManager.GlobalRulesetFileName));
+        }
+      }
+    }
+  }
 }

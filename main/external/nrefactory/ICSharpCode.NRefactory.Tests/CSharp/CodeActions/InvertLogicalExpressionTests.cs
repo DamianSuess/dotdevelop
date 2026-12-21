@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class InvertLogicalExpressionTests : ContextActionTestBase
-	{
-		[Test]
-		public void ConditionlAnd()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+  [TestFixture]
+  public class InvertLogicalExpressionTests : ContextActionTestBase
+  {
+    [Test]
+    public void ConditionlAnd()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -54,12 +54,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ConditionlAndReverse()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    [Test]
+    public void ConditionlAndReverse()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -80,12 +80,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ConditionlOr()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    [Test]
+    public void ConditionlOr()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -105,12 +105,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ConditionlOrReverse()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    [Test]
+    public void ConditionlOrReverse()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -130,13 +130,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void ConditionlAnd2()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    [Test]
+    public void ConditionlAnd2()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -156,12 +156,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ConditionlOr2()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    [Test]
+    public void ConditionlOr2()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -181,12 +181,12 @@ class TestClass
 		}
 	}
 }");
-		}
-	
-		[Test]
-		public void Equals()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    }
+  
+    [Test]
+    public void Equals()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -206,12 +206,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void EqualsReverse()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    [Test]
+    public void EqualsReverse()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class TestClass
 {
 	public void F()
@@ -231,13 +231,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestNullCoalescing()
-		{
-			TestWrongContext<InvertLogicalExpressionAction>(@"
+    
+    [Test]
+    public void TestNullCoalescing()
+    {
+      TestWrongContext<InvertLogicalExpressionAction>(@"
 class Foo
 {
 	void Bar (object i, object j)
@@ -246,13 +246,13 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestUnaryExpression()
-		{
-			Test<InvertLogicalExpressionAction>(@"
+    [Test]
+    public void TestUnaryExpression()
+    {
+      Test<InvertLogicalExpressionAction>(@"
 class Foo
 {
 	void Bar (bool a, bool b)
@@ -269,6 +269,6 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }

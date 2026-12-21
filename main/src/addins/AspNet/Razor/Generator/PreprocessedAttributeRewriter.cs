@@ -29,39 +29,39 @@ using System.Web.Razor.Generator;
 
 namespace MonoDevelop.AspNet.Razor.Generator
 {
-	class PreprocessedAttributeRewriter : MarkupRewriter
-	{
-		protected override bool CanRewrite (Span span)
-		{
-			return span.CodeGenerator is LiteralAttributeCodeGenerator;
-		}
+  class PreprocessedAttributeRewriter : MarkupRewriter
+  {
+    protected override bool CanRewrite (Span span)
+    {
+      return span.CodeGenerator is LiteralAttributeCodeGenerator;
+    }
 
-		protected override SyntaxTreeNode RewriteSpan (BlockBuilder parent, Span span)
-		{
-			var b = new SpanBuilder (span);
-			var old = (LiteralAttributeCodeGenerator)span.CodeGenerator;
-			b.CodeGenerator = old.ValueGenerator != null
-				? new PreprocessedLiteralAttributeCodeGenerator (old.Prefix, old.ValueGenerator)
-				: new PreprocessedLiteralAttributeCodeGenerator (old.Prefix, old.Value);
-			return b.Build ();
-		}
+    protected override SyntaxTreeNode RewriteSpan (BlockBuilder parent, Span span)
+    {
+      var b = new SpanBuilder (span);
+      var old = (LiteralAttributeCodeGenerator)span.CodeGenerator;
+      b.CodeGenerator = old.ValueGenerator != null
+        ? new PreprocessedLiteralAttributeCodeGenerator (old.Prefix, old.ValueGenerator)
+        : new PreprocessedLiteralAttributeCodeGenerator (old.Prefix, old.Value);
+      return b.Build ();
+    }
 
-		protected override bool CanRewrite (Block block)
-		{
-			return block.CodeGenerator is AttributeBlockCodeGenerator
-				|| block.CodeGenerator is DynamicAttributeBlockCodeGenerator;
-		}
+    protected override bool CanRewrite (Block block)
+    {
+      return block.CodeGenerator is AttributeBlockCodeGenerator
+        || block.CodeGenerator is DynamicAttributeBlockCodeGenerator;
+    }
 
-		protected override SyntaxTreeNode RewriteBlock (BlockBuilder parent, Block block)
-		{
-			var b = new BlockBuilder (block);
-			var abGen = block.CodeGenerator as AttributeBlockCodeGenerator;
-			if (abGen != null) {
-				b.CodeGenerator = new PreprocessedAttributeBlockCodeGenerator (abGen);
-			} else {
-				b.CodeGenerator = new PreprocessedDynamicAttributeBlockCodeGenerator ((DynamicAttributeBlockCodeGenerator)b.CodeGenerator);
-			}
-			return b.Build ();
-		}
-	}
+    protected override SyntaxTreeNode RewriteBlock (BlockBuilder parent, Block block)
+    {
+      var b = new BlockBuilder (block);
+      var abGen = block.CodeGenerator as AttributeBlockCodeGenerator;
+      if (abGen != null) {
+        b.CodeGenerator = new PreprocessedAttributeBlockCodeGenerator (abGen);
+      } else {
+        b.CodeGenerator = new PreprocessedDynamicAttributeBlockCodeGenerator ((DynamicAttributeBlockCodeGenerator)b.CodeGenerator);
+      }
+      return b.Build ();
+    }
+  }
 }

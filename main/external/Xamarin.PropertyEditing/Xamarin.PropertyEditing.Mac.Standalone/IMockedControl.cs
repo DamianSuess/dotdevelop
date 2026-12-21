@@ -2,8 +2,8 @@
 
 namespace Xamarin.PropertyEditing.Mac.Standalone
 {
-	interface IMockedControl
-	{
-		object MockedControl { get; }
-	}
+  interface IMockedControl
+  {
+    object MockedControl { get; }
+  }
 }

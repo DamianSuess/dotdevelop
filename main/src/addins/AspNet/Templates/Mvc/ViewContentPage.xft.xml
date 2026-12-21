@@ -3,28 +3,28 @@
           created="2009/02/17"
           lastModified="2009/02/17">
 
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>ASP.NET MVC View Content</_Name>
-		<Icon>md-html-file-icon</Icon>
-		<_Category>ASP.NET MVC</_Category>
-		<LanguageName>C#</LanguageName>
-		<ProjectType>AspNetApp</ProjectType>
-		<_Description>Creates an ASP.NET MVC View Content page.</_Description>
-	</TemplateConfiguration>
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>ASP.NET MVC View Content</_Name>
+    <Icon>md-html-file-icon</Icon>
+    <_Category>ASP.NET MVC</_Category>
+    <LanguageName>C#</LanguageName>
+    <ProjectType>AspNetApp</ProjectType>
+    <_Description>Creates an ASP.NET MVC View Content page.</_Description>
+  </TemplateConfiguration>
 
-	<Conditions>
-		<AspNetMvc />
-	</Conditions>
-	
-	<!-- Template Content -->
-	<TemplateFiles>
-		<AspNetMasterContentFile name="${Name}.aspx" DefaultExtension=".aspx">
-			<FileText>
-				<![CDATA[﻿<%@ Page Title="" Language="C#" Inherits="System.Web.Mvc.ViewPage" MasterPageFile="${AspNetMaster}" %>
+  <Conditions>
+    <AspNetMvc />
+  </Conditions>
+  
+  <!-- Template Content -->
+  <TemplateFiles>
+    <AspNetMasterContentFile name="${Name}.aspx" DefaultExtension=".aspx">
+      <FileText>
+        <![CDATA[﻿<%@ Page Title="" Language="C#" Inherits="System.Web.Mvc.ViewPage" MasterPageFile="${AspNetMaster}" %>
 ${AspNetMasterContent}
 ]]>
-			</FileText>
-		</AspNetMasterContentFile>
-	</TemplateFiles>
+      </FileText>
+    </AspNetMasterContentFile>
+  </TemplateFiles>
 </Template>

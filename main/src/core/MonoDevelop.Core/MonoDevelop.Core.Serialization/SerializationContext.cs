@@ -32,96 +32,96 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public class SerializationContext: IDisposable
-	{
-		string file;
-		IPropertyFilter propertyFilter;
-		DataSerializer serializer;
-		ProgressMonitor monitor;
-		char directorySeparatorChar = System.IO.Path.DirectorySeparatorChar;
-		HashSet<ItemProperty> forcedSerializationProps;
-		
-		public string BaseFile {
-			get { return file; }
-			set { file = value; }
-		}
+  public class SerializationContext: IDisposable
+  {
+    string file;
+    IPropertyFilter propertyFilter;
+    DataSerializer serializer;
+    ProgressMonitor monitor;
+    char directorySeparatorChar = System.IO.Path.DirectorySeparatorChar;
+    HashSet<ItemProperty> forcedSerializationProps;
+    
+    public string BaseFile {
+      get { return file; }
+      set { file = value; }
+    }
 
-		public IPropertyFilter PropertyFilter {
-			get {
-				return propertyFilter;
-			}
-			set {
-				propertyFilter = value;
-			}
-		}
+    public IPropertyFilter PropertyFilter {
+      get {
+        return propertyFilter;
+      }
+      set {
+        propertyFilter = value;
+      }
+    }
 
-		public DataSerializer Serializer {
-			get {
-				return serializer;
-			}
-			internal set {
-				serializer = value;
-			}
-		}
+    public DataSerializer Serializer {
+      get {
+        return serializer;
+      }
+      internal set {
+        serializer = value;
+      }
+    }
 
-		public char DirectorySeparatorChar {
-			get {
-				return directorySeparatorChar;
-			}
-			set {
-				directorySeparatorChar = value;
-			}
-		}
+    public char DirectorySeparatorChar {
+      get {
+        return directorySeparatorChar;
+      }
+      set {
+        directorySeparatorChar = value;
+      }
+    }
 
-		public ProgressMonitor ProgressMonitor {
-			get {
-				return monitor;
-			}
-			set {
-				monitor = value;
-			}
-		}
+    public ProgressMonitor ProgressMonitor {
+      get {
+        return monitor;
+      }
+      set {
+        monitor = value;
+      }
+    }
 
-		/// <summary>
-		/// When set to true, properties with default values are serialized
-		/// </summary>
-		public bool IncludeDefaultValues { get; set; }
-		
-		/// <summary>
-		/// When set to true, properties with default values are serialized, and properties that have
-		/// been removed are serialized as a DataDeletedValue.
-		/// </summary>
-		public bool IncludeDeletedValues { get; set; }
+    /// <summary>
+    /// When set to true, properties with default values are serialized
+    /// </summary>
+    public bool IncludeDefaultValues { get; set; }
+    
+    /// <summary>
+    /// When set to true, properties with default values are serialized, and properties that have
+    /// been removed are serialized as a DataDeletedValue.
+    /// </summary>
+    public bool IncludeDeletedValues { get; set; }
 
-		public void ResetDefaultValueSerialization ()
-		{
-			forcedSerializationProps = null;
-		}
-		
-		public void ForceDefaultValueSerialization (ItemProperty prop)
-		{
-			if (forcedSerializationProps == null)
-				forcedSerializationProps = new HashSet<ItemProperty> ();
-			forcedSerializationProps.Add (prop);
-		}
-		
-		public bool IsDefaultValueSerializationForced (ItemProperty prop)
-		{
-			if (IncludeDefaultValues || IncludeDeletedValues)
-				return true;
-			else if (forcedSerializationProps != null)
-				return forcedSerializationProps.Contains (prop);
-			else
-				return false;
-		}
-		
-		public virtual void Close ()
-		{
-		}
-		
-		public void Dispose ()
-		{
-			Close ();
-		}
-	}
+    public void ResetDefaultValueSerialization ()
+    {
+      forcedSerializationProps = null;
+    }
+    
+    public void ForceDefaultValueSerialization (ItemProperty prop)
+    {
+      if (forcedSerializationProps == null)
+        forcedSerializationProps = new HashSet<ItemProperty> ();
+      forcedSerializationProps.Add (prop);
+    }
+    
+    public bool IsDefaultValueSerializationForced (ItemProperty prop)
+    {
+      if (IncludeDefaultValues || IncludeDeletedValues)
+        return true;
+      else if (forcedSerializationProps != null)
+        return forcedSerializationProps.Contains (prop);
+      else
+        return false;
+    }
+    
+    public virtual void Close ()
+    {
+    }
+    
+    public void Dispose ()
+    {
+      Close ();
+    }
+  }
 }

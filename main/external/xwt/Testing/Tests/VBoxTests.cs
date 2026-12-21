@@ -28,18 +28,18 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	[TestFixture]
-	public class VBoxTests: BoxTests
-	{
-		public override Box CreateBox ()
-		{
-			return new VBox ();
-		}
+  [TestFixture]
+  public class VBoxTests: BoxTests
+  {
+    public override Box CreateBox ()
+    {
+      return new VBox ();
+    }
 
-		protected override Rectangle AdjustedRect (Rectangle r)
-		{
-			return new Rectangle (r.Y, r.X, r.Height, r.Width);
-		}
-	}
+    protected override Rectangle AdjustedRect (Rectangle r)
+    {
+      return new Rectangle (r.Y, r.X, r.Height, r.Width);
+    }
+  }
 }
 

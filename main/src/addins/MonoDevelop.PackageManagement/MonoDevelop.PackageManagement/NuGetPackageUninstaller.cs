@@ -34,41 +34,41 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class NuGetPackageUninstaller
-	{
-		IDotNetProject project;
-		PackagePathResolver packagePathResolver;
-		PackageIdentity packageIdentity;
+  internal class NuGetPackageUninstaller
+  {
+    IDotNetProject project;
+    PackagePathResolver packagePathResolver;
+    PackageIdentity packageIdentity;
 
-		public NuGetPackageUninstaller (IDotNetProject project, PackagePathResolver packagePathResolver)
-		{
-			this.project = project;
-			this.packagePathResolver = packagePathResolver;
-		}
+    public NuGetPackageUninstaller (IDotNetProject project, PackagePathResolver packagePathResolver)
+    {
+      this.project = project;
+      this.packagePathResolver = packagePathResolver;
+    }
 
-		public async Task ForceUninstall (string packageId, NuGetVersion packageVersion)
-		{
-			packageIdentity = new PackageIdentity (packageId, packageVersion);
+    public async Task ForceUninstall (string packageId, NuGetVersion packageVersion)
+    {
+      packageIdentity = new PackageIdentity (packageId, packageVersion);
 
-			FilePath installPath = packagePathResolver.GetInstallPath (packageIdentity);
-			RemoveReferences (installPath);
+      FilePath installPath = packagePathResolver.GetInstallPath (packageIdentity);
+      RemoveReferences (installPath);
 
-			using (var importRemover = new NuGetPackageForcedImportsRemover (installPath)) {
-				await project.SaveAsync ();
-			}
-		}
+      using (var importRemover = new NuGetPackageForcedImportsRemover (installPath)) {
+        await project.SaveAsync ();
+      }
+    }
 
-		void RemoveReferences (FilePath installPath)
-		{
-			var references = project.References
-				.Where (reference => reference.HintPath.IsNotNull)
-				.Where (reference => reference.HintPath.IsChildPathOf (installPath))
-				.ToList ();
+    void RemoveReferences (FilePath installPath)
+    {
+      var references = project.References
+        .Where (reference => reference.HintPath.IsNotNull)
+        .Where (reference => reference.HintPath.IsChildPathOf (installPath))
+        .ToList ();
 
-			if (references.Any ()) {
-				project.References.RemoveRange (references);
-			}
-		}
-	}
+      if (references.Any ()) {
+        project.References.RemoveRange (references);
+      }
+    }
+  }
 }
 

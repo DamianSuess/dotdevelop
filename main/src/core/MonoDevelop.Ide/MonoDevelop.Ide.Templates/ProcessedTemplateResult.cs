@@ -29,18 +29,18 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public abstract class ProcessedTemplateResult
-	{
-		public string SolutionFileName { get; protected set; }
-		public string ProjectBasePath { get; protected set; }
+  public abstract class ProcessedTemplateResult
+  {
+    public string SolutionFileName { get; protected set; }
+    public string ProjectBasePath { get; protected set; }
 
-		public abstract IEnumerable<IWorkspaceFileObject> WorkspaceItems { get; }
+    public abstract IEnumerable<IWorkspaceFileObject> WorkspaceItems { get; }
 
-		public abstract IEnumerable<string> Actions { get; }
+    public abstract IEnumerable<string> Actions { get; }
 
-		public abstract bool HasPackages ();
+    public abstract bool HasPackages ();
 
-		public abstract IList<PackageReferencesForCreatedProject> PackageReferences { get; }
-	}
+    public abstract IList<PackageReferencesForCreatedProject> PackageReferences { get; }
+  }
 }
 

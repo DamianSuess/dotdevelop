@@ -35,18 +35,18 @@ using MonoDevelop.AspNet.Projects;
 
 namespace MonoDevelop.AspNet.Execution
 {
-	class XspOptionsPanel : ItemOptionsPanel
-	{
-		XspOptionsPanelWidget panel;
-		
-		public override Control CreatePanelWidget ()
-		{
-			return panel = new XspOptionsPanelWidget (ConfiguredProject.GetService<AspNetAppProjectFlavor> ());
-		}
-		
-		public override void ApplyChanges ()
-		{
-			panel.Store (ConfiguredProject.GetService<AspNetAppProjectFlavor> ());
-		}
-	}
+  class XspOptionsPanel : ItemOptionsPanel
+  {
+    XspOptionsPanelWidget panel;
+    
+    public override Control CreatePanelWidget ()
+    {
+      return panel = new XspOptionsPanelWidget (ConfiguredProject.GetService<AspNetAppProjectFlavor> ());
+    }
+    
+    public override void ApplyChanges ()
+    {
+      panel.Store (ConfiguredProject.GetService<AspNetAppProjectFlavor> ());
+    }
+  }
 }

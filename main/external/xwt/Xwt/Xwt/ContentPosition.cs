@@ -27,13 +27,13 @@ using System;
 
 namespace Xwt
 {
-	public enum ContentPosition
-	{
-		Center,
-		Left,
-		Right,
-		Top,
-		Bottom
-	}
+  public enum ContentPosition
+  {
+    Center,
+    Left,
+    Right,
+    Top,
+    Bottom
+  }
 }
 

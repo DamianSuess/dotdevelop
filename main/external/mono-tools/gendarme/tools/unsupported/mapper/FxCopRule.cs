@@ -2,7 +2,7 @@
 // FxCopRule.cs
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -28,55 +28,55 @@
 using System;
 
 namespace FxCopMapBuilder {
-	sealed class FxCopRule : IEquatable<FxCopRule> {
-		public string Category { get; internal set; }
+  sealed class FxCopRule : IEquatable<FxCopRule> {
+    public string Category { get; internal set; }
 
-		public string Id { get; internal set; }
+    public string Id { get; internal set; }
 
-		public string Name { get; internal set; }
+    public string Name { get; internal set; }
 
-		public FxCopRule (string category, string id)
-		{
-			Category = category;
-			// Splits a string like CA1034:NestedTypesShouldNotBeVisible to 
-			// the Id (CA1034) and Name (NestedTypesShouldNotBeVisible)
-			if (id.Contains(".")) {
-				string [] ruleInfo = id.Split (':');
-				Id = ruleInfo [0];
-				Name = ruleInfo [1];
-			} else {
-				Id = id;
-			}
-		}
+    public FxCopRule (string category, string id)
+    {
+      Category = category;
+      // Splits a string like CA1034:NestedTypesShouldNotBeVisible to 
+      // the Id (CA1034) and Name (NestedTypesShouldNotBeVisible)
+      if (id.Contains(".")) {
+        string [] ruleInfo = id.Split (':');
+        Id = ruleInfo [0];
+        Name = ruleInfo [1];
+      } else {
+        Id = id;
+      }
+    }
 
-		public override string ToString ()
-		{
-			string returnValue = Category + "." + Id;
-			if (!String.IsNullOrEmpty (Name))
-				returnValue += ":" + Name;
-			return returnValue;
-		}
+    public override string ToString ()
+    {
+      string returnValue = Category + "." + Id;
+      if (!String.IsNullOrEmpty (Name))
+        returnValue += ":" + Name;
+      return returnValue;
+    }
 
-		public override bool Equals (object obj)
-		{
-			FxCopRule rule = obj as FxCopRule;
-			return Equals (rule);
-		}
+    public override bool Equals (object obj)
+    {
+      FxCopRule rule = obj as FxCopRule;
+      return Equals (rule);
+    }
 
-		public bool Equals (FxCopRule other)
-		{
-			bool isEqual = (Category == other.Category) && (Id == other.Id);
+    public bool Equals (FxCopRule other)
+    {
+      bool isEqual = (Category == other.Category) && (Id == other.Id);
 
-			// sets the rule name from another reference to the same rule
-			if (isEqual && String.IsNullOrEmpty (Name) && !String.IsNullOrEmpty (other.Name))
-				Name = other.Name;
+      // sets the rule name from another reference to the same rule
+      if (isEqual && String.IsNullOrEmpty (Name) && !String.IsNullOrEmpty (other.Name))
+        Name = other.Name;
 
-			return isEqual;
-		}
+      return isEqual;
+    }
 
-		public override int GetHashCode ()
-		{
-			return Category.GetHashCode () ^ Id.GetHashCode ();
-		}
-	}
+    public override int GetHashCode ()
+    {
+      return Category.GetHashCode () ^ Id.GetHashCode ();
+    }
+  }
 }

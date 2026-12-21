@@ -31,43 +31,43 @@ using MonoDevelop.Projects.SharedAssetsProjects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class HasReferenceFileTemplateCondition : FileTemplateCondition
-	{
-		string reference;
-		public override void Load (XmlElement element)
-		{
-			reference = element.GetAttribute ("Assembly");
-			if (string.IsNullOrWhiteSpace (reference))
-				throw new InvalidOperationException ("Invalid value for Assembly condition in template.");
-		}
+  public class HasReferenceFileTemplateCondition : FileTemplateCondition
+  {
+    string reference;
+    public override void Load (XmlElement element)
+    {
+      reference = element.GetAttribute ("Assembly");
+      if (string.IsNullOrWhiteSpace (reference))
+        throw new InvalidOperationException ("Invalid value for Assembly condition in template.");
+    }
 
-		public override bool ShouldEnableFor (Project proj, string projectPath)
-		{
-			if (proj is DotNetProject dnp) {
-				return dnp.References.Where (x => x.ReferenceType != ReferenceType.Project).Any (x => {
-					if (x.StoredReference.Length < reference.Length)
-						return false;
+    public override bool ShouldEnableFor (Project proj, string projectPath)
+    {
+      if (proj is DotNetProject dnp) {
+        return dnp.References.Where (x => x.ReferenceType != ReferenceType.Project).Any (x => {
+          if (x.StoredReference.Length < reference.Length)
+            return false;
 
-					var trimmed = x.StoredReference.TrimStart ();
-					if (trimmed.Length < reference.Length)
-						return false;
+          var trimmed = x.StoredReference.TrimStart ();
+          if (trimmed.Length < reference.Length)
+            return false;
 
-					int letterCount = trimmed.IndexOf (',');
-					if (letterCount == -1)
-						letterCount = reference.Length;
-					return trimmed.IndexOf (reference, 0, letterCount, StringComparison.Ordinal) == 0;
-				});
-			} else if (proj is SharedAssetsProject sharedProj) {
-				// Check every .NET project
-				foreach (var projInSol in sharedProj.ParentSolution.GetAllProjects ().OfType<DotNetProject> ())
-					foreach (var r in projInSol.References)
-						// if it references this shared project
-						if (r.ReferenceType == ReferenceType.Project && r.ResolveProject (sharedProj.ParentSolution) == sharedProj)
-							// then check if that project has assembly reference
-							if (this.ShouldEnableFor (projInSol, projectPath))
-								return true;
-			}
-			return false;
-		}
-	}
+          int letterCount = trimmed.IndexOf (',');
+          if (letterCount == -1)
+            letterCount = reference.Length;
+          return trimmed.IndexOf (reference, 0, letterCount, StringComparison.Ordinal) == 0;
+        });
+      } else if (proj is SharedAssetsProject sharedProj) {
+        // Check every .NET project
+        foreach (var projInSol in sharedProj.ParentSolution.GetAllProjects ().OfType<DotNetProject> ())
+          foreach (var r in projInSol.References)
+            // if it references this shared project
+            if (r.ReferenceType == ReferenceType.Project && r.ResolveProject (sharedProj.ParentSolution) == sharedProj)
+              // then check if that project has assembly reference
+              if (this.ShouldEnableFor (projInSol, projectPath))
+                return true;
+      }
+      return false;
+    }
+  }
 }

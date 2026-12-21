@@ -2,8 +2,8 @@
 // Unit tests for ImplementICloneableCorrectlyRule
 //
 // Authors:
-//	Nidhi Rawal <sonu2404@gmail.com>
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Nidhi Rawal <sonu2404@gmail.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (c) <2007> Nidhi Rawal
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
@@ -36,104 +36,104 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design{
 
-	[TestFixture]
-	public class ImplementICloneableCorrectlyTest : TypeRuleTestFixture<ImplementICloneableCorrectlyRule> {
+  [TestFixture]
+  public class ImplementICloneableCorrectlyTest : TypeRuleTestFixture<ImplementICloneableCorrectlyRule> {
 
-		public class UsingCloneAndImplementingICloneable: ICloneable
-		{
-			public virtual object Clone ()
-			{
-				return this.MemberwiseClone ();
-			}
-		}
-		
-		public class UsingCloneWithoutImplementingICloneable 
-		{
-			public object Clone ()
-			{
-				return this.MemberwiseClone ();
-			}
-		}
+    public class UsingCloneAndImplementingICloneable: ICloneable
+    {
+      public virtual object Clone ()
+      {
+        return this.MemberwiseClone ();
+      }
+    }
+    
+    public class UsingCloneWithoutImplementingICloneable 
+    {
+      public object Clone ()
+      {
+        return this.MemberwiseClone ();
+      }
+    }
 
-		[Test]
-		public void CorrectSignatures ()
-		{
-			AssertRuleDoesNotApply<UsingCloneAndImplementingICloneable> ();
-			AssertRuleFailure<UsingCloneWithoutImplementingICloneable> (1);
-		}
-		
-		public class NeitherUsingCloneNorImplementingICloneable
-		{
-			public object clone ()
-			{
-				return this;
-			}
-		}
-		
-		public class AnotherExampleOfNotUsingBoth
-		{
-			public int Clone ()
-			{
-				return 1;
-			}
-		}
-		
-		public class OneMoreExample
-		{
-			public object Clone (int i)
-			{
-				return this.MemberwiseClone ();
-			}
-		}
+    [Test]
+    public void CorrectSignatures ()
+    {
+      AssertRuleDoesNotApply<UsingCloneAndImplementingICloneable> ();
+      AssertRuleFailure<UsingCloneWithoutImplementingICloneable> (1);
+    }
+    
+    public class NeitherUsingCloneNorImplementingICloneable
+    {
+      public object clone ()
+      {
+        return this;
+      }
+    }
+    
+    public class AnotherExampleOfNotUsingBoth
+    {
+      public int Clone ()
+      {
+        return 1;
+      }
+    }
+    
+    public class OneMoreExample
+    {
+      public object Clone (int i)
+      {
+        return this.MemberwiseClone ();
+      }
+    }
 
-		public class CloningType {
-			public CloningType Clone ()
-			{
-				return new CloningType ();
-			}
-		}
+    public class CloningType {
+      public CloningType Clone ()
+      {
+        return new CloningType ();
+      }
+    }
 
-		[Test]
-		public void WrongSignatures ()
-		{
-			AssertRuleSuccess<NeitherUsingCloneNorImplementingICloneable> ();
-			AssertRuleSuccess<AnotherExampleOfNotUsingBoth> ();
-			AssertRuleSuccess<OneMoreExample> ();
-			AssertRuleSuccess<CloningType> ();
-		}
+    [Test]
+    public void WrongSignatures ()
+    {
+      AssertRuleSuccess<NeitherUsingCloneNorImplementingICloneable> ();
+      AssertRuleSuccess<AnotherExampleOfNotUsingBoth> ();
+      AssertRuleSuccess<OneMoreExample> ();
+      AssertRuleSuccess<CloningType> ();
+    }
 
-		// ArrayList implements ICloneable but it located in another assembly (mscorlib)
-		public class MyArrayList : ArrayList {
+    // ArrayList implements ICloneable but it located in another assembly (mscorlib)
+    public class MyArrayList : ArrayList {
 
-			public override object Clone ()
-			{
-				return new MyArrayList ();
-			}
-		}
+      public override object Clone ()
+      {
+        return new MyArrayList ();
+      }
+    }
 
-		public class SecondLevelClone : UsingCloneAndImplementingICloneable {
+    public class SecondLevelClone : UsingCloneAndImplementingICloneable {
 
-			// CS0108 on purpose
-			public object Clone ()
-			{
-				return new SecondLevelClone ();
-			}
-		}
+      // CS0108 on purpose
+      public object Clone ()
+      {
+        return new SecondLevelClone ();
+      }
+    }
 
-		public class SecondLevelCloneWithOverride : UsingCloneAndImplementingICloneable {
+    public class SecondLevelCloneWithOverride : UsingCloneAndImplementingICloneable {
 
-			public override object Clone ()
-			{
-				return new SecondLevelCloneWithOverride ();
-			}
-		}
+      public override object Clone ()
+      {
+        return new SecondLevelCloneWithOverride ();
+      }
+    }
 
-		[Test]
-		public void DeepInheritance ()
-		{
-			AssertRuleDoesNotApply<MyArrayList> ();
-			AssertRuleDoesNotApply<SecondLevelClone> ();
-			AssertRuleDoesNotApply<SecondLevelCloneWithOverride> ();
-		}
-	}
+    [Test]
+    public void DeepInheritance ()
+    {
+      AssertRuleDoesNotApply<MyArrayList> ();
+      AssertRuleDoesNotApply<SecondLevelClone> ();
+      AssertRuleDoesNotApply<SecondLevelCloneWithOverride> ();
+    }
+  }
 }

@@ -28,38 +28,38 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects
 {
-	public class RunConfigurationCollection: ItemCollection<ProjectRunConfiguration>
-	{
-		SolutionItem parentItem;
+  public class RunConfigurationCollection: ItemCollection<ProjectRunConfiguration>
+  {
+    SolutionItem parentItem;
 
-		public RunConfigurationCollection ()
-		{
-		}
+    public RunConfigurationCollection ()
+    {
+    }
 
-		internal RunConfigurationCollection (SolutionItem parentItem)
-		{
-			this.parentItem = parentItem;
-		}
+    internal RunConfigurationCollection (SolutionItem parentItem)
+    {
+      this.parentItem = parentItem;
+    }
 
-		protected override void OnItemsAdded (IEnumerable<ProjectRunConfiguration> items)
-		{
-			if (parentItem != null) {
-				foreach (var conf in items)
-					((SolutionItemRunConfiguration)conf).ParentItem = parentItem;
-			}
-			base.OnItemsAdded (items);
-			(parentItem as Project)?.OnRunConfigurationsAdded (items);
-		}
+    protected override void OnItemsAdded (IEnumerable<ProjectRunConfiguration> items)
+    {
+      if (parentItem != null) {
+        foreach (var conf in items)
+          ((SolutionItemRunConfiguration)conf).ParentItem = parentItem;
+      }
+      base.OnItemsAdded (items);
+      (parentItem as Project)?.OnRunConfigurationsAdded (items);
+    }
 
-		protected override void OnItemsRemoved (IEnumerable<ProjectRunConfiguration> items)
-		{
-			if (parentItem != null) {
-				foreach (var conf in items)
-					((SolutionItemRunConfiguration)conf).ParentItem = null;
-			}
-			base.OnItemsRemoved (items);
-			(parentItem as Project)?.OnRunConfigurationRemoved (items);
-		}
-	}
+    protected override void OnItemsRemoved (IEnumerable<ProjectRunConfiguration> items)
+    {
+      if (parentItem != null) {
+        foreach (var conf in items)
+          ((SolutionItemRunConfiguration)conf).ParentItem = null;
+      }
+      base.OnItemsRemoved (items);
+      (parentItem as Project)?.OnRunConfigurationRemoved (items);
+    }
+  }
 }
 

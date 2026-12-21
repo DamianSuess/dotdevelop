@@ -30,93 +30,93 @@ using System;
 
 namespace ICSharpCode.NRefactory.IndentationTests
 {
-	[TestFixture]
-	public class AllInOneTests
-	{
-		const string ProjectDir = "../../";
-		const string TestFilesPath = "ICSharpCode.NRefactory.Tests/IndentationTests/TestFiles";
+  [TestFixture]
+  public class AllInOneTests
+  {
+    const string ProjectDir = "../../";
+    const string TestFilesPath = "ICSharpCode.NRefactory.Tests/IndentationTests/TestFiles";
 
-		public void BeginFileTest(string fileName, CSharpFormattingOptions policy = null, TextEditorOptions options = null)
-		{
-			Helper.ReadAndTest(System.IO.Path.Combine(ProjectDir, TestFilesPath, fileName), policy, options);
-		}
+    public void BeginFileTest(string fileName, CSharpFormattingOptions policy = null, TextEditorOptions options = null)
+    {
+      Helper.ReadAndTest(System.IO.Path.Combine(ProjectDir, TestFilesPath, fileName), policy, options);
+    }
 
-		[Test]
-		public void TestAllInOne_Simple()
-		{
-			BeginFileTest("Simple.cs");   
-		}
+    [Test]
+    public void TestAllInOne_Simple()
+    {
+      BeginFileTest("Simple.cs");   
+    }
 
-		[Test]
-		public void TestAllInOne_PreProcessorDirectives()
-		{
-			BeginFileTest("PreProcessorDirectives.cs");
-		}
+    [Test]
+    public void TestAllInOne_PreProcessorDirectives()
+    {
+      BeginFileTest("PreProcessorDirectives.cs");
+    }
 
-		[Test]
-		public void TestAllInOne_Comments()
-		{
-			BeginFileTest("Comments.cs");
-		}
+    [Test]
+    public void TestAllInOne_Comments()
+    {
+      BeginFileTest("Comments.cs");
+    }
 
-		[Test]
-		public void TestAllInOne_Strings()
-		{
-			BeginFileTest("Strings.cs");
-		}
+    [Test]
+    public void TestAllInOne_Strings()
+    {
+      BeginFileTest("Strings.cs");
+    }
 
-		[Test]
-		public void TestAllInOne_IndentEngine()
-		{
-			BeginFileTest("IndentEngine.cs");
-		}
+    [Test]
+    public void TestAllInOne_IndentEngine()
+    {
+      BeginFileTest("IndentEngine.cs");
+    }
 
-		[Test]
-		public void TestAllInOne_CSharpParser()
-		{
-			BeginFileTest("CSharpParser.cs", FormattingOptionsFactory.CreateSharpDevelop());
-		}
+    [Test]
+    public void TestAllInOne_CSharpParser()
+    {
+      BeginFileTest("CSharpParser.cs", FormattingOptionsFactory.CreateSharpDevelop());
+    }
 
-		[Test]
-		public void TestAllInOne_TextArea()
-		{
-			BeginFileTest("TextArea.cs");
-		}
+    [Test]
+    public void TestAllInOne_TextArea()
+    {
+      BeginFileTest("TextArea.cs");
+    }
 
-//		[Test]
-//		public void TestAll()
-//		{
-//			foreach (var file in System.IO.Directory.EnumerateFiles("/home/mkrueger/work/monodevelop", "*.cs", System.IO.SearchOption.AllDirectories)) {
-//				Helper.ReadAndTest(file, null, null);
-//			}
-//		}
+//    [Test]
+//    public void TestAll()
+//    {
+//      foreach (var file in System.IO.Directory.EnumerateFiles("/home/mkrueger/work/monodevelop", "*.cs", System.IO.SearchOption.AllDirectories)) {
+//        Helper.ReadAndTest(file, null, null);
+//      }
+//    }
 
-		[Test]
-		public void TestAllInOne_IndentState()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.IndentSwitchBody = true;
-			policy.IndentCaseBody = true;
-			policy.IndentBreakStatements = true;
-			policy.AlignToFirstIndexerArgument = policy.AlignToFirstMethodCallArgument = true;
-			BeginFileTest("IndentState.cs", policy);
-		}
+    [Test]
+    public void TestAllInOne_IndentState()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.IndentSwitchBody = true;
+      policy.IndentCaseBody = true;
+      policy.IndentBreakStatements = true;
+      policy.AlignToFirstIndexerArgument = policy.AlignToFirstMethodCallArgument = true;
+      BeginFileTest("IndentState.cs", policy);
+    }
 
-		[Test]
-		public void TestAllInOne_SwitchCase()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.IndentSwitchBody = true;
-			policy.IndentCaseBody = true;
-			policy.IndentBreakStatements = false;
+    [Test]
+    public void TestAllInOne_SwitchCase()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.IndentSwitchBody = true;
+      policy.IndentCaseBody = true;
+      policy.IndentBreakStatements = false;
 
-			BeginFileTest("SwitchCase.cs", policy);
-		}
+      BeginFileTest("SwitchCase.cs", policy);
+    }
 
-		[Test]
-		public void TestAllInOne_InheritStatements()
-		{
-			BeginFileTest("InheritStatements.cs");
-		}
-	}
+    [Test]
+    public void TestAllInOne_InheritStatements()
+    {
+      BeginFileTest("InheritStatements.cs");
+    }
+  }
 }

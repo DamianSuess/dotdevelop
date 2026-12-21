@@ -30,57 +30,57 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'params' is ignored on overrides",
-	                  Description = "'params' is ignored on overrides",
-	                  Category = IssueCategories.RedundanciesInDeclarations,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "RedundantParams")]
-	public class RedundantParamsIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("'params' is ignored on overrides",
+                    Description = "'params' is ignored on overrides",
+                    Category = IssueCategories.RedundanciesInDeclarations,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "RedundantParams")]
+  public class RedundantParamsIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantParamsIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantParamsIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				if (!methodDeclaration.HasModifier(Modifiers.Override))
-					return;
-				var lastParam = methodDeclaration.Parameters.LastOrDefault();
-				if (lastParam == null || lastParam.ParameterModifier != ParameterModifier.Params)
-					return;
-				var type = lastParam.Type as ComposedType;
-				if (type == null || !type.ArraySpecifiers.Any())
-					return;
-				var rr = ctx.Resolve(methodDeclaration) as MemberResolveResult;
-				if (rr == null)
-					return;
-				var baseMember = InheritanceHelper.GetBaseMember(rr.Member) as IMethod;
-				if (baseMember == null || baseMember.Parameters.Count == 0 || baseMember.Parameters.Last().IsParams)
-					return;
-				AddIssue(new CodeIssue(
-					lastParam.GetChildByRole(ParameterDeclaration.ParamsModifierRole),
-					ctx.TranslateString("'params' is always ignored in overrides"),
-					ctx.TranslateString("Remove 'params' modifier"),
-					script => {
-						var p = (ParameterDeclaration)lastParam.Clone();
-						p.ParameterModifier = ParameterModifier.None;
-						script.Replace(lastParam, p);
-					}
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        if (!methodDeclaration.HasModifier(Modifiers.Override))
+          return;
+        var lastParam = methodDeclaration.Parameters.LastOrDefault();
+        if (lastParam == null || lastParam.ParameterModifier != ParameterModifier.Params)
+          return;
+        var type = lastParam.Type as ComposedType;
+        if (type == null || !type.ArraySpecifiers.Any())
+          return;
+        var rr = ctx.Resolve(methodDeclaration) as MemberResolveResult;
+        if (rr == null)
+          return;
+        var baseMember = InheritanceHelper.GetBaseMember(rr.Member) as IMethod;
+        if (baseMember == null || baseMember.Parameters.Count == 0 || baseMember.Parameters.Last().IsParams)
+          return;
+        AddIssue(new CodeIssue(
+          lastParam.GetChildByRole(ParameterDeclaration.ParamsModifierRole),
+          ctx.TranslateString("'params' is always ignored in overrides"),
+          ctx.TranslateString("Remove 'params' modifier"),
+          script => {
+            var p = (ParameterDeclaration)lastParam.Clone();
+            p.ParameterModifier = ParameterModifier.None;
+            script.Replace(lastParam, p);
+          }
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// SKIP
-			}
-		}
-	}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // SKIP
+      }
+    }
+  }
 }
 

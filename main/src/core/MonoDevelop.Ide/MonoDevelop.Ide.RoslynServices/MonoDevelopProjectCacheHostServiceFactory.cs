@@ -35,138 +35,138 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[ExportWorkspaceServiceFactory (typeof (IProjectCacheHostService), ServiceLayer.Host)]
-	[Shared]
-	class MonoDevelopProjectCacheHostServiceFactory : IWorkspaceServiceFactory
-	{
-		// Same as VSWin.
-		const int ImplicitCacheTimeoutInMS = 10000;
+  [ExportWorkspaceServiceFactory (typeof (IProjectCacheHostService), ServiceLayer.Host)]
+  [Shared]
+  class MonoDevelopProjectCacheHostServiceFactory : IWorkspaceServiceFactory
+  {
+    // Same as VSWin.
+    const int ImplicitCacheTimeoutInMS = 10000;
 
-		public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
-		{
-			// we support active document tracking only for visual studio workspace host.
-			if (workspaceServices.Workspace is MonoDevelopWorkspace monoDevelopWorkspace) {
-				// We will finish setting this up in VisualStudioWorkspaceImpl.DeferredInitializationState
-				var projectCacheService = new MonoDevelopProjectCacheService (monoDevelopWorkspace, ImplicitCacheTimeoutInMS);
-				var documentTrackingService = workspaceServices.GetService<IDocumentTrackingService> ();
+    public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
+    {
+      // we support active document tracking only for visual studio workspace host.
+      if (workspaceServices.Workspace is MonoDevelopWorkspace monoDevelopWorkspace) {
+        // We will finish setting this up in VisualStudioWorkspaceImpl.DeferredInitializationState
+        var projectCacheService = new MonoDevelopProjectCacheService (monoDevelopWorkspace, ImplicitCacheTimeoutInMS);
+        var documentTrackingService = workspaceServices.GetService<IDocumentTrackingService> ();
 
-				// Subscribe to events so that we can cache items from the active document's project
-				var manager = new ActiveProjectCacheManager (documentTrackingService, projectCacheService);
-				projectCacheService.Manager = manager;
+        // Subscribe to events so that we can cache items from the active document's project
+        var manager = new ActiveProjectCacheManager (documentTrackingService, projectCacheService);
+        projectCacheService.Manager = manager;
 
-				// Subscribe to requests to clear the cache
-				var workspaceCacheService = workspaceServices.GetService<IWorkspaceCacheService> ();
-				projectCacheService.SubscribeToFlushRequested (workspaceCacheService);
+        // Subscribe to requests to clear the cache
+        var workspaceCacheService = workspaceServices.GetService<IWorkspaceCacheService> ();
+        projectCacheService.SubscribeToFlushRequested (workspaceCacheService);
 
-				// Also clear the cache when the solution is cleared or removed.
-				monoDevelopWorkspace.WorkspaceChanged += (s, e) => {
-					if (e.Kind == WorkspaceChangeKind.SolutionCleared || e.Kind == WorkspaceChangeKind.SolutionRemoved) {
-						manager.Clear ();
-					}
-				};
-				return projectCacheService;
-			}
+        // Also clear the cache when the solution is cleared or removed.
+        monoDevelopWorkspace.WorkspaceChanged += (s, e) => {
+          if (e.Kind == WorkspaceChangeKind.SolutionCleared || e.Kind == WorkspaceChangeKind.SolutionRemoved) {
+            manager.Clear ();
+          }
+        };
+        return projectCacheService;
+      }
 
-			// TODO: Handle miscellaneous files workspace later on.
-			return new ProjectCacheService (workspaceServices.Workspace);
-		}
+      // TODO: Handle miscellaneous files workspace later on.
+      return new ProjectCacheService (workspaceServices.Workspace);
+    }
 
-		class MonoDevelopProjectCacheService : ProjectCacheService, IDisposable
-		{
-			internal ActiveProjectCacheManager Manager { get; set; }
-			IWorkspaceCacheService cacheService;
+    class MonoDevelopProjectCacheService : ProjectCacheService, IDisposable
+    {
+      internal ActiveProjectCacheManager Manager { get; set; }
+      IWorkspaceCacheService cacheService;
 
-			public MonoDevelopProjectCacheService (Workspace workspace) : base (workspace)
-			{
-			}
+      public MonoDevelopProjectCacheService (Workspace workspace) : base (workspace)
+      {
+      }
 
-			public MonoDevelopProjectCacheService (Workspace workspace, int implicitCacheTimeout) : base (workspace, implicitCacheTimeout)
-			{
-			}
+      public MonoDevelopProjectCacheService (Workspace workspace, int implicitCacheTimeout) : base (workspace, implicitCacheTimeout)
+      {
+      }
 
-			public void SubscribeToFlushRequested (IWorkspaceCacheService cacheService)
-			{
-				this.cacheService = cacheService;
-				cacheService.CacheFlushRequested += OnCacheFlushRequested;
-			}
+      public void SubscribeToFlushRequested (IWorkspaceCacheService cacheService)
+      {
+        this.cacheService = cacheService;
+        cacheService.CacheFlushRequested += OnCacheFlushRequested;
+      }
 
-			void OnCacheFlushRequested (object sender, EventArgs args)
-			{
-				Manager.Clear ();
-			}
+      void OnCacheFlushRequested (object sender, EventArgs args)
+      {
+        Manager.Clear ();
+      }
 
-			public void Dispose()
-			{
-				if (cacheService != null) {
-					cacheService.CacheFlushRequested -= OnCacheFlushRequested;
-					cacheService = null;
-				}
+      public void Dispose()
+      {
+        if (cacheService != null) {
+          cacheService.CacheFlushRequested -= OnCacheFlushRequested;
+          cacheService = null;
+        }
 
-				Manager?.Dispose ();
-				Manager = null;
-			}
-		}
+        Manager?.Dispose ();
+        Manager = null;
+      }
+    }
 
-		//public void GetManager
+    //public void GetManager
 
-		class ActiveProjectCacheManager : IDisposable
-		{
-			readonly IDocumentTrackingService _documentTrackingService;
-			readonly ProjectCacheService _projectCacheService;
-			readonly object lockObject = new object ();
+    class ActiveProjectCacheManager : IDisposable
+    {
+      readonly IDocumentTrackingService _documentTrackingService;
+      readonly ProjectCacheService _projectCacheService;
+      readonly object lockObject = new object ();
 
-			ProjectId _mostRecentActiveProjectId;
-			IDisposable _mostRecentCache;
+      ProjectId _mostRecentActiveProjectId;
+      IDisposable _mostRecentCache;
 
-			public ActiveProjectCacheManager (IDocumentTrackingService documentTrackingService, ProjectCacheService projectCacheService)
-			{
-				_documentTrackingService = documentTrackingService;
-				_projectCacheService = projectCacheService;
+      public ActiveProjectCacheManager (IDocumentTrackingService documentTrackingService, ProjectCacheService projectCacheService)
+      {
+        _documentTrackingService = documentTrackingService;
+        _projectCacheService = projectCacheService;
 
-				if (documentTrackingService != null) {
-					documentTrackingService.ActiveDocumentChanged += UpdateCache;
-					UpdateCache (null, documentTrackingService.TryGetActiveDocument ());
-				}
-			}
+        if (documentTrackingService != null) {
+          documentTrackingService.ActiveDocumentChanged += UpdateCache;
+          UpdateCache (null, documentTrackingService.TryGetActiveDocument ());
+        }
+      }
 
-			public void Dispose ()
-			{
-				if (_documentTrackingService != null) {
-					_documentTrackingService.ActiveDocumentChanged -= UpdateCache;
-				}
-			}
+      public void Dispose ()
+      {
+        if (_documentTrackingService != null) {
+          _documentTrackingService.ActiveDocumentChanged -= UpdateCache;
+        }
+      }
 
-			void UpdateCache (object sender, DocumentId activeDocument)
-			{
-				lock (lockObject) {
-					if (activeDocument != null && activeDocument.ProjectId != _mostRecentActiveProjectId) {
-						ClearMostRecentCache_NoLock ();
-						_mostRecentCache = _projectCacheService.EnableCaching (activeDocument.ProjectId);
-						_mostRecentActiveProjectId = activeDocument.ProjectId;
-					}
-				}
-			}
+      void UpdateCache (object sender, DocumentId activeDocument)
+      {
+        lock (lockObject) {
+          if (activeDocument != null && activeDocument.ProjectId != _mostRecentActiveProjectId) {
+            ClearMostRecentCache_NoLock ();
+            _mostRecentCache = _projectCacheService.EnableCaching (activeDocument.ProjectId);
+            _mostRecentActiveProjectId = activeDocument.ProjectId;
+          }
+        }
+      }
 
-			public void Clear ()
-			{
-				lock (lockObject) {
-					// clear most recent cache
-					ClearMostRecentCache_NoLock ();
+      public void Clear ()
+      {
+        lock (lockObject) {
+          // clear most recent cache
+          ClearMostRecentCache_NoLock ();
 
-					// clear implicit cache
-					_projectCacheService.ClearImplicitCache ();
-				}
-			}
+          // clear implicit cache
+          _projectCacheService.ClearImplicitCache ();
+        }
+      }
 
-			void ClearMostRecentCache_NoLock ()
-			{
-				if (_mostRecentCache != null) {
-					_mostRecentCache.Dispose ();
-					_mostRecentCache = null;
-				}
+      void ClearMostRecentCache_NoLock ()
+      {
+        if (_mostRecentCache != null) {
+          _mostRecentCache.Dispose ();
+          _mostRecentCache = null;
+        }
 
-				_mostRecentActiveProjectId = null;
-			}
-		}
-	}
+        _mostRecentActiveProjectId = null;
+      }
+    }
+  }
 }

@@ -29,38 +29,38 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	/// <summary>
-	/// The text paste handler can do formattings to a text that is about to be pasted
-	/// into the text document.
-	/// </summary>
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public abstract class TextPasteHandler
-	{
-		/// <summary>
-		/// Formats plain text that is inserted at a specified offset.
-		/// </summary>
-		/// <returns>
-		/// The text that will get inserted at that position.
-		/// </returns>
-		/// <param name="offset">The offset where the text will be inserted.</param>
-		/// <param name="text">The text to be inserted.</param>
-		/// <param name="copyData">Additional data in case the text was copied from a Mono.TextEditor.</param>
-		public abstract string FormatPlainText(int offset, string text, byte[] copyData);
+  /// <summary>
+  /// The text paste handler can do formattings to a text that is about to be pasted
+  /// into the text document.
+  /// </summary>
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public abstract class TextPasteHandler
+  {
+    /// <summary>
+    /// Formats plain text that is inserted at a specified offset.
+    /// </summary>
+    /// <returns>
+    /// The text that will get inserted at that position.
+    /// </returns>
+    /// <param name="offset">The offset where the text will be inserted.</param>
+    /// <param name="text">The text to be inserted.</param>
+    /// <param name="copyData">Additional data in case the text was copied from a Mono.TextEditor.</param>
+    public abstract string FormatPlainText(int offset, string text, byte[] copyData);
 
-		/// <summary>
-		/// Gets the copy data for a specific segment inside the document. This can contain meta data about the text pasted.
-		/// For example 'text pasted from string'.
-		/// </summary>
-		/// <param name = "offset">The copy offset.</param>
-		/// <param name = "length">The length of the copied text.</param>
-		public abstract byte[] GetCopyData(int offset, int length);
+    /// <summary>
+    /// Gets the copy data for a specific segment inside the document. This can contain meta data about the text pasted.
+    /// For example 'text pasted from string'.
+    /// </summary>
+    /// <param name = "offset">The copy offset.</param>
+    /// <param name = "length">The length of the copied text.</param>
+    public abstract byte[] GetCopyData(int offset, int length);
 
-		/// <summary>
-		/// This is called after text was pasted. This is useful for creating an additional undo step for the paste command.
-		/// </summary>
-		/// <param name="offset">The offset the text was pasted at.</param>
-		/// <param name="length">The length of the text pasted.</param>
-		public abstract Task PostFomatPastedText (int offset, int length);
-	}
+    /// <summary>
+    /// This is called after text was pasted. This is useful for creating an additional undo step for the paste command.
+    /// </summary>
+    /// <param name="offset">The offset the text was pasted at.</param>
+    /// <param name="length">The length of the text pasted.</param>
+    public abstract Task PostFomatPastedText (int offset, int length);
+  }
 }
 

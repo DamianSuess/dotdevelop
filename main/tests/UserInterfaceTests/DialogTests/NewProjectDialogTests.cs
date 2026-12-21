@@ -28,57 +28,57 @@ using NUnit.Framework;
 
 namespace UserInterfaceTests
 {
-	[TestFixture, Timeout(60000)]
-	[Category ("Dialog")]
-	[Category ("ProjectDialog")]
-	public class NewProjectDialogTests : CreateBuildTemplatesTestBase
-	{
-		readonly TemplateSelectionOptions templateOptions = new TemplateSelectionOptions {
-			CategoryRoot = "Other",
-			Category = ".NET",
-			TemplateKindRoot = "General",
-			TemplateKind = "Console Project"
-		};
+  [TestFixture, Timeout(60000)]
+  [Category ("Dialog")]
+  [Category ("ProjectDialog")]
+  public class NewProjectDialogTests : CreateBuildTemplatesTestBase
+  {
+    readonly TemplateSelectionOptions templateOptions = new TemplateSelectionOptions {
+      CategoryRoot = "Other",
+      Category = ".NET",
+      TemplateKindRoot = "General",
+      TemplateKind = "Console Project"
+    };
 
-		readonly string projectName = "ConsoleProject";
-		readonly string solutionName = "ConsoleSolution";
+    readonly string projectName = "ConsoleProject";
+    readonly string solutionName = "ConsoleSolution";
 
-		readonly NewProjectController ctrl = new NewProjectController ();
+    readonly NewProjectController ctrl = new NewProjectController ();
 
-		readonly string solutionLocation = Environment.GetFolderPath (Environment.SpecialFolder.MyDocuments);
+    readonly string solutionLocation = Environment.GetFolderPath (Environment.SpecialFolder.MyDocuments);
 
-		[Test]
-		[Category ("Cycle6")]
-		[TestCase (true, true, true, TestName = "WithGit--WithGitIgnore--WithProjectWithinSolution")]
-		[TestCase (true, true, false, TestName = "WithGit--WithGitIgnore--WithoutProjectWithinSolution")]
-		[TestCase (true, true, true, TestName = "WithGit--WithGitIgnore--WithProjectWithinSolution")]
-		[TestCase (false, false, false, TestName = "WithoutGit--WithoutGitIgnore--WithoutProjectWithinSolution")]
-		[TestCase (true, false, true, TestName = "WithGit--WithoutGitIgnore--WithProjectWithinSolution")]
-		[TestCase (false, true, false, TestName = "WithoutGit--WithGitIgnore--WithoutProjectWithinSolution")]
-		[TestCase (false, true, true, TestName = "WithoutGit--WithGitIgnore--WithProjectWithinSolution")]
-		[TestCase (true, false, false, TestName = "WithGit--WithoutGitIgnore--WithoutProjectWithinSolution")]
-		public void TestFolderPreview (bool useGit, bool useGitIgnore, bool projectWithinSolution)
-		{
-			TestFolderPreview (new GitOptions {
-				UseGit = useGit,
-				UseGitIgnore = useGitIgnore
-			}, projectWithinSolution);
-		}
+    [Test]
+    [Category ("Cycle6")]
+    [TestCase (true, true, true, TestName = "WithGit--WithGitIgnore--WithProjectWithinSolution")]
+    [TestCase (true, true, false, TestName = "WithGit--WithGitIgnore--WithoutProjectWithinSolution")]
+    [TestCase (true, true, true, TestName = "WithGit--WithGitIgnore--WithProjectWithinSolution")]
+    [TestCase (false, false, false, TestName = "WithoutGit--WithoutGitIgnore--WithoutProjectWithinSolution")]
+    [TestCase (true, false, true, TestName = "WithGit--WithoutGitIgnore--WithProjectWithinSolution")]
+    [TestCase (false, true, false, TestName = "WithoutGit--WithGitIgnore--WithoutProjectWithinSolution")]
+    [TestCase (false, true, true, TestName = "WithoutGit--WithGitIgnore--WithProjectWithinSolution")]
+    [TestCase (true, false, false, TestName = "WithGit--WithoutGitIgnore--WithoutProjectWithinSolution")]
+    public void TestFolderPreview (bool useGit, bool useGitIgnore, bool projectWithinSolution)
+    {
+      TestFolderPreview (new GitOptions {
+        UseGit = useGit,
+        UseGitIgnore = useGitIgnore
+      }, projectWithinSolution);
+    }
 
-		void TestFolderPreview (GitOptions gitOptions, bool projectWithinSolution)
-		{
-			var projectDetails = new ProjectDetails {
-				ProjectName = projectName,
-				SolutionName = solutionName,
-				SolutionLocation = solutionLocation,
-				ProjectInSolution = projectWithinSolution
-			};
+    void TestFolderPreview (GitOptions gitOptions, bool projectWithinSolution)
+    {
+      var projectDetails = new ProjectDetails {
+        ProjectName = projectName,
+        SolutionName = solutionName,
+        SolutionLocation = solutionLocation,
+        ProjectInSolution = projectWithinSolution
+      };
 
-			ctrl.Open ();
-			OnSelectTemplate (ctrl, templateOptions);
-			OnEnterProjectDetails (ctrl, projectDetails, gitOptions);
-			ctrl.ValidatePreviewTree (projectDetails, gitOptions);
-			ctrl.Close ();
-		}
-	}
+      ctrl.Open ();
+      OnSelectTemplate (ctrl, templateOptions);
+      OnEnterProjectDetails (ctrl, projectDetails, gitOptions);
+      ctrl.ValidatePreviewTree (projectDetails, gitOptions);
+      ctrl.Close ();
+    }
+  }
 }

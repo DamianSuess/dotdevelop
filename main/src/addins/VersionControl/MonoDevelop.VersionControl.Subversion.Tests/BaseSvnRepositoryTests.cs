@@ -34,120 +34,120 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.VersionControl.Subversion.Tests
 {
-	[TestFixture]
-	abstract class BaseSvnUtilsTest : BaseRepoUtilsTest
-	{
-		protected Process SvnServe = null;
+  [TestFixture]
+  abstract class BaseSvnUtilsTest : BaseRepoUtilsTest
+  {
+    protected Process SvnServe = null;
 
-		const string MacSvnAdminPath = "/Library/Developer/CommandLineTools/usr/bin/svnadmin";
-		[SetUp]
-		public override async Task Setup ()
-		{
-			Process svnAdmin;
-			ProcessStartInfo info;
+    const string MacSvnAdminPath = "/Library/Developer/CommandLineTools/usr/bin/svnadmin";
+    [SetUp]
+    public override async Task Setup ()
+    {
+      Process svnAdmin;
+      ProcessStartInfo info;
 
-			// Generate directories and a svn util.
-			LocalPath = new FilePath (FileService.CreateTempDirectory () + Path.DirectorySeparatorChar);
+      // Generate directories and a svn util.
+      LocalPath = new FilePath (FileService.CreateTempDirectory () + Path.DirectorySeparatorChar);
 
-			// Create repo in "repo".
-			svnAdmin = new Process ();
-			info = new ProcessStartInfo ();
-			info.FileName = File.Exists (MacSvnAdminPath) ? MacSvnAdminPath : "svnadmin";
-			info.Arguments = "create " + RemotePath.Combine ("repo");
-			info.WindowStyle = ProcessWindowStyle.Hidden;
-			svnAdmin.StartInfo = info;
-			svnAdmin.Start ();
-			svnAdmin.WaitForExit ();
+      // Create repo in "repo".
+      svnAdmin = new Process ();
+      info = new ProcessStartInfo ();
+      info.FileName = File.Exists (MacSvnAdminPath) ? MacSvnAdminPath : "svnadmin";
+      info.Arguments = "create " + RemotePath.Combine ("repo");
+      info.WindowStyle = ProcessWindowStyle.Hidden;
+      svnAdmin.StartInfo = info;
+      svnAdmin.Start ();
+      svnAdmin.WaitForExit ();
 
-			// Create host (Win32)
-			// This needs to be done after doing the svnAdmin creation.
-			// And before checkout.
-			if (SvnServe != null) {
-				info = new ProcessStartInfo ();
-				info.FileName = "svnserve";
-				info.Arguments = "-dr " + RemotePath;
-				info.WindowStyle = ProcessWindowStyle.Hidden;
-				SvnServe.StartInfo = info;
-				SvnServe.Start ();
+      // Create host (Win32)
+      // This needs to be done after doing the svnAdmin creation.
+      // And before checkout.
+      if (SvnServe != null) {
+        info = new ProcessStartInfo ();
+        info.FileName = "svnserve";
+        info.Arguments = "-dr " + RemotePath;
+        info.WindowStyle = ProcessWindowStyle.Hidden;
+        SvnServe.StartInfo = info;
+        SvnServe.Start ();
 
-				// Create user to auth.
-				using (var perm = File. CreateText (RemotePath.Combine("repo", "conf", "svnserve.conf"))) {
-					perm.WriteLine ("[general]");
-					perm.WriteLine ("anon-access = write");
-					perm.WriteLine ("[sasl]");
-				}
-			}
+        // Create user to auth.
+        using (var perm = File. CreateText (RemotePath.Combine("repo", "conf", "svnserve.conf"))) {
+          perm.WriteLine ("[general]");
+          perm.WriteLine ("anon-access = write");
+          perm.WriteLine ("[sasl]");
+        }
+      }
 
-			// Check out the repository.
-			await CheckoutAsync (LocalPath, RemoteUrl);
-			Repo = GetRepo (LocalPath, RemoteUrl);
-			DotDir = ".svn";
+      // Check out the repository.
+      await CheckoutAsync (LocalPath, RemoteUrl);
+      Repo = GetRepo (LocalPath, RemoteUrl);
+      DotDir = ".svn";
 
-			await base.Setup ();
-		}
+      await base.Setup ();
+    }
 
-		[Test]
-		[Ignore ("Subversion fails to revert special kind revisions.")]
-		public override Task RevertsRevision ()
-		{
-			return Task.CompletedTask;
-		}
+    [Test]
+    [Ignore ("Subversion fails to revert special kind revisions.")]
+    public override Task RevertsRevision ()
+    {
+      return Task.CompletedTask;
+    }
 
-		[Test]
-		public override Task LogIsProper ()
-		{
-			if (!Platform.IsWindows)
-				Assert.Inconclusive ("Linux/Mac Svn seems to hiccup on symlinks.");
-			return base.LogIsProper ();
-		}
+    [Test]
+    public override Task LogIsProper ()
+    {
+      if (!Platform.IsWindows)
+        Assert.Inconclusive ("Linux/Mac Svn seems to hiccup on symlinks.");
+      return base.LogIsProper ();
+    }
 
-		protected override NUnit.Framework.Constraints.IResolveConstraint IsCorrectType ()
-		{
-			return Is.InstanceOf<SubversionRepository> ();
-		}
+    protected override NUnit.Framework.Constraints.IResolveConstraint IsCorrectType ()
+    {
+      return Is.InstanceOf<SubversionRepository> ();
+    }
 
-		protected override VersionStatus InitialValue {
-			get { return VersionStatus.Unversioned; }
-		}
+    protected override VersionStatus InitialValue {
+      get { return VersionStatus.Unversioned; }
+    }
 
-		protected override async Task CheckLog (Repository repo)
-		{
-			var revs = await repo.GetHistoryAsync (LocalPath.Combine ("."), null);
-			for (int i = 0; i < revs.Length - 1; ++i) {
-				var svnRev = (SvnRevision)revs [i];
-				Assert.AreEqual (revs.Length - 1 - i, svnRev.Rev);
-				Assert.AreEqual (string.Format ("Commit #{0}", revs.Length - 2 - i), svnRev.Message);
-			}
+    protected override async Task CheckLog (Repository repo)
+    {
+      var revs = await repo.GetHistoryAsync (LocalPath.Combine ("."), null);
+      for (int i = 0; i < revs.Length - 1; ++i) {
+        var svnRev = (SvnRevision)revs [i];
+        Assert.AreEqual (revs.Length - 1 - i, svnRev.Rev);
+        Assert.AreEqual (string.Format ("Commit #{0}", revs.Length - 2 - i), svnRev.Message);
+      }
 
-			Assert.AreEqual (0, ((SvnRevision)revs [revs.Length - 1]).Rev);
-			Assert.AreEqual (null, revs [revs.Length - 1].Message);
-		}
+      Assert.AreEqual (0, ((SvnRevision)revs [revs.Length - 1]).Rev);
+      Assert.AreEqual (null, revs [revs.Length - 1].Message);
+    }
 
-		protected override void TestValidUrl ()
-		{
-			var repo2 = (SubversionRepository)Repo;
-			Assert.IsTrue (repo2.IsUrlValid ("svn://svnrepo.com:80/repo"));
-			Assert.IsTrue (repo2.IsUrlValid ("svn+ssh://user@host.com:80/repo"));
-			Assert.IsTrue (repo2.IsUrlValid ("http://svnrepo.com:80/repo"));
-			Assert.IsTrue (repo2.IsUrlValid ("https://svnrepo.com:80/repo"));
-		}
+    protected override void TestValidUrl ()
+    {
+      var repo2 = (SubversionRepository)Repo;
+      Assert.IsTrue (repo2.IsUrlValid ("svn://svnrepo.com:80/repo"));
+      Assert.IsTrue (repo2.IsUrlValid ("svn+ssh://user@host.com:80/repo"));
+      Assert.IsTrue (repo2.IsUrlValid ("http://svnrepo.com:80/repo"));
+      Assert.IsTrue (repo2.IsUrlValid ("https://svnrepo.com:80/repo"));
+    }
 
-		protected override Revision GetHeadRevision ()
-		{
-			return SvnRevision.Head;
-		}
+    protected override Revision GetHeadRevision ()
+    {
+      return SvnRevision.Head;
+    }
 
-		protected override void BlameExtraInternals (Annotation [] annotations)
-		{
-			for (int i = 0; i < 2; i++) {
-				Assert.IsFalse (annotations [i].HasEmail);
-				// Subversion for Unix gives an author.
-//				Assert.IsNull (annotations [i].Author);
-				Assert.IsNull (annotations [i].Email);
-			}
-			Assert.IsFalse (annotations [2].HasEmail);
-			Assert.IsFalse (annotations [2].HasDate);
-		}
-	}
+    protected override void BlameExtraInternals (Annotation [] annotations)
+    {
+      for (int i = 0; i < 2; i++) {
+        Assert.IsFalse (annotations [i].HasEmail);
+        // Subversion for Unix gives an author.
+//        Assert.IsNull (annotations [i].Author);
+        Assert.IsNull (annotations [i].Email);
+      }
+      Assert.IsFalse (annotations [2].HasEmail);
+      Assert.IsFalse (annotations [2].HasDate);
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // Unit tests for PreferSafeHandleRule
 //
 // Authors:
-//	Jesse Jones <jesjones@mindspring.com>
+//  Jesse Jones <jesjones@mindspring.com>
 //
 // Copyright (C) 2009 Jesse Jones
 //
@@ -38,76 +38,76 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.BadPractice {
 
-	[TestFixture]
-	public sealed class PreferSafeHandleTest : TypeRuleTestFixture<PreferSafeHandleRule> {
+  [TestFixture]
+  public sealed class PreferSafeHandleTest : TypeRuleTestFixture<PreferSafeHandleRule> {
 
-		internal class Good1 {
-			internal SafeHandle ptr;
-		}
+    internal class Good1 {
+      internal SafeHandle ptr;
+    }
 
-		internal class Bad1 {
-			internal IntPtr ptr;
-		}
+    internal class Bad1 {
+      internal IntPtr ptr;
+    }
 
-		internal class Bad2 {
-			internal UIntPtr ptr;
-		}
+    internal class Bad2 {
+      internal UIntPtr ptr;
+    }
 
-		internal class Bad3 {
-			~Bad3 ()
-			{
-			}
-			
-			internal UIntPtr ptr;
-		}
+    internal class Bad3 {
+      ~Bad3 ()
+      {
+      }
+      
+      internal UIntPtr ptr;
+    }
 
-		internal class Bad4 : IDisposable {
-			public void Dispose ()
-			{
-			}
-			
-			internal UIntPtr ptr;
-		}
+    internal class Bad4 : IDisposable {
+      public void Dispose ()
+      {
+      }
+      
+      internal UIntPtr ptr;
+    }
 
-		internal class Bad5 : IDisposable {
-			~Bad5 ()
-			{
-			}
-			
-			public void Dispose ()
-			{
-			}
-			
-			internal UIntPtr ptr;
-		}
+    internal class Bad5 : IDisposable {
+      ~Bad5 ()
+      {
+      }
+      
+      public void Dispose ()
+      {
+      }
+      
+      internal UIntPtr ptr;
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		[Test]
-		public void Cases ()
-		{
-			AssertRuleSuccess<Good1> ();
-			
-			AssertRuleFailure<Bad1> ();
-			Assert.AreEqual (Confidence.Low, Runner.Defects [0].Confidence, "Bad1-Confidence-Low");
+    [Test]
+    public void Cases ()
+    {
+      AssertRuleSuccess<Good1> ();
+      
+      AssertRuleFailure<Bad1> ();
+      Assert.AreEqual (Confidence.Low, Runner.Defects [0].Confidence, "Bad1-Confidence-Low");
 
-			AssertRuleFailure<Bad2> ();
-			Assert.AreEqual (Confidence.Low, Runner.Defects [0].Confidence, "Bad2-Confidence-Low");
+      AssertRuleFailure<Bad2> ();
+      Assert.AreEqual (Confidence.Low, Runner.Defects [0].Confidence, "Bad2-Confidence-Low");
 
-			AssertRuleFailure<Bad3> ();
-			Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "Bad3-Confidence-Normal");
+      AssertRuleFailure<Bad3> ();
+      Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "Bad3-Confidence-Normal");
 
-			AssertRuleFailure<Bad4> ();
-			Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "Bad4-Confidence-Normal");
+      AssertRuleFailure<Bad4> ();
+      Assert.AreEqual (Confidence.Normal, Runner.Defects [0].Confidence, "Bad4-Confidence-Normal");
 
-			AssertRuleFailure<Bad5> ();
-			Assert.AreEqual (Confidence.High, Runner.Defects [0].Confidence, "Bad5-Confidence-High");
-		}
-	}
+      AssertRuleFailure<Bad5> ();
+      Assert.AreEqual (Confidence.High, Runner.Defects [0].Confidence, "Bad5-Confidence-High");
+    }
+  }
 }

@@ -29,30 +29,30 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Execution
 {
-	public class NativeExecutionCommand: ProcessExecutionCommand
-	{
-		public NativeExecutionCommand()
-		{
-		}
-		
-		public NativeExecutionCommand (string command)
-			: base (command)
-		{
-		}
-		
-		public NativeExecutionCommand (string command, string arguments)
-			: base (command, arguments)
-		{
-		}
-		
-		public NativeExecutionCommand (string command, string arguments, string workingDirectory)
-			: base (command, arguments, workingDirectory)
-		{
-		}
-		
-		public NativeExecutionCommand (string command, string arguments, string workingDirectory, IDictionary<string, string> environmentVariables)
-			: base (command, arguments, workingDirectory, environmentVariables)
-		{
-		}
-	}
+  public class NativeExecutionCommand: ProcessExecutionCommand
+  {
+    public NativeExecutionCommand()
+    {
+    }
+    
+    public NativeExecutionCommand (string command)
+      : base (command)
+    {
+    }
+    
+    public NativeExecutionCommand (string command, string arguments)
+      : base (command, arguments)
+    {
+    }
+    
+    public NativeExecutionCommand (string command, string arguments, string workingDirectory)
+      : base (command, arguments, workingDirectory)
+    {
+    }
+    
+    public NativeExecutionCommand (string command, string arguments, string workingDirectory, IDictionary<string, string> environmentVariables)
+      : base (command, arguments, workingDirectory, environmentVariables)
+    {
+    }
+  }
 }

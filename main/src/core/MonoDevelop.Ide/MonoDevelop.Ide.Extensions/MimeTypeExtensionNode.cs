@@ -28,33 +28,33 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	[NodeAttribute ("class", typeof(Type), true, Description="Name of the class")]
-	[NodeAttribute ("mimeType", typeof(string), true, Description="Mime type to attach to.")]
-	public class MimeTypeExtensionNode : ExtensionNode
-	{
-		public string TypeName {
-			get;
-			set;
-		}
-		
-		public string MimeType {
-			get;
-			set;
-		}
-		
-		protected override void Read (NodeElement elem)
-		{
-			TypeName = elem.GetAttribute ("class");
-			if (string.IsNullOrEmpty (TypeName))
-				throw new InvalidOperationException ("type not provided");
-			MimeType = elem.GetAttribute ("mimeType");
-			if (string.IsNullOrEmpty (MimeType))
-				throw new InvalidOperationException ("type not provided");
-		}
-		
-		public virtual object CreateInstance ()
-		{
-			return Activator.CreateInstance (base.Addin.GetType (TypeName, true));
-		}
-	}
+  [NodeAttribute ("class", typeof(Type), true, Description="Name of the class")]
+  [NodeAttribute ("mimeType", typeof(string), true, Description="Mime type to attach to.")]
+  public class MimeTypeExtensionNode : ExtensionNode
+  {
+    public string TypeName {
+      get;
+      set;
+    }
+    
+    public string MimeType {
+      get;
+      set;
+    }
+    
+    protected override void Read (NodeElement elem)
+    {
+      TypeName = elem.GetAttribute ("class");
+      if (string.IsNullOrEmpty (TypeName))
+        throw new InvalidOperationException ("type not provided");
+      MimeType = elem.GetAttribute ("mimeType");
+      if (string.IsNullOrEmpty (MimeType))
+        throw new InvalidOperationException ("type not provided");
+    }
+    
+    public virtual object CreateInstance ()
+    {
+      return Activator.CreateInstance (base.Addin.GetType (TypeName, true));
+    }
+  }
 }

@@ -38,112 +38,112 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class RestoreAndUninstallNuGetPackageAction : INuGetPackageAction, INuGetProjectActionsProvider
-	{
-		RestoreNuGetPackagesInProjectAction restoreAction;
-		UninstallNuGetPackageAction uninstallAction;
-		IDotNetProject dotNetProject;
-		IMonoDevelopSolutionManager solutionManager;
-		MSBuildNuGetProject nugetProject;
-		PackagePathResolver packagePathResolver;
+  internal class RestoreAndUninstallNuGetPackageAction : INuGetPackageAction, INuGetProjectActionsProvider
+  {
+    RestoreNuGetPackagesInProjectAction restoreAction;
+    UninstallNuGetPackageAction uninstallAction;
+    IDotNetProject dotNetProject;
+    IMonoDevelopSolutionManager solutionManager;
+    MSBuildNuGetProject nugetProject;
+    PackagePathResolver packagePathResolver;
 
-		public RestoreAndUninstallNuGetPackageAction (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject dotNetProject)
-		{
-			this.solutionManager = solutionManager;
-			this.dotNetProject = dotNetProject;
+    public RestoreAndUninstallNuGetPackageAction (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject dotNetProject)
+    {
+      this.solutionManager = solutionManager;
+      this.dotNetProject = dotNetProject;
 
-			nugetProject = solutionManager.GetNuGetProject (dotNetProject) as MSBuildNuGetProject;
-			packagePathResolver = new PackagePathResolver (nugetProject.GetPackagesFolderPath (solutionManager));
+      nugetProject = solutionManager.GetNuGetProject (dotNetProject) as MSBuildNuGetProject;
+      packagePathResolver = new PackagePathResolver (nugetProject.GetPackagesFolderPath (solutionManager));
 
-			restoreAction = new RestoreNuGetPackagesInProjectAction (
-				dotNetProject.DotNetProject,
-				nugetProject,
-				solutionManager);
+      restoreAction = new RestoreNuGetPackagesInProjectAction (
+        dotNetProject.DotNetProject,
+        nugetProject,
+        solutionManager);
 
-			uninstallAction = new UninstallNuGetPackageAction (solutionManager, dotNetProject);
-		}
+      uninstallAction = new UninstallNuGetPackageAction (solutionManager, dotNetProject);
+    }
 
-		public string PackageId { get; set; }
-		public NuGetVersion Version { get; set; }
+    public string PackageId { get; set; }
+    public NuGetVersion Version { get; set; }
 
-		public PackageActionType ActionType {
-			get { return PackageActionType.Uninstall; }
-		}
+    public PackageActionType ActionType {
+      get { return PackageActionType.Uninstall; }
+    }
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			ExecuteAsync (cancellationToken).Wait ();
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+      ExecuteAsync (cancellationToken).Wait ();
+    }
 
-		async Task ExecuteAsync (CancellationToken cancellationToken)
-		{
-			try {
-				restoreAction.Execute (cancellationToken);
-			} catch (Exception ex) {
-				bool result = await OnRestoreFailure (cancellationToken);
-				if (!result) {
-					throw ex;
-				}
-				return;
-			}
+    async Task ExecuteAsync (CancellationToken cancellationToken)
+    {
+      try {
+        restoreAction.Execute (cancellationToken);
+      } catch (Exception ex) {
+        bool result = await OnRestoreFailure (cancellationToken);
+        if (!result) {
+          throw ex;
+        }
+        return;
+      }
 
-			uninstallAction.PackageId = PackageId;
-			uninstallAction.Execute (cancellationToken);
-		}
+      uninstallAction.PackageId = PackageId;
+      uninstallAction.Execute (cancellationToken);
+    }
 
-		public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
-		{
-			return uninstallAction.GetNuGetProjectActions () ?? new NuGetProjectAction[0];
-		}
+    public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
+    {
+      return uninstallAction.GetNuGetProjectActions () ?? new NuGetProjectAction[0];
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		async Task<bool> OnRestoreFailure (CancellationToken cancellationToken)
-		{
-			bool result = await Runtime.RunInMainThread (async () => {
-				if (ShouldForceUninstall ()) {
-					await ForceUninstall ();
-					return true;
-				}
-				return false;
-			});
+    async Task<bool> OnRestoreFailure (CancellationToken cancellationToken)
+    {
+      bool result = await Runtime.RunInMainThread (async () => {
+        if (ShouldForceUninstall ()) {
+          await ForceUninstall ();
+          return true;
+        }
+        return false;
+      });
 
-			if (result) {
-				return await nugetProject.PackagesConfigNuGetProject.UninstallPackageAsync (
-					new PackageIdentity (PackageId, Version),
-					new NuGetProjectContext (solutionManager.Settings),
-					cancellationToken
-				);
-			}
-			return result;
-		}
+      if (result) {
+        return await nugetProject.PackagesConfigNuGetProject.UninstallPackageAsync (
+          new PackageIdentity (PackageId, Version),
+          new NuGetProjectContext (solutionManager.Settings),
+          cancellationToken
+        );
+      }
+      return result;
+    }
 
-		bool ShouldForceUninstall ()
-		{
-			AlertButton result = MessageService.AskQuestion (
-				GettextCatalog.GetString ("Unable to restore {0} package before removing. Do you want to force the NuGet package to be removed?", PackageId),
-				GettextCatalog.GetString ("Forcing a NuGet package to be removed may break the build."),
-				AlertButton.Yes,
-				AlertButton.No);
+    bool ShouldForceUninstall ()
+    {
+      AlertButton result = MessageService.AskQuestion (
+        GettextCatalog.GetString ("Unable to restore {0} package before removing. Do you want to force the NuGet package to be removed?", PackageId),
+        GettextCatalog.GetString ("Forcing a NuGet package to be removed may break the build."),
+        AlertButton.Yes,
+        AlertButton.No);
 
-			return result == AlertButton.Yes;
-		}
+      return result == AlertButton.Yes;
+    }
 
-		Task ForceUninstall ()
-		{
-			var uninstaller = new NuGetPackageUninstaller (dotNetProject, packagePathResolver);
-			return uninstaller.ForceUninstall (PackageId, Version);
-		}
-	}
+    Task ForceUninstall ()
+    {
+      var uninstaller = new NuGetPackageUninstaller (dotNetProject, packagePathResolver);
+      return uninstaller.ForceUninstall (PackageId, Version);
+    }
+  }
 }
 

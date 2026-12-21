@@ -29,7 +29,7 @@ namespace NUnit.Framework.Constraints.Tests
     [TestFixture]
     public class SubstringConstraintTests : ConstraintTestBase, IExpectException
     {
-		[SetUp]
+    [SetUp]
         public void SetUp()
         {
             theConstraint = new SubstringConstraint("hello");
@@ -59,7 +59,7 @@ namespace NUnit.Framework.Constraints.Tests
     [TestFixture]
     public class SubstringConstraintTestsIgnoringCase : ConstraintTestBase
     {
-		[SetUp]
+    [SetUp]
         public void SetUp()
         {
             theConstraint = new SubstringConstraint("hello").IgnoreCase;

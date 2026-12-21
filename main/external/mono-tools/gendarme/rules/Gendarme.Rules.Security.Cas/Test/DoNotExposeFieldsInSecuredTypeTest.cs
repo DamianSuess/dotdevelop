@@ -2,7 +2,7 @@
 // Unit tests for DoNotExposeFieldsInSecuredTypeRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005,2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,103 +36,103 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security {
 
-	[TestFixture]
-	public class DoNotExposeFieldsInSecuredTypeTest : TypeRuleTestFixture<DoNotExposeFieldsInSecuredTypeRule> {
+  [TestFixture]
+  public class DoNotExposeFieldsInSecuredTypeTest : TypeRuleTestFixture<DoNotExposeFieldsInSecuredTypeRule> {
 
-		[SecurityPermission (System.Security.Permissions.SecurityAction.InheritanceDemand, Unrestricted = true)]
-		class NonVisibleClass {
+    [SecurityPermission (System.Security.Permissions.SecurityAction.InheritanceDemand, Unrestricted = true)]
+    class NonVisibleClass {
 
-			public object Field = new object ();
+      public object Field = new object ();
 
-			public NonVisibleClass ()
-			{
-			}
-		}
+      public NonVisibleClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NonVisible ()
-		{
-			AssertRuleDoesNotApply<NonVisibleClass> ();
-		}
+    [Test]
+    public void NonVisible ()
+    {
+      AssertRuleDoesNotApply<NonVisibleClass> ();
+    }
 
-		public class NoSecurityClass {
+    public class NoSecurityClass {
 
-			public object Field = new object ();
+      public object Field = new object ();
 
-			public NoSecurityClass ()
-			{
-			}
-		}
+      public NoSecurityClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NoSecurity ()
-		{
-			AssertRuleDoesNotApply<NoSecurityClass> ();
-		}
+    [Test]
+    public void NoSecurity ()
+    {
+      AssertRuleDoesNotApply<NoSecurityClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.Deny, Unrestricted = true)]
-		public class NoDemandClass {
+    [SecurityPermission (SecurityAction.Deny, Unrestricted = true)]
+    public class NoDemandClass {
 
-			public object Field = new object ();
+      public object Field = new object ();
 
-			public NoDemandClass ()
-			{
-			}
-		}
+      public NoDemandClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NoDemand ()
-		{
-			AssertRuleDoesNotApply<NoDemandClass> ();
-		}
+    [Test]
+    public void NoDemand ()
+    {
+      AssertRuleDoesNotApply<NoDemandClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
-		public class NoVisibleFieldClass {
+    [SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
+    public class NoVisibleFieldClass {
 
-			private object Field = new object ();
-			internal string FieldToo = String.Empty;
+      private object Field = new object ();
+      internal string FieldToo = String.Empty;
 
-			public NoVisibleFieldClass ()
-			{
-			}
-		}
+      public NoVisibleFieldClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NoVisibleField ()
-		{
-			AssertRuleSuccess<NoVisibleFieldClass> ();
-		}
+    [Test]
+    public void NoVisibleField ()
+    {
+      AssertRuleSuccess<NoVisibleFieldClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
-		public class LinkDemandWithFieldClass {
+    [SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
+    public class LinkDemandWithFieldClass {
 
-			public object Field = new object ();
+      public object Field = new object ();
 
-			public LinkDemandWithFieldClass ()
-			{
-			}
-		}
+      public LinkDemandWithFieldClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void LinkDemandWithField ()
-		{
-			AssertRuleFailure<LinkDemandWithFieldClass> (1);
-		}
+    [Test]
+    public void LinkDemandWithField ()
+    {
+      AssertRuleFailure<LinkDemandWithFieldClass> (1);
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
-		public class DemandWithFieldClass {
+    [SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
+    public class DemandWithFieldClass {
 
-			public object Field = new object ();
+      public object Field = new object ();
 
-			public DemandWithFieldClass ()
-			{
-			}
-		}
+      public DemandWithFieldClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void DemandWithField ()
-		{
-			AssertRuleFailure<DemandWithFieldClass> (1);
-		}
-	}
+    [Test]
+    public void DemandWithField ()
+    {
+      AssertRuleFailure<DemandWithFieldClass> (1);
+    }
+  }
 }

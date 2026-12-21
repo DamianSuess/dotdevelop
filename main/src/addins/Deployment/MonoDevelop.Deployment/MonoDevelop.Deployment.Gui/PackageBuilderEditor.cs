@@ -36,33 +36,33 @@ using Mono.Addins;
 
 namespace MonoDevelop.Deployment.Gui
 {
-	internal class PackageBuilderEditor: HBox
-	{
-		public PackageBuilderEditor (PackageBuilder target)
-		{
-			try {
-				IPackageBuilderEditor editor = GetEditor (target);
-				if (editor != null)
-					PackStart (editor.CreateEditor (target), true, true, 0);
-			} catch (Exception ex) {
-				LoggingService.LogError (ex.ToString ());
-				PackStart (new Gtk.Label ("Could not create editor for deploy target of type " + target), false, true, 0);
-			}
-			ShowAll ();
-		}
-		
-		public static bool HasEditor (PackageBuilder target)
-		{
-			return GetEditor (target) != null;
-		}
-		
-		static IPackageBuilderEditor GetEditor (PackageBuilder builder)
-		{
-			foreach (IPackageBuilderEditor editor in AddinManager.GetExtensionObjects ("/MonoDevelop/Deployment/PackageBuilderEditors", false)) {
-				if (editor.CanEdit (builder))
-					return editor;
-			}
-			return null;
-		}
-	}
+  internal class PackageBuilderEditor: HBox
+  {
+    public PackageBuilderEditor (PackageBuilder target)
+    {
+      try {
+        IPackageBuilderEditor editor = GetEditor (target);
+        if (editor != null)
+          PackStart (editor.CreateEditor (target), true, true, 0);
+      } catch (Exception ex) {
+        LoggingService.LogError (ex.ToString ());
+        PackStart (new Gtk.Label ("Could not create editor for deploy target of type " + target), false, true, 0);
+      }
+      ShowAll ();
+    }
+    
+    public static bool HasEditor (PackageBuilder target)
+    {
+      return GetEditor (target) != null;
+    }
+    
+    static IPackageBuilderEditor GetEditor (PackageBuilder builder)
+    {
+      foreach (IPackageBuilderEditor editor in AddinManager.GetExtensionObjects ("/MonoDevelop/Deployment/PackageBuilderEditors", false)) {
+        if (editor.CanEdit (builder))
+          return editor;
+      }
+      return null;
+    }
+  }
 }

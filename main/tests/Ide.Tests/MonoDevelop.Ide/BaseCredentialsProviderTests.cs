@@ -31,60 +31,60 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide
 {
-	[TestFixture]
-	public abstract class BaseCredentialsProviderTests : IdeTestBase
-	{
-		static readonly string mockUser = "md_test_" + Guid.NewGuid ();
-		static readonly Uri mockUrl = new Uri ("ftp://" + Path.GetRandomFileName () + ".randomdomain");
-		static readonly string mockPass = "123secure_password!123";
+  [TestFixture]
+  public abstract class BaseCredentialsProviderTests : IdeTestBase
+  {
+    static readonly string mockUser = "md_test_" + Guid.NewGuid ();
+    static readonly Uri mockUrl = new Uri ("ftp://" + Path.GetRandomFileName () + ".randomdomain");
+    static readonly string mockPass = "123secure_password!123";
 
-		protected abstract IPasswordProvider GetPasswordProvider ();
+    protected abstract IPasswordProvider GetPasswordProvider ();
 
-		[Test]
-		public void InternetPassword_AddGetDelete ()
-		{
-			var provider = GetPasswordProvider ();
+    [Test]
+    public void InternetPassword_AddGetDelete ()
+    {
+      var provider = GetPasswordProvider ();
 
-			// Test adding.
-			provider.AddWebPassword (mockUrl, mockPass);
-			string pass = provider.GetWebPassword (mockUrl);
-			Assert.AreEqual (mockPass, pass);
+      // Test adding.
+      provider.AddWebPassword (mockUrl, mockPass);
+      string pass = provider.GetWebPassword (mockUrl);
+      Assert.AreEqual (mockPass, pass);
 
-			// Test replacing.
-			string newPass = mockPass + "2";
-			provider.AddWebPassword (mockUrl, newPass);
-			pass = provider.GetWebPassword (mockUrl);
-			Assert.AreEqual (newPass, pass);
+      // Test replacing.
+      string newPass = mockPass + "2";
+      provider.AddWebPassword (mockUrl, newPass);
+      pass = provider.GetWebPassword (mockUrl);
+      Assert.AreEqual (newPass, pass);
 
-			// Test removing.
-			provider.RemoveWebPassword (mockUrl);
-			pass = provider.GetWebPassword (mockUrl);
-			Assert.IsNull (pass);
-		}
+      // Test removing.
+      provider.RemoveWebPassword (mockUrl);
+      pass = provider.GetWebPassword (mockUrl);
+      Assert.IsNull (pass);
+    }
 
-		[Test]
-		public void InternetPassword_AddGetDeleteWithUsername ()
-		{
-			var provider = GetPasswordProvider ();
+    [Test]
+    public void InternetPassword_AddGetDeleteWithUsername ()
+    {
+      var provider = GetPasswordProvider ();
 
-			// Test adding.
-			provider.AddWebUserNameAndPassword (mockUrl, mockUser, mockPass);
-			Tuple<string, string> pair = provider.GetWebUserNameAndPassword (mockUrl);
-			Assert.AreEqual (mockUser, pair.Item1);
-			Assert.AreEqual (mockPass, pair.Item2);
+      // Test adding.
+      provider.AddWebUserNameAndPassword (mockUrl, mockUser, mockPass);
+      Tuple<string, string> pair = provider.GetWebUserNameAndPassword (mockUrl);
+      Assert.AreEqual (mockUser, pair.Item1);
+      Assert.AreEqual (mockPass, pair.Item2);
 
-			// Test replacing.
-			string newPass = mockPass + "2";
-			provider.AddWebUserNameAndPassword (mockUrl, mockUser, newPass);
-			pair = provider.GetWebUserNameAndPassword (mockUrl);
-			Assert.AreEqual (mockUser, pair.Item1);
-			Assert.AreEqual (newPass, pair.Item2);
+      // Test replacing.
+      string newPass = mockPass + "2";
+      provider.AddWebUserNameAndPassword (mockUrl, mockUser, newPass);
+      pair = provider.GetWebUserNameAndPassword (mockUrl);
+      Assert.AreEqual (mockUser, pair.Item1);
+      Assert.AreEqual (newPass, pair.Item2);
 
-			// Test removing.
-			provider.RemoveWebUserNameAndPassword (mockUrl);
-			pair = provider.GetWebUserNameAndPassword (mockUrl);
-			Assert.IsNull (pair);
-		}
-	}
+      // Test removing.
+      provider.RemoveWebUserNameAndPassword (mockUrl);
+      pair = provider.GetWebUserNameAndPassword (mockUrl);
+      Assert.IsNull (pair);
+    }
+  }
 }
 

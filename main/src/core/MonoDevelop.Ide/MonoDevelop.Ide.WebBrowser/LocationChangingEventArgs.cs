@@ -30,32 +30,32 @@ using System;
 
 namespace MonoDevelop.Ide.WebBrowser
 {
-	
-	
-	public class LocationChangingEventArgs : EventArgs
-	{
-		bool isNewWindow;
-		string nextLocation;
-		bool suppressChange;
-		
-		public LocationChangingEventArgs (string nextLocation, bool isNewWindow)
-		{
-			this.nextLocation = nextLocation;
-			this.isNewWindow = isNewWindow;
-		}
-		
-		public bool IsNewWindow {
-			get { return isNewWindow; }
-		}
+  
+  
+  public class LocationChangingEventArgs : EventArgs
+  {
+    bool isNewWindow;
+    string nextLocation;
+    bool suppressChange;
+    
+    public LocationChangingEventArgs (string nextLocation, bool isNewWindow)
+    {
+      this.nextLocation = nextLocation;
+      this.isNewWindow = isNewWindow;
+    }
+    
+    public bool IsNewWindow {
+      get { return isNewWindow; }
+    }
 
-		public string NextLocation {
-			get { return nextLocation; }
-		}
+    public string NextLocation {
+      get { return nextLocation; }
+    }
 
-		public bool SuppressChange {
-			get { return suppressChange; }
-			set { suppressChange = value; }
-		}
-		
-	}
+    public bool SuppressChange {
+      get { return suppressChange; }
+      set { suppressChange = value; }
+    }
+    
+  }
 }

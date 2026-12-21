@@ -26,29 +26,29 @@
 using System;
 namespace MonoDevelop.DotNetCore
 {
-	static class DotNetCoreDownloadUrl
-	{
-		static readonly string BaseDotNetCoreDownloadUrl = "https://aka.ms/vs/mac/install-netcore{0}";
+  static class DotNetCoreDownloadUrl
+  {
+    static readonly string BaseDotNetCoreDownloadUrl = "https://aka.ms/vs/mac/install-netcore{0}";
 
-		public static string GetDotNetCoreDownloadUrl (string version = "")
-		{
-			if (string.IsNullOrEmpty (version))
-				return string.Format (BaseDotNetCoreDownloadUrl, string.Empty);
+    public static string GetDotNetCoreDownloadUrl (string version = "")
+    {
+      if (string.IsNullOrEmpty (version))
+        return string.Format (BaseDotNetCoreDownloadUrl, string.Empty);
 
-			if (DotNetCoreVersion.TryParse (version, out var dotNetCoreVersion)) {
-				return GetDotNetCoreDownloadUrl (dotNetCoreVersion);
-			}
+      if (DotNetCoreVersion.TryParse (version, out var dotNetCoreVersion)) {
+        return GetDotNetCoreDownloadUrl (dotNetCoreVersion);
+      }
 
-			return "https://dotnet.microsoft.com/download";
-		}
+      return "https://dotnet.microsoft.com/download";
+    }
 
-		public static string GetDotNetCoreDownloadUrl (DotNetCoreVersion version)
-		{
-			//special case for 2.0, 3.0, ..
-			if (version.Minor == 0)
-				return string.Format (BaseDotNetCoreDownloadUrl, version.Major);
+    public static string GetDotNetCoreDownloadUrl (DotNetCoreVersion version)
+    {
+      //special case for 2.0, 3.0, ..
+      if (version.Minor == 0)
+        return string.Format (BaseDotNetCoreDownloadUrl, version.Major);
 
-			return string.Format (BaseDotNetCoreDownloadUrl, $"{version.Major}{version.Minor}");
-		}
-	}
+      return string.Format (BaseDotNetCoreDownloadUrl, $"{version.Major}{version.Minor}");
+    }
+  }
 }

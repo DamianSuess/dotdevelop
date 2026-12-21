@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class DatePickerTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new DatePicker ();
-		}
-	}
+  public class DatePickerTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new DatePicker ();
+    }
+  }
 }
 

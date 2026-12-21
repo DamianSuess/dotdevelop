@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class OperatorIsCanBeUsedIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"
+  [TestFixture]
+  public class OperatorIsCanBeUsedIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"
 using System;
 using System.Linq;
 using System.Reflection;
@@ -50,12 +50,12 @@ namespace Demo
 			int a = 1;
 			if (typeof (int) == a.GetType()){}}}}
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			
-			CheckFix(context, issues, @"
+      
+      CheckFix(context, issues, @"
 using System;
 using System.Linq;
 using System.Reflection;
@@ -70,12 +70,12 @@ namespace Demo
 			if (a is int) {
 			}}}}
 ");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"
 using System;
 using System.Linq;
 using System.Reflection;
@@ -89,11 +89,11 @@ namespace Demo
 			int a = 1;
 			if (a.GetType() == typeof (int)){}}}}
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			CheckFix(context, issues, @"
+      CheckFix(context, issues, @"
 using System;
 using System.Linq;
 using System.Reflection;
@@ -108,12 +108,12 @@ namespace Demo
 			if (a is int) {
 			}}}}
 ");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase3()
-		{
-			var input = @"
+    [Test]
+    public void TestInspectorCase3()
+    {
+      var input = @"
 using System;
 using System.Linq;
 using System.Reflection;
@@ -127,12 +127,12 @@ namespace Demo
 		{
 		if (BaseClass.a.GetType() == typeof (int)){}}}}
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			
-			
-			CheckFix(context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      
+      
+      CheckFix(context, issues, @"
 using System;
 using System.Linq;
 using System.Reflection;
@@ -147,12 +147,12 @@ namespace Demo
 			if (BaseClass.a is int) {
 			}}}}
 ");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase4()
-		{
-			var input = @"
+    [Test]
+    public void TestInspectorCase4()
+    {
+      var input = @"
 using System;
 using System.Reflection;
 
@@ -167,11 +167,11 @@ namespace Demo
 		{
 			BaseClass b = new BaseClass();if (typeof (TestClass) == b.GetType()){}}}}
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			CheckFix(context, issues, @"
+      CheckFix(context, issues, @"
 using System;
 using System.Reflection;
 
@@ -188,12 +188,12 @@ namespace Demo
 			if (b is TestClass) {
 			}}}}
 ");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase5()
-		{
-			var input = @"
+    [Test]
+    public void TestInspectorCase5()
+    {
+      var input = @"
 using System;
 using System.Reflection;
 
@@ -215,15 +215,15 @@ namespace Demo
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestResharperDisable()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisable()
+    {
+      var input = @"using System;
 using System.Linq;
 using System.Reflection;
 
@@ -243,10 +243,10 @@ namespace Demo
 		}
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new OperatorIsCanBeUsedIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }

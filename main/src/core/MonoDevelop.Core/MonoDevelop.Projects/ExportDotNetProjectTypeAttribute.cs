@@ -28,18 +28,18 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects
 {
-	public class ExportDotNetProjectTypeAttribute: ExportProjectTypeAttribute
-	{
-		protected ExportDotNetProjectTypeAttribute ()
-		{
-		}
+  public class ExportDotNetProjectTypeAttribute: ExportProjectTypeAttribute
+  {
+    protected ExportDotNetProjectTypeAttribute ()
+    {
+    }
 
-		public ExportDotNetProjectTypeAttribute ([NodeAttribute ("guid")] string guid, [NodeAttribute("language")] string language): base (guid)
-		{
-		}
+    public ExportDotNetProjectTypeAttribute ([NodeAttribute ("guid")] string guid, [NodeAttribute("language")] string language): base (guid)
+    {
+    }
 
-		[NodeAttribute ("language", Required=true)]
-		public string Language { get; set; }
-	}
+    [NodeAttribute ("language", Required=true)]
+    public string Language { get; set; }
+  }
 }
 

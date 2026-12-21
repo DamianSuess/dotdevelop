@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertToLambdaExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestReturn ()
-		{
-			Test<ConvertToLambdaExpressionIssue> (@"
+  [TestFixture]
+  public class ConvertToLambdaExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestReturn ()
+    {
+      Test<ConvertToLambdaExpressionIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -51,12 +51,12 @@ class TestClass
 		System.Func<int, int> f = i => i + 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExpressionStatement ()
-		{
-			Test<ConvertToLambdaExpressionIssue> (@"
+    [Test]
+    public void TestExpressionStatement ()
+    {
+      Test<ConvertToLambdaExpressionIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -73,12 +73,12 @@ class TestClass
 		System.Action<int> f = i => System.Console.Write (i);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertToLambdaExpressionIssue> (@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertToLambdaExpressionIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -89,13 +89,13 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestAssignmentExpression ()
-		{
-			TestWrongContext<ConvertToLambdaExpressionIssue>(@"
+    [Test]
+    public void TestAssignmentExpression ()
+    {
+      TestWrongContext<ConvertToLambdaExpressionIssue>(@"
 using System;
 public class Test
 {
@@ -109,16 +109,16 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 14840 - Incorrect "can be converted to expression" suggestion
-		/// </summary>
-		[Test]
-		public void TestBug14840 ()
-		{
-			TestWrongContext<ConvertToLambdaExpressionIssue>(@"using System;
+    /// <summary>
+    /// Bug 14840 - Incorrect "can be converted to expression" suggestion
+    /// </summary>
+    [Test]
+    public void TestBug14840 ()
+    {
+      TestWrongContext<ConvertToLambdaExpressionIssue>(@"using System;
 using System.Collections.Generic;
 
 class C
@@ -132,12 +132,12 @@ class C
 		Foo (c => { t = c; });
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAnonymousMethod ()
-		{
-			Test<ConvertToLambdaExpressionIssue> (@"
+    [Test]
+    public void TestAnonymousMethod ()
+    {
+      Test<ConvertToLambdaExpressionIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -154,13 +154,13 @@ class TestClass
 		System.Action a = () => System.Console.WriteLine ();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestAnonymousFunction ()
-		{
-			Test<ConvertToLambdaExpressionIssue> (@"
+    [Test]
+    public void TestAnonymousFunction ()
+    {
+      Test<ConvertToLambdaExpressionIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -177,12 +177,12 @@ class TestClass
 		System.Func<int, int> f = (int i) => i + 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAnonymousMethodWithoutParameterList ()
-		{
-			TestWrongContext<ConvertToLambdaExpressionIssue> (@"
+    [Test]
+    public void TestAnonymousMethodWithoutParameterList ()
+    {
+      TestWrongContext<ConvertToLambdaExpressionIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -192,16 +192,16 @@ class TestClass
 		};
 	}
 }");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 22106 - Applying suggested fix causes error
-		/// </summary>
-		[Test]
-		public void TestBug22106 ()
-		{
-			TestWrongContext<ConvertToLambdaExpressionIssue> (@"
+    /// <summary>
+    /// Bug 22106 - Applying suggested fix causes error
+    /// </summary>
+    [Test]
+    public void TestBug22106 ()
+    {
+      TestWrongContext<ConvertToLambdaExpressionIssue> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -212,7 +212,7 @@ class TestClass
 				});
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

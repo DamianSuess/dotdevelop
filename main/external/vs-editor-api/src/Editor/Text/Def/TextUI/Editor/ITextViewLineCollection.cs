@@ -34,7 +34,7 @@ namespace Microsoft.VisualStudio.Text.Editor
     /// corresponds to one pixel on the display.</para>
     /// </remarks>
     public interface ITextViewLineCollection : IList<ITextViewLine>
-	{
+  {
         /// <summary>
         /// Determines whether the specified buffer position is contained by any of the <see cref="ITextViewLine"/> objects in the collection.
         /// </summary>

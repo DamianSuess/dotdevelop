@@ -41,76 +41,76 @@ using UnitTests;
 
 namespace MonoDevelop.AspNet.Tests.Razor
 {
-	[TestFixture]
-	public class RazorParserTests : TestBase
-	{
-		Solution solution;
+  [TestFixture]
+  public class RazorParserTests : TestBase
+  {
+    Solution solution;
 
-		[TearDown]
-		public override void TearDown ()
-		{
-			if (solution != null) {
-				TypeSystemServiceTestExtensions.UnloadSolution (solution);
-				solution.Dispose ();
-			}
-			base.TearDown ();
-		}
+    [TearDown]
+    public override void TearDown ()
+    {
+      if (solution != null) {
+        TypeSystemServiceTestExtensions.UnloadSolution (solution);
+        solution.Dispose ();
+      }
+      base.TearDown ();
+    }
 
-		[Test]
-		public async Task PreprocessedFileUsesPreprocessorRazorHost ()
-		{
-			var document = await Parse ("@{ }", isPreprocessed: true);
-			var method = document.PageInfo.CSharpSyntaxTree
-				.GetRoot ()
-				.DescendantNodes ()
-				.OfType <MethodDeclarationSyntax> ()
-				.FirstOrDefault (m => m.Identifier.ValueText == "Generate");
+    [Test]
+    public async Task PreprocessedFileUsesPreprocessorRazorHost ()
+    {
+      var document = await Parse ("@{ }", isPreprocessed: true);
+      var method = document.PageInfo.CSharpSyntaxTree
+        .GetRoot ()
+        .DescendantNodes ()
+        .OfType <MethodDeclarationSyntax> ()
+        .FirstOrDefault (m => m.Identifier.ValueText == "Generate");
 
-			Assert.IsNotNull (method);
-		}
+      Assert.IsNotNull (method);
+    }
 
-		async Task<RazorCSharpParsedDocument> Parse (string text, bool isPreprocessed)
-		{
-			var project = Services.ProjectService.CreateDotNetProject ("C#", "AspNetApp");
+    async Task<RazorCSharpParsedDocument> Parse (string text, bool isPreprocessed)
+    {
+      var project = Services.ProjectService.CreateDotNetProject ("C#", "AspNetApp");
 
-			project.FileName = UnitTests.TestBase.GetTempFile (".csproj");
-			string file = UnitTests.TestBase.GetTempFile (".cshtml");
-			ProjectFile projectFile = project.AddFile (file);
-			if (isPreprocessed)
-				projectFile.Generator = "RazorTemplatePreprocessor";
+      project.FileName = UnitTests.TestBase.GetTempFile (".csproj");
+      string file = UnitTests.TestBase.GetTempFile (".cshtml");
+      ProjectFile projectFile = project.AddFile (file);
+      if (isPreprocessed)
+        projectFile.Generator = "RazorTemplatePreprocessor";
 
-			var sev = new TestViewContent ();
-			await sev.Initialize (new FileDescriptor (file, null, project), null);
-			sev.Text = text;
-			sev.Editor.FileName = sev.FilePath;
+      var sev = new TestViewContent ();
+      await sev.Initialize (new FileDescriptor (file, null, project), null);
+      sev.Text = text;
+      sev.Editor.FileName = sev.FilePath;
 
-			solution = new MonoDevelop.Projects.Solution ();
-			solution.DefaultSolutionFolder.AddItem (project);
-			solution.AddConfiguration ("", true);
-			await TypeSystemServiceTestExtensions.LoadSolution (solution);
+      solution = new MonoDevelop.Projects.Solution ();
+      solution.DefaultSolutionFolder.AddItem (project);
+      solution.AddConfiguration ("", true);
+      await TypeSystemServiceTestExtensions.LoadSolution (solution);
 
-			var parser = new RazorTestingParser {
-				Editor = sev.Editor
-			};
-			var options = new ParseOptions {
-				Project = project,
-				FileName = file,
-				Content = new StringTextSource (text)
-			};
-			return (RazorCSharpParsedDocument)parser.Parse (options, default(CancellationToken)).Result;
-		}
-	}
+      var parser = new RazorTestingParser {
+        Editor = sev.Editor
+      };
+      var options = new ParseOptions {
+        Project = project,
+        FileName = file,
+        Content = new StringTextSource (text)
+      };
+      return (RazorCSharpParsedDocument)parser.Parse (options, default(CancellationToken)).Result;
+    }
+  }
 
-	public class RazorTestingParser : RazorCSharpParser
-	{
-		public TextEditor Editor { get; set; }
+  public class RazorTestingParser : RazorCSharpParser
+  {
+    public TextEditor Editor { get; set; }
 
-		public override System.Threading.Tasks.Task<ParsedDocument> Parse (ParseOptions parseOptions, System.Threading.CancellationToken cancellationToken)
-		{
-			Editor.FileName = parseOptions.FileName;
-			OpenDocuments.Add (new OpenRazorDocument (Editor));
-			return base.Parse (parseOptions, cancellationToken);
-		}
-	}
+    public override System.Threading.Tasks.Task<ParsedDocument> Parse (ParseOptions parseOptions, System.Threading.CancellationToken cancellationToken)
+    {
+      Editor.FileName = parseOptions.FileName;
+      OpenDocuments.Add (new OpenRazorDocument (Editor));
+      return base.Parse (parseOptions, cancellationToken);
+    }
+  }
 }
 

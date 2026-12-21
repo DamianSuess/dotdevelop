@@ -31,107 +31,107 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.Templates
 {
-	[TestFixture]
-	public class TemplateConditionEvaluatorTests
-	{
-		ProjectCreateInformation projectCreateInfo;
+  [TestFixture]
+  public class TemplateConditionEvaluatorTests
+  {
+    ProjectCreateInformation projectCreateInfo;
 
-		[SetUp]
-		public void Init ()
-		{
-			projectCreateInfo = new ProjectCreateInformation ();
-		}
+    [SetUp]
+    public void Init ()
+    {
+      projectCreateInfo = new ProjectCreateInformation ();
+    }
 
-		bool EvaluateCondition (string condition)
-		{
-			return  TemplateConditionEvaluator.EvaluateCondition (projectCreateInfo.Parameters, condition);
-		}
+    bool EvaluateCondition (string condition)
+    {
+      return  TemplateConditionEvaluator.EvaluateCondition (projectCreateInfo.Parameters, condition);
+    }
 
-		[Test]
-		public void UnknownParameterUsedInCondition ()
-		{
-			bool result = EvaluateCondition ("UnknownCondition");
+    [Test]
+    public void UnknownParameterUsedInCondition ()
+    {
+      bool result = EvaluateCondition ("UnknownCondition");
 
-			Assert.IsFalse (result);
-		}
+      Assert.IsFalse (result);
+    }
 
-		[Test]
-		public void WhitespaceOnlyInCondition ()
-		{
-			bool result = EvaluateCondition ("    ");
+    [Test]
+    public void WhitespaceOnlyInCondition ()
+    {
+      bool result = EvaluateCondition ("    ");
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void NullUsedInCondition ()
-		{
-			bool result = EvaluateCondition (null);
+    [Test]
+    public void NullUsedInCondition ()
+    {
+      bool result = EvaluateCondition (null);
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void EmptyStringUsedInCondition ()
-		{
-			bool result = EvaluateCondition (String.Empty);
+    [Test]
+    public void EmptyStringUsedInCondition ()
+    {
+      bool result = EvaluateCondition (String.Empty);
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void KnownParameterWhichIsFalseUsedInCondition ()
-		{
-			projectCreateInfo.Parameters ["test"] = false.ToString ();
-			bool result = EvaluateCondition ("test");
+    [Test]
+    public void KnownParameterWhichIsFalseUsedInCondition ()
+    {
+      projectCreateInfo.Parameters ["test"] = false.ToString ();
+      bool result = EvaluateCondition ("test");
 
-			Assert.IsFalse (result);
-		}
+      Assert.IsFalse (result);
+    }
 
-		[Test]
-		public void KnownParameterWhichIsTrueUsedInCondition ()
-		{
-			projectCreateInfo.Parameters ["test"] = true.ToString ();
-			bool result = EvaluateCondition ("test");
+    [Test]
+    public void KnownParameterWhichIsTrueUsedInCondition ()
+    {
+      projectCreateInfo.Parameters ["test"] = true.ToString ();
+      bool result = EvaluateCondition ("test");
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void KnownParameterWhichIsTrueUsedInConditionWithWhitespaceAtStartAndEndOfCondition ()
-		{
-			projectCreateInfo.Parameters ["test"] = true.ToString ();
-			bool result = EvaluateCondition ("  test  ");
+    [Test]
+    public void KnownParameterWhichIsTrueUsedInConditionWithWhitespaceAtStartAndEndOfCondition ()
+    {
+      projectCreateInfo.Parameters ["test"] = true.ToString ();
+      bool result = EvaluateCondition ("  test  ");
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void KnownParameterWhichIsFalseUsedInConditionWithNotOperator ()
-		{
-			projectCreateInfo.Parameters ["test"] = false.ToString ();
-			bool result = EvaluateCondition ("!test");
+    [Test]
+    public void KnownParameterWhichIsFalseUsedInConditionWithNotOperator ()
+    {
+      projectCreateInfo.Parameters ["test"] = false.ToString ();
+      bool result = EvaluateCondition ("!test");
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void KnownParameterWhichIsTrueUsedInConditionWithNotOperator ()
-		{
-			projectCreateInfo.Parameters ["test"] = true.ToString ();
-			bool result = EvaluateCondition ("!test");
+    [Test]
+    public void KnownParameterWhichIsTrueUsedInConditionWithNotOperator ()
+    {
+      projectCreateInfo.Parameters ["test"] = true.ToString ();
+      bool result = EvaluateCondition ("!test");
 
-			Assert.IsFalse (result);
-		}
+      Assert.IsFalse (result);
+    }
 
-		[Test]
-		public void KnownParameterWhichIsFalseUsedInConditionWithNotOperatorWithWhitespace ()
-		{
-			projectCreateInfo.Parameters ["test"] = false.ToString ();
-			bool result = EvaluateCondition (" ! test");
+    [Test]
+    public void KnownParameterWhichIsFalseUsedInConditionWithNotOperatorWithWhitespace ()
+    {
+      projectCreateInfo.Parameters ["test"] = false.ToString ();
+      bool result = EvaluateCondition (" ! test");
 
-			Assert.IsTrue (result);
-		}
-	}
+      Assert.IsTrue (result);
+    }
+  }
 }
 

@@ -29,70 +29,70 @@ using MonoDevelop.Projects.Utility;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	static class FileUtil
-	{
-		public static TextFormatInfo GetTextFormatInfo (string file)
-		{
-			var info = new TextFormatInfo ();
+  static class FileUtil
+  {
+    public static TextFormatInfo GetTextFormatInfo (string file)
+    {
+      var info = new TextFormatInfo ();
 
-			string newLine = null;
-			ByteOrderMark bom;
+      string newLine = null;
+      ByteOrderMark bom;
 
-			using (FileStream fs = File.OpenRead (file)) {
-				byte[] buf = new byte [1024];
-				int nread, i;
+      using (FileStream fs = File.OpenRead (file)) {
+        byte[] buf = new byte [1024];
+        int nread, i;
 
-				if ((nread = fs.Read (buf, 0, buf.Length)) <= 0)
-					return info;
+        if ((nread = fs.Read (buf, 0, buf.Length)) <= 0)
+          return info;
 
-				if (ByteOrderMark.TryParse (buf, nread, out bom))
-					i = bom.Length;
-				else
-					i = 0;
+        if (ByteOrderMark.TryParse (buf, nread, out bom))
+          i = bom.Length;
+        else
+          i = 0;
 
-				do {
-					// Read to the first newline to figure out which line endings this file is using
-					while (i < nread) {
-						if (buf[i] == '\r') {
-							newLine = "\r\n";
-							break;
-						} else if (buf[i] == '\n') {
-							newLine = "\n";
-							break;
-						}
+        do {
+          // Read to the first newline to figure out which line endings this file is using
+          while (i < nread) {
+            if (buf[i] == '\r') {
+              newLine = "\r\n";
+              break;
+            } else if (buf[i] == '\n') {
+              newLine = "\n";
+              break;
+            }
 
-						i++;
-					}
+            i++;
+          }
 
-					if (newLine == null) {
-						if ((nread = fs.Read (buf, 0, buf.Length)) <= 0) {
-							newLine = "\n";
-							break;
-						}
+          if (newLine == null) {
+            if ((nread = fs.Read (buf, 0, buf.Length)) <= 0) {
+              newLine = "\n";
+              break;
+            }
 
-						i = 0;
-					}
-				} while (newLine == null);
+            i = 0;
+          }
+        } while (newLine == null);
 
-				// Check for a blank line at the end
-				info.EndsWithEmptyLine = fs.Seek (-1, SeekOrigin.End) > 0 && fs.ReadByte () == (int) '\n';
-				info.NewLine = newLine;
-				info.ByteOrderMark = bom;
-				return info;
-			}
-		}
-	}
+        // Check for a blank line at the end
+        info.EndsWithEmptyLine = fs.Seek (-1, SeekOrigin.End) > 0 && fs.ReadByte () == (int) '\n';
+        info.NewLine = newLine;
+        info.ByteOrderMark = bom;
+        return info;
+      }
+    }
+  }
 
-	class TextFormatInfo
-	{
-		public TextFormatInfo ()
-		{
-			NewLine = Environment.NewLine;
-		}
+  class TextFormatInfo
+  {
+    public TextFormatInfo ()
+    {
+      NewLine = Environment.NewLine;
+    }
 
-		public string NewLine { get; set; }
-		public ByteOrderMark ByteOrderMark { get; set; }
-		public bool EndsWithEmptyLine { get; set; }
-	}
+    public string NewLine { get; set; }
+    public ByteOrderMark ByteOrderMark { get; set; }
+    public bool EndsWithEmptyLine { get; set; }
+  }
 }
 

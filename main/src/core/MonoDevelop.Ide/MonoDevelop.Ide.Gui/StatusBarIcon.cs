@@ -39,54 +39,54 @@ using StockIcons = MonoDevelop.Ide.Gui.Stock;
 
 namespace MonoDevelop.Ide
 {
-	public class StatusBarIconClickedEventArgs : EventArgs
-	{
-		public StatusBarIconClickedEventArgs ()
-		{
-			Button = Xwt.PointerButton.Left;
-			Modifiers = Xwt.ModifierKeys.None;
-		}
+  public class StatusBarIconClickedEventArgs : EventArgs
+  {
+    public StatusBarIconClickedEventArgs ()
+    {
+      Button = Xwt.PointerButton.Left;
+      Modifiers = Xwt.ModifierKeys.None;
+    }
 
-		public Xwt.PointerButton Button { get; set; }
-		public Xwt.ModifierKeys Modifiers { get; set; }
-	}
+    public Xwt.PointerButton Button { get; set; }
+    public Xwt.ModifierKeys Modifiers { get; set; }
+  }
 
-	/// <summary>
-	/// The MonoDevelop status bar.
-	/// </summary>
-	public interface StatusBarIcon : IDisposable
-	{
-		/// <summary>
-		/// The title of the status icon. Used for accessibility
-		/// </summary>
-		/// <value>The title.</value>
-		string Title { get; set; }
+  /// <summary>
+  /// The MonoDevelop status bar.
+  /// </summary>
+  public interface StatusBarIcon : IDisposable
+  {
+    /// <summary>
+    /// The title of the status icon. Used for accessibility
+    /// </summary>
+    /// <value>The title.</value>
+    string Title { get; set; }
 
-		/// <summary>
-		/// Tooltip of the status icon
-		/// </summary>
-		string ToolTip { get; set; }
+    /// <summary>
+    /// Tooltip of the status icon
+    /// </summary>
+    string ToolTip { get; set; }
 
-		/// <summary>
-		/// The accessibility help message for the button
-		/// </summary>
-		/// <value>The help.</value>
-		string Help { get; set; }
+    /// <summary>
+    /// The accessibility help message for the button
+    /// </summary>
+    /// <value>The help.</value>
+    string Help { get; set; }
 
-		/// <summary>
-		/// The clicked event to subscribe mouse clicks on the icon.
-		/// </summary>
-		event EventHandler<StatusBarIconClickedEventArgs> Clicked;
-		
-		/// <summary>
-		/// The icon
-		/// </summary>
-		Xwt.Drawing.Image Image { get; set; }
-		
-		/// <summary>
-		/// Sets alert mode. The icon will flash for the provided number of seconds.
-		/// </summary>
-		void SetAlertMode (int seconds);
-	}
-	
+    /// <summary>
+    /// The clicked event to subscribe mouse clicks on the icon.
+    /// </summary>
+    event EventHandler<StatusBarIconClickedEventArgs> Clicked;
+    
+    /// <summary>
+    /// The icon
+    /// </summary>
+    Xwt.Drawing.Image Image { get; set; }
+    
+    /// <summary>
+    /// Sets alert mode. The icon will flash for the provided number of seconds.
+    /// </summary>
+    void SetAlertMode (int seconds);
+  }
+  
 }

@@ -36,54 +36,54 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	abstract class RoslynMemberNodeBuilder : TypeNodeBuilder, IAssemblyBrowserNodeBuilder
-	{
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat);
-		}
+  abstract class RoslynMemberNodeBuilder : TypeNodeBuilder, IAssemblyBrowserNodeBuilder
+  {
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat);
+    }
 
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			try {
-				if (thisNode == null || otherNode == null)
-					return -1;
-				return string.Compare (thisNode.NodeName, otherNode.NodeName, StringComparison.OrdinalIgnoreCase);
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception in assembly browser sort function.", e);
-				return -1;
-			}
-		}
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      try {
+        if (thisNode == null || otherNode == null)
+          return -1;
+        return string.Compare (thisNode.NodeName, otherNode.NodeName, StringComparison.OrdinalIgnoreCase);
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception in assembly browser sort function.", e);
+        return -1;
+      }
+    }
 
-		public Task<List<ReferenceSegment>> DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
-		{
-			return DisassembleAsync (data, navigator);
-		}
+    public Task<List<ReferenceSegment>> DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
+    {
+      return DisassembleAsync (data, navigator);
+    }
 
-		public async Task<List<ReferenceSegment>> DisassembleAsync (TextEditor data, ITreeNavigator navigator)
-		{
-			var symbol = navigator.DataItem as ISymbol;
-			if (symbol == null) {
-				data.Text = "// DataItem is no symbol " + navigator.DataItem; // should never happen
-				LoggingService.LogError ("DataItem is no symbol " + navigator.DataItem);
-				return new List<ReferenceSegment> ();
-			}
-			var location = symbol.Locations [0];
-			if (location.IsInSource) {
-				var root = await location.SourceTree.GetRootAsync ();
-				var node = root.FindNode (location.SourceSpan);
-				if (node != null) {
-					data.Text = node.ToFullString ();
-				} else {
-					data.Text = GettextCatalog.GetString ("// no source node found for {0}", symbol.MetadataName);
-				}
-			} else {
-				data.Text = "// Error: Symbol " + symbol.MetadataName + " is not in source."; // should never happen
-				LoggingService.LogError ("Symbol " + symbol.MetadataName + " is not in source.");
-			}
-			return new List<ReferenceSegment> ();
-		}
+    public async Task<List<ReferenceSegment>> DisassembleAsync (TextEditor data, ITreeNavigator navigator)
+    {
+      var symbol = navigator.DataItem as ISymbol;
+      if (symbol == null) {
+        data.Text = "// DataItem is no symbol " + navigator.DataItem; // should never happen
+        LoggingService.LogError ("DataItem is no symbol " + navigator.DataItem);
+        return new List<ReferenceSegment> ();
+      }
+      var location = symbol.Locations [0];
+      if (location.IsInSource) {
+        var root = await location.SourceTree.GetRootAsync ();
+        var node = root.FindNode (location.SourceSpan);
+        if (node != null) {
+          data.Text = node.ToFullString ();
+        } else {
+          data.Text = GettextCatalog.GetString ("// no source node found for {0}", symbol.MetadataName);
+        }
+      } else {
+        data.Text = "// Error: Symbol " + symbol.MetadataName + " is not in source."; // should never happen
+        LoggingService.LogError ("Symbol " + symbol.MetadataName + " is not in source.");
+      }
+      return new List<ReferenceSegment> ();
+    }
 
 
-	}
+  }
 }

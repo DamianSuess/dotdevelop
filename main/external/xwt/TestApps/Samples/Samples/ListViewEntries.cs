@@ -29,38 +29,38 @@ using System.IO;
 
 namespace Samples
 {
-	public class ListViewEntries: VBox
-	{
-		public ListViewEntries ()
-		{
-			ListView list = new ListView ();
-			var editableTextField = new DataField<string> ();
-			var nonEditableTextField = new DataField<string> ();
+  public class ListViewEntries: VBox
+  {
+    public ListViewEntries ()
+    {
+      ListView list = new ListView ();
+      var editableTextField = new DataField<string> ();
+      var nonEditableTextField = new DataField<string> ();
 
-			ListStore store = new ListStore (editableTextField, nonEditableTextField);
-			list.DataSource = store;
-			list.GridLinesVisible = GridLines.Horizontal;
+      ListStore store = new ListStore (editableTextField, nonEditableTextField);
+      list.DataSource = store;
+      list.GridLinesVisible = GridLines.Horizontal;
 
-			var textCellView = new TextCellView { Editable = true, TextField = editableTextField };
-			list.Columns.Add (new ListViewColumn ("Editable", textCellView));
-			list.Columns.Add (new ListViewColumn ("Not Editable", new TextCellView { Editable = false, TextField = nonEditableTextField }));
+      var textCellView = new TextCellView { Editable = true, TextField = editableTextField };
+      list.Columns.Add (new ListViewColumn ("Editable", textCellView));
+      list.Columns.Add (new ListViewColumn ("Not Editable", new TextCellView { Editable = false, TextField = nonEditableTextField }));
 
-			Random rand = new Random ();
+      Random rand = new Random ();
 
-			for (int n = 0; n < 10; n++) {
-				var r = store.AddRow ();
-				store.SetValue (r, editableTextField, "Editable value " + n);
-				store.SetValue (r, nonEditableTextField, "Non-editable value " + n);
-			}
-			PackStart (list, true);
-			var btn = new Button ("Add Row");
-			btn.Clicked += delegate {
-				var row = store.AddRow ();
-				store.SetValues (row, editableTextField, "New editable text", nonEditableTextField, "New non-editable text");
-				list.StartEditingCell (row, textCellView);
-			};
-			PackStart (btn, false, hpos: WidgetPlacement.Start);
-		}
-	}
+      for (int n = 0; n < 10; n++) {
+        var r = store.AddRow ();
+        store.SetValue (r, editableTextField, "Editable value " + n);
+        store.SetValue (r, nonEditableTextField, "Non-editable value " + n);
+      }
+      PackStart (list, true);
+      var btn = new Button ("Add Row");
+      btn.Clicked += delegate {
+        var row = store.AddRow ();
+        store.SetValues (row, editableTextField, "New editable text", nonEditableTextField, "New non-editable text");
+        list.StartEditingCell (row, textCellView);
+      };
+      PackStart (btn, false, hpos: WidgetPlacement.Start);
+    }
+  }
 }
 

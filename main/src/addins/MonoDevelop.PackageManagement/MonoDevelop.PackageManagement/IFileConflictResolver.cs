@@ -28,9 +28,9 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IFileConflictResolver
-	{
-		FileConflictAction ResolveFileConflict (string message);
-	}
+  internal interface IFileConflictResolver
+  {
+    FileConflictAction ResolveFileConflict (string message);
+  }
 }
 

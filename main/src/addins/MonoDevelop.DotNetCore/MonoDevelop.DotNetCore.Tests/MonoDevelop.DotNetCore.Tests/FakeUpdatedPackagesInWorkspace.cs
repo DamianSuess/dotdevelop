@@ -32,45 +32,45 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	class FakeUpdatedPackagesInWorkspace : IUpdatedNuGetPackagesInWorkspace
-	{
-		public List<UpdatedNuGetPackagesInProject> ProjectsWithUpdatedPackages = new List<UpdatedNuGetPackagesInProject> ();
+  class FakeUpdatedPackagesInWorkspace : IUpdatedNuGetPackagesInWorkspace
+  {
+    public List<UpdatedNuGetPackagesInProject> ProjectsWithUpdatedPackages = new List<UpdatedNuGetPackagesInProject> ();
 
-		public void AddUpdatedPackages (params PackageIdentity [] packages)
-		{
-			var updatedPackages = new UpdatedNuGetPackagesInProject (null, packages);
-			ProjectsWithUpdatedPackages.Add (updatedPackages);
-		}
+    public void AddUpdatedPackages (params PackageIdentity [] packages)
+    {
+      var updatedPackages = new UpdatedNuGetPackagesInProject (null, packages);
+      ProjectsWithUpdatedPackages.Add (updatedPackages);
+    }
 
-		public void Clear ()
-		{
-			ProjectsWithUpdatedPackages.Clear ();
-		}
+    public void Clear ()
+    {
+      ProjectsWithUpdatedPackages.Clear ();
+    }
 
-		public void CheckForUpdates ()
-		{
-		}
+    public void CheckForUpdates ()
+    {
+    }
 
-		public UpdatedNuGetPackagesInProject GetUpdatedPackages (IDotNetProject project)
-		{
-			return ProjectsWithUpdatedPackages.FirstOrDefault () ?? new UpdatedNuGetPackagesInProject (project);
-		}
+    public UpdatedNuGetPackagesInProject GetUpdatedPackages (IDotNetProject project)
+    {
+      return ProjectsWithUpdatedPackages.FirstOrDefault () ?? new UpdatedNuGetPackagesInProject (project);
+    }
 
-		public bool AnyUpdates ()
-		{
-			return ProjectsWithUpdatedPackages.Any ();
-		}
+    public bool AnyUpdates ()
+    {
+      return ProjectsWithUpdatedPackages.Any ();
+    }
 
-		public void Clear (ISolution solution)
-		{
-		}
+    public void Clear (ISolution solution)
+    {
+    }
 
-		public void CheckForUpdates (ISolution solution)
-		{
-		}
+    public void CheckForUpdates (ISolution solution)
+    {
+    }
 
-		public void CheckForUpdates (ISolution solution, ISourceRepositoryProvider sourceRepositoryProvider)
-		{
-		}
-	}
+    public void CheckForUpdates (ISolution solution, ISourceRepositoryProvider sourceRepositoryProvider)
+    {
+    }
+  }
 }

@@ -26,37 +26,37 @@
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Join string literal", Description = "Join string literals.")]
-	public class JoinStringAction : SpecializedCodeAction<BinaryOperatorExpression>
-	{
-		protected override CodeAction GetAction (RefactoringContext context, BinaryOperatorExpression node)
-		{
-			if (node.Operator != BinaryOperatorType.Add)
-				return null;
+  [ContextAction ("Join string literal", Description = "Join string literals.")]
+  public class JoinStringAction : SpecializedCodeAction<BinaryOperatorExpression>
+  {
+    protected override CodeAction GetAction (RefactoringContext context, BinaryOperatorExpression node)
+    {
+      if (node.Operator != BinaryOperatorType.Add)
+        return null;
 
-			PrimitiveExpression left;
-			var leftBinaryOperatorExpr = node.Left as BinaryOperatorExpression;
-			if (leftBinaryOperatorExpr != null && leftBinaryOperatorExpr.Operator == BinaryOperatorType.Add) {
-				left = leftBinaryOperatorExpr.Right as PrimitiveExpression;
-			} else {
-				left = node.Left as PrimitiveExpression;
-			}
-			var right = node.Right as PrimitiveExpression;
+      PrimitiveExpression left;
+      var leftBinaryOperatorExpr = node.Left as BinaryOperatorExpression;
+      if (leftBinaryOperatorExpr != null && leftBinaryOperatorExpr.Operator == BinaryOperatorType.Add) {
+        left = leftBinaryOperatorExpr.Right as PrimitiveExpression;
+      } else {
+        left = node.Left as PrimitiveExpression;
+      }
+      var right = node.Right as PrimitiveExpression;
 
-			if (left == null || right == null ||
-				!(left.Value is string) || !(right.Value is string) || !node.OperatorToken.Contains(context.Location))
-				return null;
+      if (left == null || right == null ||
+        !(left.Value is string) || !(right.Value is string) || !node.OperatorToken.Contains(context.Location))
+        return null;
 
-			var isLeftVerbatim = left.LiteralValue.StartsWith("@", System.StringComparison.Ordinal);
-			var isRightVerbatime = right.LiteralValue.StartsWith("@", System.StringComparison.Ordinal);
-			if (isLeftVerbatim != isRightVerbatime)
-				return null;
+      var isLeftVerbatim = left.LiteralValue.StartsWith("@", System.StringComparison.Ordinal);
+      var isRightVerbatime = right.LiteralValue.StartsWith("@", System.StringComparison.Ordinal);
+      if (isLeftVerbatim != isRightVerbatime)
+        return null;
 
-			return new CodeAction (context.TranslateString ("Join strings"), script => {
-				var start = context.GetOffset (left.EndLocation) - 1;
-				var end = context.GetOffset (right.StartLocation) + (isLeftVerbatim ? 2 : 1);
-				script.RemoveText (start, end - start);
-			}, node.OperatorToken);
-		}
-	}
+      return new CodeAction (context.TranslateString ("Join strings"), script => {
+        var start = context.GetOffset (left.EndLocation) - 1;
+        var end = context.GetOffset (right.StartLocation) + (isLeftVerbatim ? 2 : 1);
+        script.RemoveText (start, end - start);
+      }, node.OperatorToken);
+    }
+  }
 }

@@ -10,21 +10,21 @@
 // RegexGroup.
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
-	using System;
-	using System.Text;
-	using MonoDevelop.Core.Text;
+  using System;
+  using System.Text;
+  using MonoDevelop.Core.Text;
 
-	/// <devdoc>
-	///    <para> 
-	///       Represents the results from a single subexpression capture. The object represents
-	///       one substring for a single successful capture.</para>
-	/// </devdoc>
+  /// <devdoc>
+  ///    <para> 
+  ///       Represents the results from a single subexpression capture. The object represents
+  ///       one substring for a single successful capture.</para>
+  /// </devdoc>
 #if !SILVERLIGHT
-	[ Serializable() ] 
+  [ Serializable() ] 
 #endif
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     class Capture
-	{
+  {
         internal string _text;
         internal int _index;
         internal int _length;
@@ -67,7 +67,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
         /// </devdoc>
         public string Value {
             get {
-				return _text.Substring (_index, _length);
+        return _text.Substring (_index, _length);
             }
         }
 
@@ -84,9 +84,9 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
             return Value;
         }
 
-		public string ToTextSource() {
-			return _text.Substring (_index, _length);
-		}
+    public string ToTextSource() {
+      return _text.Substring (_index, _length);
+    }
 
         /*
          * The original string
@@ -99,14 +99,14 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
          * The substring to the left of the capture
          */
         internal string GetLeftSubstring() {
-			return _text.Substring(0, _index);
+      return _text.Substring(0, _index);
         }
 
         /*
          * The substring to the right of the capture
          */
         internal string GetRightSubstring() {
-			return _text.Substring(_index + _length, _text.Length - _index - _length);
+      return _text.Substring(_index + _length, _text.Length - _index - _length);
         }
 
 #if DBG

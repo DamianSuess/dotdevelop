@@ -34,60 +34,60 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Core.AddIns
 {
-	[ExtensionNode ("Package")]
-	[ExtensionNodeChild (typeof(AssemblyExtensionNode))]
-	internal class PackageExtensionNode: TypeExtensionNode
-	{
-		[NodeAttribute ("name", Required=true)]
-		string name = null;
-		
-		[NodeAttribute ("version", Required=true)]
-		string version = null;
-		
-		[NodeAttribute ("targetFramework")]
-		string fxVersion = null;
-		
-		[NodeAttribute("clrVersion")]
-		ClrVersion clrVersion = ClrVersion.Default;
-		
-		[NodeAttribute ("gacRoot")]
-		bool hasGacRoot = false;
-		
-		string[] assemblies;
-		
-		public string[] Assemblies {
-			get {
-				lock (this) {
-					if (assemblies == null) {
-						assemblies = new string [ChildNodes.Count];
-						for (int n=0; n<ChildNodes.Count; n++) {
-							string file = ((AssemblyExtensionNode)ChildNodes [n]).FileName;
-							file = base.Addin.GetFilePath (file);
-							assemblies [n] = file;
-						}
-					}
-				}
-				return assemblies; 
-			}
-		}
-		
-		public SystemPackageInfo GetPackageInfo ()
-		{
-			SystemPackageInfo pi = new SystemPackageInfo ();
-			pi.Name = name;
-			pi.Version = version;
-			
-			if (fxVersion != null)
-				pi.TargetFramework = TargetFrameworkMoniker.Parse (fxVersion);
-			else if (clrVersion == ClrVersion.Net_1_1)
-				pi.TargetFramework = TargetFrameworkMoniker.NET_1_1;
-			else if (clrVersion == ClrVersion.Net_2_0)
-				pi.TargetFramework = TargetFrameworkMoniker.NET_2_0;
-			
-			if (hasGacRoot)
-				pi.GacRoot = Addin.GetFilePath (".");
-			
-			return pi;
-		}
-	}
+  [ExtensionNode ("Package")]
+  [ExtensionNodeChild (typeof(AssemblyExtensionNode))]
+  internal class PackageExtensionNode: TypeExtensionNode
+  {
+    [NodeAttribute ("name", Required=true)]
+    string name = null;
+    
+    [NodeAttribute ("version", Required=true)]
+    string version = null;
+    
+    [NodeAttribute ("targetFramework")]
+    string fxVersion = null;
+    
+    [NodeAttribute("clrVersion")]
+    ClrVersion clrVersion = ClrVersion.Default;
+    
+    [NodeAttribute ("gacRoot")]
+    bool hasGacRoot = false;
+    
+    string[] assemblies;
+    
+    public string[] Assemblies {
+      get {
+        lock (this) {
+          if (assemblies == null) {
+            assemblies = new string [ChildNodes.Count];
+            for (int n=0; n<ChildNodes.Count; n++) {
+              string file = ((AssemblyExtensionNode)ChildNodes [n]).FileName;
+              file = base.Addin.GetFilePath (file);
+              assemblies [n] = file;
+            }
+          }
+        }
+        return assemblies; 
+      }
+    }
+    
+    public SystemPackageInfo GetPackageInfo ()
+    {
+      SystemPackageInfo pi = new SystemPackageInfo ();
+      pi.Name = name;
+      pi.Version = version;
+      
+      if (fxVersion != null)
+        pi.TargetFramework = TargetFrameworkMoniker.Parse (fxVersion);
+      else if (clrVersion == ClrVersion.Net_1_1)
+        pi.TargetFramework = TargetFrameworkMoniker.NET_1_1;
+      else if (clrVersion == ClrVersion.Net_2_0)
+        pi.TargetFramework = TargetFrameworkMoniker.NET_2_0;
+      
+      if (hasGacRoot)
+        pi.GacRoot = Addin.GetFilePath (".");
+      
+      return pi;
+    }
+  }
 }

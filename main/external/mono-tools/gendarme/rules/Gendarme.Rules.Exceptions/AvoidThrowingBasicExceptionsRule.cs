@@ -2,8 +2,8 @@
 // Gendarme.Rules.Exceptions.AvoidThrowingBasicExceptionsRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Daniel Abramov <ex@vingrad.ru>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Daniel Abramov
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -31,53 +31,53 @@ using Gendarme.Framework;
 
 namespace Gendarme.Rules.Exceptions {
 
-	/// <summary>
-	/// This rule checks for methods that create basic exceptions like <c>System.Exception</c>,
-	/// <c>System.ApplicationException</c> or <c>System.SystemException</c>. Those exceptions
-	/// do not provide enough information about the error to be helpful to the consumer
-	/// of the library.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public void Add (object obj)
-	/// {
-	///	if (obj == null) {
-	///		throw new Exception ();
-	///	}
-	///	Inner.Add (obj);
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public void Add (object obj)
-	/// {
-	///	if (obj == null) {
-	///		throw new ArgumentNullException ("obj");
-	///	}
-	///	Inner.Add (obj);
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.0</remarks>
+  /// <summary>
+  /// This rule checks for methods that create basic exceptions like <c>System.Exception</c>,
+  /// <c>System.ApplicationException</c> or <c>System.SystemException</c>. Those exceptions
+  /// do not provide enough information about the error to be helpful to the consumer
+  /// of the library.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public void Add (object obj)
+  /// {
+  ///  if (obj == null) {
+  ///    throw new Exception ();
+  ///  }
+  ///  Inner.Add (obj);
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public void Add (object obj)
+  /// {
+  ///  if (obj == null) {
+  ///    throw new ArgumentNullException ("obj");
+  ///  }
+  ///  Inner.Add (obj);
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.0</remarks>
 
-	[Problem ("This method creates (and probably throws) an exception of Exception, ApplicationException or SystemException type.")]
-	[Solution ("Try to use a more specific exception type. If none of existing types meet your needs, create a custom exception class that inherits from System.Exception or any appropriate descendant of it.")]
-	[FxCopCompatibility ("Microsoft.Usage", "CA2201:DoNotRaiseReservedExceptionTypes")]
-	public class AvoidThrowingBasicExceptionsRule : NewExceptionsRule {
+  [Problem ("This method creates (and probably throws) an exception of Exception, ApplicationException or SystemException type.")]
+  [Solution ("Try to use a more specific exception type. If none of existing types meet your needs, create a custom exception class that inherits from System.Exception or any appropriate descendant of it.")]
+  [FxCopCompatibility ("Microsoft.Usage", "CA2201:DoNotRaiseReservedExceptionTypes")]
+  public class AvoidThrowingBasicExceptionsRule : NewExceptionsRule {
 
-		protected override bool CheckException (TypeReference type)
-		{
-			if ((type == null) || (type.Namespace != "System"))
-				return false;
-			string name = type.Name;
-			return ((name == "Exception") || (name == "ApplicationException") || (name == "SystemException"));
-		}
+    protected override bool CheckException (TypeReference type)
+    {
+      if ((type == null) || (type.Namespace != "System"))
+        return false;
+      string name = type.Name;
+      return ((name == "Exception") || (name == "ApplicationException") || (name == "SystemException"));
+    }
 
-		protected override Severity Severity {
-			get { return Severity.Medium; }
-		}
-	}
+    protected override Severity Severity {
+      get { return Severity.Medium; }
+    }
+  }
 }

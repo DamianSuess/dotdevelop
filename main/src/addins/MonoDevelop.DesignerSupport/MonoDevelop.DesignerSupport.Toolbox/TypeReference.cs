@@ -37,146 +37,146 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	[Serializable]
-	[TypeConverter (typeof (TypeReferenceTypeConverter))]
-	public class TypeReference
-	{
-		//private serialisable fields
-		[ItemProperty ("location")]
-		string assemblyLocation = string.Empty;
-		[ItemProperty ("assembly")]
-		string assemblyName = string.Empty;
-		[ItemProperty ("name")]
-		string typeName = string.Empty;
-		
-		//for deserialisation
-		public TypeReference ()
-		{
-		}
-		
-		#region comparison overrides based on private fields
-		
-		public override bool Equals (System.Object obj)
-		{
-			TypeReference other = obj as TypeReference;
-			return (other != null)
-			    && (this.typeName == other.typeName)
-			    && (this.assemblyName == other.assemblyName)
-			    && (this.assemblyLocation == other.assemblyLocation);
-		}
-		
-		public override int GetHashCode ()
-		{
-			return (typeName + assemblyName + assemblyLocation).GetHashCode ();
-		}
+  [Serializable]
+  [TypeConverter (typeof (TypeReferenceTypeConverter))]
+  public class TypeReference
+  {
+    //private serialisable fields
+    [ItemProperty ("location")]
+    string assemblyLocation = string.Empty;
+    [ItemProperty ("assembly")]
+    string assemblyName = string.Empty;
+    [ItemProperty ("name")]
+    string typeName = string.Empty;
+    
+    //for deserialisation
+    public TypeReference ()
+    {
+    }
+    
+    #region comparison overrides based on private fields
+    
+    public override bool Equals (System.Object obj)
+    {
+      TypeReference other = obj as TypeReference;
+      return (other != null)
+          && (this.typeName == other.typeName)
+          && (this.assemblyName == other.assemblyName)
+          && (this.assemblyLocation == other.assemblyLocation);
+    }
+    
+    public override int GetHashCode ()
+    {
+      return (typeName + assemblyName + assemblyLocation).GetHashCode ();
+    }
 
-		
-		public bool Equals (TypeReference other)
-		{
-			return (other != null)
-			    && (this.typeName == other.typeName)
-			    && (this.assemblyName == other.assemblyName)
-			    && (this.assemblyLocation == other.assemblyLocation);
-		}
-		
-		#endregion
-		
-		#region convenience constructors
-		
-		public TypeReference (string typeName, string assemblyName)
-		{
-			this.typeName = typeName;
-			this.assemblyName = assemblyName;
-		}
-		
-		public TypeReference (Type type)
-			: this (type.FullName, type.Assembly.FullName)
-		{
-			if (!type.Assembly.GlobalAssemblyCache)
-				assemblyLocation = type.Assembly.Location;
-		}
-		
-		public TypeReference (string typeName, string assemblyName, string assemblyLocation)
-			: this (typeName, assemblyName)
-		{
-			this.assemblyLocation = assemblyLocation;
-		}
-		
-		#endregion
-		
-		#region property accessors for the private fields
-		
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("Assembly Name")]
-		[LocalizedDescription ("The assembly name.")]
-		[ReadOnly (true)]
-		public string AssemblyName {
-			get { return assemblyName; }
-			set { assemblyName = value; }
-		}
-		
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("Type Name")]
-		[LocalizedDescription ("The fully-qualified type name.")]
-		[ReadOnly (true)]
-		public string TypeName {
-			get { return typeName; }
-			set { typeName = value; }
-		}
-		
-		[LocalizedDisplayName ("Assembly Location")]
-		[LocalizedDescription ("The location of the assembly.")]
-		[ReadOnly (true)]
-		public string AssemblyLocation {
-			get { return assemblyLocation; }
-			set { assemblyLocation = value; }
-		}
-		
-		#endregion
-		
-		//loads the type referenced in the TypeReference
-		//FIXME: three likely exceptions in here: need to handle them
-		public Type Load ()
-		{
-			System.Reflection.Assembly assem = null;
-			
-			if (string.IsNullOrEmpty (assemblyLocation))
-				//GAC assembly
-				assem = System.Reflection.Assembly.Load (assemblyName);
-			else
-				//local assembly
-				assem = System.Reflection.Assembly.LoadFile (assemblyLocation);
-			
-			Type type = assem.GetType (typeName, true);
-			
-			return type;
-		}
-		
-		public MonoDevelop.Projects.ProjectReference GetProjectReference ()
-		{
-			if (string.IsNullOrEmpty (assemblyLocation)) {
-				return MonoDevelop.Projects.ProjectReference.CreateAssemblyReference (assemblyName);
-			} else {
-				return MonoDevelop.Projects.ProjectReference.CreateAssemblyFileReference (assemblyLocation);
-			}
-		}
-	}
-	
-	public class TypeReferenceTypeConverter : ExpandableObjectConverter
-	{
-		public override object ConvertTo (ITypeDescriptorContext context, 
-		    System.Globalization.CultureInfo culture, object value, Type destinationType)
-		{
-			if (destinationType == typeof(string))
-				return ((TypeReference)value).TypeName;
-			else
-				return base.ConvertTo (context, culture, value, destinationType); 
-		}
-		
-		public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
-		{
-			return destinationType == typeof(string) || base.CanConvertTo (context, destinationType);
-		}
+    
+    public bool Equals (TypeReference other)
+    {
+      return (other != null)
+          && (this.typeName == other.typeName)
+          && (this.assemblyName == other.assemblyName)
+          && (this.assemblyLocation == other.assemblyLocation);
+    }
+    
+    #endregion
+    
+    #region convenience constructors
+    
+    public TypeReference (string typeName, string assemblyName)
+    {
+      this.typeName = typeName;
+      this.assemblyName = assemblyName;
+    }
+    
+    public TypeReference (Type type)
+      : this (type.FullName, type.Assembly.FullName)
+    {
+      if (!type.Assembly.GlobalAssemblyCache)
+        assemblyLocation = type.Assembly.Location;
+    }
+    
+    public TypeReference (string typeName, string assemblyName, string assemblyLocation)
+      : this (typeName, assemblyName)
+    {
+      this.assemblyLocation = assemblyLocation;
+    }
+    
+    #endregion
+    
+    #region property accessors for the private fields
+    
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("Assembly Name")]
+    [LocalizedDescription ("The assembly name.")]
+    [ReadOnly (true)]
+    public string AssemblyName {
+      get { return assemblyName; }
+      set { assemblyName = value; }
+    }
+    
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("Type Name")]
+    [LocalizedDescription ("The fully-qualified type name.")]
+    [ReadOnly (true)]
+    public string TypeName {
+      get { return typeName; }
+      set { typeName = value; }
+    }
+    
+    [LocalizedDisplayName ("Assembly Location")]
+    [LocalizedDescription ("The location of the assembly.")]
+    [ReadOnly (true)]
+    public string AssemblyLocation {
+      get { return assemblyLocation; }
+      set { assemblyLocation = value; }
+    }
+    
+    #endregion
+    
+    //loads the type referenced in the TypeReference
+    //FIXME: three likely exceptions in here: need to handle them
+    public Type Load ()
+    {
+      System.Reflection.Assembly assem = null;
+      
+      if (string.IsNullOrEmpty (assemblyLocation))
+        //GAC assembly
+        assem = System.Reflection.Assembly.Load (assemblyName);
+      else
+        //local assembly
+        assem = System.Reflection.Assembly.LoadFile (assemblyLocation);
+      
+      Type type = assem.GetType (typeName, true);
+      
+      return type;
+    }
+    
+    public MonoDevelop.Projects.ProjectReference GetProjectReference ()
+    {
+      if (string.IsNullOrEmpty (assemblyLocation)) {
+        return MonoDevelop.Projects.ProjectReference.CreateAssemblyReference (assemblyName);
+      } else {
+        return MonoDevelop.Projects.ProjectReference.CreateAssemblyFileReference (assemblyLocation);
+      }
+    }
+  }
+  
+  public class TypeReferenceTypeConverter : ExpandableObjectConverter
+  {
+    public override object ConvertTo (ITypeDescriptorContext context, 
+        System.Globalization.CultureInfo culture, object value, Type destinationType)
+    {
+      if (destinationType == typeof(string))
+        return ((TypeReference)value).TypeName;
+      else
+        return base.ConvertTo (context, culture, value, destinationType); 
+    }
+    
+    public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
+    {
+      return destinationType == typeof(string) || base.CanConvertTo (context, destinationType);
+    }
 
-	}
+  }
 }

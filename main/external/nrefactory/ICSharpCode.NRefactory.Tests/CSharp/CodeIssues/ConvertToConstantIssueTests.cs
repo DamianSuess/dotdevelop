@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertToConstantIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			Test<ConvertToConstantIssue>(@"class Test
+  [TestFixture]
+  public class ConvertToConstantIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      Test<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -49,25 +49,25 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestWrongLocalType ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestWrongLocalType ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
 		object fooBar = 12;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChangingVariableCase1 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestChangingVariableCase1 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -75,12 +75,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar++);
 	}
 }");
-		}
-		
-		[Test]
-		public void TestChangingVariableCase2 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    }
+    
+    [Test]
+    public void TestChangingVariableCase2 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -88,12 +88,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Something (out fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChangingVariableCase3 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestChangingVariableCase3 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -103,12 +103,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChangingVariableCase4 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestChangingVariableCase4 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -121,13 +121,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestChangingVariableCase5 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    
+    [Test]
+    public void TestChangingVariableCase5 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -136,13 +136,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestChangingVariableCase6 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestChangingVariableCase6 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -151,12 +151,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -165,12 +165,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestField ()
-		{
-			Test<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestField ()
+    {
+      Test<ConvertToConstantIssue>(@"class Test
 {
 	int fooBar = 12;
 	public static void Main (string[] args)
@@ -185,12 +185,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestReadonlyField ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestReadonlyField ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	readonly int fooBar = 12;
 	public static void Main (string[] args)
@@ -198,13 +198,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestStaticField ()
-		{
-			Test<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestStaticField ()
+    {
+      Test<ConvertToConstantIssue>(@"class Test
 {
 	static int fooBar = 12;
 	public static void Main (string[] args)
@@ -219,13 +219,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestChangingField ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestChangingField ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public Test ()
 	{
@@ -237,13 +237,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestWrongFieldType ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestWrongFieldType ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	object fooBar = 12;
 	public static void Main (string[] args)
@@ -251,12 +251,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChangingFieldCase2 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestChangingFieldCase2 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	int fooBar = 12;
 	public Test ()
@@ -264,12 +264,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		this.fooBar = 12;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChangingFieldCase3 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestChangingFieldCase3 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	int fooBar = 12;
 	public Test ()
@@ -277,12 +277,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		++this.fooBar;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestShadowedField ()
-		{
-			Test<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestShadowedField ()
+    {
+      Test<ConvertToConstantIssue>(@"class Test
 {
 	int fooBar = 12;
 
@@ -309,12 +309,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestShadowedFieldCase2 ()
-		{
-			Test<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestShadowedFieldCase2 ()
+    {
+      Test<ConvertToConstantIssue>(@"class Test
 {
 	int fooBar = 12;
 
@@ -343,12 +343,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNeverSuggestForControlVariable ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestNeverSuggestForControlVariable ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -357,13 +357,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestVarCase ()
-		{
-			Test<ConvertToConstantIssue>(@"class Test
+    [Test]
+    public void TestVarCase ()
+    {
+      Test<ConvertToConstantIssue>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -378,13 +378,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestArbitraryStructCase ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"
+    [Test]
+    public void TestArbitraryStructCase ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"
 struct Bar {
 	public int A;
 }
@@ -397,12 +397,12 @@ class Test
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArbitraryStructCase2 ()
-		{
-			TestWrongContext<ConvertToConstantIssue>(@"
+    [Test]
+    public void TestArbitraryStructCase2 ()
+    {
+      TestWrongContext<ConvertToConstantIssue>(@"
 struct Bar {
 	public int A;
 }
@@ -415,13 +415,13 @@ class Test
 		var fooBar = foo;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestComplexCase ()
-		{
-			Test<ConvertToConstantIssue>(@"
+    [Test]
+    public void TestComplexCase ()
+    {
+      Test<ConvertToConstantIssue>(@"
 class Test
 {
 	public static void Main (string[] args)
@@ -438,8 +438,8 @@ class Test
 		Console.WriteLine (pi2);
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

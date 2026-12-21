@@ -30,43 +30,43 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class PackageDependencyInfo
-	{
-		ImmutableArray<PackageDependencyInfo> dependencies = ImmutableArray<PackageDependencyInfo>.Empty;
-		readonly PackageDependency dependency;
+  class PackageDependencyInfo
+  {
+    ImmutableArray<PackageDependencyInfo> dependencies = ImmutableArray<PackageDependencyInfo>.Empty;
+    readonly PackageDependency dependency;
 
-		public PackageDependencyInfo (PackageDependency dependency)
-		{
-			this.dependency = dependency;
-		}
+    public PackageDependencyInfo (PackageDependency dependency)
+    {
+      this.dependency = dependency;
+    }
 
-		public bool HasChildDiagnostic { get; set; }
-		public bool IsBuilt { get; set; }
+    public bool HasChildDiagnostic { get; set; }
+    public bool IsBuilt { get; set; }
 
-		public string Name => dependency.Name;
-		public string Version => dependency.Version;
+    public string Name => dependency.Name;
+    public string Version => dependency.Version;
 
-		public string DiagnosticCode => dependency.DiagnosticCode;
-		public string DiagnosticMessage => dependency.DiagnosticMessage;
-		public bool IsDiagnostic => dependency.IsDiagnostic;
+    public string DiagnosticCode => dependency.DiagnosticCode;
+    public string DiagnosticMessage => dependency.DiagnosticMessage;
+    public bool IsDiagnostic => dependency.IsDiagnostic;
 
-		public ImmutableArray<string> DependencyNames => dependency.Dependencies;
+    public ImmutableArray<string> DependencyNames => dependency.Dependencies;
 
-		public ImmutableArray<PackageDependencyInfo> Dependencies {
-			get { return dependencies; }
-		}
+    public ImmutableArray<PackageDependencyInfo> Dependencies {
+      get { return dependencies; }
+    }
 
-		public void AddChild (PackageDependencyInfo childDependency)
-		{
-			dependencies = dependencies.Add (childDependency);
+    public void AddChild (PackageDependencyInfo childDependency)
+    {
+      dependencies = dependencies.Add (childDependency);
 
-			if (childDependency.HasChildDiagnostic || childDependency.IsDiagnostic)
-				HasChildDiagnostic = true;
-		}
+      if (childDependency.HasChildDiagnostic || childDependency.IsDiagnostic)
+        HasChildDiagnostic = true;
+    }
 
-		public override string ToString ()
-		{
-			return Name;
-		}
-	}
+    public override string ToString ()
+    {
+      return Name;
+    }
+  }
 }

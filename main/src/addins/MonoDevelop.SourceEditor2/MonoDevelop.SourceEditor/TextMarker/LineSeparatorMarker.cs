@@ -30,24 +30,24 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.SourceEditor
 {
-	class LineSeparatorMarker : TextLineMarker, ITextLineMarker
-	{
-		IDocumentLine ITextLineMarker.Line {
-			get {
-				return LineSegment;
-			}
-		}
+  class LineSeparatorMarker : TextLineMarker, ITextLineMarker
+  {
+    IDocumentLine ITextLineMarker.Line {
+      get {
+        return LineSegment;
+      }
+    }
 
-		public override void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
-		{
-			var color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.FoldLine);
-			cr.SetSourceColor (color);
+    public override void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
+    {
+      var color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.FoldLine);
+      cr.SetSourceColor (color);
 
-			cr.LineWidth = 1 * editor.Options.Zoom;
-			var y = metrics.LineYRenderStartPosition;
-			cr.MoveTo (metrics.TextRenderStartPosition, y + metrics.LineHeight - 1.5);
-			cr.LineTo (editor.Allocation.Width, y + metrics.LineHeight - 1.5);
-			cr.Stroke ();
-		}
-	}
+      cr.LineWidth = 1 * editor.Options.Zoom;
+      var y = metrics.LineYRenderStartPosition;
+      cr.MoveTo (metrics.TextRenderStartPosition, y + metrics.LineHeight - 1.5);
+      cr.LineTo (editor.Allocation.Width, y + metrics.LineHeight - 1.5);
+      cr.Stroke ();
+    }
+  }
 }

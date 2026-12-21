@@ -29,36 +29,36 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class SpinnerBackend: ViewBackend<ProgressIndicatorView, IWidgetEventSink>, ISpinnerBackend
-	{
-		bool animating;
+  public class SpinnerBackend: ViewBackend<ProgressIndicatorView, IWidgetEventSink>, ISpinnerBackend
+  {
+    bool animating;
 
-		public override void Initialize ()
-		{
-			var widget = new ProgressIndicatorView ();
-			ViewObject = widget;
+    public override void Initialize ()
+    {
+      var widget = new ProgressIndicatorView ();
+      ViewObject = widget;
 
-			widget.Indeterminate = true;
-			widget.Style = NSProgressIndicatorStyle.Spinning;
-		}
+      widget.Indeterminate = true;
+      widget.Style = NSProgressIndicatorStyle.Spinning;
+    }
 
-		public bool IsAnimating {
-			get {
-				return animating;
-			}
-		}
+    public bool IsAnimating {
+      get {
+        return animating;
+      }
+    }
 
-		public void StartAnimation ()
-		{
-			animating = true;
-			Widget.StartAnimation (Widget);
-		}
+    public void StartAnimation ()
+    {
+      animating = true;
+      Widget.StartAnimation (Widget);
+    }
 
-		public void StopAnimation ()
-		{
-			animating = false;
-			Widget.StopAnimation (Widget);
-		}
-	}
+    public void StopAnimation ()
+    {
+      animating = false;
+      Widget.StopAnimation (Widget);
+    }
+  }
 }
 

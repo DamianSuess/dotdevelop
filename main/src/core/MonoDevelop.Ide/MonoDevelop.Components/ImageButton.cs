@@ -30,156 +30,156 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components
 {
-	public class ImageButton: Gtk.EventBox
-	{
-		Xwt.Drawing.Image image;
-		Xwt.Drawing.Image inactiveImage;
-		ImageView imageWidget;
-		bool hasInactiveImage;
-		bool hover;
-		bool pressed;
+  public class ImageButton: Gtk.EventBox
+  {
+    Xwt.Drawing.Image image;
+    Xwt.Drawing.Image inactiveImage;
+    ImageView imageWidget;
+    bool hasInactiveImage;
+    bool hover;
+    bool pressed;
 
-		public ImageButton ()
-		{
-			var actionHandler = new ActionDelegate (this);
-			actionHandler.PerformPress += HandlePress;
+    public ImageButton ()
+    {
+      var actionHandler = new ActionDelegate (this);
+      actionHandler.PerformPress += HandlePress;
 
-			Accessible.Role = Atk.Role.PushButton;
+      Accessible.Role = Atk.Role.PushButton;
 
-			Events |= Gdk.EventMask.EnterNotifyMask | Gdk.EventMask.LeaveNotifyMask | Gdk.EventMask.ButtonReleaseMask;
-			VisibleWindow = false;
-			imageWidget = new ImageView ();
-			imageWidget.Accessible.SetShouldIgnore (true);
-			imageWidget.Show ();
-			Add (imageWidget);
-		}
+      Events |= Gdk.EventMask.EnterNotifyMask | Gdk.EventMask.LeaveNotifyMask | Gdk.EventMask.ButtonReleaseMask;
+      VisibleWindow = false;
+      imageWidget = new ImageView ();
+      imageWidget.Accessible.SetShouldIgnore (true);
+      imageWidget.Show ();
+      Add (imageWidget);
+    }
 
-		public Xwt.Drawing.Image Image {
-			get { return image; }
-			set {
-				image = value;
-				Xwt.Drawing.Image oldInactive = null;
-				if (!hasInactiveImage) {
-					oldInactive = inactiveImage;
-					inactiveImage = image != null ? image.WithAlpha (0.5) : null;
-				}
-				LoadImage ();
-				if (oldInactive != null)
-					oldInactive.Dispose ();
-			}
-		}
+    public Xwt.Drawing.Image Image {
+      get { return image; }
+      set {
+        image = value;
+        Xwt.Drawing.Image oldInactive = null;
+        if (!hasInactiveImage) {
+          oldInactive = inactiveImage;
+          inactiveImage = image != null ? image.WithAlpha (0.5) : null;
+        }
+        LoadImage ();
+        if (oldInactive != null)
+          oldInactive.Dispose ();
+      }
+    }
 
-		public Xwt.Drawing.Image InactiveImage {
-			get { return hasInactiveImage ? inactiveImage : null; }
-			set {
-				if (!hasInactiveImage && inactiveImage != null)
-					inactiveImage.Dispose ();
-				hasInactiveImage = true;
-				inactiveImage = value;
-				LoadImage ();
-			}
-		}
+    public Xwt.Drawing.Image InactiveImage {
+      get { return hasInactiveImage ? inactiveImage : null; }
+      set {
+        if (!hasInactiveImage && inactiveImage != null)
+          inactiveImage.Dispose ();
+        hasInactiveImage = true;
+        inactiveImage = value;
+        LoadImage ();
+      }
+    }
 
-		protected override void OnDestroyed ()
-		{
-			if (!hasInactiveImage && inactiveImage != null)
-				inactiveImage.Dispose ();
-			base.OnDestroyed ();
-		}
+    protected override void OnDestroyed ()
+    {
+      if (!hasInactiveImage && inactiveImage != null)
+        inactiveImage.Dispose ();
+      base.OnDestroyed ();
+    }
 
-		void LoadImage ()
-		{
-			if (image != null) {
-				if (hover)
-					imageWidget.Image = image;
-				else
-					imageWidget.Image = inactiveImage;
-			} else {
-				imageWidget.Image = null;
-			}
-		}
+    void LoadImage ()
+    {
+      if (image != null) {
+        if (hover)
+          imageWidget.Image = image;
+        else
+          imageWidget.Image = inactiveImage;
+      } else {
+        imageWidget.Image = null;
+      }
+    }
 
-//		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-//		{
-//			if (HasFocus && image != null) {
-//				Gtk.Style.PaintFocus (Style, GdkWindow, State, Allocation, this, "button",
-//				                      Allocation.X, Allocation.Y, Allocation.Width, Allocation.Height);
-//			}
+//    protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+//    {
+//      if (HasFocus && image != null) {
+//        Gtk.Style.PaintFocus (Style, GdkWindow, State, Allocation, this, "button",
+//                              Allocation.X, Allocation.Y, Allocation.Width, Allocation.Height);
+//      }
 //
-//			return base.OnExposeEvent (evnt);
-//		}
+//      return base.OnExposeEvent (evnt);
+//    }
 
-		protected override bool OnEnterNotifyEvent (Gdk.EventCrossing evnt)
-		{
-			hover = true;
-			LoadImage ();
-			return base.OnEnterNotifyEvent (evnt);
-		}
+    protected override bool OnEnterNotifyEvent (Gdk.EventCrossing evnt)
+    {
+      hover = true;
+      LoadImage ();
+      return base.OnEnterNotifyEvent (evnt);
+    }
 
-		protected override bool OnLeaveNotifyEvent (Gdk.EventCrossing evnt)
-		{
-			hover = false;
-			LoadImage ();
-			return base.OnLeaveNotifyEvent (evnt);
-		}
+    protected override bool OnLeaveNotifyEvent (Gdk.EventCrossing evnt)
+    {
+      hover = false;
+      LoadImage ();
+      return base.OnLeaveNotifyEvent (evnt);
+    }
 
-		protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
-		{
-			pressed = image != null;
-			return base.OnButtonPressEvent (evnt);
-		}
+    protected override bool OnButtonPressEvent (Gdk.EventButton evnt)
+    {
+      pressed = image != null;
+      return base.OnButtonPressEvent (evnt);
+    }
 
-		protected override bool OnButtonReleaseEvent (Gdk.EventButton evnt)
-		{
-			if (pressed && evnt.Button == 1 && new Gdk.Rectangle (0, 0, Allocation.Width, Allocation.Height).Contains ((int)evnt.X, (int)evnt.Y)) {
-				hover = false;
-				LoadImage ();
-				if (Clicked != null)
-					Clicked (this, EventArgs.Empty);
-				return true;
-			}
-			return base.OnButtonReleaseEvent (evnt);
-		}
+    protected override bool OnButtonReleaseEvent (Gdk.EventButton evnt)
+    {
+      if (pressed && evnt.Button == 1 && new Gdk.Rectangle (0, 0, Allocation.Width, Allocation.Height).Contains ((int)evnt.X, (int)evnt.Y)) {
+        hover = false;
+        LoadImage ();
+        if (Clicked != null)
+          Clicked (this, EventArgs.Empty);
+        return true;
+      }
+      return base.OnButtonReleaseEvent (evnt);
+    }
 
-		protected override bool OnKeyPressEvent (Gdk.EventKey evnt)
-		{
-			pressed = image != null;
-			return base.OnKeyPressEvent (evnt);
-		}
+    protected override bool OnKeyPressEvent (Gdk.EventKey evnt)
+    {
+      pressed = image != null;
+      return base.OnKeyPressEvent (evnt);
+    }
 
-		protected override bool OnKeyReleaseEvent (Gdk.EventKey evnt)
-		{
-			if (pressed && evnt.Key == Gdk.Key.space) {
-				LoadImage ();
-				Clicked?.Invoke (this, EventArgs.Empty);
-				return true;
-			}
+    protected override bool OnKeyReleaseEvent (Gdk.EventKey evnt)
+    {
+      if (pressed && evnt.Key == Gdk.Key.space) {
+        LoadImage ();
+        Clicked?.Invoke (this, EventArgs.Empty);
+        return true;
+      }
 
-			return base.OnKeyReleaseEvent (evnt);
-		}
+      return base.OnKeyReleaseEvent (evnt);
+    }
 
-		protected override bool OnFocusInEvent (Gdk.EventFocus evnt)
-		{
-			hover = true;
-			LoadImage ();
-			QueueDraw ();
-			return base.OnFocusInEvent (evnt);
-		}
+    protected override bool OnFocusInEvent (Gdk.EventFocus evnt)
+    {
+      hover = true;
+      LoadImage ();
+      QueueDraw ();
+      return base.OnFocusInEvent (evnt);
+    }
 
-		protected override bool OnFocusOutEvent (Gdk.EventFocus evnt)
-		{
-			hover = false;
-			LoadImage ();
-			QueueDraw ();
-			return base.OnFocusOutEvent (evnt);
-		}
+    protected override bool OnFocusOutEvent (Gdk.EventFocus evnt)
+    {
+      hover = false;
+      LoadImage ();
+      QueueDraw ();
+      return base.OnFocusOutEvent (evnt);
+    }
 
-		void HandlePress (object o, EventArgs args)
-		{
-			Clicked?.Invoke (this, EventArgs.Empty);
-		}
+    void HandlePress (object o, EventArgs args)
+    {
+      Clicked?.Invoke (this, EventArgs.Empty);
+    }
 
-		public event EventHandler Clicked;
-	}
+    public event EventHandler Clicked;
+  }
 }
 

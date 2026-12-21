@@ -34,66 +34,66 @@ using MonoDevelop.VersionControl;
 
 namespace MonoDevelop.ChangeLogAddIn
 {
-	
-	[PolicyType ("ChangeLog entry generation and formatting")]
-	[DataItem ("ChangeLogPolicy")]
-	public sealed class ChangeLogPolicy : IEquatable<ChangeLogPolicy>
-	{
-		CommitMessageStyle messageStyle;
-		
-		public ChangeLogPolicy (ChangeLogUpdateMode mode, VcsIntegration vcsIntegration, CommitMessageStyle messageStyle)
-		{
-			VcsIntegration = vcsIntegration;
-			UpdateMode = mode;
-			this.messageStyle = messageStyle;
-		}
-		
-		public ChangeLogPolicy ()
-		{
-			//default to this because it's a useful feature
-			VcsIntegration = VcsIntegration.Enabled;
-		}
-		
-		[ItemProperty]
-		public ChangeLogUpdateMode UpdateMode { get; private set; }
-		
-		[ItemProperty]
-		public VcsIntegration VcsIntegration { get; private set; }
-		
-		[ItemProperty]
-		public CommitMessageStyle MessageStyle {
-			get {
-				if (messageStyle == null) {
-					messageStyle = new CommitMessageStyle ();
-					messageStyle.Header = "${Date:yyyy-MM-dd}  ${AuthorName}  <${AuthorEmail}>\n\n";
-					messageStyle.Indent = "\t";
-				}
-				return messageStyle; 
-			}
-			set { messageStyle = value; }
-		}
-		
-		public bool Equals (ChangeLogPolicy other)
-		{
-			return other != null && 
-				   MessageStyle.Equals (other.MessageStyle) &&
-				   other.VcsIntegration == VcsIntegration && 
-				   other.UpdateMode == UpdateMode;
-		}
-	}
-	
-	public enum ChangeLogUpdateMode
-	{
-		None = 0,
-		Nearest,
-		ProjectRoot,
-		Directory
-	}
-	
-	public enum VcsIntegration
-	{
-		None = 0,
-		Enabled,
-		RequireEntry
-	}
+  
+  [PolicyType ("ChangeLog entry generation and formatting")]
+  [DataItem ("ChangeLogPolicy")]
+  public sealed class ChangeLogPolicy : IEquatable<ChangeLogPolicy>
+  {
+    CommitMessageStyle messageStyle;
+    
+    public ChangeLogPolicy (ChangeLogUpdateMode mode, VcsIntegration vcsIntegration, CommitMessageStyle messageStyle)
+    {
+      VcsIntegration = vcsIntegration;
+      UpdateMode = mode;
+      this.messageStyle = messageStyle;
+    }
+    
+    public ChangeLogPolicy ()
+    {
+      //default to this because it's a useful feature
+      VcsIntegration = VcsIntegration.Enabled;
+    }
+    
+    [ItemProperty]
+    public ChangeLogUpdateMode UpdateMode { get; private set; }
+    
+    [ItemProperty]
+    public VcsIntegration VcsIntegration { get; private set; }
+    
+    [ItemProperty]
+    public CommitMessageStyle MessageStyle {
+      get {
+        if (messageStyle == null) {
+          messageStyle = new CommitMessageStyle ();
+          messageStyle.Header = "${Date:yyyy-MM-dd}  ${AuthorName}  <${AuthorEmail}>\n\n";
+          messageStyle.Indent = "\t";
+        }
+        return messageStyle; 
+      }
+      set { messageStyle = value; }
+    }
+    
+    public bool Equals (ChangeLogPolicy other)
+    {
+      return other != null && 
+           MessageStyle.Equals (other.MessageStyle) &&
+           other.VcsIntegration == VcsIntegration && 
+           other.UpdateMode == UpdateMode;
+    }
+  }
+  
+  public enum ChangeLogUpdateMode
+  {
+    None = 0,
+    Nearest,
+    ProjectRoot,
+    Directory
+  }
+  
+  public enum VcsIntegration
+  {
+    None = 0,
+    Enabled,
+    RequireEntry
+  }
 }

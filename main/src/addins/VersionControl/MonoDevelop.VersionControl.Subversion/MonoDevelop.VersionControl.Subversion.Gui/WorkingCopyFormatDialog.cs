@@ -30,44 +30,44 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.VersionControl.Subversion.Gui
 {
-	static class WorkingCopyFormatDialog
-	{
-		static readonly Command UpgradeCommand = new Command (GettextCatalog.GetString ("Upgrade working copy"));
-		static readonly Command DisableCommand = new Command (GettextCatalog.GetString ("Disable version control"));
+  static class WorkingCopyFormatDialog
+  {
+    static readonly Command UpgradeCommand = new Command (GettextCatalog.GetString ("Upgrade working copy"));
+    static readonly Command DisableCommand = new Command (GettextCatalog.GetString ("Disable version control"));
 
-		internal static void Show (bool isOld, Action action)
-		{
-			Action del = delegate {
-				string primary;
-				string secondary;
-				Command[] commands;
-				if (isOld) {
-					primary = GettextCatalog.GetString ("The subversion working copy format is too old.");
-					secondary = GettextCatalog.GetString ("Would you like to upgrade the working copy or" +
-						" disable subversion integration for this solution?");
-					commands = new [] {
-						UpgradeCommand,
-						DisableCommand
-					};
-				} else {
-					primary = GettextCatalog.GetString ("The subversion working copy format is too new.");
-					secondary = GettextCatalog.GetString ("Subversion integration will be disabled for this solution.");
-					commands = new [] {
-						DisableCommand
-					};
-				}
+    internal static void Show (bool isOld, Action action)
+    {
+      Action del = delegate {
+        string primary;
+        string secondary;
+        Command[] commands;
+        if (isOld) {
+          primary = GettextCatalog.GetString ("The subversion working copy format is too old.");
+          secondary = GettextCatalog.GetString ("Would you like to upgrade the working copy or" +
+            " disable subversion integration for this solution?");
+          commands = new [] {
+            UpgradeCommand,
+            DisableCommand
+          };
+        } else {
+          primary = GettextCatalog.GetString ("The subversion working copy format is too new.");
+          secondary = GettextCatalog.GetString ("Subversion integration will be disabled for this solution.");
+          commands = new [] {
+            DisableCommand
+          };
+        }
 
-				if (MessageDialog.AskQuestion (primary, secondary, Toolkit.CurrentEngine.Defaults.MessageDialog.QuestionIcon, commands) != DisableCommand)
-					action();
-			};
+        if (MessageDialog.AskQuestion (primary, secondary, Toolkit.CurrentEngine.Defaults.MessageDialog.QuestionIcon, commands) != DisableCommand)
+          action();
+      };
 
-			if (Runtime.IsMainThread) {
-				// Already in GUI thread
-				del ();
-			}
-			else
-				Runtime.RunInMainThread (del);
-		}
-	}
+      if (Runtime.IsMainThread) {
+        // Already in GUI thread
+        del ();
+      }
+      else
+        Runtime.RunInMainThread (del);
+    }
+  }
 }
 

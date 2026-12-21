@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class SameGuardConditionExpressionInIfElseBranchesTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestConditionalExpression()
-		{
-			var input = @"
+  [TestFixture]
+  public class SameGuardConditionExpressionInIfElseBranchesTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestConditionalExpression()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -52,13 +52,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 1);
-		}
-		
-		[Test]
-		public void TestConditionalExpression2()
-		{
-			var input = @"
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 1);
+    }
+    
+    [Test]
+    public void TestConditionalExpression2()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -79,13 +79,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 1);
-		}
-		
-		[Test]
-		public void TestNoProblem()
-		{
-			var input = @"
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 1);
+    }
+    
+    [Test]
+    public void TestNoProblem()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int foo)
@@ -101,13 +101,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
-		}
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNoProblem2()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem2()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -124,13 +124,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
-		}
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNoProblem3()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem3()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -147,13 +147,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
-		}
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNoProblem4()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem4()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod ()
@@ -170,13 +170,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
-		}
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNoProblem5()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem5()
+    {
+      var input = @"
 class TestClass
 {
 	private int foo;
@@ -193,13 +193,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
-		}
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			var input = @"
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int foo)
@@ -217,7 +217,7 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
-		}
-	}
+      Test<SameGuardConditionExpressionInIfelseBranchesIssue>(input, 0);
+    }
+  }
 }

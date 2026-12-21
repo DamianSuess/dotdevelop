@@ -30,47 +30,47 @@ using ObjCRuntime;
 
 namespace Xwt.Mac
 {
-	static class GtkQuartz
-	{
-		const string LIBQUARTZ = "libgtk-quartz-2.0";
+  static class GtkQuartz
+  {
+    const string LIBQUARTZ = "libgtk-quartz-2.0";
 
-		static System.Reflection.PropertyInfo gdkWindowHandleProp;
+    static System.Reflection.PropertyInfo gdkWindowHandleProp;
 
-		public static NSView GetView (object widget)
-		{
-			if (widget == null)
-				throw new ArgumentNullException (nameof (widget));
+    public static NSView GetView (object widget)
+    {
+      if (widget == null)
+        throw new ArgumentNullException (nameof (widget));
 
-			var gdkWindowProp = widget.GetType ().GetProperty ("GdkWindow");
-			if (gdkWindowProp?.PropertyType.FullName != "Gdk.Window")
-				throw new ArgumentException ("Wigdet is not a valid Gtk.Windget", nameof (widget));
+      var gdkWindowProp = widget.GetType ().GetProperty ("GdkWindow");
+      if (gdkWindowProp?.PropertyType.FullName != "Gdk.Window")
+        throw new ArgumentException ("Wigdet is not a valid Gtk.Windget", nameof (widget));
 
-			var gdkWindow = gdkWindowProp.GetValue (widget, null);
+      var gdkWindow = gdkWindowProp.GetValue (widget, null);
 
-			if (gdkWindow == null)
-				throw new InvalidOperationException ("Wigdet is not realized");
+      if (gdkWindow == null)
+        throw new InvalidOperationException ("Wigdet is not realized");
 
-			if (gdkWindowHandleProp == null)
-				gdkWindowHandleProp = gdkWindow.GetType ().GetProperty ("Handle");
+      if (gdkWindowHandleProp == null)
+        gdkWindowHandleProp = gdkWindow.GetType ().GetProperty ("Handle");
 
-			if (gdkWindowHandleProp?.PropertyType != typeof (IntPtr))
-				throw new ArgumentException ("Wigdet is not a valid Gtk.Windget", nameof (widget));
+      if (gdkWindowHandleProp?.PropertyType != typeof (IntPtr))
+        throw new ArgumentException ("Wigdet is not a valid Gtk.Windget", nameof (widget));
 
-			var gdkPtr = gdkWindowHandleProp.GetValue (gdkWindow, null);
+      var gdkPtr = gdkWindowHandleProp.GetValue (gdkWindow, null);
 
-			var ptr = IntPtr.Zero;
-			if (gdkPtr != null)
-				try {
-					ptr = gdk_quartz_window_get_nsview ((IntPtr)gdkPtr);
-				} catch (Exception ex) {
-					throw new InvalidOperationException ("Unsupported Gtk version", ex);
-				}
-			if (ptr == IntPtr.Zero)
-				return null;
-			return Runtime.GetNSObject (ptr) as NSView;
-		}
+      var ptr = IntPtr.Zero;
+      if (gdkPtr != null)
+        try {
+          ptr = gdk_quartz_window_get_nsview ((IntPtr)gdkPtr);
+        } catch (Exception ex) {
+          throw new InvalidOperationException ("Unsupported Gtk version", ex);
+        }
+      if (ptr == IntPtr.Zero)
+        return null;
+      return Runtime.GetNSObject (ptr) as NSView;
+    }
 
-		[DllImport (LIBQUARTZ)]
-		static extern IntPtr gdk_quartz_window_get_nsview (IntPtr window);
-	}
+    [DllImport (LIBQUARTZ)]
+    static extern IntPtr gdk_quartz_window_get_nsview (IntPtr window);
+  }
 }

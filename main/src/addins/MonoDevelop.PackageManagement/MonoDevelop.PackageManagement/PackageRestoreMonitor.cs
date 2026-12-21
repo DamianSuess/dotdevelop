@@ -31,56 +31,56 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageRestoreMonitor : IDisposable
-	{
-		IPackageRestoreManager packageRestoreManager;
-		IPackageManagementEvents packageManagementEvents;
+  internal class PackageRestoreMonitor : IDisposable
+  {
+    IPackageRestoreManager packageRestoreManager;
+    IPackageManagementEvents packageManagementEvents;
 
-		public PackageRestoreMonitor (IPackageRestoreManager packageRestoreManager)
-			: this (
-				packageRestoreManager,
-				PackageManagementServices.PackageManagementEvents)
-		{
-		}
+    public PackageRestoreMonitor (IPackageRestoreManager packageRestoreManager)
+      : this (
+        packageRestoreManager,
+        PackageManagementServices.PackageManagementEvents)
+    {
+    }
 
-		public PackageRestoreMonitor (
-			IPackageRestoreManager packageRestoreManager,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			this.packageRestoreManager = packageRestoreManager;
-			this.packageManagementEvents = packageManagementEvents;
+    public PackageRestoreMonitor (
+      IPackageRestoreManager packageRestoreManager,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      this.packageRestoreManager = packageRestoreManager;
+      this.packageManagementEvents = packageManagementEvents;
 
-			packageRestoreManager.PackageRestoreFailedEvent += PackageRestoreFailed;
-		}
+      packageRestoreManager.PackageRestoreFailedEvent += PackageRestoreFailed;
+    }
 
-		public bool RestoreFailed { get; private set; }
+    public bool RestoreFailed { get; private set; }
 
-		public void Dispose ()
-		{
-			packageRestoreManager.PackageRestoreFailedEvent -= PackageRestoreFailed;
+    public void Dispose ()
+    {
+      packageRestoreManager.PackageRestoreFailedEvent -= PackageRestoreFailed;
 
-			if (RestoreFailed) {
-				throw new ApplicationException (GettextCatalog.GetString ("Package restore failed."));
-			}
-		}
+      if (RestoreFailed) {
+        throw new ApplicationException (GettextCatalog.GetString ("Package restore failed."));
+      }
+    }
 
-		void PackageRestoreFailed (object sender, PackageRestoreFailedEventArgs e)
-		{
-			RestoreFailed = true;
+    void PackageRestoreFailed (object sender, PackageRestoreFailedEventArgs e)
+    {
+      RestoreFailed = true;
 
-			foreach (string projectName in e.ProjectNames) {
-				LogFailure (projectName, e.Exception);
-			}
-		}
+      foreach (string projectName in e.ProjectNames) {
+        LogFailure (projectName, e.Exception);
+      }
+    }
 
-		void LogFailure (string projectName, Exception exception)
-		{
-			packageManagementEvents.OnPackageOperationMessageLogged (
-				MessageLevel.Info,
-				GettextCatalog.GetString ("Package restore failed for project {0}: {1}"),
-				projectName,
-				exception.Message);
-		}
-	}
+    void LogFailure (string projectName, Exception exception)
+    {
+      packageManagementEvents.OnPackageOperationMessageLogged (
+        MessageLevel.Info,
+        GettextCatalog.GetString ("Package restore failed for project {0}: {1}"),
+        projectName,
+        exception.Message);
+    }
+  }
 }
 

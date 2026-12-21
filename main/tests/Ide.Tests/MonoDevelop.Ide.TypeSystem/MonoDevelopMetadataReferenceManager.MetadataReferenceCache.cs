@@ -30,63 +30,63 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	partial class MonoDevelopMetadataReferenceManager
-	{
-		class MetadataReferenceCache
-		{
-			readonly Dictionary<string, MonoDevelopMetadataReference> cacheAssemblyProperties = new Dictionary<string, MonoDevelopMetadataReference> ();
-			readonly Dictionary<string, Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference>> cacheWithCustomProperties = new Dictionary<string, Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference>> ();
-			public MonoDevelopMetadataReference GetOrCreate (MonoDevelopMetadataReferenceManager provider, string path, MetadataReferenceProperties properties)
-			{
-				if (properties == MetadataReferenceProperties.Assembly) {
-					// fast path for no custom properties
-					return GetOrCreate (cacheAssemblyProperties, path, provider, path, properties);
-				}
+  partial class MonoDevelopMetadataReferenceManager
+  {
+    class MetadataReferenceCache
+    {
+      readonly Dictionary<string, MonoDevelopMetadataReference> cacheAssemblyProperties = new Dictionary<string, MonoDevelopMetadataReference> ();
+      readonly Dictionary<string, Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference>> cacheWithCustomProperties = new Dictionary<string, Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference>> ();
+      public MonoDevelopMetadataReference GetOrCreate (MonoDevelopMetadataReferenceManager provider, string path, MetadataReferenceProperties properties)
+      {
+        if (properties == MetadataReferenceProperties.Assembly) {
+          // fast path for no custom properties
+          return GetOrCreate (cacheAssemblyProperties, path, provider, path, properties);
+        }
 
-				Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference> dict;
-				lock (cacheWithCustomProperties) {
-					if (!cacheWithCustomProperties.TryGetValue (path, out dict)) {
-						cacheWithCustomProperties [path] = dict = new Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference> ();
-					}
-				}
-				return GetOrCreate (dict, properties, provider, path, properties);
-			}
+        Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference> dict;
+        lock (cacheWithCustomProperties) {
+          if (!cacheWithCustomProperties.TryGetValue (path, out dict)) {
+            cacheWithCustomProperties [path] = dict = new Dictionary<MetadataReferenceProperties, MonoDevelopMetadataReference> ();
+          }
+        }
+        return GetOrCreate (dict, properties, provider, path, properties);
+      }
 
-			static MonoDevelopMetadataReference GetOrCreate<TKey> (Dictionary<TKey, MonoDevelopMetadataReference> cache, TKey key, MonoDevelopMetadataReferenceManager provider, string path, MetadataReferenceProperties properties)
-			{
-				lock (cache) {
-					if (!cache.TryGetValue (key, out var result)) {
-						cache [key] = result = new MonoDevelopMetadataReference (provider, path, properties);
-					}
-					return result;
-				}
-			}
+      static MonoDevelopMetadataReference GetOrCreate<TKey> (Dictionary<TKey, MonoDevelopMetadataReference> cache, TKey key, MonoDevelopMetadataReferenceManager provider, string path, MetadataReferenceProperties properties)
+      {
+        lock (cache) {
+          if (!cache.TryGetValue (key, out var result)) {
+            cache [key] = result = new MonoDevelopMetadataReference (provider, path, properties);
+          }
+          return result;
+        }
+      }
 
-			public void ClearCache ()
-			{
-				ClearCache (cacheAssemblyProperties);
+      public void ClearCache ()
+      {
+        ClearCache (cacheAssemblyProperties);
 
-				lock (cacheWithCustomProperties) {
-					foreach (var kvp in cacheWithCustomProperties) {
-						var dict = kvp.Value;
-						ClearCache (dict);
-					}
-					cacheWithCustomProperties.Clear ();
-				}
-			}
+        lock (cacheWithCustomProperties) {
+          foreach (var kvp in cacheWithCustomProperties) {
+            var dict = kvp.Value;
+            ClearCache (dict);
+          }
+          cacheWithCustomProperties.Clear ();
+        }
+      }
 
-			static void ClearCache<TKey> (Dictionary<TKey, MonoDevelopMetadataReference> dict)
-			{
-				lock (dict) {
-					foreach (var kvp in dict) {
-						var reference = kvp.Value;
-						reference.Dispose ();
-					}
-					dict.Clear ();
-				}
-			}
+      static void ClearCache<TKey> (Dictionary<TKey, MonoDevelopMetadataReference> dict)
+      {
+        lock (dict) {
+          foreach (var kvp in dict) {
+            var reference = kvp.Value;
+            reference.Dispose ();
+          }
+          dict.Clear ();
+        }
+      }
 
 
-		}
-	}
+    }
+  }
 }

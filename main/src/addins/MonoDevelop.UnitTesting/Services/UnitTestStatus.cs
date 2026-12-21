@@ -30,21 +30,21 @@ using System;
 
 namespace MonoDevelop.UnitTesting
 {
-	public enum TestStatus
-	{
-		Ready,
-		Loading,
-		LoadError,
-		Running
-	}
-	
-	[Flags]
-	public enum ResultStatus
-	{
-		Success = 1,
-		Failure = 2,
-		Ignored = 4,
-		Inconclusive = 8
-	}
+  public enum TestStatus
+  {
+    Ready,
+    Loading,
+    LoadError,
+    Running
+  }
+  
+  [Flags]
+  public enum ResultStatus
+  {
+    Success = 1,
+    Failure = 2,
+    Ignored = 4,
+    Inconclusive = 8
+  }
 }
 

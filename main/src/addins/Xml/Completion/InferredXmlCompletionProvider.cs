@@ -33,97 +33,97 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Completion
 {
-	public class InferredXmlCompletionProvider : IXmlCompletionProvider
-	{
-		Dictionary<string,HashSet<string>> elementCompletions = new Dictionary<string,HashSet<string>> ();
-		Dictionary<string,HashSet<string>> attributeCompletions = new Dictionary<string,HashSet<string>> ();
-		
-		public DateTime TimeStampUtc { get; set; }
-		public int ErrorCount { get; set; }
+  public class InferredXmlCompletionProvider : IXmlCompletionProvider
+  {
+    Dictionary<string,HashSet<string>> elementCompletions = new Dictionary<string,HashSet<string>> ();
+    Dictionary<string,HashSet<string>> attributeCompletions = new Dictionary<string,HashSet<string>> ();
+    
+    public DateTime TimeStampUtc { get; set; }
+    public int ErrorCount { get; set; }
 
-		//TODO: respect namespaces
-		public void Populate (XDocument doc)
-		{
-			foreach (XNode node in doc.AllDescendentNodes) {
-				XElement el = node as XElement;
-				if (el == null)
-					continue;
-				string parentName = "";
-				XElement parentEl = el.Parent as XElement;
-				if (parentEl != null)
-					parentName = parentEl.Name.Name;
-				
-				HashSet<string> map;
-				if (!elementCompletions.TryGetValue (parentName, out map)) {
-					map = new HashSet<string> ();
-					elementCompletions.Add (parentName, map);
-				}
-				map.Add (el.Name.Name);
-				
-				if (!attributeCompletions.TryGetValue (el.Name.Name, out map)) {
-					map = new HashSet<string> ();
-					attributeCompletions.Add (el.Name.Name, map);
-				}
-				foreach (XAttribute att in el.Attributes)
-					map.Add (att.Name.Name);
-			}
-		}
-		
-		public Task<CompletionDataList> GetElementCompletionData (CancellationToken token)
-		{
-			return GetChildElementCompletionData ("", token);
-		}
-		
-		public Task<CompletionDataList> GetElementCompletionData (string namespacePrefix, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList { AutoSelect = false });
-		}
-		
-		public Task<CompletionDataList> GetChildElementCompletionData (XmlElementPath path, CancellationToken token)
-		{
-			return GetCompletions (elementCompletions, path, XmlCompletionData.DataType.XmlElement);
-		}
-		
-		public Task<CompletionDataList> GetAttributeCompletionData (XmlElementPath path, CancellationToken token)
-		{
-			return GetCompletions (attributeCompletions, path, XmlCompletionData.DataType.XmlAttribute);
-		}
-		
-		public Task<CompletionDataList> GetAttributeValueCompletionData (XmlElementPath path, string name, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList { AutoSelect = false });
-		}
-		
-		public Task<CompletionDataList> GetChildElementCompletionData (string tagName, CancellationToken token)
-		{
-			return GetCompletions (elementCompletions, tagName, XmlCompletionData.DataType.XmlElement);
-		}
-		
-		public Task<CompletionDataList> GetAttributeCompletionData (string tagName, CancellationToken token)
-		{
-			return GetCompletions (attributeCompletions, tagName, XmlCompletionData.DataType.XmlAttribute);
-		}
-		
-		public Task<CompletionDataList> GetAttributeValueCompletionData (string tagName, string name, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList { AutoSelect = false });
-		}
-		
-		static Task<CompletionDataList> GetCompletions (Dictionary<string,HashSet<string>> map, string tagName, XmlCompletionData.DataType type)
-		{
-			var data = new CompletionDataList { AutoSelect = false };
-			HashSet<string> values;
-			if (map.TryGetValue (tagName, out values))
-				foreach (string s in values)
-					data.Add (new XmlCompletionData (s, type));
-			return Task.FromResult (data);
-		}
-		
-		static Task<CompletionDataList> GetCompletions (Dictionary<string,HashSet<string>> map, XmlElementPath path, XmlCompletionData.DataType type)
-		{
-			if (path == null || path.Elements.Count == 0)
-				return Task.FromResult (new CompletionDataList { AutoSelect = false });
-			return GetCompletions (map, path.Elements[path.Elements.Count - 1].Name, type);
-		}
-	}
+    //TODO: respect namespaces
+    public void Populate (XDocument doc)
+    {
+      foreach (XNode node in doc.AllDescendentNodes) {
+        XElement el = node as XElement;
+        if (el == null)
+          continue;
+        string parentName = "";
+        XElement parentEl = el.Parent as XElement;
+        if (parentEl != null)
+          parentName = parentEl.Name.Name;
+        
+        HashSet<string> map;
+        if (!elementCompletions.TryGetValue (parentName, out map)) {
+          map = new HashSet<string> ();
+          elementCompletions.Add (parentName, map);
+        }
+        map.Add (el.Name.Name);
+        
+        if (!attributeCompletions.TryGetValue (el.Name.Name, out map)) {
+          map = new HashSet<string> ();
+          attributeCompletions.Add (el.Name.Name, map);
+        }
+        foreach (XAttribute att in el.Attributes)
+          map.Add (att.Name.Name);
+      }
+    }
+    
+    public Task<CompletionDataList> GetElementCompletionData (CancellationToken token)
+    {
+      return GetChildElementCompletionData ("", token);
+    }
+    
+    public Task<CompletionDataList> GetElementCompletionData (string namespacePrefix, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList { AutoSelect = false });
+    }
+    
+    public Task<CompletionDataList> GetChildElementCompletionData (XmlElementPath path, CancellationToken token)
+    {
+      return GetCompletions (elementCompletions, path, XmlCompletionData.DataType.XmlElement);
+    }
+    
+    public Task<CompletionDataList> GetAttributeCompletionData (XmlElementPath path, CancellationToken token)
+    {
+      return GetCompletions (attributeCompletions, path, XmlCompletionData.DataType.XmlAttribute);
+    }
+    
+    public Task<CompletionDataList> GetAttributeValueCompletionData (XmlElementPath path, string name, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList { AutoSelect = false });
+    }
+    
+    public Task<CompletionDataList> GetChildElementCompletionData (string tagName, CancellationToken token)
+    {
+      return GetCompletions (elementCompletions, tagName, XmlCompletionData.DataType.XmlElement);
+    }
+    
+    public Task<CompletionDataList> GetAttributeCompletionData (string tagName, CancellationToken token)
+    {
+      return GetCompletions (attributeCompletions, tagName, XmlCompletionData.DataType.XmlAttribute);
+    }
+    
+    public Task<CompletionDataList> GetAttributeValueCompletionData (string tagName, string name, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList { AutoSelect = false });
+    }
+    
+    static Task<CompletionDataList> GetCompletions (Dictionary<string,HashSet<string>> map, string tagName, XmlCompletionData.DataType type)
+    {
+      var data = new CompletionDataList { AutoSelect = false };
+      HashSet<string> values;
+      if (map.TryGetValue (tagName, out values))
+        foreach (string s in values)
+          data.Add (new XmlCompletionData (s, type));
+      return Task.FromResult (data);
+    }
+    
+    static Task<CompletionDataList> GetCompletions (Dictionary<string,HashSet<string>> map, XmlElementPath path, XmlCompletionData.DataType type)
+    {
+      if (path == null || path.Elements.Count == 0)
+        return Task.FromResult (new CompletionDataList { AutoSelect = false });
+      return GetCompletions (map, path.Elements[path.Elements.Count - 1].Name, type);
+    }
+  }
 }

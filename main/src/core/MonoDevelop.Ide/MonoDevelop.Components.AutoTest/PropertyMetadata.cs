@@ -28,42 +28,42 @@ using System.Reflection;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	public class PropertyMetadata : MarshalByRefObject
-	{
-		readonly PropertyInfo propertyInfo;
+  public class PropertyMetadata : MarshalByRefObject
+  {
+    readonly PropertyInfo propertyInfo;
 
-		internal PropertyMetadata (PropertyInfo propertyInfo)
-		{
-			this.propertyInfo = propertyInfo;
-		}
+    internal PropertyMetadata (PropertyInfo propertyInfo)
+    {
+      this.propertyInfo = propertyInfo;
+    }
 
-		public string Name
-		{
-			get {
-				return propertyInfo.Name;
-			}
-		}
+    public string Name
+    {
+      get {
+        return propertyInfo.Name;
+      }
+    }
 
-		public bool CanRead
-		{
-			get {
-				return propertyInfo.CanRead;
-			}
-		}
+    public bool CanRead
+    {
+      get {
+        return propertyInfo.CanRead;
+      }
+    }
 
-		public bool CanWrite
-		{
-			get {
-				return propertyInfo.CanWrite;
-			}
-		}
+    public bool CanWrite
+    {
+      get {
+        return propertyInfo.CanWrite;
+      }
+    }
 
-		public string PropertyType
-		{
-			get {
-				return propertyInfo.PropertyType.FullName;
-			}
-		}
-	}
+    public string PropertyType
+    {
+      get {
+        return propertyInfo.PropertyType.FullName;
+      }
+    }
+  }
 }
 

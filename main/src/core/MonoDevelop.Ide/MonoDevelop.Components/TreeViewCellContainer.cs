@@ -31,68 +31,68 @@ using Gdk;
 
 namespace MonoDevelop.Components
 {
-	public class TreeViewCellContainer: Entry
-	{
-		EventBox box;
-		
-		public new event EventHandler EditingDone;
-		
-		public TreeViewCellContainer (Gtk.Widget child)
-		{
-			box = new EventBox ();
-			box.ButtonPressEvent += new ButtonPressEventHandler (OnClickBox);
-			box.Add (child);
-			child.Show ();
-			Show ();
-		}
-		
-		[GLib.ConnectBefore]
-		void OnClickBox (object s, ButtonPressEventArgs args)
-		{
-			// Avoid forwarding the button press event to the
-			// tree, since it would hide the cell editor.
-			args.RetVal = true;
-		}
-		
-		protected override void OnParentSet (Gtk.Widget parent)
-		{
-			base.OnParentSet (parent);
-			
-			if (Parent != null) {
-				if (ParentWindow != null)
-					box.ParentWindow = ParentWindow;
-				box.Parent = Parent;
-				box.Show ();
-			}
-			else {
-				box.Unparent ();
-				if (EditingDone != null)
-					EditingDone (this, EventArgs.Empty);
-			}
-		}
-		
-		protected override void OnShown ()
-		{
-			// Do nothing.
-		}
+  public class TreeViewCellContainer: Entry
+  {
+    EventBox box;
+    
+    public new event EventHandler EditingDone;
+    
+    public TreeViewCellContainer (Gtk.Widget child)
+    {
+      box = new EventBox ();
+      box.ButtonPressEvent += new ButtonPressEventHandler (OnClickBox);
+      box.Add (child);
+      child.Show ();
+      Show ();
+    }
+    
+    [GLib.ConnectBefore]
+    void OnClickBox (object s, ButtonPressEventArgs args)
+    {
+      // Avoid forwarding the button press event to the
+      // tree, since it would hide the cell editor.
+      args.RetVal = true;
+    }
+    
+    protected override void OnParentSet (Gtk.Widget parent)
+    {
+      base.OnParentSet (parent);
+      
+      if (Parent != null) {
+        if (ParentWindow != null)
+          box.ParentWindow = ParentWindow;
+        box.Parent = Parent;
+        box.Show ();
+      }
+      else {
+        box.Unparent ();
+        if (EditingDone != null)
+          EditingDone (this, EventArgs.Empty);
+      }
+    }
+    
+    protected override void OnShown ()
+    {
+      // Do nothing.
+    }
 
-//		protected override void OnSizeRequested (ref Requisition requisition)
-//		{
-//			base.OnSizeRequested (ref requisition);
-//			if (box.Child != null) {
-//				requisition = box.Child.SizeRequest ();
-//				requisition.Height += 2 * box.Child.Style?.YThickness ?? 0;
-//			}
-//			else
-//				requisition = box.SizeRequest ();
-//		}
-		
-		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			box.SizeRequest ();
-			box.WidthRequest = allocation.Width;
-			box.HeightRequest = allocation.Height;
-		}
-	}
+//    protected override void OnSizeRequested (ref Requisition requisition)
+//    {
+//      base.OnSizeRequested (ref requisition);
+//      if (box.Child != null) {
+//        requisition = box.Child.SizeRequest ();
+//        requisition.Height += 2 * box.Child.Style?.YThickness ?? 0;
+//      }
+//      else
+//        requisition = box.SizeRequest ();
+//    }
+    
+    protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      box.SizeRequest ();
+      box.WidthRequest = allocation.Width;
+      box.HeightRequest = allocation.Height;
+    }
+  }
 }

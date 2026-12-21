@@ -42,56 +42,56 @@ using System.Threading;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	
-	/// <summary>
-	/// The MonoDevelop status bar.
-	/// </summary>
-	
-	class MainStatusBarContextImpl: StatusBarContextImpl, StatusBar
-	{
-		public StatusBar MainContext {
-			get {
-				return this;
-			}
-		}
-		public MainStatusBarContextImpl (StatusBarContextHandler statusHandler): base (statusHandler)
-		{
-			StatusChanged = true;
-		}
-		
-		public StatusBarIcon ShowStatusIcon (Xwt.Drawing.Image pixbuf)
-		{
-			return statusBar.ShowStatusIcon (pixbuf);
-		}
-		
-		public StatusBarContext CreateContext ()
-		{
-			return statusBar.CreateContext ();
-		}
-		
-		public void ShowReady ()
-		{
-			statusBar.ShowReady ();
-			statusBar.SetMessageSourcePad (null);
-		}
-		
-		public void SetMessageSourcePad (Pad pad)
-		{
-			StatusSourcePad = pad;
-			if (statusHandler.IsCurrentContext (this))
-				statusBar.SetMessageSourcePad (pad);
-		}
+  
+  /// <summary>
+  /// The MonoDevelop status bar.
+  /// </summary>
+  
+  class MainStatusBarContextImpl: StatusBarContextImpl, StatusBar
+  {
+    public StatusBar MainContext {
+      get {
+        return this;
+      }
+    }
+    public MainStatusBarContextImpl (StatusBarContextHandler statusHandler): base (statusHandler)
+    {
+      StatusChanged = true;
+    }
+    
+    public StatusBarIcon ShowStatusIcon (Xwt.Drawing.Image pixbuf)
+    {
+      return statusBar.ShowStatusIcon (pixbuf);
+    }
+    
+    public StatusBarContext CreateContext ()
+    {
+      return statusBar.CreateContext ();
+    }
+    
+    public void ShowReady ()
+    {
+      statusBar.ShowReady ();
+      statusBar.SetMessageSourcePad (null);
+    }
+    
+    public void SetMessageSourcePad (Pad pad)
+    {
+      StatusSourcePad = pad;
+      if (statusHandler.IsCurrentContext (this))
+        statusBar.SetMessageSourcePad (pad);
+    }
 
-		public void SetCancellationTokenSource (CancellationTokenSource source)
-		{
-			CancellationTokenSource = source;
-			if (statusHandler.IsCurrentContext (this))
-				statusBar.SetCancellationTokenSource (source);
-		}
-		
-		protected override void OnMessageChanged ()
-		{
-			StatusSourcePad = null;
-		}
-	}
+    public void SetCancellationTokenSource (CancellationTokenSource source)
+    {
+      CancellationTokenSource = source;
+      if (statusHandler.IsCurrentContext (this))
+        statusBar.SetCancellationTokenSource (source);
+    }
+    
+    protected override void OnMessageChanged ()
+    {
+      StatusSourcePad = null;
+    }
+  }
 }

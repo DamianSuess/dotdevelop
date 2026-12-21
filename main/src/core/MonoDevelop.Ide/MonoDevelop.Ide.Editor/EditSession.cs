@@ -30,197 +30,197 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
-	public abstract class EditSession : IDisposable
-	{
-		private TextEditor editor;
-		ITextSourceVersion version;
+  [Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
+  public abstract class EditSession : IDisposable
+  {
+    private TextEditor editor;
+    ITextSourceVersion version;
 
-		protected int startOffset, endOffset;
+    protected int startOffset, endOffset;
 
-		public int StartOffset { get { return version.MoveOffsetTo (editor.Version, startOffset); } }
+    public int StartOffset { get { return version.MoveOffsetTo (editor.Version, startOffset); } }
 
-		public int EndOffset  { get { return version.MoveOffsetTo (editor.Version, endOffset); } }
+    public int EndOffset  { get { return version.MoveOffsetTo (editor.Version, endOffset); } }
 
-		public TextEditor Editor {
-			get {
-				return editor;
-			}
-		}
+    public TextEditor Editor {
+      get {
+        return editor;
+      }
+    }
 
-		public EditSession()
-		{
-		}
+    public EditSession()
+    {
+    }
 
-		public EditSession (int startOffset, int endOffset)
-		{
-			this.startOffset = startOffset;
-			this.endOffset = endOffset;
-		}
+    public EditSession (int startOffset, int endOffset)
+    {
+      this.startOffset = startOffset;
+      this.endOffset = endOffset;
+    }
 
-		internal void SetEditor(TextEditor editor)
-		{
-			if (editor == null)
-				throw new ArgumentNullException (nameof (editor));
-			this.editor = editor;
-			this.version = editor.Version;
-			OnEditorSet ();
-		}
+    internal void SetEditor(TextEditor editor)
+    {
+      if (editor == null)
+        throw new ArgumentNullException (nameof (editor));
+      this.editor = editor;
+      this.version = editor.Version;
+      OnEditorSet ();
+    }
 
-		protected virtual void OnEditorSet ()
-		{
-		}
+    protected virtual void OnEditorSet ()
+    {
+    }
 
-		protected bool CheckIsValid()
-		{
-			if (editor == null)
-				throw new InvalidOperationException ("Session not yet started.");
-			if (StartOffset  > editor.CaretOffset || EndOffset < editor.CaretOffset) {
-				editor.EndSession ();
-				return false;
-			}
-			return true;
-		}
+    protected bool CheckIsValid()
+    {
+      if (editor == null)
+        throw new InvalidOperationException ("Session not yet started.");
+      if (StartOffset  > editor.CaretOffset || EndOffset < editor.CaretOffset) {
+        editor.EndSession ();
+        return false;
+      }
+      return true;
+    }
 
-		public virtual void BeforeType(char ch, out bool handledCommand)
-		{
-			handledCommand = false;
-		}
+    public virtual void BeforeType(char ch, out bool handledCommand)
+    {
+      handledCommand = false;
+    }
 
-		public virtual void AfterType(char ch)
-		{
-		}
+    public virtual void AfterType(char ch)
+    {
+    }
 
-		public virtual void BeforeReturn(out bool handledCommand) 
-		{
-			handledCommand = false;
-		}
+    public virtual void BeforeReturn(out bool handledCommand) 
+    {
+      handledCommand = false;
+    }
 
-		public virtual void AfterReturn()
-		{
-		}
+    public virtual void AfterReturn()
+    {
+    }
 
-		public virtual void BeforeBackspace(out bool handledCommand) 
-		{
-			handledCommand = false;
-		}
+    public virtual void BeforeBackspace(out bool handledCommand) 
+    {
+      handledCommand = false;
+    }
 
-		public virtual void AfterBackspace()
-		{
-		}
+    public virtual void AfterBackspace()
+    {
+    }
 
-		//public virtual void BeforeTab(out bool handledCommand) 
-		//{
-		//	handledCommand = false;
-		//}
+    //public virtual void BeforeTab(out bool handledCommand) 
+    //{
+    //  handledCommand = false;
+    //}
 
-		//public virtual void AfterTab()
-		//{
-		//}
+    //public virtual void AfterTab()
+    //{
+    //}
 
-		public virtual void BeforeDelete(out bool handledCommand) 
-		{
-			handledCommand = false;
-		}
+    public virtual void BeforeDelete(out bool handledCommand) 
+    {
+      handledCommand = false;
+    }
 
-		public virtual void AfterDelete()
-		{
-		}
+    public virtual void AfterDelete()
+    {
+    }
 
-		public virtual void SessionStarted ()
-		{
-		}
+    public virtual void SessionStarted ()
+    {
+    }
 
-		public virtual void Dispose ()
-		{
-		}
+    public virtual void Dispose ()
+    {
+    }
 
-	}
+  }
 
-	[Obsolete]
-	abstract class PairInsertEditSession : EditSession
-	{
-		IGenericTextSegmentMarker marker;
+  [Obsolete]
+  abstract class PairInsertEditSession : EditSession
+  {
+    IGenericTextSegmentMarker marker;
 
-		protected override void OnEditorSet ()
-		{
-			startOffset = Editor.CaretOffset - 1;
-			endOffset = startOffset + 1;
-		}
+    protected override void OnEditorSet ()
+    {
+      startOffset = Editor.CaretOffset - 1;
+      endOffset = startOffset + 1;
+    }
 
-		public override void SessionStarted ()
-		{
-			var theme = Editor.Options.GetEditorTheme ();
-			var color = SyntaxHighlightingService.GetColor (theme, EditorThemeColors.Selection);
-			marker = TextMarkerFactory.CreateGenericTextSegmentMarker (Editor, TextSegmentMarkerEffect.Underline, color, endOffset, 1);
-			Editor.AddMarker (marker);
-		}
+    public override void SessionStarted ()
+    {
+      var theme = Editor.Options.GetEditorTheme ();
+      var color = SyntaxHighlightingService.GetColor (theme, EditorThemeColors.Selection);
+      marker = TextMarkerFactory.CreateGenericTextSegmentMarker (Editor, TextSegmentMarkerEffect.Underline, color, endOffset, 1);
+      Editor.AddMarker (marker);
+    }
 
-		public override void BeforeBackspace (out bool handledCommand)
-		{
-			base.BeforeBackspace (out handledCommand);
-			if (Editor.CaretOffset > EndOffset) {
-				Editor.EndSession ();
-				return;
-			}
-			if (Editor.CaretOffset <= StartOffset + 1) {
-				if (HasNoForwardTyping () && StartOffset + 1 < Editor.Length)
-					Editor.RemoveText (StartOffset + 1, EndOffset - StartOffset);
-				Editor.EndSession ();
-			}
-		}
+    public override void BeforeBackspace (out bool handledCommand)
+    {
+      base.BeforeBackspace (out handledCommand);
+      if (Editor.CaretOffset > EndOffset) {
+        Editor.EndSession ();
+        return;
+      }
+      if (Editor.CaretOffset <= StartOffset + 1) {
+        if (HasNoForwardTyping () && StartOffset + 1 < Editor.Length)
+          Editor.RemoveText (StartOffset + 1, EndOffset - StartOffset);
+        Editor.EndSession ();
+      }
+    }
 
-		public override void BeforeDelete (out bool handledCommand)
-		{
-			base.BeforeDelete (out handledCommand);
-			if (Editor.CaretOffset <= StartOffset || Editor.CaretOffset >= EndOffset) {
-				Editor.EndSession ();
-			}
-		}
+    public override void BeforeDelete (out bool handledCommand)
+    {
+      base.BeforeDelete (out handledCommand);
+      if (Editor.CaretOffset <= StartOffset || Editor.CaretOffset >= EndOffset) {
+        Editor.EndSession ();
+      }
+    }
 
-		bool HasNoForwardTyping ()
-		{
-			for (int i = StartOffset + 1; i < EndOffset - 1; i++) {
-				char ch = Editor.GetCharAt (i);
-				if (ch != ' ' && ch != '\t') {
-					return false;
-				}
-			}
-			return true;
-		}
+    bool HasNoForwardTyping ()
+    {
+      for (int i = StartOffset + 1; i < EndOffset - 1; i++) {
+        char ch = Editor.GetCharAt (i);
+        if (ch != ' ' && ch != '\t') {
+          return false;
+        }
+      }
+      return true;
+    }
 
-		public override void Dispose ()
-		{
-			if (marker != null) {
-				Editor.RemoveMarker (marker);
-				marker = null;
-			}
-			base.Dispose ();
-		}
-	}
+    public override void Dispose ()
+    {
+      if (marker != null) {
+        Editor.RemoveMarker (marker);
+        marker = null;
+      }
+      base.Dispose ();
+    }
+  }
 
-	/// <summary>
-	/// Reassembles the old skip char system - shouldn't be used by new features anymore.
-	/// </summary>
-	[Obsolete ("Use Visual Studio Editor APIs")]
-	class SkipCharSession : PairInsertEditSession
-	{
-		readonly char ch;
+  /// <summary>
+  /// Reassembles the old skip char system - shouldn't be used by new features anymore.
+  /// </summary>
+  [Obsolete ("Use Visual Studio Editor APIs")]
+  class SkipCharSession : PairInsertEditSession
+  {
+    readonly char ch;
 
-		public SkipCharSession (char ch)
-		{
-			this.ch = ch;
-		}
+    public SkipCharSession (char ch)
+    {
+      this.ch = ch;
+    }
 
-		public override void BeforeType (char ch, out bool handledCommand)
-		{
-			if (CheckIsValid() && ch == this.ch) {
-				Editor.CaretOffset++;
-				handledCommand = true;
-				Editor.EndSession ();
-				return;
-			}
-			handledCommand = false;
-		}
-	}
+    public override void BeforeType (char ch, out bool handledCommand)
+    {
+      if (CheckIsValid() && ch == this.ch) {
+        Editor.CaretOffset++;
+        handledCommand = true;
+        Editor.EndSession ();
+        return;
+      }
+      handledCommand = false;
+    }
+  }
 }

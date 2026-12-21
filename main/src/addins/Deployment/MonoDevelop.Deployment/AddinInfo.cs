@@ -4,16 +4,16 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("Deployment", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
     Category = "Deployment",
     EnabledByDefault =
-	#if GNOME || WINDOWS
-		true
-	#else
-		false
-	#endif
-	)]
+  #if GNOME || WINDOWS
+    true
+  #else
+    false
+  #endif
+  )]
 
 [assembly:AddinName ("Deployment Services Core")]
 [assembly:AddinDescription ("Provides basic deployment services")]

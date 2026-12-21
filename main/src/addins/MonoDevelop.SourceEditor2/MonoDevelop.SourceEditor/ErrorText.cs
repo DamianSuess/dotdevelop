@@ -38,25 +38,25 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.SourceEditor
 {
-	class ErrorText
-	{
-		public TaskListEntry Task { get; set; }
-		public bool IsError { get; set; }
-		public string ErrorMessage { get; set; }
-		public string FullErrorMessage { get; set; }
+  class ErrorText
+  {
+    public TaskListEntry Task { get; set; }
+    public bool IsError { get; set; }
+    public string ErrorMessage { get; set; }
+    public string FullErrorMessage { get; set; }
 
-		public ErrorText (TaskListEntry task, bool isError, string errorMessage, string fullErrorMessage)
-		{
-			this.Task = task;
-			this.IsError = isError;
-			this.ErrorMessage = errorMessage;
-			this.FullErrorMessage = fullErrorMessage;
-		}
+    public ErrorText (TaskListEntry task, bool isError, string errorMessage, string fullErrorMessage)
+    {
+      this.Task = task;
+      this.IsError = isError;
+      this.ErrorMessage = errorMessage;
+      this.FullErrorMessage = fullErrorMessage;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[ErrorText: IsError={0}, ErrorMessage={1}]", IsError, ErrorMessage);
-		}
-	}
-	
+    public override string ToString ()
+    {
+      return string.Format ("[ErrorText: IsError={0}, ErrorMessage={1}]", IsError, ErrorMessage);
+    }
+  }
+  
 }

@@ -31,28 +31,28 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Replace assignment with postfix expression", Description = "Replace assignment with postfix expression")]
-	public class ReplaceAssignmentWithPostfixExpressionAction : SpecializedCodeAction<AssignmentExpression>
-	{
-		static readonly AstNode onePattern = PatternHelper.OptionalParentheses(new PrimitiveExpression (1));
+  [ContextAction("Replace assignment with postfix expression", Description = "Replace assignment with postfix expression")]
+  public class ReplaceAssignmentWithPostfixExpressionAction : SpecializedCodeAction<AssignmentExpression>
+  {
+    static readonly AstNode onePattern = PatternHelper.OptionalParentheses(new PrimitiveExpression (1));
 
-		protected override CodeAction GetAction(RefactoringContext context, AssignmentExpression node)
-		{
-			if (!node.OperatorToken.Contains(context.Location))
-				return null;
-			node = ReplaceWithOperatorAssignmentAction.CreateAssignment(node) ?? node;
-			if (node.Operator != AssignmentOperatorType.Add && node.Operator != AssignmentOperatorType.Subtract || !onePattern.IsMatch (node.Right))
-				return null;
-			string desc = node.Operator == AssignmentOperatorType.Add ? context.TranslateString("Replace with '{0}++'") : context.TranslateString("Replace with '{0}--'");
-			return new CodeAction(
-				string.Format(desc, node.Left),
-				s => s.Replace(node, new UnaryOperatorExpression(
-					node.Operator == AssignmentOperatorType.Add ? UnaryOperatorType.PostIncrement : UnaryOperatorType.PostDecrement,
-					node.Left.Clone()
-				)),
-				node.OperatorToken
-			);
-		}
-	}
+    protected override CodeAction GetAction(RefactoringContext context, AssignmentExpression node)
+    {
+      if (!node.OperatorToken.Contains(context.Location))
+        return null;
+      node = ReplaceWithOperatorAssignmentAction.CreateAssignment(node) ?? node;
+      if (node.Operator != AssignmentOperatorType.Add && node.Operator != AssignmentOperatorType.Subtract || !onePattern.IsMatch (node.Right))
+        return null;
+      string desc = node.Operator == AssignmentOperatorType.Add ? context.TranslateString("Replace with '{0}++'") : context.TranslateString("Replace with '{0}--'");
+      return new CodeAction(
+        string.Format(desc, node.Left),
+        s => s.Replace(node, new UnaryOperatorExpression(
+          node.Operator == AssignmentOperatorType.Add ? UnaryOperatorType.PostIncrement : UnaryOperatorType.PostDecrement,
+          node.Left.Clone()
+        )),
+        node.OperatorToken
+      );
+    }
+  }
 }
 

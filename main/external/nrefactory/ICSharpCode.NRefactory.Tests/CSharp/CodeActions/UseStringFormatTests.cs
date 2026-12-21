@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class UseStringFormatTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<UseStringFormatAction> (@"
+  [TestFixture]
+  public class UseStringFormatTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<UseStringFormatAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -50,12 +50,12 @@ class TestClass
 		string str = string.Format (""{0}test{1}test{2}"", 1 + 2, 1, 1.1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestVerbatim ()
-		{
-			Test<UseStringFormatAction> (@"
+    [Test]
+    public void TestVerbatim ()
+    {
+      Test<UseStringFormatAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -72,12 +72,12 @@ class TestClass
 test {0}"", 1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRepeatedObject ()
-		{
-			Test<UseStringFormatAction> (@"
+    [Test]
+    public void TestRepeatedObject ()
+    {
+      Test<UseStringFormatAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -94,7 +94,7 @@ class TestClass
 		string str = string.Format (""test{0}test{0}"", i);
 	}
 }");
-		}
+    }
 
         [Test]
         public void TestFormatString ()
@@ -147,19 +147,19 @@ class TestClass
             Test<UseStringFormatAction>(@"
 class TestClass
 {
-	void TestMethod ()
-	{
-		int i = 42;
-		string res = $""A test number: {"" + i.ToString(""N2"") + ""}"";
-	}
+  void TestMethod ()
+  {
+    int i = 42;
+    string res = $""A test number: {"" + i.ToString(""N2"") + ""}"";
+  }
 }", @"
 class TestClass
 {
-	void TestMethod ()
-	{
-		int i = 42;
-		string res = string.Format (""A test number: {0}{1:N2}{2}"", '{', i, '}');
-	}
+  void TestMethod ()
+  {
+    int i = 42;
+    string res = string.Format (""A test number: {0}{1:N2}{2}"", '{', i, '}');
+  }
 }");
         }
          */
@@ -205,11 +205,11 @@ class TestClass
 	}
 }");
         }
-		
-		[Test]
-		public void EscapeBraces ()
-		{
-			Test<UseStringFormatAction> (@"
+    
+    [Test]
+    public void EscapeBraces ()
+    {
+      Test<UseStringFormatAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -226,12 +226,12 @@ class TestClass
 		string str = string.Format (""{{{0}}}"", i);
 	}
 }");
-		}
-		
-		[Test]
-		public void QuotesMixedVerbatim ()
-		{
-			Test<UseStringFormatAction> (@"
+    }
+    
+    [Test]
+    public void QuotesMixedVerbatim ()
+    {
+      Test<UseStringFormatAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -248,6 +248,6 @@ class TestClass
 		string str = string.Format (@""""""{0}"""""", i);
 	}
 }");
-		}
-	}
+    }
+  }
 }

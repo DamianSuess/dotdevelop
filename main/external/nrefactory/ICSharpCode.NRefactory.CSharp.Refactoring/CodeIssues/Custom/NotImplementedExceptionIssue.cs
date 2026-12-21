@@ -31,34 +31,34 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// This inspector just shows that there is a not implemented exception. It doesn't offer a fix.
-	/// Should only be shown in overview bar, no underlining.
-	/// </summary>
-	[IssueDescription("Show NotImplementedExceptions", Description="Shows NotImplementedException throws in the quick task bar.", Category = IssueCategories.Notifications, Severity = Severity.Suggestion)]
-	public class NotImplementedExceptionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, this);
-		}
+  /// <summary>
+  /// This inspector just shows that there is a not implemented exception. It doesn't offer a fix.
+  /// Should only be shown in overview bar, no underlining.
+  /// </summary>
+  [IssueDescription("Show NotImplementedExceptions", Description="Shows NotImplementedException throws in the quick task bar.", Category = IssueCategories.Notifications, Severity = Severity.Suggestion)]
+  public class NotImplementedExceptionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, this);
+    }
 
-		class GatherVisitor : GatherVisitorBase<NotImplementedExceptionIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx, NotImplementedExceptionIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<NotImplementedExceptionIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx, NotImplementedExceptionIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
+      {
+      }
 
-			public override void VisitThrowStatement(ThrowStatement throwStatement)
-			{
-				var result = ctx.Resolve(throwStatement.Expression);
-				if (result.Type.Equals(ctx.Compilation.FindType(typeof(System.NotImplementedException)))) {
-					AddIssue(new CodeIssue(throwStatement, ctx.TranslateString("NotImplemented exception thrown")) { IssueMarker = IssueMarker.None });
-				}
+      public override void VisitThrowStatement(ThrowStatement throwStatement)
+      {
+        var result = ctx.Resolve(throwStatement.Expression);
+        if (result.Type.Equals(ctx.Compilation.FindType(typeof(System.NotImplementedException)))) {
+          AddIssue(new CodeIssue(throwStatement, ctx.TranslateString("NotImplemented exception thrown")) { IssueMarker = IssueMarker.None });
+        }
 
-				base.VisitThrowStatement(throwStatement);
-			}
-		}
-	}
+        base.VisitThrowStatement(throwStatement);
+      }
+    }
+  }
 }
 

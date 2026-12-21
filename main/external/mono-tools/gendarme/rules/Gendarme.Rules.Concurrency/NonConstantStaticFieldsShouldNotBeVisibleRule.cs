@@ -2,8 +2,8 @@
 // Gendarme.Rules.Concurrency.NonConstantStaticFieldsShouldNotBeVisibleRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Andreas Noever <andreas.noever@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 //  (C) 2008 Andreas Noever
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -35,57 +35,57 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Concurrency {
 
-	/// <summary>
-	/// This rule warns if a non-constant public static field is found. 
-	/// In a multi-threaded environment access to those fields must be synchronized. 
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// class HasPublicStaticField {
-	/// 	public static ComplexObject Field;
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// class FieldIsReadonly {
-	/// 	public readonly static ComplexObject Field = new ComplexObject();
-	/// }
-	/// </code>
-	/// <code>
-	/// class UseThreadStatic {
-	///	[ThreadStatic]
-	///	public static ComplexObject Field;
-	/// 
-	///	public static InitializeThread () 
-	///	{
-	///		if (Field == null)
-	///			Field = new ComplexObject ();
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule warns if a non-constant public static field is found. 
+  /// In a multi-threaded environment access to those fields must be synchronized. 
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// class HasPublicStaticField {
+  ///   public static ComplexObject Field;
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// class FieldIsReadonly {
+  ///   public readonly static ComplexObject Field = new ComplexObject();
+  /// }
+  /// </code>
+  /// <code>
+  /// class UseThreadStatic {
+  ///  [ThreadStatic]
+  ///  public static ComplexObject Field;
+  /// 
+  ///  public static InitializeThread () 
+  ///  {
+  ///    if (Field == null)
+  ///      Field = new ComplexObject ();
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This type has some static fields that are not constant. They may represent problems in multithreaded applications.")]
-	[Solution ("Change the field to read-only, or mark it [ThreadStatic], or make it non visible outside the assembly.")]
-	[FxCopCompatibility ("Microsoft.Usage", "CA2211:NonConstantFieldsShouldNotBeVisible")]
-	public class NonConstantStaticFieldsShouldNotBeVisibleRule : Rule, ITypeRule {
+  [Problem ("This type has some static fields that are not constant. They may represent problems in multithreaded applications.")]
+  [Solution ("Change the field to read-only, or mark it [ThreadStatic], or make it non visible outside the assembly.")]
+  [FxCopCompatibility ("Microsoft.Usage", "CA2211:NonConstantFieldsShouldNotBeVisible")]
+  public class NonConstantStaticFieldsShouldNotBeVisibleRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule does not apply to interface and enumerations
-			if (type.IsInterface || type.IsEnum || !type.HasFields || type.IsDelegate ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule does not apply to interface and enumerations
+      if (type.IsInterface || type.IsEnum || !type.HasFields || type.IsDelegate ())
+        return RuleResult.DoesNotApply;
 
-			foreach (FieldDefinition field in type.Fields) {
-				if (field.IsStatic && field.IsVisible () && !field.IsInitOnly && !field.IsLiteral) {
-					Runner.Report (field, Severity.Medium, Confidence.High);
-				}
-			}
+      foreach (FieldDefinition field in type.Fields) {
+        if (field.IsStatic && field.IsVisible () && !field.IsInitOnly && !field.IsLiteral) {
+          Runner.Report (field, Severity.Medium, Confidence.High);
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

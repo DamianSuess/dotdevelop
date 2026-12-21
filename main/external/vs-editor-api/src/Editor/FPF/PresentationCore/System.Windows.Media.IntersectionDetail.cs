@@ -1,11 +1,11 @@
 namespace System.Windows.Media
 {
-	public  enum IntersectionDetail 
-	{		NotCalculated,
-		Empty,
-		FullyInside,
-		FullyContains,
-		Intersects,
+  public  enum IntersectionDetail 
+  {    NotCalculated,
+    Empty,
+    FullyInside,
+    FullyContains,
+    Intersects,
 
-	}
+  }
 }

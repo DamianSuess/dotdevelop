@@ -27,11 +27,11 @@
 
 namespace MonoDevelop.Projects
 {
-	public sealed class DefaultConfigurationSelector: ConfigurationSelector
-	{
-		public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
-		{
-			return target.DefaultConfiguration;
-		}
-	}
+  public sealed class DefaultConfigurationSelector: ConfigurationSelector
+  {
+    public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
+    {
+      return target.DefaultConfiguration;
+    }
+  }
 }

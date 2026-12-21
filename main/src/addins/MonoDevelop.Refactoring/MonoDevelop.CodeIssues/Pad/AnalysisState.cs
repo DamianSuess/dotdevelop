@@ -26,12 +26,12 @@
 
 namespace MonoDevelop.CodeIssues
 {
-	public enum AnalysisState {
-		NeverStarted,
-		Running,
-		Completed,
-		Cancelled,
-		Error
-	}
+  public enum AnalysisState {
+    NeverStarted,
+    Running,
+    Completed,
+    Cancelled,
+    Error
+  }
 }
 

@@ -33,10 +33,10 @@ using NuGet.Packaging.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	interface IPackageCompatibilityNuGetProject
-	{
-		NuGetFramework TargetFramework { get; }
-		Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token);
-		string GetInstalledPackageFilePath (PackageIdentity packageIdentity);
-	}
+  interface IPackageCompatibilityNuGetProject
+  {
+    NuGetFramework TargetFramework { get; }
+    Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token);
+    string GetInstalledPackageFilePath (PackageIdentity packageIdentity);
+  }
 }

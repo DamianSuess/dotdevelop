@@ -6,12 +6,12 @@ using NuGet.Protocol.Core.Types;
 
 namespace NuGet.PackageManagement.UI
 {
-	class PackageSearchMetadataCache
-	{
-		// Cached Package Metadata
-		public IReadOnlyList<IPackageSearchMetadata> Packages { get; set; }
+  class PackageSearchMetadataCache
+  {
+    // Cached Package Metadata
+    public IReadOnlyList<IPackageSearchMetadata> Packages { get; set; }
 
-		// Remember the IncludePrerelease setting corresponding to the Cached Metadata
-		public bool IncludePrerelease { get; set; }
-	}
+    // Remember the IncludePrerelease setting corresponding to the Cached Metadata
+    public bool IncludePrerelease { get; set; }
+  }
 }

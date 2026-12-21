@@ -31,52 +31,52 @@ using Mono.Addins;
 
 namespace MonoDevelop.CodeGeneration
 {
-	internal interface ICodeGenerator
-	{
-		string Icon {
-			get;
-		}
-		
-		string Text {
-			get;
-		}
-		
-		string GenerateDescription {
-			get;
-		}
-		
-		bool IsValid (CodeGenerationOptions options);
-		
-		IGenerateAction InitalizeSelection (CodeGenerationOptions options, Gtk.TreeView treeView);
-	}
-	
-	interface IGenerateAction 
-	{
-		void GenerateCode (Gtk.TreeView treeView);
-	}
-	
-	static class CodeGenerationService
-	{
-		static readonly List<ICodeGenerator> codeGenerators = new List<ICodeGenerator>();
-		
-		static CodeGenerationService ()
-		{
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Refactoring/CodeGenerators", delegate(object sender, ExtensionNodeEventArgs args) {
-				switch (args.Change) {
-				case ExtensionChange.Add:
-					codeGenerators.Add ((ICodeGenerator)args.ExtensionObject);
-					break;
-				case ExtensionChange.Remove:
-					codeGenerators.Remove ((ICodeGenerator)args.ExtensionObject);
-					break;
-				}
-			});
-		}
+  internal interface ICodeGenerator
+  {
+    string Icon {
+      get;
+    }
+    
+    string Text {
+      get;
+    }
+    
+    string GenerateDescription {
+      get;
+    }
+    
+    bool IsValid (CodeGenerationOptions options);
+    
+    IGenerateAction InitalizeSelection (CodeGenerationOptions options, Gtk.TreeView treeView);
+  }
+  
+  interface IGenerateAction 
+  {
+    void GenerateCode (Gtk.TreeView treeView);
+  }
+  
+  static class CodeGenerationService
+  {
+    static readonly List<ICodeGenerator> codeGenerators = new List<ICodeGenerator>();
+    
+    static CodeGenerationService ()
+    {
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Refactoring/CodeGenerators", delegate(object sender, ExtensionNodeEventArgs args) {
+        switch (args.Change) {
+        case ExtensionChange.Add:
+          codeGenerators.Add ((ICodeGenerator)args.ExtensionObject);
+          break;
+        case ExtensionChange.Remove:
+          codeGenerators.Remove ((ICodeGenerator)args.ExtensionObject);
+          break;
+        }
+      });
+    }
 
-		public static IEnumerable<ICodeGenerator> CodeGenerators {
-			get {
-				return codeGenerators;
-			}
-		}
-	}
+    public static IEnumerable<ICodeGenerator> CodeGenerators {
+      get {
+        return codeGenerators;
+      }
+    }
+  }
 }

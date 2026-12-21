@@ -31,49 +31,49 @@ using System.Text;
 
 namespace MonoDevelop.AspNet.Razor.Generator
 {
-	// based on base implementation
-	// Copyright (c) Microsoft Open Technologies, Inc.
-	// Licensed under the Apache License, Version 2.0
-	class PreprocessedLiteralAttributeCodeGenerator : LiteralAttributeCodeGenerator
-	{
-		public PreprocessedLiteralAttributeCodeGenerator (LocationTagged<string> prefix, LocationTagged<string> value)
-				: base (prefix, value)
-		{
-		}
+  // based on base implementation
+  // Copyright (c) Microsoft Open Technologies, Inc.
+  // Licensed under the Apache License, Version 2.0
+  class PreprocessedLiteralAttributeCodeGenerator : LiteralAttributeCodeGenerator
+  {
+    public PreprocessedLiteralAttributeCodeGenerator (LocationTagged<string> prefix, LocationTagged<string> value)
+        : base (prefix, value)
+    {
+    }
 
-		public PreprocessedLiteralAttributeCodeGenerator (LocationTagged<string> prefix, LocationTagged<SpanCodeGenerator> valueGenerator)
-				: base (prefix, valueGenerator)
-		{
-		}
+    public PreprocessedLiteralAttributeCodeGenerator (LocationTagged<string> prefix, LocationTagged<SpanCodeGenerator> valueGenerator)
+        : base (prefix, valueGenerator)
+    {
+    }
 
-		public override void GenerateCode (Span target, CodeGeneratorContext context)
-		{
-			if (context.Host.DesignTimeMode)
-				return;
+    public override void GenerateCode (Span target, CodeGeneratorContext context)
+    {
+      if (context.Host.DesignTimeMode)
+        return;
 
-			ExpressionRenderingMode oldMode = context.GetExpressionRenderingMode ();
+      ExpressionRenderingMode oldMode = context.GetExpressionRenderingMode ();
 
-			var sb = new StringBuilder ();
-			sb.Append (", Tuple.Create<string,object,bool> (");
-			sb.WriteCStyleStringLiteral (Prefix.Value);
-			sb.Append (", ");
+      var sb = new StringBuilder ();
+      sb.Append (", Tuple.Create<string,object,bool> (");
+      sb.WriteCStyleStringLiteral (Prefix.Value);
+      sb.Append (", ");
 
-			if (ValueGenerator != null) {
-				context.SetExpressionRenderingMode (ExpressionRenderingMode.InjectCode);
-			} else {
-				sb.WriteCStyleStringLiteral (Value);
-				sb.Append (", true)");
-			}
-			context.BufferStatementFragment (sb.ToString ());
+      if (ValueGenerator != null) {
+        context.SetExpressionRenderingMode (ExpressionRenderingMode.InjectCode);
+      } else {
+        sb.WriteCStyleStringLiteral (Value);
+        sb.Append (", true)");
+      }
+      context.BufferStatementFragment (sb.ToString ());
 
-			if (ValueGenerator != null) {
-				ValueGenerator.Value.GenerateCode (target, context);
-				context.FlushBufferedStatement ();
-				context.SetExpressionRenderingMode (oldMode);
-				context.AddStatement (", false)");
-			} else {
-				context.FlushBufferedStatement ();
-			}
-		}
-	}
+      if (ValueGenerator != null) {
+        ValueGenerator.Value.GenerateCode (target, context);
+        context.FlushBufferedStatement ();
+        context.SetExpressionRenderingMode (oldMode);
+        context.AddStatement (", false)");
+      } else {
+        context.FlushBufferedStatement ();
+      }
+    }
+  }
 }

@@ -28,39 +28,39 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	public class ComboBoxEntryBackend
-		: ComboBoxBackend, IComboBoxEntryBackend
-	{
-		public ComboBoxEntryBackend()
-		{
-			ComboBox.IsEditable = true;
-			this.textBackend = new ComboBoxTextEntryBackend (ComboBox);
-		}
+  public class ComboBoxEntryBackend
+    : ComboBoxBackend, IComboBoxEntryBackend
+  {
+    public ComboBoxEntryBackend()
+    {
+      ComboBox.IsEditable = true;
+      this.textBackend = new ComboBoxTextEntryBackend (ComboBox);
+    }
 
-		public ITextEntryBackend TextEntryBackend
-		{
-			get { return this.textBackend; }
-		}
+    public ITextEntryBackend TextEntryBackend
+    {
+      get { return this.textBackend; }
+    }
 
-		public void SetTextColumn (int column)
-		{
-			if (ComboBox.DisplayMemberPath != null)
-				ComboBox.DisplayMemberPath = ".[" + column + "]";
-		}
+    public void SetTextColumn (int column)
+    {
+      if (ComboBox.DisplayMemberPath != null)
+        ComboBox.DisplayMemberPath = ".[" + column + "]";
+    }
 
-		public bool Completes
-		{
-			get; set; //TODO
-		}
+    public bool Completes
+    {
+      get; set; //TODO
+    }
 
-		protected override double DefaultNaturalWidth
-		{
-			get
-			{
-				return -1;
-			}
-		}
+    protected override double DefaultNaturalWidth
+    {
+      get
+      {
+        return -1;
+      }
+    }
 
-		private readonly ComboBoxTextEntryBackend textBackend;
-	}
+    private readonly ComboBoxTextEntryBackend textBackend;
+  }
 }

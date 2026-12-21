@@ -2,7 +2,7 @@
 // Gendarme.Rules.Ui.GtkSharpExecutableTargetRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2006-2008 Novell, Inc (http://www.novell.com)
 //
@@ -32,31 +32,31 @@ using Gendarme.Framework;
 
 namespace Gendarme.Rules.UI {
 
-	/// <summary>
-	/// An executable assembly, i.e. an .exe, refers to the gtk-sharp assembly but isn't 
-	/// compiled using <c>-target:winexe</c>. A console window will be created and shown 
-	/// under Windows (MS runtime) when the application is executed.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <c>gmcs gtk.cs -pkg:gtk-sharp</c>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <c>gmcs gtk.cs -pkg:gtk-sharp -target:winexe</c>
-	/// </example>
+  /// <summary>
+  /// An executable assembly, i.e. an .exe, refers to the gtk-sharp assembly but isn't 
+  /// compiled using <c>-target:winexe</c>. A console window will be created and shown 
+  /// under Windows (MS runtime) when the application is executed.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <c>gmcs gtk.cs -pkg:gtk-sharp</c>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <c>gmcs gtk.cs -pkg:gtk-sharp -target:winexe</c>
+  /// </example>
 
-	[Problem ("The assembly refers to the 'gtk-sharp.dll' assembly but isn't compiled using /target:winexe. A console window will be shown under Windows.")]
-	// The base class has the solution text.
-	public class GtkSharpExecutableTargetRule: ExecutableTargetRule {
+  [Problem ("The assembly refers to the 'gtk-sharp.dll' assembly but isn't compiled using /target:winexe. A console window will be shown under Windows.")]
+  // The base class has the solution text.
+  public class GtkSharpExecutableTargetRule: ExecutableTargetRule {
 
-		protected override string AssemblyName {
-			get { return "gtk-sharp"; }
-		}
+    protected override string AssemblyName {
+      get { return "gtk-sharp"; }
+    }
 
-		protected override byte[] GetAssemblyPublicKeyToken ()
-		{
-			return new byte[] { 0x35, 0xe1, 0x01, 0x95, 0xda, 0xb3, 0xc9, 0x9f };
-		}
-	}
+    protected override byte[] GetAssemblyPublicKeyToken ()
+    {
+      return new byte[] { 0x35, 0xe1, 0x01, 0x95, 0xda, 0xb3, 0xc9, 0x9f };
+    }
+  }
 }

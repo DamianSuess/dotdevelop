@@ -30,25 +30,25 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableRestorePackagesInProjectHandler : RestorePackagesInProjectHandler
-	{
-		CommandInfo info = new CommandInfo ();
-		Project project;
-		Solution solution;
+  class TestableRestorePackagesInProjectHandler : RestorePackagesInProjectHandler
+  {
+    CommandInfo info = new CommandInfo ();
+    Project project;
+    Solution solution;
 
-		public bool Enabled {
-			get { return info.Enabled; }
-		}
+    public bool Enabled {
+      get { return info.Enabled; }
+    }
 
-		public void RunUpdate (Solution solution, Project project)
-		{
-			this.solution = solution;
-			this.project = project;
+    public void RunUpdate (Solution solution, Project project)
+    {
+      this.solution = solution;
+      this.project = project;
 
-			base.Update (info);
-		}
+      base.Update (info);
+    }
 
-		protected override Project CurrentSelectedProject => project;
-		protected override Solution CurrentSelectedSolution => solution;
-	}
+    protected override Project CurrentSelectedProject => project;
+    protected override Solution CurrentSelectedSolution => solution;
+  }
 }

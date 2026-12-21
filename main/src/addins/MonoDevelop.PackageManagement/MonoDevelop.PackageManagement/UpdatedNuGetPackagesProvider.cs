@@ -37,126 +37,126 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class UpdatedNuGetPackagesProvider
-	{
-		List<SourceRepository> sourceRepositories;
-		IDotNetProject dotNetProject;
-		NuGetProject project;
-		CancellationToken cancellationToken;
-		UpdatedNuGetPackagesInProject updatedPackagesInProject;
-		List<PackageIdentity> updatedPackages = new List<PackageIdentity> ();
-		Action<string, Exception> logError;
+  internal class UpdatedNuGetPackagesProvider
+  {
+    List<SourceRepository> sourceRepositories;
+    IDotNetProject dotNetProject;
+    NuGetProject project;
+    CancellationToken cancellationToken;
+    UpdatedNuGetPackagesInProject updatedPackagesInProject;
+    List<PackageIdentity> updatedPackages = new List<PackageIdentity> ();
+    Action<string, Exception> logError;
 
-		public UpdatedNuGetPackagesProvider (
-			IDotNetProject dotNetProject,
-			ISourceRepositoryProvider sourceRepositoryProvider,
-			NuGetProject project,
-			Action<string, Exception> logError,
-			CancellationToken cancellationToken = default(CancellationToken))
-		{
-			this.dotNetProject = dotNetProject;
-			this.project = project;
-			this.logError = logError;
+    public UpdatedNuGetPackagesProvider (
+      IDotNetProject dotNetProject,
+      ISourceRepositoryProvider sourceRepositoryProvider,
+      NuGetProject project,
+      Action<string, Exception> logError,
+      CancellationToken cancellationToken = default(CancellationToken))
+    {
+      this.dotNetProject = dotNetProject;
+      this.project = project;
+      this.logError = logError;
 
-			this.sourceRepositories = sourceRepositoryProvider.GetRepositories ().ToList ();
+      this.sourceRepositories = sourceRepositoryProvider.GetRepositories ().ToList ();
 
-			this.cancellationToken = cancellationToken;
-		}
+      this.cancellationToken = cancellationToken;
+    }
 
-		public IEnumerable<PackageIdentity> UpdatedPackages {
-			get { return updatedPackages; }
-		}
+    public IEnumerable<PackageIdentity> UpdatedPackages {
+      get { return updatedPackages; }
+    }
 
-		public UpdatedNuGetPackagesInProject UpdatedPackagesInProject {
-			get {
-				if (updatedPackagesInProject == null) {
-					updatedPackagesInProject = new UpdatedNuGetPackagesInProject (dotNetProject, updatedPackages);
-				}
-				return updatedPackagesInProject;
-			}
-		}
+    public UpdatedNuGetPackagesInProject UpdatedPackagesInProject {
+      get {
+        if (updatedPackagesInProject == null) {
+          updatedPackagesInProject = new UpdatedNuGetPackagesInProject (dotNetProject, updatedPackages);
+        }
+        return updatedPackagesInProject;
+      }
+    }
 
-		public async Task FindUpdatedPackages ()
-		{
-			var installedPackages = await project.GetInstalledPackagesAsync (cancellationToken);
+    public async Task FindUpdatedPackages ()
+    {
+      var installedPackages = await project.GetInstalledPackagesAsync (cancellationToken);
 
-			foreach (PackageReference packageReference in installedPackages) {
-				if (cancellationToken.IsCancellationRequested) {
-					break;
-				}
+      foreach (PackageReference packageReference in installedPackages) {
+        if (cancellationToken.IsCancellationRequested) {
+          break;
+        }
 
-				var tasks = sourceRepositories
-					.Select (sourceRepository => GetUpdates (sourceRepository, packageReference))
-					.ToList ();
+        var tasks = sourceRepositories
+          .Select (sourceRepository => GetUpdates (sourceRepository, packageReference))
+          .ToList ();
 
-				tasks
-					.Select (task => task.ContinueWith (LogError, TaskContinuationOptions.OnlyOnFaulted))
-					.ToArray ();
+        tasks
+          .Select (task => task.ContinueWith (LogError, TaskContinuationOptions.OnlyOnFaulted))
+          .ToArray ();
 
-				try {
-					await Task.WhenAll (tasks);
-				} catch {
-					// Ignore any failures.
-				}
+        try {
+          await Task.WhenAll (tasks);
+        } catch {
+          // Ignore any failures.
+        }
 
-				var updatedPackage = tasks
-					.Where (task => task.Exception == null)
-					.Select (task => task.Result)
-					.Where (package => package != null)
-					.MaxValueOrDefault (x => x.Version);
+        var updatedPackage = tasks
+          .Where (task => task.Exception == null)
+          .Select (task => task.Result)
+          .Where (package => package != null)
+          .MaxValueOrDefault (x => x.Version);
 
-				if (updatedPackage != null) {
-					updatedPackages.Add (updatedPackage);
-				}
-			}
-		}
+        if (updatedPackage != null) {
+          updatedPackages.Add (updatedPackage);
+        }
+      }
+    }
 
-		async Task<PackageIdentity> GetUpdates (SourceRepository sourceRepository, PackageReference packageReference)
-		{
-			if (!packageReference.PackageIdentity.HasVersion)
-				return null;
+    async Task<PackageIdentity> GetUpdates (SourceRepository sourceRepository, PackageReference packageReference)
+    {
+      if (!packageReference.PackageIdentity.HasVersion)
+        return null;
 
-			var metadataResource = await sourceRepository.GetResourceAsync<PackageMetadataResource> (cancellationToken);
+      var metadataResource = await sourceRepository.GetResourceAsync<PackageMetadataResource> (cancellationToken);
 
-			if (metadataResource == null)
-				return null;
+      if (metadataResource == null)
+        return null;
 
-			using (var sourceCacheContext = new SourceCacheContext ()) {
-				var packages = await metadataResource.GetMetadataAsync (
-					packageReference.PackageIdentity.Id,
-					includePrerelease: packageReference.PackageIdentity.Version.IsPrerelease,
-					includeUnlisted: false,
-					log: NullLogger.Instance,
-					sourceCacheContext: sourceCacheContext,
-					token: cancellationToken);
+      using (var sourceCacheContext = new SourceCacheContext ()) {
+        var packages = await metadataResource.GetMetadataAsync (
+          packageReference.PackageIdentity.Id,
+          includePrerelease: packageReference.PackageIdentity.Version.IsPrerelease,
+          includeUnlisted: false,
+          log: NullLogger.Instance,
+          sourceCacheContext: sourceCacheContext,
+          token: cancellationToken);
 
-				var package = packages
-					.Where (p => IsPackageVersionAllowed (p, packageReference))
-					.MaxValueOrDefault (x => x.Identity.Version);
+        var package = packages
+          .Where (p => IsPackageVersionAllowed (p, packageReference))
+          .MaxValueOrDefault (x => x.Identity.Version);
 
-				if (package == null)
-					return null;
+        if (package == null)
+          return null;
 
-				if (package.Identity.Version > packageReference.PackageIdentity.Version)
-					return package.Identity;
+        if (package.Identity.Version > packageReference.PackageIdentity.Version)
+          return package.Identity;
 
-				return null;
-			}
-		}
+        return null;
+      }
+    }
 
-		void LogError (Task<PackageIdentity> task)
-		{
-			if (!task.Exception.IsOperationCanceledException ())
-				logError ("Check for updates error.", task.Exception.GetBaseException ());
-		}
+    void LogError (Task<PackageIdentity> task)
+    {
+      if (!task.Exception.IsOperationCanceledException ())
+        logError ("Check for updates error.", task.Exception.GetBaseException ());
+    }
 
-		bool IsPackageVersionAllowed (IPackageSearchMetadata package, PackageReference packageReference)
-		{
-			if (!packageReference.HasAllowedVersions)
-				return true;
+    bool IsPackageVersionAllowed (IPackageSearchMetadata package, PackageReference packageReference)
+    {
+      if (!packageReference.HasAllowedVersions)
+        return true;
 
-			return packageReference.AllowedVersions.Satisfies (package.Identity.Version);
-		}
-	}
+      return packageReference.AllowedVersions.Satisfies (package.Identity.Version);
+    }
+  }
 }
 

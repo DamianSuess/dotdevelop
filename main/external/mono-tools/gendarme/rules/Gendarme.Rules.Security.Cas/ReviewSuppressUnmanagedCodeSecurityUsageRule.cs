@@ -2,7 +2,7 @@
 // Gendarme.Rules.Security.Cas.ReviewSuppressUnmanagedCodeSecurityUsageRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,64 +34,64 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Security.Cas {
 
-	/// <summary>
-	/// This rule fires if a type or method is decorated with the <c>[SuppressUnmanagedCodeSecurity]</c>
-	/// attribute. This attribute reduces the security checks done when executing unmanaged code and its
-	/// usage should be reviewed to confirm that no exploitable security holes are present.
-	/// </summary>
-	/// <example>
-	/// Example:
-	/// <code>
-	/// [SuppressUnmanagedCodeSecurity]
-	/// public class Safe {
-	/// 	[DllImport ("User32.dll")]
-	/// 	static extern Boolean MessageBeep (UInt32 beepType);
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This is an Audit rule. As such it does not check for valid or invalid patterns but warns about a specific problem that needs to be reviewed by someone.</remarks>
+  /// <summary>
+  /// This rule fires if a type or method is decorated with the <c>[SuppressUnmanagedCodeSecurity]</c>
+  /// attribute. This attribute reduces the security checks done when executing unmanaged code and its
+  /// usage should be reviewed to confirm that no exploitable security holes are present.
+  /// </summary>
+  /// <example>
+  /// Example:
+  /// <code>
+  /// [SuppressUnmanagedCodeSecurity]
+  /// public class Safe {
+  ///   [DllImport ("User32.dll")]
+  ///   static extern Boolean MessageBeep (UInt32 beepType);
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This is an Audit rule. As such it does not check for valid or invalid patterns but warns about a specific problem that needs to be reviewed by someone.</remarks>
 
-	[Problem ("This type or method is decorated with [SuppressUnmanagedCodeSecurity] which reduce the number of security checks done when unmanaged code is called.")]
-	[Solution ("Ensure that use of this attribute does not compromise the security of the application.")]
-	[FxCopCompatibility ("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage")]
-	public class ReviewSuppressUnmanagedCodeSecurityUsageRule : Rule, ITypeRule, IMethodRule {
+  [Problem ("This type or method is decorated with [SuppressUnmanagedCodeSecurity] which reduce the number of security checks done when unmanaged code is called.")]
+  [Solution ("Ensure that use of this attribute does not compromise the security of the application.")]
+  [FxCopCompatibility ("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage")]
+  public class ReviewSuppressUnmanagedCodeSecurityUsageRule : Rule, ITypeRule, IMethodRule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// if the module does not reference [SuppressUnmanagedCodeSecurityAttribute]
-			// then it's not being used inside it
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
-					e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
-						return tr.IsNamed ("System.Security", "SuppressUnmanagedCodeSecurityAttribute");
-					}));
-			};
-		}
+      // if the module does not reference [SuppressUnmanagedCodeSecurityAttribute]
+      // then it's not being used inside it
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
+          e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
+            return tr.IsNamed ("System.Security", "SuppressUnmanagedCodeSecurityAttribute");
+          }));
+      };
+    }
 
-		// The [SuppressUnmanagedCodeSecurity] attribute applies to
-		// Classes, Interfaces, Delegates (ITypeRule) and Methods (IMethodRule)
+    // The [SuppressUnmanagedCodeSecurity] attribute applies to
+    // Classes, Interfaces, Delegates (ITypeRule) and Methods (IMethodRule)
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (type.IsEnum)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (type.IsEnum)
+        return RuleResult.DoesNotApply;
 
-			if (!type.HasAttribute ("System.Security", "SuppressUnmanagedCodeSecurityAttribute"))
-				return RuleResult.Success;
+      if (!type.HasAttribute ("System.Security", "SuppressUnmanagedCodeSecurityAttribute"))
+        return RuleResult.Success;
 
-			Runner.Report (type, Severity.Audit, Confidence.Total);
-			return RuleResult.Failure;
-		}
+      Runner.Report (type, Severity.Audit, Confidence.Total);
+      return RuleResult.Failure;
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.HasAttribute ("System.Security", "SuppressUnmanagedCodeSecurityAttribute"))
-				return RuleResult.Success;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.HasAttribute ("System.Security", "SuppressUnmanagedCodeSecurityAttribute"))
+        return RuleResult.Success;
 
-			Runner.Report (method, Severity.Audit, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (method, Severity.Audit, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

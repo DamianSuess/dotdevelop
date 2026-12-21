@@ -24,21 +24,21 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.TypeSystem
 {
-	[TestFixture]
-	public class SerializedIkvmLoaderTests : TypeSystemTests
-	{
-		[TestFixtureSetUp]
-		public void FixtureSetUp()
-		{
-			IkvmLoader loader = new IkvmLoader() { IncludeInternalMembers = true };
-			IUnresolvedAssembly pc = loader.LoadAssemblyFile(typeof(TestCase.SimplePublicClass).Assembly.Location);
-			FastSerializer serializer = new FastSerializer();
-			using (MemoryStream ms = new MemoryStream()) {
-				serializer.Serialize(ms, pc);
-				ms.Position = 0;
-				var asm = (IUnresolvedAssembly)serializer.Deserialize(ms);
-				base.compilation = new SimpleCompilation(asm, IkvmLoaderTests.Mscorlib);
-			}
-		}
-	}
+  [TestFixture]
+  public class SerializedIkvmLoaderTests : TypeSystemTests
+  {
+    [TestFixtureSetUp]
+    public void FixtureSetUp()
+    {
+      IkvmLoader loader = new IkvmLoader() { IncludeInternalMembers = true };
+      IUnresolvedAssembly pc = loader.LoadAssemblyFile(typeof(TestCase.SimplePublicClass).Assembly.Location);
+      FastSerializer serializer = new FastSerializer();
+      using (MemoryStream ms = new MemoryStream()) {
+        serializer.Serialize(ms, pc);
+        ms.Position = 0;
+        var asm = (IUnresolvedAssembly)serializer.Deserialize(ms);
+        base.compilation = new SimpleCompilation(asm, IkvmLoaderTests.Mscorlib);
+      }
+    }
+  }
 }

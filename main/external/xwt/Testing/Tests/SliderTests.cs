@@ -27,30 +27,30 @@ using System;
 
 namespace Xwt
 {
-	public abstract class SliderTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return CreateSlider ();
-		}
+  public abstract class SliderTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return CreateSlider ();
+    }
 
-		public abstract Slider CreateSlider ();
-	}
+    public abstract Slider CreateSlider ();
+  }
 
-	public class VSliderTests: SliderTests
-	{
-		public override Slider CreateSlider ()
-		{
-			return new VSlider ();
-		}
-	}
+  public class VSliderTests: SliderTests
+  {
+    public override Slider CreateSlider ()
+    {
+      return new VSlider ();
+    }
+  }
 
-	public class HSliderTests: SliderTests
-	{
-		public override Slider CreateSlider ()
-		{
-			return new HSlider ();
-		}
-	}
+  public class HSliderTests: SliderTests
+  {
+    public override Slider CreateSlider ()
+    {
+      return new HSlider ();
+    }
+  }
 }
 

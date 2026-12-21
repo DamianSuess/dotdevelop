@@ -32,87 +32,87 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class RoslynTypeNodeBuilder : RoslynMemberNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof (ITypeSymbol); }
-		}
+  class RoslynTypeNodeBuilder : RoslynMemberNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof (ITypeSymbol); }
+    }
 
-		internal AssemblyBrowserWidget Widget {
-			get;
-			private set;
-		}
+    internal AssemblyBrowserWidget Widget {
+      get;
+      private set;
+    }
 
-		public RoslynTypeNodeBuilder (AssemblyBrowserWidget widget)
-		{
-			Widget = widget;
-		}
+    public RoslynTypeNodeBuilder (AssemblyBrowserWidget widget)
+    {
+      Widget = widget;
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((ITypeSymbol)dataObject).GetFullName ();
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((ITypeSymbol)dataObject).GetFullName ();
+    }
 
-		//Same as MonoDevelop.Ide.TypeSystem.Ambience.NameFormat except SymbolDisplayTypeQualificationStyle is NameOnly
-		static readonly SymbolDisplayFormat NameFormat =
-			new SymbolDisplayFormat (
-				globalNamespaceStyle: SymbolDisplayGlobalNamespaceStyle.Omitted,
-				typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameOnly,
-				propertyStyle: SymbolDisplayPropertyStyle.NameOnly,
-				genericsOptions: SymbolDisplayGenericsOptions.IncludeTypeParameters | SymbolDisplayGenericsOptions.IncludeVariance,
-				memberOptions: SymbolDisplayMemberOptions.IncludeParameters | SymbolDisplayMemberOptions.IncludeExplicitInterface,
-				parameterOptions:
-				SymbolDisplayParameterOptions.IncludeParamsRefOut |
-				SymbolDisplayParameterOptions.IncludeExtensionThis |
-				SymbolDisplayParameterOptions.IncludeType |
-				SymbolDisplayParameterOptions.IncludeName,
-				miscellaneousOptions:
-				SymbolDisplayMiscellaneousOptions.EscapeKeywordIdentifiers |
-				SymbolDisplayMiscellaneousOptions.UseSpecialTypes);
+    //Same as MonoDevelop.Ide.TypeSystem.Ambience.NameFormat except SymbolDisplayTypeQualificationStyle is NameOnly
+    static readonly SymbolDisplayFormat NameFormat =
+      new SymbolDisplayFormat (
+        globalNamespaceStyle: SymbolDisplayGlobalNamespaceStyle.Omitted,
+        typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameOnly,
+        propertyStyle: SymbolDisplayPropertyStyle.NameOnly,
+        genericsOptions: SymbolDisplayGenericsOptions.IncludeTypeParameters | SymbolDisplayGenericsOptions.IncludeVariance,
+        memberOptions: SymbolDisplayMemberOptions.IncludeParameters | SymbolDisplayMemberOptions.IncludeExplicitInterface,
+        parameterOptions:
+        SymbolDisplayParameterOptions.IncludeParamsRefOut |
+        SymbolDisplayParameterOptions.IncludeExtensionThis |
+        SymbolDisplayParameterOptions.IncludeType |
+        SymbolDisplayParameterOptions.IncludeName,
+        miscellaneousOptions:
+        SymbolDisplayMiscellaneousOptions.EscapeKeywordIdentifiers |
+        SymbolDisplayMiscellaneousOptions.UseSpecialTypes);
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			ITypeSymbol classData = dataObject as ITypeSymbol;
-			nodeInfo.Label = Ambience.EscapeText (classData.ToDisplayString (NameFormat));
-			nodeInfo.Icon = Context.GetIcon (classData.GetStockIcon ());
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      ITypeSymbol classData = dataObject as ITypeSymbol;
+      nodeInfo.Label = Ambience.EscapeText (classData.ToDisplayString (NameFormat));
+      nodeInfo.Icon = Context.GetIcon (classData.GetStockIcon ());
+    }
 
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			ITypeSymbol classData = dataObject as ITypeSymbol;
-			bool publicOnly = Widget.PublicApiOnly;
-			bool publicProtectedOnly = false;
-			publicOnly |= publicProtectedOnly;
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      ITypeSymbol classData = dataObject as ITypeSymbol;
+      bool publicOnly = Widget.PublicApiOnly;
+      bool publicProtectedOnly = false;
+      publicOnly |= publicProtectedOnly;
 
-			// Delegates have an Invoke method, which doesn't need to be shown.
-			if (classData.TypeKind == TypeKind.Delegate)
-				return;
+      // Delegates have an Invoke method, which doesn't need to be shown.
+      if (classData.TypeKind == TypeKind.Delegate)
+        return;
 
-			Func<ISymbol, bool> filter = symbol => !MethodPropertyFilter (symbol);
-			if (Widget.PublicApiOnly)
-				filter = symbol => symbol.IsPublic () && !MethodPropertyFilter (symbol);
+      Func<ISymbol, bool> filter = symbol => !MethodPropertyFilter (symbol);
+      if (Widget.PublicApiOnly)
+        filter = symbol => symbol.IsPublic () && !MethodPropertyFilter (symbol);
 
-			var typeMembers = classData.GetTypeMembers ();
-			if (typeMembers.Length > 0) {
-				builder.AddChildren (Enumerable.Where (typeMembers, filter));
-			}
+      var typeMembers = classData.GetTypeMembers ();
+      if (typeMembers.Length > 0) {
+        builder.AddChildren (Enumerable.Where (typeMembers, filter));
+      }
 
-			var members = classData.GetMembers ();
-			if (members.Length > 0) {
-				builder.AddChildren (members.Where (filter));
-			}
+      var members = classData.GetMembers ();
+      if (members.Length > 0) {
+        builder.AddChildren (members.Where (filter));
+      }
 
-			bool MethodPropertyFilter (ISymbol symbol)
-			{
-				return symbol is IMethodSymbol method && (method.MethodKind == MethodKind.PropertyGet || method.MethodKind == MethodKind.PropertySet);
-			}
-		}
+      bool MethodPropertyFilter (ISymbol symbol)
+      {
+        return symbol is IMethodSymbol method && (method.MethodKind == MethodKind.PropertyGet || method.MethodKind == MethodKind.PropertySet);
+      }
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			// Checking if a class has member is expensive since it requires loading the whole
-			// info from the db, so we always return true here. After all 99% of classes will have members
-			return true;
-		}
-	}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      // Checking if a class has member is expensive since it requires loading the whole
+      // info from the db, so we always return true here. After all 99% of classes will have members
+      return true;
+    }
+  }
 }

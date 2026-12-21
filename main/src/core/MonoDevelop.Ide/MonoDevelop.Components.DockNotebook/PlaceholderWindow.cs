@@ -39,447 +39,447 @@ using Rectangle = Gdk.Rectangle;
 namespace MonoDevelop.Components.DockNotebook
 {
 
-	class PlaceholderWindow: Gtk.Window
-	{
-		uint anim;
-		int rx, ry, rw, rh;
-		List<DockNotebook> allNotebooks;
-		uint timeout;
+  class PlaceholderWindow: Gtk.Window
+  {
+    uint anim;
+    int rx, ry, rw, rh;
+    List<DockNotebook> allNotebooks;
+    uint timeout;
 
-		DocumentTitleWindow titleWindow;
+    DocumentTitleWindow titleWindow;
 
-		static PlaceholderWindow ()
-		{
-			IdeApp.Workbench.ActiveDocumentChanged += delegate {
-				var doc = IdeApp.Workbench.ActiveDocument;
-				if (doc == null)
-					return;
-				var workspaceWindow = doc.Window as SdiWorkspaceWindow;
-				var rootWindow = workspaceWindow?.Toplevel as DockWindow;
-				if (rootWindow == null)
-					return;
-				
-				rootWindow.Title = DefaultWorkbench.GetTitle (workspaceWindow);
-			};
-		}
+    static PlaceholderWindow ()
+    {
+      IdeApp.Workbench.ActiveDocumentChanged += delegate {
+        var doc = IdeApp.Workbench.ActiveDocument;
+        if (doc == null)
+          return;
+        var workspaceWindow = doc.Window as SdiWorkspaceWindow;
+        var rootWindow = workspaceWindow?.Toplevel as DockWindow;
+        if (rootWindow == null)
+          return;
+        
+        rootWindow.Title = DefaultWorkbench.GetTitle (workspaceWindow);
+      };
+    }
 
-		DockNotebookTab frame;
-		
-		public PlaceholderWindow (DockNotebookTab tab): base (Gtk.WindowType.Toplevel)
-		{
-			this.frame = tab;
-			SkipTaskbarHint = true;
-			Decorated = false;
-			TypeHint = WindowTypeHint.Utility;
-			titleWindow = new DocumentTitleWindow (this, tab);
-			IdeApp.Workbench.LockActiveWindowChangeEvent ();
+    DockNotebookTab frame;
+    
+    public PlaceholderWindow (DockNotebookTab tab): base (Gtk.WindowType.Toplevel)
+    {
+      this.frame = tab;
+      SkipTaskbarHint = true;
+      Decorated = false;
+      TypeHint = WindowTypeHint.Utility;
+      titleWindow = new DocumentTitleWindow (this, tab);
+      IdeApp.Workbench.LockActiveWindowChangeEvent ();
 
-			titleWindow.FocusInEvent += delegate {
-				if (timeout != 0) {
-					GLib.Source.Remove (timeout);
-					timeout = 0;
-				}
-			};
+      titleWindow.FocusInEvent += delegate {
+        if (timeout != 0) {
+          GLib.Source.Remove (timeout);
+          timeout = 0;
+        }
+      };
 
-			titleWindow.FocusOutEvent += delegate {
-				timeout = GLib.Timeout.Add (100, () => {
-					timeout = 0;
-					titleWindow.ClosePlaceholder ();
-					return false;
-				});
-			};
+      titleWindow.FocusOutEvent += delegate {
+        timeout = GLib.Timeout.Add (100, () => {
+          timeout = 0;
+          titleWindow.ClosePlaceholder ();
+          return false;
+        });
+      };
 
-			var windowStack = IdeApp.CommandService.TopLevelWindowStack.ToArray ();
-			allNotebooks = DockNotebook.AllNotebooks.ToList ();
-			allNotebooks.Sort (delegate(DockNotebook x, DockNotebook y) {
-				var ix = Array.IndexOf (windowStack, (Gtk.Window) x.Toplevel);
-				var iy = Array.IndexOf (windowStack, (Gtk.Window) y.Toplevel);
-				if (ix == -1) ix = int.MaxValue;
-				if (iy == -1) iy = int.MaxValue;
-				return ix.CompareTo (iy);
-			});
-		}
+      var windowStack = IdeApp.CommandService.TopLevelWindowStack.ToArray ();
+      allNotebooks = DockNotebook.AllNotebooks.ToList ();
+      allNotebooks.Sort (delegate(DockNotebook x, DockNotebook y) {
+        var ix = Array.IndexOf (windowStack, (Gtk.Window) x.Toplevel);
+        var iy = Array.IndexOf (windowStack, (Gtk.Window) y.Toplevel);
+        if (ix == -1) ix = int.MaxValue;
+        if (iy == -1) iy = int.MaxValue;
+        return ix.CompareTo (iy);
+      });
+    }
 
-		DockNotebook hoverNotebook;
+    DockNotebook hoverNotebook;
 
-		bool CanPlaceInHoverNotebook ()
-		{
-			return !titleWindow.ControlPressed && hoverNotebook != null;
-		}
+    bool CanPlaceInHoverNotebook ()
+    {
+      return !titleWindow.ControlPressed && hoverNotebook != null;
+    }
 
-		protected override void OnDestroyed ()
-		{
-			base.OnDestroyed ();
-			Gtk.Application.Invoke ((o, args) => {
-				titleWindow.Destroy ();
-			});
-			IdeApp.Workbench.UnlockActiveWindowChangeEvent ();
-		}
+    protected override void OnDestroyed ()
+    {
+      base.OnDestroyed ();
+      Gtk.Application.Invoke ((o, args) => {
+        titleWindow.Destroy ();
+      });
+      IdeApp.Workbench.UnlockActiveWindowChangeEvent ();
+    }
 
-		int curX, curY;
+    int curX, curY;
 
-		public void UpdatePosition ()
-		{
-			MovePosition (curX, curY);
-		}
+    public void UpdatePosition ()
+    {
+      MovePosition (curX, curY);
+    }
 
-		public void MovePosition (int x, int y)
-		{
-			this.curX = x;
-			this.curY = y;
+    public void MovePosition (int x, int y)
+    {
+      this.curX = x;
+      this.curY = y;
 
-			ShowPlaceholder (x, y);
+      ShowPlaceholder (x, y);
 
-			var alloc = titleWindow.Child.SizeRequest ();
-			titleWindow.Move (x - alloc.Width / 2, y - alloc.Height / 2);
-			titleWindow.Show ();
-			titleWindow.Present ();
-		}
+      var alloc = titleWindow.Child.SizeRequest ();
+      titleWindow.Move (x - alloc.Width / 2, y - alloc.Height / 2);
+      titleWindow.Show ();
+      titleWindow.Present ();
+    }
 
-		public void ShowPlaceholder (int x, int y)
-		{
-			hoverNotebook = null;
+    public void ShowPlaceholder (int x, int y)
+    {
+      hoverNotebook = null;
 
-			// TODO: Handle z-ordering of floating windows.
-			int ox = 0, oy = 0;
-			foreach (var notebook in allNotebooks) {
-				if (notebook.GdkWindow == null)
-					continue;
+      // TODO: Handle z-ordering of floating windows.
+      int ox = 0, oy = 0;
+      foreach (var notebook in allNotebooks) {
+        if (notebook.GdkWindow == null)
+          continue;
 
-				int ox2, oy2;
-				notebook.ParentWindow.GetOrigin (out ox2, out oy2);
-				var alloc = notebook.Allocation;
-				ox2 += alloc.X;
-				ox2 += alloc.Y;
-				if (ox2 <= x && x <= ox2 + alloc.Width && oy2 <= y && y <= oy2 + alloc.Height) {
-					hoverNotebook = notebook;
-					TransientFor = (Gtk.Window) hoverNotebook.Toplevel;
-					ox = ox2;
-					oy = oy2;
-					break;
-				}
-			}
+        int ox2, oy2;
+        notebook.ParentWindow.GetOrigin (out ox2, out oy2);
+        var alloc = notebook.Allocation;
+        ox2 += alloc.X;
+        ox2 += alloc.Y;
+        if (ox2 <= x && x <= ox2 + alloc.Width && oy2 <= y && y <= oy2 + alloc.Height) {
+          hoverNotebook = notebook;
+          TransientFor = (Gtk.Window) hoverNotebook.Toplevel;
+          ox = ox2;
+          oy = oy2;
+          break;
+        }
+      }
 
-			if (CanPlaceInHoverNotebook ()) {
-				var container = hoverNotebook.Container;
-				var alloc = hoverNotebook.Allocation;
-				var targetTabCount = hoverNotebook.TabCount;
-				var overTabStrip = y <= oy + hoverNotebook.BarHeight;
+      if (CanPlaceInHoverNotebook ()) {
+        var container = hoverNotebook.Container;
+        var alloc = hoverNotebook.Allocation;
+        var targetTabCount = hoverNotebook.TabCount;
+        var overTabStrip = y <= oy + hoverNotebook.BarHeight;
 
-				if (hoverNotebook.Tabs.Contains (frame))
-					targetTabCount--; // Current is going to be removed, so it doesn't count
+        if (hoverNotebook.Tabs.Contains (frame))
+          targetTabCount--; // Current is going to be removed, so it doesn't count
 
-				if (targetTabCount > 0 && x <= ox + alloc.Width / 3 && !overTabStrip) {
-					if (container.AllowLeftInsert) {
-						Relocate (
-							ox,
-							oy,
-							alloc.Width / 2,
-							alloc.Height,
-							false
-						);
-						placementDelegate = delegate(DockNotebook arg1, DockNotebookTab tab, Rectangle allocation2, int x2, int y2) {
-							var window = (SdiWorkspaceWindow)tab.Content;
-							container.InsertLeft (window);
-							window.SelectWindow ();
-						};
-						return;
-					}
-				}
+        if (targetTabCount > 0 && x <= ox + alloc.Width / 3 && !overTabStrip) {
+          if (container.AllowLeftInsert) {
+            Relocate (
+              ox,
+              oy,
+              alloc.Width / 2,
+              alloc.Height,
+              false
+            );
+            placementDelegate = delegate(DockNotebook arg1, DockNotebookTab tab, Rectangle allocation2, int x2, int y2) {
+              var window = (SdiWorkspaceWindow)tab.Content;
+              container.InsertLeft (window);
+              window.SelectWindow ();
+            };
+            return;
+          }
+        }
 
-				if (targetTabCount > 0 && x >= ox + alloc.Width - alloc.Width / 3 && !overTabStrip) {
-					if (container.AllowRightInsert) {
-						Relocate (
-							ox + alloc.Width / 2,
-							oy,
-							alloc.Width / 2,
-							alloc.Height,
-							false
-						);
-						placementDelegate = delegate(DockNotebook arg1, DockNotebookTab tab, Rectangle allocation2, int x2, int y2) {
-							var window = (SdiWorkspaceWindow)tab.Content;
-							container.InsertRight (window);
-							window.SelectWindow ();
-						};
-						return;
-					}
-				}
+        if (targetTabCount > 0 && x >= ox + alloc.Width - alloc.Width / 3 && !overTabStrip) {
+          if (container.AllowRightInsert) {
+            Relocate (
+              ox + alloc.Width / 2,
+              oy,
+              alloc.Width / 2,
+              alloc.Height,
+              false
+            );
+            placementDelegate = delegate(DockNotebook arg1, DockNotebookTab tab, Rectangle allocation2, int x2, int y2) {
+              var window = (SdiWorkspaceWindow)tab.Content;
+              container.InsertRight (window);
+              window.SelectWindow ();
+            };
+            return;
+          }
+        }
 
-				Relocate (
-					ox, 
-					oy, 
-					alloc.Width, 
-					alloc.Height, 
-					false
-				); 
-				if (!hoverNotebook.Tabs.Contains (frame))
-					placementDelegate = PlaceInHoverNotebook;
-				else
-					placementDelegate = null;
-				return;
-			}
+        Relocate (
+          ox, 
+          oy, 
+          alloc.Width, 
+          alloc.Height, 
+          false
+        ); 
+        if (!hoverNotebook.Tabs.Contains (frame))
+          placementDelegate = PlaceInHoverNotebook;
+        else
+          placementDelegate = null;
+        return;
+      }
 
-			Hide ();
-			placementDelegate = PlaceInFloatingFrame;
-			titleWindow.SetDectorated (true);
-		}
+      Hide ();
+      placementDelegate = PlaceInFloatingFrame;
+      titleWindow.SetDectorated (true);
+    }
 
-		protected override bool OnFocusInEvent (EventFocus evt)
-		{
-			if (timeout != 0) {
-				GLib.Source.Remove (timeout);
-				timeout = 0;
-			}
+    protected override bool OnFocusInEvent (EventFocus evt)
+    {
+      if (timeout != 0) {
+        GLib.Source.Remove (timeout);
+        timeout = 0;
+      }
 
-			return base.OnFocusInEvent (evt);
-		}
+      return base.OnFocusInEvent (evt);
+    }
 
-		protected override bool OnFocusOutEvent (EventFocus evt)
-		{
-			timeout = GLib.Timeout.Add (100, () => {
-				timeout = 0;
-				titleWindow.ClosePlaceholder ();
-				return false;
-			});
+    protected override bool OnFocusOutEvent (EventFocus evt)
+    {
+      timeout = GLib.Timeout.Add (100, () => {
+        timeout = 0;
+        titleWindow.ClosePlaceholder ();
+        return false;
+      });
 
-			return base.OnFocusOutEvent (evt);
-		}
+      return base.OnFocusOutEvent (evt);
+    }
 
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
-			GdkWindow.Opacity = 0.4;
-		}
+    protected override void OnRealized ()
+    {
+      base.OnRealized ();
+      GdkWindow.Opacity = 0.4;
+    }
 
-		protected override bool OnDrawn (Context ctx)
-		{
+    protected override bool OnDrawn (Context ctx)
+    {
 
-			GetSize (out var w, out int h);
+      GetSize (out var w, out int h);
 
-			ctx.Save ();
-			ctx.SetSourceColor (new Cairo.Color (0.17, 0.55, 0.79));
-			ctx.Rectangle (Allocation.ToCairoRect ());
-			ctx.Fill ();
-			ctx.Restore ();
+      ctx.Save ();
+      ctx.SetSourceColor (new Cairo.Color (0.17, 0.55, 0.79));
+      ctx.Rectangle (Allocation.ToCairoRect ());
+      ctx.Fill ();
+      ctx.Restore ();
 
-			return true;
-		}
+      return true;
+    }
 
-		public void Relocate (int x, int y, int w, int h, bool animate)
-		{
-			if (!Visible || x != rx || y != ry || w != rw || h != rh) {
-				Hide ();
-				if (w != rw || h != rh)
-					Resize (w, h);
-				Move (x, y);
-				ShowAll ();
-				titleWindow.SetDectorated (false);
+    public void Relocate (int x, int y, int w, int h, bool animate)
+    {
+      if (!Visible || x != rx || y != ry || w != rw || h != rh) {
+        Hide ();
+        if (w != rw || h != rh)
+          Resize (w, h);
+        Move (x, y);
+        ShowAll ();
+        titleWindow.SetDectorated (false);
 
-				rx = x; ry = y; rw = w; rh = h;
+        rx = x; ry = y; rw = w; rh = h;
 
-				if (anim != 0) {
-					GLib.Source.Remove (anim);
-					anim = 0;
-				}
-				if (animate && w < 150 && h < 150) {
-					const int sa = 7;
-					Move (rx-sa, ry-sa);
-					Resize (rw+sa*2, rh+sa*2);
-					anim = GLib.Timeout.Add (10, RunAnimation);
-				}
-			}
-		}
+        if (anim != 0) {
+          GLib.Source.Remove (anim);
+          anim = 0;
+        }
+        if (animate && w < 150 && h < 150) {
+          const int sa = 7;
+          Move (rx-sa, ry-sa);
+          Resize (rw+sa*2, rh+sa*2);
+          anim = GLib.Timeout.Add (10, RunAnimation);
+        }
+      }
+    }
 
-		bool RunAnimation ()
-		{
-			int cx, cy, ch, cw;
-			GetSize (out cw, out ch);
-			GetPosition	(out cx, out cy);
+    bool RunAnimation ()
+    {
+      int cx, cy, ch, cw;
+      GetSize (out cw, out ch);
+      GetPosition  (out cx, out cy);
 
-			if (cx != rx) {
-				cx++; cy++;
-				ch-=2; cw-=2;
-				Move (cx, cy);
-				Resize (cw, ch);
-				return true;
-			}
-			anim = 0;
-			return false;
-		}
+      if (cx != rx) {
+        cx++; cy++;
+        ch-=2; cw-=2;
+        Move (cx, cy);
+        Resize (cw, ch);
+        return true;
+      }
+      anim = 0;
+      return false;
+    }
 
-		public DockDelegate DockDelegate { get; private set; }
-		public Rectangle DockRect { get; private set; }
+    public DockDelegate DockDelegate { get; private set; }
+    public Rectangle DockRect { get; private set; }
 
-		public void SetDockInfo (DockDelegate dockDelegate, Rectangle rect)
-		{
-			DockDelegate = dockDelegate;
-			DockRect = rect;
-		}
+    public void SetDockInfo (DockDelegate dockDelegate, Rectangle rect)
+    {
+      DockDelegate = dockDelegate;
+      DockRect = rect;
+    }
 
-		static void PlaceInFloatingFrame (DockNotebook notebook, DockNotebookTab tab, Rectangle allocation, int ox, int oy)
-		{
-			var newWindow = new DockWindow ();
-			var newNotebook = newWindow.Container.GetFirstNotebook ();
-			var newTab = newNotebook.AddTab ();
+    static void PlaceInFloatingFrame (DockNotebook notebook, DockNotebookTab tab, Rectangle allocation, int ox, int oy)
+    {
+      var newWindow = new DockWindow ();
+      var newNotebook = newWindow.Container.GetFirstNotebook ();
+      var newTab = newNotebook.AddTab ();
 
-			var workspaceWindow = (SdiWorkspaceWindow)tab.Content;
-			newTab.Content = workspaceWindow;
-			newWindow.Title = DefaultWorkbench.GetTitle (workspaceWindow);
+      var workspaceWindow = (SdiWorkspaceWindow)tab.Content;
+      newTab.Content = workspaceWindow;
+      newWindow.Title = DefaultWorkbench.GetTitle (workspaceWindow);
 
-			workspaceWindow.SetDockNotebook (newNotebook, newTab);
-			newWindow.Move (ox - w / 2, oy - h / 2);
-			newWindow.Resize (w, h);
-			newWindow.ShowAll ();
-			DockNotebook.ActiveNotebook = newNotebook;
-		}
+      workspaceWindow.SetDockNotebook (newNotebook, newTab);
+      newWindow.Move (ox - w / 2, oy - h / 2);
+      newWindow.Resize (w, h);
+      newWindow.ShowAll ();
+      DockNotebook.ActiveNotebook = newNotebook;
+    }
 
-		const int w = 640;
-		const int h = 480;
+    const int w = 640;
+    const int h = 480;
 
-		void PlaceInHoverNotebook (DockNotebook notebook, DockNotebookTab tab, Rectangle allocation, int ox, int oy)
-		{
-			var window = (SdiWorkspaceWindow)tab.Content;
-			var newTab = hoverNotebook.AddTab (window); 
-			window.SetDockNotebook (hoverNotebook, newTab); 
-			window.SelectWindow ();
-		}
+    void PlaceInHoverNotebook (DockNotebook notebook, DockNotebookTab tab, Rectangle allocation, int ox, int oy)
+    {
+      var window = (SdiWorkspaceWindow)tab.Content;
+      var newTab = hoverNotebook.AddTab (window); 
+      window.SetDockNotebook (hoverNotebook, newTab); 
+      window.SelectWindow ();
+    }
 
-		Action<DockNotebook, DockNotebookTab, Rectangle, int, int> placementDelegate;
+    Action<DockNotebook, DockNotebookTab, Rectangle, int, int> placementDelegate;
 
-		public void PlaceWindow (DockNotebook notebook)
-		{
-			try {
-				IdeApp.Workbench.LockActiveWindowChangeEvent ();
-				var allocation = Allocation;
-				Destroy ();
+    public void PlaceWindow (DockNotebook notebook)
+    {
+      try {
+        IdeApp.Workbench.LockActiveWindowChangeEvent ();
+        var allocation = Allocation;
+        Destroy ();
 
-				if (placementDelegate != null) {
-					var tab = notebook.CurrentTab;
-					notebook.RemoveTab (tab.Index, true); 
-					placementDelegate (notebook, tab, allocation, curX, curY);
-				} else {
-					((SdiWorkspaceWindow)frame.Content).SelectWindow ();
-				}
-			} finally {
-				IdeApp.Workbench.UnlockActiveWindowChangeEvent ();
-			}
-		}
-	}
+        if (placementDelegate != null) {
+          var tab = notebook.CurrentTab;
+          notebook.RemoveTab (tab.Index, true); 
+          placementDelegate (notebook, tab, allocation, curX, curY);
+        } else {
+          ((SdiWorkspaceWindow)frame.Content).SelectWindow ();
+        }
+      } finally {
+        IdeApp.Workbench.UnlockActiveWindowChangeEvent ();
+      }
+    }
+  }
 
 
-	class DocumentTitleWindow: Gtk.Window
-	{
-		int controlKeyMask;
-		PlaceholderWindow placeholder;
-		HBox titleBox;
+  class DocumentTitleWindow: Gtk.Window
+  {
+    int controlKeyMask;
+    PlaceholderWindow placeholder;
+    HBox titleBox;
 
-		public DocumentTitleWindow (PlaceholderWindow placeholder, DockNotebookTab draggedItem): base (Gtk.WindowType.Toplevel)
-		{
-			this.placeholder = placeholder;
+    public DocumentTitleWindow (PlaceholderWindow placeholder, DockNotebookTab draggedItem): base (Gtk.WindowType.Toplevel)
+    {
+      this.placeholder = placeholder;
 
-			SkipTaskbarHint = true;
-			Decorated = false;
+      SkipTaskbarHint = true;
+      Decorated = false;
 
-			//TransientFor = parent;
-			TypeHint = WindowTypeHint.Utility;
+      //TransientFor = parent;
+      TypeHint = WindowTypeHint.Utility;
 
-			VBox mainBox = new VBox ();
-			mainBox.Spacing = 3;
+      VBox mainBox = new VBox ();
+      mainBox.Spacing = 3;
 
-			titleBox = new HBox (false, 3);
-			if (draggedItem.Icon != null) {
-				var img = new Xwt.ImageView (draggedItem.Icon);
-				titleBox.PackStart (img.ToGtkWidget (), false, false, 0);
-			}
-			Gtk.Label la = new Label ();
-			la.Markup = draggedItem.Text;
-			titleBox.PackStart (la, false, false, 0);
+      titleBox = new HBox (false, 3);
+      if (draggedItem.Icon != null) {
+        var img = new Xwt.ImageView (draggedItem.Icon);
+        titleBox.PackStart (img.ToGtkWidget (), false, false, 0);
+      }
+      Gtk.Label la = new Label ();
+      la.Markup = draggedItem.Text;
+      titleBox.PackStart (la, false, false, 0);
 
-			mainBox.PackStart (titleBox, false, false, 0);
+      mainBox.PackStart (titleBox, false, false, 0);
 
-			var wi = RenderWidget (draggedItem.Content);
-			if (wi != null) {
-				wi = wi.WithBoxSize (200);
-				mainBox.PackStart (new ImageView (wi), false, false, 0);
-			}
+      var wi = RenderWidget (draggedItem.Content);
+      if (wi != null) {
+        wi = wi.WithBoxSize (200);
+        mainBox.PackStart (new ImageView (wi), false, false, 0);
+      }
 
-			CustomFrame f = new CustomFrame ();
-			f.SetPadding (2, 2, 2, 2);
-			f.SetMargins (1, 1, 1, 1);
-			f.Add (mainBox);
+      CustomFrame f = new CustomFrame ();
+      f.SetPadding (2, 2, 2, 2);
+      f.SetMargins (1, 1, 1, 1);
+      f.Add (mainBox);
 
-			Add (f);
-			mainBox.CanFocus = true;
-			Child.ShowAll ();
-		}
+      Add (f);
+      mainBox.CanFocus = true;
+      Child.ShowAll ();
+    }
 
-		static Xwt.Drawing.Image RenderWidget (Widget w)
-		{
-			Gdk.Window win = w.GdkWindow;
-			if (win == null || !win.IsViewable) {
-				return null;
-			}
+    static Xwt.Drawing.Image RenderWidget (Widget w)
+    {
+      Gdk.Window win = w.GdkWindow;
+      if (win == null || !win.IsViewable) {
+        return null;
+      }
 
 #if MAC
-			//WORKAROUND: Pixbuf.FromDrawable (and by extension XWT's RenderWidget) is broken on Mac
-			return Xwt.Toolkit.NativeEngine.WrapImage (Mac.GtkMacInterop.RenderGtkWidget (w));
+      //WORKAROUND: Pixbuf.FromDrawable (and by extension XWT's RenderWidget) is broken on Mac
+      return Xwt.Toolkit.NativeEngine.WrapImage (Mac.GtkMacInterop.RenderGtkWidget (w));
 #else
-			return Xwt.Toolkit.CurrentEngine.RenderWidget (Xwt.Toolkit.CurrentEngine.WrapWidget (w));
+      return Xwt.Toolkit.CurrentEngine.RenderWidget (Xwt.Toolkit.CurrentEngine.WrapWidget (w));
 #endif
-		}
+    }
 
-		public void SetDectorated (bool decorated)
-		{
-		//	Decorated = decorated;
-		//	titleBox.Visible = !decorated;
-		}
+    public void SetDectorated (bool decorated)
+    {
+    //  Decorated = decorated;
+    //  titleBox.Visible = !decorated;
+    }
 
-		public bool ControlPressed {
-			get { return controlKeyMask != 0; }
-		}
+    public bool ControlPressed {
+      get { return controlKeyMask != 0; }
+    }
 
-		protected override bool OnKeyPressEvent (EventKey evnt)
-		{
-			if (evnt.Key == Gdk.Key.Escape)
-				ClosePlaceholder ();
-			if (evnt.Key == Gdk.Key.Control_L)
-				controlKeyMask |= 1;
-			if (evnt.Key == Gdk.Key.Control_R)
-				controlKeyMask |= 2;
-			placeholder.UpdatePosition ();
+    protected override bool OnKeyPressEvent (EventKey evnt)
+    {
+      if (evnt.Key == Gdk.Key.Escape)
+        ClosePlaceholder ();
+      if (evnt.Key == Gdk.Key.Control_L)
+        controlKeyMask |= 1;
+      if (evnt.Key == Gdk.Key.Control_R)
+        controlKeyMask |= 2;
+      placeholder.UpdatePosition ();
 
-			return base.OnKeyPressEvent (evnt);
-		}
+      return base.OnKeyPressEvent (evnt);
+    }
 
 
-		protected override bool OnKeyReleaseEvent (EventKey evnt)
-		{
-			if (evnt.Key == Gdk.Key.Control_L)
-				controlKeyMask &= ~1;
-			if (evnt.Key == Gdk.Key.Control_R)
-				controlKeyMask &= ~2;
-			placeholder.UpdatePosition ();
+    protected override bool OnKeyReleaseEvent (EventKey evnt)
+    {
+      if (evnt.Key == Gdk.Key.Control_L)
+        controlKeyMask &= ~1;
+      if (evnt.Key == Gdk.Key.Control_R)
+        controlKeyMask &= ~2;
+      placeholder.UpdatePosition ();
 
-			return base.OnKeyReleaseEvent (evnt);
-		}
+      return base.OnKeyReleaseEvent (evnt);
+    }
 
-		protected override bool OnButtonReleaseEvent (EventButton evnt)
-		{
-			ClosePlaceholder ();
-			return base.OnButtonReleaseEvent (evnt);
-		}
+    protected override bool OnButtonReleaseEvent (EventButton evnt)
+    {
+      ClosePlaceholder ();
+      return base.OnButtonReleaseEvent (evnt);
+    }
 
-		protected override bool OnLeaveNotifyEvent (EventCrossing evnt)
-		{
-			ClosePlaceholder ();
-			return base.OnLeaveNotifyEvent (evnt);
-		}
+    protected override bool OnLeaveNotifyEvent (EventCrossing evnt)
+    {
+      ClosePlaceholder ();
+      return base.OnLeaveNotifyEvent (evnt);
+    }
 
-		public void ClosePlaceholder ()
-		{
-			Application.Invoke ((o, args) => {
-				placeholder.Destroy ();
-			});
-		}
-	}
+    public void ClosePlaceholder ()
+    {
+      Application.Invoke ((o, args) => {
+        placeholder.Destroy ();
+      });
+    }
+  }
 }

@@ -35,43 +35,43 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.Xml.Completion
 {
-	
-	
-	public class XmlTagCompletionData : BaseXmlCompletionData
-	{
-		string element;
-		int cursorOffset;
-		bool closing;
-		
-		public XmlTagCompletionData (string element, int cursorOffset)
-			: this (element, cursorOffset, false)
-		{
-		}
-		
-		public XmlTagCompletionData (string element, int cursorOffset, bool closing)
-		{
-			this.cursorOffset = cursorOffset;
-			this.element = element;
-			this.closing = closing;
-		}
+  
+  
+  public class XmlTagCompletionData : BaseXmlCompletionData
+  {
+    string element;
+    int cursorOffset;
+    bool closing;
+    
+    public XmlTagCompletionData (string element, int cursorOffset)
+      : this (element, cursorOffset, false)
+    {
+    }
+    
+    public XmlTagCompletionData (string element, int cursorOffset, bool closing)
+    {
+      this.cursorOffset = cursorOffset;
+      this.element = element;
+      this.closing = closing;
+    }
 
-		public override bool IsCommitCharacter (char keyChar, string partialWord)
-		{
-			if (closing && keyChar == '.')
-				return false;
-			return base.IsCommitCharacter (keyChar, partialWord);
-		}
+    public override bool IsCommitCharacter (char keyChar, string partialWord)
+    {
+      if (closing && keyChar == '.')
+        return false;
+      return base.IsCommitCharacter (keyChar, partialWord);
+    }
 
-		public override IconId Icon {
-			get { return closing? Gtk.Stock.GoBack : Gtk.Stock.GoForward; }
-		}
+    public override IconId Icon {
+      get { return closing? Gtk.Stock.GoBack : Gtk.Stock.GoForward; }
+    }
 
-		public override string DisplayText {
-			get { return element; }
-		}
-		
-		public override string CompletionText {
-			get { return element; }
-		}
-	}
+    public override string DisplayText {
+      get { return element; }
+    }
+    
+    public override string CompletionText {
+      get { return element; }
+    }
+  }
 }

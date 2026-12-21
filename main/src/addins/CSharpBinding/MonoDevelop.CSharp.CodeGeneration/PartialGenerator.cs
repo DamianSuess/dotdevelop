@@ -38,81 +38,81 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MonoDevelop.CodeGeneration
 {
-	class PartialGenerator : ICodeGenerator
-	{
-		public string Icon {
-			get {
-				return "md-method";
-			}
-		}
+  class PartialGenerator : ICodeGenerator
+  {
+    public string Icon {
+      get {
+        return "md-method";
+      }
+    }
 
-		public string Text {
-			get {
-				return GettextCatalog.GetString ("Partial methods");
-			}
-		}
+    public string Text {
+      get {
+        return GettextCatalog.GetString ("Partial methods");
+      }
+    }
 
-		public string GenerateDescription {
-			get {
-				return GettextCatalog.GetString ("Select methods to be implemented.");
-			}
-		}
+    public string GenerateDescription {
+      get {
+        return GettextCatalog.GetString ("Select methods to be implemented.");
+      }
+    }
 
-		public bool IsValid (CodeGenerationOptions options)
-		{
-			return new PartialMethods (options).IsValid ();
-		}
+    public bool IsValid (CodeGenerationOptions options)
+    {
+      return new PartialMethods (options).IsValid ();
+    }
 
-		public IGenerateAction InitalizeSelection (CodeGenerationOptions options, TreeView treeView)
-		{
-			var overrideMethods = new PartialMethods (options);
-			overrideMethods.Initialize (treeView);
-			return overrideMethods;
-		}
+    public IGenerateAction InitalizeSelection (CodeGenerationOptions options, TreeView treeView)
+    {
+      var overrideMethods = new PartialMethods (options);
+      overrideMethods.Initialize (treeView);
+      return overrideMethods;
+    }
 
-		class PartialMethods : AbstractGenerateAction
-		{
-			public PartialMethods (CodeGenerationOptions options) : base (options)
-			{
-			}
+    class PartialMethods : AbstractGenerateAction
+    {
+      public PartialMethods (CodeGenerationOptions options) : base (options)
+      {
+      }
 
-			protected override IEnumerable<object> GetValidMembers ()
-			{
-				var type = Options.EnclosingType;
-				if (type == null || Options.EnclosingMember != null)
-					yield break;
+      protected override IEnumerable<object> GetValidMembers ()
+      {
+        var type = Options.EnclosingType;
+        if (type == null || Options.EnclosingMember != null)
+          yield break;
 
-				foreach (var method in Options.EnclosingType.GetMembers ().OfType<Microsoft.CodeAnalysis.IMethodSymbol> ()) {
-					if (method.MethodKind != Microsoft.CodeAnalysis.MethodKind.Ordinary)
-						continue;
-					if (IsEmptyPartialMethod(method)) {
-						yield return method;
-					}
-				}	
-			}
+        foreach (var method in Options.EnclosingType.GetMembers ().OfType<Microsoft.CodeAnalysis.IMethodSymbol> ()) {
+          if (method.MethodKind != Microsoft.CodeAnalysis.MethodKind.Ordinary)
+            continue;
+          if (IsEmptyPartialMethod(method)) {
+            yield return method;
+          }
+        }  
+      }
 
-			static bool IsEmptyPartialMethod(Microsoft.CodeAnalysis.ISymbol member, CancellationToken cancellationToken = default(CancellationToken))
-			{
-				var method = member as Microsoft.CodeAnalysis.IMethodSymbol;
-				if (method == null || method.IsDefinedInMetadata ())
-					return false;
-				foreach (var r in method.DeclaringSyntaxReferences) {
-					var node = r.GetSyntax (cancellationToken) as Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax;
-					if (node == null)
-						continue;
-					if (node.Body != null || !node.Modifiers.Any(m => m.IsKind (Microsoft.CodeAnalysis.CSharp.SyntaxKind.PartialKeyword)))
-						return false;
-				}
+      static bool IsEmptyPartialMethod(Microsoft.CodeAnalysis.ISymbol member, CancellationToken cancellationToken = default(CancellationToken))
+      {
+        var method = member as Microsoft.CodeAnalysis.IMethodSymbol;
+        if (method == null || method.IsDefinedInMetadata ())
+          return false;
+        foreach (var r in method.DeclaringSyntaxReferences) {
+          var node = r.GetSyntax (cancellationToken) as Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax;
+          if (node == null)
+            continue;
+          if (node.Body != null || !node.Modifiers.Any(m => m.IsKind (Microsoft.CodeAnalysis.CSharp.SyntaxKind.PartialKeyword)))
+            return false;
+        }
 
-				return true;
-			}
+        return true;
+      }
 
 
-			protected override IEnumerable<string> GenerateCode (List<object> includedMembers)
-			{
-				foreach (Microsoft.CodeAnalysis.IMethodSymbol member in includedMembers)
-					yield return CSharpCodeGenerator.CreatePartialMemberImplementation (Options.DocumentContext, Options.Editor, Options.EnclosingType, Options.EnclosingPart.GetLocation (), member, false, null).Code;
-			}
-		}
-	}
+      protected override IEnumerable<string> GenerateCode (List<object> includedMembers)
+      {
+        foreach (Microsoft.CodeAnalysis.IMethodSymbol member in includedMembers)
+          yield return CSharpCodeGenerator.CreatePartialMemberImplementation (Options.DocumentContext, Options.Editor, Options.EnclosingType, Options.EnclosingPart.GetLocation (), member, false, null).Code;
+      }
+    }
+  }
 }

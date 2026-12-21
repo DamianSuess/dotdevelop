@@ -29,11 +29,11 @@ using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.VersionControl {
-	
-	public interface IVersionControlViewHandler
-	{
-		bool CanHandle (VersionControlItem item, DocumentController controller);
-		DocumentController CreateView (VersionControlDocumentInfo info);
-	}
+  
+  public interface IVersionControlViewHandler
+  {
+    bool CanHandle (VersionControlItem item, DocumentController controller);
+    DocumentController CreateView (VersionControlDocumentInfo info);
+  }
 }
 

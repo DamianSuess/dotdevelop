@@ -30,57 +30,57 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class RestoreNuGetPackagesInNuGetAwareProjectAction : IPackageAction
-	{
-		IPackageManagementEvents packageManagementEvents;
-		NuGetAwareProjectPackageRestoreManager restoreManager;
-		IMonoDevelopSolutionManager solutionManager;
-		INuGetAwareProject nugetAwareProject;
+  internal class RestoreNuGetPackagesInNuGetAwareProjectAction : IPackageAction
+  {
+    IPackageManagementEvents packageManagementEvents;
+    NuGetAwareProjectPackageRestoreManager restoreManager;
+    IMonoDevelopSolutionManager solutionManager;
+    INuGetAwareProject nugetAwareProject;
 
-		public RestoreNuGetPackagesInNuGetAwareProjectAction (
-			DotNetProject project,
-			IMonoDevelopSolutionManager solutionManager)
-		{
-			nugetAwareProject = (INuGetAwareProject)project;
-			this.solutionManager = solutionManager;
+    public RestoreNuGetPackagesInNuGetAwareProjectAction (
+      DotNetProject project,
+      IMonoDevelopSolutionManager solutionManager)
+    {
+      nugetAwareProject = (INuGetAwareProject)project;
+      this.solutionManager = solutionManager;
 
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
 
-			restoreManager = new NuGetAwareProjectPackageRestoreManager (
-				solutionManager
-			);
-		}
+      restoreManager = new NuGetAwareProjectPackageRestoreManager (
+        solutionManager
+      );
+    }
 
-		public PackageActionType ActionType {
-			get { return PackageActionType.Restore; }
-		}
+    public PackageActionType ActionType {
+      get { return PackageActionType.Restore; }
+    }
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			Task task = ExecuteAsync (cancellationToken);
-			using (var restoreTask = new PackageRestoreTask (task)) {
-				task.Wait ();
-			}
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+      Task task = ExecuteAsync (cancellationToken);
+      using (var restoreTask = new PackageRestoreTask (task)) {
+        task.Wait ();
+      }
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		async Task ExecuteAsync (CancellationToken cancellationToken)
-		{
-			await restoreManager.RestoreMissingPackagesAsync (
-				nugetAwareProject,
-				new NuGetProjectContext (solutionManager.Settings),
-				cancellationToken);
+    async Task ExecuteAsync (CancellationToken cancellationToken)
+    {
+      await restoreManager.RestoreMissingPackagesAsync (
+        nugetAwareProject,
+        new NuGetProjectContext (solutionManager.Settings),
+        cancellationToken);
 
-			packageManagementEvents.OnPackagesRestored ();
-		}
-	}
+      packageManagementEvents.OnPackagesRestored ();
+    }
+  }
 }

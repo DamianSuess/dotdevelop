@@ -35,11 +35,11 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Deployment
 {
-	public interface IFileCopyHandler
-	{
-		string Id { get; }
-		string Name { get; }
-		FileCopyConfiguration CreateConfiguration ();
-		void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, FileCopyConfiguration copyConfig, DeployFileCollection files, DeployContext context);
-	}
+  public interface IFileCopyHandler
+  {
+    string Id { get; }
+    string Name { get; }
+    FileCopyConfiguration CreateConfiguration ();
+    void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, FileCopyConfiguration copyConfig, DeployFileCollection files, DeployContext context);
+  }
 }

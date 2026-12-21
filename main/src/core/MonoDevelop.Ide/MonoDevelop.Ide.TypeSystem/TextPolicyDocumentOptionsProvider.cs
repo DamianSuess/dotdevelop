@@ -36,63 +36,63 @@ using Microsoft.CodeAnalysis.Shared.Extensions;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[Export (typeof (IDocumentOptionsProviderFactory))]
-	class TextPolicyDocumentOptionsProviderFactory : IDocumentOptionsProviderFactory
-	{
-		public IDocumentOptionsProvider TryCreate (Workspace workspace)
-		{
-			return new TextPolicyDocumentOptionsProvider ();
-		}
-	}
+  [Export (typeof (IDocumentOptionsProviderFactory))]
+  class TextPolicyDocumentOptionsProviderFactory : IDocumentOptionsProviderFactory
+  {
+    public IDocumentOptionsProvider TryCreate (Workspace workspace)
+    {
+      return new TextPolicyDocumentOptionsProvider ();
+    }
+  }
 
-	class TextPolicyDocumentOptionsProvider : IDocumentOptionsProvider
-	{
-		public Task<IDocumentOptions> GetOptionsForDocumentAsync (Document document, CancellationToken cancellationToken)
-		{
-			var mimeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChainForRoslynLanguage (document.Project.Language);
-			if (mimeChain == null) {
-				return Task.FromResult<IDocumentOptions>(null);
-			}
+  class TextPolicyDocumentOptionsProvider : IDocumentOptionsProvider
+  {
+    public Task<IDocumentOptions> GetOptionsForDocumentAsync (Document document, CancellationToken cancellationToken)
+    {
+      var mimeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChainForRoslynLanguage (document.Project.Language);
+      if (mimeChain == null) {
+        return Task.FromResult<IDocumentOptions>(null);
+      }
 
-			var project = IdeApp.TypeSystemService.GetMonoProject (document.Project);
-			var policy = project.Policies.Get<TextStylePolicy> (mimeChain);
-			return Task.FromResult<IDocumentOptions>(new TextDocumentOptions (policy));
-		}
+      var project = IdeApp.TypeSystemService.GetMonoProject (document.Project);
+      var policy = project.Policies.Get<TextStylePolicy> (mimeChain);
+      return Task.FromResult<IDocumentOptions>(new TextDocumentOptions (policy));
+    }
 
-		class TextDocumentOptions : IDocumentOptions
-		{
-			TextStylePolicy policy;
+    class TextDocumentOptions : IDocumentOptions
+    {
+      TextStylePolicy policy;
 
-			public TextDocumentOptions (TextStylePolicy policy)
-			{
-				this.policy = policy;
-			}
+      public TextDocumentOptions (TextStylePolicy policy)
+      {
+        this.policy = policy;
+      }
 
-			public bool TryGetDocumentOption (OptionKey option, out object value)
-			{
-				if (option.Option == FormattingOptions.UseTabs) {
-					value = !policy.TabsToSpaces;
-					return true;
-				}
+      public bool TryGetDocumentOption (OptionKey option, out object value)
+      {
+        if (option.Option == FormattingOptions.UseTabs) {
+          value = !policy.TabsToSpaces;
+          return true;
+        }
 
-				if (option.Option == FormattingOptions.TabSize) {
-					value = policy.TabWidth;
-					return true;
-				}
+        if (option.Option == FormattingOptions.TabSize) {
+          value = policy.TabWidth;
+          return true;
+        }
 
-				if (option.Option == FormattingOptions.IndentationSize) {
-					value = policy.IndentWidth;
-					return true;
-				}
+        if (option.Option == FormattingOptions.IndentationSize) {
+          value = policy.IndentWidth;
+          return true;
+        }
 
-				if (option.Option == FormattingOptions.NewLine) {
-					value = policy.GetEolMarker ();
-					return true;
-				}
+        if (option.Option == FormattingOptions.NewLine) {
+          value = policy.GetEolMarker ();
+          return true;
+        }
 
-				value = null;
-				return false;
-			}
-		}
-	}
+        value = null;
+        return false;
+      }
+    }
+  }
 }

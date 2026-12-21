@@ -31,41 +31,41 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class BoxBackend: ViewBackend<NSView,IWidgetEventSink>, IBoxBackend
-	{
-		public BoxBackend ()
-		{
-		}
+  public class BoxBackend: ViewBackend<NSView,IWidgetEventSink>, IBoxBackend
+  {
+    public BoxBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			ViewObject = new WidgetView (EventSink, ApplicationContext);
-			CanGetFocus = false;
-		}
+    public override void Initialize ()
+    {
+      ViewObject = new WidgetView (EventSink, ApplicationContext);
+      CanGetFocus = false;
+    }
 
-		public void Add (IWidgetBackend widget)
-		{
-			ViewBackend b = (ViewBackend) widget;
-			Widget.AddSubview (b.Widget);
-		}
+    public void Add (IWidgetBackend widget)
+    {
+      ViewBackend b = (ViewBackend) widget;
+      Widget.AddSubview (b.Widget);
+    }
 
-		public void Remove (IWidgetBackend widget)
-		{
-			var w = GetWidget (widget);
-			if (w.Superview != Widget)
-				throw new InvalidOperationException ("Widget is not a child of this container");
-			w.RemoveFromSuperview ();
-		}
-		
-		public void SetAllocation (IWidgetBackend[] widgets, Rectangle[] rects)
-		{
-			for (int n=0; n<widgets.Length; n++) {
-				var w = GetWidget (widgets[n]);
-				var r = rects[n];
-				w.Frame = new CGRect ((nfloat)r.Left, (nfloat)r.Top, (nfloat)r.Width, (nfloat)r.Height);
-				w.NeedsDisplay = true;
-			}
-		}
-	}
+    public void Remove (IWidgetBackend widget)
+    {
+      var w = GetWidget (widget);
+      if (w.Superview != Widget)
+        throw new InvalidOperationException ("Widget is not a child of this container");
+      w.RemoveFromSuperview ();
+    }
+    
+    public void SetAllocation (IWidgetBackend[] widgets, Rectangle[] rects)
+    {
+      for (int n=0; n<widgets.Length; n++) {
+        var w = GetWidget (widgets[n]);
+        var r = rects[n];
+        w.Frame = new CGRect ((nfloat)r.Left, (nfloat)r.Top, (nfloat)r.Width, (nfloat)r.Height);
+        w.NeedsDisplay = true;
+      }
+    }
+  }
 }
 

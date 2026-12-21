@@ -34,40 +34,40 @@ using MonoDevelop.DesignerSupport;
 
 namespace MonoDevelop.Gettext
 {
-	class PropertyProvider : IPropertyProvider
-	{
-		public bool SupportsObject (object o)
-		{
-			return o is ProjectFile;
-		}
+  class PropertyProvider : IPropertyProvider
+  {
+    public bool SupportsObject (object o)
+    {
+      return o is ProjectFile;
+    }
 
-		public object CreateProvider (object o)
-		{
-			return new ProjectFileWrapper ((ProjectFile)o);
-		}
-		
-		public class ProjectFileWrapper: CustomDescriptor
-		{
-			ProjectFile file;
-			
-			public ProjectFileWrapper (ProjectFile file)
-			{
-				this.file = file;
-			}
-			
-			const string scanForTranslationsProperty = "Gettext.ScanForTranslations";
-			[LocalizedCategory ("Gettext translation")]
-			[LocalizedDisplayName ("Scan for translations")]
-			[LocalizedDescription ("Include this file in the translation scan.")]
-			public bool ScanForTranslations {
-				get {
-					return file.Metadata.GetValue (scanForTranslationsProperty, true);
-				}
-				set {
-					file.Metadata.SetValue (scanForTranslationsProperty, value, true);
-				}
-			}
-		}
-		
-	}
+    public object CreateProvider (object o)
+    {
+      return new ProjectFileWrapper ((ProjectFile)o);
+    }
+    
+    public class ProjectFileWrapper: CustomDescriptor
+    {
+      ProjectFile file;
+      
+      public ProjectFileWrapper (ProjectFile file)
+      {
+        this.file = file;
+      }
+      
+      const string scanForTranslationsProperty = "Gettext.ScanForTranslations";
+      [LocalizedCategory ("Gettext translation")]
+      [LocalizedDisplayName ("Scan for translations")]
+      [LocalizedDescription ("Include this file in the translation scan.")]
+      public bool ScanForTranslations {
+        get {
+          return file.Metadata.GetValue (scanForTranslationsProperty, true);
+        }
+        set {
+          file.Metadata.SetValue (scanForTranslationsProperty, value, true);
+        }
+      }
+    }
+    
+  }
 }

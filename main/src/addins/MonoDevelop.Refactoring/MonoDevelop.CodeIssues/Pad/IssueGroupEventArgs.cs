@@ -27,14 +27,14 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class IssueGroupEventArgs: EventArgs
-	{
-		public IssueGroupEventArgs (IIssueTreeNode node)
-		{
-			Node = node;
-		}
-		
-		public IIssueTreeNode Node { get; private set; }
-	}
+  public class IssueGroupEventArgs: EventArgs
+  {
+    public IssueGroupEventArgs (IIssueTreeNode node)
+    {
+      Node = node;
+    }
+    
+    public IIssueTreeNode Node { get; private set; }
+  }
 }
 

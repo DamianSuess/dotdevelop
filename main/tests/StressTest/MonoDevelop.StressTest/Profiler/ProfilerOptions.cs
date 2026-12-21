@@ -29,29 +29,29 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.StressTest
 {
-	public class ProfilerOptions
-	{
-		public enum ProfilerType
-		{
-			Disabled,
-			HeapOnly,
-			All,
-			Custom
-		}
+  public class ProfilerOptions
+  {
+    public enum ProfilerType
+    {
+      Disabled,
+      HeapOnly,
+      All,
+      Custom
+    }
 
-		[Flags]
-		public enum PrintReport
-		{
-			ObjectsDiff = 1 << 0,
-			ObjectsTotal = 1 << 1,
-			// OnlyOnLast
-		}
+    [Flags]
+    public enum PrintReport
+    {
+      ObjectsDiff = 1 << 0,
+      ObjectsTotal = 1 << 1,
+      // OnlyOnLast
+    }
 
-		public ProfilerType Type { get; set; } = ProfilerType.All;
-		public PrintReport PrintReportTypes { get; set; }
-		public int MaxFrames { get; set; } = 0;
-		public string MlpdOutputPath { get; set; } = "stress_test.mlpd";
-		public string CustomProfilerArguments { get; set; }
-		public HashSet<string> PrintReportObjectNames { get; } = new HashSet<string>(StringComparer.Ordinal);
-	}
+    public ProfilerType Type { get; set; } = ProfilerType.All;
+    public PrintReport PrintReportTypes { get; set; }
+    public int MaxFrames { get; set; } = 0;
+    public string MlpdOutputPath { get; set; } = "stress_test.mlpd";
+    public string CustomProfilerArguments { get; set; }
+    public HashSet<string> PrintReportObjectNames { get; } = new HashSet<string>(StringComparer.Ordinal);
+  }
 }

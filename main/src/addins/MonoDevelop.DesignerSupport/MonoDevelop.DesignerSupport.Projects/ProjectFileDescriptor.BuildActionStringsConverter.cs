@@ -26,70 +26,70 @@ using System.ComponentModel;
 
 namespace MonoDevelop.DesignerSupport
 {
-	partial class ProjectFileDescriptor
-	{
-		[MonoDevelop.Components.PropertyGrid.PropertyEditors.StandardValuesSeparator ("--")]
-		class BuildActionStringsConverter : StandardStringsConverter
-		{
-			public override System.Collections.ICollection GetStandardStrings (ITypeDescriptorContext context)
-			{
-				ProjectFileDescriptor descriptor = context != null ?
-					context.Instance as ProjectFileDescriptor : null;
+  partial class ProjectFileDescriptor
+  {
+    [MonoDevelop.Components.PropertyGrid.PropertyEditors.StandardValuesSeparator ("--")]
+    class BuildActionStringsConverter : StandardStringsConverter
+    {
+      public override System.Collections.ICollection GetStandardStrings (ITypeDescriptorContext context)
+      {
+        ProjectFileDescriptor descriptor = context != null ?
+          context.Instance as ProjectFileDescriptor : null;
 
-				if (descriptor != null && descriptor.file != null && descriptor.file.Project != null) {
-					return descriptor.file.Project.GetBuildActions (descriptor.file.FilePath);
-				} else {
-					return new string [] { "Content", "None", "Compile" };
-				}
-			}
+        if (descriptor != null && descriptor.file != null && descriptor.file.Project != null) {
+          return descriptor.file.Project.GetBuildActions (descriptor.file.FilePath);
+        } else {
+          return new string [] { "Content", "None", "Compile" };
+        }
+      }
 
-			public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
-			{
-				return destinationType == typeof (string);
-			}
+      public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
+      {
+        return destinationType == typeof (string);
+      }
 
-			public override object ConvertTo (ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value, Type destinationType)
-			{
-				return (string)value;
-			}
+      public override object ConvertTo (ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value, Type destinationType)
+      {
+        return (string)value;
+      }
 
-			public override bool CanConvertFrom (ITypeDescriptorContext context, Type sourceType)
-			{
-				return sourceType == typeof (string);
-			}
+      public override bool CanConvertFrom (ITypeDescriptorContext context, Type sourceType)
+      {
+        return sourceType == typeof (string);
+      }
 
-			public override object ConvertFrom (ITypeDescriptorContext context,
-												System.Globalization.CultureInfo culture, object value)
-			{
-				if (!IsValid (context, value))
-					throw new FormatException ("Invalid build target name");
+      public override object ConvertFrom (ITypeDescriptorContext context,
+                        System.Globalization.CultureInfo culture, object value)
+      {
+        if (!IsValid (context, value))
+          throw new FormatException ("Invalid build target name");
 
-				return (string)value;
-			}
+        return (string)value;
+      }
 
-			public override bool IsValid (ITypeDescriptorContext context, object value)
-			{
-				if (!(value is string))
-					return false;
+      public override bool IsValid (ITypeDescriptorContext context, object value)
+      {
+        if (!(value is string))
+          return false;
 
-				string str = (string)value;
-				if (string.IsNullOrEmpty (str) || !char.IsLetter (str [0]))
-					return false;
+        string str = (string)value;
+        if (string.IsNullOrEmpty (str) || !char.IsLetter (str [0]))
+          return false;
 
-				for (int i = 1; i < str.Length; i++) {
-					char c = str [i];
-					if (char.IsLetterOrDigit (c) || c == '_')
-						continue;
-					else
-						return false;
-				}
+        for (int i = 1; i < str.Length; i++) {
+          char c = str [i];
+          if (char.IsLetterOrDigit (c) || c == '_')
+            continue;
+          else
+            return false;
+        }
 
-				return true;
-			}
-			public override bool GetStandardValuesExclusive (ITypeDescriptorContext context)
-			{
-				return false;
-			}
-		}
-	}
+        return true;
+      }
+      public override bool GetStandardValuesExclusive (ITypeDescriptorContext context)
+      {
+        return false;
+      }
+    }
+  }
 }

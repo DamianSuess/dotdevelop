@@ -31,20 +31,20 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.PackageManagement.Gui
 {
-	internal class PackageManagementOptionsPanel : OptionsPanel
-	{
-		PackageManagementOptionsViewModel optionsViewModel;
+  internal class PackageManagementOptionsPanel : OptionsPanel
+  {
+    PackageManagementOptionsViewModel optionsViewModel;
 
-		public override Control CreatePanelWidget()
-		{
-			optionsViewModel = new PackageManagementOptionsViewModel ();
-			return new PackageManagementOptionsWidget (optionsViewModel);
-		}
-		
-		public override void ApplyChanges()
-		{
-			optionsViewModel.SaveOptions ();
-		}
-	}
+    public override Control CreatePanelWidget()
+    {
+      optionsViewModel = new PackageManagementOptionsViewModel ();
+      return new PackageManagementOptionsWidget (optionsViewModel);
+    }
+    
+    public override void ApplyChanges()
+    {
+      optionsViewModel.SaveOptions ();
+    }
+  }
 }
 

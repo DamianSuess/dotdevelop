@@ -30,32 +30,32 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 {
-	[PropertyEditorType (typeof (MonoDevelop.Core.FilePath))]
-	public class FilePathEditor : PropertyEditorCell
-	{
-		public override bool DialogueEdit {
-			get { return true; }
-		}
-		
-		public override void LaunchDialogue ()
-		{
-			var kindAtt = this.Property.Attributes.OfType<FilePathIsFolderAttribute> ().FirstOrDefault ();
-			FileChooserAction action;
-			string title;
-			if (kindAtt == null) {
-				action = FileChooserAction.Open;
-				title = GettextCatalog.GetString ("Select File...");
-			} else {
-				action = FileChooserAction.SelectFolder;
-				title = GettextCatalog.GetString ("Select Folder...");
-			}
-			var fs = new MonoDevelop.Components.SelectFileDialog (title, action);
-			if (fs.Run ())
-				Property.SetValue (Instance, fs.SelectedFile);
-		}
-	}
-	
-	public class FilePathIsFolderAttribute : Attribute
-	{
-	}
+  [PropertyEditorType (typeof (MonoDevelop.Core.FilePath))]
+  public class FilePathEditor : PropertyEditorCell
+  {
+    public override bool DialogueEdit {
+      get { return true; }
+    }
+    
+    public override void LaunchDialogue ()
+    {
+      var kindAtt = this.Property.Attributes.OfType<FilePathIsFolderAttribute> ().FirstOrDefault ();
+      FileChooserAction action;
+      string title;
+      if (kindAtt == null) {
+        action = FileChooserAction.Open;
+        title = GettextCatalog.GetString ("Select File...");
+      } else {
+        action = FileChooserAction.SelectFolder;
+        title = GettextCatalog.GetString ("Select Folder...");
+      }
+      var fs = new MonoDevelop.Components.SelectFileDialog (title, action);
+      if (fs.Run ())
+        Property.SetValue (Instance, fs.SelectedFile);
+    }
+  }
+  
+  public class FilePathIsFolderAttribute : Attribute
+  {
+  }
 }

@@ -37,64 +37,64 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.AspNet.Razor
 {
-	class RazorCSharpParserContext
-	{
-		MonoDevelop.Ide.TypeSystem.ParseOptions parseOptions;
-		OpenRazorDocument razorDocument;
+  class RazorCSharpParserContext
+  {
+    MonoDevelop.Ide.TypeSystem.ParseOptions parseOptions;
+    OpenRazorDocument razorDocument;
 
-		public RazorCSharpParserContext (MonoDevelop.Ide.TypeSystem.ParseOptions parseOptions, OpenRazorDocument razorDocument)
-		{
-			this.parseOptions = parseOptions;
-			this.razorDocument = razorDocument;
-		}
+    public RazorCSharpParserContext (MonoDevelop.Ide.TypeSystem.ParseOptions parseOptions, OpenRazorDocument razorDocument)
+    {
+      this.parseOptions = parseOptions;
+      this.razorDocument = razorDocument;
+    }
 
-		public DotNetProject Project {
-			get { return parseOptions.Project as DotNetProject; }
-		}
+    public DotNetProject Project {
+      get { return parseOptions.Project as DotNetProject; }
+    }
 
-		public AspNetAppProjectFlavor AspProject {
-			get { return parseOptions.Project.As<AspNetAppProjectFlavor> (); }
-		}
+    public AspNetAppProjectFlavor AspProject {
+      get { return parseOptions.Project.As<AspNetAppProjectFlavor> (); }
+    }
 
-		public string FileName {
-			get { return parseOptions.FileName; }
-		}
+    public string FileName {
+      get { return parseOptions.FileName; }
+    }
 
-		public ITextSource Content {
-			get { return parseOptions.Content; }
-		}
+    public ITextSource Content {
+      get { return parseOptions.Content; }
+    }
 
-		public ITextDocument Document {
-			get { return razorDocument.Document; }
-		}
+    public ITextDocument Document {
+      get { return razorDocument.Document; }
+    }
 
-		public OpenRazorDocument RazorDocument {
-			get { return razorDocument; }
-		}
+    public OpenRazorDocument RazorDocument {
+      get { return razorDocument; }
+    }
 
-		public SyntaxTree ParsedSyntaxTree { get; set; }
-		public string CSharpCode { get; set; }
-		public Microsoft.CodeAnalysis.Document AnalysisDocument { get; set; }
-		public XDocument HtmlParsedDocument { get; set; }
-		public IList<Comment> Comments { get; set; }
-		public MonoDevelop.Web.Razor.EditorParserFixed.RazorEditorParser EditorParser {
-			get { return razorDocument.EditorParser; }
-			set { razorDocument.EditorParser = value; }
-		}
+    public SyntaxTree ParsedSyntaxTree { get; set; }
+    public string CSharpCode { get; set; }
+    public Microsoft.CodeAnalysis.Document AnalysisDocument { get; set; }
+    public XDocument HtmlParsedDocument { get; set; }
+    public IList<Comment> Comments { get; set; }
+    public MonoDevelop.Web.Razor.EditorParserFixed.RazorEditorParser EditorParser {
+      get { return razorDocument.EditorParser; }
+      set { razorDocument.EditorParser = value; }
+    }
 
-		public DocumentParseCompleteEventArgs CapturedArgs {
-			get { return razorDocument.CapturedArgs; }
-		}
+    public DocumentParseCompleteEventArgs CapturedArgs {
+      get { return razorDocument.CapturedArgs; }
+    }
 
-		public ChangeInfo GetLastTextChange ()
-		{
-			return razorDocument.LastTextChange;
-		}
+    public ChangeInfo GetLastTextChange ()
+    {
+      return razorDocument.LastTextChange;
+    }
 
-		public void ClearLastTextChange ()
-		{
-			razorDocument.ClearLastTextChange ();
-		}
-	}
+    public void ClearLastTextChange ()
+    {
+      razorDocument.ClearLastTextChange ();
+    }
+  }
 }
 

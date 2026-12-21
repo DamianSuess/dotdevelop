@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests.Win32
 {
-	[TestFixture]
-	[Platform (Include = "Win")]
-	public class CorCodeCompletionTests : CodeCompletionTests
-	{
-		public CorCodeCompletionTests () : base ("MonoDevelop.Debugger.Win32")
-		{
-		}
-	}
+  [TestFixture]
+  [Platform (Include = "Win")]
+  public class CorCodeCompletionTests : CodeCompletionTests
+  {
+    public CorCodeCompletionTests () : base ("MonoDevelop.Debugger.Win32")
+    {
+    }
+  }
 }

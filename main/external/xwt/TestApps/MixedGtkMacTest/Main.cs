@@ -27,17 +27,17 @@ using System;
 using Xwt;
 namespace MixedGtkMacTest
 {
-	class MainClass
-	{
-		public static void Main (string[] args)
-		{
-			Application.Initialize (ToolkitType.Gtk);
+  class MainClass
+  {
+    public static void Main (string[] args)
+    {
+      Application.Initialize (ToolkitType.Gtk);
 
-			var win = new AppWindow ();
-			win.Show ();
-			win.Width = 200;
+      var win = new AppWindow ();
+      win.Show ();
+      win.Width = 200;
 
-			Application.Run ();
-		}
-	}
+      Application.Run ();
+    }
+  }
 }

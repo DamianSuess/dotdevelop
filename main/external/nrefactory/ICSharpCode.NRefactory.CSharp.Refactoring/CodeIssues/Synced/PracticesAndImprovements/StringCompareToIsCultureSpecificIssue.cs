@@ -33,66 +33,66 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'string.CompareTo' is culture-aware",
-	                  Description = "Warns when a culture-aware 'string.CompareTo' call is used by default.",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Warning,
-	                  IsEnabledByDefault = false,
-	                  AnalysisDisableKeyword = "StringCompareToIsCultureSpecific")]
-	public class StringCompareToIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("'string.CompareTo' is culture-aware",
+                    Description = "Warns when a culture-aware 'string.CompareTo' call is used by default.",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Warning,
+                    IsEnabledByDefault = false,
+                    AnalysisDisableKeyword = "StringCompareToIsCultureSpecific")]
+  public class StringCompareToIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<StringCompareToIsCultureSpecificIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<StringCompareToIsCultureSpecificIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
 
-				var rr = ctx.Resolve(invocationExpression) as CSharpInvocationResolveResult;
-				if (rr == null || rr.IsError)
-					return;
+        var rr = ctx.Resolve(invocationExpression) as CSharpInvocationResolveResult;
+        if (rr == null || rr.IsError)
+          return;
 
-				if (rr.Member.Name != "CompareTo" || 
-				    !rr.Member.DeclaringType.IsKnownType (KnownTypeCode.String) ||
-				    rr.Member.Parameters.Count != 1 ||
-				    !rr.Member.Parameters[0].Type.IsKnownType(KnownTypeCode.String)) {
-					return;
-				}
-				AddIssue(new CodeIssue(
-					invocationExpression,
-					ctx.TranslateString("'string.CompareTo' is culture-aware"), 
-					new CodeAction(ctx.TranslateString("Use ordinal comparison"), script => AddArgument(script, invocationExpression, "Ordinal"), invocationExpression),
-					new CodeAction(ctx.TranslateString("Use culture-aware comparison"), script => AddArgument(script, invocationExpression, "CurrentCulture"), invocationExpression)
-				));
+        if (rr.Member.Name != "CompareTo" || 
+            !rr.Member.DeclaringType.IsKnownType (KnownTypeCode.String) ||
+            rr.Member.Parameters.Count != 1 ||
+            !rr.Member.Parameters[0].Type.IsKnownType(KnownTypeCode.String)) {
+          return;
+        }
+        AddIssue(new CodeIssue(
+          invocationExpression,
+          ctx.TranslateString("'string.CompareTo' is culture-aware"), 
+          new CodeAction(ctx.TranslateString("Use ordinal comparison"), script => AddArgument(script, invocationExpression, "Ordinal"), invocationExpression),
+          new CodeAction(ctx.TranslateString("Use culture-aware comparison"), script => AddArgument(script, invocationExpression, "CurrentCulture"), invocationExpression)
+        ));
 
-			}
+      }
 
-			void AddArgument(Script script, InvocationExpression invocationExpression, string ordinal)
-			{
-				var mr = invocationExpression.Target as MemberReferenceExpression;
-				if (mr == null)
-					return;
+      void AddArgument(Script script, InvocationExpression invocationExpression, string ordinal)
+      {
+        var mr = invocationExpression.Target as MemberReferenceExpression;
+        if (mr == null)
+          return;
 
-				var astBuilder = ctx.CreateTypeSystemAstBuilder(invocationExpression);
-				var newArgument = astBuilder.ConvertType(new TopLevelTypeName("System", "StringComparison")).Member(ordinal);
+        var astBuilder = ctx.CreateTypeSystemAstBuilder(invocationExpression);
+        var newArgument = astBuilder.ConvertType(new TopLevelTypeName("System", "StringComparison")).Member(ordinal);
 
-				var newInvocation = new PrimitiveType("string").Invoke(
-					"Compare",
-					mr.Target.Clone(),
-					invocationExpression.Arguments.First().Clone(),
-					newArgument
-				);
-				script.Replace(invocationExpression, newInvocation);
-			}
-		}
-	}
+        var newInvocation = new PrimitiveType("string").Invoke(
+          "Compare",
+          mr.Target.Clone(),
+          invocationExpression.Arguments.First().Clone(),
+          newArgument
+        );
+        script.Replace(invocationExpression, newInvocation);
+      }
+    }
+  }
 }

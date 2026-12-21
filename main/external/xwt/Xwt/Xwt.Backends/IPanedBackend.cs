@@ -28,66 +28,66 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IPanedBackend: IWidgetBackend, IChildPlacementHandler
-	{
-		/// <summary>
-		/// Initializes the paned
-		/// </summary>
-		/// <param name='dir'>
-		/// Orientation of the paned
-		/// </param>
-		void Initialize (Orientation dir);
-		
-		/// <summary>
-		/// Gets or sets the position of the panel separator
-		/// </summary>
-		/// <value>
-		/// The position.
-		/// </value>
-		double Position { get; set; }
-		
-		/// <summary>
-		/// Sets the content of a panel
-		/// </summary>
-		/// <param name='panel'>
-		/// Panel number: 1 or 2
-		/// </param>
-		/// <param name='widget'>
-		/// Child widget
-		/// </param>
-		/// <param name='resize'>
-		/// If set to <c>true</c> the panel is resized when the Paned view is resized
-		/// </param>
-		void SetPanel (int panel, IWidgetBackend widget, bool resize, bool shrink);
-		
-		/// <summary>
-		/// Updates the panel settings
-		/// </summary>
-		/// <param name='panel'>
-		/// Panel number: 1 or 2
-		/// </param>
-		/// <param name='resize'>
-		/// If set to <c>true</c> the panel is resized when the Paned view is resized
-		/// </param>
-		void UpdatePanel (int panel, bool resize, bool shrink);
-		
-		/// <summary>
-		/// Removes the content of a panel.
-		/// </summary>
-		/// <param name='panel'>
-		/// Panel number: 1 or 2
-		/// </param>
-		void RemovePanel (int panel);
-	}
-	
-	public interface IPanedEventSink: IWidgetEventSink
-	{
-		void OnPositionChanged ();
-	}
-	
-	public enum PanedEvent
-	{
-		PositionChanged
-	}
+  public interface IPanedBackend: IWidgetBackend, IChildPlacementHandler
+  {
+    /// <summary>
+    /// Initializes the paned
+    /// </summary>
+    /// <param name='dir'>
+    /// Orientation of the paned
+    /// </param>
+    void Initialize (Orientation dir);
+    
+    /// <summary>
+    /// Gets or sets the position of the panel separator
+    /// </summary>
+    /// <value>
+    /// The position.
+    /// </value>
+    double Position { get; set; }
+    
+    /// <summary>
+    /// Sets the content of a panel
+    /// </summary>
+    /// <param name='panel'>
+    /// Panel number: 1 or 2
+    /// </param>
+    /// <param name='widget'>
+    /// Child widget
+    /// </param>
+    /// <param name='resize'>
+    /// If set to <c>true</c> the panel is resized when the Paned view is resized
+    /// </param>
+    void SetPanel (int panel, IWidgetBackend widget, bool resize, bool shrink);
+    
+    /// <summary>
+    /// Updates the panel settings
+    /// </summary>
+    /// <param name='panel'>
+    /// Panel number: 1 or 2
+    /// </param>
+    /// <param name='resize'>
+    /// If set to <c>true</c> the panel is resized when the Paned view is resized
+    /// </param>
+    void UpdatePanel (int panel, bool resize, bool shrink);
+    
+    /// <summary>
+    /// Removes the content of a panel.
+    /// </summary>
+    /// <param name='panel'>
+    /// Panel number: 1 or 2
+    /// </param>
+    void RemovePanel (int panel);
+  }
+  
+  public interface IPanedEventSink: IWidgetEventSink
+  {
+    void OnPositionChanged ();
+  }
+  
+  public enum PanedEvent
+  {
+    PositionChanged
+  }
 }
 

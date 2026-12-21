@@ -2,7 +2,7 @@
 // $rootnamespace$.$safeitemname$
 //
 // Authors:
-//	$name$ <$email$>
+//  $name$ <$email$>
 //
 // Copyright (C) $year$ $name$
 //
@@ -38,27 +38,27 @@ using Test.Rules.Definitions;
 
 namespace $rootnamespace$ {
 
-	[TestFixture]
-	public class $safeitemname$ : AssemblyRuleTestFixture</* TODO: Add rule's type */> {
-		[Test]
-		public void DoesNotApply ()
-		{
-			// TODO: Write tests that don't apply.
-			// AssertRuleDoesNotApply (assembly);
-		}
+  [TestFixture]
+  public class $safeitemname$ : AssemblyRuleTestFixture</* TODO: Add rule's type */> {
+    [Test]
+    public void DoesNotApply ()
+    {
+      // TODO: Write tests that don't apply.
+      // AssertRuleDoesNotApply (assembly);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			// TODO: Write tests that should succeed.
-			// AssertRuleSuccess (assembly);
-		}
+    [Test]
+    public void Good ()
+    {
+      // TODO: Write tests that should succeed.
+      // AssertRuleSuccess (assembly);
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			// TODO: Write tests that should fail.
-			// AssertRuleFailure (assembly);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      // TODO: Write tests that should fail.
+      // AssertRuleFailure (assembly);
+    }
+  }
 }

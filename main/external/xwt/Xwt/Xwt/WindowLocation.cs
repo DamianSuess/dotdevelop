@@ -27,22 +27,22 @@ using System;
 
 namespace Xwt
 {
-	public enum WindowLocation
-	{
-		/// <summary>
-		/// The window is placed in the coordinates specified in the window bounds
-		/// </summary>
-		Manual,
+  public enum WindowLocation
+  {
+    /// <summary>
+    /// The window is placed in the coordinates specified in the window bounds
+    /// </summary>
+    Manual,
 
-		/// <summary>
-		/// The window is centered on the parent, or on the screen if it doesn't have a parent
-		/// </summary>
-		CenterParent,
+    /// <summary>
+    /// The window is centered on the parent, or on the screen if it doesn't have a parent
+    /// </summary>
+    CenterParent,
 
-		/// <summary>
-		/// The window is centered on the screen
-		/// </summary>
-		CenterScreen
-	}
+    /// <summary>
+    /// The window is centered on the screen
+    /// </summary>
+    CenterScreen
+  }
 }
 

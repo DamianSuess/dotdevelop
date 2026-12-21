@@ -28,25 +28,25 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class ScrollbarBackend: WidgetBackend, IScrollbarBackend
-	{
-		Gtk.Adjustment adjustment;
+  public class ScrollbarBackend: WidgetBackend, IScrollbarBackend
+  {
+    Gtk.Adjustment adjustment;
 
-		public void Initialize (Orientation dir)
-		{
-			adjustment = new Gtk.Adjustment (0, 0, 1, 1, 1, 1);
+    public void Initialize (Orientation dir)
+    {
+      adjustment = new Gtk.Adjustment (0, 0, 1, 1, 1, 1);
 
-			if (dir == Orientation.Horizontal)
-				Widget = new Gtk.HScrollbar (adjustment);
-			else
-				Widget = new Gtk.VScrollbar (adjustment);
-			Widget.Show ();
-		}
+      if (dir == Orientation.Horizontal)
+        Widget = new Gtk.HScrollbar (adjustment);
+      else
+        Widget = new Gtk.VScrollbar (adjustment);
+      Widget.Show ();
+    }
 
-		public IScrollAdjustmentBackend CreateAdjustment ()
-		{
-			return new ScrollAdjustmentBackend (adjustment);
-		}
-	}
+    public IScrollAdjustmentBackend CreateAdjustment ()
+    {
+      return new ScrollAdjustmentBackend (adjustment);
+    }
+  }
 }
 

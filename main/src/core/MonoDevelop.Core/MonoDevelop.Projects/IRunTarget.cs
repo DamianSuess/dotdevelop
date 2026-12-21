@@ -32,52 +32,52 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects
 {
-	public interface IRunTarget
-	{
-		/// <summary>
-		/// Executes the target
-		/// </summary>
-		/// <param name="monitor">Monitor for tracking progress</param>
-		/// <param name="context">Execution context</param>
-		/// <param name="configuration">Configuration to execute</param>
-		/// <param name="runConfiguration">Run configuration to use</param>
-		Task Execute (ProgressMonitor monitor, ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
+  public interface IRunTarget
+  {
+    /// <summary>
+    /// Executes the target
+    /// </summary>
+    /// <param name="monitor">Monitor for tracking progress</param>
+    /// <param name="context">Execution context</param>
+    /// <param name="configuration">Configuration to execute</param>
+    /// <param name="runConfiguration">Run configuration to use</param>
+    Task Execute (ProgressMonitor monitor, ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
 
-		/// <summary>
-		/// Determines whether this target can be executed using the specified execution context and configuration.
-		/// </summary>
-		/// <returns><c>true</c> if this instance can be executed; otherwise, <c>false</c>.</returns>
-		/// <param name="context">An execution context</param>
-		/// <param name="configuration">Configuration to execute</param>
-		/// <param name="runConfiguration">Run configuration to use</param>
-		bool CanExecute (ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
+    /// <summary>
+    /// Determines whether this target can be executed using the specified execution context and configuration.
+    /// </summary>
+    /// <returns><c>true</c> if this instance can be executed; otherwise, <c>false</c>.</returns>
+    /// <param name="context">An execution context</param>
+    /// <param name="configuration">Configuration to execute</param>
+    /// <param name="runConfiguration">Run configuration to use</param>
+    bool CanExecute (ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
 
-		/// <summary>
-		/// Prepares the target for execution
-		/// </summary>
-		/// <returns>The execution.</returns>
-		/// <param name="monitor">Monitor for tracking progress</param>
-		/// <param name="context">Execution context</param>
-		/// <param name="configuration">Configuration to execute</param>
-		/// <param name="runConfiguration">Run configuration to use</param>
-		/// <remarks>This method can be called (it is not mandatory) before Execute() to give the target a chance
-		/// to asynchronously prepare the execution that is going to be done later on. It can be used for example
-		/// to start the simulator that is going to be used for execution. Calling this method is optional, and
-		/// there is no guarantee that Execute() will actually be called.</remarks>
-		Task PrepareExecution (ProgressMonitor monitor, ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
+    /// <summary>
+    /// Prepares the target for execution
+    /// </summary>
+    /// <returns>The execution.</returns>
+    /// <param name="monitor">Monitor for tracking progress</param>
+    /// <param name="context">Execution context</param>
+    /// <param name="configuration">Configuration to execute</param>
+    /// <param name="runConfiguration">Run configuration to use</param>
+    /// <remarks>This method can be called (it is not mandatory) before Execute() to give the target a chance
+    /// to asynchronously prepare the execution that is going to be done later on. It can be used for example
+    /// to start the simulator that is going to be used for execution. Calling this method is optional, and
+    /// there is no guarantee that Execute() will actually be called.</remarks>
+    Task PrepareExecution (ProgressMonitor monitor, ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
 
-		/// <summary>
-		/// Gets the run configurations that can be used to execute this item
-		/// </summary>
-		/// <returns>The run configurations.</returns>
-		IEnumerable<RunConfiguration> GetRunConfigurations ();
+    /// <summary>
+    /// Gets the run configurations that can be used to execute this item
+    /// </summary>
+    /// <returns>The run configurations.</returns>
+    IEnumerable<RunConfiguration> GetRunConfigurations ();
 
-		/// <summary>
-		/// Gets the execution targets available for this item
-		/// </summary>
-		/// <returns>The execution targets.</returns>
-		/// <param name="configuration">Configuration to execute</param>
-		/// <param name="runConfiguration">Run configuration to use</param>
-		IEnumerable<ExecutionTarget> GetExecutionTargets (ConfigurationSelector configuration, RunConfiguration runConfiguration);
-	}
+    /// <summary>
+    /// Gets the execution targets available for this item
+    /// </summary>
+    /// <returns>The execution targets.</returns>
+    /// <param name="configuration">Configuration to execute</param>
+    /// <param name="runConfiguration">Run configuration to use</param>
+    IEnumerable<ExecutionTarget> GetExecutionTargets (ConfigurationSelector configuration, RunConfiguration runConfiguration);
+  }
 }

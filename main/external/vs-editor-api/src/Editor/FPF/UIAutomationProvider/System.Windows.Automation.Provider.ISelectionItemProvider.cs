@@ -1,6 +1,6 @@
 namespace System.Windows.Automation.Provider
 {
-	public  interface ISelectionItemProvider 
-	{
-	}
+  public  interface ISelectionItemProvider 
+  {
+  }
 }

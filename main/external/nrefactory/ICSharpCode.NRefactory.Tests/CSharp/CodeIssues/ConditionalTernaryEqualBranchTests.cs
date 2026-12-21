@@ -30,24 +30,24 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConditionalTernaryEqualBranchTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"class Foo
+  [TestFixture]
+  public class ConditionalTernaryEqualBranchTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = str != null ? ""default"" : ""default"";
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConditionalTernaryEqualBranchIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConditionalTernaryEqualBranchIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
 
-			CheckFix (context, issues [0], @"class Foo
+      CheckFix (context, issues [0], @"class Foo
 {
 	void Bar (string str)
 	{
@@ -55,23 +55,23 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }");
 
-		}
+    }
 
-		[Test]
-		public void TestMoreComplexBranch ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestMoreComplexBranch ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		var c = str != null ? 3 + (3 * 4) - 12 * str.Length : 3 + (3 * 4) - 12 * str.Length;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConditionalTernaryEqualBranchIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConditionalTernaryEqualBranchIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
 
-			CheckFix (context, issues [0], @"class Foo
+      CheckFix (context, issues [0], @"class Foo
 {
 	void Bar (string str)
 	{
@@ -79,28 +79,28 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }");
 
-		}
+    }
 
-		[Test]
-		public void TestNotEqualBranches ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestNotEqualBranches ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = str != null ? ""default"" : ""default2"";
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConditionalTernaryEqualBranchIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConditionalTernaryEqualBranchIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
 
-		}
+    }
 
-		[Test]
-		public void TestResharperSuppression ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestResharperSuppression ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -108,11 +108,11 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		string c = str != null ? ""default"" : ""default"";
 	}
 }";
-			TestRefactoringContext context;
+      TestRefactoringContext context;
             var issues = GetIssues(new ConditionalTernaryEqualBranchIssue(), input, out context);
-			Assert.AreEqual (0, issues.Count);
+      Assert.AreEqual (0, issues.Count);
 
-		}
+    }
 
         [Test]
         public void Test()
@@ -137,6 +137,6 @@ class TestClass
 }";
             Test<ConditionalTernaryEqualBranchIssue>(input, 1, output);
         }
-	}
+  }
 }
 

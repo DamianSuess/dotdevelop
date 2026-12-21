@@ -41,57 +41,57 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Templates
 {
-	/// <summary>
-	/// This class is used inside the combine templates for projects.
-	/// </summary>
-	internal class SolutionItemDescriptor: ISolutionItemDescriptor
-	{
-		string name;
-//		string relativePath;
-		string typeName;
-		XmlElement template;
-		RuntimeAddin addin;
-		
-		protected SolutionItemDescriptor (RuntimeAddin addin, XmlElement element)
-		{
-			this.addin = addin;
-			name = element.GetAttribute ("name");
-//			relativePath = element.GetAttribute ("directory");
-			typeName = element.GetAttribute ("type");
-			template = element;
-		}
-		
-		public SolutionItem CreateItem (ProjectCreateInformation projectCreateInformation, string defaultLanguage)
-		{
-			Type type = addin.GetType (typeName, false);
-			
-			if (type == null) {
-				MessageService.ShowError (GettextCatalog.GetString ("Can't create project with type : {0}", typeName));
-				return null;
-			}
+  /// <summary>
+  /// This class is used inside the combine templates for projects.
+  /// </summary>
+  internal class SolutionItemDescriptor: ISolutionItemDescriptor
+  {
+    string name;
+//    string relativePath;
+    string typeName;
+    XmlElement template;
+    RuntimeAddin addin;
+    
+    protected SolutionItemDescriptor (RuntimeAddin addin, XmlElement element)
+    {
+      this.addin = addin;
+      name = element.GetAttribute ("name");
+//      relativePath = element.GetAttribute ("directory");
+      typeName = element.GetAttribute ("type");
+      template = element;
+    }
+    
+    public SolutionItem CreateItem (ProjectCreateInformation projectCreateInformation, string defaultLanguage)
+    {
+      Type type = addin.GetType (typeName, false);
+      
+      if (type == null) {
+        MessageService.ShowError (GettextCatalog.GetString ("Can't create project with type : {0}", typeName));
+        return null;
+      }
 
-			// TODO NPM: should use the project service
-			SolutionItem item = (SolutionItem) Activator.CreateInstance (type);
-			item.InitializeFromTemplate (projectCreateInformation, template);
-			
-			string newProjectName = StringParserService.Parse (name, new string[,] { 
-				{"ProjectName", projectCreateInformation.ProjectName}
-			});
-			
-			item.Name = newProjectName;
-			item.FileName = Path.Combine (projectCreateInformation.ProjectBasePath, newProjectName);
-			
-			return item;
-		}
-		
-		public Task InitializeItem (SolutionFolderItem policyParent, ProjectCreateInformation projectCreateInformation, string defaultLanguage, SolutionItem item)
-		{
-			return Task.CompletedTask;
-		}
-		
-		public static SolutionItemDescriptor CreateDescriptor (RuntimeAddin addin, XmlElement element)
-		{
-			return new SolutionItemDescriptor (addin, element);
-		}
-	}
+      // TODO NPM: should use the project service
+      SolutionItem item = (SolutionItem) Activator.CreateInstance (type);
+      item.InitializeFromTemplate (projectCreateInformation, template);
+      
+      string newProjectName = StringParserService.Parse (name, new string[,] { 
+        {"ProjectName", projectCreateInformation.ProjectName}
+      });
+      
+      item.Name = newProjectName;
+      item.FileName = Path.Combine (projectCreateInformation.ProjectBasePath, newProjectName);
+      
+      return item;
+    }
+    
+    public Task InitializeItem (SolutionFolderItem policyParent, ProjectCreateInformation projectCreateInformation, string defaultLanguage, SolutionItem item)
+    {
+      return Task.CompletedTask;
+    }
+    
+    public static SolutionItemDescriptor CreateDescriptor (RuntimeAddin addin, XmlElement element)
+    {
+      return new SolutionItemDescriptor (addin, element);
+    }
+  }
 }

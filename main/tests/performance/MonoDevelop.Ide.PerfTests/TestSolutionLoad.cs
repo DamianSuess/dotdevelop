@@ -33,27 +33,27 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Ide.PerfTests
 {
-	[TestFixture ()]
-	[BenchmarkCategory]
-	public class TestSolutionLoad : UITestBase
-	{
-		public override void SetUp ()
-		{
-			InstrumentationService.Enabled = true;
-			PreStart ();
-		}
+  [TestFixture ()]
+  [BenchmarkCategory]
+  public class TestSolutionLoad : UITestBase
+  {
+    public override void SetUp ()
+    {
+      InstrumentationService.Enabled = true;
+      PreStart ();
+    }
 
-		[Test]
-		[Benchmark (Tolerance = 0.20)]
-		public void TestLoad ()
-		{
-			OpenApplicationAndWait ();
+    [Test]
+    [Benchmark (Tolerance = 0.20)]
+    public void TestLoad ()
+    {
+      OpenApplicationAndWait ();
 
-			OpenExampleSolutionAndWait (out _);
+      OpenExampleSolutionAndWait (out _);
 
-			var t = Session.GetTimerDuration ("Ide.Shell.SolutionOpened");
+      var t = Session.GetTimerDuration ("Ide.Shell.SolutionOpened");
 
-			Benchmark.SetTime (t.TotalSeconds);
-		}
-	}
+      Benchmark.SetTime (t.TotalSeconds);
+    }
+  }
 }

@@ -30,10 +30,10 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description="A file template type. The specified class must be a subclass of MonoDevelop.Ide.Templates.FileDescriptionTemplate")]
-	internal class FileTemplateTypeCodon : TypeExtensionNode
-	{
-		[NodeAttribute ("name", true, "Name to use to reference this template type in a file template.")]
-		public string ElementName { get; private set; }
-	}
+  [ExtensionNode (Description="A file template type. The specified class must be a subclass of MonoDevelop.Ide.Templates.FileDescriptionTemplate")]
+  internal class FileTemplateTypeCodon : TypeExtensionNode
+  {
+    [NodeAttribute ("name", true, "Name to use to reference this template type in a file template.")]
+    public string ElementName { get; private set; }
+  }
 }

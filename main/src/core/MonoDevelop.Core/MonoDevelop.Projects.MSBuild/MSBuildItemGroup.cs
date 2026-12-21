@@ -31,82 +31,82 @@ using System;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildItemGroup: MSBuildElement
-	{
-		internal override void ReadChildElement (MSBuildXmlReader reader)
-		{
-			var item = new MSBuildItem ();
-			item.ParentNode = this;
-			item.Read (reader);
-			ChildNodes = ChildNodes.Add (item);
-		}
+  public class MSBuildItemGroup: MSBuildElement
+  {
+    internal override void ReadChildElement (MSBuildXmlReader reader)
+    {
+      var item = new MSBuildItem ();
+      item.ParentNode = this;
+      item.Read (reader);
+      ChildNodes = ChildNodes.Add (item);
+    }
 
-		internal override string GetElementName ()
-		{
-			return "ItemGroup";
-		}
+    internal override string GetElementName ()
+    {
+      return "ItemGroup";
+    }
 
-		public bool IsImported {
-			get;
-			set;
-		}
-		
-		public MSBuildItem AddNewItem (string name, string include)
-		{
-			return AddNewItem (name, include, null);
-		}
+    public bool IsImported {
+      get;
+      set;
+    }
+    
+    public MSBuildItem AddNewItem (string name, string include)
+    {
+      return AddNewItem (name, include, null);
+    }
 
-		public MSBuildItem AddNewItem (string name, string include, MSBuildItem beforeItem)
-		{
-			AssertCanModify ();
-			var it = new MSBuildItem (name);
-			it.Include = include;
-			AddItem (it, beforeItem);
-			return it;
-		}
+    public MSBuildItem AddNewItem (string name, string include, MSBuildItem beforeItem)
+    {
+      AssertCanModify ();
+      var it = new MSBuildItem (name);
+      it.Include = include;
+      AddItem (it, beforeItem);
+      return it;
+    }
 
-		public void AddItem (MSBuildItem item)
-		{
-			AssertCanModify ();
-			item.ParentNode = this;
-			ChildNodes = ChildNodes.Add (item);
-			item.ResetIndent (false);
-			if (ParentProject != null)
-				ParentProject.NotifyChanged ();
-		}
+    public void AddItem (MSBuildItem item)
+    {
+      AssertCanModify ();
+      item.ParentNode = this;
+      ChildNodes = ChildNodes.Add (item);
+      item.ResetIndent (false);
+      if (ParentProject != null)
+        ParentProject.NotifyChanged ();
+    }
 
-		public void AddItem (MSBuildItem item, MSBuildItem beforeItem)
-		{
-			AssertCanModify ();
-			item.ParentNode = this;
+    public void AddItem (MSBuildItem item, MSBuildItem beforeItem)
+    {
+      AssertCanModify ();
+      item.ParentNode = this;
 
-			int i;
-			if (beforeItem != null && (i = ChildNodes.IndexOf (beforeItem)) != -1)
-				ChildNodes = ChildNodes.Insert (i, item);
-			else
-				ChildNodes = ChildNodes.Add (item);
-			
-			item.ResetIndent (false);
-			if (ParentProject != null)
-				ParentProject.NotifyChanged ();
-		}
+      int i;
+      if (beforeItem != null && (i = ChildNodes.IndexOf (beforeItem)) != -1)
+        ChildNodes = ChildNodes.Insert (i, item);
+      else
+        ChildNodes = ChildNodes.Add (item);
+      
+      item.ResetIndent (false);
+      if (ParentProject != null)
+        ParentProject.NotifyChanged ();
+    }
 
-		public IEnumerable<MSBuildItem> Items {
-			get {
-				return ChildNodes.OfType<MSBuildItem> ();
-			}
-		}
+    public IEnumerable<MSBuildItem> Items {
+      get {
+        return ChildNodes.OfType<MSBuildItem> ();
+      }
+    }
 
-		internal void RemoveItem (MSBuildItem item)
-		{
-			AssertCanModify ();
-			if (ChildNodes.Contains (item)) {
-				item.RemoveIndent ();
-				ChildNodes = ChildNodes.Remove (item);
-				item.ParentNode = null;
-				NotifyChanged ();
-			}
-		}
-	}
-	
+    internal void RemoveItem (MSBuildItem item)
+    {
+      AssertCanModify ();
+      if (ChildNodes.Contains (item)) {
+        item.RemoveIndent ();
+        ChildNodes = ChildNodes.Remove (item);
+        item.ParentNode = null;
+        NotifyChanged ();
+      }
+    }
+  }
+  
 }

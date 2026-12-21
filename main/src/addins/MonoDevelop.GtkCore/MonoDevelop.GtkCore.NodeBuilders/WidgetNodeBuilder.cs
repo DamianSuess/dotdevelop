@@ -38,110 +38,110 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.GtkCore.NodeBuilders
 {
-	public class WidgetNodeBuilder: TypeNodeBuilder
-	{
-		WindowEventHandler onChanged;
-		
-		public WidgetNodeBuilder ()
-		{
-			onChanged = new WindowEventHandler (OnChanged);
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof(GladeWindowCommandHandler); }
-		}
-		
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/GtkCore/ContextMenu/ProjectPad.Component"; }
-		}
-			
-		public override Type NodeDataType {
-			get { return typeof(GuiBuilderWindow); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
-			return win.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
-			nodeInfo.Label = win.Name;
-			
-//			if (win.RootWidget.IsWindow)
-//				icon = ImageService.GetPixbuf ("md-gtkcore-window");
-			if (win.RootWidget.IsWindow)
-				nodeInfo.Icon = Context.GetIcon ("md-gtkcore-dialog");
-			else
-				nodeInfo.Icon = Context.GetIcon ("md-gtkcore-widget");
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
-			builder.AddChildren (win.RootWidget.ActionGroups);
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
-			return win.RootWidget.ActionGroups.GetEnumerator().MoveNext ();
-		}
-		
-		public override void OnNodeAdded (object dataObject)
-		{
-			GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
-			win.Changed += onChanged;
-		}
-		
-		public override void OnNodeRemoved (object dataObject)
-		{
-			GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
-			win.Changed -= onChanged;
-		}
-		
-		void OnChanged (object s, WindowEventArgs a)
-		{
-			ITreeBuilder tb = Context.GetTreeBuilder (a.Window);
-			if (tb != null)
-				tb.UpdateAll ();
-		}
-	}
-	
-	class GladeWindowCommandHandler: NodeCommandHandler
-	{
-		public override async void ActivateItem ()
-		{
-			GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.DataItem;
-			if (w.SourceCodeFile == FilePath.Null && !w.BindToClass ())
-				return;
-			
-			Document doc = await IdeApp.Workbench.OpenDocument (w.SourceCodeFile, null, true);
-			if (doc != null) {
-				GuiBuilderView view = doc.GetContent<GuiBuilderView> ();
-				if (view != null)
-					view.ShowDesignerView ();
-			}
-		}
-		
-		public override void DeleteItem ()
-		{
-			GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.DataItem;
-			string fn = FileService.AbsoluteToRelativePath (w.Project.Project.BaseDirectory, w.SourceCodeFile);
-			using (ConfirmWindowDeleteDialog dialog = new ConfirmWindowDeleteDialog (w.Name, fn, w.RootWidget)) {
-				if (dialog.Run () == (int) Gtk.ResponseType.Yes) {
-					if (dialog.DeleteFile) {
-						ProjectFile file = w.Project.Project.GetProjectFile (w.SourceCodeFile);
-						if (file != null)
-							w.Project.Project.Files.Remove (file);
-					}
-					w.Project.Remove (w);
-					w.Project.SaveProject (false);
-					IdeApp.ProjectOperations.SaveAsync (w.Project.Project);
-				}
-			}
-		}
-	}
+  public class WidgetNodeBuilder: TypeNodeBuilder
+  {
+    WindowEventHandler onChanged;
+    
+    public WidgetNodeBuilder ()
+    {
+      onChanged = new WindowEventHandler (OnChanged);
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof(GladeWindowCommandHandler); }
+    }
+    
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/GtkCore/ContextMenu/ProjectPad.Component"; }
+    }
+      
+    public override Type NodeDataType {
+      get { return typeof(GuiBuilderWindow); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
+      return win.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
+      nodeInfo.Label = win.Name;
+      
+//      if (win.RootWidget.IsWindow)
+//        icon = ImageService.GetPixbuf ("md-gtkcore-window");
+      if (win.RootWidget.IsWindow)
+        nodeInfo.Icon = Context.GetIcon ("md-gtkcore-dialog");
+      else
+        nodeInfo.Icon = Context.GetIcon ("md-gtkcore-widget");
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
+      builder.AddChildren (win.RootWidget.ActionGroups);
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
+      return win.RootWidget.ActionGroups.GetEnumerator().MoveNext ();
+    }
+    
+    public override void OnNodeAdded (object dataObject)
+    {
+      GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
+      win.Changed += onChanged;
+    }
+    
+    public override void OnNodeRemoved (object dataObject)
+    {
+      GuiBuilderWindow win = (GuiBuilderWindow) dataObject;
+      win.Changed -= onChanged;
+    }
+    
+    void OnChanged (object s, WindowEventArgs a)
+    {
+      ITreeBuilder tb = Context.GetTreeBuilder (a.Window);
+      if (tb != null)
+        tb.UpdateAll ();
+    }
+  }
+  
+  class GladeWindowCommandHandler: NodeCommandHandler
+  {
+    public override async void ActivateItem ()
+    {
+      GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.DataItem;
+      if (w.SourceCodeFile == FilePath.Null && !w.BindToClass ())
+        return;
+      
+      Document doc = await IdeApp.Workbench.OpenDocument (w.SourceCodeFile, null, true);
+      if (doc != null) {
+        GuiBuilderView view = doc.GetContent<GuiBuilderView> ();
+        if (view != null)
+          view.ShowDesignerView ();
+      }
+    }
+    
+    public override void DeleteItem ()
+    {
+      GuiBuilderWindow w = (GuiBuilderWindow) CurrentNode.DataItem;
+      string fn = FileService.AbsoluteToRelativePath (w.Project.Project.BaseDirectory, w.SourceCodeFile);
+      using (ConfirmWindowDeleteDialog dialog = new ConfirmWindowDeleteDialog (w.Name, fn, w.RootWidget)) {
+        if (dialog.Run () == (int) Gtk.ResponseType.Yes) {
+          if (dialog.DeleteFile) {
+            ProjectFile file = w.Project.Project.GetProjectFile (w.SourceCodeFile);
+            if (file != null)
+              w.Project.Project.Files.Remove (file);
+          }
+          w.Project.Remove (w);
+          w.Project.SaveProject (false);
+          IdeApp.ProjectOperations.SaveAsync (w.Project.Project);
+        }
+      }
+    }
+  }
 }

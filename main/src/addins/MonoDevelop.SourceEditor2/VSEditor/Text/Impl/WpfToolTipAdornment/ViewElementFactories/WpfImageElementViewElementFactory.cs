@@ -8,9 +8,9 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
     using Microsoft.VisualStudio.Text.Adornments;
     using Microsoft.VisualStudio.Text.Editor;
     using Microsoft.VisualStudio.Utilities;
-	using UIElement = Xwt.Widget;
+  using UIElement = Xwt.Widget;
 
-	//[Export(typeof(IViewElementFactory))]
+  //[Export(typeof(IViewElementFactory))]
     [Name("default ImageElement to UIElement")]
     [TypeConversion(from: typeof(ImageElement), to: typeof(UIElement))]
     [Order]
@@ -24,16 +24,16 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
                 throw new ArgumentException($"Invalid type conversion. Unsupported {nameof(model)} or {nameof(TView)} type");
             }
 
-			var imageElement = new Xwt.ImageView ();
+      var imageElement = new Xwt.ImageView ();
 
-			imageElement.Image = MonoDevelop.Ide.ImageService.GetIcon ("md-monodevelop");
+      imageElement.Image = MonoDevelop.Ide.ImageService.GetIcon ("md-monodevelop");
 
-			// Add a slight margin so we don't contact any ClassifiedTextElements directly following us.
-			imageElement.Margin = new Xwt.WidgetSpacing (4, 4, 4, 4);
-			imageElement.HorizontalPlacement = Xwt.WidgetPlacement.Start;
-			imageElement.HorizontalPlacement = Xwt.WidgetPlacement.Start;
+      // Add a slight margin so we don't contact any ClassifiedTextElements directly following us.
+      imageElement.Margin = new Xwt.WidgetSpacing (4, 4, 4, 4);
+      imageElement.HorizontalPlacement = Xwt.WidgetPlacement.Start;
+      imageElement.HorizontalPlacement = Xwt.WidgetPlacement.Start;
 
-			return imageElement as TView;
+      return imageElement as TView;
         }
     }
 }

@@ -36,30 +36,30 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components.Mac
 {
-	internal static class NativeToolkitHelper
-	{
-		static Xwt.Toolkit toolkit;
-		internal static Xwt.Toolkit LoadCocoa ()
-		{
-			if (toolkit != null) {
-				return toolkit;
-			}
+  internal static class NativeToolkitHelper
+  {
+    static Xwt.Toolkit toolkit;
+    internal static Xwt.Toolkit LoadCocoa ()
+    {
+      if (toolkit != null) {
+        return toolkit;
+      }
 
-			var path = Path.GetDirectoryName (typeof (IdeTheme).Assembly.Location);
-			System.Reflection.Assembly.LoadFrom (Path.Combine (path, "Xwt.XamMac.dll"));
-			toolkit = Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac);
+      var path = Path.GetDirectoryName (typeof (IdeTheme).Assembly.Location);
+      System.Reflection.Assembly.LoadFrom (Path.Combine (path, "Xwt.XamMac.dll"));
+      toolkit = Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac);
 
-			NSNotificationCenter.DefaultCenter.AddObserver (NSApplication.DidFinishLaunchingNotification, (note) => {
-				if (note.UserInfo.TryGetValue (NSApplication.LaunchIsDefaultLaunchKey, out var val)) {
-					if (val is NSNumber num) {
-						IdeApp.LaunchReason = num.BoolValue ? IdeApp.LaunchType.Normal : IdeApp.LaunchType.LaunchedFromFileManager;
-						LoggingService.LogDebug ($"Startup was {IdeApp.LaunchReason}");
-					}
-				}
-			});
+      NSNotificationCenter.DefaultCenter.AddObserver (NSApplication.DidFinishLaunchingNotification, (note) => {
+        if (note.UserInfo.TryGetValue (NSApplication.LaunchIsDefaultLaunchKey, out var val)) {
+          if (val is NSNumber num) {
+            IdeApp.LaunchReason = num.BoolValue ? IdeApp.LaunchType.Normal : IdeApp.LaunchType.LaunchedFromFileManager;
+            LoggingService.LogDebug ($"Startup was {IdeApp.LaunchReason}");
+          }
+        }
+      });
 
-			return toolkit;
-		}
-	}
+      return toolkit;
+    }
+  }
 }
 #endif

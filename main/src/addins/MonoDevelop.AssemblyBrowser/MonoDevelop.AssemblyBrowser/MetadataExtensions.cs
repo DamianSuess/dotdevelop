@@ -28,40 +28,40 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	static class MetadataExtensions
-	{
-		public static bool IsPrivate (this IEntity entity) =>
-			entity.Accessibility == Accessibility.Private ||
-			entity.Accessibility == Accessibility.Internal ||
-			entity.Accessibility == Accessibility.ProtectedAndInternal;
+  static class MetadataExtensions
+  {
+    public static bool IsPrivate (this IEntity entity) =>
+      entity.Accessibility == Accessibility.Private ||
+      entity.Accessibility == Accessibility.Internal ||
+      entity.Accessibility == Accessibility.ProtectedAndInternal;
 
-		public static bool IsPublic (this IEntity entity) =>
-			entity.Accessibility == Accessibility.Protected ||
-			entity.Accessibility == Accessibility.ProtectedOrInternal ||
-			entity.Accessibility == Accessibility.Public;
+    public static bool IsPublic (this IEntity entity) =>
+      entity.Accessibility == Accessibility.Protected ||
+      entity.Accessibility == Accessibility.ProtectedOrInternal ||
+      entity.Accessibility == Accessibility.Public;
 
-		public static bool IsPublic (this Microsoft.CodeAnalysis.ISymbol entity) =>
-			entity.DeclaredAccessibility == Microsoft.CodeAnalysis.Accessibility.Protected ||
-			entity.DeclaredAccessibility == Microsoft.CodeAnalysis.Accessibility.ProtectedOrInternal ||
-			entity.DeclaredAccessibility == Microsoft.CodeAnalysis.Accessibility.Public;
+    public static bool IsPublic (this Microsoft.CodeAnalysis.ISymbol entity) =>
+      entity.DeclaredAccessibility == Microsoft.CodeAnalysis.Accessibility.Protected ||
+      entity.DeclaredAccessibility == Microsoft.CodeAnalysis.Accessibility.ProtectedOrInternal ||
+      entity.DeclaredAccessibility == Microsoft.CodeAnalysis.Accessibility.Public;
 
-		public static string GetStockIcon (this Accessibility attributes)
-		{
-			switch (attributes) {
-			case Accessibility.Private:
-				return "private-";
-			case Accessibility.Public:
-				return "";
-			case Accessibility.Protected:
-				return "protected-";
-			case Accessibility.Internal:
-				return "internal-";
-			case Accessibility.ProtectedOrInternal:
-			case Accessibility.ProtectedAndInternal: // FIXME we have no icon here
-				return "ProtectedOrInternal-";
-			default:
-				return "";
-			}
-		}
-	}
+    public static string GetStockIcon (this Accessibility attributes)
+    {
+      switch (attributes) {
+      case Accessibility.Private:
+        return "private-";
+      case Accessibility.Public:
+        return "";
+      case Accessibility.Protected:
+        return "protected-";
+      case Accessibility.Internal:
+        return "internal-";
+      case Accessibility.ProtectedOrInternal:
+      case Accessibility.ProtectedAndInternal: // FIXME we have no icon here
+        return "ProtectedOrInternal-";
+      default:
+        return "";
+      }
+    }
+  }
 }

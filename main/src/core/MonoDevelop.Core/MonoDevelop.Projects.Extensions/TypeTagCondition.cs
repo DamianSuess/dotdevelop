@@ -30,42 +30,42 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	public class ProjectTypeIdCondition: ConditionType
-	{
-		string[] tags;
+  public class ProjectTypeIdCondition: ConditionType
+  {
+    string[] tags;
 
-		public ProjectTypeIdCondition (Project project)
-		{
-			tags = project.FlavorGuids.Concat (Enumerable.Repeat (project.TypeGuid, 1)).ToArray ();
-		}
+    public ProjectTypeIdCondition (Project project)
+    {
+      tags = project.FlavorGuids.Concat (Enumerable.Repeat (project.TypeGuid, 1)).ToArray ();
+    }
 
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			var val = conditionNode.GetAttribute ("value");
-			if (val.IndexOf ('|') != -1) {
-				string[] ors = val.Split ('|');
-				foreach (var cond in ors) {
-					if (EvalAnd (cond))
-						return true;
-				}
-				return false;
-			}
-			return EvalAnd (val);
-		}
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      var val = conditionNode.GetAttribute ("value");
+      if (val.IndexOf ('|') != -1) {
+        string[] ors = val.Split ('|');
+        foreach (var cond in ors) {
+          if (EvalAnd (cond))
+            return true;
+        }
+        return false;
+      }
+      return EvalAnd (val);
+    }
 
-		bool EvalAnd (string val)
-		{
-			if (val.IndexOf ('&') != -1) {
-				var ands = val.Split ('&');
-				foreach (var tag in ands) {
-					var id = MSBuildProjectService.ConvertTypeAliasToGuid (tag.Trim ());
-					if (!tags.Contains (id))
-						return false;
-				}
-				return true;
-			}
-			return tags.Contains (MSBuildProjectService.ConvertTypeAliasToGuid (val.Trim ()));
-		}
-	}
+    bool EvalAnd (string val)
+    {
+      if (val.IndexOf ('&') != -1) {
+        var ands = val.Split ('&');
+        foreach (var tag in ands) {
+          var id = MSBuildProjectService.ConvertTypeAliasToGuid (tag.Trim ());
+          if (!tags.Contains (id))
+            return false;
+        }
+        return true;
+      }
+      return tags.Contains (MSBuildProjectService.ConvertTypeAliasToGuid (val.Trim ()));
+    }
+  }
 }
 

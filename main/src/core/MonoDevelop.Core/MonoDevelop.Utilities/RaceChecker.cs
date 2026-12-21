@@ -31,56 +31,56 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Utilities
 {
-	abstract class RaceChecker
-	{
-		string? lockHolderStacktrace;
-		readonly object lockObject;
-		readonly Disposer lockRelease;
+  abstract class RaceChecker
+  {
+    string? lockHolderStacktrace;
+    readonly object lockObject;
+    readonly Disposer lockRelease;
 
-		protected RaceChecker ()
-		{
-			lockObject = new object ();
-			lockRelease = new Disposer (lockObject);
-		}
+    protected RaceChecker ()
+    {
+      lockObject = new object ();
+      lockRelease = new Disposer (lockObject);
+    }
 
-		public IDisposable Lock ()
-		{
-			if (Monitor.TryEnter (lockObject)) {
-				lockHolderStacktrace = Environment.StackTrace;
-			} else {
-				Monitor.Enter (lockObject);
-				var thisTrace = Environment.StackTrace;
-				OnRace (lockHolderStacktrace!, thisTrace);
-				lockHolderStacktrace = thisTrace;
-			}
+    public IDisposable Lock ()
+    {
+      if (Monitor.TryEnter (lockObject)) {
+        lockHolderStacktrace = Environment.StackTrace;
+      } else {
+        Monitor.Enter (lockObject);
+        var thisTrace = Environment.StackTrace;
+        OnRace (lockHolderStacktrace!, thisTrace);
+        lockHolderStacktrace = thisTrace;
+      }
 
-			return lockRelease;
-		}
+      return lockRelease;
+    }
 
-		protected abstract void OnRace (string trace1, string trace2);
+    protected abstract void OnRace (string trace1, string trace2);
 
-		sealed class Disposer : IDisposable
-		{
-			readonly object lockObject;
+    sealed class Disposer : IDisposable
+    {
+      readonly object lockObject;
 
-			public Disposer (object lockObject)
-			{
-				this.lockObject = lockObject;
-			}
+      public Disposer (object lockObject)
+      {
+        this.lockObject = lockObject;
+      }
 
-			public void Dispose ()
-			{
-				Monitor.Pulse (lockObject);
-				Monitor.Exit (lockObject);
-			}
-		}
-	}
+      public void Dispose ()
+      {
+        Monitor.Pulse (lockObject);
+        Monitor.Exit (lockObject);
+      }
+    }
+  }
 
-	sealed class LoggingRaceChecker : RaceChecker
-	{
-		protected override void OnRace (string trace1, string trace2)
-		{
-			LoggingService.LogError ($"Detected race:{Environment.NewLine}Stacktrace 1:{Environment.NewLine}{trace1}{Environment.NewLine}Stacktrace 2:{Environment.NewLine}{trace2}");
-		}
-	}
+  sealed class LoggingRaceChecker : RaceChecker
+  {
+    protected override void OnRace (string trace1, string trace2)
+    {
+      LoggingService.LogError ($"Detected race:{Environment.NewLine}Stacktrace 1:{Environment.NewLine}{trace1}{Environment.NewLine}Stacktrace 2:{Environment.NewLine}{trace2}");
+    }
+  }
 }

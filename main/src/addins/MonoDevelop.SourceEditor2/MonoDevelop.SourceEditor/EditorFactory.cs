@@ -33,15 +33,15 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.SourceEditor
 {
-	sealed class EditorFactory : ITextEditorFactory
-	{
+  sealed class EditorFactory : ITextEditorFactory
+  {
 
-		#region ITextEditorFactory implementation
+    #region ITextEditorFactory implementation
 
-		ITextDocument ITextEditorFactory.CreateNewDocument ()
-		{
-			return new TextDocument ();
-		}
+    ITextDocument ITextEditorFactory.CreateNewDocument ()
+    {
+      return new TextDocument ();
+    }
 
         ITextDocument ITextEditorFactory.CreateNewDocument(string fileName, string mimeType)
         {
@@ -49,66 +49,66 @@ namespace MonoDevelop.SourceEditor
         }
 
         ITextDocument ITextEditorFactory.CreateNewDocument (MonoDevelop.Core.Text.ITextSource textSource, string fileName, string mimeType)
-		{
-			return new TextDocument (textSource.Text, fileName, mimeType) {
-				Encoding = textSource.Encoding,
-			};
-		}
+    {
+      return new TextDocument (textSource.Text, fileName, mimeType) {
+        Encoding = textSource.Encoding,
+      };
+    }
 
-		IReadonlyTextDocument ITextEditorFactory.CreateNewReadonlyDocument (MonoDevelop.Core.Text.ITextSource textSource, string fileName, string mimeType)
-		{
-			return new TextDocument (textSource.Text, fileName, mimeType) {
-				Encoding = textSource.Encoding,
-				IsReadOnly = true,
-			};
-		}
+    IReadonlyTextDocument ITextEditorFactory.CreateNewReadonlyDocument (MonoDevelop.Core.Text.ITextSource textSource, string fileName, string mimeType)
+    {
+      return new TextDocument (textSource.Text, fileName, mimeType) {
+        Encoding = textSource.Encoding,
+        IsReadOnly = true,
+      };
+    }
 
-		ITextEditorImpl ITextEditorFactory.CreateNewEditor ()
-		{
-			return new SourceEditorView ();
-		}
+    ITextEditorImpl ITextEditorFactory.CreateNewEditor ()
+    {
+      return new SourceEditorView ();
+    }
 
-		ITextEditorImpl ITextEditorFactory.CreateNewEditor (string fileName, string mimeType)
-		{
-			return new SourceEditorView (fileName, mimeType);
-		}
+    ITextEditorImpl ITextEditorFactory.CreateNewEditor (string fileName, string mimeType)
+    {
+      return new SourceEditorView (fileName, mimeType);
+    }
 
-		ITextEditorImpl ITextEditorFactory.CreateNewEditor (IReadonlyTextDocument document)
-		{
-			return new SourceEditorView (document);
-		}
+    ITextEditorImpl ITextEditorFactory.CreateNewEditor (IReadonlyTextDocument document)
+    {
+      return new SourceEditorView (document);
+    }
 
-		ITextEditorImpl ITextEditorFactory.CreateNewEditor (TextBufferFileModel textBufferFileModel)
-		{
-			return new SourceEditorView (textBufferFileModel);
-		}
+    ITextEditorImpl ITextEditorFactory.CreateNewEditor (TextBufferFileModel textBufferFileModel)
+    {
+      return new SourceEditorView (textBufferFileModel);
+    }
 
-		ITextEditorImpl ITextEditorFactory.CreateNewEditor (TextEditorType textEditorType)
-		{
-			return new SourceEditorView (textEditorType);
-		}
+    ITextEditorImpl ITextEditorFactory.CreateNewEditor (TextEditorType textEditorType)
+    {
+      return new SourceEditorView (textEditorType);
+    }
 
-		ITextEditorImpl ITextEditorFactory.CreateNewEditor (string fileName, string mimeType, TextEditorType textEditorType)
-		{
-			return new SourceEditorView (fileName, mimeType, textEditorType);
-		}
+    ITextEditorImpl ITextEditorFactory.CreateNewEditor (string fileName, string mimeType, TextEditorType textEditorType)
+    {
+      return new SourceEditorView (fileName, mimeType, textEditorType);
+    }
 
-		ITextEditorImpl ITextEditorFactory.CreateNewEditor (IReadonlyTextDocument document, TextEditorType textEditorType)
-		{
-			return new SourceEditorView (document, textEditorType);
-		}
+    ITextEditorImpl ITextEditorFactory.CreateNewEditor (IReadonlyTextDocument document, TextEditorType textEditorType)
+    {
+      return new SourceEditorView (document, textEditorType);
+    }
 
-		string[] ITextEditorFactory.GetSyntaxProperties (string mimeType, string name)
-		{
-			var mode = SyntaxHighlightingService.GetSyntaxHighlightingDefinition (null, mimeType);
-			if (mode == null)
-				return null;
-			// TODO: EditorTheme - remove the syntax properties or translate them to new language properties/services
-//			System.Collections.Generic.List<string> value;
-//			if (!mode.Properties.TryGetValue (name, out value))
-				return null;
-//			return value.ToArray ();
-		}
-		#endregion
-	}
+    string[] ITextEditorFactory.GetSyntaxProperties (string mimeType, string name)
+    {
+      var mode = SyntaxHighlightingService.GetSyntaxHighlightingDefinition (null, mimeType);
+      if (mode == null)
+        return null;
+      // TODO: EditorTheme - remove the syntax properties or translate them to new language properties/services
+//      System.Collections.Generic.List<string> value;
+//      if (!mode.Properties.TryGetValue (name, out value))
+        return null;
+//      return value.ToArray ();
+    }
+    #endregion
+  }
 }

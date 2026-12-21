@@ -31,33 +31,33 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.WebForms.Dom
 {
-	public class WebFormsRenderBlock : XNode
-	{
-		public WebFormsRenderBlock (DocumentRegion region) : base (region)
-		{
-		}
+  public class WebFormsRenderBlock : XNode
+  {
+    public WebFormsRenderBlock (DocumentRegion region) : base (region)
+    {
+    }
 
-		public WebFormsRenderBlock (DocumentLocation start) : base (start)
-		{
-		}
+    public WebFormsRenderBlock (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected WebFormsRenderBlock ()
-		{
-		}
+    protected WebFormsRenderBlock ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new WebFormsRenderBlock ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new WebFormsRenderBlock ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[WebFormsRenderBlock Location='{0}'", Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[WebFormsRenderBlock Location='{0}'", Region);
+    }
 
-		
-		public override string FriendlyPathRepresentation {
-			get { return "<% %>"; }
-		}
-	}
+    
+    public override string FriendlyPathRepresentation {
+      get { return "<% %>"; }
+    }
+  }
 }

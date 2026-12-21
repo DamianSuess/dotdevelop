@@ -28,20 +28,20 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public class StringTextSource_Tests : TextSourceTestBase
-	{
-		protected override ITextSource CreateTextSource (string text, System.Text.Encoding enc = null)
-		{
-			return new StringTextSource (text, enc);
-		}
-	}
+  public class StringTextSource_Tests : TextSourceTestBase
+  {
+    protected override ITextSource CreateTextSource (string text, System.Text.Encoding enc = null)
+    {
+      return new StringTextSource (text, enc);
+    }
+  }
 
-	public class StringTextSource_Snapshot_Tests : TextSourceTestBase
-	{
-		protected override ITextSource CreateTextSource (string text, System.Text.Encoding enc = null)
-		{
-			return new StringTextSource (text, enc).CreateSnapshot ();
-		}
-	}
+  public class StringTextSource_Snapshot_Tests : TextSourceTestBase
+  {
+    protected override ITextSource CreateTextSource (string text, System.Text.Encoding enc = null)
+    {
+      return new StringTextSource (text, enc).CreateSnapshot ();
+    }
+  }
 }
 

@@ -33,51 +33,51 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.AspNet.Html
 {
-	public class DocTypeCompletionData : CompletionData
-	{
-		string name;
-		string text;
-		const string docTypeStart = "<!DOCTYPE ";
-		
-		public DocTypeCompletionData (string name, string text)
-			: this (name, text, string.Empty)
-		{
-		}
-		
-		public DocTypeCompletionData (string name, string text, string description)
-		{
-			this.text = text;
-			this.name = name;
-		}
-		
-		public override IconId Icon {
-			get { return "md-literal"; }
-		}
+  public class DocTypeCompletionData : CompletionData
+  {
+    string name;
+    string text;
+    const string docTypeStart = "<!DOCTYPE ";
+    
+    public DocTypeCompletionData (string name, string text)
+      : this (name, text, string.Empty)
+    {
+    }
+    
+    public DocTypeCompletionData (string name, string text, string description)
+    {
+      this.text = text;
+      this.name = name;
+    }
+    
+    public override IconId Icon {
+      get { return "md-literal"; }
+    }
 
-		public override string DisplayText {
-			get { return name; }
-		}
-		
-		public override string CompletionText {
-			get { return name; }
-		}
-		
-		public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
-		{
-			var buf = window.CompletionWidget;
-			if (buf != null) {
-				int deleteStartOffset = window.CodeCompletionContext.TriggerOffset;
-				if (text.StartsWith (docTypeStart)) {
-					int start = window.CodeCompletionContext.TriggerOffset - docTypeStart.Length;
-					if (start >= 0) {
-						string readback = buf.GetText (start, window.CodeCompletionContext.TriggerOffset);
-						if (string.Compare (readback, docTypeStart, StringComparison.OrdinalIgnoreCase) == 0)
-							deleteStartOffset -= docTypeStart.Length;
-					}
-				}
-				
-				buf.Replace (deleteStartOffset, buf.CaretOffset - deleteStartOffset, text);
-			}
-		}
-	}
+    public override string DisplayText {
+      get { return name; }
+    }
+    
+    public override string CompletionText {
+      get { return name; }
+    }
+    
+    public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
+    {
+      var buf = window.CompletionWidget;
+      if (buf != null) {
+        int deleteStartOffset = window.CodeCompletionContext.TriggerOffset;
+        if (text.StartsWith (docTypeStart)) {
+          int start = window.CodeCompletionContext.TriggerOffset - docTypeStart.Length;
+          if (start >= 0) {
+            string readback = buf.GetText (start, window.CodeCompletionContext.TriggerOffset);
+            if (string.Compare (readback, docTypeStart, StringComparison.OrdinalIgnoreCase) == 0)
+              deleteStartOffset -= docTypeStart.Length;
+          }
+        }
+        
+        buf.Replace (deleteStartOffset, buf.CaretOffset - deleteStartOffset, text);
+      }
+    }
+  }
 }

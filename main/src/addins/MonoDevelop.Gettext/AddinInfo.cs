@@ -4,10 +4,10 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("Gettext",
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	EnabledByDefault = true,
-	Category = "IDE extensions")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  EnabledByDefault = true,
+  Category = "IDE extensions")]
 
 [assembly:AddinName ("Gettext Translations Support")]
 [assembly:AddinDescription ("Provides support for adding/editing PO files")]

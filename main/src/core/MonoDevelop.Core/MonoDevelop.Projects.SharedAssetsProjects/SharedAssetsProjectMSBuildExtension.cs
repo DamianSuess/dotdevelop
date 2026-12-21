@@ -32,63 +32,63 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects.SharedAssetsProjects
 {
-	[ExportProjectModelExtension]
-	class SharedAssetsProjectMSBuildExtension: DotNetProjectExtension
-	{
-		internal protected override void OnReadProject (ProgressMonitor monitor, MSBuildProject msproject)
-		{
-			base.OnReadProject (monitor, msproject);
+  [ExportProjectModelExtension]
+  class SharedAssetsProjectMSBuildExtension: DotNetProjectExtension
+  {
+    internal protected override void OnReadProject (ProgressMonitor monitor, MSBuildProject msproject)
+    {
+      base.OnReadProject (monitor, msproject);
 
-			// Convert .projitems imports into project references
+      // Convert .projitems imports into project references
 
-			foreach (var sp in msproject.Imports.Where (im => im.Label == "Shared" && im.Project.EndsWith (".projitems"))) {
-				var projitemsFile = sp.Project;
-				if (!string.IsNullOrEmpty (projitemsFile)) {
-					projitemsFile = MSBuildProjectService.FromMSBuildPath (Project.ItemDirectory, projitemsFile);
-					projitemsFile = Path.Combine (Path.GetDirectoryName (msproject.FileName), projitemsFile);
-					if (File.Exists (projitemsFile)) {
-						var r = ProjectReference.CreateProjectReference (projitemsFile);
-						r.Flags = ProjectItemFlags.DontPersist;
-						r.SetItemsProjectPath (projitemsFile);
-						Project.References.Add (r);
-					}
-				}
-			}
-		}
+      foreach (var sp in msproject.Imports.Where (im => im.Label == "Shared" && im.Project.EndsWith (".projitems"))) {
+        var projitemsFile = sp.Project;
+        if (!string.IsNullOrEmpty (projitemsFile)) {
+          projitemsFile = MSBuildProjectService.FromMSBuildPath (Project.ItemDirectory, projitemsFile);
+          projitemsFile = Path.Combine (Path.GetDirectoryName (msproject.FileName), projitemsFile);
+          if (File.Exists (projitemsFile)) {
+            var r = ProjectReference.CreateProjectReference (projitemsFile);
+            r.Flags = ProjectItemFlags.DontPersist;
+            r.SetItemsProjectPath (projitemsFile);
+            Project.References.Add (r);
+          }
+        }
+      }
+    }
 
-		internal protected override void OnWriteProject (ProgressMonitor monitor, MSBuildProject project)
-		{
-			base.OnWriteProject (monitor, project);
+    internal protected override void OnWriteProject (ProgressMonitor monitor, MSBuildProject project)
+    {
+      base.OnWriteProject (monitor, project);
 
-			HashSet<string> validProjitems = new HashSet<string> ();
-			foreach (var r in Project.References.Where (rp => rp.ReferenceType == ReferenceType.Project)) {
-				var ip = r.GetItemsProjectPath ();
-				if (!string.IsNullOrEmpty (ip)) {
-					ip = MSBuildProjectService.ToMSBuildPath (Project.ItemDirectory, ip);
-					validProjitems.Add (ip);
-					if (!project.Imports.Any (im => im.Project == ip)) {
-						// If there is already a Shared import, place the new import in the same location
-						MSBuildObject before = project.Imports.FirstOrDefault (i => i.Label == "Shared" && i.Project.EndsWith (".projitems"));
-						if (before == null) {
-							var fsharpProject = project.ProjectTypeGuids.Contains("{F2A71F9B-5D33-465A-A702-920D77279786}");
-							if (fsharpProject)
-								//For F# use the first item group as the shared project files have to be listed first
-								before = project.ItemGroups.FirstOrDefault (i => i.Label != "Shared");
-							else
-								before = project.Imports.FirstOrDefault (i => i.Label != "Shared");
-						}
-						
-						var im = project.AddNewImport (ip, beforeObject: before);
-						im.Label = "Shared";
-						im.Condition = "Exists('" + ip + "')";
-					}
-				}
-			}
-			foreach (var im in project.Imports.ToArray ()) {
-				if (im.Label == "Shared" && im.Project.EndsWith (".projitems") && !(validProjitems.Contains (im.Project)))
-					project.RemoveImport (im.Project);
-			}
-		}
-	}
+      HashSet<string> validProjitems = new HashSet<string> ();
+      foreach (var r in Project.References.Where (rp => rp.ReferenceType == ReferenceType.Project)) {
+        var ip = r.GetItemsProjectPath ();
+        if (!string.IsNullOrEmpty (ip)) {
+          ip = MSBuildProjectService.ToMSBuildPath (Project.ItemDirectory, ip);
+          validProjitems.Add (ip);
+          if (!project.Imports.Any (im => im.Project == ip)) {
+            // If there is already a Shared import, place the new import in the same location
+            MSBuildObject before = project.Imports.FirstOrDefault (i => i.Label == "Shared" && i.Project.EndsWith (".projitems"));
+            if (before == null) {
+              var fsharpProject = project.ProjectTypeGuids.Contains("{F2A71F9B-5D33-465A-A702-920D77279786}");
+              if (fsharpProject)
+                //For F# use the first item group as the shared project files have to be listed first
+                before = project.ItemGroups.FirstOrDefault (i => i.Label != "Shared");
+              else
+                before = project.Imports.FirstOrDefault (i => i.Label != "Shared");
+            }
+            
+            var im = project.AddNewImport (ip, beforeObject: before);
+            im.Label = "Shared";
+            im.Condition = "Exists('" + ip + "')";
+          }
+        }
+      }
+      foreach (var im in project.Imports.ToArray ()) {
+        if (im.Label == "Shared" && im.Project.EndsWith (".projitems") && !(validProjitems.Contains (im.Project)))
+          project.RemoveImport (im.Project);
+      }
+    }
+  }
 }
 

@@ -36,68 +36,68 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class AssemblyBrowserNavigationPoint : DocumentNavigationPoint
-	{
-		List<string> definitions = new List<string> ();
-		string? idString;
+  class AssemblyBrowserNavigationPoint : DocumentNavigationPoint
+  {
+    List<string> definitions = new List<string> ();
+    string? idString;
 
-		public AssemblyBrowserNavigationPoint (ImmutableList<AssemblyLoader> definitions, AssemblyLoader assembly, string? idString) : base (assembly?.FileName)
-		{
-			foreach (var def in definitions) {
-				if (def != null)
-					this.definitions.Add (def.FileName);
-			}
-			this.idString = idString;
-		}
+    public AssemblyBrowserNavigationPoint (ImmutableList<AssemblyLoader> definitions, AssemblyLoader assembly, string? idString) : base (assembly?.FileName)
+    {
+      foreach (var def in definitions) {
+        if (def != null)
+          this.definitions.Add (def.FileName);
+      }
+      this.idString = idString;
+    }
 
-		protected override async Task<Document> DoShow ()
-		{
-			var result = await Ide.IdeApp.Workbench.OpenDocument (AssemblyBrowserDescriptor.Instance);
+    protected override async Task<Document> DoShow ()
+    {
+      var result = await Ide.IdeApp.Workbench.OpenDocument (AssemblyBrowserDescriptor.Instance);
 
-			if (idString != null) {
-				var view = result.GetContent<AssemblyBrowserViewContent> ();
-				view.Widget.suspendNavigation = true;
-				foreach (var def in definitions) {
-					view.Widget.AddReferenceByFileName (def);
-				}
-				view.Open (idString, expandNode: false);
-			} else if (FileName != null) {
-				var view = result.GetContent<AssemblyBrowserViewContent> ();
-				view.Widget.suspendNavigation = true;
-				view.Load (FileName);
-			}
-			return result;
-		}
+      if (idString != null) {
+        var view = result.GetContent<AssemblyBrowserViewContent> ();
+        view.Widget.suspendNavigation = true;
+        foreach (var def in definitions) {
+          view.Widget.AddReferenceByFileName (def);
+        }
+        view.Open (idString, expandNode: false);
+      } else if (FileName != null) {
+        var view = result.GetContent<AssemblyBrowserViewContent> ();
+        view.Widget.suspendNavigation = true;
+        view.Load (FileName);
+      }
+      return result;
+    }
 
-		public override bool Equals (object obj)
-		{
-			var other = obj as AssemblyBrowserNavigationPoint;
-			if (other == null)
-				return false;
-			if (other.idString != null)
-				return other.idString.Equals (idString);
-			return base.Equals (other);
-		}
+    public override bool Equals (object obj)
+    {
+      var other = obj as AssemblyBrowserNavigationPoint;
+      if (other == null)
+        return false;
+      if (other.idString != null)
+        return other.idString.Equals (idString);
+      return base.Equals (other);
+    }
 
-		public override int GetHashCode ()
-		{
-			return idString != null ? idString.GetHashCode () : base.GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      return idString != null ? idString.GetHashCode () : base.GetHashCode ();
+    }
 
-		#region implemented abstract members of NavigationPoint
+    #region implemented abstract members of NavigationPoint
 
-		public override string DisplayName {
-			get {
-				if (!string.IsNullOrEmpty (idString)) {
-					if (!string.IsNullOrEmpty (FileName))
-						return String.Format ("{0} : {1}", base.DisplayName, idString);
-					return idString ?? "";
-				}
-				return base.DisplayName;
-			}
-		}
+    public override string DisplayName {
+      get {
+        if (!string.IsNullOrEmpty (idString)) {
+          if (!string.IsNullOrEmpty (FileName))
+            return String.Format ("{0} : {1}", base.DisplayName, idString);
+          return idString ?? "";
+        }
+        return base.DisplayName;
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

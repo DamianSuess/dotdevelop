@@ -32,108 +32,108 @@ using Security;
 
 namespace MonoDevelop.AspNetCore.DevCertInstaller
 {
-	class MainClass
-	{
-		public static int Main (string[] args)
-		{
-			try {
-				if (ArgumentsMissing (args)) {
-					Console.WriteLine ("Arguments missing.");
-					return -4;
-				}
+  class MainClass
+  {
+    public static int Main (string[] args)
+    {
+      try {
+        if (ArgumentsMissing (args)) {
+          Console.WriteLine ("Arguments missing.");
+          return -4;
+        }
 
-				if (args [0] == "--setuid") {
-					return RunDotNetDevCerts (args [1]);
-				} else {
-					return Run (args [0], args [1], args [2]);
-				}
+        if (args [0] == "--setuid") {
+          return RunDotNetDevCerts (args [1]);
+        } else {
+          return Run (args [0], args [1], args [2]);
+        }
 
-			} catch (Exception ex) {
-				Console.WriteLine (ex.Message);
-				return -2;
-			}
-		}
+      } catch (Exception ex) {
+        Console.WriteLine (ex.Message);
+        return -2;
+      }
+    }
 
-		static bool ArgumentsMissing (string[] args)
-		{
-			if (args.Length < 2)
-				return true;
+    static bool ArgumentsMissing (string[] args)
+    {
+      if (args.Length < 2)
+        return true;
 
-			if ((args [0] != "--setuid") && (args.Length < 3))
-				return true;
+      if ((args [0] != "--setuid") && (args.Length < 3))
+        return true;
 
-			return false;
-		}
+      return false;
+    }
 
-		/// <summary>
-		/// The Mac's AuthorizationExecuteWithPrivileges runs a process as root but
-		/// does not change the user id to be 0. This means that dotnet dev-certs cannot
-		/// be directly used since it seems to require the user id to be 0 otherwise
-		/// it will try to use sudo to trust the certificates. As a workaround another
-		/// console application is run which calls setuid to change the user id to 0
-		/// and then runs the dotnet dev-certs.
-		/// </summary>
-		static int Run (string dotNetCorePath, string monoPath, string prompt)
-		{
-			var fileName = typeof (MainClass).Assembly.Location;
-			var args = new [] { fileName, "--setuid", dotNetCorePath };
+    /// <summary>
+    /// The Mac's AuthorizationExecuteWithPrivileges runs a process as root but
+    /// does not change the user id to be 0. This means that dotnet dev-certs cannot
+    /// be directly used since it seems to require the user id to be 0 otherwise
+    /// it will try to use sudo to trust the certificates. As a workaround another
+    /// console application is run which calls setuid to change the user id to 0
+    /// and then runs the dotnet dev-certs.
+    /// </summary>
+    static int Run (string dotNetCorePath, string monoPath, string prompt)
+    {
+      var fileName = typeof (MainClass).Assembly.Location;
+      var args = new [] { fileName, "--setuid", dotNetCorePath };
 
-			var parameters = new AuthorizationParameters {
-				Prompt = prompt,
-				PathToSystemPrivilegeTool = "" // Cannot be null otherwise the prompt is not displayed.
-			};
+      var parameters = new AuthorizationParameters {
+        Prompt = prompt,
+        PathToSystemPrivilegeTool = "" // Cannot be null otherwise the prompt is not displayed.
+      };
 
-			var flags = AuthorizationFlags.ExtendRights |
-				AuthorizationFlags.InteractionAllowed |
-				AuthorizationFlags.PreAuthorize;
+      var flags = AuthorizationFlags.ExtendRights |
+        AuthorizationFlags.InteractionAllowed |
+        AuthorizationFlags.PreAuthorize;
 
-			using (var auth = Authorization.Create (parameters, null, flags)) {
-				int result = auth.ExecuteWithPrivileges (
-					monoPath,
-					AuthorizationFlags.Defaults,
-					args);
+      using (var auth = Authorization.Create (parameters, null, flags)) {
+        int result = auth.ExecuteWithPrivileges (
+          monoPath,
+          AuthorizationFlags.Defaults,
+          args);
 
-				if (result != 0) {
-					if (Enum.TryParse (result.ToString (), out AuthorizationStatus authStatus)) {
-						if (authStatus == AuthorizationStatus.Canceled) {
-							Console.WriteLine ("Authorization canceled.");
-							return 5;
-						} else {
-							throw new InvalidOperationException ($"Could not get authorization. {authStatus}");
-						}
-					}
-					throw new InvalidOperationException ($"Could not get authorization. {result}");
-				}
+        if (result != 0) {
+          if (Enum.TryParse (result.ToString (), out AuthorizationStatus authStatus)) {
+            if (authStatus == AuthorizationStatus.Canceled) {
+              Console.WriteLine ("Authorization canceled.");
+              return 5;
+            } else {
+              throw new InvalidOperationException ($"Could not get authorization. {authStatus}");
+            }
+          }
+          throw new InvalidOperationException ($"Could not get authorization. {result}");
+        }
 
-				int status;
-				if (Syscall.wait (out status) == -1) {
-					throw new InvalidOperationException ("Failed to start child process.");
-				}
+        int status;
+        if (Syscall.wait (out status) == -1) {
+          throw new InvalidOperationException ("Failed to start child process.");
+        }
 
-				if (!Syscall.WIFEXITED (status)) {
-					throw new InvalidOperationException ("Child process terminated abnormally.");
-				}
+        if (!Syscall.WIFEXITED (status)) {
+          throw new InvalidOperationException ("Child process terminated abnormally.");
+        }
 
-				int exitCode = Syscall.WEXITSTATUS (status);
-				if (exitCode != 0) {
-					Console.WriteLine ($"Exit code from dotnet dev-certs: {exitCode}");
-				}
-				return exitCode;
-			}
-		}
+        int exitCode = Syscall.WEXITSTATUS (status);
+        if (exitCode != 0) {
+          Console.WriteLine ($"Exit code from dotnet dev-certs: {exitCode}");
+        }
+        return exitCode;
+      }
+    }
 
-		static int RunDotNetDevCerts (string dotNetCorePath)
-		{
-			int result = Syscall.setuid (0);
-			if (result != 0) {
-				Console.WriteLine ("Unable to set user id to root.");
-				return -3;
-			}
+    static int RunDotNetDevCerts (string dotNetCorePath)
+    {
+      int result = Syscall.setuid (0);
+      if (result != 0) {
+        Console.WriteLine ("Unable to set user id to root.");
+        return -3;
+      }
 
-			using (var process = Process.Start (dotNetCorePath, "dev-certs https --trust")) {
-				process.WaitForExit ();
-				return process.ExitCode;
-			}
-		}
-	}
+      using (var process = Process.Start (dotNetCorePath, "dev-certs https --trust")) {
+        process.WaitForExit ();
+        return process.ExitCode;
+      }
+    }
+  }
 }

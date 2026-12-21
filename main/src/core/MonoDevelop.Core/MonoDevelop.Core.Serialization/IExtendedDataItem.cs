@@ -32,26 +32,26 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public interface IExtendedDataItem
-	{
-		IDictionary ExtendedProperties { get; }
-	}
-	
-	public interface IDataItemMetadata
-	{
-		IDictionary<string,string> ExtendedProperties { get; }
-	}
-	
-	public interface ICustomDataItem
-	{
-		DataCollection Serialize (ITypeSerializer handler);
-		void Deserialize (ITypeSerializer handler, DataCollection data);
-	}
-	
-	public interface ITypeSerializer
-	{
-		DataCollection Serialize (object instance);
-		void Deserialize (object instance, DataCollection data);
-		SerializationContext SerializationContext { get; }
-	}
+  public interface IExtendedDataItem
+  {
+    IDictionary ExtendedProperties { get; }
+  }
+  
+  public interface IDataItemMetadata
+  {
+    IDictionary<string,string> ExtendedProperties { get; }
+  }
+  
+  public interface ICustomDataItem
+  {
+    DataCollection Serialize (ITypeSerializer handler);
+    void Deserialize (ITypeSerializer handler, DataCollection data);
+  }
+  
+  public interface ITypeSerializer
+  {
+    DataCollection Serialize (object instance);
+    void Deserialize (object instance, DataCollection data);
+    SerializationContext SerializationContext { get; }
+  }
 }

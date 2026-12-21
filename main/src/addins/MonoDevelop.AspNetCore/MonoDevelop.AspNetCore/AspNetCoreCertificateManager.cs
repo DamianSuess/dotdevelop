@@ -34,105 +34,105 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNetCore
 {
-	static class AspNetCoreCertificateManager
-	{
-		public static bool IsDevelopmentCertificateTrusted { get; private set; }
-		static readonly DotNetCoreVersion MinimumCoreRuntime = DotNetCoreVersion.Parse ("2.1");
-		static readonly DotNetCoreVersion MinimumCoreSDK = DotNetCoreVersion.Parse ("2.1.300");
-		/// <summary>
-		/// Only supported projects should be checked. If the development certificate
-		/// was found to be trusted then do not check again for the current IDE session.
-		/// </summary>
-		public static bool CheckDevelopmentCertificateIsTrusted (DotNetProject project, SolutionItemRunConfiguration runConfiguration)
-		{
-			if (IsDevelopmentCertificateTrusted) {
-				return false;
-			}
+  static class AspNetCoreCertificateManager
+  {
+    public static bool IsDevelopmentCertificateTrusted { get; private set; }
+    static readonly DotNetCoreVersion MinimumCoreRuntime = DotNetCoreVersion.Parse ("2.1");
+    static readonly DotNetCoreVersion MinimumCoreSDK = DotNetCoreVersion.Parse ("2.1.300");
+    /// <summary>
+    /// Only supported projects should be checked. If the development certificate
+    /// was found to be trusted then do not check again for the current IDE session.
+    /// </summary>
+    public static bool CheckDevelopmentCertificateIsTrusted (DotNetProject project, SolutionItemRunConfiguration runConfiguration)
+    {
+      if (IsDevelopmentCertificateTrusted) {
+        return false;
+      }
 
-			return IsProjectSupported (project, runConfiguration);
-		}
+      return IsProjectSupported (project, runConfiguration);
+    }
 
-		/// <summary>
-		/// Only .NET Core 2.1 projects and higher are supported.
-		/// Also need .NET Core SDK 2.1 or higher to be installed.
-		/// Also check if the project is using https.
-		/// </summary>
-		public static bool IsProjectSupported (DotNetProject project, SolutionItemRunConfiguration runConfiguration)
-		{
-			if (!Platform.IsMac) {
-				// Only Mac supported currently.
-				return false;
-			}
+    /// <summary>
+    /// Only .NET Core 2.1 projects and higher are supported.
+    /// Also need .NET Core SDK 2.1 or higher to be installed.
+    /// Also check if the project is using https.
+    /// </summary>
+    public static bool IsProjectSupported (DotNetProject project, SolutionItemRunConfiguration runConfiguration)
+    {
+      if (!Platform.IsMac) {
+        // Only Mac supported currently.
+        return false;
+      }
 
-			return project.TargetFramework.IsNetCoreAppOrHigher (MinimumCoreRuntime) &&
-				IsNetCoreSdk21OrHigherInstalled () &&
-				UsingHttps (runConfiguration);
-		}
+      return project.TargetFramework.IsNetCoreAppOrHigher (MinimumCoreRuntime) &&
+        IsNetCoreSdk21OrHigherInstalled () &&
+        UsingHttps (runConfiguration);
+    }
 
-		internal static bool UsingHttps (SolutionItemRunConfiguration runConfiguration)
-		{
-			var aspNetCoreRunConfiguration = runConfiguration as AspNetCoreRunConfiguration;
-			return aspNetCoreRunConfiguration?.UsingHttps () == true;
-		}
+    internal static bool UsingHttps (SolutionItemRunConfiguration runConfiguration)
+    {
+      var aspNetCoreRunConfiguration = runConfiguration as AspNetCoreRunConfiguration;
+      return aspNetCoreRunConfiguration?.UsingHttps () == true;
+    }
 
-		static bool IsNetCoreSdk21OrHigherInstalled () => DotNetCoreSdk.Versions.Any (IsNetCoreSdk21OrHigher);
+    static bool IsNetCoreSdk21OrHigherInstalled () => DotNetCoreSdk.Versions.Any (IsNetCoreSdk21OrHigher);
 
-		/// <summary>
-		/// This checks for .NET Core SDK 2.1 or higher to be installed. Note that the
-		/// .NET Core SDK versions is confusing. Here we want at least the .NET Core 2.1
-		/// SDK that supports .NET Core App 2.1. Not the .NET Core 2.1 SDK that
-		/// supports .NET Core App 2.0 only.
-		/// </summary>
-		static bool IsNetCoreSdk21OrHigher (DotNetCoreVersion version) => version >= MinimumCoreSDK;
+    /// <summary>
+    /// This checks for .NET Core SDK 2.1 or higher to be installed. Note that the
+    /// .NET Core SDK versions is confusing. Here we want at least the .NET Core 2.1
+    /// SDK that supports .NET Core App 2.1. Not the .NET Core 2.1 SDK that
+    /// supports .NET Core App 2.0 only.
+    /// </summary>
+    static bool IsNetCoreSdk21OrHigher (DotNetCoreVersion version) => version >= MinimumCoreSDK;
 
-		public static async Task TrustDevelopmentCertificate (ProgressMonitor monitor)
-		{
-			try {
-				CertificateCheckResult result = await DotNetCoreDevCertsTool.CheckCertificate (monitor.CancellationToken);
-				if (result == CertificateCheckResult.OK) {
-					IsDevelopmentCertificateTrusted = true;
-					return;
-				} else if (result == CertificateCheckResult.Error) {
-					// Check failed - Do not try to trust certificate since this
-					// will likely also fail.
-					return;
-				}
+    public static async Task TrustDevelopmentCertificate (ProgressMonitor monitor)
+    {
+      try {
+        CertificateCheckResult result = await DotNetCoreDevCertsTool.CheckCertificate (monitor.CancellationToken);
+        if (result == CertificateCheckResult.OK) {
+          IsDevelopmentCertificateTrusted = true;
+          return;
+        } else if (result == CertificateCheckResult.Error) {
+          // Check failed - Do not try to trust certificate since this
+          // will likely also fail.
+          return;
+        }
 
-				if (ConfirmTrustCertificate (result)) {
-					await DotNetCoreDevCertsTool.TrustCertificate (monitor.CancellationToken);
-				}
+        if (ConfirmTrustCertificate (result)) {
+          await DotNetCoreDevCertsTool.TrustCertificate (monitor.CancellationToken);
+        }
 
-			} catch (OperationCanceledException) {
-				throw;
-			} catch (Exception ex) {
-				LoggingService.LogError ("Error trusting development certificate.", ex);
-			}
-		}
+      } catch (OperationCanceledException) {
+        throw;
+      } catch (Exception ex) {
+        LoggingService.LogError ("Error trusting development certificate.", ex);
+      }
+    }
 
-		static bool ConfirmTrustCertificate (CertificateCheckResult checkResult)
-		{
-			QuestionMessage message = CreateConfirmMessage (checkResult);
+    static bool ConfirmTrustCertificate (CertificateCheckResult checkResult)
+    {
+      QuestionMessage message = CreateConfirmMessage (checkResult);
 
-			message.Buttons.Add (AlertButton.Yes);
-			message.Buttons.Add (AlertButton.No);
+      message.Buttons.Add (AlertButton.Yes);
+      message.Buttons.Add (AlertButton.No);
 
-			AlertButton result = MessageService.AskQuestion (message);
-			return result == AlertButton.Yes;
-		}
+      AlertButton result = MessageService.AskQuestion (message);
+      return result == AlertButton.Yes;
+    }
 
-		static QuestionMessage CreateConfirmMessage (CertificateCheckResult checkResult)
-		{
-			if (checkResult == CertificateCheckResult.Untrusted) {
-				return new QuestionMessage {
-					Text = GettextCatalog.GetString ("HTTPS development certificate is not trusted"),
-					SecondaryText = GettextCatalog.GetString ("The HTTPS development certificate will be trusted by running 'dotnet dev-certs https --trust'. Running this command may prompt you for your password to install the certificate on the system keychain.\n\nDo you want to trust this certificate?"),
-				};
-			}
+    static QuestionMessage CreateConfirmMessage (CertificateCheckResult checkResult)
+    {
+      if (checkResult == CertificateCheckResult.Untrusted) {
+        return new QuestionMessage {
+          Text = GettextCatalog.GetString ("HTTPS development certificate is not trusted"),
+          SecondaryText = GettextCatalog.GetString ("The HTTPS development certificate will be trusted by running 'dotnet dev-certs https --trust'. Running this command may prompt you for your password to install the certificate on the system keychain.\n\nDo you want to trust this certificate?"),
+        };
+      }
 
-			return new QuestionMessage {
-				Text = GettextCatalog.GetString ("HTTPS development certificate was not found"),
-				SecondaryText = GettextCatalog.GetString ("The HTTPS development certificate will be installed and trusted by running 'dotnet dev-certs https --trust'. Running this command may prompt you for your password to install the certificate on the system keychain.\n\nDo you want to install and trust this certificate?"),
-			};
-		}
-	}
+      return new QuestionMessage {
+        Text = GettextCatalog.GetString ("HTTPS development certificate was not found"),
+        SecondaryText = GettextCatalog.GetString ("The HTTPS development certificate will be installed and trusted by running 'dotnet dev-certs https --trust'. Running this command may prompt you for your password to install the certificate on the system keychain.\n\nDo you want to install and trust this certificate?"),
+      };
+    }
+  }
 }

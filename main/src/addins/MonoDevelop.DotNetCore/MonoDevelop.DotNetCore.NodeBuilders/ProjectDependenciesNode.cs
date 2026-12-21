@@ -32,43 +32,43 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class ProjectDependenciesNode
-	{
-		public static readonly string NodeName = "ProjectDependencies";
+  class ProjectDependenciesNode
+  {
+    public static readonly string NodeName = "ProjectDependencies";
 
-		public ProjectDependenciesNode (DotNetProject project)
-		{
-			Project = project;
-		}
+    public ProjectDependenciesNode (DotNetProject project)
+    {
+      Project = project;
+    }
 
-		internal DotNetProject Project { get; private set; }
+    internal DotNetProject Project { get; private set; }
 
-		public bool HasChildNodes ()
-		{
-			return Project.References.Any (ProjectReferenceExtensions.IsProjectReference);
-		}
+    public bool HasChildNodes ()
+    {
+      return Project.References.Any (ProjectReferenceExtensions.IsProjectReference);
+    }
 
-		public string GetLabel ()
-		{
-			return GettextCatalog.GetString ("Projects");
-		}
+    public string GetLabel ()
+    {
+      return GettextCatalog.GetString ("Projects");
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			return string.Empty;
-		}
+    public string GetSecondaryLabel ()
+    {
+      return string.Empty;
+    }
 
-		public IconId Icon {
-			get { return Stock.OpenReferenceFolder; }
-		}
+    public IconId Icon {
+      get { return Stock.OpenReferenceFolder; }
+    }
 
-		public IconId ClosedIcon {
-			get { return Stock.ClosedReferenceFolder; }
-		}
+    public IconId ClosedIcon {
+      get { return Stock.ClosedReferenceFolder; }
+    }
 
-		public IEnumerable<ProjectReference> GetChildNodes ()
-		{
-			return Project.References.Where (ProjectReferenceExtensions.IsProjectReference);
-		}
-	}
+    public IEnumerable<ProjectReference> GetChildNodes ()
+    {
+      return Project.References.Where (ProjectReferenceExtensions.IsProjectReference);
+    }
+  }
 }

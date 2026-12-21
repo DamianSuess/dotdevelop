@@ -33,41 +33,41 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Packaging
 {
-	/// <summary>
-	/// Migrates all files apart from AssemblyInfo.cs from one project to another.
-	/// </summary>
-	class ProjectFileMigrator
-	{
-		public void MigrateFiles (Project source, Project target)
-		{
-			foreach (ProjectFile file in GetFilesToMigrate (source).ToArray ()) {
+  /// <summary>
+  /// Migrates all files apart from AssemblyInfo.cs from one project to another.
+  /// </summary>
+  class ProjectFileMigrator
+  {
+    public void MigrateFiles (Project source, Project target)
+    {
+      foreach (ProjectFile file in GetFilesToMigrate (source).ToArray ()) {
 
-				FilePath destination = GetFileDestinationPath (file, source, target);
+        FilePath destination = GetFileDestinationPath (file, source, target);
 
-				Directory.CreateDirectory (destination.ParentDirectory);
-				FileService.MoveFile (file.FilePath, destination);
+        Directory.CreateDirectory (destination.ParentDirectory);
+        FileService.MoveFile (file.FilePath, destination);
 
-				var movedProjectFile = new ProjectFile (destination, file.BuildAction);
-				target.AddFile (movedProjectFile);
+        var movedProjectFile = new ProjectFile (destination, file.BuildAction);
+        target.AddFile (movedProjectFile);
 
-				source.Files.Remove (file);
-			}
-		}
+        source.Files.Remove (file);
+      }
+    }
 
-		IEnumerable<ProjectFile> GetFilesToMigrate (Project source)
-		{
-			return source.Files.Where (file => !IsExcluded (file)).ToArray ();
-		}
+    IEnumerable<ProjectFile> GetFilesToMigrate (Project source)
+    {
+      return source.Files.Where (file => !IsExcluded (file)).ToArray ();
+    }
 
-		bool IsExcluded (ProjectFile file)
-		{
-			return string.Equals (file.FilePath.FileName, "AssemblyInfo.cs", StringComparison.OrdinalIgnoreCase);
-		}
+    bool IsExcluded (ProjectFile file)
+    {
+      return string.Equals (file.FilePath.FileName, "AssemblyInfo.cs", StringComparison.OrdinalIgnoreCase);
+    }
 
-		FilePath GetFileDestinationPath (ProjectFile file, Project source, Project target)
-		{
-			FilePath relativePath = source.GetRelativeChildPath (file.FilePath);
-			return target.BaseDirectory.Combine (relativePath);
-		}
-	}
+    FilePath GetFileDestinationPath (ProjectFile file, Project source, Project target)
+    {
+      FilePath relativePath = source.GetRelativeChildPath (file.FilePath);
+      return target.BaseDirectory.Combine (relativePath);
+    }
+  }
 }

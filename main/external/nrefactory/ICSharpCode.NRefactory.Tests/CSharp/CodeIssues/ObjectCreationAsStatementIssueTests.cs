@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ObjectCreationAsStatementIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			TestIssue<ObjectCreationAsStatementIssue>(@"
+  [TestFixture]
+  public class ObjectCreationAsStatementIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      TestIssue<ObjectCreationAsStatementIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -45,12 +45,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			TestWrongContext<ObjectCreationAsStatementIssue>(@"
+    [Test]
+    public void TestNoIssue ()
+    {
+      TestWrongContext<ObjectCreationAsStatementIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -59,12 +59,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ObjectCreationAsStatementIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ObjectCreationAsStatementIssue>(@"
 class Foo
 {
 	void Bar ()
@@ -74,7 +74,7 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

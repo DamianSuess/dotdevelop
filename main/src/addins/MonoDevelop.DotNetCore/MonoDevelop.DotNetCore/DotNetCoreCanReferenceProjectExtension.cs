@@ -31,39 +31,39 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore
 {
-	[ExportProjectModelExtension]
-	class DotNetCoreCanReferenceProjectExtension : DotNetProjectExtension
-	{
-		protected override bool OnGetCanReferenceProject (DotNetProject targetProject, out string reason)
-		{
-			if (base.OnGetCanReferenceProject (targetProject, out reason))
-				return true;
+  [ExportProjectModelExtension]
+  class DotNetCoreCanReferenceProjectExtension : DotNetProjectExtension
+  {
+    protected override bool OnGetCanReferenceProject (DotNetProject targetProject, out string reason)
+    {
+      if (base.OnGetCanReferenceProject (targetProject, out reason))
+        return true;
 
-			if (IsNetStandardProject (targetProject) &&
-				CanReferenceNetStandardProject (Project, targetProject)) {
-				return true;
-			}
+      if (IsNetStandardProject (targetProject) &&
+        CanReferenceNetStandardProject (Project, targetProject)) {
+        return true;
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		static bool IsNetStandardProject (DotNetProject project)
-		{
-			return project.TargetFramework.IsNetStandard ();
-		}
+    static bool IsNetStandardProject (DotNetProject project)
+    {
+      return project.TargetFramework.IsNetStandard ();
+    }
 
-		/// <summary>
-		/// Handle any failures to parse the target framework.
-		/// </summary>
-		static bool CanReferenceNetStandardProject (DotNetProject project, DotNetProject targetProject)
-		{
-			try {
-				return DotNetCoreFrameworkCompatibility.CanReferenceNetStandardProject (project, targetProject);
-			} catch (Exception ex) {
-				LoggingService.LogError ("Error checking target framework compatibility.", ex);
-			}
+    /// <summary>
+    /// Handle any failures to parse the target framework.
+    /// </summary>
+    static bool CanReferenceNetStandardProject (DotNetProject project, DotNetProject targetProject)
+    {
+      try {
+        return DotNetCoreFrameworkCompatibility.CanReferenceNetStandardProject (project, targetProject);
+      } catch (Exception ex) {
+        LoggingService.LogError ("Error checking target framework compatibility.", ex);
+      }
 
-			return false;
-		}
-	}
+      return false;
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // ToggleButtonBackend.cs
 //  
 // Author:
-//	   Eric Maupin <ermau@xamarin.com>
+//     Eric Maupin <ermau@xamarin.com>
 // 
 // Copyright (c) 2012 Xamarin, Inc.
 // 
@@ -31,65 +31,65 @@ using SWCP = System.Windows.Controls.Primitives;
 
 namespace Xwt.WPFBackend
 {
-	public class ToggleButtonBackend
-		: ButtonBackend, IToggleButtonBackend
-	{
-		public ToggleButtonBackend()
-			:base (new SWCP.ToggleButton())
-		{
-		}
+  public class ToggleButtonBackend
+    : ButtonBackend, IToggleButtonBackend
+  {
+    public ToggleButtonBackend()
+      :base (new SWCP.ToggleButton())
+    {
+    }
 
-		public bool Active
-		{
-			get { return ToggleButton.IsChecked.HasValue && ToggleButton.IsChecked.Value; }
-			set { ToggleButton.IsChecked = value; }
-		}
+    public bool Active
+    {
+      get { return ToggleButton.IsChecked.HasValue && ToggleButton.IsChecked.Value; }
+      set { ToggleButton.IsChecked = value; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
 
-			if (eventId is ToggleButtonEvent)
-			{
-				switch ((ToggleButtonEvent)eventId)
-				{
-					case ToggleButtonEvent.Toggled:
-						ToggleButton.Checked += OnButtonToggled;
-						ToggleButton.Unchecked += OnButtonToggled;
-						break;
-				}
-			}
-		}
+      if (eventId is ToggleButtonEvent)
+      {
+        switch ((ToggleButtonEvent)eventId)
+        {
+          case ToggleButtonEvent.Toggled:
+            ToggleButton.Checked += OnButtonToggled;
+            ToggleButton.Unchecked += OnButtonToggled;
+            break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
 
-			if (eventId is ToggleButtonEvent)
-			{
-				switch ((ToggleButtonEvent)eventId)
-				{
-					case ToggleButtonEvent.Toggled:
-						ToggleButton.Checked -= OnButtonToggled;
-						ToggleButton.Unchecked -= OnButtonToggled;
-						break;
-				}
-			}
-		}
+      if (eventId is ToggleButtonEvent)
+      {
+        switch ((ToggleButtonEvent)eventId)
+        {
+          case ToggleButtonEvent.Toggled:
+            ToggleButton.Checked -= OnButtonToggled;
+            ToggleButton.Unchecked -= OnButtonToggled;
+            break;
+        }
+      }
+    }
 
-		protected new IToggleButtonEventSink EventSink
-		{
-			get { return (IToggleButtonEventSink) base.EventSink; }
-		}
+    protected new IToggleButtonEventSink EventSink
+    {
+      get { return (IToggleButtonEventSink) base.EventSink; }
+    }
 
-		protected SWCP.ToggleButton ToggleButton
-		{
-			get { return (SWCP.ToggleButton) NativeWidget; }
-		}
+    protected SWCP.ToggleButton ToggleButton
+    {
+      get { return (SWCP.ToggleButton) NativeWidget; }
+    }
 
-		private void OnButtonToggled (object s, RoutedEventArgs e)
-		{
-			Context.InvokeUserCode (EventSink.OnToggled);
-		}
-	}
+    private void OnButtonToggled (object s, RoutedEventArgs e)
+    {
+      Context.InvokeUserCode (EventSink.OnToggled);
+    }
+  }
 }

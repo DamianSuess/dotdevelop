@@ -9,27 +9,27 @@ using System.CodeDom.Compiler;
 
 namespace Xamarin.PropertyEditing.Mac.Standalone
 {
-	[Register ("ViewController")]
-	partial class ViewController
-	{
-		[Outlet]
-		Xamarin.PropertyEditing.Mac.PropertyEditorPanel PropertyPanel { get; set; }
+  [Register ("ViewController")]
+  partial class ViewController
+  {
+    [Outlet]
+    Xamarin.PropertyEditing.Mac.PropertyEditorPanel PropertyPanel { get; set; }
 
-		[Action ("OnClickEvent:")]
-		partial void OnClickEvent (Foundation.NSObject sender);
+    [Action ("OnClickEvent:")]
+    partial void OnClickEvent (Foundation.NSObject sender);
 
-		[Action ("OnSelectionModeChanged:")]
-		partial void OnSelectionModeChanged (Foundation.NSObject sender);
+    [Action ("OnSelectionModeChanged:")]
+    partial void OnSelectionModeChanged (Foundation.NSObject sender);
 
-		[Action ("OnThemeChanged:")]
-		partial void OnThemeChanged (Foundation.NSObject sender);
-		
-		void ReleaseDesignerOutlets ()
-		{
-			if (PropertyPanel != null) {
-				PropertyPanel.Dispose ();
-				PropertyPanel = null;
-			}
-		}
-	}
+    [Action ("OnThemeChanged:")]
+    partial void OnThemeChanged (Foundation.NSObject sender);
+    
+    void ReleaseDesignerOutlets ()
+    {
+      if (PropertyPanel != null) {
+        PropertyPanel.Dispose ();
+        PropertyPanel = null;
+      }
+    }
+  }
 }

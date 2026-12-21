@@ -28,15 +28,15 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Core
 {
-	public static class CoreServices
-	{
-		static HelpService helpService;
+  public static class CoreServices
+  {
+    static HelpService helpService;
 
-		static CoreServices ()
-		{
-			Runtime.ServiceProvider.WhenServiceInitialized<HelpService> (s => helpService = s);
-		}
+    static CoreServices ()
+    {
+      Runtime.ServiceProvider.WhenServiceInitialized<HelpService> (s => helpService = s);
+    }
 
-		public static HelpService HelpService => helpService;
-	}
+    public static HelpService HelpService => helpService;
+  }
 }

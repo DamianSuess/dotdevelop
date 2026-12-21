@@ -2,7 +2,7 @@
 // Gendarme.Rules.NUnit.NUnitRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,28 +36,28 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.NUnit {
 
-	abstract public class NUnitRule : Rule {
+  abstract public class NUnitRule : Rule {
 
-		public Version NUnitVersion { get; set; }
+    public Version NUnitVersion { get; set; }
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// If the assembly doesn't references nunit.framework then it 
-			// obviously doesn't use any of its types
-			Runner.AnalyzeModule += (object o, RunnerEventArgs e) => 
-			{
-				Active = false;
-				foreach (AssemblyNameReference assembly in e.CurrentModule.AssemblyReferences) {
-					if (assembly.Name == "nunit.framework") {
-						Active = true;
-						NUnitVersion = assembly.Version;
-						return;
-					}
-				}
+      // If the assembly doesn't references nunit.framework then it 
+      // obviously doesn't use any of its types
+      Runner.AnalyzeModule += (object o, RunnerEventArgs e) => 
+      {
+        Active = false;
+        foreach (AssemblyNameReference assembly in e.CurrentModule.AssemblyReferences) {
+          if (assembly.Name == "nunit.framework") {
+            Active = true;
+            NUnitVersion = assembly.Version;
+            return;
+          }
+        }
 
-			};
-		}
-	}
+      };
+    }
+  }
 }

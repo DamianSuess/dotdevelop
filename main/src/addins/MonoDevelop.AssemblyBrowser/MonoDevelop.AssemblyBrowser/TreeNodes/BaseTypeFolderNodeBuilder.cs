@@ -28,7 +28,7 @@
 
 using System;
 using System.Collections.Generic;
-	
+  
 using MonoDevelop.Ide.Gui;
 using MonoDevelop.Ide.Gui.Pads;
 using MonoDevelop.Ide.Gui.Components;
@@ -37,76 +37,76 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class BaseTypeNodeBuilder : AssemblyBrowserTypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(ITypeReference); }
-		}
-		
-		public BaseTypeNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
-		{
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var reference = dataObject as ITypeReference;
-			return reference.ToString ();
-		}
+  class BaseTypeNodeBuilder : AssemblyBrowserTypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(ITypeReference); }
+    }
+    
+    public BaseTypeNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
+    {
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var reference = dataObject as ITypeReference;
+      return reference.ToString ();
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var reference = dataObject as ITypeReference;
-			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (reference.ToString ());
-			nodeInfo.Icon = Context.GetIcon (Stock.Class);
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return false;
-		}
-		
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			return string.Compare (thisNode.NodeName, otherNode.NodeName, StringComparison.Ordinal);
-		}
-	}
-	
-	class BaseTypeFolderNodeBuilder : AssemblyBrowserTypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(BaseTypeFolder); }
-		}
-		
-		public BaseTypeFolderNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
-		{
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return "Base Types";
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			nodeInfo.Label      = MonoDevelop.Core.GettextCatalog.GetString ("Base Types");
-			nodeInfo.Icon       = Context.GetIcon (Stock.OpenFolder);
-			nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedFolder);
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			var baseTypeFolder = (BaseTypeFolder)dataObject;
-			builder.AddChildren (baseTypeFolder.Type.DirectBaseTypes);
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var reference = dataObject as ITypeReference;
+      nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (reference.ToString ());
+      nodeInfo.Icon = Context.GetIcon (Stock.Class);
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return false;
+    }
+    
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      return string.Compare (thisNode.NodeName, otherNode.NodeName, StringComparison.Ordinal);
+    }
+  }
+  
+  class BaseTypeFolderNodeBuilder : AssemblyBrowserTypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(BaseTypeFolder); }
+    }
+    
+    public BaseTypeFolderNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
+    {
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return "Base Types";
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      nodeInfo.Label      = MonoDevelop.Core.GettextCatalog.GetString ("Base Types");
+      nodeInfo.Icon       = Context.GetIcon (Stock.OpenFolder);
+      nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedFolder);
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      var baseTypeFolder = (BaseTypeFolder)dataObject;
+      builder.AddChildren (baseTypeFolder.Type.DirectBaseTypes);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
 
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			return -100;
-		}
-	}
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      return -100;
+    }
+  }
 }

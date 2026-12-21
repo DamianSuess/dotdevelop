@@ -2,7 +2,7 @@
 // Gendarme.Framework.Severity
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -28,33 +28,33 @@ using System;
 
 namespace Gendarme.Framework {
 
-	/// <summary>
-	/// How severe is a defect found by the rule.
-	/// </summary>
-	[Serializable]
-	public enum Severity {
-		/// <summary>
-		/// The code can not work as expected.
-		/// </summary>
-		Critical,
-		/// <summary>
-		/// The code may work or fails depending on values, configuration...
-		/// </summary>
-		High,
-		/// <summary>
-		/// The code will work most of the time or on the default, or most, common configuration
-		/// </summary>
-		Medium,
-		/// <summary>
-		/// The actual code works, fixing the defect doesn't have a big impact.
-		/// By default some runners won't display such low severity issues to keep the number of defects to a reasonable level.
-		/// </summary>
-		Low,
-		/// <summary>
-		/// The actual code works but should be reviewed for potential problems.
-		/// Often the code cannot be changed to satisfy the rule logic, 
-		/// i.e. the rule will always report it unless the rule or defect is ignored.
-		/// </summary>
-		Audit
-	}
+  /// <summary>
+  /// How severe is a defect found by the rule.
+  /// </summary>
+  [Serializable]
+  public enum Severity {
+    /// <summary>
+    /// The code can not work as expected.
+    /// </summary>
+    Critical,
+    /// <summary>
+    /// The code may work or fails depending on values, configuration...
+    /// </summary>
+    High,
+    /// <summary>
+    /// The code will work most of the time or on the default, or most, common configuration
+    /// </summary>
+    Medium,
+    /// <summary>
+    /// The actual code works, fixing the defect doesn't have a big impact.
+    /// By default some runners won't display such low severity issues to keep the number of defects to a reasonable level.
+    /// </summary>
+    Low,
+    /// <summary>
+    /// The actual code works but should be reviewed for potential problems.
+    /// Often the code cannot be changed to satisfy the rule logic, 
+    /// i.e. the rule will always report it unless the rule or defect is ignored.
+    /// </summary>
+    Audit
+  }
 }

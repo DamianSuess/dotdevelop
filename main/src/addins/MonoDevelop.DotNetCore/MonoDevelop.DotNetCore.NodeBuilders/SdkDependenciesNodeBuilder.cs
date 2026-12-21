@@ -30,41 +30,41 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class SdkDependenciesNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(SdkDependenciesNode); }
-		}
+  class SdkDependenciesNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(SdkDependenciesNode); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return SdkDependenciesNode.NodeName;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return SdkDependenciesNode.NodeName;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var node = (SdkDependenciesNode)dataObject;
-			nodeInfo.Label = node.GetLabel ();
-			nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
-			nodeInfo.Icon = Context.GetIcon (node.Icon);
-			nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var node = (SdkDependenciesNode)dataObject;
+      nodeInfo.Label = node.GetLabel ();
+      nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
+      nodeInfo.Icon = Context.GetIcon (node.Icon);
+      nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			var dependenciesNode = (SdkDependenciesNode)dataObject;
-			return dependenciesNode.HasChildNodes ();
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      var dependenciesNode = (SdkDependenciesNode)dataObject;
+      return dependenciesNode.HasChildNodes ();
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			var dependenciesNode = (SdkDependenciesNode)dataObject;
-			AddChildren (treeBuilder, dependenciesNode.GetChildNodes ());
-		}
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      var dependenciesNode = (SdkDependenciesNode)dataObject;
+      AddChildren (treeBuilder, dependenciesNode.GetChildNodes ());
+    }
 
-		protected virtual void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
-		{
-			treeBuilder.AddChildren (dataObjects);
-		}
-	}
+    protected virtual void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
+    {
+      treeBuilder.AddChildren (dataObjects);
+    }
+  }
 }

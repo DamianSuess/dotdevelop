@@ -8,31 +8,31 @@ using System.Threading.Tasks;
 
 namespace NuGet.PackageManagement.UI
 {
-	internal interface IItemLoaderState
-	{
-		LoadingStatus LoadingStatus { get; }
-		int ItemsCount { get; }
-		IDictionary<string, LoadingStatus> SourceLoadingStatus { get; }
-	}
+  internal interface IItemLoaderState
+  {
+    LoadingStatus LoadingStatus { get; }
+    int ItemsCount { get; }
+    IDictionary<string, LoadingStatus> SourceLoadingStatus { get; }
+  }
 
-	/// <summary>
-	/// Represents stateful item loader contract that supports pagination and background loading
-	/// </summary>
-	/// <typeparam name="T"></typeparam>
-	internal interface IItemLoader<T>
-	{
-		bool IsMultiSource { get; }
+  /// <summary>
+  /// Represents stateful item loader contract that supports pagination and background loading
+  /// </summary>
+  /// <typeparam name="T"></typeparam>
+  internal interface IItemLoader<T>
+  {
+    bool IsMultiSource { get; }
 
-		IItemLoaderState State { get; }
+    IItemLoaderState State { get; }
 
-		IEnumerable<T> GetCurrent();
+    IEnumerable<T> GetCurrent();
 
-		Task LoadNextAsync(IProgress<IItemLoaderState> progress, CancellationToken cancellationToken);
+    Task LoadNextAsync(IProgress<IItemLoaderState> progress, CancellationToken cancellationToken);
 
-		Task UpdateStateAsync(IProgress<IItemLoaderState> progress, CancellationToken cancellationToken);
+    Task UpdateStateAsync(IProgress<IItemLoaderState> progress, CancellationToken cancellationToken);
 
-		void Reset();
+    void Reset();
 
-		Task<int> GetTotalCountAsync(int maxCount, CancellationToken cancellationToken);
-	}
+    Task<int> GetTotalCountAsync(int maxCount, CancellationToken cancellationToken);
+  }
 }

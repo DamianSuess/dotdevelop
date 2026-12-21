@@ -29,31 +29,31 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	class RoslynFileLogger : ILogger
-	{
-		readonly System.IO.TextWriter roslynLog;
+  class RoslynFileLogger : ILogger
+  {
+    readonly System.IO.TextWriter roslynLog;
 
-		public RoslynFileLogger ()
-		{
-			roslynLog = LoggingService.CreateLogFile ("roslyn");
-		}
+    public RoslynFileLogger ()
+    {
+      roslynLog = LoggingService.CreateLogFile ("roslyn");
+    }
 
-		public bool IsEnabled (FunctionId functionId) => true;
+    public bool IsEnabled (FunctionId functionId) => true;
 
-		public void Log (FunctionId functionId, LogMessage logMessage)
-		{
-			roslynLog.WriteLine (string.Format ("[{0}] {1} - {2}", Thread.CurrentThread.ManagedThreadId, functionId.ToString (), logMessage.GetMessage ()));
-		}
+    public void Log (FunctionId functionId, LogMessage logMessage)
+    {
+      roslynLog.WriteLine (string.Format ("[{0}] {1} - {2}", Thread.CurrentThread.ManagedThreadId, functionId.ToString (), logMessage.GetMessage ()));
+    }
 
-		public void LogBlockStart (FunctionId functionId, LogMessage logMessage, int uniquePairId, CancellationToken cancellationToken)
-		{
-			roslynLog.WriteLine (string.Format ("[{0}] Start({1}) : {2} - {3}", Thread.CurrentThread.ManagedThreadId, uniquePairId, functionId.ToString (), logMessage.GetMessage ()));
-		}
+    public void LogBlockStart (FunctionId functionId, LogMessage logMessage, int uniquePairId, CancellationToken cancellationToken)
+    {
+      roslynLog.WriteLine (string.Format ("[{0}] Start({1}) : {2} - {3}", Thread.CurrentThread.ManagedThreadId, uniquePairId, functionId.ToString (), logMessage.GetMessage ()));
+    }
 
-		public void LogBlockEnd (FunctionId functionId, LogMessage logMessage, int uniquePairId, int delta, CancellationToken cancellationToken)
-		{
-			var functionString = functionId.ToString () + (cancellationToken.IsCancellationRequested ? " Canceled" : string.Empty);
-			roslynLog.WriteLine (string.Format ("[{0}] End({1}) : [{2}ms] {3}", Thread.CurrentThread.ManagedThreadId, uniquePairId, delta, functionString));
-		}
-	}
+    public void LogBlockEnd (FunctionId functionId, LogMessage logMessage, int uniquePairId, int delta, CancellationToken cancellationToken)
+    {
+      var functionString = functionId.ToString () + (cancellationToken.IsCancellationRequested ? " Canceled" : string.Empty);
+      roslynLog.WriteLine (string.Format ("[{0}] End({1}) : [{2}ms] {3}", Thread.CurrentThread.ManagedThreadId, uniquePairId, delta, functionString));
+    }
+  }
 }

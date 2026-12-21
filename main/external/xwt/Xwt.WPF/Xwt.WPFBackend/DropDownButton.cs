@@ -36,141 +36,141 @@ using SWC = System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	public class DropDownButton
-		: SWC.Primitives.ToggleButton, IWpfWidget
-	{
-		public DropDownButton()
-		{
-			Checked += OnChecked;
-		}
+  public class DropDownButton
+    : SWC.Primitives.ToggleButton, IWpfWidget
+  {
+    public DropDownButton()
+    {
+      Checked += OnChecked;
+    }
 
-		public event EventHandler<MenuOpeningEventArgs> MenuOpening;
+    public event EventHandler<MenuOpeningEventArgs> MenuOpening;
 
-		public WidgetBackend Backend
-		{
-			get;
-			set;
-		}
+    public WidgetBackend Backend
+    {
+      get;
+      set;
+    }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			// HACK: This is a hack to fix a size calculation issue with buttons.
-			// For some reason, base.MeasureOverride doesn't return the correct size
-			// when using infinite,infinite as constraint, unless a previous call with
-			// concrete numbers has been made.
-			base.MeasureOverride (new System.Windows.Size (0, 0));
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      // HACK: This is a hack to fix a size calculation issue with buttons.
+      // For some reason, base.MeasureOverride doesn't return the correct size
+      // when using infinite,infinite as constraint, unless a previous call with
+      // concrete numbers has been made.
+      base.MeasureOverride (new System.Windows.Size (0, 0));
 
-			var s = base.MeasureOverride (constraint);
-			return Backend.MeasureOverride (constraint, s);
-		}
+      var s = base.MeasureOverride (constraint);
+      return Backend.MeasureOverride (constraint, s);
+    }
 
-		private void OnChecked (object sender, RoutedEventArgs routedEventArgs)
-		{
-			if (!IsChecked.HasValue || !IsChecked.Value)
-				return;
+    private void OnChecked (object sender, RoutedEventArgs routedEventArgs)
+    {
+      if (!IsChecked.HasValue || !IsChecked.Value)
+        return;
 
-			var args = new MenuOpeningEventArgs ();
+      var args = new MenuOpeningEventArgs ();
 
-			var opening = this.MenuOpening;
-			if (opening != null)
-				opening (this, args);
+      var opening = this.MenuOpening;
+      if (opening != null)
+        opening (this, args);
 
-			var menu = args.ContextMenu;
-			if (menu == null) {
-				IsChecked = false;
-				return;
-			}
-			
-			string text = Content as string;
-			if (!String.IsNullOrWhiteSpace (text)) {
-				SWC.MenuItem selected = menu.Items.OfType<SWC.MenuItem>().FirstOrDefault (i => i.Header as string == text);
-				if (selected != null)
-					selected.IsChecked = true;
-			}
+      var menu = args.ContextMenu;
+      if (menu == null) {
+        IsChecked = false;
+        return;
+      }
+      
+      string text = Content as string;
+      if (!String.IsNullOrWhiteSpace (text)) {
+        SWC.MenuItem selected = menu.Items.OfType<SWC.MenuItem>().FirstOrDefault (i => i.Header as string == text);
+        if (selected != null)
+          selected.IsChecked = true;
+      }
 
-			menu.Closed += OnMenuClosed;
+      menu.Closed += OnMenuClosed;
 
-			menu.PlacementTarget = this;
-			menu.Placement = PlacementMode.Bottom;
-			menu.IsOpen = true;
-		}
+      menu.PlacementTarget = this;
+      menu.Placement = PlacementMode.Bottom;
+      menu.IsOpen = true;
+    }
 
-		private void OnMenuClosed (object sender, RoutedEventArgs e)
-		{
-			var menu = sender as SWC.ContextMenu;
-			if (menu != null)
-				menu.Closed -= OnMenuClosed;
+    private void OnMenuClosed (object sender, RoutedEventArgs e)
+    {
+      var menu = sender as SWC.ContextMenu;
+      if (menu != null)
+        menu.Closed -= OnMenuClosed;
 
-			IsChecked = false;
-		}
+      IsChecked = false;
+    }
 
-		public class MenuOpeningEventArgs
-			: EventArgs
-		{
-			public SWC.ContextMenu ContextMenu
-			{
-				get;
-				set;
-			}
-		}
+    public class MenuOpeningEventArgs
+      : EventArgs
+    {
+      public SWC.ContextMenu ContextMenu
+      {
+        get;
+        set;
+      }
+    }
 
-		protected override AutomationPeer OnCreateAutomationPeer ()
-		{
-			return new DropDownButtonAutomationPeer (this);
-		}
+    protected override AutomationPeer OnCreateAutomationPeer ()
+    {
+      return new DropDownButtonAutomationPeer (this);
+    }
 
-		class DropDownButtonAutomationPeer : ButtonBaseAutomationPeer, IExpandCollapseProvider
-		{
-			DropDownButton owner;
+    class DropDownButtonAutomationPeer : ButtonBaseAutomationPeer, IExpandCollapseProvider
+    {
+      DropDownButton owner;
 
-			public DropDownButtonAutomationPeer (DropDownButton owner) : base(owner)
-			{
-				this.owner = owner;
-			}
+      public DropDownButtonAutomationPeer (DropDownButton owner) : base(owner)
+      {
+        this.owner = owner;
+      }
 
-			// Don't go into the children of this element
-			protected override List<AutomationPeer> GetChildrenCore ()
-			{
-				return null;
-			}
+      // Don't go into the children of this element
+      protected override List<AutomationPeer> GetChildrenCore ()
+      {
+        return null;
+      }
 
-			protected override string GetClassNameCore ()
-			{
-				return nameof(DropDownButton);
-			}
+      protected override string GetClassNameCore ()
+      {
+        return nameof(DropDownButton);
+      }
 
-			///
-			override protected AutomationControlType GetAutomationControlTypeCore ()
-			{
-				return AutomationControlType.Button;
-			}
+      ///
+      override protected AutomationControlType GetAutomationControlTypeCore ()
+      {
+        return AutomationControlType.Button;
+      }
 
-			/// 
-			override public object GetPattern (PatternInterface patternInterface)
-			{
-				if (patternInterface == PatternInterface.ExpandCollapse)
-					return this;
-				else
-					return base.GetPattern (patternInterface);
-			}
+      /// 
+      override public object GetPattern (PatternInterface patternInterface)
+      {
+        if (patternInterface == PatternInterface.ExpandCollapse)
+          return this;
+        else
+          return base.GetPattern (patternInterface);
+      }
 
-			public void Expand ()
-			{
-				owner.IsChecked = true;
-			}
+      public void Expand ()
+      {
+        owner.IsChecked = true;
+      }
 
-			public void Collapse ()
-			{
-				owner.IsChecked = false;
-			}
+      public void Collapse ()
+      {
+        owner.IsChecked = false;
+      }
 
-			public ExpandCollapseState ExpandCollapseState {
-				get {
-					if (owner.IsChecked == null)
-						return ExpandCollapseState.Collapsed;
-					else return (bool)owner.IsChecked ? ExpandCollapseState.Expanded : ExpandCollapseState.Collapsed;
-				}
-			}
-		}
-	}
+      public ExpandCollapseState ExpandCollapseState {
+        get {
+          if (owner.IsChecked == null)
+            return ExpandCollapseState.Collapsed;
+          else return (bool)owner.IsChecked ? ExpandCollapseState.Expanded : ExpandCollapseState.Collapsed;
+        }
+      }
+    }
+  }
 }

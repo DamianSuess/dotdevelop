@@ -26,22 +26,22 @@
 
 namespace MonoDevelop.CodeIssues
 {
-	// TODO: should this be a threadsafe class?
-	// Our current usage is fine, but could be nice anyway (and might avoid future bugs)
-	[GroupingDescription("Category")]
-	public class CategoryGroupingProvider: AbstractGroupingProvider<string>
-	{
-		#region implemented abstract members of AbstractGroupingProvider
-		protected override string GetGroupingKey (IssueSummary issue)
-		{
-			return issue.ProviderCategory;
-		}
+  // TODO: should this be a threadsafe class?
+  // Our current usage is fine, but could be nice anyway (and might avoid future bugs)
+  [GroupingDescription("Category")]
+  public class CategoryGroupingProvider: AbstractGroupingProvider<string>
+  {
+    #region implemented abstract members of AbstractGroupingProvider
+    protected override string GetGroupingKey (IssueSummary issue)
+    {
+      return issue.ProviderCategory;
+    }
 
-		protected override string GetGroupName (IssueSummary issue)
-		{
-			return issue.ProviderCategory;
-		}
-		#endregion	
-	}
+    protected override string GetGroupName (IssueSummary issue)
+    {
+      return issue.ProviderCategory;
+    }
+    #endregion  
+  }
 }
 

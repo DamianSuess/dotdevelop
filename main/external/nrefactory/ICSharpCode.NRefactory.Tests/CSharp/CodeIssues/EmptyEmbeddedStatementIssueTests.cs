@@ -28,14 +28,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
-{	
-	[TestFixture]
-	public class EmptyEmbeddedStatementIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimple ()
-		{
-			var input = @"
+{  
+  [TestFixture]
+  public class EmptyEmbeddedStatementIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimple ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -43,7 +43,7 @@ class TestClass
 		if (i > 0);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -52,12 +52,12 @@ class TestClass
 		}
 	}
 }";
-			Test<EmptyEmbeddedStatementIssue>(input, output);
-		}
-		[Test]
-		public void TestForeach()
-		{
-			var input = @"
+      Test<EmptyEmbeddedStatementIssue>(input, output);
+    }
+    [Test]
+    public void TestForeach()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int[] list)
@@ -65,7 +65,7 @@ class TestClass
 		foreach (var i in list);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int[] list)
@@ -74,13 +74,13 @@ class TestClass
 		}
 	}
 }";
-			Test<EmptyEmbeddedStatementIssue>(input, output);
-		}
+      Test<EmptyEmbeddedStatementIssue>(input, output);
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			var input = @"
+    [Test]
+    public void TestDisable ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -89,8 +89,8 @@ class TestClass
 		if (i > 0);
 	}
 }";
-			TestWrongContext<EmptyEmbeddedStatementIssue>(input);
-		}
-	}
-	
+      TestWrongContext<EmptyEmbeddedStatementIssue>(input);
+    }
+  }
+  
 }

@@ -28,21 +28,21 @@ using AppKit;
 
 namespace Xwt.Mac
 {
-	interface ICellRenderer: ICopiableObject, INSAccessibility
-	{
-		CellViewBackend Backend { get; set; }
-		CompositeCell CellContainer { get; set; }
-		NSView CellView { get; }
-		void Fill ();
-	}
+  interface ICellRenderer: ICopiableObject, INSAccessibility
+  {
+    CellViewBackend Backend { get; set; }
+    CompositeCell CellContainer { get; set; }
+    NSView CellView { get; }
+    void Fill ();
+  }
 
-	interface ICanvasCellRenderer : ICellRenderer
-	{
-		Size GetRequiredSize (SizeConstraint widthConstraint);
-	}
-	
-	interface ITablePosition
-	{
-		object Position { get; }
-	}
+  interface ICanvasCellRenderer : ICellRenderer
+  {
+    Size GetRequiredSize (SizeConstraint widthConstraint);
+  }
+  
+  interface ITablePosition
+  {
+    object Position { get; }
+  }
 }

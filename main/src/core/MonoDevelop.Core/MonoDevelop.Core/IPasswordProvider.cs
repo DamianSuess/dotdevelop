@@ -28,15 +28,15 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	public interface IPasswordProvider
-	{
-		void AddWebPassword (Uri uri, string password);
-		string GetWebPassword (Uri uri);
-		void RemoveWebPassword (Uri uri);
+  public interface IPasswordProvider
+  {
+    void AddWebPassword (Uri uri, string password);
+    string GetWebPassword (Uri uri);
+    void RemoveWebPassword (Uri uri);
 
-		void AddWebUserNameAndPassword (Uri url, string username, string password);
-		Tuple<string, string> GetWebUserNameAndPassword (Uri url);
-		void RemoveWebUserNameAndPassword (Uri uri);
-	}
+    void AddWebUserNameAndPassword (Uri url, string username, string password);
+    Tuple<string, string> GetWebUserNameAndPassword (Uri url);
+    void RemoveWebUserNameAndPassword (Uri uri);
+  }
 }
 

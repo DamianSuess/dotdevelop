@@ -30,12 +30,12 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	public class EmptyDestructorTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase()
-		{
-			var input = @"
+  public class EmptyDestructorTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase()
+    {
+      var input = @"
 class Foo
 {
 	~Foo()
@@ -43,19 +43,19 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyDestructorIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyDestructorIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 }");
-		}
+    }
 
-		[Test]
-		public void TestCaseWithNesting()
-		{
-			var input = @"
+    [Test]
+    public void TestCaseWithNesting()
+    {
+      var input = @"
 class Foo
 {
 	~Foo()
@@ -66,19 +66,19 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyDestructorIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyDestructorIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForNonEmpty()
-		{
-			var input = @"
+    [Test]
+    public void TestDisabledForNonEmpty()
+    {
+      var input = @"
 class Foo
 {
 	~Foo()
@@ -87,15 +87,15 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new EmptyDestructorIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new EmptyDestructorIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			var input = @"
+    [Test]
+    public void TestDisable()
+    {
+      var input = @"
 class Foo
 {
 	// ReSharper disable once EmptyDestructor
@@ -103,9 +103,9 @@ class Foo
 	{
 	}
 }";
-			TestWrongContext<EmptyDestructorIssue>(input);
-		}
+      TestWrongContext<EmptyDestructorIssue>(input);
+    }
 
-	}
+  }
 }
 

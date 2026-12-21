@@ -33,46 +33,46 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageManagementPathResolver
-	{
-		FallbackPackagePathResolver pathResolver;
-		VersionFolderPathResolver globalPackagesFolderResolver;
-		FolderNuGetProject folderNuGetProject;
+  class PackageManagementPathResolver
+  {
+    FallbackPackagePathResolver pathResolver;
+    VersionFolderPathResolver globalPackagesFolderResolver;
+    FolderNuGetProject folderNuGetProject;
 
-		public PackageManagementPathResolver (IMonoDevelopSolutionManager solutionManager)
-		{
-			var pathContext = NuGetPathContext.Create (solutionManager.Settings);
-			pathResolver = new FallbackPackagePathResolver (pathContext);
-			globalPackagesFolderResolver = new VersionFolderPathResolver (pathContext.UserPackageFolder);
+    public PackageManagementPathResolver (IMonoDevelopSolutionManager solutionManager)
+    {
+      var pathContext = NuGetPathContext.Create (solutionManager.Settings);
+      pathResolver = new FallbackPackagePathResolver (pathContext);
+      globalPackagesFolderResolver = new VersionFolderPathResolver (pathContext.UserPackageFolder);
 
-			string packagesFolderPath = PackagesFolderPathUtility.GetPackagesFolderPath (solutionManager, solutionManager.Settings);
-			folderNuGetProject = new FolderNuGetProject (packagesFolderPath);
-		}
+      string packagesFolderPath = PackagesFolderPathUtility.GetPackagesFolderPath (solutionManager, solutionManager.Settings);
+      folderNuGetProject = new FolderNuGetProject (packagesFolderPath);
+    }
 
-		/// <summary>
-		/// No solution manager provided so only global packages cache will be considered.
-		/// </summary>
-		public PackageManagementPathResolver ()
-		{
-			var settings = SettingsLoader.LoadDefaultSettings ();
-			var pathContext = NuGetPathContext.Create (settings);
-			pathResolver = new FallbackPackagePathResolver (pathContext);
-			globalPackagesFolderResolver = new VersionFolderPathResolver (pathContext.UserPackageFolder);
+    /// <summary>
+    /// No solution manager provided so only global packages cache will be considered.
+    /// </summary>
+    public PackageManagementPathResolver ()
+    {
+      var settings = SettingsLoader.LoadDefaultSettings ();
+      var pathContext = NuGetPathContext.Create (settings);
+      pathResolver = new FallbackPackagePathResolver (pathContext);
+      globalPackagesFolderResolver = new VersionFolderPathResolver (pathContext.UserPackageFolder);
 
-			folderNuGetProject = new FolderNuGetProject (pathContext.UserPackageFolder);
-		}
+      folderNuGetProject = new FolderNuGetProject (pathContext.UserPackageFolder);
+    }
 
-		public string GetPackageInstallPath (NuGetProject nugetProject, PackageIdentity package)
-		{
-			if (!package.HasVersion)
-				return string.Empty;
+    public string GetPackageInstallPath (NuGetProject nugetProject, PackageIdentity package)
+    {
+      if (!package.HasVersion)
+        return string.Empty;
 
-			if (nugetProject is INuGetIntegratedProject) {
-				return pathResolver.GetPackageDirectory (package.Id, package.Version) ??
-					globalPackagesFolderResolver.GetInstallPath (package.Id, package.Version);
-			}
+      if (nugetProject is INuGetIntegratedProject) {
+        return pathResolver.GetPackageDirectory (package.Id, package.Version) ??
+          globalPackagesFolderResolver.GetInstallPath (package.Id, package.Version);
+      }
 
-			return folderNuGetProject.GetInstalledPath (package);
-		}
-	}
+      return folderNuGetProject.GetInstalledPath (package);
+    }
+  }
 }

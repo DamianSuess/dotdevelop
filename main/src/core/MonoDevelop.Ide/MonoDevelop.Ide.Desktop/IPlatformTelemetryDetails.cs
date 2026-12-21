@@ -26,51 +26,51 @@
 using System;
 namespace MonoDevelop.Ide.Desktop
 {
-	public enum PlatformHardDriveMediaType {
-		Unknown,
-		SolidState,
-		Rotational
-	};
+  public enum PlatformHardDriveMediaType {
+    Unknown,
+    SolidState,
+    Rotational
+  };
 
-	public struct ScreenDetails
-	{
-		public float PointWidth { get; set; }
-		public float PointHeight { get; set; }
-		public float PixelWidth { get; set; }
-		public float PixelHeight { get; set; }
-		public float BackingScaleFactor { get; set; }
-	}
+  public struct ScreenDetails
+  {
+    public float PointWidth { get; set; }
+    public float PointHeight { get; set; }
+    public float PixelWidth { get; set; }
+    public float PixelHeight { get; set; }
+    public float BackingScaleFactor { get; set; }
+  }
 
-	public struct GraphicsDetails
-	{
-		public string Model { get; set; }
-		public string Memory { get; set; }
-	}
+  public struct GraphicsDetails
+  {
+    public string Model { get; set; }
+    public string Memory { get; set; }
+  }
 
-	public interface IPlatformTelemetryDetails
-	{
-		TimeSpan TimeSinceMachineStart { get; }
-		TimeSpan TimeSinceLogin { get; }
-		TimeSpan KernelAndUserTime { get; }
-		TimeSpan KernelTime { get; }
-		TimeSpan UserTime { get; }
+  public interface IPlatformTelemetryDetails
+  {
+    TimeSpan TimeSinceMachineStart { get; }
+    TimeSpan TimeSinceLogin { get; }
+    TimeSpan KernelAndUserTime { get; }
+    TimeSpan KernelTime { get; }
+    TimeSpan UserTime { get; }
 
-		ScreenDetails[] Screens { get; }
-		GraphicsDetails[] GPU { get; }
+    ScreenDetails[] Screens { get; }
+    GraphicsDetails[] GPU { get; }
 
-		string CpuArchitecture { get; }
-		string Model { get; }
-		int PhysicalCpuCount { get; }
-		int CpuCount { get; }
-		int CpuFamily { get; }
-		long CpuFrequency { get; }
-		ulong HardDriveTotalVolumeSize { get; }
-		ulong HardDriveFreeVolumeSize { get; }
-		ulong RamTotal { get; }
-		PlatformHardDriveMediaType HardDriveOsMediaType { get; }
+    string CpuArchitecture { get; }
+    string Model { get; }
+    int PhysicalCpuCount { get; }
+    int CpuCount { get; }
+    int CpuFamily { get; }
+    long CpuFrequency { get; }
+    ulong HardDriveTotalVolumeSize { get; }
+    ulong HardDriveFreeVolumeSize { get; }
+    ulong RamTotal { get; }
+    PlatformHardDriveMediaType HardDriveOsMediaType { get; }
 
-		bool TrySampleHostCpuLoad (out double value);
+    bool TrySampleHostCpuLoad (out double value);
 
-		TimeSpan GetEventTime (Gdk.EventKey eventKey);
-	}
+    TimeSpan GetEventTime (Gdk.EventKey eventKey);
+  }
 }

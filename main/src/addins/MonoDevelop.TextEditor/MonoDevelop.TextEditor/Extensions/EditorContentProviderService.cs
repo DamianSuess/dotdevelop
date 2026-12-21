@@ -27,29 +27,29 @@ using Microsoft.VisualStudio.Text.Editor;
 
 namespace MonoDevelop.TextEditor
 {
-	[Export (typeof (EditorContentProviderService))]
-	sealed class EditorContentProviderService
-	{
-		[ImportMany (typeof (IEditorContentProvider))]
-		internal List<Lazy<IEditorContentProvider, IEditorContentProviderMetadata>> EditorContentProviders { get; set; }
+  [Export (typeof (EditorContentProviderService))]
+  sealed class EditorContentProviderService
+  {
+    [ImportMany (typeof (IEditorContentProvider))]
+    internal List<Lazy<IEditorContentProvider, IEditorContentProviderMetadata>> EditorContentProviders { get; set; }
 
-		public IEnumerable<IEditorContentProvider> GetContentProvidersForView (ITextView textView)
-		{
-			Func<string, bool> contentTypeMatch = textView.TextBuffer.ContentType.IsOfType;
+    public IEnumerable<IEditorContentProvider> GetContentProvidersForView (ITextView textView)
+    {
+      Func<string, bool> contentTypeMatch = textView.TextBuffer.ContentType.IsOfType;
 
-			foreach (var provider in EditorContentProviders) {
-				var meta = provider.Metadata;
+      foreach (var provider in EditorContentProviders) {
+        var meta = provider.Metadata;
 
-				if (meta.TextViewRoles != null && !textView.Roles.ContainsAny (meta.TextViewRoles)) {
-					continue;
-				}
+        if (meta.TextViewRoles != null && !textView.Roles.ContainsAny (meta.TextViewRoles)) {
+          continue;
+        }
 
-				if (!meta.ContentTypes.Any (contentTypeMatch)) {
-					continue;
-				}
+        if (!meta.ContentTypes.Any (contentTypeMatch)) {
+          continue;
+        }
 
-				yield return provider.Value;
-			}
-		}
-	}
+        yield return provider.Value;
+      }
+    }
+  }
 }

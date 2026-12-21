@@ -26,38 +26,38 @@ using Mono.TextEditor.PopupWindow;
 
 namespace MonoDevelop.SourceEditor
 {
-	class ListDataProviderWrapper : IListDataProvider<string>
-	{
-		MonoDevelop.Ide.CodeTemplates.IListDataProvider<string> dataProvider;
+  class ListDataProviderWrapper : IListDataProvider<string>
+  {
+    MonoDevelop.Ide.CodeTemplates.IListDataProvider<string> dataProvider;
 
-		public ListDataProviderWrapper (MonoDevelop.Ide.CodeTemplates.IListDataProvider<string> dataProvider)
-		{
-			this.dataProvider = dataProvider;
-		}
+    public ListDataProviderWrapper (MonoDevelop.Ide.CodeTemplates.IListDataProvider<string> dataProvider)
+    {
+      this.dataProvider = dataProvider;
+    }
 
-		#region IListDataProvider implementation
-		Xwt.Drawing.Image IListDataProvider<string>.GetIcon (int index)
-		{
-			return dataProvider.GetIcon (index);
-		}
+    #region IListDataProvider implementation
+    Xwt.Drawing.Image IListDataProvider<string>.GetIcon (int index)
+    {
+      return dataProvider.GetIcon (index);
+    }
 
-		string IListDataProvider<string>.GetText (int index)
-		{
-			return dataProvider.GetText (index);
-		}
+    string IListDataProvider<string>.GetText (int index)
+    {
+      return dataProvider.GetText (index);
+    }
 
-		int IListDataProvider<string>.Count {
-			get {
-				return dataProvider.Count;
-			}
-		}
+    int IListDataProvider<string>.Count {
+      get {
+        return dataProvider.Count;
+      }
+    }
 
-		string IListDataProvider<string>.this [int index] {
-			get {
-				return dataProvider[index];
-			}
-		}
-		#endregion
-	}
+    string IListDataProvider<string>.this [int index] {
+      get {
+        return dataProvider[index];
+      }
+    }
+    #endregion
+  }
 
 }

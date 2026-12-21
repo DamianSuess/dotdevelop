@@ -30,8 +30,8 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public interface ITreeOptions
-	{
-		bool this [string name] { get; set; }
-	}
+  public interface ITreeOptions
+  {
+    bool this [string name] { get; set; }
+  }
 }

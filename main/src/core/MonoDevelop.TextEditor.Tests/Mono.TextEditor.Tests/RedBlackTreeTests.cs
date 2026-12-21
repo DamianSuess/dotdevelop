@@ -29,80 +29,80 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture()]
-	public class RedBlackTreeTests
-	{
-		class TestNode : IRedBlackTreeNode, IComparable
-		{
-			int val;
-			
-			public TestNode (int val)
-			{
-				this.val = val;
-			}
+  [TestFixture()]
+  public class RedBlackTreeTests
+  {
+    class TestNode : IRedBlackTreeNode, IComparable
+    {
+      int val;
+      
+      public TestNode (int val)
+      {
+        this.val = val;
+      }
 
-			#region IRedBlackTreeNode implementation
-			public void UpdateAugmentedData ()
-			{
-			}
+      #region IRedBlackTreeNode implementation
+      public void UpdateAugmentedData ()
+      {
+      }
 
-			public IRedBlackTreeNode Parent {
-				get;
-				set;
-			}
+      public IRedBlackTreeNode Parent {
+        get;
+        set;
+      }
 
-			public IRedBlackTreeNode Left {
-				get;
-				set;
-			}
+      public IRedBlackTreeNode Left {
+        get;
+        set;
+      }
 
-			public IRedBlackTreeNode Right {
-				get;
-				set;
-			}
+      public IRedBlackTreeNode Right {
+        get;
+        set;
+      }
 
-			public RedBlackColor Color {
-				get;
-				set;
-			}
-			#endregion
+      public RedBlackColor Color {
+        get;
+        set;
+      }
+      #endregion
 
-			#region IComparable implementation
-			public int CompareTo (object obj)
-			{
-				return val.CompareTo (((TestNode)obj).val);
-			}
-			#endregion
-		}
-		
-		[Test()]
-		public void TestRemoveBug ()
-		{
-			var tree = new RedBlackTree<TestNode> ();
-			TestNode t1 = new TestNode (1);
-			TestNode t2 = new TestNode (2);
-			TestNode t3 = new TestNode (3);
-			
-			tree.Add (t1);
-			tree.InsertRight (t1, t2);
-			tree.InsertLeft (t1, t3);
-			tree.Remove (t1);
-			Assert.AreEqual (2, tree.Count);
-		} 
-		
-		[Test()]
-		public void TestAddBug ()
-		{
-			var tree = new RedBlackTree<TestNode> ();
-			TestNode t1 = new TestNode (1);
-			TestNode t2 = new TestNode (2);
-			TestNode t3 = new TestNode (3);
-			
-			tree.Add (t1);
-			tree.Add (t2);
-			tree.Add (t3);
-			Assert.AreEqual (3, tree.Count);
-		} 
-	}
+      #region IComparable implementation
+      public int CompareTo (object obj)
+      {
+        return val.CompareTo (((TestNode)obj).val);
+      }
+      #endregion
+    }
+    
+    [Test()]
+    public void TestRemoveBug ()
+    {
+      var tree = new RedBlackTree<TestNode> ();
+      TestNode t1 = new TestNode (1);
+      TestNode t2 = new TestNode (2);
+      TestNode t3 = new TestNode (3);
+      
+      tree.Add (t1);
+      tree.InsertRight (t1, t2);
+      tree.InsertLeft (t1, t3);
+      tree.Remove (t1);
+      Assert.AreEqual (2, tree.Count);
+    } 
+    
+    [Test()]
+    public void TestAddBug ()
+    {
+      var tree = new RedBlackTree<TestNode> ();
+      TestNode t1 = new TestNode (1);
+      TestNode t2 = new TestNode (2);
+      TestNode t3 = new TestNode (3);
+      
+      tree.Add (t1);
+      tree.Add (t2);
+      tree.Add (t3);
+      Assert.AreEqual (3, tree.Count);
+    } 
+  }
 }
 

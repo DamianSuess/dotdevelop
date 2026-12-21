@@ -31,40 +31,40 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class TemplateCondition
-	{
-		public static readonly TemplateCondition Null = new TemplateCondition (null);
+  class TemplateCondition
+  {
+    public static readonly TemplateCondition Null = new TemplateCondition (null);
 
-		string condition;
-		List<TemplateParameter> templateParameters;
+    string condition;
+    List<TemplateParameter> templateParameters;
 
-		public TemplateCondition (string condition)
-		{
-			this.condition = condition;
-		}
+    public TemplateCondition (string condition)
+    {
+      this.condition = condition;
+    }
 
-		public bool IsExcluded (ProjectCreateParameters projectCreateParameters)
-		{
-			if (String.IsNullOrEmpty (condition)) {
-				return false;
-			}
+    public bool IsExcluded (ProjectCreateParameters projectCreateParameters)
+    {
+      if (String.IsNullOrEmpty (condition)) {
+        return false;
+      }
 
-			if (templateParameters == null) {
-				templateParameters = TemplateParameter.CreateParameters (condition).ToList ();
-			}
+      if (templateParameters == null) {
+        templateParameters = TemplateParameter.CreateParameters (condition).ToList ();
+      }
 
-			return templateParameters.Any (parameter => IsExcluded (parameter, projectCreateParameters));
-		}
+      return templateParameters.Any (parameter => IsExcluded (parameter, projectCreateParameters));
+    }
 
-		bool IsExcluded (TemplateParameter parameter, ProjectCreateParameters parameters)
-		{
-			return !String.Equals (parameters [parameter.Name], parameter.Value, StringComparison.OrdinalIgnoreCase);
-		}
+    bool IsExcluded (TemplateParameter parameter, ProjectCreateParameters parameters)
+    {
+      return !String.Equals (parameters [parameter.Name], parameter.Value, StringComparison.OrdinalIgnoreCase);
+    }
 
-		public override string ToString ()
-		{
-			return condition;
-		}
-	}
+    public override string ToString ()
+    {
+      return condition;
+    }
+  }
 }
 

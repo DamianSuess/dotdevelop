@@ -28,8 +28,8 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore
 {
-	[ExportProjectItemType ("DotNetCliToolReference")]
-	class DotNetCliToolReference : ProjectItem
-	{
-	}
+  [ExportProjectItemType ("DotNetCliToolReference")]
+  class DotNetCliToolReference : ProjectItem
+  {
+  }
 }

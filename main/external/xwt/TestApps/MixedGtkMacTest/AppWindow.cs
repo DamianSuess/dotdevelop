@@ -29,41 +29,41 @@ using Samples;
 
 namespace MixedGtkMacTest
 {
-	public class AppWindow: Window
-	{
-		Toolkit nativeToolkit;
+  public class AppWindow: Window
+  {
+    Toolkit nativeToolkit;
 
-		public AppWindow ()
-		{
-			nativeToolkit = Toolkit.Load (ToolkitType.XamMac);
+    public AppWindow ()
+    {
+      nativeToolkit = Toolkit.Load (ToolkitType.XamMac);
 
-			HBox box = new HBox ();
-			var b = new Button ("Gtk Test Window");
-			b.Clicked += HandleClicked;
-			box.PackStart (b, BoxMode.FillAndExpand);
+      HBox box = new HBox ();
+      var b = new Button ("Gtk Test Window");
+      b.Clicked += HandleClicked;
+      box.PackStart (b, BoxMode.FillAndExpand);
 
-			b = nativeToolkit.CreateObject<Button> ();
-			b.Label = "Cocoa Test Window";
-			b.Clicked += HandleClickedCocoa;
-			var wped = Toolkit.CurrentEngine.WrapWidget (b);
-			box.PackStart (wped, BoxMode.FillAndExpand);
+      b = nativeToolkit.CreateObject<Button> ();
+      b.Label = "Cocoa Test Window";
+      b.Clicked += HandleClickedCocoa;
+      var wped = Toolkit.CurrentEngine.WrapWidget (b);
+      box.PackStart (wped, BoxMode.FillAndExpand);
 
-			Content = box;
-		}
+      Content = box;
+    }
 
-		void HandleClickedCocoa (object sender, EventArgs e)
-		{
-			nativeToolkit.Invoke (delegate {
-				MainWindow w = new MainWindow ();
-				w.Show ();
-			});
-		}
+    void HandleClickedCocoa (object sender, EventArgs e)
+    {
+      nativeToolkit.Invoke (delegate {
+        MainWindow w = new MainWindow ();
+        w.Show ();
+      });
+    }
 
-		void HandleClicked (object sender, EventArgs e)
-		{
-			MainWindow w = new MainWindow ();
-			w.Show ();
-		}
-	}
+    void HandleClicked (object sender, EventArgs e)
+    {
+      MainWindow w = new MainWindow ();
+      w.Show ();
+    }
+  }
 }
 

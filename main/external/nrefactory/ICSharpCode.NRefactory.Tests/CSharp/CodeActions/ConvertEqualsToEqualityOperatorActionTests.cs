@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertEqualsToEqualityOperatorActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestEquality ()
-		{
-			Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
+  [TestFixture]
+  public class ConvertEqualsToEqualityOperatorActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestEquality ()
+    {
+      Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -49,12 +49,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInEquality ()
-		{
-			Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
+    [Test]
+    public void TestInEquality ()
+    {
+      Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -69,12 +69,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEqualsFallback ()
-		{
-			Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
+    [Test]
+    public void TestEqualsFallback ()
+    {
+      Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -97,12 +97,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		return false;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMemberReferencEquals ()
-		{
-			Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
+    [Test]
+    public void TestMemberReferencEquals ()
+    {
+      Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -117,12 +117,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNegatedMemberReferencEquals ()
-		{
-			Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
+    [Test]
+    public void TestNegatedMemberReferencEquals ()
+    {
+      Test<ConvertEqualsToEqualityOperatorAction> (@"class FooBar
 {
 	public void Foo (object x , object y)
 	{
@@ -137,7 +137,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

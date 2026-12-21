@@ -28,118 +28,118 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class MemberCanBeMadeStaticIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestPrivateMethod()
-		{
-			TestWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"class TestClass
+  [TestFixture]
+  public class MemberCanBeMadeStaticIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestPrivateMethod()
+    {
+      TestWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"class TestClass
 {
 	void $Test ()
 	{
 		int a = 2;
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	static void Test ()
 	{
 		int a = 2;
 	}
 }", CommonSubIssues.PrivateMember
-			);
-		}
+      );
+    }
 
-		[Test]
-		public void TestPrivateMethodPublicSkip()
-		{
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"class TestClass
+    [Test]
+    public void TestPrivateMethodPublicSkip()
+    {
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"class TestClass
 {
 	void $Test ()
 	{
 		int a = 2;
 	}
 }", CommonSubIssues.NonPrivateMember
-			);
-		}
+      );
+    }
 
-		[Test]
-		public void TestPublicMethod()
-		{
-			TestWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"class TestClass
+    [Test]
+    public void TestPublicMethod()
+    {
+      TestWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"class TestClass
 {
 	public void $Test ()
 	{
 		int a = 2;
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	public static void Test ()
 	{
 		int a = 2;
 	}
 }", CommonSubIssues.NonPrivateMember
-			);
-		}
+      );
+    }
 
-		[Test]
-		public void TestPublicMethodSkip()
-		{
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"class TestClass
+    [Test]
+    public void TestPublicMethodSkip()
+    {
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"class TestClass
 {
 	public void $Test ()
 	{
 		int a = 2;
 	}
 }", CommonSubIssues.PrivateMember
-			);
-		}
+      );
+    }
 
-		[Test]
-		public void MethodThatCallsInstanceMethodOnParameter()
-		{
-			TestWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"class TestClass
+    [Test]
+    public void MethodThatCallsInstanceMethodOnParameter()
+    {
+      TestWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"class TestClass
 {
 	string $Test (string txt)
 	{
 		return txt.Trim ();
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	static string Test (string txt)
 	{
 		return txt.Trim ();
 	}
 }", CommonSubIssues.PrivateMember
-			);
-		}
+      );
+    }
 
-		[Test]
-		public void TestWithVirtualFunction()
-		{
-			
-			var input = @"class TestClass
+    [Test]
+    public void TestWithVirtualFunction()
+    {
+      
+      var input = @"class TestClass
 {
 	public virtual void $Test ()
 	{
 		int a = 2;
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.PrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.PrivateMember);
+    }
 
-		[Test]
-		public void TestWithInterfaceImplementation()
-		{
-			var input = @"interface IBase {
+    [Test]
+    public void TestWithInterfaceImplementation()
+    {
+      var input = @"interface IBase {
     void Test();
 }
 class TestClass : IBase
@@ -149,28 +149,28 @@ class TestClass : IBase
 		int a = 2;
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
+    }
 
-		[Test]
-		public void TestWithStaticFunction()
-		{
+    [Test]
+    public void TestWithStaticFunction()
+    {
 
-			var input = @"class TestClass
+      var input = @"class TestClass
 {
 	static void $Test ()
 	{
 		int a = 2;
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.PrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.PrivateMember);
+    }
 
-		[Test]
-		public void TestDoNotWarnOnAttributes()
-		{
+    [Test]
+    public void TestDoNotWarnOnAttributes()
+    {
 
-			var input = @"using System;
+      var input = @"using System;
 class TestClass
 {
 	[Obsolete]
@@ -179,39 +179,39 @@ class TestClass
 		int a = 2;
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
+    }
 
-		[Test]
-		public void TestDoNotWarnOnEmptyMethod()
-		{
+    [Test]
+    public void TestDoNotWarnOnEmptyMethod()
+    {
 
-			var input = @"using System;
+      var input = @"using System;
 class TestClass
 {
 	public void $Test ()
 	{
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
+    }
 
-		[Test]
-		public void TestDoNotWarnOnInterfaceMethod()
-		{
+    [Test]
+    public void TestDoNotWarnOnInterfaceMethod()
+    {
 
-			var input = @"using System;
+      var input = @"using System;
 interface ITestInterface
 {
 	void $Test ();
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.PrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.PrivateMember);
+    }
 
-		[Test]
-		public void TestDoNotWarnOnNotImplementedMethod()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestDoNotWarnOnNotImplementedMethod()
+    {
+      var input = @"using System;
 class TestClass
 {
 	public void $Test ()
@@ -219,13 +219,13 @@ class TestClass
 		throw new NotImplementedExceptionIssue();
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
+    }
 
-		[Test]
-		public void TestPropertyAccess()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestPropertyAccess()
+    {
+      var input = @"using System;
 class TestClass
 {
 	public int Foo { get; set; }
@@ -234,28 +234,28 @@ class TestClass
 		System.Console.WriteLine (Foo);
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
+    }
 
-		[Test]
-		public void DoNotWarnOnMarshalByRefObject()
-		{
-			
-			var input = @"class TestClass : System.MarshalByRefObject
+    [Test]
+    public void DoNotWarnOnMarshalByRefObject()
+    {
+      
+      var input = @"class TestClass : System.MarshalByRefObject
 {
 	public void $Test ()
 	{
 		int a = 2;
 	}
 }";
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
-		}
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(input, CommonSubIssues.NonPrivateMember);
+    }
 
-		[Test]
-		public void TestProperty()
-		{
-			TestWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"class TestClass
+    [Test]
+    public void TestProperty()
+    {
+      TestWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"class TestClass
 {
 	int Test {
 		get {
@@ -263,7 +263,7 @@ class TestClass
 		}
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	static int Test {
 		get {
@@ -271,15 +271,15 @@ class TestClass
 		}
 	}
 }", CommonSubIssues.PrivateMember
-			);
-		}
+      );
+    }
 
 
-		[Test]
-		public void TestCustomEvent()
-		{
-			TestWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"using System;
+    [Test]
+    public void TestCustomEvent()
+    {
+      TestWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"using System;
 
 class TestClass
 {
@@ -290,7 +290,7 @@ class TestClass
 		remove { Foo -= value; }
 	}
 }",
-				@"using System;
+        @"using System;
 
 class TestClass
 {
@@ -301,15 +301,15 @@ class TestClass
 		remove { Foo -= value; }
 	}
 }", CommonSubIssues.PrivateMember
-				);
-		}
+        );
+    }
 
-		
-		[Test]
-		public void TestCustomEventOnNotImplemented()
-		{
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"using System;
+    
+    [Test]
+    public void TestCustomEventOnNotImplemented()
+    {
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"using System;
 
 class TestClass
 {
@@ -320,14 +320,14 @@ class TestClass
 		remove { throw new NotImplementedException (); }
 	}
 }", CommonSubIssues.PrivateMember
-				);
-		}
+        );
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
-				@"class TestClass
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContextWithSubIssue<MemberCanBeMadeStaticIssue>(
+        @"class TestClass
 {
 // ReSharper disable once MemberCanBeMadeStatic.Local
 	void Test ()
@@ -335,6 +335,6 @@ class TestClass
 		int a = 2;
 	}
 }", CommonSubIssues.PrivateMember);
-		}
-	}
+    }
+  }
 }

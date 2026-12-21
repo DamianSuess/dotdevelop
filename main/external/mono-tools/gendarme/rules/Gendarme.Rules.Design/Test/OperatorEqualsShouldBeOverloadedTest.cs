@@ -2,7 +2,7 @@
 // Unit tests for OperatorEqualsShouldBeOverloadedRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2008 Andreas Noever
 //
@@ -34,107 +34,107 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class OperatorEqualsShouldBeOverloadedTest : TypeRuleTestFixture<OperatorEqualsShouldBeOverloadedRule> {
+  [TestFixture]
+  public class OperatorEqualsShouldBeOverloadedTest : TypeRuleTestFixture<OperatorEqualsShouldBeOverloadedRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		class NoOperator {
-			public void DoStuff () { }
-		}
+    class NoOperator {
+      public void DoStuff () { }
+    }
 
-		[Test]
-		public void TestNoOperator ()
-		{
-			AssertRuleSuccess<NoOperator> ();
-		}
+    [Test]
+    public void TestNoOperator ()
+    {
+      AssertRuleSuccess<NoOperator> ();
+    }
 
-		class OnlyOneOperator {
-			public static OnlyOneOperator operator + (OnlyOneOperator a, OnlyOneOperator b)
-			{
-				return new OnlyOneOperator ();
-			}
-		}
+    class OnlyOneOperator {
+      public static OnlyOneOperator operator + (OnlyOneOperator a, OnlyOneOperator b)
+      {
+        return new OnlyOneOperator ();
+      }
+    }
 
-		[Test]
-		public void TestOnlyOneOperator ()
-		{
-			AssertRuleSuccess<OnlyOneOperator> ();
-		}
+    [Test]
+    public void TestOnlyOneOperator ()
+    {
+      AssertRuleSuccess<OnlyOneOperator> ();
+    }
 
-		class EverythingOK {
-			public static EverythingOK operator + (EverythingOK a, EverythingOK b)
-			{
-				return new EverythingOK ();
-			}
+    class EverythingOK {
+      public static EverythingOK operator + (EverythingOK a, EverythingOK b)
+      {
+        return new EverythingOK ();
+      }
 
-			public static EverythingOK operator - (EverythingOK a, EverythingOK b)
-			{
-				return new EverythingOK ();
-			}
+      public static EverythingOK operator - (EverythingOK a, EverythingOK b)
+      {
+        return new EverythingOK ();
+      }
 
-			public static bool operator == (EverythingOK a, EverythingOK b)
-			{
-				return true;
-			}
+      public static bool operator == (EverythingOK a, EverythingOK b)
+      {
+        return true;
+      }
 
-			public static bool operator != (EverythingOK a, EverythingOK b)
-			{
-				return true;
-			}
-		}
+      public static bool operator != (EverythingOK a, EverythingOK b)
+      {
+        return true;
+      }
+    }
 
-		[Test]
-		public void TestEverythingOK ()
-		{
-			AssertRuleSuccess<EverythingOK> ();
-		}
+    [Test]
+    public void TestEverythingOK ()
+    {
+      AssertRuleSuccess<EverythingOK> ();
+    }
 
-		class NoEquals {
-			public static NoEquals operator + (NoEquals a, NoEquals b)
-			{
-				return null;
-			}
+    class NoEquals {
+      public static NoEquals operator + (NoEquals a, NoEquals b)
+      {
+        return null;
+      }
 
-			public static NoEquals operator - (NoEquals a, NoEquals b)
-			{
-				return null;
-			}
-		}
+      public static NoEquals operator - (NoEquals a, NoEquals b)
+      {
+        return null;
+      }
+    }
 
-		[Test]
-		public void TestNoEquals ()
-		{
-			AssertRuleFailure<NoEquals> (1);
-		}
+    [Test]
+    public void TestNoEquals ()
+    {
+      AssertRuleFailure<NoEquals> (1);
+    }
 
-		struct StructNoOperator {
-			public void DoWork () { }
-		}
+    struct StructNoOperator {
+      public void DoWork () { }
+    }
 
-		[Test]
-		public void TestStructNoOperator ()
-		{
-			AssertRuleSuccess<StructNoOperator> ();
-		}
+    [Test]
+    public void TestStructNoOperator ()
+    {
+      AssertRuleSuccess<StructNoOperator> ();
+    }
 
-		struct StructNoEquality {
-			public override bool Equals (object obj)
-			{
-				return base.Equals (obj);
-			}
-		}
+    struct StructNoEquality {
+      public override bool Equals (object obj)
+      {
+        return base.Equals (obj);
+      }
+    }
 
-		[Test]
-		public void TestStructNoEquality ()
-		{
-			AssertRuleFailure<StructNoEquality> (1);
-		}
-	}
+    [Test]
+    public void TestStructNoEquality ()
+    {
+      AssertRuleFailure<StructNoEquality> (1);
+    }
+  }
 }

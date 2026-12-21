@@ -33,53 +33,53 @@
 //
 //namespace MonoDevelop.Gettext.Translator
 //{
-//	class PropertyProvider : IPropertyProvider
-//	{
-//		public bool SupportsObject (object obj)
-//		{
-//			return
-//				obj is ProjectFile &&
-//				! (((ProjectFile)obj).Project is Translator.TranslationProject) &&
-//				TranslationProject.HasTranslationFiles (((ProjectFile)obj).Project);
-//		}
+//  class PropertyProvider : IPropertyProvider
+//  {
+//    public bool SupportsObject (object obj)
+//    {
+//      return
+//        obj is ProjectFile &&
+//        ! (((ProjectFile)obj).Project is Translator.TranslationProject) &&
+//        TranslationProject.HasTranslationFiles (((ProjectFile)obj).Project);
+//    }
 //
-//		public object CreateProvider (object obj)
-//		{
-//			return new ProjectFileTranslationProperty ((ProjectFile) obj);
-//		}
-//	}
+//    public object CreateProvider (object obj)
+//    {
+//      return new ProjectFileTranslationProperty ((ProjectFile) obj);
+//    }
+//  }
 //
-//	class ProjectFileTranslationProperty
-//	{
-//		TranslationProjectInfo info;
-//		ProjectFile file;
-//		
-//		public ProjectFileTranslationProperty (ProjectFile file)
-//		{
-//			this.file = file;
-//			info = file.Project.ExtendedProperties ["MonoDevelop.Gettext.TranslationInfo"] as Translator.TranslationProjectInfo;
-//		}
-//		
-//		[Category ("Translation")]
-//		[Description ("Set to 'true' if the you want to include this file in translation resources.")]
-//		public bool IncludeInTranslation
-//		{
-//			get
-//			{
-//				if (info != null)
-//				{
-//					if (! info.IsFileExcluded (file.FilePath))
-//						return true;
-//				}
-//				return false;
-//			}
-//			set
-//			{
-//				if (info != null)
-//				{
-//					info.SetFileExcluded (file.FilePath, ! value);
-//				}
-//			}
-//		}
-//	}
+//  class ProjectFileTranslationProperty
+//  {
+//    TranslationProjectInfo info;
+//    ProjectFile file;
+//    
+//    public ProjectFileTranslationProperty (ProjectFile file)
+//    {
+//      this.file = file;
+//      info = file.Project.ExtendedProperties ["MonoDevelop.Gettext.TranslationInfo"] as Translator.TranslationProjectInfo;
+//    }
+//    
+//    [Category ("Translation")]
+//    [Description ("Set to 'true' if the you want to include this file in translation resources.")]
+//    public bool IncludeInTranslation
+//    {
+//      get
+//      {
+//        if (info != null)
+//        {
+//          if (! info.IsFileExcluded (file.FilePath))
+//            return true;
+//        }
+//        return false;
+//      }
+//      set
+//      {
+//        if (info != null)
+//        {
+//          info.SetFileExcluded (file.FilePath, ! value);
+//        }
+//      }
+//    }
+//  }
 //}

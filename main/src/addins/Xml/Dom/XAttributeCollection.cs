@@ -29,97 +29,97 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public class XAttributeCollection : IEnumerable<XAttribute>
-	{
-		readonly XObject parent;
+  public class XAttributeCollection : IEnumerable<XAttribute>
+  {
+    readonly XObject parent;
 
-		public XAttribute Last { get; private set; }
-		public XAttribute First { get; private set; }
-		public int Count { get; private set; }
+    public XAttribute Last { get; private set; }
+    public XAttribute First { get; private set; }
+    public int Count { get; private set; }
 
-		public XAttributeCollection (XObject parent)
-		{
-			this.parent = parent;
-		}
+    public XAttributeCollection (XObject parent)
+    {
+      this.parent = parent;
+    }
 
-		public Dictionary<XName, XAttribute> ToDictionary ()
-		{
-			var dict = new Dictionary<XName,XAttribute> ();
-			XAttribute current = First;
-			while (current != null) {
-				dict.Add (current.Name, current);
-				current = current.NextSibling;
-			}
-			return dict;
-		}
+    public Dictionary<XName, XAttribute> ToDictionary ()
+    {
+      var dict = new Dictionary<XName,XAttribute> ();
+      XAttribute current = First;
+      while (current != null) {
+        dict.Add (current.Name, current);
+        current = current.NextSibling;
+      }
+      return dict;
+    }
 
-		public XAttribute this [XName name] {
-			get {
-				XAttribute current = First;
-				while (current != null) {
-					if (current.Name == name)
-						return current;
-					current = current.NextSibling;
-				}
-				return null;
-			}
-		}
+    public XAttribute this [XName name] {
+      get {
+        XAttribute current = First;
+        while (current != null) {
+          if (current.Name == name)
+            return current;
+          current = current.NextSibling;
+        }
+        return null;
+      }
+    }
 
-		public XAttribute this [int index] {
-			get {
-				XAttribute current = First;
-				while (current != null) {
-					if (index == 0)
-						return current;
-					index--;
-					current = current.NextSibling;
-				}
-				throw new IndexOutOfRangeException ();
-			}
-		}
+    public XAttribute this [int index] {
+      get {
+        XAttribute current = First;
+        while (current != null) {
+          if (index == 0)
+            return current;
+          index--;
+          current = current.NextSibling;
+        }
+        throw new IndexOutOfRangeException ();
+      }
+    }
 
-		public XAttribute Get (XName name, bool ignoreCase)
-		{
-			XAttribute current = First;
-			while (current != null) {
-				if (XName.Equals (current.Name, name, ignoreCase))
-					return current;
-				current = current.NextSibling;
-			}
-			return null;
-		}
+    public XAttribute Get (XName name, bool ignoreCase)
+    {
+      XAttribute current = First;
+      while (current != null) {
+        if (XName.Equals (current.Name, name, ignoreCase))
+          return current;
+        current = current.NextSibling;
+      }
+      return null;
+    }
 
-		public string GetValue (XName name, bool ignoreCase)
-		{
-			var att = Get (name, ignoreCase);
-			return att != null? att.Value : null;
-		}
+    public string GetValue (XName name, bool ignoreCase)
+    {
+      var att = Get (name, ignoreCase);
+      return att != null? att.Value : null;
+    }
 
-		public void AddAttribute (XAttribute newChild)
-		{
-			newChild.Parent = parent;
-			if (Last != null) {
-				Last.NextSibling = newChild;
-			}
-			if (First == null)
-				First = newChild;
-			Last = newChild;
-			Count++;
-		}
+    public void AddAttribute (XAttribute newChild)
+    {
+      newChild.Parent = parent;
+      if (Last != null) {
+        Last.NextSibling = newChild;
+      }
+      if (First == null)
+        First = newChild;
+      Last = newChild;
+      Count++;
+    }
 
-		public IEnumerator<XAttribute> GetEnumerator ()
-		{
-			XAttribute current = First;
-			while (current != null) {
-				yield return current;
-				current = current.NextSibling;
-			}
-		}
+    public IEnumerator<XAttribute> GetEnumerator ()
+    {
+      XAttribute current = First;
+      while (current != null) {
+        yield return current;
+        current = current.NextSibling;
+      }
+    }
 
-		System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator ()
-		{
-			IEnumerator<XAttribute> en = GetEnumerator ();
-			return en;
-		}
-	}
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator ()
+    {
+      IEnumerator<XAttribute> en = GetEnumerator ();
+      return en;
+    }
+  }
 }

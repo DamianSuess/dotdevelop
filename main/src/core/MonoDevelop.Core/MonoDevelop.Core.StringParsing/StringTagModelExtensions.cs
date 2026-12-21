@@ -28,25 +28,25 @@ using System;
 
 namespace MonoDevelop.Core.StringParsing
 {
-	public static class StringTagModelExtensions
-	{
-		public static bool GetBoolValue (this IStringTagModel model, string name, bool defaultValue = false)
-		{
-			object value = model.GetValue (name);
+  public static class StringTagModelExtensions
+  {
+    public static bool GetBoolValue (this IStringTagModel model, string name, bool defaultValue = false)
+    {
+      object value = model.GetValue (name);
 
-			if (value is bool) {
-				return ((bool)value);
-			}
+      if (value is bool) {
+        return ((bool)value);
+      }
 
-			var stringValue = value as string;
-			if (!string.IsNullOrEmpty (stringValue)) {
-				bool result;
-				if (bool.TryParse (stringValue, out result)) {
-					return result;
-				}
-			}
+      var stringValue = value as string;
+      if (!string.IsNullOrEmpty (stringValue)) {
+        bool result;
+        if (bool.TryParse (stringValue, out result)) {
+          return result;
+        }
+      }
 
-			return defaultValue;
-		}
-	}
+      return defaultValue;
+    }
+  }
 }

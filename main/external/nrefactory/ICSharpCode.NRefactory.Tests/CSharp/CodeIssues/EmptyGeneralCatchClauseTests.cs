@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class EmptyGeneralCatchClauseTests : InspectionActionTestBase
-	{
-		
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"using System;
+  [TestFixture]
+  public class EmptyGeneralCatchClauseTests : InspectionActionTestBase
+  {
+    
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"using System;
 	using System.IO;
 	namespace Application
 	{
@@ -56,16 +56,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyGeneralCatchClauseIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyGeneralCatchClauseIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
 
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"using System;
 	using System.IO;
 	namespace Application
 	{
@@ -84,15 +84,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyGeneralCatchClauseIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyGeneralCatchClauseIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
 
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      var input = @"using System;
 	using System.IO;
 	namespace Application
 	{
@@ -113,10 +113,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyGeneralCatchClauseIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyGeneralCatchClauseIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }

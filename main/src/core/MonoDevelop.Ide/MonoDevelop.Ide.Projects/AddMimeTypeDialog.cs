@@ -33,89 +33,89 @@ using System.IO;
 
 namespace MonoDevelop.Ide.Projects
 {
-	internal partial class AddMimeTypeDialog : Gtk.Dialog
-	{
-		string mimeType;
-		IEnumerable<string> currentTypes;
-		
-		public AddMimeTypeDialog (IEnumerable<string> types)
-		{
-			this.Build ();
-			currentTypes = types;
-			buttonOk.Sensitive = false;
-		}
+  internal partial class AddMimeTypeDialog : Gtk.Dialog
+  {
+    string mimeType;
+    IEnumerable<string> currentTypes;
+    
+    public AddMimeTypeDialog (IEnumerable<string> types)
+    {
+      this.Build ();
+      currentTypes = types;
+      buttonOk.Sensitive = false;
+    }
 
-		protected virtual void OnEntryChanged (object sender, System.EventArgs e)
-		{
-			string name = entry.Text;
-			if (string.IsNullOrEmpty (name)) {
-				buttonOk.Sensitive = false;
-				labelDesc.Text = string.Empty;
-				image.Visible = false;
-				return;
-			}
-			
-			image.Visible = true;
-			
-			Xwt.Drawing.Image img;
-			string desc;
-			
-			string mt = TryGetFileType (name);
-			if (mt != null && mt != "text/plain") {
-				desc = IdeServices.DesktopService.GetMimeTypeDescription (mt);
-				img = IdeServices.DesktopService.GetIconForType (mt, Gtk.IconSize.Menu);
-				mimeType = mt;
-			}
-			else if (name.IndexOf ('/') != -1) {
-				desc = IdeServices.DesktopService.GetMimeTypeDescription (name);
-				img = IdeServices.DesktopService.GetIconForType (name, Gtk.IconSize.Menu);
-				mimeType = name;
-			} else {
-				img = ImageService.GetIcon (Gtk.Stock.DialogError, Gtk.IconSize.Menu);
-				desc = GettextCatalog.GetString ("Unknown type");
-				mimeType = null;
-			}
-			if (mimeType != null && currentTypes.Contains (mimeType)) {
-				img = ImageService.GetIcon (Gtk.Stock.DialogError, Gtk.IconSize.Menu);
-				desc = GettextCatalog.GetString ("Type '{0}' already registered", desc);
-				mimeType = null;
-			}
-			if (string.IsNullOrEmpty (desc))
-				desc = mt;
-			buttonOk.Sensitive = mimeType != null;
-			labelDesc.Text = desc ?? string.Empty;
-			image.Image = img;
-		}
-		
-		string TryGetFileType (string name)
-		{
-			if (name.StartsWith ("."))
-				name = name.Substring (1);
-			
-			string tmpFile = null;
-			try {
-				tmpFile = System.IO.Path.GetTempFileName ();
-				string f = System.IO.Path.ChangeExtension (tmpFile, "." + name);
-				File.Move (tmpFile, f);
-				tmpFile = f;
-				return IdeServices.DesktopService.GetMimeTypeForUri (tmpFile);
-			} catch {
-				return null;
-			} finally {
-				if (tmpFile != null) {
-					try {
-						if (File.Exists (tmpFile))
-							File.Delete (tmpFile);
-					} catch {
-					}
-				}
-			}
-		}
-		
-		public string MimeType {
-			get {
-				return mimeType;
-			}
-		}
-	}
+    protected virtual void OnEntryChanged (object sender, System.EventArgs e)
+    {
+      string name = entry.Text;
+      if (string.IsNullOrEmpty (name)) {
+        buttonOk.Sensitive = false;
+        labelDesc.Text = string.Empty;
+        image.Visible = false;
+        return;
+      }
+      
+      image.Visible = true;
+      
+      Xwt.Drawing.Image img;
+      string desc;
+      
+      string mt = TryGetFileType (name);
+      if (mt != null && mt != "text/plain") {
+        desc = IdeServices.DesktopService.GetMimeTypeDescription (mt);
+        img = IdeServices.DesktopService.GetIconForType (mt, Gtk.IconSize.Menu);
+        mimeType = mt;
+      }
+      else if (name.IndexOf ('/') != -1) {
+        desc = IdeServices.DesktopService.GetMimeTypeDescription (name);
+        img = IdeServices.DesktopService.GetIconForType (name, Gtk.IconSize.Menu);
+        mimeType = name;
+      } else {
+        img = ImageService.GetIcon (Gtk.Stock.DialogError, Gtk.IconSize.Menu);
+        desc = GettextCatalog.GetString ("Unknown type");
+        mimeType = null;
+      }
+      if (mimeType != null && currentTypes.Contains (mimeType)) {
+        img = ImageService.GetIcon (Gtk.Stock.DialogError, Gtk.IconSize.Menu);
+        desc = GettextCatalog.GetString ("Type '{0}' already registered", desc);
+        mimeType = null;
+      }
+      if (string.IsNullOrEmpty (desc))
+        desc = mt;
+      buttonOk.Sensitive = mimeType != null;
+      labelDesc.Text = desc ?? string.Empty;
+      image.Image = img;
+    }
+    
+    string TryGetFileType (string name)
+    {
+      if (name.StartsWith ("."))
+        name = name.Substring (1);
+      
+      string tmpFile = null;
+      try {
+        tmpFile = System.IO.Path.GetTempFileName ();
+        string f = System.IO.Path.ChangeExtension (tmpFile, "." + name);
+        File.Move (tmpFile, f);
+        tmpFile = f;
+        return IdeServices.DesktopService.GetMimeTypeForUri (tmpFile);
+      } catch {
+        return null;
+      } finally {
+        if (tmpFile != null) {
+          try {
+            if (File.Exists (tmpFile))
+              File.Delete (tmpFile);
+          } catch {
+          }
+        }
+      }
+    }
+    
+    public string MimeType {
+      get {
+        return mimeType;
+      }
+    }
+  }
 }

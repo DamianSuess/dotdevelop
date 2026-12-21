@@ -38,31 +38,31 @@ using MonoDevelop.Projects.Extensions;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class NetStandardProjectTests: TestBase
-	{
-		Solution sol;
+  [TestFixture]
+  public class NetStandardProjectTests: TestBase
+  {
+    Solution sol;
 
-		[TearDown]
-		public override void TearDown ()
-		{
-			sol?.Dispose ();
-			sol = null;
+    [TearDown]
+    public override void TearDown ()
+    {
+      sol?.Dispose ();
+      sol = null;
 
-			base.TearDown ();
-		}
+      base.TearDown ();
+    }
 
-		[Test]
-		public async Task NetStandardProjectReferenceIncludesFacades ()
-		{
-			// Test for https://bugzilla.xamarin.com/show_bug.cgi?id=55734
+    [Test]
+    public async Task NetStandardProjectReferenceIncludesFacades ()
+    {
+      // Test for https://bugzilla.xamarin.com/show_bug.cgi?id=55734
 
-			string solFile = Util.GetSampleProject ("netstandard-project", "NetStandardTest.sln");
-			sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      string solFile = Util.GetSampleProject ("netstandard-project", "NetStandardTest.sln");
+      sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
 
-			var p = (DotNetProject)sol.Items [0];
-			var asms = await p.GetReferencedAssemblies (p.Configurations [0].Selector);
-			Assert.IsTrue (asms.Any (r => r.FilePath.FileName == "System.Runtime.dll"));
-		}
-	}
+      var p = (DotNetProject)sol.Items [0];
+      var asms = await p.GetReferencedAssemblies (p.Configurations [0].Selector);
+      Assert.IsTrue (asms.Any (r => r.FilePath.FileName == "System.Runtime.dll"));
+    }
+  }
 }

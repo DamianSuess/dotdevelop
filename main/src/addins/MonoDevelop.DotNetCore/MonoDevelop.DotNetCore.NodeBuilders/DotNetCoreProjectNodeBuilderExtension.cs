@@ -33,53 +33,53 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class DotNetCoreProjectNodeBuilderExtension : NodeBuilderExtension
-	{
-		protected override void Initialize ()
-		{
-			base.Initialize ();
-			DotNetCoreRuntime.Changed += DotNetCoreRuntimeChanged;
-		}
+  class DotNetCoreProjectNodeBuilderExtension : NodeBuilderExtension
+  {
+    protected override void Initialize ()
+    {
+      base.Initialize ();
+      DotNetCoreRuntime.Changed += DotNetCoreRuntimeChanged;
+    }
 
-		public override void Dispose ()
-		{
-			DotNetCoreRuntime.Changed -= DotNetCoreRuntimeChanged;
-			base.Dispose ();
-		}
+    public override void Dispose ()
+    {
+      DotNetCoreRuntime.Changed -= DotNetCoreRuntimeChanged;
+      base.Dispose ();
+    }
 
-		void DotNetCoreRuntimeChanged (object sender, EventArgs e)
-		{
-			foreach (DotNetProject project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
-				if (project.HasFlavor<DotNetCoreProjectExtension> ()) {
-					ITreeBuilder builder = Context.GetTreeBuilder (project);
-					builder?.Update ();
-				}
-			}
-		}
+    void DotNetCoreRuntimeChanged (object sender, EventArgs e)
+    {
+      foreach (DotNetProject project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
+        if (project.HasFlavor<DotNetCoreProjectExtension> ()) {
+          ITreeBuilder builder = Context.GetTreeBuilder (project);
+          builder?.Update ();
+        }
+      }
+    }
 
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof (DotNetProject).IsAssignableFrom (dataType);
-		}
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof (DotNetProject).IsAssignableFrom (dataType);
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var project = dataObject as DotNetProject;
-			if (project == null)
-				return;
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var project = dataObject as DotNetProject;
+      if (project == null)
+        return;
 
-			var dotNetCoreProject = project.GetFlavor<DotNetCoreProjectExtension> ();
-			if (dotNetCoreProject == null)
-				return;
+      var dotNetCoreProject = project.GetFlavor<DotNetCoreProjectExtension> ();
+      if (dotNetCoreProject == null)
+        return;
 
-			if (dotNetCoreProject.HasSdk && !dotNetCoreProject.IsDotNetCoreSdkInstalled ()) {
-				nodeInfo.StatusSeverity = TaskSeverity.Error;
-				nodeInfo.StatusMessage = dotNetCoreProject.GetDotNetCoreSdkRequiredMessage ();
-			}
-		}
+      if (dotNetCoreProject.HasSdk && !dotNetCoreProject.IsDotNetCoreSdkInstalled ()) {
+        nodeInfo.StatusSeverity = TaskSeverity.Error;
+        nodeInfo.StatusMessage = dotNetCoreProject.GetDotNetCoreSdkRequiredMessage ();
+      }
+    }
 
-		public override Type CommandHandlerType {
-			get { return typeof (DotNetCoreProjectNodeCommandHandler); }
-		}
-	}
+    public override Type CommandHandlerType {
+      get { return typeof (DotNetCoreProjectNodeCommandHandler); }
+    }
+  }
 }

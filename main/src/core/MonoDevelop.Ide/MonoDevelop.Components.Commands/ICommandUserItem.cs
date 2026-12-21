@@ -30,8 +30,8 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public interface ICommandUserItem 
-	{
-		void Update (CommandTargetRoute targetChain);
-	}
+  public interface ICommandUserItem 
+  {
+    void Update (CommandTargetRoute targetChain);
+  }
 }

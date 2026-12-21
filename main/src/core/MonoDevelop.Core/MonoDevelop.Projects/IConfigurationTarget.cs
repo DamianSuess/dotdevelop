@@ -31,22 +31,22 @@ using System.Collections.ObjectModel;
 
 namespace MonoDevelop.Projects
 {
-	public interface IConfigurationTarget: IBuildTarget
-	{
-		ReadOnlyCollection<string> GetConfigurations ();
-		IItemConfigurationCollection Configurations { get; }
-		ItemConfiguration DefaultConfiguration { get; set; }
-		ItemConfiguration CreateConfiguration (string id, ConfigurationKind kind);
-		string DefaultConfigurationId { get; set; }
-	}
+  public interface IConfigurationTarget: IBuildTarget
+  {
+    ReadOnlyCollection<string> GetConfigurations ();
+    IItemConfigurationCollection Configurations { get; }
+    ItemConfiguration DefaultConfiguration { get; set; }
+    ItemConfiguration CreateConfiguration (string id, ConfigurationKind kind);
+    string DefaultConfigurationId { get; set; }
+  }
 
-	public static class ConfigurationTargetExtensions
-	{
-		public static ItemConfiguration CloneConfiguration (this IConfigurationTarget target, ItemConfiguration configuration, string newId)
-		{
-			var clone = target.CreateConfiguration (newId, ConfigurationKind.Blank);
-			clone.CopyFrom (configuration);
-			return clone;
-		}
-	}
+  public static class ConfigurationTargetExtensions
+  {
+    public static ItemConfiguration CloneConfiguration (this IConfigurationTarget target, ItemConfiguration configuration, string newId)
+    {
+      var clone = target.CreateConfiguration (newId, ConfigurationKind.Blank);
+      clone.CopyFrom (configuration);
+      return clone;
+    }
+  }
 }

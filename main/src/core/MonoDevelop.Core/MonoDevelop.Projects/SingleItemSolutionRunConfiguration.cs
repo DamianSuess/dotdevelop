@@ -26,20 +26,20 @@
 using System;
 namespace MonoDevelop.Projects
 {
-	public sealed class SingleItemSolutionRunConfiguration: SolutionRunConfiguration
-	{
-		public SingleItemSolutionRunConfiguration (SolutionItem item, SolutionItemRunConfiguration config): base (item.ItemId + "|" + config?.Name)
-		{
-			Item = item;
-			RunConfiguration = config;
-			if (config != null && !config.IsDefaultConfiguration)
-				SetName (item.Name + " – " + config.Name);
-			else
-				SetName (item.Name);
-		}
+  public sealed class SingleItemSolutionRunConfiguration: SolutionRunConfiguration
+  {
+    public SingleItemSolutionRunConfiguration (SolutionItem item, SolutionItemRunConfiguration config): base (item.ItemId + "|" + config?.Name)
+    {
+      Item = item;
+      RunConfiguration = config;
+      if (config != null && !config.IsDefaultConfiguration)
+        SetName (item.Name + " – " + config.Name);
+      else
+        SetName (item.Name);
+    }
 
-		public SolutionItem Item { get; private set; }
-		public SolutionItemRunConfiguration RunConfiguration { get; private set; }
-	}
+    public SolutionItem Item { get; private set; }
+    public SolutionItemRunConfiguration RunConfiguration { get; private set; }
+  }
 }
 

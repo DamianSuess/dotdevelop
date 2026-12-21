@@ -38,58 +38,58 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.AspNet.WebForms
 {
-	class SuggestedHandlerCompletionData : CompletionData
-	{
-		readonly MonoDevelop.Projects.Project project;
-		readonly CodeMemberMethod methodInfo;
-		readonly INamedTypeSymbol codeBehindClass;
-		readonly Location codeBehindClassLocation;
-		
-		public SuggestedHandlerCompletionData (MonoDevelop.Projects.Project project, CodeMemberMethod methodInfo, INamedTypeSymbol codeBehindClass, Location codeBehindClassLocation)
-		{
-			this.project = project;
-			this.methodInfo = methodInfo;
-			this.codeBehindClass = codeBehindClass;
-			this.codeBehindClassLocation = codeBehindClassLocation;
-		}
-		
-		public override IconId Icon {
-			get { return "md-method"; }
-		}
+  class SuggestedHandlerCompletionData : CompletionData
+  {
+    readonly MonoDevelop.Projects.Project project;
+    readonly CodeMemberMethod methodInfo;
+    readonly INamedTypeSymbol codeBehindClass;
+    readonly Location codeBehindClassLocation;
+    
+    public SuggestedHandlerCompletionData (MonoDevelop.Projects.Project project, CodeMemberMethod methodInfo, INamedTypeSymbol codeBehindClass, Location codeBehindClassLocation)
+    {
+      this.project = project;
+      this.methodInfo = methodInfo;
+      this.codeBehindClass = codeBehindClass;
+      this.codeBehindClassLocation = codeBehindClassLocation;
+    }
+    
+    public override IconId Icon {
+      get { return "md-method"; }
+    }
 
-		public override string DisplayText {
-			get { return methodInfo.Name; }
-		}
-		
-		public override string CompletionText {
-			get { return methodInfo.Name; }
-		}
+    public override string DisplayText {
+      get { return methodInfo.Name; }
+    }
+    
+    public override string CompletionText {
+      get { return methodInfo.Name; }
+    }
 
-		public override string Description {
-			get {
-				//NOTE: code completion window emphasises first line, so is translated separately
-				return GettextCatalog.GetString ("A suggested event handler method name.\n") +
-					GettextCatalog.GetString (
-					    "If you accept this suggestion, the method will\n" + 
-					    "be generated in the CodeBehind class.");
-			}
-		}
-		
-		public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
-		{
-			//insert the method name
-			var buf = window.CompletionWidget;
-			if (buf != null) {
-				buf.Replace (window.CodeCompletionContext.TriggerOffset, buf.CaretOffset - window.CodeCompletionContext.TriggerOffset, methodInfo.Name);
-			}
-			
-			//generate the codebehind method
+    public override string Description {
+      get {
+        //NOTE: code completion window emphasises first line, so is translated separately
+        return GettextCatalog.GetString ("A suggested event handler method name.\n") +
+          GettextCatalog.GetString (
+              "If you accept this suggestion, the method will\n" + 
+              "be generated in the CodeBehind class.");
+      }
+    }
+    
+    public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
+    {
+      //insert the method name
+      var buf = window.CompletionWidget;
+      if (buf != null) {
+        buf.Replace (window.CodeCompletionContext.TriggerOffset, buf.CaretOffset - window.CodeCompletionContext.TriggerOffset, methodInfo.Name);
+      }
+      
+      //generate the codebehind method
 
-			// TODO: Roslyn port.
-//			if (codeBehindClassLocation != null && project != null)
-//				BindingService.AddMemberToClass (project, codeBehindClass, codeBehindClassLocation, methodInfo, false);
-//			else
-//				BindingService.AddMemberToClass (project, codeBehindClass, codeBehindClass.Locations.First (), methodInfo, false);
-		}
-	}
+      // TODO: Roslyn port.
+//      if (codeBehindClassLocation != null && project != null)
+//        BindingService.AddMemberToClass (project, codeBehindClass, codeBehindClassLocation, methodInfo, false);
+//      else
+//        BindingService.AddMemberToClass (project, codeBehindClass, codeBehindClass.Locations.First (), methodInfo, false);
+    }
+  }
 }

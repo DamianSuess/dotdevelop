@@ -29,139 +29,139 @@ using Mono.TextEditor.Highlighting;
 
 namespace Mono.TextEditor
 {
-	interface IExtendingTextLineMarker
-	{
-		bool IsSpaceAbove { get; }
+  interface IExtendingTextLineMarker
+  {
+    bool IsSpaceAbove { get; }
 
-		double GetLineHeight (MonoTextEditor editor);
-		void Draw (MonoTextEditor editor, Cairo.Context cr, int lineNr, Cairo.Rectangle lineArea);
-	}
+    double GetLineHeight (MonoTextEditor editor);
+    void Draw (MonoTextEditor editor, Cairo.Context cr, int lineNr, Cairo.Rectangle lineArea);
+  }
 
-	interface IActionTextLineMarker
-	{
-		/// <returns>
-		/// true, if the mouse press was handled - false otherwise.
-		/// </returns>
-		bool MousePressed (MonoTextEditor editor, MarginMouseEventArgs args);
-		bool MouseReleased (MonoTextEditor editor, MarginMouseEventArgs args);
+  interface IActionTextLineMarker
+  {
+    /// <returns>
+    /// true, if the mouse press was handled - false otherwise.
+    /// </returns>
+    bool MousePressed (MonoTextEditor editor, MarginMouseEventArgs args);
+    bool MouseReleased (MonoTextEditor editor, MarginMouseEventArgs args);
 
-		void MouseHover (MonoTextEditor editor, MarginMouseEventArgs args, TextLineMarkerHoverResult result);
-	}
+    void MouseHover (MonoTextEditor editor, MarginMouseEventArgs args, TextLineMarkerHoverResult result);
+  }
 
-	class TextLineMarkerHoverResult
-	{
-		bool isCursorSet;
+  class TextLineMarkerHoverResult
+  {
+    bool isCursorSet;
 
-		public bool HasCursor {
-			get { return isCursorSet; }
-		}
+    public bool HasCursor {
+      get { return isCursorSet; }
+    }
 
-		Gdk.Cursor cursor;
-		public Gdk.Cursor Cursor {
-			get {
-				return cursor;
-			}
-			set {
-				cursor = value;
-				isCursorSet = true;
-			}
-		}
-		public string TooltipMarkup { get; set; }
-	}
+    Gdk.Cursor cursor;
+    public Gdk.Cursor Cursor {
+      get {
+        return cursor;
+      }
+      set {
+        cursor = value;
+        isCursorSet = true;
+      }
+    }
+    public string TooltipMarkup { get; set; }
+  }
 
-	[Flags]
-	public enum TextLineMarkerFlags
-	{
-		None = 0,
-		DrawsSelection = 1
-	}
+  [Flags]
+  public enum TextLineMarkerFlags
+  {
+    None = 0,
+    DrawsSelection = 1
+  }
 
-	class LineMetrics
-	{
-		public DocumentLine LineSegment { get; internal set; }
-		public TextViewMargin.LayoutWrapper Layout { get; internal set; }
+  class LineMetrics
+  {
+    public DocumentLine LineSegment { get; internal set; }
+    public TextViewMargin.LayoutWrapper Layout { get; internal set; }
 
-		public int SelectionStart { get; internal set; }
-		public int SelectionEnd { get; internal set; }
+    public int SelectionStart { get; internal set; }
+    public int SelectionEnd { get; internal set; }
 
-		public int TextStartOffset { get; internal set; }
-		public int TextEndOffset { get; internal set; }
+    public int TextStartOffset { get; internal set; }
+    public int TextEndOffset { get; internal set; }
 
-		public double TextRenderStartPosition { get; internal set; }
-		public double TextRenderEndPosition { get; internal set; }
+    public double TextRenderStartPosition { get; internal set; }
+    public double TextRenderEndPosition { get; internal set; }
 
-		public double LineHeight { get; internal set; }
+    public double LineHeight { get; internal set; }
 
-		public double WholeLineWidth { get; internal set; }
+    public double WholeLineWidth { get; internal set; }
 
-		public double LineYRenderStartPosition { get; internal set; }
-	}
+    public double LineYRenderStartPosition { get; internal set; }
+  }
 
-	class EndOfLineMetrics
-	{
-		public DocumentLine LineSegment { get; internal set; }
-		public double TextRenderEndPosition { get; internal set; }
-		public double LineHeight { get; internal set; }
-		public double LineYRenderStartPosition { get; internal set; }
-	}
+  class EndOfLineMetrics
+  {
+    public DocumentLine LineSegment { get; internal set; }
+    public double TextRenderEndPosition { get; internal set; }
+    public double LineHeight { get; internal set; }
+    public double LineYRenderStartPosition { get; internal set; }
+  }
 
-	class TextLineMarker
-	{
-		internal TextDocument.DocumentLineTextSegmentMarker parent { get; set; }
+  class TextLineMarker
+  {
+    internal TextDocument.DocumentLineTextSegmentMarker parent { get; set; }
 
-		public DocumentLine LineSegment {
-			get {
-				return parent?.LineSegment;
-			}
-		}
+    public DocumentLine LineSegment {
+      get {
+        return parent?.LineSegment;
+      }
+    }
 
-		public virtual TextLineMarkerFlags Flags {
-			get;
-			set;
-		}
+    public virtual TextLineMarkerFlags Flags {
+      get;
+      set;
+    }
 
-		public object Tag {
-			get;
-			set;
-		}
+    public object Tag {
+      get;
+      set;
+    }
 
-		bool isVisible = true;
-		public virtual bool IsVisible {
-			get { return isVisible; }
-			set { isVisible = value; }
-		}
+    bool isVisible = true;
+    public virtual bool IsVisible {
+      get { return isVisible; }
+      set { isVisible = value; }
+    }
 
-		public TextLineMarker ()
-		{
-		}
+    public TextLineMarker ()
+    {
+    }
 
-		public virtual void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
-		{
-		}
+    public virtual void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
+    {
+    }
 
-		internal virtual MonoDevelop.Ide.Editor.Highlighting.ChunkStyle GetStyle (MonoDevelop.Ide.Editor.Highlighting.ChunkStyle baseStyle)
-		{
-			return baseStyle;
-		}
+    internal virtual MonoDevelop.Ide.Editor.Highlighting.ChunkStyle GetStyle (MonoDevelop.Ide.Editor.Highlighting.ChunkStyle baseStyle)
+    {
+      return baseStyle;
+    }
 
-		/// <summary>
-		/// Draws the background of the text.
-		/// </summary>
-		/// <returns><c>true</c>, if background was drawn, <c>false</c> otherwise.</returns>
-		/// <param name="editor">The editor.</param>
-		/// <param name="cr">The cairo context.</param>
-		/// <param name="metrics">The line metrics.</param>
-		public virtual bool DrawBackground (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
-		{
-			return false;
-		}
+    /// <summary>
+    /// Draws the background of the text.
+    /// </summary>
+    /// <returns><c>true</c>, if background was drawn, <c>false</c> otherwise.</returns>
+    /// <param name="editor">The editor.</param>
+    /// <param name="cr">The cairo context.</param>
+    /// <param name="metrics">The line metrics.</param>
+    public virtual bool DrawBackground (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics)
+    {
+      return false;
+    }
 
-		/// <summary>
-		/// Is used to draw in the area after the visible text.
-		/// </summary>
-		public virtual void DrawAfterEol (MonoTextEditor textEditor, Cairo.Context cr, EndOfLineMetrics metrics)
-		{
-		}
-	}
+    /// <summary>
+    /// Is used to draw in the area after the visible text.
+    /// </summary>
+    public virtual void DrawAfterEol (MonoTextEditor textEditor, Cairo.Context cr, EndOfLineMetrics metrics)
+    {
+    }
+  }
 
 }

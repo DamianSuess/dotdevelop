@@ -30,42 +30,42 @@ using Gtk;
 
 namespace MonoDevelop.Debugger
 {
-	public class TreePathComparer : IComparer<TreePath>
-	{
-		bool reversed;
+  public class TreePathComparer : IComparer<TreePath>
+  {
+    bool reversed;
 
-		public TreePathComparer (bool reversed)
-		{
-			this.reversed = reversed;
-		}
+    public TreePathComparer (bool reversed)
+    {
+      this.reversed = reversed;
+    }
 
-		#region IComparer implementation
+    #region IComparer implementation
 
-		static int TreePathCompare (TreePath x, TreePath y)
-		{
-			int depth = Math.Min (x.Depth, y.Depth);
-			int i;
+    static int TreePathCompare (TreePath x, TreePath y)
+    {
+      int depth = Math.Min (x.Depth, y.Depth);
+      int i;
 
-			for (i = 0; i < depth; i++) {
-				if (x.Indices[i] < y.Indices[i])
-					return -1;
-				if (x.Indices[i] > y.Indices[i])
-					return 1;
-			}
+      for (i = 0; i < depth; i++) {
+        if (x.Indices[i] < y.Indices[i])
+          return -1;
+        if (x.Indices[i] > y.Indices[i])
+          return 1;
+      }
 
-			if (x.Depth < y.Depth)
-				return -1;
-			if (x.Depth > y.Depth)
-				return 1;
+      if (x.Depth < y.Depth)
+        return -1;
+      if (x.Depth > y.Depth)
+        return 1;
 
-			return 0;
-		}
+      return 0;
+    }
 
-		public int Compare (TreePath x, TreePath y)
-		{
-			return reversed ? TreePathCompare (y, x) : TreePathCompare (x, y);
-		}
+    public int Compare (TreePath x, TreePath y)
+    {
+      return reversed ? TreePathCompare (y, x) : TreePathCompare (x, y);
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

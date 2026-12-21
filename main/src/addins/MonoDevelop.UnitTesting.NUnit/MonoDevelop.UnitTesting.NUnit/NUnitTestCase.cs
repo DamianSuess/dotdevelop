@@ -32,44 +32,44 @@ using MonoDevelop.UnitTesting.NUnit.External;
 
 namespace MonoDevelop.UnitTesting.NUnit
 {
-	class NUnitTestCase: UnitTest
-	{
-		NUnitAssemblyTestSuite rootSuite;
-		string className;
-		string pathName;
-		
-		public NUnitTestCase (NUnitAssemblyTestSuite rootSuite, NunitTestInfo tinfo, string className) : base (tinfo.Name)
-		{
-			this.className = className;
-			this.pathName = tinfo.PathName;
-			this.rootSuite = rootSuite;
-			this.TestSourceCodeDocumentId = this.TestId = tinfo.TestId;
-			this.IsExplicit = tinfo.IsExplicit;
-		}
-		
-		protected override UnitTestResult OnRun (TestContext testContext)
-		{
-			return rootSuite.RunUnitTest (this, className, pathName, Name, testContext);
-		}
-		
-		protected override bool OnCanRun (MonoDevelop.Core.Execution.IExecutionHandler executionContext)
-		{
-			return rootSuite.CanRun (executionContext);
-		}
+  class NUnitTestCase: UnitTest
+  {
+    NUnitAssemblyTestSuite rootSuite;
+    string className;
+    string pathName;
+    
+    public NUnitTestCase (NUnitAssemblyTestSuite rootSuite, NunitTestInfo tinfo, string className) : base (tinfo.Name)
+    {
+      this.className = className;
+      this.pathName = tinfo.PathName;
+      this.rootSuite = rootSuite;
+      this.TestSourceCodeDocumentId = this.TestId = tinfo.TestId;
+      this.IsExplicit = tinfo.IsExplicit;
+    }
+    
+    protected override UnitTestResult OnRun (TestContext testContext)
+    {
+      return rootSuite.RunUnitTest (this, className, pathName, Name, testContext);
+    }
+    
+    protected override bool OnCanRun (MonoDevelop.Core.Execution.IExecutionHandler executionContext)
+    {
+      return rootSuite.CanRun (executionContext);
+    }
 
-		
-		public override SourceCodeLocation SourceCodeLocation {
-			get {
-				UnitTest p = Parent;
-				while (p != null) {
-					NUnitAssemblyTestSuite root = p as NUnitAssemblyTestSuite;
-					if (root != null)
-						return root.GetSourceCodeLocation (this);
-					p = p.Parent;
-				}
-				return null; 
-			}
-		}
-	}
+    
+    public override SourceCodeLocation SourceCodeLocation {
+      get {
+        UnitTest p = Parent;
+        while (p != null) {
+          NUnitAssemblyTestSuite root = p as NUnitAssemblyTestSuite;
+          if (root != null)
+            return root.GetSourceCodeLocation (this);
+          p = p.Parent;
+        }
+        return null; 
+      }
+    }
+  }
 }
 

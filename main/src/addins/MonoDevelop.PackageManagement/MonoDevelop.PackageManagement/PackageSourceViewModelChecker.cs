@@ -38,188 +38,188 @@ using NuGet.Credentials;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageSourceViewModelChecker : IDisposable
-	{
-		CancellationTokenSource cancellationTokenSource = new CancellationTokenSource ();
+  internal class PackageSourceViewModelChecker : IDisposable
+  {
+    CancellationTokenSource cancellationTokenSource = new CancellationTokenSource ();
 
-		public event EventHandler<PackageSourceViewModelCheckedEventArgs> PackageSourceChecked;
+    public event EventHandler<PackageSourceViewModelCheckedEventArgs> PackageSourceChecked;
 
-		public void Dispose ()
-		{
-			cancellationTokenSource.Cancel ();
-		}
+    public void Dispose ()
+    {
+      cancellationTokenSource.Cancel ();
+    }
 
-		public void Check(IEnumerable<PackageSourceViewModel> packageSources)
-		{
-			foreach (PackageSourceViewModel packageSource in packageSources) {
-				Check (packageSource);
-			}
-		}
+    public void Check(IEnumerable<PackageSourceViewModel> packageSources)
+    {
+      foreach (PackageSourceViewModel packageSource in packageSources) {
+        Check (packageSource);
+      }
+    }
 
-		public void Check(PackageSourceViewModel packageSource)
-		{
-			Task.Run (() => CheckPackageSourceUrl (packageSource), cancellationTokenSource.Token)
-				.ContinueWith (OnPackageSourceChecked, TaskScheduler.FromCurrentSynchronizationContext ());
-		}
+    public void Check(PackageSourceViewModel packageSource)
+    {
+      Task.Run (() => CheckPackageSourceUrl (packageSource), cancellationTokenSource.Token)
+        .ContinueWith (OnPackageSourceChecked, TaskScheduler.FromCurrentSynchronizationContext ());
+    }
 
-		Task<PackageSourceViewModelCheckedEventArgs> CheckPackageSourceUrl (PackageSourceViewModel packageSource)
-		{
-			if (IsHttpPackageSource (packageSource.Source)) {
-				return CheckHttpPackageSource (packageSource);
-			}
-			return Task.FromResult (CheckFileSystemPackageSource (packageSource));
-		}
+    Task<PackageSourceViewModelCheckedEventArgs> CheckPackageSourceUrl (PackageSourceViewModel packageSource)
+    {
+      if (IsHttpPackageSource (packageSource.Source)) {
+        return CheckHttpPackageSource (packageSource);
+      }
+      return Task.FromResult (CheckFileSystemPackageSource (packageSource));
+    }
 
-		async Task<PackageSourceViewModelCheckedEventArgs> CheckHttpPackageSource (PackageSourceViewModel packageSource)
-		{
-			try {
-				using (HttpClient httpClient = CreateHttpClient (packageSource)) {
-					var result = await httpClient.GetAsync (packageSource.Source);
-					if (result.StatusCode == HttpStatusCode.OK) {
-						return new PackageSourceViewModelCheckedEventArgs (packageSource);
-					} else {
-						return CreatePackageSourceViewModelCheckedEventArgs (packageSource, result.StatusCode);
-					}
-				}
-			} catch (Exception ex) {
-				return CreatePackageSourceViewModelCheckedEventArgs (packageSource, ex);
-			}
-		}
+    async Task<PackageSourceViewModelCheckedEventArgs> CheckHttpPackageSource (PackageSourceViewModel packageSource)
+    {
+      try {
+        using (HttpClient httpClient = CreateHttpClient (packageSource)) {
+          var result = await httpClient.GetAsync (packageSource.Source);
+          if (result.StatusCode == HttpStatusCode.OK) {
+            return new PackageSourceViewModelCheckedEventArgs (packageSource);
+          } else {
+            return CreatePackageSourceViewModelCheckedEventArgs (packageSource, result.StatusCode);
+          }
+        }
+      } catch (Exception ex) {
+        return CreatePackageSourceViewModelCheckedEventArgs (packageSource, ex);
+      }
+    }
 
-		PackageSourceViewModelCheckedEventArgs CreatePackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, HttpStatusCode statusCode)
-		{
-			string errorMessage = GetErrorForStatusCode (statusCode);
-			if (errorMessage == null) {
-				LoggingService.LogInfo ("Status code {0} returned from package source url '{1}'", statusCode, packageSource.Source);
-				errorMessage = GettextCatalog.GetString ("Unreachable");
-			}
-			return new PackageSourceViewModelCheckedEventArgs (packageSource, errorMessage);
-		}
+    PackageSourceViewModelCheckedEventArgs CreatePackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, HttpStatusCode statusCode)
+    {
+      string errorMessage = GetErrorForStatusCode (statusCode);
+      if (errorMessage == null) {
+        LoggingService.LogInfo ("Status code {0} returned from package source url '{1}'", statusCode, packageSource.Source);
+        errorMessage = GettextCatalog.GetString ("Unreachable");
+      }
+      return new PackageSourceViewModelCheckedEventArgs (packageSource, errorMessage);
+    }
 
-		PackageSourceViewModelCheckedEventArgs CreatePackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, Exception ex)
-		{
-			if (ex is AggregateException) {
-				ex = ex.GetBaseException ();
-			}
+    PackageSourceViewModelCheckedEventArgs CreatePackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, Exception ex)
+    {
+      if (ex is AggregateException) {
+        ex = ex.GetBaseException ();
+      }
 
-			var webException = ex.InnerException as WebException;
-			if (webException != null) {
-				return CreatePackageSourceViewModelCheckedEventArgs (packageSource, webException);
-			}
+      var webException = ex.InnerException as WebException;
+      if (webException != null) {
+        return CreatePackageSourceViewModelCheckedEventArgs (packageSource, webException);
+      }
 
-			LogPackageSourceException (packageSource, ex);
-			return new PackageSourceViewModelCheckedEventArgs (packageSource, ex.Message);
-		}
+      LogPackageSourceException (packageSource, ex);
+      return new PackageSourceViewModelCheckedEventArgs (packageSource, ex.Message);
+    }
 
-		HttpClient CreateHttpClient(PackageSourceViewModel packageSource)
-		{
-			var lazyProvider = AsyncLazy.New (() => Enumerable.Empty<ICredentialProvider> ());
-			var credentialService = new CredentialService (lazyProvider, true, false);
-			return HttpClientFactory.CreateHttpClient (
-				packageSource.GetPackageSource (),
-				credentialService);
-		}
+    HttpClient CreateHttpClient(PackageSourceViewModel packageSource)
+    {
+      var lazyProvider = AsyncLazy.New (() => Enumerable.Empty<ICredentialProvider> ());
+      var credentialService = new CredentialService (lazyProvider, true, false);
+      return HttpClientFactory.CreateHttpClient (
+        packageSource.GetPackageSource (),
+        credentialService);
+    }
 
-		PackageSourceViewModelCheckedEventArgs CheckFileSystemPackageSource (PackageSourceViewModel packageSource)
-		{
-			var dir = packageSource.Source;
-			if (dir.StartsWith ("file://", StringComparison.OrdinalIgnoreCase)) {
-				dir = new Uri (dir).LocalPath;
-			}
-			if (Directory.Exists (dir)) {
-				return new PackageSourceViewModelCheckedEventArgs (packageSource);
-			}
-			return new PackageSourceViewModelCheckedEventArgs (packageSource, GettextCatalog.GetString ("Directory not found"));
-		}
+    PackageSourceViewModelCheckedEventArgs CheckFileSystemPackageSource (PackageSourceViewModel packageSource)
+    {
+      var dir = packageSource.Source;
+      if (dir.StartsWith ("file://", StringComparison.OrdinalIgnoreCase)) {
+        dir = new Uri (dir).LocalPath;
+      }
+      if (Directory.Exists (dir)) {
+        return new PackageSourceViewModelCheckedEventArgs (packageSource);
+      }
+      return new PackageSourceViewModelCheckedEventArgs (packageSource, GettextCatalog.GetString ("Directory not found"));
+    }
 
-		PackageSourceViewModelCheckedEventArgs CreatePackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, WebException ex)
-		{
-			string errorMessage = ex.Message;
-			var response = ex.Response as HttpWebResponse;
-			if (response != null) {
-				errorMessage = GetErrorForStatusCode (response.StatusCode, errorMessage);
-			}
+    PackageSourceViewModelCheckedEventArgs CreatePackageSourceViewModelCheckedEventArgs (PackageSourceViewModel packageSource, WebException ex)
+    {
+      string errorMessage = ex.Message;
+      var response = ex.Response as HttpWebResponse;
+      if (response != null) {
+        errorMessage = GetErrorForStatusCode (response.StatusCode, errorMessage);
+      }
 
-			LogPackageSourceException (packageSource, ex);
+      LogPackageSourceException (packageSource, ex);
 
-			switch (ex.Status) {
-			case WebExceptionStatus.ConnectFailure:
-			case WebExceptionStatus.ConnectionClosed:
-			case WebExceptionStatus.NameResolutionFailure:
-			case WebExceptionStatus.ProxyNameResolutionFailure:
-			case WebExceptionStatus.Timeout:
-				errorMessage = GettextCatalog.GetString ("Unreachable");
-				break;
-			}
+      switch (ex.Status) {
+      case WebExceptionStatus.ConnectFailure:
+      case WebExceptionStatus.ConnectionClosed:
+      case WebExceptionStatus.NameResolutionFailure:
+      case WebExceptionStatus.ProxyNameResolutionFailure:
+      case WebExceptionStatus.Timeout:
+        errorMessage = GettextCatalog.GetString ("Unreachable");
+        break;
+      }
 
-			return new PackageSourceViewModelCheckedEventArgs (packageSource, errorMessage);
-		}
+      return new PackageSourceViewModelCheckedEventArgs (packageSource, errorMessage);
+    }
 
-		static string GetErrorForStatusCode (HttpStatusCode statusCode, string defaultErrorMessage = null)
-		{
-			switch (statusCode) {
-				case HttpStatusCode.Unauthorized:
-				return GettextCatalog.GetString ("Invalid credentials");
+    static string GetErrorForStatusCode (HttpStatusCode statusCode, string defaultErrorMessage = null)
+    {
+      switch (statusCode) {
+        case HttpStatusCode.Unauthorized:
+        return GettextCatalog.GetString ("Invalid credentials");
 
-				case HttpStatusCode.NotFound:
-				return GettextCatalog.GetString ("Not found");
+        case HttpStatusCode.NotFound:
+        return GettextCatalog.GetString ("Not found");
 
-				case HttpStatusCode.GatewayTimeout:
-				case HttpStatusCode.RequestTimeout:
-				return GettextCatalog.GetString ("Unreachable");
+        case HttpStatusCode.GatewayTimeout:
+        case HttpStatusCode.RequestTimeout:
+        return GettextCatalog.GetString ("Unreachable");
 
-				case HttpStatusCode.ProxyAuthenticationRequired:
-				return GettextCatalog.GetString ("Proxy authentication required");
+        case HttpStatusCode.ProxyAuthenticationRequired:
+        return GettextCatalog.GetString ("Proxy authentication required");
 
-				case HttpStatusCode.BadRequest:
-				return GettextCatalog.GetString ("Bad request");
-			}
+        case HttpStatusCode.BadRequest:
+        return GettextCatalog.GetString ("Bad request");
+      }
 
-			return defaultErrorMessage;
-		}
+      return defaultErrorMessage;
+    }
 
-		void LogPackageSourceException (PackageSourceViewModel packageSource, Exception ex)
-		{
-			LoggingService.LogInfo (String.Format ("Package source '{0}' returned exception.", packageSource.Source), ex);
-		}
+    void LogPackageSourceException (PackageSourceViewModel packageSource, Exception ex)
+    {
+      LoggingService.LogInfo (String.Format ("Package source '{0}' returned exception.", packageSource.Source), ex);
+    }
 
-		void OnPackageSourceChecked (Task<PackageSourceViewModelCheckedEventArgs> task)
-		{
-			PackageSourceViewModelCheckedEventArgs eventArgs = CreateEventArgs (task);
-			if (eventArgs != null && PackageSourceChecked != null) {
-				PackageSourceChecked (this, task.Result);
-			}
-		}
+    void OnPackageSourceChecked (Task<PackageSourceViewModelCheckedEventArgs> task)
+    {
+      PackageSourceViewModelCheckedEventArgs eventArgs = CreateEventArgs (task);
+      if (eventArgs != null && PackageSourceChecked != null) {
+        PackageSourceChecked (this, task.Result);
+      }
+    }
 
-		PackageSourceViewModelCheckedEventArgs CreateEventArgs (Task<PackageSourceViewModelCheckedEventArgs> task)
-		{
-			if (task.IsFaulted) {
-				LoggingService.LogError ("Package source check failed.", task.Exception);
-				return null;
-			} else if (task.IsCanceled) {
-				// Do nothing.
-				return null;
-			}
+    PackageSourceViewModelCheckedEventArgs CreateEventArgs (Task<PackageSourceViewModelCheckedEventArgs> task)
+    {
+      if (task.IsFaulted) {
+        LoggingService.LogError ("Package source check failed.", task.Exception);
+        return null;
+      } else if (task.IsCanceled) {
+        // Do nothing.
+        return null;
+      }
 
-			return task.Result;
-		}
+      return task.Result;
+    }
 
-		bool IsHttpPackageSource (string url)
-		{
-			if (string.IsNullOrEmpty (url))
-				return false;
+    bool IsHttpPackageSource (string url)
+    {
+      if (string.IsNullOrEmpty (url))
+        return false;
 
-			Uri uri = null;
-			if (Uri.TryCreate (url, UriKind.Absolute, out uri)) {
-				return IsHttp (uri);
-			}
+      Uri uri = null;
+      if (Uri.TryCreate (url, UriKind.Absolute, out uri)) {
+        return IsHttp (uri);
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		bool IsHttp (Uri uri)
-		{
-			return (uri.Scheme == Uri.UriSchemeHttp) || (uri.Scheme == Uri.UriSchemeHttps);
-		}
-	}
+    bool IsHttp (Uri uri)
+    {
+      return (uri.Scheme == Uri.UriSchemeHttp) || (uri.Scheme == Uri.UriSchemeHttps);
+    }
+  }
 }

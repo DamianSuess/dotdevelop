@@ -40,37 +40,37 @@ using System.Collections.Generic;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture]
-	public class TextViewTests
-	{
-		class TestSyntaxMode : ISyntaxHighlighting
-		{
-			#pragma warning disable 67 // unused
-			public event EventHandler<MonoDevelop.Ide.Editor.LineEventArgs> HighlightingStateChanged;
-			#pragma warning restore 67
+  [TestFixture]
+  public class TextViewTests
+  {
+    class TestSyntaxMode : ISyntaxHighlighting
+    {
+      #pragma warning disable 67 // unused
+      public event EventHandler<MonoDevelop.Ide.Editor.LineEventArgs> HighlightingStateChanged;
+      #pragma warning restore 67
 
-			public void Dispose ()
-			{
-			}
+      public void Dispose ()
+      {
+      }
 
-			public Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
-			{
-				var segments = new List<ColoredSegment> ();
-				for (int i = 0; i < line.Length;i++){
-					if (i > 0 && i == line.Length - 1) {
-						segments.Add (new ColoredSegment (i, 2, ScopeStack.Empty));
-						break;
-					}
-					segments.Add (new ColoredSegment (i, 1, ScopeStack.Empty));
-				}
+      public Task<HighlightedLine> GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
+      {
+        var segments = new List<ColoredSegment> ();
+        for (int i = 0; i < line.Length;i++){
+          if (i > 0 && i == line.Length - 1) {
+            segments.Add (new ColoredSegment (i, 2, ScopeStack.Empty));
+            break;
+          }
+          segments.Add (new ColoredSegment (i, 1, ScopeStack.Empty));
+        }
 
-				return Task.FromResult (new HighlightedLine (line, segments));
-			}
+        return Task.FromResult (new HighlightedLine (line, segments));
+      }
 
-			public Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken)
-			{
-				return Task.FromResult (ScopeStack.Empty);
-			}
-		}
-	}
+      public Task<ScopeStack> GetScopeStackAsync (int offset, CancellationToken cancellationToken)
+      {
+        return Task.FromResult (ScopeStack.Empty);
+      }
+    }
+  }
 }

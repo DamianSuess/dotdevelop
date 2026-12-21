@@ -32,43 +32,43 @@ using UserInterfaceTests;
 
 namespace MonoDevelop.StressTest
 {
-	public static class TextEditor
-	{
-		static AutoTestClientSession Session {
-			get { return TestService.Session; }
-		}
+  public static class TextEditor
+  {
+    static AutoTestClientSession Session {
+      get { return TestService.Session; }
+    }
 
-		public static void MoveCaretToDocumentStart ()
-		{
-			Session.ExecuteCommand (TextEditorCommands.DocumentStart);
-		}
+    public static void MoveCaretToDocumentStart ()
+    {
+      Session.ExecuteCommand (TextEditorCommands.DocumentStart);
+    }
 
-		public static void EnterText (IEnumerable<string> items)
-		{
-			foreach (string text in items) {
-				Session.EnterText (IdeQuery.TextArea, text);
-			}
-		}
+    public static void EnterText (IEnumerable<string> items)
+    {
+      foreach (string text in items) {
+        Session.EnterText (IdeQuery.TextArea, text);
+      }
+    }
 
-		public static void EnterText (string text)
-		{
-			Session.EnterText (IdeQuery.TextArea, text);
-		}
+    public static void EnterText (string text)
+    {
+      Session.EnterText (IdeQuery.TextArea, text);
+    }
 
-		/// <summary>
-		/// Seems to timeout sending first character and character never appears
-		/// in text editor.
-		/// </summary>
-		public static void TypeText (string text)
-		{
-			foreach (char key in text) {
-				Session.TypeKey (IdeQuery.TextArea, key, null);
-			}
-		}
+    /// <summary>
+    /// Seems to timeout sending first character and character never appears
+    /// in text editor.
+    /// </summary>
+    public static void TypeText (string text)
+    {
+      foreach (char key in text) {
+        Session.TypeKey (IdeQuery.TextArea, key, null);
+      }
+    }
 
-		public static void DeleteToLineStart ()
-		{
-			Session.ExecuteCommand (TextEditorCommands.DeleteToLineStart);
-		}
-	}
+    public static void DeleteToLineStart ()
+    {
+      Session.ExecuteCommand (TextEditorCommands.DeleteToLineStart);
+    }
+  }
 }

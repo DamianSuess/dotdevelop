@@ -30,40 +30,40 @@ using MonoDevelop.Core.StringParsing;
 
 namespace MonoDevelop.Projects
 {
-	public class ProjectCreateParameters : IStringTagModel
-	{
-		Dictionary<string, string> parameters;
+  public class ProjectCreateParameters : IStringTagModel
+  {
+    Dictionary<string, string> parameters;
 
-		public ProjectCreateParameters ()
-		{
-			Clear ();
-		}
+    public ProjectCreateParameters ()
+    {
+      Clear ();
+    }
 
-		public void Clear ()
-		{
-			parameters = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
-		}
+    public void Clear ()
+    {
+      parameters = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
+    }
 
-		public string this [string name] {
-			get {
-				string result;
-				if (parameters.TryGetValue (name, out result)) {
-					return result;
-				}
-				return string.Empty;
-			}
-			set {
-				parameters [name] = value;
-			}
-		}
+    public string this [string name] {
+      get {
+        string result;
+        if (parameters.TryGetValue (name, out result)) {
+          return result;
+        }
+        return string.Empty;
+      }
+      set {
+        parameters [name] = value;
+      }
+    }
 
-		object IStringTagModel.GetValue (string name)
-		{
-			string result;
-			if (parameters.TryGetValue (name, out result))
-				return result;
-			return null;
-		}
-	}
+    object IStringTagModel.GetValue (string name)
+    {
+      string result;
+      if (parameters.TryGetValue (name, out result))
+        return result;
+      return null;
+    }
+  }
 }
 

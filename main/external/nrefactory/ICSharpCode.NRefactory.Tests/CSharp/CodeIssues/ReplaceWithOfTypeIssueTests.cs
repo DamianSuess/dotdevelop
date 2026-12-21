@@ -31,13 +31,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReplaceWithOfTypeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestCaseSelectNotNull ()
-		{
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+  [TestFixture]
+  public class ReplaceWithOfTypeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestCaseSelectNotNull ()
+    {
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -52,7 +52,7 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -67,12 +67,12 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCaseSelectNotNullWithParentheses ()
-		{
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+    [Test]
+    public void TestCaseSelectNotNullWithParentheses ()
+    {
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -87,7 +87,7 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -102,13 +102,13 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestCaseSelectWhereCase1 ()
-		{
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+    [Test]
+    public void TestCaseSelectWhereCase1 ()
+    {
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -123,7 +123,7 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -138,12 +138,12 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCaseSelectWhereGabage ()
-		{
-			TestWrongContext<ReplaceWithOfTypeIssue>(@"using System.Linq;
+    [Test]
+    public void TestCaseSelectWhereGabage ()
+    {
+      TestWrongContext<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -151,7 +151,7 @@ class Test
 		obj.Where(o => o is Test).Select (x => o as Test);
 	}
 }");
-			TestWrongContext<ReplaceWithOfTypeIssue>(@"using System.Linq;
+      TestWrongContext<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -159,13 +159,13 @@ class Test
 		obj.SelectNotNull(o => null as Test);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestCaseSelectWhereCase2WithParens ()
-		{
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+    [Test]
+    public void TestCaseSelectWhereCase2WithParens ()
+    {
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -180,7 +180,7 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-			Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
+      Test<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -195,14 +195,14 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ReplaceWithOfTypeIssue>(@"using System.Linq;
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ReplaceWithOfTypeIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -211,11 +211,11 @@ class Test
 		obj.SelectNotNull((object o) => o as Test);
 	}
 }");
-		}
+    }
 
 
 
-	}
-	
+  }
+  
 }
 

@@ -30,12 +30,12 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public static class CollectionAssert
-	{
-		public static void AreEqual (IEnumerable expected, IEnumerable actual)
-		{
-			Assert.That (actual, Is.EqualTo (expected));
-		}
-	}
+  public static class CollectionAssert
+  {
+    public static void AreEqual (IEnumerable expected, IEnumerable actual)
+    {
+      Assert.That (actual, Is.EqualTo (expected));
+    }
+  }
 }
 

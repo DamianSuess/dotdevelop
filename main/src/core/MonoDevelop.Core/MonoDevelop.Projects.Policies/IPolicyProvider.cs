@@ -27,9 +27,9 @@ using System;
 
 namespace MonoDevelop.Projects.Policies
 {
-	public interface IPolicyProvider
-	{
-		PolicyContainer Policies { get; }
-	}
+  public interface IPolicyProvider
+  {
+    PolicyContainer Policies { get; }
+  }
 }
 

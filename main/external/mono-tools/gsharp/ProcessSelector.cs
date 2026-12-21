@@ -30,62 +30,62 @@ using Mono.Unix.Native;
 
 namespace Mono.CSharp.Gui
 {
-	
-	public partial class ProcessSelector : Gtk.Dialog
-	{
-		TreeStore procstore;
-		int pid = -1;
-		
-		public ProcessSelector()
-		{
-			this.Build();
+  
+  public partial class ProcessSelector : Gtk.Dialog
+  {
+    TreeStore procstore;
+    int pid = -1;
+    
+    public ProcessSelector()
+    {
+      this.Build();
 
-			CellRendererText t = new CellRendererText ();
-			treeview.AppendColumn ("Process", t, "text", 0);
+      CellRendererText t = new CellRendererText ();
+      treeview.AppendColumn ("Process", t, "text", 0);
 
-			treeview.Selection.Changed += delegate {
-				TreeSelection ts = treeview.Selection;
-				TreeIter iter;
-				TreeModel mod;
-				if (ts.GetSelected (out mod, out iter)) {
-					string proc = mod.GetValue (iter, 0) as string;
-					int r;
-					
-					if (Int32.TryParse (proc.Substring (0, proc.IndexOf ('/')), out r))
-						pid = r;
-				}
-			};
-			
-			procstore = new TreeStore (typeof (String));
-			UpdateTreeView ();			
-			treeview.Model = procstore;
-			
-			UpdateTreeView ();
-		}
+      treeview.Selection.Changed += delegate {
+        TreeSelection ts = treeview.Selection;
+        TreeIter iter;
+        TreeModel mod;
+        if (ts.GetSelected (out mod, out iter)) {
+          string proc = mod.GetValue (iter, 0) as string;
+          int r;
+          
+          if (Int32.TryParse (proc.Substring (0, proc.IndexOf ('/')), out r))
+            pid = r;
+        }
+      };
+      
+      procstore = new TreeStore (typeof (String));
+      UpdateTreeView ();      
+      treeview.Model = procstore;
+      
+      UpdateTreeView ();
+    }
 
-		void UpdateTreeView ()
-		{
-			var a = new PerformanceCounterCategory ("Mono Memory");
+    void UpdateTreeView ()
+    {
+      var a = new PerformanceCounterCategory ("Mono Memory");
 
-			procstore.Clear ();
-			string thispid = Syscall.getpid ().ToString ();
-			
-			foreach (string p in a.GetInstanceNames ()){
-				if (p.StartsWith (thispid, StringComparison.Ordinal))
-					continue;
-				
-				procstore.AppendValues (p);
-			}
-		}
+      procstore.Clear ();
+      string thispid = Syscall.getpid ().ToString ();
+      
+      foreach (string p in a.GetInstanceNames ()){
+        if (p.StartsWith (thispid, StringComparison.Ordinal))
+          continue;
+        
+        procstore.AppendValues (p);
+      }
+    }
 
-		protected virtual void OnClose (object sender, System.EventArgs e)
-		{
-		}
+    protected virtual void OnClose (object sender, System.EventArgs e)
+    {
+    }
 
-		public int PID {
-			get {
-				return pid;
-			}
-		}
-	}
+    public int PID {
+      get {
+        return pid;
+      }
+    }
+  }
 }

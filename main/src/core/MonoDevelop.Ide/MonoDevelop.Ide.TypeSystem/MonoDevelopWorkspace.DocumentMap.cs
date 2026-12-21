@@ -30,59 +30,59 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	public partial class MonoDevelopWorkspace
-	{
-		internal class DocumentMap
-		{
-			readonly Dictionary<string, DocumentId> documentIdMap = new Dictionary<string, DocumentId> (FilePath.PathComparer);
-			readonly ProjectId projectId;
+  public partial class MonoDevelopWorkspace
+  {
+    internal class DocumentMap
+    {
+      readonly Dictionary<string, DocumentId> documentIdMap = new Dictionary<string, DocumentId> (FilePath.PathComparer);
+      readonly ProjectId projectId;
 
-			public DocumentMap (ProjectId projectId)
-			{
-				this.projectId = projectId;
-			}
+      public DocumentMap (ProjectId projectId)
+      {
+        this.projectId = projectId;
+      }
 
-			internal DocumentId GetOrCreate (string name, DocumentMap previous)
-			{
-				var oldId = previous?.Get (name);
-				if (oldId != null) {
-					Add (oldId, name);
-					return oldId;
-				}
-				return GetOrCreate (name);
-			}
+      internal DocumentId GetOrCreate (string name, DocumentMap previous)
+      {
+        var oldId = previous?.Get (name);
+        if (oldId != null) {
+          Add (oldId, name);
+          return oldId;
+        }
+        return GetOrCreate (name);
+      }
 
-			internal DocumentId GetOrCreate (string name)
-			{
-				lock (documentIdMap) {
-					if (!documentIdMap.TryGetValue (name, out DocumentId result)) {
-						documentIdMap[name] = result = DocumentId.CreateNewId (projectId, name);
-					}
-					return result;
-				}
-			}
+      internal DocumentId GetOrCreate (string name)
+      {
+        lock (documentIdMap) {
+          if (!documentIdMap.TryGetValue (name, out DocumentId result)) {
+            documentIdMap[name] = result = DocumentId.CreateNewId (projectId, name);
+          }
+          return result;
+        }
+      }
 
-			internal void Add (DocumentId id, string name)
-			{
-				lock (documentIdMap) {
-					documentIdMap [name] = id;
-				}
-			}
+      internal void Add (DocumentId id, string name)
+      {
+        lock (documentIdMap) {
+          documentIdMap [name] = id;
+        }
+      }
 
-			public DocumentId Get (string name)
-			{
-				lock (documentIdMap) {
-					documentIdMap.TryGetValue (name, out DocumentId result);
-					return result;
-				}
-			}
+      public DocumentId Get (string name)
+      {
+        lock (documentIdMap) {
+          documentIdMap.TryGetValue (name, out DocumentId result);
+          return result;
+        }
+      }
 
-			internal void Remove (string name)
-			{
-				lock (documentIdMap) {
-					documentIdMap.Remove (name);
-				}
-			}
-		}
-	}
+      internal void Remove (string name)
+      {
+        lock (documentIdMap) {
+          documentIdMap.Remove (name);
+        }
+      }
+    }
+  }
 }

@@ -1,24 +1,24 @@
 <?xml version="1.0"?>
 <Template>
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>ASP.NET MVC Views Configuration</_Name>
-		<_Category>ASP.NET MVC</_Category>
-		<Icon>md-html-file-icon</Icon>
-		<LanguageName>C#</LanguageName>
-		<ProjectType>AspNetApp</ProjectType>
-		<DefaultFilename IsFixed="True">Web.config</DefaultFilename>
-		<_Description>Creates an ASP.NET MVC Web.config file for the Views directory.</_Description>
-	</TemplateConfiguration>
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>ASP.NET MVC Views Configuration</_Name>
+    <_Category>ASP.NET MVC</_Category>
+    <Icon>md-html-file-icon</Icon>
+    <LanguageName>C#</LanguageName>
+    <ProjectType>AspNetApp</ProjectType>
+    <DefaultFilename IsFixed="True">Web.config</DefaultFilename>
+    <_Description>Creates an ASP.NET MVC Web.config file for the Views directory.</_Description>
+  </TemplateConfiguration>
 
-	<Conditions>
-		<ParentProject PermittedCreationPaths="Views" ExcludedFiles="Web.config" />
-		<AspNetMvc />
-	</Conditions>
+  <Conditions>
+    <ParentProject PermittedCreationPaths="Views" ExcludedFiles="Web.config" />
+    <AspNetMvc />
+  </Conditions>
 
-	<!-- Template Content -->
-	<TemplateFiles>
-		<File name="Web.config">
+  <!-- Template Content -->
+  <TemplateFiles>
+    <File name="Web.config">
 <![CDATA[<?xml version="1.0"?>
 
 <configuration>
@@ -53,6 +53,6 @@
 		</handlers>
 	</system.webServer>
 </configuration>]]>
-		</File>
-	</TemplateFiles>
+    </File>
+  </TemplateFiles>
 </Template>

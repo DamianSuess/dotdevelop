@@ -36,7 +36,7 @@ namespace Mono.TextEditor.Theatrics
         Downstage
     }
     
-	enum Easing
+  enum Easing
     {
         Linear,
         QuadraticIn,

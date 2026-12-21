@@ -29,28 +29,28 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.TextEditing
 {
-	public abstract class TopLevelWidgetExtension: FileLineExtension
-	{
-		public HorizontalAlignment HorizontalAlignment { get; set; }
-		public VerticalAlignment VerticalAlignment { get; set; }
-		public int OffsetX { get; set; }
-		public int OffsetY { get; set; }
-		public bool AllowMove { get; set; }
+  public abstract class TopLevelWidgetExtension: FileLineExtension
+  {
+    public HorizontalAlignment HorizontalAlignment { get; set; }
+    public VerticalAlignment VerticalAlignment { get; set; }
+    public int OffsetX { get; set; }
+    public int OffsetY { get; set; }
+    public bool AllowMove { get; set; }
 
-		public abstract Control CreateWidget ();
+    public abstract Control CreateWidget ();
 
-		protected TopLevelWidgetExtension ()
-		{
-			HorizontalAlignment = HorizontalAlignment.LineRight;
-			VerticalAlignment = VerticalAlignment.LineCenter;
-		}
+    protected TopLevelWidgetExtension ()
+    {
+      HorizontalAlignment = HorizontalAlignment.LineRight;
+      VerticalAlignment = VerticalAlignment.LineCenter;
+    }
 
-		public void ScrollToView ()
-		{
-			if (ScrollToViewRequested != null)
-				ScrollToViewRequested (this, EventArgs.Empty);
-		}
+    public void ScrollToView ()
+    {
+      if (ScrollToViewRequested != null)
+        ScrollToViewRequested (this, EventArgs.Empty);
+    }
 
-		public event EventHandler ScrollToViewRequested;
-	}
+    public event EventHandler ScrollToViewRequested;
+  }
 }

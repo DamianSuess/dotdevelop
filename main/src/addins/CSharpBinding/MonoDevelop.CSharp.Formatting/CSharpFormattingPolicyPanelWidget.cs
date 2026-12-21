@@ -31,14 +31,14 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.CSharp.Formatting
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class CSharpFormattingPolicyPanelWidget : Gtk.Bin
-	{
-		readonly Ide.Editor.TextEditor texteditor = TextEditorFactory.CreateNewEditor ();
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class CSharpFormattingPolicyPanelWidget : Gtk.Bin
+  {
+    readonly Ide.Editor.TextEditor texteditor = TextEditorFactory.CreateNewEditor ();
 
-//		Gtk.ListStore model = new Gtk.ListStore (typeof(string));
-//		List<CSharpFormattingPolicy> policies = new List<CSharpFormattingPolicy> ();
-		const string example = @"using System;
+//    Gtk.ListStore model = new Gtk.ListStore (typeof(string));
+//    List<CSharpFormattingPolicy> policies = new List<CSharpFormattingPolicy> ();
+    const string example = @"using System;
 namespace Example { 
 	public class Test
 	{
@@ -50,54 +50,54 @@ namespace Example {
 		}
 	}
 }";
-		TextStylePolicy textStylePolicy;
-		CSharpFormattingPolicy policy;
-		internal CSharpFormattingPolicy Policy {
-			get {
-				return policy;
-			}
-		}
+    TextStylePolicy textStylePolicy;
+    CSharpFormattingPolicy policy;
+    internal CSharpFormattingPolicy Policy {
+      get {
+        return policy;
+      }
+    }
 
 
-		internal void SetPolicy (CSharpFormattingPolicy formattingPolicy, TextStylePolicy textStylePolicy)
-		{
-			policy = formattingPolicy;
-			this.textStylePolicy = textStylePolicy;
-			FormatSample ();
-		}
+    internal void SetPolicy (CSharpFormattingPolicy formattingPolicy, TextStylePolicy textStylePolicy)
+    {
+      policy = formattingPolicy;
+      this.textStylePolicy = textStylePolicy;
+      FormatSample ();
+    }
 
-		public void SetPolicy (TextStylePolicy textStylePolicy)
-		{
-			this.textStylePolicy = textStylePolicy;
-			FormatSample ();
-		}
+    public void SetPolicy (TextStylePolicy textStylePolicy)
+    {
+      this.textStylePolicy = textStylePolicy;
+      FormatSample ();
+    }
 
-		public CSharpFormattingPolicyPanelWidget ()
-		{
-			// ReSharper disable once DoNotCallOverridableMethodsInConstructor
-			this.Build ();
-			policy = new CSharpFormattingPolicy ();
-			buttonEdit.Clicked += HandleButtonEditClicked;
-			
-			texteditor.Options = DefaultSourceEditorOptions.PlainEditor;
-			texteditor.IsReadOnly = true;
-			texteditor.MimeType = CSharpFormatter.MimeType;
-			scrolledwindow1.AddWithViewport (texteditor);
-			ShowAll ();
-		}
+    public CSharpFormattingPolicyPanelWidget ()
+    {
+      // ReSharper disable once DoNotCallOverridableMethodsInConstructor
+      this.Build ();
+      policy = new CSharpFormattingPolicy ();
+      buttonEdit.Clicked += HandleButtonEditClicked;
+      
+      texteditor.Options = DefaultSourceEditorOptions.PlainEditor;
+      texteditor.IsReadOnly = true;
+      texteditor.MimeType = CSharpFormatter.MimeType;
+      scrolledwindow1.AddWithViewport (texteditor);
+      ShowAll ();
+    }
 
-		public void FormatSample ()
-		{
-			texteditor.Options = DefaultSourceEditorOptions.Instance.WithTextStyle (textStylePolicy);
+    public void FormatSample ()
+    {
+      texteditor.Options = DefaultSourceEditorOptions.Instance.WithTextStyle (textStylePolicy);
 
-			texteditor.Text = CSharpFormatter.FormatText (policy.CreateOptions (textStylePolicy), example, 0, example.Length);
-		}
+      texteditor.Text = CSharpFormatter.FormatText (policy.CreateOptions (textStylePolicy), example, 0, example.Length);
+    }
 
-		void HandleButtonEditClicked (object sender, EventArgs e)
-		{
-			using (var editDialog = new CSharpFormattingProfileDialog (policy))
-				MessageService.ShowCustomDialog (editDialog);
-		}
-	}
+    void HandleButtonEditClicked (object sender, EventArgs e)
+    {
+      using (var editDialog = new CSharpFormattingProfileDialog (policy))
+        MessageService.ShowCustomDialog (editDialog);
+    }
+  }
 }
 

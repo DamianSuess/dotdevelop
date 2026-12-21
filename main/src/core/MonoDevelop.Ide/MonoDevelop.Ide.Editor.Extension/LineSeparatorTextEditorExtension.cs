@@ -35,81 +35,81 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete]
-	class LineSeparatorTextEditorExtension : TextEditorExtension
-	{
-		CancellationTokenSource src = new CancellationTokenSource ();
-		List<ITextLineMarker> markers = new List<ITextLineMarker> ();
+  [Obsolete]
+  class LineSeparatorTextEditorExtension : TextEditorExtension
+  {
+    CancellationTokenSource src = new CancellationTokenSource ();
+    List<ITextLineMarker> markers = new List<ITextLineMarker> ();
 
-		bool enabled;
-		protected override void Initialize ()
-		{
-			DocumentContext.DocumentParsed += DocumentContext_DocumentParsed;
-			DefaultSourceEditorOptions.Instance.Changed += OptionsChanged;
-			OptionsChanged (this, EventArgs.Empty);
+    bool enabled;
+    protected override void Initialize ()
+    {
+      DocumentContext.DocumentParsed += DocumentContext_DocumentParsed;
+      DefaultSourceEditorOptions.Instance.Changed += OptionsChanged;
+      OptionsChanged (this, EventArgs.Empty);
 
-		}
+    }
 
-		void EnableExtension ()
-		{
-			enabled = true;
-			DocumentContext.ReparseDocument ();
-		}
+    void EnableExtension ()
+    {
+      enabled = true;
+      DocumentContext.ReparseDocument ();
+    }
 
-		void DisableExtension ()
-		{
-			RemoveMarkers ();
-			enabled = false;
-		}
+    void DisableExtension ()
+    {
+      RemoveMarkers ();
+      enabled = false;
+    }
 
-		public override void Dispose ()
-		{
-			RemoveMarkers ();
-			DocumentContext.DocumentParsed -= DocumentContext_DocumentParsed;
-			DefaultSourceEditorOptions.Instance.Changed -= OptionsChanged;
-		}
+    public override void Dispose ()
+    {
+      RemoveMarkers ();
+      DocumentContext.DocumentParsed -= DocumentContext_DocumentParsed;
+      DefaultSourceEditorOptions.Instance.Changed -= OptionsChanged;
+    }
 
-		void OptionsChanged (object sender, EventArgs e)
-		{
-			if (DefaultSourceEditorOptions.Instance.ShowProcedureLineSeparators && !enabled) {
-				EnableExtension ();
-			}
+    void OptionsChanged (object sender, EventArgs e)
+    {
+      if (DefaultSourceEditorOptions.Instance.ShowProcedureLineSeparators && !enabled) {
+        EnableExtension ();
+      }
 
-			if (!DefaultSourceEditorOptions.Instance.ShowProcedureLineSeparators && enabled) {
-				DisableExtension ();
-			}
-		}
+      if (!DefaultSourceEditorOptions.Instance.ShowProcedureLineSeparators && enabled) {
+        DisableExtension ();
+      }
+    }
 
-		async void DocumentContext_DocumentParsed (object sender, EventArgs e)
-		{
-			src.Cancel ();
-			src = new CancellationTokenSource ();
-			if (!enabled)
-				return;
-			var analysisDocument = DocumentContext?.AnalysisDocument;
-			if (analysisDocument == null)
-				return;
-			var lineSeparatorService = DocumentContext?.RoslynWorkspace?.Services.GetLanguageServices (analysisDocument.Project.Language).GetService<ILineSeparatorService> ();
-			if (lineSeparatorService == null)
-				return;
-			var token = src.Token;
-			var separators = await lineSeparatorService.GetLineSeparatorsAsync (analysisDocument, new TextSpan (0, Editor.Length), token);
-			if (token.IsCancellationRequested)
-				return;
-			RemoveMarkers ();
-			foreach (var s in separators) {
-				var line = Editor.GetLineByOffset (s.Start);
-				var marker = Editor.TextMarkerFactory.CreateLineSeparatorMarker (Editor);
-				Editor.AddMarker (line, marker);
-				markers.Add (marker);
-			}
-		}
+    async void DocumentContext_DocumentParsed (object sender, EventArgs e)
+    {
+      src.Cancel ();
+      src = new CancellationTokenSource ();
+      if (!enabled)
+        return;
+      var analysisDocument = DocumentContext?.AnalysisDocument;
+      if (analysisDocument == null)
+        return;
+      var lineSeparatorService = DocumentContext?.RoslynWorkspace?.Services.GetLanguageServices (analysisDocument.Project.Language).GetService<ILineSeparatorService> ();
+      if (lineSeparatorService == null)
+        return;
+      var token = src.Token;
+      var separators = await lineSeparatorService.GetLineSeparatorsAsync (analysisDocument, new TextSpan (0, Editor.Length), token);
+      if (token.IsCancellationRequested)
+        return;
+      RemoveMarkers ();
+      foreach (var s in separators) {
+        var line = Editor.GetLineByOffset (s.Start);
+        var marker = Editor.TextMarkerFactory.CreateLineSeparatorMarker (Editor);
+        Editor.AddMarker (line, marker);
+        markers.Add (marker);
+      }
+    }
 
-		void RemoveMarkers ()
-		{
-			foreach (var m in markers)
-				Editor.RemoveMarker (m);
-			markers.Clear ();
-		}
-	}
+    void RemoveMarkers ()
+    {
+      foreach (var m in markers)
+        Editor.RemoveMarker (m);
+      markers.Clear ();
+    }
+  }
 }

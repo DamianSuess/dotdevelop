@@ -2,7 +2,7 @@
 // Unit tests for ObsoleteMessagesShouldNotBeEmptyRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -39,154 +39,154 @@ namespace Test.Rules.BadPractice {
 
 #pragma warning disable 67, 169, 612, 618
 
-	[TestFixture]
-	public class ObsoleteMessagesShouldNotBeEmptyTest : TypeRuleTestFixture<ObsoleteMessagesShouldNotBeEmptyRule> {
+  [TestFixture]
+  public class ObsoleteMessagesShouldNotBeEmptyTest : TypeRuleTestFixture<ObsoleteMessagesShouldNotBeEmptyRule> {
 
-		[Obsolete]
-		public class ObsoleteEmptyClass {
-		}
+    [Obsolete]
+    public class ObsoleteEmptyClass {
+    }
 
-		[Obsolete ("use something else")]
-		internal class ObsoleteClass {
-		}
+    [Obsolete ("use something else")]
+    internal class ObsoleteClass {
+    }
 
-		public class ClassWithObsoleteEmptyStuff {
+    public class ClassWithObsoleteEmptyStuff {
 
-			[Obsolete] // 1
-			public const int ObsoletedEmptyConstField = 411;
+      [Obsolete] // 1
+      public const int ObsoletedEmptyConstField = 411;
 
-			[Obsolete (null)] // 2
-			static int ObsoleteEmptyStaticField;
+      [Obsolete (null)] // 2
+      static int ObsoleteEmptyStaticField;
 
-			[Obsolete ("")] // 3
-			public int ObsoleteEmptyField;
+      [Obsolete ("")] // 3
+      public int ObsoleteEmptyField;
 
-			[Obsolete] // 4
-			public ClassWithObsoleteEmptyStuff (int x)
-			{
-			}
+      [Obsolete] // 4
+      public ClassWithObsoleteEmptyStuff (int x)
+      {
+      }
 
-			[Obsolete (null)] // 5
-			public void ObsoleteEmptyMethod ()
-			{
-			}
+      [Obsolete (null)] // 5
+      public void ObsoleteEmptyMethod ()
+      {
+      }
 
-			[Obsolete ("")] // 6
-			protected int ObsoleteEmptyProperty
-			{
-				get { return 42; }
-			}
+      [Obsolete ("")] // 6
+      protected int ObsoleteEmptyProperty
+      {
+        get { return 42; }
+      }
 
-			[Obsolete] // 7
-			event EventHandler ObsoleteEvent;
-		}
+      [Obsolete] // 7
+      event EventHandler ObsoleteEvent;
+    }
 
-		internal class ClassWithObsoleteStuff {
-			[Obsolete ("just because")]
-			private ClassWithObsoleteStuff ()
-			{
-			}
+    internal class ClassWithObsoleteStuff {
+      [Obsolete ("just because")]
+      private ClassWithObsoleteStuff ()
+      {
+      }
 
-			[Obsolete ("!")]
-			public void ObsoleteMethod ()
-			{
-			}
+      [Obsolete ("!")]
+      public void ObsoleteMethod ()
+      {
+      }
 
-			[Obsolete (" ")]
-			protected int ObsoleteProperty {
-				get { return 42; }
-			}
-		}
+      [Obsolete (" ")]
+      protected int ObsoleteProperty {
+        get { return 42; }
+      }
+    }
 
-		[Test]
-		public void Class ()
-		{
-			AssertRuleFailure<ObsoleteEmptyClass> (1);
-			AssertRuleFailure<ClassWithObsoleteEmptyStuff> (7);
+    [Test]
+    public void Class ()
+    {
+      AssertRuleFailure<ObsoleteEmptyClass> (1);
+      AssertRuleFailure<ClassWithObsoleteEmptyStuff> (7);
 
-			AssertRuleSuccess<ObsoleteClass> ();
-			AssertRuleSuccess<ClassWithObsoleteStuff> ();
-		}
+      AssertRuleSuccess<ObsoleteClass> ();
+      AssertRuleSuccess<ClassWithObsoleteStuff> ();
+    }
 
-		[Obsolete]
-		delegate void ObsoleteEmptyDelegate ();
+    [Obsolete]
+    delegate void ObsoleteEmptyDelegate ();
 
-		[Obsolete ("not needed anymore")]
-		delegate void ObsoleteDelegate ();
+    [Obsolete ("not needed anymore")]
+    delegate void ObsoleteDelegate ();
 
-		[Test]
-		public void Delegate ()
-		{
-			AssertRuleFailure<ObsoleteEmptyDelegate> (1);
+    [Test]
+    public void Delegate ()
+    {
+      AssertRuleFailure<ObsoleteEmptyDelegate> (1);
 
-			AssertRuleSuccess<ObsoleteDelegate> ();
-		}
+      AssertRuleSuccess<ObsoleteDelegate> ();
+    }
 
-		[Obsolete ("")]
-		protected enum ObsoleteEmptyEnum {
-		}
+    [Obsolete ("")]
+    protected enum ObsoleteEmptyEnum {
+    }
 
-		[Obsolete ("not needed anymore")]
-		protected enum ObsoleteEnum {
-		}
+    [Obsolete ("not needed anymore")]
+    protected enum ObsoleteEnum {
+    }
 
-		[Test]
-		public void Enum ()
-		{
-			AssertRuleFailure<ObsoleteEmptyEnum> (1);
+    [Test]
+    public void Enum ()
+    {
+      AssertRuleFailure<ObsoleteEmptyEnum> (1);
 
-			AssertRuleSuccess<ObsoleteEnum> ();
-		}
+      AssertRuleSuccess<ObsoleteEnum> ();
+    }
 
-		[Obsolete (null)]
-		interface ObsoleteEmptyInterface {
+    [Obsolete (null)]
+    interface ObsoleteEmptyInterface {
 
-			[Obsolete (null)]
-			void ObsoleteEmptyMethod ();
+      [Obsolete (null)]
+      void ObsoleteEmptyMethod ();
 
-			[Obsolete ("")]
-			int ObsoleteEmptyProperty { get; set; }
-		}
+      [Obsolete ("")]
+      int ObsoleteEmptyProperty { get; set; }
+    }
 
-		[Obsolete ("not needed anymore")]
-		interface ObsoleteInterface {
-			int Property { get; set; }
-		}
+    [Obsolete ("not needed anymore")]
+    interface ObsoleteInterface {
+      int Property { get; set; }
+    }
 
-		[Test]
-		public void Interface ()
-		{
-			AssertRuleFailure<ObsoleteEmptyInterface> (3);
+    [Test]
+    public void Interface ()
+    {
+      AssertRuleFailure<ObsoleteEmptyInterface> (3);
 
-			AssertRuleSuccess<ObsoleteInterface> ();
-		}
+      AssertRuleSuccess<ObsoleteInterface> ();
+    }
 
-		[Obsolete (null)]
-		private struct ObsoleteEmptyStruct {
-		}
+    [Obsolete (null)]
+    private struct ObsoleteEmptyStruct {
+    }
 
-		public struct StructWithObsoleteEmptyMembers {
-			[Obsolete ("")]
-			string Why;
-		}
+    public struct StructWithObsoleteEmptyMembers {
+      [Obsolete ("")]
+      string Why;
+    }
 
-		[Obsolete ("not needed anymore")]
-		public struct ObsoleteStruct {
-		}
+    [Obsolete ("not needed anymore")]
+    public struct ObsoleteStruct {
+    }
 
-		public struct StructWithObsoleteMembers {
-			[Obsolete ("not needed anymore")]
-			string Why;
-		}
+    public struct StructWithObsoleteMembers {
+      [Obsolete ("not needed anymore")]
+      string Why;
+    }
 
-		[Test]
-		public void Struct ()
-		{
-			AssertRuleFailure<ObsoleteEmptyStruct> (1);
-			AssertRuleFailure<StructWithObsoleteEmptyMembers> (1);
+    [Test]
+    public void Struct ()
+    {
+      AssertRuleFailure<ObsoleteEmptyStruct> (1);
+      AssertRuleFailure<StructWithObsoleteEmptyMembers> (1);
 
-			AssertRuleSuccess<ObsoleteStruct> ();
-			AssertRuleSuccess<StructWithObsoleteMembers> ();
-		}
-	}
+      AssertRuleSuccess<ObsoleteStruct> ();
+      AssertRuleSuccess<StructWithObsoleteMembers> ();
+    }
+  }
 }

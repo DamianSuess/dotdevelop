@@ -30,74 +30,74 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Packaging.Gui
 {
-	partial class GtkProjectNuGetBuildOptionsPanelWidget
-	{
-		bool projectHasMetadata;
+  partial class GtkProjectNuGetBuildOptionsPanelWidget
+  {
+    bool projectHasMetadata;
 
-		public GtkProjectNuGetBuildOptionsPanelWidget ()
-		{
-			Build ();
-			UpdateMissingMetadataLabelVisibility ();
-			packOnBuildButton.Toggled += PackOnBuildButtonToggled;
-			GtkNuGetPackageMetadataOptionsPanelWidget.OnProjectHasMetadataChanged = OnProjectHasMetadataChanged;
+    public GtkProjectNuGetBuildOptionsPanelWidget ()
+    {
+      Build ();
+      UpdateMissingMetadataLabelVisibility ();
+      packOnBuildButton.Toggled += PackOnBuildButtonToggled;
+      GtkNuGetPackageMetadataOptionsPanelWidget.OnProjectHasMetadataChanged = OnProjectHasMetadataChanged;
 
-			SetupAccessibility ();
-		}
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility (bool includeMissingMetadataLabelText = false)
-		{
-			string accessibilityLabel = packOnBuildButton.Label;
-			if (includeMissingMetadataLabelText) {
-				accessibilityLabel += " " + missingMetadataLabel.Text;
-			}
-			packOnBuildButton.SetCommonAccessibilityAttributes ("NugetBuildOptionsPanel.PackOnBuild", accessibilityLabel,
-			                                                    GettextCatalog.GetString ("Check to create a NuGet package when building"));
-		}
+    void SetupAccessibility (bool includeMissingMetadataLabelText = false)
+    {
+      string accessibilityLabel = packOnBuildButton.Label;
+      if (includeMissingMetadataLabelText) {
+        accessibilityLabel += " " + missingMetadataLabel.Text;
+      }
+      packOnBuildButton.SetCommonAccessibilityAttributes ("NugetBuildOptionsPanel.PackOnBuild", accessibilityLabel,
+                                                          GettextCatalog.GetString ("Check to create a NuGet package when building"));
+    }
 
-		public bool PackOnBuild {
-			get { return packOnBuildButton.Active; }
-			set {
-				packOnBuildButton.Active = value;
-				UpdateMissingMetadataLabelVisibility ();
-			}
-		}
+    public bool PackOnBuild {
+      get { return packOnBuildButton.Active; }
+      set {
+        packOnBuildButton.Active = value;
+        UpdateMissingMetadataLabelVisibility ();
+      }
+    }
 
-		public bool ProjectHasMetadata {
-			get { return projectHasMetadata; }
-			set {
-				projectHasMetadata = value;
-				UpdateMissingMetadataLabelVisibility ();
-			}
-		}
+    public bool ProjectHasMetadata {
+      get { return projectHasMetadata; }
+      set {
+        projectHasMetadata = value;
+        UpdateMissingMetadataLabelVisibility ();
+      }
+    }
 
-		void PackOnBuildButtonToggled (object sender, EventArgs e)
-		{
-			UpdateMissingMetadataLabelVisibility ();
-		}
+    void PackOnBuildButtonToggled (object sender, EventArgs e)
+    {
+      UpdateMissingMetadataLabelVisibility ();
+    }
 
-		void UpdateMissingMetadataLabelVisibility ()
-		{
-			bool visible = packOnBuildButton.Active && !ProjectHasMetadata;
-			missingMetadataLabel.Visible = visible;
+    void UpdateMissingMetadataLabelVisibility ()
+    {
+      bool visible = packOnBuildButton.Active && !ProjectHasMetadata;
+      missingMetadataLabel.Visible = visible;
 
-			// Refresh accessibility information so missing metadata label text is available to Voice Over
-			// when the check box is selected.
-			if (visible) {
-				SetupAccessibility (includeMissingMetadataLabelText: true);
-			} else {
-				SetupAccessibility ();
-			}
-		}
+      // Refresh accessibility information so missing metadata label text is available to Voice Over
+      // when the check box is selected.
+      if (visible) {
+        SetupAccessibility (includeMissingMetadataLabelText: true);
+      } else {
+        SetupAccessibility ();
+      }
+    }
 
-		void OnProjectHasMetadataChanged (bool hasMetadata)
-		{
-			ProjectHasMetadata = hasMetadata;
-		}
+    void OnProjectHasMetadataChanged (bool hasMetadata)
+    {
+      ProjectHasMetadata = hasMetadata;
+    }
 
-		protected override void OnDestroyed ()
-		{
-			GtkNuGetPackageMetadataOptionsPanelWidget.OnProjectHasMetadataChanged = null;
-			base.OnDestroyed ();
-		}
-	}
+    protected override void OnDestroyed ()
+    {
+      GtkNuGetPackageMetadataOptionsPanelWidget.OnProjectHasMetadataChanged = null;
+      base.OnDestroyed ();
+    }
+  }
 }

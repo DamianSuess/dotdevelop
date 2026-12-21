@@ -29,20 +29,20 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	public class MimeTypeOptionsPanelNode: TypeExtensionNode
-	{
-		[NodeAttribute]
-		protected string mimeType;
-		
-		[NodeAttribute ("_label", Localizable=true)]
-		protected string label;
-		
-		public string MimeType {
-			get { return mimeType; }
-		}
-		
-		public string Label {
-			get { return label; }
-		}
-	}
+  public class MimeTypeOptionsPanelNode: TypeExtensionNode
+  {
+    [NodeAttribute]
+    protected string mimeType;
+    
+    [NodeAttribute ("_label", Localizable=true)]
+    protected string label;
+    
+    public string MimeType {
+      get { return mimeType; }
+    }
+    
+    public string Label {
+      get { return label; }
+    }
+  }
 }

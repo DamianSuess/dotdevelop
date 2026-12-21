@@ -29,105 +29,105 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public class NavigateToUrlEventArgs : EventArgs
-	{
-		public bool Handled {
-			get; private set;
-		}
+  public class NavigateToUrlEventArgs : EventArgs
+  {
+    public bool Handled {
+      get; private set;
+    }
 
-		public Uri Uri {
-			get; private set;
-		}
+    public Uri Uri {
+      get; private set;
+    }
 
-		public NavigateToUrlEventArgs (Uri uri)
-		{
-			Uri = uri;
-		}
+    public NavigateToUrlEventArgs (Uri uri)
+    {
+      Uri = uri;
+    }
 
-		public void SetHandled ()
-		{
-			Handled = true;
-		}
-	}
+    public void SetHandled ()
+    {
+      Handled = true;
+    }
+  }
 
-	[BackendType (typeof(ILinkLabelBackend))]
-	public class LinkLabel: Label
-	{
-		protected new class WidgetBackendHost : Label.WidgetBackendHost, ILinkLabelEventSink
-		{
-			public void OnNavigateToUrl (Uri uri)
-			{
-				((LinkLabel) Parent).OnNavigateToUrl (new NavigateToUrlEventArgs (uri));
-			}
-		}
+  [BackendType (typeof(ILinkLabelBackend))]
+  public class LinkLabel: Label
+  {
+    protected new class WidgetBackendHost : Label.WidgetBackendHost, ILinkLabelEventSink
+    {
+      public void OnNavigateToUrl (Uri uri)
+      {
+        ((LinkLabel) Parent).OnNavigateToUrl (new NavigateToUrlEventArgs (uri));
+      }
+    }
 
-		EventHandler<NavigateToUrlEventArgs> navigateToUrl;
-		public event EventHandler<NavigateToUrlEventArgs> NavigateToUrl {
-			add {
-				BackendHost.OnBeforeEventAdd (LinkLabelEvent.NavigateToUrl, navigateToUrl);
-				navigateToUrl += value;
-			}
-			remove {
-				navigateToUrl -= value;
-				BackendHost.OnAfterEventRemove (LinkLabelEvent.NavigateToUrl, navigateToUrl);
-			}
-		}
+    EventHandler<NavigateToUrlEventArgs> navigateToUrl;
+    public event EventHandler<NavigateToUrlEventArgs> NavigateToUrl {
+      add {
+        BackendHost.OnBeforeEventAdd (LinkLabelEvent.NavigateToUrl, navigateToUrl);
+        navigateToUrl += value;
+      }
+      remove {
+        navigateToUrl -= value;
+        BackendHost.OnAfterEventRemove (LinkLabelEvent.NavigateToUrl, navigateToUrl);
+      }
+    }
 
-		ILinkLabelBackend Backend {
-			get { return (ILinkLabelBackend) BackendHost.Backend; }
-		}
+    ILinkLabelBackend Backend {
+      get { return (ILinkLabelBackend) BackendHost.Backend; }
+    }
 
-		public Uri Uri {
-			get { return Backend.Uri; }
-			set {
-				Backend.Uri = value;
-				if (value != null) {
-					// add a dummy handler so the default action is enabled
-					NavigateToUrl += DummyHandleNavigateToUrl;
-				} else {
-					NavigateToUrl -= DummyHandleNavigateToUrl;
-				}
-				Accessible.Uri = value;
-			}
-		}
+    public Uri Uri {
+      get { return Backend.Uri; }
+      set {
+        Backend.Uri = value;
+        if (value != null) {
+          // add a dummy handler so the default action is enabled
+          NavigateToUrl += DummyHandleNavigateToUrl;
+        } else {
+          NavigateToUrl -= DummyHandleNavigateToUrl;
+        }
+        Accessible.Uri = value;
+      }
+    }
 
-		static LinkLabel ()
-		{
-			MapEvent (LinkLabelEvent.NavigateToUrl, typeof (LinkLabel), "OnNavigateToUrl");
-		}
+    static LinkLabel ()
+    {
+      MapEvent (LinkLabelEvent.NavigateToUrl, typeof (LinkLabel), "OnNavigateToUrl");
+    }
 
-		public LinkLabel ()
-		{
-			Accessible.Role = Accessibility.Role.Link;
-		}
+    public LinkLabel ()
+    {
+      Accessible.Role = Accessibility.Role.Link;
+    }
 
-		public LinkLabel (string text) : base ()
-		{
-			VerifyConstructorCall (this);
-			Text = text;
+    public LinkLabel (string text) : base ()
+    {
+      VerifyConstructorCall (this);
+      Text = text;
 
-			Accessible.Role = Accessibility.Role.Link;
-		}
+      Accessible.Role = Accessibility.Role.Link;
+    }
 
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
 
-		protected virtual void OnNavigateToUrl (NavigateToUrlEventArgs e)
-		{
-			if (navigateToUrl != null)
-				navigateToUrl (this, e);
+    protected virtual void OnNavigateToUrl (NavigateToUrlEventArgs e)
+    {
+      if (navigateToUrl != null)
+        navigateToUrl (this, e);
 
-			if (!e.Handled && e.Uri != null) {
-				Desktop.OpenUrl (e.Uri);
-				e.SetHandled ();
-			}
-		}
+      if (!e.Handled && e.Uri != null) {
+        Desktop.OpenUrl (e.Uri);
+        e.SetHandled ();
+      }
+    }
 
-		static void DummyHandleNavigateToUrl (object sender, NavigateToUrlEventArgs e)
-		{
-		}
-	}
+    static void DummyHandleNavigateToUrl (object sender, NavigateToUrlEventArgs e)
+    {
+    }
+  }
 }
 

@@ -27,11 +27,11 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	[Flags]
-	public enum DocumentViewContainerMode
-	{
-		Tabs = 1,
-		VerticalSplit = 2,
-		HorizontalSplit = 4
-	}
+  [Flags]
+  public enum DocumentViewContainerMode
+  {
+    Tabs = 1,
+    VerticalSplit = 2,
+    HorizontalSplit = 4
+  }
 }

@@ -31,69 +31,69 @@ using System.Linq;
 
 namespace MonoDevelop.DotNetCore
 {
-	/// <summary>
-	/// Defines the MSBuildSDKsPath global property which is used by the Microsoft.NET.Sdk.Web
-	/// MSBuild targets when importing the core Sdk.props. This property is not needed for
-	/// .NET Core 1.0.4 SDK or above. The Microsoft.NET.Sdk.Web MSBuild targets in .NET Core
-	/// 1.0.4 SDK do not use the MSBuildSDKsPath property when importing other targets but
-	/// older SDKs do.
-	///
-	/// If the installed .NET Core SDK is older than 1.0.4 then the MSBuildSDKsPath global
-	/// property is set. If the .NET Core SDK is not installed then the MSBuildSDKsPath
-	/// global property is set if the .NET Core SDKs are shipped with Mono. The
-	/// Microsoft.NET.Sdk.Web MSBuild targets that ship with Mono are from an older .NET
-	/// Core SDK version which uses the MSBuildSDKsPath property to import other targets.
-	/// </summary>
-	class MSBuildSdksPathGlobalPropertyProvider : IMSBuildGlobalPropertyProvider
-	{
-		static DotNetCoreVersion minimumVersion = DotNetCoreVersion.Parse ("1.0.4");
-		Dictionary<string, string> properties;
-		readonly object propertiesLock = new object ();
+  /// <summary>
+  /// Defines the MSBuildSDKsPath global property which is used by the Microsoft.NET.Sdk.Web
+  /// MSBuild targets when importing the core Sdk.props. This property is not needed for
+  /// .NET Core 1.0.4 SDK or above. The Microsoft.NET.Sdk.Web MSBuild targets in .NET Core
+  /// 1.0.4 SDK do not use the MSBuildSDKsPath property when importing other targets but
+  /// older SDKs do.
+  ///
+  /// If the installed .NET Core SDK is older than 1.0.4 then the MSBuildSDKsPath global
+  /// property is set. If the .NET Core SDK is not installed then the MSBuildSDKsPath
+  /// global property is set if the .NET Core SDKs are shipped with Mono. The
+  /// Microsoft.NET.Sdk.Web MSBuild targets that ship with Mono are from an older .NET
+  /// Core SDK version which uses the MSBuildSDKsPath property to import other targets.
+  /// </summary>
+  class MSBuildSdksPathGlobalPropertyProvider : IMSBuildGlobalPropertyProvider
+  {
+    static DotNetCoreVersion minimumVersion = DotNetCoreVersion.Parse ("1.0.4");
+    Dictionary<string, string> properties;
+    readonly object propertiesLock = new object ();
 
-		#pragma warning disable 67
-		public event EventHandler GlobalPropertiesChanged;
-		#pragma warning restore 67
+    #pragma warning disable 67
+    public event EventHandler GlobalPropertiesChanged;
+    #pragma warning restore 67
 
-		public IDictionary<string, string> GetGlobalProperties ()
-		{
-			if (properties == null) {
-				lock (propertiesLock) {
-					if (properties == null)
-						properties = CreateProperties ();
-				}
-			}
-			return properties;
-		}
+    public IDictionary<string, string> GetGlobalProperties ()
+    {
+      if (properties == null) {
+        lock (propertiesLock) {
+          if (properties == null)
+            properties = CreateProperties ();
+        }
+      }
+      return properties;
+    }
 
-		static Dictionary<string, string> CreateProperties ()
-		{
-			var properties = new Dictionary<string, string> ();
+    static Dictionary<string, string> CreateProperties ()
+    {
+      var properties = new Dictionary<string, string> ();
 
-			string sdksPath = GetMSBuildSDKsPath ();
-			if (sdksPath != null)
-				properties.Add ("MSBuildSDKsPath", sdksPath);
+      string sdksPath = GetMSBuildSDKsPath ();
+      if (sdksPath != null)
+        properties.Add ("MSBuildSDKsPath", sdksPath);
 
-			// Full MSBuild uses the SDK's compiler when the dotnet host is available.
-			if (MonoDevelop.Core.Platform.IsWindows && DotNetCoreRuntime.IsInstalled &&
-				string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("DOTNET_HOST_PATH")) &&
-				System.IO.File.Exists (DotNetCoreRuntime.FileName))
-				properties.Add ("DOTNET_HOST_PATH", DotNetCoreRuntime.FileName);
+      // Full MSBuild uses the SDK's compiler when the dotnet host is available.
+      if (MonoDevelop.Core.Platform.IsWindows && DotNetCoreRuntime.IsInstalled &&
+        string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("DOTNET_HOST_PATH")) &&
+        System.IO.File.Exists (DotNetCoreRuntime.FileName))
+        properties.Add ("DOTNET_HOST_PATH", DotNetCoreRuntime.FileName);
 
-			return properties;
-		}
+      return properties;
+    }
 
-		static string GetMSBuildSDKsPath ()
-		{
-			if (DotNetCoreSdk.IsInstalled) {
-				var latestVersion = DotNetCoreSdk.Versions.FirstOrDefault ();
-				if (latestVersion != null && latestVersion < minimumVersion) {
-					return DotNetCoreSdk.MSBuildSDKsPath;
-				}
-			} else if (MSBuildSdks.Installed) {
-				return MSBuildSdks.MSBuildSDKsPath;
-			}
+    static string GetMSBuildSDKsPath ()
+    {
+      if (DotNetCoreSdk.IsInstalled) {
+        var latestVersion = DotNetCoreSdk.Versions.FirstOrDefault ();
+        if (latestVersion != null && latestVersion < minimumVersion) {
+          return DotNetCoreSdk.MSBuildSDKsPath;
+        }
+      } else if (MSBuildSdks.Installed) {
+        return MSBuildSdks.MSBuildSDKsPath;
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

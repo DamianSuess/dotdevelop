@@ -33,165 +33,165 @@ using System.IO;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	public abstract class TextSourceTestBase : IdeTestBase
-	{
-		protected abstract ITextSource CreateTextSource (string text, Encoding enc = null);
+  [TestFixture]
+  public abstract class TextSourceTestBase : IdeTestBase
+  {
+    protected abstract ITextSource CreateTextSource (string text, Encoding enc = null);
 
-		[Test]
-		public void TestTextProperty()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			Assert.AreEqual (txt, test.Text);
-		}
+    [Test]
+    public void TestTextProperty()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      Assert.AreEqual (txt, test.Text);
+    }
 
-		[Test]
-		public void TestLengthProperty()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			Assert.AreEqual (txt.Length, test.Length);
-		}
+    [Test]
+    public void TestLengthProperty()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      Assert.AreEqual (txt.Length, test.Length);
+    }
 
-		[Test]
-		public void TestGetCharAt()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			for (int i = 0; i < txt.Length; i++) {
-				Assert.AreEqual (txt[i], test.GetCharAt (i));
-			}
-		}
+    [Test]
+    public void TestGetCharAt()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      for (int i = 0; i < txt.Length; i++) {
+        Assert.AreEqual (txt[i], test.GetCharAt (i));
+      }
+    }
 
-		[Test]
-		public void TestTextAt()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			for (int i = 0; i < txt.Length; i++) {
-				Assert.AreEqual (txt.Substring (0, i), test.GetTextAt (0, i));
-			}
-		}
+    [Test]
+    public void TestTextAt()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      for (int i = 0; i < txt.Length; i++) {
+        Assert.AreEqual (txt.Substring (0, i), test.GetTextAt (0, i));
+      }
+    }
 
-		[Test]
-		public void TestTextAt_Segment ()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			for (int i = 0; i < txt.Length; i++) {
-				Assert.AreEqual (txt.Substring (0, i), test.GetTextAt (new TextSegment (0, i)));
-			}
-		}
+    [Test]
+    public void TestTextAt_Segment ()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      for (int i = 0; i < txt.Length; i++) {
+        Assert.AreEqual (txt.Substring (0, i), test.GetTextAt (new TextSegment (0, i)));
+      }
+    }
 
-		[Test]
-		public void TestCreateReader()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			var readText = test.CreateReader ().ReadToEnd ();
-			Assert.AreEqual (txt, readText);
-		}
+    [Test]
+    public void TestCreateReader()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      var readText = test.CreateReader ().ReadToEnd ();
+      Assert.AreEqual (txt, readText);
+    }
 
-		[Test]
-		public void TestCreateReaderAt()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			var readText = test.CreateReader (2, 2).ReadToEnd ();
-			Assert.AreEqual (txt.Substring (2, 2), readText);
-		}
+    [Test]
+    public void TestCreateReaderAt()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      var readText = test.CreateReader (2, 2).ReadToEnd ();
+      Assert.AreEqual (txt.Substring (2, 2), readText);
+    }
 
-		[Test]
-		public void TestCreateReaderAt_Segment()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			var readText = test.CreateReader (new TextSegment (2, 2)).ReadToEnd ();
-			Assert.AreEqual (txt.Substring (2, 2), readText);
-		}
+    [Test]
+    public void TestCreateReaderAt_Segment()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      var readText = test.CreateReader (new TextSegment (2, 2)).ReadToEnd ();
+      Assert.AreEqual (txt.Substring (2, 2), readText);
+    }
 
-		[Test]
-		public void TestWriteTextTo()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			var writer = new StringWriter ();
-			test.WriteTextTo (writer);
-			Assert.AreEqual (txt, writer.ToString ());
-		}
+    [Test]
+    public void TestWriteTextTo()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      var writer = new StringWriter ();
+      test.WriteTextTo (writer);
+      Assert.AreEqual (txt, writer.ToString ());
+    }
 
-		[Test]
-		public void TestWriteTextToAt()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			var writer = new StringWriter ();
-			test.WriteTextTo (writer, 2, 2);
-			Assert.AreEqual (txt.Substring (2, 2), writer.ToString ());
-		}
+    [Test]
+    public void TestWriteTextToAt()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      var writer = new StringWriter ();
+      test.WriteTextTo (writer, 2, 2);
+      Assert.AreEqual (txt.Substring (2, 2), writer.ToString ());
+    }
 
-		[Test]
-		public void TestWriteTextToAt_Segment()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			var writer = new StringWriter ();
-			test.WriteTextTo (writer, new TextSegment (2, 2));
-			Assert.AreEqual (txt.Substring (2, 2), writer.ToString ());
-		}
+    [Test]
+    public void TestWriteTextToAt_Segment()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      var writer = new StringWriter ();
+      test.WriteTextTo (writer, new TextSegment (2, 2));
+      Assert.AreEqual (txt.Substring (2, 2), writer.ToString ());
+    }
 
-		[Test]
-		public void TestCreateSnapshotAt()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt).CreateSnapshot (2, 2);
-			Assert.AreEqual (txt.Substring (2, 2), test.Text);
-		}
+    [Test]
+    public void TestCreateSnapshotAt()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt).CreateSnapshot (2, 2);
+      Assert.AreEqual (txt.Substring (2, 2), test.Text);
+    }
 
-		[Test]
-		public void TestCreateSnapshotAt_Segment()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt).CreateSnapshot (new TextSegment (2, 2));
-			Assert.AreEqual (txt.Substring (2, 2), test.Text);
-		}
+    [Test]
+    public void TestCreateSnapshotAt_Segment()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt).CreateSnapshot (new TextSegment (2, 2));
+      Assert.AreEqual (txt.Substring (2, 2), test.Text);
+    }
 
-		[Test]
-		public void TestGetTextBetween()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			Assert.AreEqual (txt.Substring (1, txt.Length - 2), test.GetTextBetween (1, txt.Length - 1));
-		}
+    [Test]
+    public void TestGetTextBetween()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      Assert.AreEqual (txt.Substring (1, txt.Length - 2), test.GetTextBetween (1, txt.Length - 1));
+    }
 
-		[Test]
-		public void TestCopyTo()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			char[] dest_whole = new char[txt.Length];
-			test.CopyTo (0, dest_whole, 0, dest_whole.Length);
-			Assert.AreEqual (txt, new string(dest_whole));
+    [Test]
+    public void TestCopyTo()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      char[] dest_whole = new char[txt.Length];
+      test.CopyTo (0, dest_whole, 0, dest_whole.Length);
+      Assert.AreEqual (txt, new string(dest_whole));
 
-			char[] dest = new char[2];
-			for (int i = 0; i < txt.Length - dest.Length; i++) {
-				test.CopyTo (i, dest, 0, dest.Length);
-				Assert.AreEqual (txt.Substring (i, dest.Length), new string (dest));
-			}
-		}
+      char[] dest = new char[2];
+      for (int i = 0; i < txt.Length - dest.Length; i++) {
+        test.CopyTo (i, dest, 0, dest.Length);
+        Assert.AreEqual (txt.Substring (i, dest.Length), new string (dest));
+      }
+    }
 
 
-		/// <summary>
-		/// Bug 40522 - Can't enter comment on blank last line of file
-		/// </summary>
-		[Test]
-		public void TestBug40522 ()
-		{
-			const string txt = "test";
-			var test = CreateTextSource (txt);
-			Assert.AreEqual ("", test.GetTextAt (new TextSegment (txt.Length, 0)));
-		}
-	}
+    /// <summary>
+    /// Bug 40522 - Can't enter comment on blank last line of file
+    /// </summary>
+    [Test]
+    public void TestBug40522 ()
+    {
+      const string txt = "test";
+      var test = CreateTextSource (txt);
+      Assert.AreEqual ("", test.GetTextAt (new TextSegment (txt.Length, 0)));
+    }
+  }
 }
 

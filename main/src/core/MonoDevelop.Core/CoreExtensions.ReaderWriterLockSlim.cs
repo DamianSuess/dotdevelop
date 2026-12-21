@@ -28,63 +28,63 @@ using System.Threading;
 
 namespace System
 {
-	public static partial class CoreExtensions
-	{
-		internal static ReadLockExiter Read (this ReaderWriterLockSlim @lock)
-			=> new ReadLockExiter (@lock);
+  public static partial class CoreExtensions
+  {
+    internal static ReadLockExiter Read (this ReaderWriterLockSlim @lock)
+      => new ReadLockExiter (@lock);
 
-		internal readonly struct ReadLockExiter : IDisposable
-		{
-			readonly ReaderWriterLockSlim _lock;
+    internal readonly struct ReadLockExiter : IDisposable
+    {
+      readonly ReaderWriterLockSlim _lock;
 
-			internal ReadLockExiter (ReaderWriterLockSlim @lock)
-			{
-				_lock = @lock;
-				@lock.EnterReadLock ();
-			}
+      internal ReadLockExiter (ReaderWriterLockSlim @lock)
+      {
+        _lock = @lock;
+        @lock.EnterReadLock ();
+      }
 
-			public void Dispose () => _lock.ExitReadLock ();
-		}
+      public void Dispose () => _lock.ExitReadLock ();
+    }
 
-		internal static UpgradeableReadLockExiter UpgradeableRead (this ReaderWriterLockSlim @lock)
-			=> new UpgradeableReadLockExiter (@lock);
+    internal static UpgradeableReadLockExiter UpgradeableRead (this ReaderWriterLockSlim @lock)
+      => new UpgradeableReadLockExiter (@lock);
 
-		internal readonly struct UpgradeableReadLockExiter : IDisposable
-		{
-			readonly ReaderWriterLockSlim _lock;
+    internal readonly struct UpgradeableReadLockExiter : IDisposable
+    {
+      readonly ReaderWriterLockSlim _lock;
 
-			internal UpgradeableReadLockExiter (ReaderWriterLockSlim @lock)
-			{
-				_lock = @lock;
-				@lock.EnterUpgradeableReadLock ();
-			}
+      internal UpgradeableReadLockExiter (ReaderWriterLockSlim @lock)
+      {
+        _lock = @lock;
+        @lock.EnterUpgradeableReadLock ();
+      }
 
-			public void Dispose ()
-			{
-				if (_lock.IsWriteLockHeld) {
-					_lock.ExitWriteLock ();
-				}
+      public void Dispose ()
+      {
+        if (_lock.IsWriteLockHeld) {
+          _lock.ExitWriteLock ();
+        }
 
-				_lock.ExitUpgradeableReadLock ();
-			}
+        _lock.ExitUpgradeableReadLock ();
+      }
 
-			public void EnterWrite () => _lock.EnterWriteLock ();
-		}
+      public void EnterWrite () => _lock.EnterWriteLock ();
+    }
 
-		internal static WriteLockExiter Write (this ReaderWriterLockSlim @lock)
-			=> new WriteLockExiter (@lock);
+    internal static WriteLockExiter Write (this ReaderWriterLockSlim @lock)
+      => new WriteLockExiter (@lock);
 
-		internal readonly struct WriteLockExiter : IDisposable
-		{
-			readonly ReaderWriterLockSlim _lock;
+    internal readonly struct WriteLockExiter : IDisposable
+    {
+      readonly ReaderWriterLockSlim _lock;
 
-			internal WriteLockExiter (ReaderWriterLockSlim @lock)
-			{
-				_lock = @lock;
-				@lock.EnterWriteLock ();
-			}
+      internal WriteLockExiter (ReaderWriterLockSlim @lock)
+      {
+        _lock = @lock;
+        @lock.EnterWriteLock ();
+      }
 
-			public void Dispose () => _lock.ExitWriteLock ();
-		}
-	}
+      public void Dispose () => _lock.ExitWriteLock ();
+    }
+  }
 }

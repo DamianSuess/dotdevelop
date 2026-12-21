@@ -29,13 +29,13 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Codons
 {
-	public class PadContextMenuExtensionNode: ExtensionNode
-	{
-		[NodeAttribute]
-		public string path;
-		
-		public string MenuPath {
-			get { return path; }
-		}
-	}
+  public class PadContextMenuExtensionNode: ExtensionNode
+  {
+    [NodeAttribute]
+    public string path;
+    
+    public string MenuPath {
+      get { return path; }
+    }
+  }
 }

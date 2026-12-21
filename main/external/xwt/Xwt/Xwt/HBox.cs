@@ -28,11 +28,11 @@ using System;
 
 namespace Xwt
 {
-	public class HBox: Box
-	{
-		public HBox (): base (Xwt.Backends.Orientation.Horizontal)
-		{
-		}
-	}
+  public class HBox: Box
+  {
+    public HBox (): base (Xwt.Backends.Orientation.Horizontal)
+    {
+    }
+  }
 }
 

@@ -34,37 +34,37 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public class SolutionConfigurationCollection : ItemConfigurationCollection<SolutionConfiguration>
-	{
-		Solution parentSolution;
-		
-		public SolutionConfigurationCollection ()
-		{
-		}
+  public class SolutionConfigurationCollection : ItemConfigurationCollection<SolutionConfiguration>
+  {
+    Solution parentSolution;
+    
+    public SolutionConfigurationCollection ()
+    {
+    }
 
-		internal SolutionConfigurationCollection (Solution parentSolution)
-		{
-			this.parentSolution = parentSolution;
-		}
-		
-		protected override void OnItemsAdded (IEnumerable<SolutionConfiguration> confs)
-		{
-			if (parentSolution != null) {
-				foreach (var conf in confs)
-					conf.ParentSolution = parentSolution;
-				parentSolution.NotifyConfigurationsChanged ();
-			}
-			base.OnItemsAdded (confs);
-		}
-		
-		protected override void OnItemsRemoved (IEnumerable<SolutionConfiguration> confs)
-		{
-			if (parentSolution != null) {
-				foreach (var conf in confs)
-					conf.ParentSolution = null;
-				parentSolution.NotifyConfigurationsChanged ();
-			}
-			base.OnItemsRemoved (confs);
-		}
-	}
+    internal SolutionConfigurationCollection (Solution parentSolution)
+    {
+      this.parentSolution = parentSolution;
+    }
+    
+    protected override void OnItemsAdded (IEnumerable<SolutionConfiguration> confs)
+    {
+      if (parentSolution != null) {
+        foreach (var conf in confs)
+          conf.ParentSolution = parentSolution;
+        parentSolution.NotifyConfigurationsChanged ();
+      }
+      base.OnItemsAdded (confs);
+    }
+    
+    protected override void OnItemsRemoved (IEnumerable<SolutionConfiguration> confs)
+    {
+      if (parentSolution != null) {
+        foreach (var conf in confs)
+          conf.ParentSolution = null;
+        parentSolution.NotifyConfigurationsChanged ();
+      }
+      base.OnItemsRemoved (confs);
+    }
+  }
 }

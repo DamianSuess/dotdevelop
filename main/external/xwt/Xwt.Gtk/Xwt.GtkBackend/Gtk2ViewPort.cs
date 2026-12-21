@@ -27,15 +27,15 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkViewPort: Gtk.Bin
-	{
-		public GtkViewPort ()
-		{
-		}
+  public class GtkViewPort: Gtk.Bin
+  {
+    public GtkViewPort ()
+    {
+    }
 
-		public GtkViewPort (IntPtr raw) : base (raw)
-		{
-		}
-	}
+    public GtkViewPort (IntPtr raw) : base (raw)
+    {
+    }
+  }
 }
 

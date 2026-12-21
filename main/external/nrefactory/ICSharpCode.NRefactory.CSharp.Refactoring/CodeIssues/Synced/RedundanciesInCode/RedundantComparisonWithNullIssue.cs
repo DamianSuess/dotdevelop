@@ -2,7 +2,7 @@
 // RedundantComparisonWithNullIssue.cs
 //
 // Author:
-//	   Ji Kun <jikun.nus@gmail.com>
+//     Ji Kun <jikun.nus@gmail.com>
 //
 // Copyright (c) 2013 Ji Kun
 //
@@ -31,70 +31,70 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant comparison with 'null'",
-	                  Description = "When 'is' keyword is used, which implicitly check null.",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
+  [IssueDescription("Redundant comparison with 'null'",
+                    Description = "When 'is' keyword is used, which implicitly check null.",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
                       AnalysisDisableKeyword = "RedundantComparisonWithNull")]
-	public class RedundantComparisonWithNullIssue : GatherVisitorCodeIssueProvider
-	{
-		private static readonly Pattern pattern1
-			= new Choice {
-			//  a is Record && a != null
-			new BinaryOperatorExpression(
-				PatternHelper.OptionalParentheses(
-					new IsExpression {
-						Expression = new AnyNode("a"),
-						Type = new AnyNode("t")
-					}),
-				BinaryOperatorType.ConditionalAnd,
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(new Backreference("a"),
-					                                  BinaryOperatorType.InEquality,
-					                                  new NullReferenceExpression())
-			),
-			//  a != null && a is Record
-			new BinaryOperatorExpression (
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"),
-					                                  BinaryOperatorType.InEquality,
-					                                  new NullReferenceExpression()),
-				BinaryOperatorType.ConditionalAnd,
-				PatternHelper.OptionalParentheses(
-					new IsExpression {
-						Expression = new Backreference("a"),
-						Type = new AnyNode("t")
-					})
-			)
-		};
+  public class RedundantComparisonWithNullIssue : GatherVisitorCodeIssueProvider
+  {
+    private static readonly Pattern pattern1
+      = new Choice {
+      //  a is Record && a != null
+      new BinaryOperatorExpression(
+        PatternHelper.OptionalParentheses(
+          new IsExpression {
+            Expression = new AnyNode("a"),
+            Type = new AnyNode("t")
+          }),
+        BinaryOperatorType.ConditionalAnd,
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(new Backreference("a"),
+                                            BinaryOperatorType.InEquality,
+                                            new NullReferenceExpression())
+      ),
+      //  a != null && a is Record
+      new BinaryOperatorExpression (
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"),
+                                            BinaryOperatorType.InEquality,
+                                            new NullReferenceExpression()),
+        BinaryOperatorType.ConditionalAnd,
+        PatternHelper.OptionalParentheses(
+          new IsExpression {
+            Expression = new Backreference("a"),
+            Type = new AnyNode("t")
+          })
+      )
+    };
 
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantComparisonWithNullIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantComparisonWithNullIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
-				Match m1 = pattern1.Match(binaryOperatorExpression);
-				if (m1.Success) {
-					AddIssue(new CodeIssue(binaryOperatorExpression,
-					         ctx.TranslateString("Redundant comparison with 'null'"),
-					         ctx.TranslateString("Remove expression"), 
-					         script => {
-					         	var isExpr = m1.Get<AstType>("t").Single().Parent;
-					         	script.Replace(binaryOperatorExpression, isExpr);
-					         }
-					) { IssueMarker = IssueMarker.GrayOut });
-					return;
-				}
-			}
-		}
-	}
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+        Match m1 = pattern1.Match(binaryOperatorExpression);
+        if (m1.Success) {
+          AddIssue(new CodeIssue(binaryOperatorExpression,
+                   ctx.TranslateString("Redundant comparison with 'null'"),
+                   ctx.TranslateString("Remove expression"), 
+                   script => {
+                     var isExpr = m1.Get<AstType>("t").Single().Parent;
+                     script.Replace(binaryOperatorExpression, isExpr);
+                   }
+          ) { IssueMarker = IssueMarker.GrayOut });
+          return;
+        }
+      }
+    }
+  }
 }
 

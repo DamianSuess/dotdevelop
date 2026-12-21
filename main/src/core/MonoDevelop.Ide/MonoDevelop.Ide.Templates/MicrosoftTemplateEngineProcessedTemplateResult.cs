@@ -30,43 +30,43 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class MicrosoftTemplateEngineProcessedTemplateResult : ProcessedTemplateResult
-	{
-		readonly IWorkspaceFileObject[] workspaceItems;
+  class MicrosoftTemplateEngineProcessedTemplateResult : ProcessedTemplateResult
+  {
+    readonly IWorkspaceFileObject[] workspaceItems;
 
-		public MicrosoftTemplateEngineProcessedTemplateResult (IWorkspaceFileObject[] workspaceItems, string solutionFileName, string projectBasePath)
-		{
-			this.workspaceItems = workspaceItems;
-			this.SolutionFileName = solutionFileName;
-			this.ProjectBasePath = projectBasePath;
-		}
-		IEnumerable<string> filesToOpen = new string [0];
-		public void SetFilesToOpen(IEnumerable<string> filesToOpen)
-		{
-			this.filesToOpen = filesToOpen;
-		}
+    public MicrosoftTemplateEngineProcessedTemplateResult (IWorkspaceFileObject[] workspaceItems, string solutionFileName, string projectBasePath)
+    {
+      this.workspaceItems = workspaceItems;
+      this.SolutionFileName = solutionFileName;
+      this.ProjectBasePath = projectBasePath;
+    }
+    IEnumerable<string> filesToOpen = new string [0];
+    public void SetFilesToOpen(IEnumerable<string> filesToOpen)
+    {
+      this.filesToOpen = filesToOpen;
+    }
 
-		public override IEnumerable<string> Actions {
-			get {
-				return filesToOpen;
-			}
-		}
+    public override IEnumerable<string> Actions {
+      get {
+        return filesToOpen;
+      }
+    }
 
-		public override IList<PackageReferencesForCreatedProject> PackageReferences {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
+    public override IList<PackageReferencesForCreatedProject> PackageReferences {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public override IEnumerable<IWorkspaceFileObject> WorkspaceItems {
-			get {
-				return workspaceItems;
-			}
-		}
+    public override IEnumerable<IWorkspaceFileObject> WorkspaceItems {
+      get {
+        return workspaceItems;
+      }
+    }
 
-		public override bool HasPackages ()
-		{
-			return false;
-		}
-	}
+    public override bool HasPackages ()
+    {
+      return false;
+    }
+  }
 }

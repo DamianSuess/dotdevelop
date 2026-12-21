@@ -29,63 +29,63 @@ using Xwt;
 
 namespace Xwt.Backends
 {
-	public interface ITreeViewBackend: ITableViewBackend
-	{
-		void SetSource (ITreeDataSource source, IBackend sourceBackend);
-		TreePosition[] SelectedRows { get; }
-		void SelectRow (TreePosition pos);
-		void UnselectRow (TreePosition pos);
-		TreePosition FocusedRow { get; set; }
-		
-		bool IsRowSelected (TreePosition pos);
-		bool IsRowExpanded (TreePosition pos);
-		void ExpandRow (TreePosition pos, bool expandChildren);
-		void CollapseRow (TreePosition pos);
-		void ScrollToRow (TreePosition pos);
-		void ExpandToRow (TreePosition pos);
+  public interface ITreeViewBackend: ITableViewBackend
+  {
+    void SetSource (ITreeDataSource source, IBackend sourceBackend);
+    TreePosition[] SelectedRows { get; }
+    void SelectRow (TreePosition pos);
+    void UnselectRow (TreePosition pos);
+    TreePosition FocusedRow { get; set; }
+    
+    bool IsRowSelected (TreePosition pos);
+    bool IsRowExpanded (TreePosition pos);
+    void ExpandRow (TreePosition pos, bool expandChildren);
+    void CollapseRow (TreePosition pos);
+    void ScrollToRow (TreePosition pos);
+    void ExpandToRow (TreePosition pos);
 
-		bool BorderVisible { get; set; }
-		bool HeadersVisible { get; set; }
-		GridLines GridLinesVisible { get; set; }
-		bool UseAlternatingRowColors { get; set; }
-		bool AnimationsEnabled { get; set; }
-		
-		bool GetDropTargetRow (double x, double y, out RowDropPosition pos, out TreePosition nodePosition);
+    bool BorderVisible { get; set; }
+    bool HeadersVisible { get; set; }
+    GridLines GridLinesVisible { get; set; }
+    bool UseAlternatingRowColors { get; set; }
+    bool AnimationsEnabled { get; set; }
+    
+    bool GetDropTargetRow (double x, double y, out RowDropPosition pos, out TreePosition nodePosition);
 
-		TreePosition GetRowAtPosition (Point p);
-		Rectangle GetCellBounds (TreePosition pos, CellView cell, bool includeMargin);
-		Rectangle GetRowBounds (TreePosition pos, bool includeMargin);
-		TreePosition CurrentEventRow { get; }
-	}
-	
-	public enum ListViewColumnChange
-	{
-		Title,
-		Cells,
-		CanResize,
-		SortDirection,
-		SortDataField,
-		SortIndicatorVisible,
-		Alignment,
-		Expanding
-	}
-	
-	public enum TreeViewEvent
-	{
-		RowActivated,
-		RowExpanding,
-		RowExpanded,
-		RowCollapsing,
-		RowCollapsed
-	}
+    TreePosition GetRowAtPosition (Point p);
+    Rectangle GetCellBounds (TreePosition pos, CellView cell, bool includeMargin);
+    Rectangle GetRowBounds (TreePosition pos, bool includeMargin);
+    TreePosition CurrentEventRow { get; }
+  }
+  
+  public enum ListViewColumnChange
+  {
+    Title,
+    Cells,
+    CanResize,
+    SortDirection,
+    SortDataField,
+    SortIndicatorVisible,
+    Alignment,
+    Expanding
+  }
+  
+  public enum TreeViewEvent
+  {
+    RowActivated,
+    RowExpanding,
+    RowExpanded,
+    RowCollapsing,
+    RowCollapsed
+  }
 
-	public interface ITreeViewEventSink: ITableViewEventSink
-	{
-		void OnRowActivated (TreePosition position);
-		void OnRowExpanding (TreePosition position);
-		void OnRowExpanded (TreePosition position);
-		void OnRowCollapsing (TreePosition position);
-		void OnRowCollapsed (TreePosition position);
-	}
+  public interface ITreeViewEventSink: ITableViewEventSink
+  {
+    void OnRowActivated (TreePosition position);
+    void OnRowExpanding (TreePosition position);
+    void OnRowExpanded (TreePosition position);
+    void OnRowCollapsing (TreePosition position);
+    void OnRowCollapsed (TreePosition position);
+  }
 }
 

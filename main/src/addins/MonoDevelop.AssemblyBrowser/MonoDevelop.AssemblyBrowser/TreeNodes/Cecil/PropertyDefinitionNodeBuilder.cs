@@ -43,72 +43,72 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class PropertyDefinitionNodeBuilder : AssemblyBrowserTypeNodeBuilder, IAssemblyBrowserNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(IProperty); }
-		}
-		
-		public PropertyDefinitionNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
-		{
-			
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var property = (IProperty)dataObject;
-			return property.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var property = (IProperty)dataObject;
-			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (property.GetDisplayString ());
+  class PropertyDefinitionNodeBuilder : AssemblyBrowserTypeNodeBuilder, IAssemblyBrowserNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(IProperty); }
+    }
+    
+    public PropertyDefinitionNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
+    {
+      
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var property = (IProperty)dataObject;
+      return property.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var property = (IProperty)dataObject;
+      nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (property.GetDisplayString ());
 
-			var accessor = property.Getter ?? property.Setter;
+      var accessor = property.Getter ?? property.Setter;
 
-			if (!accessor.IsPublic ())
-				nodeInfo.Label = MethodDefinitionNodeBuilder.FormatPrivate (nodeInfo.Label);
+      if (!accessor.IsPublic ())
+        nodeInfo.Label = MethodDefinitionNodeBuilder.FormatPrivate (nodeInfo.Label);
 
-			nodeInfo.Icon = Context.GetIcon (GetStockIcon (property));
-		}
+      nodeInfo.Icon = Context.GetIcon (GetStockIcon (property));
+    }
 
-		public static IconId GetStockIcon (IProperty property)
-		{
-			var accessor = property.Getter ?? property.Setter;
-			var global = accessor.IsStatic ? "static-" : "";
-			return "md-" + accessor.Accessibility.GetStockIcon () + global + "property";
-		}
+    public static IconId GetStockIcon (IProperty property)
+    {
+      var accessor = property.Getter ?? property.Setter;
+      var global = accessor.IsStatic ? "static-" : "";
+      return "md-" + accessor.Accessibility.GetStockIcon () + global + "property";
+    }
 
-		public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
-		{
-		}
+    public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
+    {
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return false;
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return false;
+    }
 
 
-		#region IAssemblyBrowserNodeBuilder
+    #region IAssemblyBrowserNodeBuilder
 
-		Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DisassembleAsync (TextEditor data, ITreeNavigator navigator)
-		{
-			if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
-				return EmptyReferenceSegmentTask;
-			var property = (IProperty)navigator.DataItem;
-			return MethodDefinitionNodeBuilder.DisassembleAsync (data, rd => rd.DisassembleProperty (property.ParentModule.PEFile, (System.Reflection.Metadata.PropertyDefinitionHandle)property.MetadataToken));
-		}
+    Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DisassembleAsync (TextEditor data, ITreeNavigator navigator)
+    {
+      if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
+        return EmptyReferenceSegmentTask;
+      var property = (IProperty)navigator.DataItem;
+      return MethodDefinitionNodeBuilder.DisassembleAsync (data, rd => rd.DisassembleProperty (property.ParentModule.PEFile, (System.Reflection.Metadata.PropertyDefinitionHandle)property.MetadataToken));
+    }
 
-		Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
-		{
-			if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
-				return EmptyReferenceSegmentTask;
-			if (!(navigator.DataItem is IProperty property))
-				return EmptyReferenceSegmentTask;
-			return MethodDefinitionNodeBuilder.DecompileAsync (data, MethodDefinitionNodeBuilder.GetAssemblyLoader (navigator), b => b.Decompile (property.MetadataToken), flags: flags);
-		}
-		#endregion
+    Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
+    {
+      if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
+        return EmptyReferenceSegmentTask;
+      if (!(navigator.DataItem is IProperty property))
+        return EmptyReferenceSegmentTask;
+      return MethodDefinitionNodeBuilder.DecompileAsync (data, MethodDefinitionNodeBuilder.GetAssemblyLoader (navigator), b => b.Decompile (property.MetadataToken), flags: flags);
+    }
+    #endregion
 
-	}
+  }
 }

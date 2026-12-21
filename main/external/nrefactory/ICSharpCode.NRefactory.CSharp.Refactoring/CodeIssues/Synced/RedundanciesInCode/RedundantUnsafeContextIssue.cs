@@ -31,128 +31,128 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Redundant 'unsafe' modifier",
-		Description = "Unsafe modifier in redundant in unsafe context or when no unsafe constructs are used.",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RedundantUnsafeContext")]
-	public class RedundantUnsafeContextIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Redundant 'unsafe' modifier",
+    Description = "Unsafe modifier in redundant in unsafe context or when no unsafe constructs are used.",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RedundantUnsafeContext")]
+  public class RedundantUnsafeContextIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantUnsafeContextIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantUnsafeContextIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			class UnsafeState 
-			{
-				public bool InUnsafeContext;
-				public bool UseUnsafeConstructs;
+      class UnsafeState 
+      {
+        public bool InUnsafeContext;
+        public bool UseUnsafeConstructs;
 
-				public UnsafeState(bool inUnsafeContext)
-				{
-					this.InUnsafeContext = inUnsafeContext;
-					this.UseUnsafeConstructs = false;
-				}
+        public UnsafeState(bool inUnsafeContext)
+        {
+          this.InUnsafeContext = inUnsafeContext;
+          this.UseUnsafeConstructs = false;
+        }
 
-				public override string ToString()
-				{
-					return string.Format("[UnsafeState: InUnsafeContext={0}, UseUnsafeConstructs={1}]", InUnsafeContext, UseUnsafeConstructs);
-				}
-			}
+        public override string ToString()
+        {
+          return string.Format("[UnsafeState: InUnsafeContext={0}, UseUnsafeConstructs={1}]", InUnsafeContext, UseUnsafeConstructs);
+        }
+      }
 
-			readonly Stack<UnsafeState> unsafeStateStack = new Stack<UnsafeState> ();
+      readonly Stack<UnsafeState> unsafeStateStack = new Stack<UnsafeState> ();
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				bool unsafeIsRedundant = false;
-				if (unsafeStateStack.Count > 0) {
-					var curState = unsafeStateStack.Peek();
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        bool unsafeIsRedundant = false;
+        if (unsafeStateStack.Count > 0) {
+          var curState = unsafeStateStack.Peek();
 
-					unsafeIsRedundant |= typeDeclaration.HasModifier(Modifiers.Unsafe);
+          unsafeIsRedundant |= typeDeclaration.HasModifier(Modifiers.Unsafe);
 
-					unsafeStateStack.Push(new UnsafeState (curState.InUnsafeContext)); 
-				} else {
-					unsafeStateStack.Push(new UnsafeState (typeDeclaration.HasModifier(Modifiers.Unsafe))); 
-				}
+          unsafeStateStack.Push(new UnsafeState (curState.InUnsafeContext)); 
+        } else {
+          unsafeStateStack.Push(new UnsafeState (typeDeclaration.HasModifier(Modifiers.Unsafe))); 
+        }
 
-				base.VisitTypeDeclaration(typeDeclaration);
+        base.VisitTypeDeclaration(typeDeclaration);
 
-				var state = unsafeStateStack.Pop();
-				unsafeIsRedundant = typeDeclaration.HasModifier(Modifiers.Unsafe) && !state.UseUnsafeConstructs;
-				if (unsafeIsRedundant) {
-					AddIssue(new CodeIssue(
-						typeDeclaration.ModifierTokens.First (t => t.Modifier == Modifiers.Unsafe),
-						ctx.TranslateString("'unsafe' modifier is redundant."), 
-						ctx.TranslateString("Remove redundant 'unsafe' modifier"), 
-						script => script.ChangeModifier(typeDeclaration, typeDeclaration.Modifiers & ~Modifiers.Unsafe)
-					) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
+        var state = unsafeStateStack.Pop();
+        unsafeIsRedundant = typeDeclaration.HasModifier(Modifiers.Unsafe) && !state.UseUnsafeConstructs;
+        if (unsafeIsRedundant) {
+          AddIssue(new CodeIssue(
+            typeDeclaration.ModifierTokens.First (t => t.Modifier == Modifiers.Unsafe),
+            ctx.TranslateString("'unsafe' modifier is redundant."), 
+            ctx.TranslateString("Remove redundant 'unsafe' modifier"), 
+            script => script.ChangeModifier(typeDeclaration, typeDeclaration.Modifiers & ~Modifiers.Unsafe)
+          ) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
 
-			public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
-			{
-				base.VisitFixedFieldDeclaration(fixedFieldDeclaration);
-				unsafeStateStack.Peek().UseUnsafeConstructs = true;
-			}
+      public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
+      {
+        base.VisitFixedFieldDeclaration(fixedFieldDeclaration);
+        unsafeStateStack.Peek().UseUnsafeConstructs = true;
+      }
 
-			public override void VisitComposedType(ComposedType composedType)
-			{
-				base.VisitComposedType(composedType);
-				if (composedType.PointerRank > 0)
-					unsafeStateStack.Peek().UseUnsafeConstructs = true;
-			}
+      public override void VisitComposedType(ComposedType composedType)
+      {
+        base.VisitComposedType(composedType);
+        if (composedType.PointerRank > 0)
+          unsafeStateStack.Peek().UseUnsafeConstructs = true;
+      }
 
-			public override void VisitFixedStatement(FixedStatement fixedStatement)
-			{
-				base.VisitFixedStatement(fixedStatement);
+      public override void VisitFixedStatement(FixedStatement fixedStatement)
+      {
+        base.VisitFixedStatement(fixedStatement);
 
-				unsafeStateStack.Peek().UseUnsafeConstructs = true;
-			}
+        unsafeStateStack.Peek().UseUnsafeConstructs = true;
+      }
 
-			public override void VisitSizeOfExpression(SizeOfExpression sizeOfExpression)
-			{
-				base.VisitSizeOfExpression(sizeOfExpression);
-				unsafeStateStack.Peek().UseUnsafeConstructs = true;
-			}
+      public override void VisitSizeOfExpression(SizeOfExpression sizeOfExpression)
+      {
+        base.VisitSizeOfExpression(sizeOfExpression);
+        unsafeStateStack.Peek().UseUnsafeConstructs = true;
+      }
 
-			public override void VisitUnaryOperatorExpression(UnaryOperatorExpression unaryOperatorExpression)
-			{
-				base.VisitUnaryOperatorExpression(unaryOperatorExpression);
-				if (unaryOperatorExpression.Operator == UnaryOperatorType.AddressOf ||
-				    unaryOperatorExpression.Operator == UnaryOperatorType.Dereference)
-					unsafeStateStack.Peek().UseUnsafeConstructs = true;
-			}
-		
-			public override void VisitUnsafeStatement(UnsafeStatement unsafeStatement)
-			{
-				unsafeStateStack.Peek().UseUnsafeConstructs = true;
-				bool isRedundant = unsafeStateStack.Peek().InUnsafeContext;
-				unsafeStateStack.Push(new UnsafeState (true)); 
-				base.VisitUnsafeStatement(unsafeStatement);
-				isRedundant |= !unsafeStateStack.Pop().UseUnsafeConstructs;
+      public override void VisitUnaryOperatorExpression(UnaryOperatorExpression unaryOperatorExpression)
+      {
+        base.VisitUnaryOperatorExpression(unaryOperatorExpression);
+        if (unaryOperatorExpression.Operator == UnaryOperatorType.AddressOf ||
+            unaryOperatorExpression.Operator == UnaryOperatorType.Dereference)
+          unsafeStateStack.Peek().UseUnsafeConstructs = true;
+      }
+    
+      public override void VisitUnsafeStatement(UnsafeStatement unsafeStatement)
+      {
+        unsafeStateStack.Peek().UseUnsafeConstructs = true;
+        bool isRedundant = unsafeStateStack.Peek().InUnsafeContext;
+        unsafeStateStack.Push(new UnsafeState (true)); 
+        base.VisitUnsafeStatement(unsafeStatement);
+        isRedundant |= !unsafeStateStack.Pop().UseUnsafeConstructs;
 
-				if (isRedundant) {
-					AddIssue(new CodeIssue(
-						unsafeStatement.UnsafeToken,
-						ctx.TranslateString("'unsafe' statement is redundant."), 
-						ctx.TranslateString("Replace 'unsafe' statement with it's body"), 
-						s => {
-							s.Remove(unsafeStatement.UnsafeToken);
-							s.Remove(unsafeStatement.Body.LBraceToken);
-							s.Remove(unsafeStatement.Body.RBraceToken);
-							s.FormatText(unsafeStatement.Parent);
-						}
-					));
-				}
-			}
-		}
-	}
+        if (isRedundant) {
+          AddIssue(new CodeIssue(
+            unsafeStatement.UnsafeToken,
+            ctx.TranslateString("'unsafe' statement is redundant."), 
+            ctx.TranslateString("Replace 'unsafe' statement with it's body"), 
+            s => {
+              s.Remove(unsafeStatement.UnsafeToken);
+              s.Remove(unsafeStatement.Body.LBraceToken);
+              s.Remove(unsafeStatement.Body.RBraceToken);
+              s.FormatText(unsafeStatement.Parent);
+            }
+          ));
+        }
+      }
+    }
+  }
 }

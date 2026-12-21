@@ -29,8 +29,8 @@ using System.Net.Http;
 
 namespace MonoDevelop.Core.Web
 {
-	public abstract class HttpMessageHandlerProvider
-	{
-		public abstract HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings);
-	}
+  public abstract class HttpMessageHandlerProvider
+  {
+    public abstract HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings);
+  }
 }

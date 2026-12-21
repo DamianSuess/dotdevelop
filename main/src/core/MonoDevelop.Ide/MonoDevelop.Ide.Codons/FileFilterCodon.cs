@@ -31,18 +31,18 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description="A file filter to be used in the Open File dialog.")]
-	class FileFilterCodon : TypeExtensionNode
-	{
-		[NodeAttribute ("_label", true, "Display name of the filter.", Localizable=true)]
-		string filtername = null;
-		
-		[NodeAttribute("extensions", true, "Extensions to use as filter.")]
-		string[] extensions = null;
-		
-		public override object CreateInstance ()
-		{
-			return StringParserService.Parse (filtername) + "|" + String.Join (";", extensions);
-		}
-	}
+  [ExtensionNode (Description="A file filter to be used in the Open File dialog.")]
+  class FileFilterCodon : TypeExtensionNode
+  {
+    [NodeAttribute ("_label", true, "Display name of the filter.", Localizable=true)]
+    string filtername = null;
+    
+    [NodeAttribute("extensions", true, "Extensions to use as filter.")]
+    string[] extensions = null;
+    
+    public override object CreateInstance ()
+    {
+      return StringParserService.Parse (filtername) + "|" + String.Join (";", extensions);
+    }
+  }
 }

@@ -30,10 +30,10 @@ using System;
 
 namespace MonoDevelop.Ide.Tasks
 {
-	public enum TaskPriority
-	{
-		Low,
-		Normal,
-		High
-	}
+  public enum TaskPriority
+  {
+    Low,
+    Normal,
+    High
+  }
 }

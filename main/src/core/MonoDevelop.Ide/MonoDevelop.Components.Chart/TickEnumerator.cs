@@ -30,17 +30,17 @@ using System;
 
 namespace MonoDevelop.Components.Chart
 {
-	public abstract class TickEnumerator
-	{
-		internal Axis axis;
+  public abstract class TickEnumerator
+  {
+    internal Axis axis;
 
-		public abstract void Init (double startValue);
-		public abstract void MoveNext ();
-		public abstract void MovePrevious ();
-		public abstract double CurrentValue { get; }
-		
-		public virtual string CurrentLabel {
-			get { return axis.GetValueLabel (CurrentValue); }
-		}
-	}
+    public abstract void Init (double startValue);
+    public abstract void MoveNext ();
+    public abstract void MovePrevious ();
+    public abstract double CurrentValue { get; }
+    
+    public virtual string CurrentLabel {
+      get { return axis.GetValueLabel (CurrentValue); }
+    }
+  }
 }

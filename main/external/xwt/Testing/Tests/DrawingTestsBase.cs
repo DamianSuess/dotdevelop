@@ -33,36 +33,36 @@ using System.Collections.Generic;
 
 namespace Xwt
 {
-	public class DrawingTestsBase
-	{
-		protected ImageBuilder builder;
-		protected Context context;
+  public class DrawingTestsBase
+  {
+    protected ImageBuilder builder;
+    protected Context context;
 
-		protected void InitBlank (int width = 50, int height = 50)
-		{
-			if (builder != null)
-				builder.Dispose ();
+    protected void InitBlank (int width = 50, int height = 50)
+    {
+      if (builder != null)
+        builder.Dispose ();
 
-			builder = new ImageBuilder (width, height);
-			context = builder.Context;
-			context.Rectangle (0, 0, width, height);
-			context.SetColor (Colors.White);
-			context.Fill ();
-			context.SetColor (Colors.Black);
-			context.SetLineWidth (1);
-		}
+      builder = new ImageBuilder (width, height);
+      context = builder.Context;
+      context.Rectangle (0, 0, width, height);
+      context.SetColor (Colors.White);
+      context.Fill ();
+      context.SetColor (Colors.Black);
+      context.SetLineWidth (1);
+    }
 
-		protected void CheckImage (string refImageName, double scaleFactor = 1)
-		{
-			if (builder == null)
-				return;
-			var img = builder.ToBitmap (scaleFactor);
-			builder.Dispose ();
-			builder = null;
+    protected void CheckImage (string refImageName, double scaleFactor = 1)
+    {
+      if (builder == null)
+        return;
+      var img = builder.ToBitmap (scaleFactor);
+      builder.Dispose ();
+      builder = null;
 
-			ReferenceImageManager.CheckImage (refImageName, img);
-		}
+      ReferenceImageManager.CheckImage (refImageName, img);
+    }
 
-	}
+  }
 }
 

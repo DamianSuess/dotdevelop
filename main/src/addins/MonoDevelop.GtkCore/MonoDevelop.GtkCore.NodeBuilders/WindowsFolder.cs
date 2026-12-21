@@ -32,47 +32,47 @@ using MonoDevelop.GtkCore.GuiBuilder;
 
 namespace MonoDevelop.GtkCore.NodeBuilders
 {
-	class WindowsFolder
-	{
-		Project project;
-		GuiBuilderProject gproject;
-		
-		public event EventHandler Changed;
-		
-		public WindowsFolder (Project project)
-		{
-			this.project = project;
-			GtkDesignInfo info = GtkDesignInfo.FromProject (project);
-			
-			gproject = info.GuiBuilderProject;
-			gproject.Changed += OnUpdateFiles;
-		}
-		
-		public void Dispose ()
-		{
-			gproject.Changed -= OnUpdateFiles;
-		}
-		
-		void OnUpdateFiles (object s, EventArgs args)
-		{
-			if (Changed != null) Changed (this, EventArgs.Empty);
-		}
-		
-		public Project Project {
-			get { return project; }
-		}
+  class WindowsFolder
+  {
+    Project project;
+    GuiBuilderProject gproject;
+    
+    public event EventHandler Changed;
+    
+    public WindowsFolder (Project project)
+    {
+      this.project = project;
+      GtkDesignInfo info = GtkDesignInfo.FromProject (project);
+      
+      gproject = info.GuiBuilderProject;
+      gproject.Changed += OnUpdateFiles;
+    }
+    
+    public void Dispose ()
+    {
+      gproject.Changed -= OnUpdateFiles;
+    }
+    
+    void OnUpdateFiles (object s, EventArgs args)
+    {
+      if (Changed != null) Changed (this, EventArgs.Empty);
+    }
+    
+    public Project Project {
+      get { return project; }
+    }
 
-		public override bool Equals (object obj)
-		{
-			WindowsFolder wf = obj as WindowsFolder;
-			return wf != null && wf.project == project;
-		}
+    public override bool Equals (object obj)
+    {
+      WindowsFolder wf = obj as WindowsFolder;
+      return wf != null && wf.project == project;
+    }
 
-		public override int GetHashCode ( )
-		{
-			unchecked {
-				return project.GetHashCode () * 234;
-			}
-		}
-	}
+    public override int GetHashCode ( )
+    {
+      unchecked {
+        return project.GetHashCode () * 234;
+      }
+    }
+  }
 }

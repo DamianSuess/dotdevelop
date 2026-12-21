@@ -31,28 +31,28 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.VersionControl
 {
-	public class VersionControlSolutionOptionsPanel : OptionsPanel
-	{
-		Xwt.CheckBox disableVersionControl;
+  public class VersionControlSolutionOptionsPanel : OptionsPanel
+  {
+    Xwt.CheckBox disableVersionControl;
 
-		public override Control CreatePanelWidget ()
-		{
-			Xwt.VBox box = new Xwt.VBox ();
-			box.Spacing = 6;
-			box.Margin = 12;
+    public override Control CreatePanelWidget ()
+    {
+      Xwt.VBox box = new Xwt.VBox ();
+      box.Spacing = 6;
+      box.Margin = 12;
 
-			disableVersionControl = new Xwt.CheckBox (GettextCatalog.GetString ("Disable Version Control for this solution")) {
-				Active = VersionControlService.IsSolutionDisabled ((Solution)DataObject),
-			};
-			box.PackStart (disableVersionControl);
-			box.Show ();
-			return box.ToGtkWidget ();
-		}
+      disableVersionControl = new Xwt.CheckBox (GettextCatalog.GetString ("Disable Version Control for this solution")) {
+        Active = VersionControlService.IsSolutionDisabled ((Solution)DataObject),
+      };
+      box.PackStart (disableVersionControl);
+      box.Show ();
+      return box.ToGtkWidget ();
+    }
 
-		public override void ApplyChanges ()
-		{
-			VersionControlService.SetSolutionDisabled ((Solution)DataObject, disableVersionControl.Active);
-			VersionControlService.SaveConfiguration ();
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      VersionControlService.SetSolutionDisabled ((Solution)DataObject, disableVersionControl.Active);
+      VersionControlService.SaveConfiguration ();
+    }
+  }
 }

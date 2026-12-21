@@ -3,12 +3,12 @@ using Mono.Addins;
 
 namespace FileExtender
 {
-	[Extension]
-	class ExtraFileContent: IExtraFileContent
-	{
-		public string Content {
-			get { return "extended content"; }
-		}
+  [Extension]
+  class ExtraFileContent: IExtraFileContent
+  {
+    public string Content {
+      get { return "extended content"; }
+    }
 
-	}
+  }
 }

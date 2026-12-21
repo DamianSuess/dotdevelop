@@ -27,30 +27,30 @@ using System;
 
 namespace Xwt
 {
-	public abstract class ScrollbarTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return CreateScrollbar ();
-		}
+  public abstract class ScrollbarTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return CreateScrollbar ();
+    }
 
-		public abstract Scrollbar CreateScrollbar ();
-	}
+    public abstract Scrollbar CreateScrollbar ();
+  }
 
-	public class HScrollbarTests: ScrollbarTests
-	{
-		public override Scrollbar CreateScrollbar ()
-		{
-			return new HScrollbar ();
-		}
-	}
-	
-	public class VScrollbarTests: ScrollbarTests
-	{
-		public override Scrollbar CreateScrollbar ()
-		{
-			return new VScrollbar ();
-		}
-	}
+  public class HScrollbarTests: ScrollbarTests
+  {
+    public override Scrollbar CreateScrollbar ()
+    {
+      return new HScrollbar ();
+    }
+  }
+  
+  public class VScrollbarTests: ScrollbarTests
+  {
+    public override Scrollbar CreateScrollbar ()
+    {
+      return new VScrollbar ();
+    }
+  }
 }
 

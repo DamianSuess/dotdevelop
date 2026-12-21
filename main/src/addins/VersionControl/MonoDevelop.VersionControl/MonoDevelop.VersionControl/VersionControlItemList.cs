@@ -31,54 +31,54 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.VersionControl
 {
-	public class VersionControlItemList: List<VersionControlItem>
-	{
-		public VersionControlItemList[] SplitByRepository ()
-		{
-			Dictionary<Repository, VersionControlItemList> t = new Dictionary<Repository, VersionControlItemList> ();
-			foreach (VersionControlItem it in this) {
-				VersionControlItemList list;
-				if (!t.TryGetValue (it.Repository, out list)) {
-					list = new VersionControlItemList ();
-					t [it.Repository] = list;
-				}
-				list.Add (it);
-			}
+  public class VersionControlItemList: List<VersionControlItem>
+  {
+    public VersionControlItemList[] SplitByRepository ()
+    {
+      Dictionary<Repository, VersionControlItemList> t = new Dictionary<Repository, VersionControlItemList> ();
+      foreach (VersionControlItem it in this) {
+        VersionControlItemList list;
+        if (!t.TryGetValue (it.Repository, out list)) {
+          list = new VersionControlItemList ();
+          t [it.Repository] = list;
+        }
+        list.Add (it);
+      }
 
-			return t.Values.ToArray ();
-		}
+      return t.Values.ToArray ();
+    }
 
-		public VersionControlItemList GetFiles ()
-		{
-			VersionControlItemList paths = new VersionControlItemList ();
-			foreach (VersionControlItem it in this) {
-				if (!it.IsDirectory)
-					paths.Add (it);
-			}
-			return paths;
-		}
+    public VersionControlItemList GetFiles ()
+    {
+      VersionControlItemList paths = new VersionControlItemList ();
+      foreach (VersionControlItem it in this) {
+        if (!it.IsDirectory)
+          paths.Add (it);
+      }
+      return paths;
+    }
 
-		public VersionControlItemList GetDirectories ()
-		{
-			VersionControlItemList paths = new VersionControlItemList ();
-			foreach (VersionControlItem it in this) {
-				if (it.IsDirectory)
-					paths.Add (it);
-			}
-			return paths;
-		}
+    public VersionControlItemList GetDirectories ()
+    {
+      VersionControlItemList paths = new VersionControlItemList ();
+      foreach (VersionControlItem it in this) {
+        if (it.IsDirectory)
+          paths.Add (it);
+      }
+      return paths;
+    }
 
-		public FilePath[] Paths {
-			get {
-				return this.Select (v => v.Path).ToArray ();
-			}
-		}
+    public FilePath[] Paths {
+      get {
+        return this.Select (v => v.Path).ToArray ();
+      }
+    }
 
-		// Finds the most specific ancestor path of a set of version control items.
-		// Returns FilePath.Null if no parent is found.
-		public FilePath FindMostSpecificParent ()
-		{
-			return FilePath.GetCommonRootPath (Paths);
-		}
-	}
+    // Finds the most specific ancestor path of a set of version control items.
+    // Returns FilePath.Null if no parent is found.
+    public FilePath FindMostSpecificParent ()
+    {
+      return FilePath.GetCommonRootPath (Paths);
+    }
+  }
 }

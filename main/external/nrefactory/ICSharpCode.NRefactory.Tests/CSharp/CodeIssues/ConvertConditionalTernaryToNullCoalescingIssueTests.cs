@@ -31,24 +31,24 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertConditionalTernaryToNullCoalescingIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"class Foo
+  [TestFixture]
+  public class ConvertConditionalTernaryToNullCoalescingIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = str != null ? str : ""default"";
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
 
-			CheckFix (context, issues [0], @"class Foo
+      CheckFix (context, issues [0], @"class Foo
 {
 	void Bar (string str)
 	{
@@ -56,23 +56,23 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }");
 
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase2 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCase2 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = null != str ? str : ""default"";
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			
-			CheckFix (context, issues [0], @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      
+      CheckFix (context, issues [0], @"class Foo
 {
 	void Bar (string str)
 	{
@@ -80,53 +80,53 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }");
 
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase3 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCase3 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = null == str ? ""default"" : str;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			
-			CheckFix (context, issues [0], @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      
+      CheckFix (context, issues [0], @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = str ?? ""default"";
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase4 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCase4 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = str == null ? ""default"" : str;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			
-			CheckFix (context, issues [0], @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ConvertConditionalTernaryToNullCoalescingIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      
+      CheckFix (context, issues [0], @"class Foo
 {
 	void Bar (string str)
 	{
 		string c = str ?? ""default"";
 	}
 }");
-		}
+    }
 
         [Test]
         public void TestDisable()
@@ -143,11 +143,11 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
             var issues = GetIssues(new ConvertConditionalTernaryToNullCoalescingIssue(), input, out context);
             Assert.AreEqual(0, issues.Count);
         }
-	
-		[Test]
-		public void TestCastCase ()
-		{
-			Test<ConvertConditionalTernaryToNullCoalescingIssue>(@"class Foo
+  
+    [Test]
+    public void TestCastCase ()
+    {
+      Test<ConvertConditionalTernaryToNullCoalescingIssue>(@"class Foo
 {
 	void Bar (Foo o, Bar b)
 	{
@@ -160,12 +160,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		IDisposable c = (IDisposable)o ?? b;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCastCase2 ()
-		{
-			Test<ConvertConditionalTernaryToNullCoalescingIssue>(@"class Foo
+    [Test]
+    public void TestCastCase2 ()
+    {
+      Test<ConvertConditionalTernaryToNullCoalescingIssue>(@"class Foo
 {
 	void Bar (Foo o, Bar b)
 	{
@@ -178,8 +178,8 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		IDisposable c = (IDisposable)o ?? b;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

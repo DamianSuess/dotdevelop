@@ -1,21 +1,21 @@
 <?xml version="1.0"?>
-<Template	Originator="Michael Hutchinson"
-			Created="2006/06/09"
-			LastModified="2007/09/05">
+<Template  Originator="Michael Hutchinson"
+      Created="2006/06/09"
+      LastModified="2007/09/05">
 
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>Web Form with CodeBehind</_Name>
-		<Icon>md-html-file-icon</Icon>
-		<_Category>ASP.NET Web Forms</_Category>
-		<LanguageName>C#</LanguageName>
-		<ProjectType>AspNetApp</ProjectType>
-		<_Description>Creates an ASP.NET Web Form with a CodeBehind class.</_Description>
-	</TemplateConfiguration>
-	
-	<!-- Template Content -->
-	<TemplateFiles>
-		<File name="${Name}.aspx" DefaultExtension=".aspx">
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>Web Form with CodeBehind</_Name>
+    <Icon>md-html-file-icon</Icon>
+    <_Category>ASP.NET Web Forms</_Category>
+    <LanguageName>C#</LanguageName>
+    <ProjectType>AspNetApp</ProjectType>
+    <_Description>Creates an ASP.NET Web Form with a CodeBehind class.</_Description>
+  </TemplateConfiguration>
+  
+  <!-- Template Content -->
+  <TemplateFiles>
+    <File name="${Name}.aspx" DefaultExtension=".aspx">
 <![CDATA[<%@ Page Language="C#" Inherits="${Namespace}.${EscapedIdentifier}" %>
 <!DOCTYPE html>
 <html>
@@ -28,8 +28,8 @@
 </body>
 </html>
 ]]>
-		</File>
-		<File name="${Name}.aspx.cs" DependsOn="${Name}.aspx" >
+    </File>
+    <File name="${Name}.aspx.cs" DependsOn="${Name}.aspx" >
 <![CDATA[using System;
 using System.Web;
 using System.Web.UI;
@@ -42,9 +42,9 @@ namespace ${Namespace} {
 	}
 }
 ]]>
-		</File>
-		<File name="${Name}.aspx.designer.cs" ShowAutogenerationNotice="True" 
-			AddStandardHeader="False" SuppressAutoOpen="True" DependsOn="${Name}.aspx" >
+    </File>
+    <File name="${Name}.aspx.designer.cs" ShowAutogenerationNotice="True" 
+      AddStandardHeader="False" SuppressAutoOpen="True" DependsOn="${Name}.aspx" >
 <![CDATA[using System;
 using System.Web;
 using System.Web.UI;
@@ -57,6 +57,6 @@ namespace ${Namespace} {
 	}
 }
 ]]>
-		</File>
-	</TemplateFiles>
+    </File>
+  </TemplateFiles>
 </Template>

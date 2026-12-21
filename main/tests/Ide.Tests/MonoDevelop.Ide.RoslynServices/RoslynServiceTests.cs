@@ -36,39 +36,39 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[TestFixture]
-	[RequireService (typeof (CompositionManager))]
-	public class RoslynServiceTests : IdeTestBase
-	{
-		[TestCase (true)]
-		[TestCase (false)]
-		public async Task TestForegroundThread (bool inBg)
-		{
-			var context = CompositionManager.Instance.GetExportedValue<IThreadingContext> ();
-			var obj = new ForegroundThreadAffinitizedObject (context, false);
+  [TestFixture]
+  [RequireService (typeof (CompositionManager))]
+  public class RoslynServiceTests : IdeTestBase
+  {
+    [TestCase (true)]
+    [TestCase (false)]
+    public async Task TestForegroundThread (bool inBg)
+    {
+      var context = CompositionManager.Instance.GetExportedValue<IThreadingContext> ();
+      var obj = new ForegroundThreadAffinitizedObject (context, false);
 
-			var roslynContext = obj.ThreadingContext.JoinableTaskContext;
-			Assert.AreSame (Runtime.MainThread, roslynContext.MainThread);
-			Assert.IsTrue (obj.IsForeground ());
+      var roslynContext = obj.ThreadingContext.JoinableTaskContext;
+      Assert.AreSame (Runtime.MainThread, roslynContext.MainThread);
+      Assert.IsTrue (obj.IsForeground ());
 
-			await Task.Run (() => {
-				Assert.IsFalse (obj.IsForeground ());
-			});
+      await Task.Run (() => {
+        Assert.IsFalse (obj.IsForeground ());
+      });
 
-			int x = 0;
-			await obj.InvokeBelowInputPriorityAsync (() => {
-				Assert.IsTrue (obj.IsForeground ());
-				x++;
-			});
+      int x = 0;
+      await obj.InvokeBelowInputPriorityAsync (() => {
+        Assert.IsTrue (obj.IsForeground ());
+        x++;
+      });
 
-			Assert.AreEqual (1, x);
+      Assert.AreEqual (1, x);
 
-			await Task.Run (() => obj.InvokeBelowInputPriorityAsync (() => {
-				Assert.IsTrue (obj.IsForeground ());
-				x++;
-			}));
+      await Task.Run (() => obj.InvokeBelowInputPriorityAsync (() => {
+        Assert.IsTrue (obj.IsForeground ());
+        x++;
+      }));
 
-			Assert.AreEqual (2, x);
-		}
-	}
+      Assert.AreEqual (2, x);
+    }
+  }
 }

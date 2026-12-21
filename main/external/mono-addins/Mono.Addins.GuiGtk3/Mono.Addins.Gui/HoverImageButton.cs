@@ -87,8 +87,8 @@ namespace Mono.Addins.GuiGtk3
             }
 
             changing_style = true;
-			if (normal_pixbuf == null)
-	            LoadPixbufs();
+      if (normal_pixbuf == null)
+              LoadPixbufs();
             changing_style = false;
         }
 
@@ -149,9 +149,9 @@ namespace Mono.Addins.GuiGtk3
 
         public new void Draw (Cairo.Context cr)
         {
-			base.Draw (cr);
+      base.Draw (cr);
 
-			PropagateDraw (Child, cr);
+      PropagateDraw (Child, cr);
 
             if(HasFocus && draw_focus) {
                 Style.PaintFocus( cr, StateType.Normal, this, "button",
@@ -194,14 +194,14 @@ namespace Mono.Addins.GuiGtk3
             UpdateImage();
         }
 
-		public Gdk.Pixbuf Pixbuf {
-			get { return this.normal_pixbuf; }
-			set {
-				this.normal_pixbuf = value;
-				active_pixbuf = ColorShiftPixbuf(normal_pixbuf, 30);
-				UpdateImage();
-			}
-		}
+    public Gdk.Pixbuf Pixbuf {
+      get { return this.normal_pixbuf; }
+      set {
+        this.normal_pixbuf = value;
+        active_pixbuf = ColorShiftPixbuf(normal_pixbuf, 30);
+        UpdateImage();
+      }
+    }
 
 
         private static byte PixelClamp(int val)

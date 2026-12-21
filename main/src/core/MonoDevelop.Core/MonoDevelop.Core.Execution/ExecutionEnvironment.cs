@@ -31,38 +31,38 @@ using System.Diagnostics;
 
 namespace MonoDevelop.Core.Execution
 {
-	public class ExecutionEnvironment
-	{
-		Dictionary<string, string> variables;
-		
-		public ExecutionEnvironment ()
-		{
-			variables = new Dictionary<string, string> ();
-		}
-		
-		public ExecutionEnvironment (Dictionary<string, string> vars)
-		{
-			this.variables = vars;
-		}
-		
-		public Dictionary<string, string> Variables {
-			get { return variables; }
-		}
-		
-		public void MergeTo (ProcessStartInfo pinfo)
-		{
-			MergeTo (pinfo.EnvironmentVariables);
-		}
-		
-		public void MergeTo (StringDictionary vars)
-		{
-			foreach (KeyValuePair<string,string> ev in variables) {
-				if (ev.Value == null)
-					vars.Remove (ev.Key);
-				else
-					vars [ev.Key] = ev.Value;
-			}
-		}
-	}
+  public class ExecutionEnvironment
+  {
+    Dictionary<string, string> variables;
+    
+    public ExecutionEnvironment ()
+    {
+      variables = new Dictionary<string, string> ();
+    }
+    
+    public ExecutionEnvironment (Dictionary<string, string> vars)
+    {
+      this.variables = vars;
+    }
+    
+    public Dictionary<string, string> Variables {
+      get { return variables; }
+    }
+    
+    public void MergeTo (ProcessStartInfo pinfo)
+    {
+      MergeTo (pinfo.EnvironmentVariables);
+    }
+    
+    public void MergeTo (StringDictionary vars)
+    {
+      foreach (KeyValuePair<string,string> ev in variables) {
+        if (ev.Value == null)
+          vars.Remove (ev.Key);
+        else
+          vars [ev.Key] = ev.Value;
+      }
+    }
+  }
 }
 

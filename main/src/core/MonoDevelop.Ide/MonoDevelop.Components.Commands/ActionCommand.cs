@@ -33,92 +33,92 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.Commands
 {
-	public class ActionCommand: Command
-	{
-		ActionType type;
-		bool commandArray;
-		Type defaultHandlerType;
-		CommandHandler defaultHandler;
-		
-		RuntimeAddin defaultHandlerAddin;
-		string defaultHandlerTypeName;
-		
-		public ActionCommand ()
-		{
-		}
-		
-		public ActionCommand (object id, string text): base (id, text)
-		{
-		}
-		
-		public ActionCommand (object id, string text, IconId icon): base (id, text)
-		{
-			Icon = icon;
-		}
-		
-		public ActionCommand (object id, string text, IconId icon, string accelKey, ActionType type): base (id, text)
-		{
-			Icon = icon;
-			AccelKey = accelKey;
-			this.type = type;
-		}
-		
-		public ActionType ActionType {
-			get { return type; }
-			set { type = value; }
-		}
-		
-		public bool CommandArray {
-			get { return commandArray; }
-			set { commandArray = value; }
-		}
+  public class ActionCommand: Command
+  {
+    ActionType type;
+    bool commandArray;
+    Type defaultHandlerType;
+    CommandHandler defaultHandler;
+    
+    RuntimeAddin defaultHandlerAddin;
+    string defaultHandlerTypeName;
+    
+    public ActionCommand ()
+    {
+    }
+    
+    public ActionCommand (object id, string text): base (id, text)
+    {
+    }
+    
+    public ActionCommand (object id, string text, IconId icon): base (id, text)
+    {
+      Icon = icon;
+    }
+    
+    public ActionCommand (object id, string text, IconId icon, string accelKey, ActionType type): base (id, text)
+    {
+      Icon = icon;
+      AccelKey = accelKey;
+      this.type = type;
+    }
+    
+    public ActionType ActionType {
+      get { return type; }
+      set { type = value; }
+    }
+    
+    public bool CommandArray {
+      get { return commandArray; }
+      set { commandArray = value; }
+    }
 
-		public Type DefaultHandlerType {
-			get {
-				if (defaultHandlerType != null)
-					return defaultHandlerType;
-				if (defaultHandlerAddin != null)
-					return defaultHandlerType = defaultHandlerAddin.GetType (defaultHandlerTypeName, true);
-				return null;
-			}
-			set {
-				if (!typeof (CommandHandler).IsAssignableFrom (value))
-					throw new ArgumentException ("Value must be a subclass of CommandHandler (" + value + ")");
+    public Type DefaultHandlerType {
+      get {
+        if (defaultHandlerType != null)
+          return defaultHandlerType;
+        if (defaultHandlerAddin != null)
+          return defaultHandlerType = defaultHandlerAddin.GetType (defaultHandlerTypeName, true);
+        return null;
+      }
+      set {
+        if (!typeof (CommandHandler).IsAssignableFrom (value))
+          throw new ArgumentException ("Value must be a subclass of CommandHandler (" + value + ")");
 
-				defaultHandlerType = value;
-			}
-		}
-		
-		public void SetDefaultHandlerTypeInfo (RuntimeAddin addin, string typeName)
-		{
-			defaultHandlerAddin = addin;
-			defaultHandlerTypeName = typeName;
-		}
+        defaultHandlerType = value;
+      }
+    }
+    
+    public void SetDefaultHandlerTypeInfo (RuntimeAddin addin, string typeName)
+    {
+      defaultHandlerAddin = addin;
+      defaultHandlerTypeName = typeName;
+    }
 
-		public CommandHandler DefaultHandler {
-			get { return defaultHandler; }
-			set { defaultHandler = value; }
-		}
+    public CommandHandler DefaultHandler {
+      get { return defaultHandler; }
+      set { defaultHandler = value; }
+    }
 
-		internal void UpdateCommandInfo (CommandInfo info)
-		{
-			if (defaultHandler == null) {
-				if (DefaultHandlerType == null) {
-					info.Enabled = false;
-					if (!DisabledVisible)
-						info.Visible = false;
-					return;
-				}
-				defaultHandler = (CommandHandler)Activator.CreateInstance (DefaultHandlerType);
-			}
-			if (commandArray) {
-				info.ArrayInfo = new CommandArrayInfo (info);
-				defaultHandler.InternalUpdate (info.ArrayInfo);
-			} else
-				defaultHandler.InternalUpdate (info);
-		}
+    internal void UpdateCommandInfo (CommandInfo info)
+    {
+      if (defaultHandler == null) {
+        if (DefaultHandlerType == null) {
+          info.Enabled = false;
+          if (!DisabledVisible)
+            info.Visible = false;
+          return;
+        }
+        defaultHandler = (CommandHandler)Activator.CreateInstance (DefaultHandlerType);
+      }
+      if (commandArray) {
+        info.ArrayInfo = new CommandArrayInfo (info);
+        defaultHandler.InternalUpdate (info.ArrayInfo);
+      } else
+        defaultHandler.InternalUpdate (info);
+    }
 
-		internal RuntimeAddin RuntimeAddin => defaultHandlerAddin;
-	}
+    internal RuntimeAddin RuntimeAddin => defaultHandlerAddin;
+  }
 }
 

@@ -2,7 +2,7 @@
 // Unit tests for PreferXmlAbstractionsRule
 //
 // Authors:
-//	Cedric Vivier  <cedricv@neonux.com>
+//  Cedric Vivier  <cedricv@neonux.com>
 //
 // Copyright (C) 2009 Cedric Vivier
 //
@@ -40,95 +40,95 @@ using System.Xml.XPath;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class PreferXmlAbstractionsTest : MethodRuleTestFixture<PreferXmlAbstractionsRule> {
+  [TestFixture]
+  public class PreferXmlAbstractionsTest : MethodRuleTestFixture<PreferXmlAbstractionsRule> {
 
-		static bool raisedAnalyzeModuleEvent;
+    static bool raisedAnalyzeModuleEvent;
 
-		[SetUp]
-		public void RaiseAnalyzeModuleEvent ()
-		{
-			if (raisedAnalyzeModuleEvent)
-				return;
+    [SetUp]
+    public void RaiseAnalyzeModuleEvent ()
+    {
+      if (raisedAnalyzeModuleEvent)
+        return;
 
-			raisedAnalyzeModuleEvent = true;
-			((TestRunner) Runner).OnModule (DefinitionLoader.GetTypeDefinition<PreferXmlAbstractionsTest> ().Module);
-		}
+      raisedAnalyzeModuleEvent = true;
+      ((TestRunner) Runner).OnModule (DefinitionLoader.GetTypeDefinition<PreferXmlAbstractionsTest> ().Module);
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<PreferXmlAbstractionsTest> ("PrivateBadReturn");
-			AssertRuleDoesNotApply<PreferXmlAbstractionsTest> ("PrivateBadParameter");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<PreferXmlAbstractionsTest> ("PrivateBadReturn");
+      AssertRuleDoesNotApply<PreferXmlAbstractionsTest> ("PrivateBadParameter");
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleReturn");
-			AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleParameter");
-			AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleParameter2");
-			AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleOutParameter");
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleReturn");
+      AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleParameter");
+      AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleParameter2");
+      AssertRuleSuccess<PreferXmlAbstractionsTest> ("VisibleOutParameter");
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadReturn", 1);
-			AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadParameter", 1);
-			AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadParameters", 2);
-			AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadReturnAndParameter", 2);
-			AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadReturnAndParameter2", 2);
-		}
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadReturn", 1);
+      AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadParameter", 1);
+      AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadParameters", 2);
+      AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadReturnAndParameter", 2);
+      AssertRuleFailure<PreferXmlAbstractionsTest> ("VisibleBadReturnAndParameter2", 2);
+    }
 
-		private XmlDocument PrivateBadReturn ()
-		{
-			return null;
-		}
+    private XmlDocument PrivateBadReturn ()
+    {
+      return null;
+    }
 
-		private void PrivateBadParameter (XmlNode input)
-		{
-		}
+    private void PrivateBadParameter (XmlNode input)
+    {
+    }
 
-		public IXPathNavigable VisibleReturn ()
-		{
-			return null;
-		}
+    public IXPathNavigable VisibleReturn ()
+    {
+      return null;
+    }
 
-		protected void VisibleParameter (XmlReader input)
-		{
-		}
+    protected void VisibleParameter (XmlReader input)
+    {
+    }
 
-		public void VisibleParameter2 (IXPathNavigable input)
-		{
-		}
+    public void VisibleParameter2 (IXPathNavigable input)
+    {
+    }
 
-		public void VisibleOutParameter (out XmlDocument output)
-		{
-			output = null;
-		}
+    public void VisibleOutParameter (out XmlDocument output)
+    {
+      output = null;
+    }
 
-		public XmlDocument VisibleBadReturn ()
-		{
-			return null;
-		}
+    public XmlDocument VisibleBadReturn ()
+    {
+      return null;
+    }
 
-		public void VisibleBadParameter (XmlNode input)
-		{
-		}
+    public void VisibleBadParameter (XmlNode input)
+    {
+    }
 
-		protected void VisibleBadParameters (XmlNode input, XmlDocument doc)
-		{
-		}
+    protected void VisibleBadParameters (XmlNode input, XmlDocument doc)
+    {
+    }
 
-		public XmlNode VisibleBadReturnAndParameter (XmlDocument input)
-		{
-			return null;
-		}
+    public XmlNode VisibleBadReturnAndParameter (XmlDocument input)
+    {
+      return null;
+    }
 
-		public XPathDocument VisibleBadReturnAndParameter2 (XPathDocument doc)
-		{
-			return doc;
-		}
-	}
+    public XPathDocument VisibleBadReturnAndParameter2 (XPathDocument doc)
+    {
+      return doc;
+    }
+  }
 }

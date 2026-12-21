@@ -28,13 +28,13 @@ using System.Xml.Serialization;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	public class MetadataSource
-	{
-		[XmlAttribute]
-		public string Address { get; set; }
-		[XmlAttribute]
-		public string Protocol { get; set; }
-		[XmlAttribute]
-		public string SourceId { get; set; }
-	}
+  public class MetadataSource
+  {
+    [XmlAttribute]
+    public string Address { get; set; }
+    [XmlAttribute]
+    public string Protocol { get; set; }
+    [XmlAttribute]
+    public string SourceId { get; set; }
+  }
 }

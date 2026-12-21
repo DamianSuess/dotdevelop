@@ -31,175 +31,175 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.Commands
 {
-	public delegate void KeyBindingChangedEventHandler (object s, KeyBindingChangedEventArgs args);
-	
-	public abstract class Command
-	{
-		public static readonly object Separator = new Object ();
-		
-		object id;
-		string text;
-		string displayName;
-		string cachedDisplayName;
-		string description;
-		IconId icon;
-		string accelKey;
-		KeyBinding binding;
-		string category;
-		bool disabledVisible;
-		internal string AccelPath;
-		internal object HandlerData; // Used internally when dispatching the command
-		
-		public Command ()
-		{
-		}
-		
-		public Command (object id, string text)
-		{
-			this.id = CommandManager.ToCommandId (id);
-			this.text = text;
-		}
-		
-		public object Id {
-			get { return id; }
-			set { id = CommandManager.ToCommandId (value); }
-		}
-		
-		public string Text {
-			get { return text; }
-			set { text = value; cachedDisplayName = null; }
-		}
-		
-		public IconId Icon {
-			get { return icon; }
-			set { icon = value; }
-		}
-		
-		public string AccelKey {
-			get { return accelKey; }
-			set {
-				if (string.IsNullOrEmpty (value))
-					value = null;
-				
-				if (value == accelKey)
-					return;
-				
-				var oldKeyBinding = binding;
-				
-				if (value != null)
-					KeyBinding.TryParse (value, out binding);
-				else
-					binding = null;
-				
-				accelKey = value;
-				
-				if (KeyBindingChanged != null)
-					KeyBindingChanged (this, new KeyBindingChangedEventArgs (this, oldKeyBinding));
-			}
-		}
+  public delegate void KeyBindingChangedEventHandler (object s, KeyBindingChangedEventArgs args);
+  
+  public abstract class Command
+  {
+    public static readonly object Separator = new Object ();
+    
+    object id;
+    string text;
+    string displayName;
+    string cachedDisplayName;
+    string description;
+    IconId icon;
+    string accelKey;
+    KeyBinding binding;
+    string category;
+    bool disabledVisible;
+    internal string AccelPath;
+    internal object HandlerData; // Used internally when dispatching the command
+    
+    public Command ()
+    {
+    }
+    
+    public Command (object id, string text)
+    {
+      this.id = CommandManager.ToCommandId (id);
+      this.text = text;
+    }
+    
+    public object Id {
+      get { return id; }
+      set { id = CommandManager.ToCommandId (value); }
+    }
+    
+    public string Text {
+      get { return text; }
+      set { text = value; cachedDisplayName = null; }
+    }
+    
+    public IconId Icon {
+      get { return icon; }
+      set { icon = value; }
+    }
+    
+    public string AccelKey {
+      get { return accelKey; }
+      set {
+        if (string.IsNullOrEmpty (value))
+          value = null;
+        
+        if (value == accelKey)
+          return;
+        
+        var oldKeyBinding = binding;
+        
+        if (value != null)
+          KeyBinding.TryParse (value, out binding);
+        else
+          binding = null;
+        
+        accelKey = value;
+        
+        if (KeyBindingChanged != null)
+          KeyBindingChanged (this, new KeyBindingChangedEventArgs (this, oldKeyBinding));
+      }
+    }
 
-		string[] alternateAccelKeys;
-		KeyBinding[] alternateKeyBindings;
-		static readonly KeyBinding[] emptyBindings = new KeyBinding[0];
+    string[] alternateAccelKeys;
+    KeyBinding[] alternateKeyBindings;
+    static readonly KeyBinding[] emptyBindings = new KeyBinding[0];
 
-		public string[] AlternateAccelKeys {
-			get { return alternateAccelKeys; }
-			set { 
-				var oldKeybindings = alternateKeyBindings;
-				if (value == null || value.Length == 0) {
-					alternateKeyBindings = null;
-				} else {
-					alternateKeyBindings = new KeyBinding[value.Length];
-					for (int i = 0; i < value.Length; i++) {
-						KeyBinding b;
-						KeyBinding.TryParse (value[i], out b);
-						alternateKeyBindings [i] = b;
-					}
-				}
-				alternateAccelKeys = value; 
-				if (AlternateKeyBindingChanged != null)
-					AlternateKeyBindingChanged (this, new AlternateKeyBindingChangedEventArgs (this, oldKeybindings));
-			}
-		} 
+    public string[] AlternateAccelKeys {
+      get { return alternateAccelKeys; }
+      set { 
+        var oldKeybindings = alternateKeyBindings;
+        if (value == null || value.Length == 0) {
+          alternateKeyBindings = null;
+        } else {
+          alternateKeyBindings = new KeyBinding[value.Length];
+          for (int i = 0; i < value.Length; i++) {
+            KeyBinding b;
+            KeyBinding.TryParse (value[i], out b);
+            alternateKeyBindings [i] = b;
+          }
+        }
+        alternateAccelKeys = value; 
+        if (AlternateKeyBindingChanged != null)
+          AlternateKeyBindingChanged (this, new AlternateKeyBindingChangedEventArgs (this, oldKeybindings));
+      }
+    } 
 
-		public KeyBinding KeyBinding {
-			get { return binding; }
-		}
+    public KeyBinding KeyBinding {
+      get { return binding; }
+    }
 
-		public KeyBinding[] AlternateKeyBindings {
-			get { return alternateKeyBindings ?? emptyBindings; }
-		} 
+    public KeyBinding[] AlternateKeyBindings {
+      get { return alternateKeyBindings ?? emptyBindings; }
+    } 
 
-		
-		public bool DisabledVisible {
-			get { return disabledVisible; }
-			set { disabledVisible = value; }
-		}
+    
+    public bool DisabledVisible {
+      get { return disabledVisible; }
+      set { disabledVisible = value; }
+    }
 
-		public string DisplayName {
-			get {
-				if (string.IsNullOrWhiteSpace (displayName)) {
-					return cachedDisplayName ?? (cachedDisplayName = text.Replace ("_", string.Empty));
-				}
-				return displayName; 
-			}
-			set { displayName = value; }
-		}
-		
-		public string Description {
-			get { return description; }
-			set { description = value; }
-		}
-		
-		public string Category {
-			get { return category == null ? string.Empty : category; }
-			set { category = value; }
-		}
-		
-		public event KeyBindingChangedEventHandler KeyBindingChanged;
-		public event EventHandler<AlternateKeyBindingChangedEventArgs> AlternateKeyBindingChanged;
-	}
-	
-	public class KeyBindingChangedEventArgs  : EventArgs 
-	{
-		public KeyBindingChangedEventArgs (Command command, KeyBinding oldKeyBinding)
-		{
-			OldKeyBinding = oldKeyBinding;
-			Command = command;
-		}
+    public string DisplayName {
+      get {
+        if (string.IsNullOrWhiteSpace (displayName)) {
+          return cachedDisplayName ?? (cachedDisplayName = text.Replace ("_", string.Empty));
+        }
+        return displayName; 
+      }
+      set { displayName = value; }
+    }
+    
+    public string Description {
+      get { return description; }
+      set { description = value; }
+    }
+    
+    public string Category {
+      get { return category == null ? string.Empty : category; }
+      set { category = value; }
+    }
+    
+    public event KeyBindingChangedEventHandler KeyBindingChanged;
+    public event EventHandler<AlternateKeyBindingChangedEventArgs> AlternateKeyBindingChanged;
+  }
+  
+  public class KeyBindingChangedEventArgs  : EventArgs 
+  {
+    public KeyBindingChangedEventArgs (Command command, KeyBinding oldKeyBinding)
+    {
+      OldKeyBinding = oldKeyBinding;
+      Command = command;
+    }
 
-		public Command Command {
-			get; private set;
-		}
+    public Command Command {
+      get; private set;
+    }
 
-		public KeyBinding OldKeyBinding {
-			get; private set;
-		}
+    public KeyBinding OldKeyBinding {
+      get; private set;
+    }
 
-		public KeyBinding NewKeyBinding {
-			get { return Command.KeyBinding; }
-		}
-	}
+    public KeyBinding NewKeyBinding {
+      get { return Command.KeyBinding; }
+    }
+  }
 
-	public class AlternateKeyBindingChangedEventArgs : EventArgs 
-	{
-		public AlternateKeyBindingChangedEventArgs (Command command, KeyBinding[] oldKeyBinding)
-		{
-			OldKeyBinding = oldKeyBinding;
-			Command = command;
-		}
+  public class AlternateKeyBindingChangedEventArgs : EventArgs 
+  {
+    public AlternateKeyBindingChangedEventArgs (Command command, KeyBinding[] oldKeyBinding)
+    {
+      OldKeyBinding = oldKeyBinding;
+      Command = command;
+    }
 
-		public Command Command {
-			get; private set;
-		}
+    public Command Command {
+      get; private set;
+    }
 
-		public KeyBinding[] OldKeyBinding {
-			get; private set;
-		}
+    public KeyBinding[] OldKeyBinding {
+      get; private set;
+    }
 
-		public KeyBinding[] NewKeyBinding {
-			get { return Command.AlternateKeyBindings; }
-		}
-	}
+    public KeyBinding[] NewKeyBinding {
+      get { return Command.AlternateKeyBindings; }
+    }
+  }
 }
 

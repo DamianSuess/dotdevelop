@@ -29,36 +29,36 @@ using NUnit.Framework;
 
 namespace MonoDevelop.AspNet.Tests.WebForms
 {
-	[Ignore("TODO")]
-	[TestFixture]
-	class WebFormsSyntaxModeTests
-	{
-//		[Test]
-//		public void InvalidMimeTypeInScriptTypeAttribute ()
-//		{
-//			var doc = new TextDocument ();
-//			var syntaxMode = new WebFormsSyntaxMode ();
-//			syntaxMode.Document = doc;
-//			doc.Text = 
+  [Ignore("TODO")]
+  [TestFixture]
+  class WebFormsSyntaxModeTests
+  {
+//    [Test]
+//    public void InvalidMimeTypeInScriptTypeAttribute ()
+//    {
+//      var doc = new TextDocument ();
+//      var syntaxMode = new WebFormsSyntaxMode ();
+//      syntaxMode.Document = doc;
+//      doc.Text = 
 //@"<%@ Page Language=""C#"" Inherits=""AspnetTest.Default"" %>
 //<!DOCTYPE html>
 //<html>
 //<head runat=""server"">
-//	<title>Default</title>
+//  <title>Default</title>
 //</head>
 //<body>
-//	<form id=""form1"" runat=""server"">
-//		<asp:Button id=""button1"" runat=""server"" Text=""Click me!"" OnClick=""button1Clicked"" />
-//	</form>
-//	<script type=""></script>
+//  <form id=""form1"" runat=""server"">
+//    <asp:Button id=""button1"" runat=""server"" Text=""Click me!"" OnClick=""button1Clicked"" />
+//  </form>
+//  <script type=""></script>
 //</body>
 //</html>
 //";
-//			var style = new ColorScheme ();
-//			foreach (DocumentLine line in doc.Lines) {
-//				Assert.DoesNotThrow (() => syntaxMode.GetChunks (style, line, line.Offset, line.Length).ToList ());
-//			}
-//		}
-	}
+//      var style = new ColorScheme ();
+//      foreach (DocumentLine line in doc.Lines) {
+//        Assert.DoesNotThrow (() => syntaxMode.GetChunks (style, line, line.Offset, line.Length).ToList ());
+//      }
+//    }
+  }
 }
 

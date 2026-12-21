@@ -27,17 +27,17 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'string.EndsWith' is culture-aware",
-	                  Description = "Warns when a culture-aware 'EndsWith' call is used by default.",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Warning,
-	                  IsEnabledByDefault = false,
-	                  AnalysisDisableKeyword = "StringEndsWithIsCultureSpecific")]
-	public class StringEndsWithIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new StringIndexOfIsCultureSpecificIssue.GatherVisitor<StringEndsWithIsCultureSpecificIssue>(context, "EndsWith");
-		}
-	}
+  [IssueDescription("'string.EndsWith' is culture-aware",
+                    Description = "Warns when a culture-aware 'EndsWith' call is used by default.",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Warning,
+                    IsEnabledByDefault = false,
+                    AnalysisDisableKeyword = "StringEndsWithIsCultureSpecific")]
+  public class StringEndsWithIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new StringIndexOfIsCultureSpecificIssue.GatherVisitor<StringEndsWithIsCultureSpecificIssue>(context, "EndsWith");
+    }
+  }
 }

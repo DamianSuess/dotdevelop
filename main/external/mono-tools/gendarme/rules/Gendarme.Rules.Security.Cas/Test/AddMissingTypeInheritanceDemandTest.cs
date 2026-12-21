@@ -2,7 +2,7 @@
 // Unit tests for AddMissingTypeInheritanceDemandRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005,2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,138 +36,138 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security.Cas {
 
-	[TestFixture]
-	public class AddMissingTypeInheritanceDemandTest : TypeRuleTestFixture<AddMissingTypeInheritanceDemandRule> {
+  [TestFixture]
+  public class AddMissingTypeInheritanceDemandTest : TypeRuleTestFixture<AddMissingTypeInheritanceDemandRule> {
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-		class NonVisibleClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+    class NonVisibleClass {
 
-			public NonVisibleClass ()
-			{
-			}
-		}
+      public NonVisibleClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NonVisible ()
-		{
-			AssertRuleDoesNotApply<NonVisibleClass> ();
-		}
+    [Test]
+    public void NonVisible ()
+    {
+      AssertRuleDoesNotApply<NonVisibleClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-		public sealed class SealedClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+    public sealed class SealedClass {
 
-			public SealedClass ()
-			{
-			}
-		}
+      public SealedClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void Sealed ()
-		{
-			AssertRuleDoesNotApply<SealedClass> ();
-		}
+    [Test]
+    public void Sealed ()
+    {
+      AssertRuleDoesNotApply<SealedClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-		public class LinkDemandClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+    public class LinkDemandClass {
 
-			public LinkDemandClass ()
-			{
-			}
-		}
+      public LinkDemandClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void LinkDemand ()
-		{
-			AssertRuleDoesNotApply<LinkDemandClass> ();
-		}
+    [Test]
+    public void LinkDemand ()
+    {
+      AssertRuleDoesNotApply<LinkDemandClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-		public class LinkDemandVirtualMethodClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+    public class LinkDemandVirtualMethodClass {
 
-			public LinkDemandVirtualMethodClass ()
-			{
-			}
+      public LinkDemandVirtualMethodClass ()
+      {
+      }
 
-			public virtual void Virtual ()
-			{
-			}
-		}
+      public virtual void Virtual ()
+      {
+      }
+    }
 
-		[Test]
-		public void LinkDemandVirtualMethod ()
-		{
-			AssertRuleFailure<LinkDemandVirtualMethodClass> (1);
-		}
+    [Test]
+    public void LinkDemandVirtualMethod ()
+    {
+      AssertRuleFailure<LinkDemandVirtualMethodClass> (1);
+    }
 
-		[EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
-		public class InheritanceDemandClass {
+    [EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
+    public class InheritanceDemandClass {
 
-			public InheritanceDemandClass ()
-			{
-			}
+      public InheritanceDemandClass ()
+      {
+      }
 
-			public virtual void Virtual ()
-			{
-			}
-		}
+      public virtual void Virtual ()
+      {
+      }
+    }
 
-		[Test]
-		public void InheritanceDemand ()
-		{
-			AssertRuleDoesNotApply<InheritanceDemandClass> ();
-		}
+    [Test]
+    public void InheritanceDemand ()
+    {
+      AssertRuleDoesNotApply<InheritanceDemandClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-		[EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
-		public class NoIntersectionClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+    [EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
+    public class NoIntersectionClass {
 
-			public NoIntersectionClass ()
-			{
-			}
-		}
+      public NoIntersectionClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NoIntersection ()
-		{
-			AssertRuleDoesNotApply<NoIntersectionClass> ();
-		}
+    [Test]
+    public void NoIntersection ()
+    {
+      AssertRuleDoesNotApply<NoIntersectionClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-		[EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
-		public class NoIntersectionVirtualMethodClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+    [EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
+    public class NoIntersectionVirtualMethodClass {
 
-			public NoIntersectionVirtualMethodClass ()
-			{
-			}
+      public NoIntersectionVirtualMethodClass ()
+      {
+      }
 
-			public virtual void Virtual ()
-			{
-			}
-		}
+      public virtual void Virtual ()
+      {
+      }
+    }
 
-		[Test]
-		public void NoIntersectionVirtualMethod ()
-		{
-			AssertRuleFailure<NoIntersectionVirtualMethodClass> (1);
-		}
+    [Test]
+    public void NoIntersectionVirtualMethod ()
+    {
+      AssertRuleFailure<NoIntersectionVirtualMethodClass> (1);
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlAppDomain = true)]
-		[SecurityPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
-		public class IntersectionClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlAppDomain = true)]
+    [SecurityPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
+    public class IntersectionClass {
 
-			public IntersectionClass ()
-			{
-			}
+      public IntersectionClass ()
+      {
+      }
 
-			public virtual void Virtual ()
-			{
-			}
-		}
+      public virtual void Virtual ()
+      {
+      }
+    }
 
-		[Test]
-		public void Intersection ()
-		{
-			AssertRuleSuccess<IntersectionClass> ();
-		}
-	}
+    [Test]
+    public void Intersection ()
+    {
+      AssertRuleSuccess<IntersectionClass> ();
+    }
+  }
 }

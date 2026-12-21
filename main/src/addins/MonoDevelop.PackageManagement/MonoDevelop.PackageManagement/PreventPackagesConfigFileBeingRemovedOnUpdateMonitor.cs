@@ -31,41 +31,41 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	/// <summary>
-	/// When updating a package the packages.config file may be removed, if all packages are 
-	/// uninstalled during the update, which causes the version control system to mark the file as
-	/// deleted. During an update the packages.config file will be recreated so the version control
-	/// system should not mark it as deleted. This monitor class looks for the packages.config file
-	/// being removed, cancels the standard file deletion call to FileService.RemoveFile, and
-	/// removes the file itself.
-	/// </summary>
-	internal class PreventPackagesConfigFileBeingRemovedOnUpdateMonitor : IDisposable
-	{
-		IPackageManagementEvents packageManagementEvents;
-		IFileRemover fileRemover;
+  /// <summary>
+  /// When updating a package the packages.config file may be removed, if all packages are 
+  /// uninstalled during the update, which causes the version control system to mark the file as
+  /// deleted. During an update the packages.config file will be recreated so the version control
+  /// system should not mark it as deleted. This monitor class looks for the packages.config file
+  /// being removed, cancels the standard file deletion call to FileService.RemoveFile, and
+  /// removes the file itself.
+  /// </summary>
+  internal class PreventPackagesConfigFileBeingRemovedOnUpdateMonitor : IDisposable
+  {
+    IPackageManagementEvents packageManagementEvents;
+    IFileRemover fileRemover;
 
-		public PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
-			IPackageManagementEvents packageManagementEvents,
-			IFileRemover fileRemover)
-		{
-			this.packageManagementEvents = packageManagementEvents;
-			this.fileRemover = fileRemover;
+    public PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
+      IPackageManagementEvents packageManagementEvents,
+      IFileRemover fileRemover)
+    {
+      this.packageManagementEvents = packageManagementEvents;
+      this.fileRemover = fileRemover;
 
-			packageManagementEvents.FileRemoving += FileRemoving;
-		}
+      packageManagementEvents.FileRemoving += FileRemoving;
+    }
 
-		void FileRemoving (object sender, FileRemovingEventArgs e)
-		{
-			if (e.FileName.IsPackagesConfigFileName ()) {
-				e.IsCancelled = true;
-				fileRemover.RemoveFile (e.FileName);
-			}
-		}
+    void FileRemoving (object sender, FileRemovingEventArgs e)
+    {
+      if (e.FileName.IsPackagesConfigFileName ()) {
+        e.IsCancelled = true;
+        fileRemover.RemoveFile (e.FileName);
+      }
+    }
 
-		public void Dispose ()
-		{
-			packageManagementEvents.FileRemoving -= FileRemoving;
-		}
-	}
+    public void Dispose ()
+    {
+      packageManagementEvents.FileRemoving -= FileRemoving;
+    }
+  }
 }
 

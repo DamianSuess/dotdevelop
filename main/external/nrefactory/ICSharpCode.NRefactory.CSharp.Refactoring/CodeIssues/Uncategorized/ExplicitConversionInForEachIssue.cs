@@ -25,53 +25,53 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("Incorrect element type in foreach over generic collection",
-//	                  Description= "Detects hidden explicit conversions in foreach loops.",
-//	                  Category = IssueCategories.CodeQualityIssues,
-//	                  Severity = Severity.Warning)]
-	public class ExplicitConversionInForEachIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+//  [IssueDescription("Incorrect element type in foreach over generic collection",
+//                    Description= "Detects hidden explicit conversions in foreach loops.",
+//                    Category = IssueCategories.CodeQualityIssues,
+//                    Severity = Severity.Warning)]
+  public class ExplicitConversionInForEachIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ExplicitConversionInForEachIssue>
-		{
-			CSharpConversions conversions;
-			
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
-			
-			public override void VisitForeachStatement(ForeachStatement foreachStatement)
-			{
-				base.VisitForeachStatement(foreachStatement);
-				var rr = ctx.Resolve(foreachStatement) as ForEachResolveResult;
-				if (rr == null)
-					return;
-				if (rr.ElementType.Kind == TypeKind.Unknown || rr.ElementVariable.Type.Kind == TypeKind.Unknown)
-					return;
-				if (ReflectionHelper.GetTypeCode(rr.ElementType) == TypeCode.Object)
-					return;
-				if (conversions == null) {
-					conversions = CSharpConversions.Get(ctx.Compilation);
-				}
-				Conversion c = conversions.ImplicitConversion(rr.ElementType, rr.ElementVariable.Type);
-				if (c.IsValid)
-					return;
-				var csResolver = ctx.GetResolverStateBefore(foreachStatement);
-				var builder = new TypeSystemAstBuilder(csResolver);
-				AstType elementType = builder.ConvertType(rr.ElementType);
-				AstType variableType = foreachStatement.VariableType;
-				string issueText = ctx.TranslateString("Collection element type '{0}' is not implicitly convertible to '{1}'");
-				string fixText = ctx.TranslateString("Use type '{0}'");
-				AddIssue(new CodeIssue(variableType, string.Format(issueText, elementType.ToString(), variableType.ToString()),
-				         new CodeAction(
-								string.Format(fixText, elementType.ToString()),
-								script => script.Replace(variableType, elementType),
-						foreachStatement)));
-			}
-		}
-	}
+    class GatherVisitor : GatherVisitorBase<ExplicitConversionInForEachIssue>
+    {
+      CSharpConversions conversions;
+      
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
+      
+      public override void VisitForeachStatement(ForeachStatement foreachStatement)
+      {
+        base.VisitForeachStatement(foreachStatement);
+        var rr = ctx.Resolve(foreachStatement) as ForEachResolveResult;
+        if (rr == null)
+          return;
+        if (rr.ElementType.Kind == TypeKind.Unknown || rr.ElementVariable.Type.Kind == TypeKind.Unknown)
+          return;
+        if (ReflectionHelper.GetTypeCode(rr.ElementType) == TypeCode.Object)
+          return;
+        if (conversions == null) {
+          conversions = CSharpConversions.Get(ctx.Compilation);
+        }
+        Conversion c = conversions.ImplicitConversion(rr.ElementType, rr.ElementVariable.Type);
+        if (c.IsValid)
+          return;
+        var csResolver = ctx.GetResolverStateBefore(foreachStatement);
+        var builder = new TypeSystemAstBuilder(csResolver);
+        AstType elementType = builder.ConvertType(rr.ElementType);
+        AstType variableType = foreachStatement.VariableType;
+        string issueText = ctx.TranslateString("Collection element type '{0}' is not implicitly convertible to '{1}'");
+        string fixText = ctx.TranslateString("Use type '{0}'");
+        AddIssue(new CodeIssue(variableType, string.Format(issueText, elementType.ToString(), variableType.ToString()),
+                 new CodeAction(
+                string.Format(fixText, elementType.ToString()),
+                script => script.Replace(variableType, elementType),
+            foreachStatement)));
+      }
+    }
+  }
 }

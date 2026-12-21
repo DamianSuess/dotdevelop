@@ -38,135 +38,135 @@ using System.Linq;
 
 namespace MonoDevelop.Xml.Completion
 {
-	public class BaseXmlCompletionData : CompletionData
-	{
-		const string commitChars = " <>()[]{}=+*%~&^|.,;?\"'";
+  public class BaseXmlCompletionData : CompletionData
+  {
+    const string commitChars = " <>()[]{}=+*%~&^|.,;?\"'";
 
-		public BaseXmlCompletionData ()
-		{
-		}
+    public BaseXmlCompletionData ()
+    {
+    }
 
-		public BaseXmlCompletionData (string text) : base (text)
-		{
-		}
+    public BaseXmlCompletionData (string text) : base (text)
+    {
+    }
 
-		public BaseXmlCompletionData (string text, string description) : base (text, IconId.Null, description)
-		{
-		}
+    public BaseXmlCompletionData (string text, string description) : base (text, IconId.Null, description)
+    {
+    }
 
-		public BaseXmlCompletionData (string text, IconId icon, string description) : base (text, icon, description)
-		{
-		}
+    public BaseXmlCompletionData (string text, IconId icon, string description) : base (text, icon, description)
+    {
+    }
 
-		public override bool IsCommitCharacter (char keyChar, string partialWord)
-		{
-			return commitChars.IndexOf (keyChar) >= 0;
-		}
+    public override bool IsCommitCharacter (char keyChar, string partialWord)
+    {
+      return commitChars.IndexOf (keyChar) >= 0;
+    }
 
-	}
-	/// <summary>
-	/// Holds the text for  namespace, child element or attribute 
-	/// autocomplete (intellisense).
-	/// </summary>
-	public class XmlCompletionData : BaseXmlCompletionData
-	{
-		string text;
-		DataType dataType = DataType.XmlElement;
-		string description = String.Empty;
-		
-		/// <summary>
-		/// The type of text held in this object.
-		/// </summary>
-		public enum DataType {
-			XmlElement = 1,
-			XmlAttribute = 2,
-			NamespaceUri = 3,
-			XmlAttributeValue = 4
-		}
-		
-		public XmlCompletionData(string text)
-			: this(text, String.Empty, DataType.XmlElement)
-		{
-		}
-		
-		public XmlCompletionData(string text, string description)
-			: this(text, description, DataType.XmlElement)
-		{
-		}
+  }
+  /// <summary>
+  /// Holds the text for  namespace, child element or attribute 
+  /// autocomplete (intellisense).
+  /// </summary>
+  public class XmlCompletionData : BaseXmlCompletionData
+  {
+    string text;
+    DataType dataType = DataType.XmlElement;
+    string description = String.Empty;
+    
+    /// <summary>
+    /// The type of text held in this object.
+    /// </summary>
+    public enum DataType {
+      XmlElement = 1,
+      XmlAttribute = 2,
+      NamespaceUri = 3,
+      XmlAttributeValue = 4
+    }
+    
+    public XmlCompletionData(string text)
+      : this(text, String.Empty, DataType.XmlElement)
+    {
+    }
+    
+    public XmlCompletionData(string text, string description)
+      : this(text, description, DataType.XmlElement)
+    {
+    }
 
-		public XmlCompletionData(string text, DataType dataType)
-			: this(text, String.Empty, dataType)
-		{
-		}
+    public XmlCompletionData(string text, DataType dataType)
+      : this(text, String.Empty, dataType)
+    {
+    }
 
-		public XmlCompletionData (string text, string description, DataType dataType)
-			: this (text, description, dataType, IconId.Null)
-		{
-		}
+    public XmlCompletionData (string text, string description, DataType dataType)
+      : this (text, description, dataType, IconId.Null)
+    {
+    }
 
-		public XmlCompletionData (string text, string description, DataType dataType, IconId icon)
-			: base (text, icon, description)
-		{
-			this.text = text;
-			this.description = description;
-			this.dataType = dataType;
-		}
-		
-		public DataType XmlCompletionDataType {
-			get { return dataType; }
-		}
-		
-		public override IconId Icon {
-			get { return base.Icon.IsNull ? (IconId)Gtk.Stock.GoForward : base.Icon; }
-		}
-		
-		public override string DisplayText {
-			get { return text; }
-		}
-		
-		public override string CompletionText {
-			get {
-				if(!XmlEditorOptions.AutoInsertFragments)
-					return text;
-				
-				if ((dataType == DataType.XmlElement) || (dataType == DataType.XmlAttributeValue))
-					return text;
-				
-				if (dataType == DataType.NamespaceUri)
-					return String.Concat("\"", text, "\"");
-				
-				// Move caret in the middle of the attribute quotes.
-				return String.Concat (text, "=\"|\"");
-			}
-		}
+    public XmlCompletionData (string text, string description, DataType dataType, IconId icon)
+      : base (text, icon, description)
+    {
+      this.text = text;
+      this.description = description;
+      this.dataType = dataType;
+    }
+    
+    public DataType XmlCompletionDataType {
+      get { return dataType; }
+    }
+    
+    public override IconId Icon {
+      get { return base.Icon.IsNull ? (IconId)Gtk.Stock.GoForward : base.Icon; }
+    }
+    
+    public override string DisplayText {
+      get { return text; }
+    }
+    
+    public override string CompletionText {
+      get {
+        if(!XmlEditorOptions.AutoInsertFragments)
+          return text;
+        
+        if ((dataType == DataType.XmlElement) || (dataType == DataType.XmlAttributeValue))
+          return text;
+        
+        if (dataType == DataType.NamespaceUri)
+          return String.Concat("\"", text, "\"");
+        
+        // Move caret in the middle of the attribute quotes.
+        return String.Concat (text, "=\"|\"");
+      }
+    }
 
-		public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
-		{
-			if (XmlEditorOptions.AutoInsertFragments && dataType == DataType.XmlAttribute) {
-				//This temporary variable is needed because
-				//base.InsertCompletionText sets window.CompletionWidget to null
-				var completionWidget = window.CompletionWidget;
-				base.InsertCompletionText (window, ref ka, descriptor);
-				if (completionWidget is ITextEditorImpl) {
-					((ITextEditorImpl)completionWidget).EditorExtension.Editor.StartSession (new SkipCharSession ('"'));
-				}
+    public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
+    {
+      if (XmlEditorOptions.AutoInsertFragments && dataType == DataType.XmlAttribute) {
+        //This temporary variable is needed because
+        //base.InsertCompletionText sets window.CompletionWidget to null
+        var completionWidget = window.CompletionWidget;
+        base.InsertCompletionText (window, ref ka, descriptor);
+        if (completionWidget is ITextEditorImpl) {
+          ((ITextEditorImpl)completionWidget).EditorExtension.Editor.StartSession (new SkipCharSession ('"'));
+        }
 
-				//Even if we are on UI thread call Application.Invoke to postpone calling command
-				//otherwise code calling InsertCompletionText will close completion window created by this command
-				Application.Invoke ((s,e) => IdeApp.CommandService.DispatchCommand (TextEditorCommands.ShowCompletionWindow));
-				ka &= ~KeyActions.CloseWindow;
-			} else {
-				base.InsertCompletionText (window, ref ka, descriptor);
-			}
-		}
-		
-		/// <summary>
-		/// Returns the xml item's documentation as retrieved from
-		/// the xs:annotation/xs:documentation element.
-		/// </summary>
-		public override string Description {
-			get { return description; }
-		}
+        //Even if we are on UI thread call Application.Invoke to postpone calling command
+        //otherwise code calling InsertCompletionText will close completion window created by this command
+        Application.Invoke ((s,e) => IdeApp.CommandService.DispatchCommand (TextEditorCommands.ShowCompletionWindow));
+        ka &= ~KeyActions.CloseWindow;
+      } else {
+        base.InsertCompletionText (window, ref ka, descriptor);
+      }
+    }
+    
+    /// <summary>
+    /// Returns the xml item's documentation as retrieved from
+    /// the xs:annotation/xs:documentation element.
+    /// </summary>
+    public override string Description {
+      get { return description; }
+    }
 
-	}
+  }
 }

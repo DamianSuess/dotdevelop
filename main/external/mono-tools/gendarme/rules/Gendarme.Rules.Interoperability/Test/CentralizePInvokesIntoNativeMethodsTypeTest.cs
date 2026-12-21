@@ -2,7 +2,7 @@
 // Unit Tests for CentralizePInvokesIntoNativeMethodsTypeRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -40,190 +40,190 @@ using Test.Rules.Definitions;
 
 // [SuppressUnmanagedCodeSecurity] attributes are reversed
 namespace Bad.Attributes {
-	[SuppressUnmanagedCodeSecurity]
-	internal sealed class NativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  [SuppressUnmanagedCodeSecurity]
+  internal sealed class NativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	internal sealed class SafeNativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  internal sealed class SafeNativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	internal sealed class UnsafeNativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  internal sealed class UnsafeNativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 }
 
 namespace Bad.Instantiate {
-	internal class NativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  internal class NativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	[SuppressUnmanagedCodeSecurity]
-	internal class SafeNativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  [SuppressUnmanagedCodeSecurity]
+  internal class SafeNativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	[SuppressUnmanagedCodeSecurity]
-	internal class UnsafeNativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  [SuppressUnmanagedCodeSecurity]
+  internal class UnsafeNativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 }
 
 namespace Bad.Visibility {
-	public sealed class NativeMethods {
+  public sealed class NativeMethods {
 
-		private NativeMethods ()
-		{
-		}
+    private NativeMethods ()
+    {
+    }
 
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	[SuppressUnmanagedCodeSecurity]
-	public sealed class SafeNativeMethods {
+  [SuppressUnmanagedCodeSecurity]
+  public sealed class SafeNativeMethods {
 
-		private SafeNativeMethods ()
-		{
-		}
+    private SafeNativeMethods ()
+    {
+    }
 
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	[SuppressUnmanagedCodeSecurity]
-	public sealed class UnsafeNativeMethods {
+  [SuppressUnmanagedCodeSecurity]
+  public sealed class UnsafeNativeMethods {
 
-		private UnsafeNativeMethods ()
-		{
-		}
+    private UnsafeNativeMethods ()
+    {
+    }
 
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 }
 
 namespace Test.Rules.Interoperability {
 
-	internal sealed class NativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  internal sealed class NativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	[SuppressUnmanagedCodeSecurity]
-	internal sealed class SafeNativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  [SuppressUnmanagedCodeSecurity]
+  internal sealed class SafeNativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	[SuppressUnmanagedCodeSecurity]
-	internal sealed class UnsafeNativeMethods {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  [SuppressUnmanagedCodeSecurity]
+  internal sealed class UnsafeNativeMethods {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	// type name does not follow convention
-	internal sealed class NativeCode {
-		[DllImport ("User32.dll")]
-		internal static extern Boolean MessageBeep (UInt32 beepType);
-	}
+  // type name does not follow convention
+  internal sealed class NativeCode {
+    [DllImport ("User32.dll")]
+    internal static extern Boolean MessageBeep (UInt32 beepType);
+  }
 
-	[TestFixture]
-	public class CentralizePInvokesIntoNativeMethodsTypeTypeTest : TypeRuleTestFixture<CentralizePInvokesIntoNativeMethodsTypeRule> {
+  [TestFixture]
+  public class CentralizePInvokesIntoNativeMethodsTypeTypeTest : TypeRuleTestFixture<CentralizePInvokesIntoNativeMethodsTypeRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// not a good type name
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // not a good type name
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<NativeMethods> ();
-			AssertRuleSuccess<SafeNativeMethods> ();
-			// it's good but we'll report an Audit defect since this needs reviewing
-			AssertRuleFailure<UnsafeNativeMethods> (1);
-			Assert.AreEqual (Severity.Audit, Runner.Defects [0].Severity);
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<NativeMethods> ();
+      AssertRuleSuccess<SafeNativeMethods> ();
+      // it's good but we'll report an Audit defect since this needs reviewing
+      AssertRuleFailure<UnsafeNativeMethods> (1);
+      Assert.AreEqual (Severity.Audit, Runner.Defects [0].Severity);
+    }
 
-		[Test]
-		public void BadAttributes ()
-		{
-			AssertRuleFailure<Bad.Attributes.NativeMethods> (1);
-			Assert.AreEqual (Severity.Critical, Runner.Defects [0].Severity, "NativeMethods");
+    [Test]
+    public void BadAttributes ()
+    {
+      AssertRuleFailure<Bad.Attributes.NativeMethods> (1);
+      Assert.AreEqual (Severity.Critical, Runner.Defects [0].Severity, "NativeMethods");
 
-			AssertRuleFailure<Bad.Attributes.SafeNativeMethods> (1);
-			Assert.AreEqual (Severity.Critical, Runner.Defects [0].Severity, "SafeNativeMethods");
+      AssertRuleFailure<Bad.Attributes.SafeNativeMethods> (1);
+      Assert.AreEqual (Severity.Critical, Runner.Defects [0].Severity, "SafeNativeMethods");
 
-			// bad attribute + audit
-			AssertRuleFailure<Bad.Attributes.UnsafeNativeMethods> (2);
-			Assert.AreEqual (Severity.Critical, Runner.Defects [0].Severity, "UnsafeNativeMethods");
-			Assert.AreEqual (Severity.Audit, Runner.Defects [1].Severity, "UnsafeNativeMethods-audit");
-		}
+      // bad attribute + audit
+      AssertRuleFailure<Bad.Attributes.UnsafeNativeMethods> (2);
+      Assert.AreEqual (Severity.Critical, Runner.Defects [0].Severity, "UnsafeNativeMethods");
+      Assert.AreEqual (Severity.Audit, Runner.Defects [1].Severity, "UnsafeNativeMethods-audit");
+    }
 
-		[Test]
-		public void BadInstantiate ()
-		{
-			AssertRuleFailure<Bad.Instantiate.NativeMethods> (1);
-			Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "NativeMethods");
+    [Test]
+    public void BadInstantiate ()
+    {
+      AssertRuleFailure<Bad.Instantiate.NativeMethods> (1);
+      Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "NativeMethods");
 
-			AssertRuleFailure<Bad.Instantiate.SafeNativeMethods> (1);
-			Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "SafeNativeMethods");
+      AssertRuleFailure<Bad.Instantiate.SafeNativeMethods> (1);
+      Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "SafeNativeMethods");
 
-			// bad attribute + audit
-			AssertRuleFailure<Bad.Instantiate.UnsafeNativeMethods> (2);
-			Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "UnsafeNativeMethods");
-			Assert.AreEqual (Severity.Audit, Runner.Defects [1].Severity, "UnsafeNativeMethods-audit");
-		}
+      // bad attribute + audit
+      AssertRuleFailure<Bad.Instantiate.UnsafeNativeMethods> (2);
+      Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "UnsafeNativeMethods");
+      Assert.AreEqual (Severity.Audit, Runner.Defects [1].Severity, "UnsafeNativeMethods-audit");
+    }
 
-		[Test]
-		public void BadVisibility ()
-		{
-			AssertRuleFailure<Bad.Visibility.NativeMethods> (1);
-			Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "NativeMethods");
+    [Test]
+    public void BadVisibility ()
+    {
+      AssertRuleFailure<Bad.Visibility.NativeMethods> (1);
+      Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "NativeMethods");
 
-			AssertRuleFailure<Bad.Visibility.SafeNativeMethods> (1);
-			Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "SafeNativeMethods");
+      AssertRuleFailure<Bad.Visibility.SafeNativeMethods> (1);
+      Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "SafeNativeMethods");
 
-			// bad attribute + audit
-			AssertRuleFailure<Bad.Visibility.UnsafeNativeMethods> (2);
-			Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "UnsafeNativeMethods");
-			Assert.AreEqual (Severity.Audit, Runner.Defects [1].Severity, "UnsafeNativeMethods-audit");
-		}
-	}
+      // bad attribute + audit
+      AssertRuleFailure<Bad.Visibility.UnsafeNativeMethods> (2);
+      Assert.AreEqual (Severity.High, Runner.Defects [0].Severity, "UnsafeNativeMethods");
+      Assert.AreEqual (Severity.Audit, Runner.Defects [1].Severity, "UnsafeNativeMethods-audit");
+    }
+  }
 
-	[TestFixture]
-	public class CentralizePInvokesIntoNativeMethodsTypeMethodTest : MethodRuleTestFixture<CentralizePInvokesIntoNativeMethodsTypeRule> {
+  [TestFixture]
+  public class CentralizePInvokesIntoNativeMethodsTypeMethodTest : MethodRuleTestFixture<CentralizePInvokesIntoNativeMethodsTypeRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no pinvoke (not a good type name either)
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no pinvoke (not a good type name either)
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<NativeMethods> ("MessageBeep");
-			AssertRuleSuccess<SafeNativeMethods> ("MessageBeep");
-			AssertRuleSuccess<UnsafeNativeMethods> ("MessageBeep");
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<NativeMethods> ("MessageBeep");
+      AssertRuleSuccess<SafeNativeMethods> ("MessageBeep");
+      AssertRuleSuccess<UnsafeNativeMethods> ("MessageBeep");
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<NativeCode> ("MessageBeep", 1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<NativeCode> ("MessageBeep", 1);
+    }
+  }
 }
 

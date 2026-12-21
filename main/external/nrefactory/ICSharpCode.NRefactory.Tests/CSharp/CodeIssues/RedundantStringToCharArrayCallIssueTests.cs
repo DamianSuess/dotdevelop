@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantStringToCharArrayCallIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleForeachCase ()
-		{
-			Test<RedundantStringToCharArrayCallIssue>(@"
+  [TestFixture]
+  public class RedundantStringToCharArrayCallIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleForeachCase ()
+    {
+      Test<RedundantStringToCharArrayCallIssue>(@"
 using System;
 class FooBar
 {
@@ -58,12 +58,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestVarForeachCase ()
-		{
-			Test<RedundantStringToCharArrayCallIssue>(@"
+    [Test]
+    public void TestVarForeachCase ()
+    {
+      Test<RedundantStringToCharArrayCallIssue>(@"
 using System;
 class FooBar
 {
@@ -86,12 +86,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestIndexerCase ()
-		{
-			Test<RedundantStringToCharArrayCallIssue>(@"
+    [Test]
+    public void TestIndexerCase ()
+    {
+      Test<RedundantStringToCharArrayCallIssue>(@"
 using System;
 class FooBar
 {
@@ -110,13 +110,13 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RedundantStringToCharArrayCallIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RedundantStringToCharArrayCallIssue>(@"
 using System;
 class FooBar
 {
@@ -129,9 +129,9 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
 
-	}
+  }
 }
 

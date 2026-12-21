@@ -29,39 +29,39 @@ using System.Linq;
 
 namespace Xwt.Drawing
 {
-	class ComposedImage : DrawingImage
-	{
-		readonly Image [] images;
+  class ComposedImage : DrawingImage
+  {
+    readonly Image [] images;
 
-		public ComposedImage (IEnumerable<Image> images, Size size = default (Size))
-		{
-			if (images == null)
-				throw new ArgumentNullException (nameof (images));
-			this.images = images.ToArray ();
-			if (this.images.Length == 0)
-				throw new ArgumentException ("The enumeration does not contain any images", nameof (images));
-			Size = size;
-		}
+    public ComposedImage (IEnumerable<Image> images, Size size = default (Size))
+    {
+      if (images == null)
+        throw new ArgumentNullException (nameof (images));
+      this.images = images.ToArray ();
+      if (this.images.Length == 0)
+        throw new ArgumentException ("The enumeration does not contain any images", nameof (images));
+      Size = size;
+    }
 
-		protected override void OnDraw (Context ctx, Rectangle bounds)
-		{
-			var size = !Size.IsZero ? Size : images [0].Size;
+    protected override void OnDraw (Context ctx, Rectangle bounds)
+    {
+      var size = !Size.IsZero ? Size : images [0].Size;
 
-			ctx.Save ();
-			ctx.Translate (bounds.Location);
-			if (!size.IsZero) {
-				ctx.Scale (bounds.Width / size.Width, bounds.Height / size.Height);
-			}
+      ctx.Save ();
+      ctx.Translate (bounds.Location);
+      if (!size.IsZero) {
+        ctx.Scale (bounds.Width / size.Width, bounds.Height / size.Height);
+      }
 
-			for (int n = 0; n < images.Length; n++) {
-				var image = images [n];
-				if (image.Size != size)
-					image = image.WithSize (size);
-				ctx.DrawImage (image, 0, 0);
-			}
+      for (int n = 0; n < images.Length; n++) {
+        var image = images [n];
+        if (image.Size != size)
+          image = image.WithSize (size);
+        ctx.DrawImage (image, 0, 0);
+      }
 
-			ctx.Restore ();
-		}
-	}
+      ctx.Restore ();
+    }
+  }
 }
 

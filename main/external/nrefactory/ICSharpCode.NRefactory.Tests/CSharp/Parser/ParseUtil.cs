@@ -26,134 +26,134 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser
 {
-	/// <summary>
-	/// Helper methods for parser unit tests.
-	/// </summary>
-	public static class ParseUtilCSharp
-	{
-		public static T ParseGlobal<T>(string code, bool expectErrors = false) where T : AstNode
-		{
-			CSharpParser parser = new CSharpParser();
-			SyntaxTree syntaxTree = parser.Parse(code);
-			
-			StringBuilder errorOutput = new StringBuilder();
-			foreach (var error in parser.Errors)
-				errorOutput.AppendLine (error.Message);
-			Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
-			
-			AstNode node = syntaxTree.Children.Single(c => c.Role != Roles.NewLine);
-			Type type = typeof(T);
-			Assert.IsTrue(type.IsAssignableFrom(node.GetType()), String.Format("Parsed node was {0} instead of {1} ({2})", node.GetType(), type, node));
-			return (T)node;
-		}
-		
-		public static void AssertGlobal(string code, AstNode expectedNode)
-		{
-			var node = ParseGlobal<AstNode>(code);
-			if (!expectedNode.IsMatch(node)) {
-				Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedNode), ToCSharp(node));
-			}
-		}
-		
-		public static T ParseStatement<T>(string stmt, bool expectErrors = false) where T : AstNode
-		{
-			CSharpParser parser = new CSharpParser();
-			var statements = parser.ParseStatements(stmt);
-			
-			StringBuilder errorOutput = new StringBuilder();
-			foreach (var error in parser.Errors)
-				errorOutput.AppendLine (error.Message);
-			Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
-			
-			AstNode statement = statements.Single();
-			Type type = typeof(T);
-			Assert.IsTrue(type.IsAssignableFrom(statement.GetType()), String.Format("Parsed statement was {0} instead of {1} ({2})", statement.GetType(), type, statement));
-			return (T)statement;
-		}
-		
-		public static void AssertStatement(string code, CSharp.Statement expectedStmt)
-		{
-			var stmt = ParseStatement<CSharp.Statement>(code);
-			if (!expectedStmt.IsMatch(stmt)) {
-				Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedStmt), ToCSharp(stmt));
-			}
-		}
-		
-		public static T ParseExpression<T>(string expr, bool expectErrors = false) where T : AstNode
-		{
-			CSharpParser parser = new CSharpParser();
-			AstNode parsedExpression = parser.ParseExpression(expr);
-			
-			StringBuilder errorOutput = new StringBuilder();
-			foreach (var error in parser.Errors)
-				errorOutput.AppendLine (error.Message);
-			Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
-			
-			if (expectErrors && parsedExpression == null)
-				return default (T);
-			Type type = typeof(T);
-			Assert.IsTrue(type.IsAssignableFrom(parsedExpression.GetType()), String.Format("Parsed expression was {0} instead of {1} ({2})", parsedExpression.GetType(), type, parsedExpression));
-			return (T)parsedExpression;
-		}
-		
-		public static void AssertExpression(string code, CSharp.Expression expectedExpr)
-		{
-			var expr = ParseExpression<CSharp.Expression>(code);
-			if (!expectedExpr.IsMatch(expr)) {
-				Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedExpr), ToCSharp(expr));
-			}
-		}
-		
-		public static T ParseTypeMember<T>(string expr, bool expectErrors = false) where T : EntityDeclaration
-		{
-			CSharpParser parser = new CSharpParser();
-			var members = parser.ParseTypeMembers(expr);
+  /// <summary>
+  /// Helper methods for parser unit tests.
+  /// </summary>
+  public static class ParseUtilCSharp
+  {
+    public static T ParseGlobal<T>(string code, bool expectErrors = false) where T : AstNode
+    {
+      CSharpParser parser = new CSharpParser();
+      SyntaxTree syntaxTree = parser.Parse(code);
+      
+      StringBuilder errorOutput = new StringBuilder();
+      foreach (var error in parser.Errors)
+        errorOutput.AppendLine (error.Message);
+      Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
+      
+      AstNode node = syntaxTree.Children.Single(c => c.Role != Roles.NewLine);
+      Type type = typeof(T);
+      Assert.IsTrue(type.IsAssignableFrom(node.GetType()), String.Format("Parsed node was {0} instead of {1} ({2})", node.GetType(), type, node));
+      return (T)node;
+    }
+    
+    public static void AssertGlobal(string code, AstNode expectedNode)
+    {
+      var node = ParseGlobal<AstNode>(code);
+      if (!expectedNode.IsMatch(node)) {
+        Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedNode), ToCSharp(node));
+      }
+    }
+    
+    public static T ParseStatement<T>(string stmt, bool expectErrors = false) where T : AstNode
+    {
+      CSharpParser parser = new CSharpParser();
+      var statements = parser.ParseStatements(stmt);
+      
+      StringBuilder errorOutput = new StringBuilder();
+      foreach (var error in parser.Errors)
+        errorOutput.AppendLine (error.Message);
+      Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
+      
+      AstNode statement = statements.Single();
+      Type type = typeof(T);
+      Assert.IsTrue(type.IsAssignableFrom(statement.GetType()), String.Format("Parsed statement was {0} instead of {1} ({2})", statement.GetType(), type, statement));
+      return (T)statement;
+    }
+    
+    public static void AssertStatement(string code, CSharp.Statement expectedStmt)
+    {
+      var stmt = ParseStatement<CSharp.Statement>(code);
+      if (!expectedStmt.IsMatch(stmt)) {
+        Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedStmt), ToCSharp(stmt));
+      }
+    }
+    
+    public static T ParseExpression<T>(string expr, bool expectErrors = false) where T : AstNode
+    {
+      CSharpParser parser = new CSharpParser();
+      AstNode parsedExpression = parser.ParseExpression(expr);
+      
+      StringBuilder errorOutput = new StringBuilder();
+      foreach (var error in parser.Errors)
+        errorOutput.AppendLine (error.Message);
+      Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
+      
+      if (expectErrors && parsedExpression == null)
+        return default (T);
+      Type type = typeof(T);
+      Assert.IsTrue(type.IsAssignableFrom(parsedExpression.GetType()), String.Format("Parsed expression was {0} instead of {1} ({2})", parsedExpression.GetType(), type, parsedExpression));
+      return (T)parsedExpression;
+    }
+    
+    public static void AssertExpression(string code, CSharp.Expression expectedExpr)
+    {
+      var expr = ParseExpression<CSharp.Expression>(code);
+      if (!expectedExpr.IsMatch(expr)) {
+        Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedExpr), ToCSharp(expr));
+      }
+    }
+    
+    public static T ParseTypeMember<T>(string expr, bool expectErrors = false) where T : EntityDeclaration
+    {
+      CSharpParser parser = new CSharpParser();
+      var members = parser.ParseTypeMembers(expr);
 
-			StringBuilder errorOutput = new StringBuilder();
-			foreach (var error in parser.Errors)
-				errorOutput.AppendLine (error.Message);
-			Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
-			
-			EntityDeclaration m = members.Single();
-			Type type = typeof(T);
-			Assert.IsTrue(type.IsAssignableFrom(m.GetType()), String.Format("Parsed member was {0} instead of {1} ({2})", m.GetType(), type, m));
-			return (T)m;
-		}
-		
-		public static void AssertTypeMember(string code, CSharp.EntityDeclaration expectedMember)
-		{
-			var member = ParseTypeMember<CSharp.EntityDeclaration>(code);
-			if (!expectedMember.IsMatch(member)) {
-				Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedMember), ToCSharp(member));
-			}
-		}
-		
-		public static DocumentationReference ParseDocumentationReference(string cref, bool expectErrors = false)
-		{
-			CSharpParser parser = new CSharpParser();
-			var parsedExpression = parser.ParseDocumentationReference(cref);
-			
-			StringBuilder errorOutput = new StringBuilder();
-			foreach (var error in parser.Errors)
-				errorOutput.AppendLine (error.Message);
-			Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
-			
-			if (expectErrors && parsedExpression == null)
-				return null;
-			return parsedExpression;
-		}
-		
-		public static void AssertDocumentationReference(string cref, CSharp.DocumentationReference expectedExpr)
-		{
-			var expr = ParseDocumentationReference(cref);
-			if (!expectedExpr.IsMatch(expr)) {
-				Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedExpr), ToCSharp(expr));
-			}
-		}
-		
-		static string ToCSharp(AstNode node)
-		{
-			return node.ToString();
-		}
-	}
+      StringBuilder errorOutput = new StringBuilder();
+      foreach (var error in parser.Errors)
+        errorOutput.AppendLine (error.Message);
+      Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
+      
+      EntityDeclaration m = members.Single();
+      Type type = typeof(T);
+      Assert.IsTrue(type.IsAssignableFrom(m.GetType()), String.Format("Parsed member was {0} instead of {1} ({2})", m.GetType(), type, m));
+      return (T)m;
+    }
+    
+    public static void AssertTypeMember(string code, CSharp.EntityDeclaration expectedMember)
+    {
+      var member = ParseTypeMember<CSharp.EntityDeclaration>(code);
+      if (!expectedMember.IsMatch(member)) {
+        Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedMember), ToCSharp(member));
+      }
+    }
+    
+    public static DocumentationReference ParseDocumentationReference(string cref, bool expectErrors = false)
+    {
+      CSharpParser parser = new CSharpParser();
+      var parsedExpression = parser.ParseDocumentationReference(cref);
+      
+      StringBuilder errorOutput = new StringBuilder();
+      foreach (var error in parser.Errors)
+        errorOutput.AppendLine (error.Message);
+      Assert.AreEqual(expectErrors, parser.HasErrors, errorOutput.ToString());
+      
+      if (expectErrors && parsedExpression == null)
+        return null;
+      return parsedExpression;
+    }
+    
+    public static void AssertDocumentationReference(string cref, CSharp.DocumentationReference expectedExpr)
+    {
+      var expr = ParseDocumentationReference(cref);
+      if (!expectedExpr.IsMatch(expr)) {
+        Assert.Fail("Expected '{0}' but was '{1}'", ToCSharp(expectedExpr), ToCSharp(expr));
+      }
+    }
+    
+    static string ToCSharp(AstNode node)
+    {
+      return node.ToString();
+    }
+  }
 }

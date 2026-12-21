@@ -29,18 +29,18 @@ using MonoDevelop.Deployment.Targets;
 
 namespace MonoDevelop.Deployment.Gui
 {
-	
-	
-	internal class SshFuseFileCopyConfigurationEditor : IFileCopyConfigurationEditor
-	{
-		public bool CanEdit (FileCopyConfiguration config)
-		{
-			return config != null && config.GetType () == typeof (SshFuseFileCopyConfiguration);
-		}
-		
-		public Gtk.Widget CreateEditor (FileCopyConfiguration config)
-		{
-			return new SshFuseFileCopyConfigurationEditorWidget ((SshFuseFileCopyConfiguration) config);
-		}
-	}
+  
+  
+  internal class SshFuseFileCopyConfigurationEditor : IFileCopyConfigurationEditor
+  {
+    public bool CanEdit (FileCopyConfiguration config)
+    {
+      return config != null && config.GetType () == typeof (SshFuseFileCopyConfiguration);
+    }
+    
+    public Gtk.Widget CreateEditor (FileCopyConfiguration config)
+    {
+      return new SshFuseFileCopyConfigurationEditorWidget ((SshFuseFileCopyConfiguration) config);
+    }
+  }
 }

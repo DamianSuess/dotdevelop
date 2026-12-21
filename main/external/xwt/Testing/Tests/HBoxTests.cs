@@ -27,17 +27,17 @@ using System;
 
 namespace Xwt
 {
-	public class HBoxTests: BoxTests
-	{
-		public override Box CreateBox ()
-		{
-			return new HBox ();
-		}
+  public class HBoxTests: BoxTests
+  {
+    public override Box CreateBox ()
+    {
+      return new HBox ();
+    }
 
-		protected override Rectangle AdjustedRect (Rectangle r)
-		{
-			return r;
-		}
-	}
+    protected override Rectangle AdjustedRect (Rectangle r)
+    {
+      return r;
+    }
+  }
 }
 

@@ -39,178 +39,178 @@ using System.Windows.Threading;
 
 namespace Xwt.WPFBackend
 {
-	public class LabelBackend : WidgetBackend, ILabelBackend
-	{
-		public LabelBackend ()
-		{
-			Widget = new WpfLabel ();
-		}
+  public class LabelBackend : WidgetBackend, ILabelBackend
+  {
+    public LabelBackend ()
+    {
+      Widget = new WpfLabel ();
+    }
 
-		WpfLabel Label {
-			get { return (WpfLabel)Widget; }
-		}
+    WpfLabel Label {
+      get { return (WpfLabel)Widget; }
+    }
 
-		new ILabelEventSink EventSink
-		{
-			get { return (ILabelEventSink)base.EventSink; }
-		}
+    new ILabelEventSink EventSink
+    {
+      get { return (ILabelEventSink)base.EventSink; }
+    }
 
-		public override Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
-		{
-			var s = base.GetPreferredSize (widthConstraint, heightConstraint);
+    public override Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
+    {
+      var s = base.GetPreferredSize (widthConstraint, heightConstraint);
 
-			// If the label is ellipsized or can wrap then the width can't be dermined unless we have a constraint.
-			// If there is no constraint, just return the smallest size
-			if (!widthConstraint.IsConstrained && (Wrap != WrapMode.None || Ellipsize != EllipsizeMode.None))
-				s.Width = 1;
-			return s;
-		}
+      // If the label is ellipsized or can wrap then the width can't be dermined unless we have a constraint.
+      // If there is no constraint, just return the smallest size
+      if (!widthConstraint.IsConstrained && (Wrap != WrapMode.None || Ellipsize != EllipsizeMode.None))
+        s.Width = 1;
+      return s;
+    }
 
-		public string Text {
-			get { return Label.TextBlock.Text; }
-			set {
-				Label.TextBlock.Text = value;
-				Widget.InvalidateMeasure();
-			}
-		}
+    public string Text {
+      get { return Label.TextBlock.Text; }
+      set {
+        Label.TextBlock.Text = value;
+        Widget.InvalidateMeasure();
+      }
+    }
 
-		public new bool CanGetFocus {
-			get {
-				return ((WpfLabel) Widget).TextBlock.Focusable;
-			}
-			set {
-				((WpfLabel) Widget).TextBlock.Focusable = value;
-			}
-		}
+    public new bool CanGetFocus {
+      get {
+        return ((WpfLabel) Widget).TextBlock.Focusable;
+      }
+      set {
+        ((WpfLabel) Widget).TextBlock.Focusable = value;
+      }
+    }
 
-		void FocusOnUIThread ()
-		{
-			// Using Render (7) priority here instead of default Normal (9) so that
-			// the component has some time to initialize and get ready to receive the focus
-			Widget.Dispatcher.BeginInvoke ((Action) (() => {
-				((WpfLabel) Widget).TextBlock.Focus ();
-			}), DispatcherPriority.Render);
-		}
+    void FocusOnUIThread ()
+    {
+      // Using Render (7) priority here instead of default Normal (9) so that
+      // the component has some time to initialize and get ready to receive the focus
+      Widget.Dispatcher.BeginInvoke ((Action) (() => {
+        ((WpfLabel) Widget).TextBlock.Focus ();
+      }), DispatcherPriority.Render);
+    }
 
-		public new void SetFocus ()
-		{
-			if (Widget.IsLoaded)
-				FocusOnUIThread ();
-			else
-				Widget.Loaded += DeferredFocus;
-		}
+    public new void SetFocus ()
+    {
+      if (Widget.IsLoaded)
+        FocusOnUIThread ();
+      else
+        Widget.Loaded += DeferredFocus;
+    }
 
-		void DeferredFocus (object sender, RoutedEventArgs e)
-		{
-			Widget.Loaded -= DeferredFocus;
-			FocusOnUIThread ();
-		}
+    void DeferredFocus (object sender, RoutedEventArgs e)
+    {
+      Widget.Loaded -= DeferredFocus;
+      FocusOnUIThread ();
+    }
 
-		public bool Selectable { get; set; } // TODO: this is only supported on Win10 with UWP?
+    public bool Selectable { get; set; } // TODO: this is only supported on Win10 with UWP?
 
-		public void SetFormattedText (FormattedText text)
-		{
-			Label.TextBlock.ApplyFormattedText (text, link_RequestNavigate);
-		}
+    public void SetFormattedText (FormattedText text)
+    {
+      Label.TextBlock.ApplyFormattedText (text, link_RequestNavigate);
+    }
 
-		void link_RequestNavigate (object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
-		{
-			Context.InvokeUserCode (delegate {
-				EventSink.OnLinkClicked (e.Uri);
-			});
-		}
+    void link_RequestNavigate (object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+      Context.InvokeUserCode (delegate {
+        EventSink.OnLinkClicked (e.Uri);
+      });
+    }
 
-		public Xwt.Drawing.Color TextColor {
-			get {
-				SWM.Color color = SystemColors.ControlColor;
+    public Xwt.Drawing.Color TextColor {
+      get {
+        SWM.Color color = SystemColors.ControlColor;
 
-				if (Label.Foreground != null)
-					color = ((SWM.SolidColorBrush) Label.Foreground).Color;
+        if (Label.Foreground != null)
+          color = ((SWM.SolidColorBrush) Label.Foreground).Color;
 
-				return DataConverter.ToXwtColor (color);
-			}
-			set {
-				Label.Foreground = ResPool.GetSolidBrush (value);
-			}
-		}
+        return DataConverter.ToXwtColor (color);
+      }
+      set {
+        Label.Foreground = ResPool.GetSolidBrush (value);
+      }
+    }
 
-		public Alignment TextAlignment {
-			get { return DataConverter.ToXwtAlignment (Label.HorizontalContentAlignment); }
-			set { 
-				Label.HorizontalContentAlignment = DataConverter.ToWpfAlignment (value); 
-				Label.TextBlock.TextAlignment = DataConverter.ToTextAlignment (value);
-			}
-		}
+    public Alignment TextAlignment {
+      get { return DataConverter.ToXwtAlignment (Label.HorizontalContentAlignment); }
+      set { 
+        Label.HorizontalContentAlignment = DataConverter.ToWpfAlignment (value); 
+        Label.TextBlock.TextAlignment = DataConverter.ToTextAlignment (value);
+      }
+    }
 
-		public EllipsizeMode Ellipsize {
-			get {
-				if (Label.TextBlock.TextTrimming == TextTrimming.None)
-					return Xwt.EllipsizeMode.None;
-				else
-					return Xwt.EllipsizeMode.End;
-			}
-			set {
-				if (value == EllipsizeMode.None)
-					Label.TextBlock.TextTrimming = TextTrimming.None;
-				else
-					Label.TextBlock.TextTrimming = TextTrimming.CharacterEllipsis;
-				Widget.InvalidateMeasure ();
-			}
-		}
+    public EllipsizeMode Ellipsize {
+      get {
+        if (Label.TextBlock.TextTrimming == TextTrimming.None)
+          return Xwt.EllipsizeMode.None;
+        else
+          return Xwt.EllipsizeMode.End;
+      }
+      set {
+        if (value == EllipsizeMode.None)
+          Label.TextBlock.TextTrimming = TextTrimming.None;
+        else
+          Label.TextBlock.TextTrimming = TextTrimming.CharacterEllipsis;
+        Widget.InvalidateMeasure ();
+      }
+    }
 
-		public WrapMode Wrap {
-			get {
-				if (Label.TextBlock.TextWrapping == TextWrapping.NoWrap)
-					return WrapMode.None;
-				else
-					return WrapMode.Word;
-			} set {
-				if (value == WrapMode.None)
-					Label.TextBlock.TextWrapping = TextWrapping.NoWrap;
-				else
-					Label.TextBlock.TextWrapping = TextWrapping.Wrap;
-			}
-		}
-	}
+    public WrapMode Wrap {
+      get {
+        if (Label.TextBlock.TextWrapping == TextWrapping.NoWrap)
+          return WrapMode.None;
+        else
+          return WrapMode.Word;
+      } set {
+        if (value == WrapMode.None)
+          Label.TextBlock.TextWrapping = TextWrapping.NoWrap;
+        else
+          Label.TextBlock.TextWrapping = TextWrapping.Wrap;
+      }
+    }
+  }
 
-	class WpfLabel : SWC.Label, IWpfWidget
-	{
-		public WpfLabel ()
-		{
-			TextBlock = new SWC.TextBlock ();
-			Content = TextBlock;
-			Padding = new Thickness (0);
-			VerticalContentAlignment = System.Windows.VerticalAlignment.Center;
-		}
+  class WpfLabel : SWC.Label, IWpfWidget
+  {
+    public WpfLabel ()
+    {
+      TextBlock = new SWC.TextBlock ();
+      Content = TextBlock;
+      Padding = new Thickness (0);
+      VerticalContentAlignment = System.Windows.VerticalAlignment.Center;
+    }
 
-		public WidgetBackend Backend { get; set; }
+    public WidgetBackend Backend { get; set; }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			var s = base.MeasureOverride (constraint);
-			return Backend.MeasureOverride (constraint, s);
-		}
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      var s = base.MeasureOverride (constraint);
+      return Backend.MeasureOverride (constraint, s);
+    }
 
-		public SWC.TextBlock TextBlock {
-			get;
-			set;
-		}
+    public SWC.TextBlock TextBlock {
+      get;
+      set;
+    }
 
-		protected override AutomationPeer OnCreateAutomationPeer ()
-		{
-			return new WpfLabelAutomationPeer (this);
-		}
+    protected override AutomationPeer OnCreateAutomationPeer ()
+    {
+      return new WpfLabelAutomationPeer (this);
+    }
 
-		class WpfLabelAutomationPeer : LabelAutomationPeer
-		{
-			public WpfLabelAutomationPeer (WpfLabel owner) : base (owner)
-			{
-			}
+    class WpfLabelAutomationPeer : LabelAutomationPeer
+    {
+      public WpfLabelAutomationPeer (WpfLabel owner) : base (owner)
+      {
+      }
 
-			protected override string GetNameCore ()
-			{
-				return ((WpfLabel)Owner).TextBlock.Text;
-			}
-		}
-	}
+      protected override string GetNameCore ()
+      {
+        return ((WpfLabel)Owner).TextBlock.Text;
+      }
+    }
+  }
 }

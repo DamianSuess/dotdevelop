@@ -31,43 +31,43 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'if...return' statement can be re-written as 'return' statement",
-	                  Description="Convert 'if...return' to 'return'",
-	                  Category = IssueCategories.Opportunities,
-	                  Severity = Severity.Hint)]
-	public class RewriteIfReturnToReturnIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<RewriteIfReturnToReturnIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+  [IssueDescription("'if...return' statement can be re-written as 'return' statement",
+                    Description="Convert 'if...return' to 'return'",
+                    Category = IssueCategories.Opportunities,
+                    Severity = Severity.Hint)]
+  public class RewriteIfReturnToReturnIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<RewriteIfReturnToReturnIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
 
-				if (ifElseStatement.Parent is IfElseStatement)
-					return;
-				Expression c, e1, e2;
-				AstNode rs;
-				if (!ConvertIfStatementToReturnStatementAction.GetMatch(ifElseStatement, out c, out e1, out e2, out rs))
-					return;
-				if (ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexCondition(c) || 
-				    ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(e1) || 
-				    ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(e2))
-					return;
-				AddIssue(new CodeIssue(
-					ifElseStatement.IfToken,
-					ctx.TranslateString("Convert to 'return' statement")
-				) { IssueMarker = IssueMarker.DottedLine, ActionProvider = { typeof(ConvertIfStatementToReturnStatementAction) } });
-			}
-		}
-	}
+        if (ifElseStatement.Parent is IfElseStatement)
+          return;
+        Expression c, e1, e2;
+        AstNode rs;
+        if (!ConvertIfStatementToReturnStatementAction.GetMatch(ifElseStatement, out c, out e1, out e2, out rs))
+          return;
+        if (ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexCondition(c) || 
+            ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(e1) || 
+            ConvertIfStatementToConditionalTernaryExpressionIssue.IsComplexExpression(e2))
+          return;
+        AddIssue(new CodeIssue(
+          ifElseStatement.IfToken,
+          ctx.TranslateString("Convert to 'return' statement")
+        ) { IssueMarker = IssueMarker.DottedLine, ActionProvider = { typeof(ConvertIfStatementToReturnStatementAction) } });
+      }
+    }
+  }
 }
 

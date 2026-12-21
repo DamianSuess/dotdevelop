@@ -27,39 +27,39 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class ActionSummary
-	{
-		/// <summary>
-		/// Gets or sets the title.
-		/// </summary>
-		/// <value>The title.</value>
-		public string Title { get; set; }
-		
-		/// <summary>
-		/// Gets or sets the sibling key.
-		/// </summary>
-		/// <value>The sibling key.</value>
-		public object SiblingKey { get; set; }
+  public class ActionSummary
+  {
+    /// <summary>
+    /// Gets or sets the title.
+    /// </summary>
+    /// <value>The title.</value>
+    public string Title { get; set; }
+    
+    /// <summary>
+    /// Gets or sets the sibling key.
+    /// </summary>
+    /// <value>The sibling key.</value>
+    public object SiblingKey { get; set; }
 
-		/// <summary>
-		/// Gets a value indicating whether this <see cref="MonoDevelop.CodeIssues.ActionSummary"/> is batchable.
-		/// </summary>
-		/// <value><c>true</c> if batchable; otherwise, <c>false</c>.</value>
-		public bool Batchable { get; set; }
-		
-		public DocumentRegion Region { get; set; }
+    /// <summary>
+    /// Gets a value indicating whether this <see cref="MonoDevelop.CodeIssues.ActionSummary"/> is batchable.
+    /// </summary>
+    /// <value><c>true</c> if batchable; otherwise, <c>false</c>.</value>
+    public bool Batchable { get; set; }
+    
+    public DocumentRegion Region { get; set; }
 
-		/// <summary>
-		/// Gets or sets the <see cref="IssueSummary"/> representing the source of this action.
-		/// </summary>
-		/// <value>The issue summary.</value>
-		public IssueSummary IssueSummary { get; set; }
-		
-		public override string ToString ()
-		{
-			return string.Format ("[ActionSummary: Title={0}, Batchable={1}, Region={2}]", Title, Batchable, Region);
-		}
-	}
+    /// <summary>
+    /// Gets or sets the <see cref="IssueSummary"/> representing the source of this action.
+    /// </summary>
+    /// <value>The issue summary.</value>
+    public IssueSummary IssueSummary { get; set; }
+    
+    public override string ToString ()
+    {
+      return string.Format ("[ActionSummary: Title={0}, Batchable={1}, Region={2}]", Title, Batchable, Region);
+    }
+  }
 
 }
 

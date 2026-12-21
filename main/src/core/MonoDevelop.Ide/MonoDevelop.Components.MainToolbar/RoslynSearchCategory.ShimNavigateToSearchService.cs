@@ -32,26 +32,26 @@ using Microsoft.CodeAnalysis.NavigateTo;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	[Obsolete ("https://github.com/dotnet/roslyn/issues/28343")]
-	class ShimNavigateToSearchService : INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate
-	{
-		private readonly INavigateToSearchService _navigateToSearchService;
+  [Obsolete ("https://github.com/dotnet/roslyn/issues/28343")]
+  class ShimNavigateToSearchService : INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate
+  {
+    private readonly INavigateToSearchService _navigateToSearchService;
 
-		public ShimNavigateToSearchService (INavigateToSearchService navigateToSearchService)
-		{
-			_navigateToSearchService = navigateToSearchService;
-		}
+    public ShimNavigateToSearchService (INavigateToSearchService navigateToSearchService)
+    {
+      _navigateToSearchService = navigateToSearchService;
+    }
 
-		public IImmutableSet<string> KindsProvided => ImmutableHashSet.Create<string> (StringComparer.Ordinal);
+    public IImmutableSet<string> KindsProvided => ImmutableHashSet.Create<string> (StringComparer.Ordinal);
 
-		public bool CanFilter => false;
+    public bool CanFilter => false;
 
-		public Task<ImmutableArray<INavigateToSearchResult>> SearchDocumentAsync (Document document, string searchPattern, IImmutableSet<string> kinds, CancellationToken cancellationToken)
-			=> _navigateToSearchService.SearchDocumentAsync (document, searchPattern, cancellationToken);
+    public Task<ImmutableArray<INavigateToSearchResult>> SearchDocumentAsync (Document document, string searchPattern, IImmutableSet<string> kinds, CancellationToken cancellationToken)
+      => _navigateToSearchService.SearchDocumentAsync (document, searchPattern, cancellationToken);
 
-		public Task<ImmutableArray<INavigateToSearchResult>> SearchProjectAsync (Project project, ImmutableArray<Document> priorityDocuments, string searchPattern, IImmutableSet<string> kinds, CancellationToken cancellationToken)
-		{
-			return _navigateToSearchService.SearchProjectAsync (project, searchPattern, cancellationToken);
-		}
-	}
+    public Task<ImmutableArray<INavigateToSearchResult>> SearchProjectAsync (Project project, ImmutableArray<Document> priorityDocuments, string searchPattern, IImmutableSet<string> kinds, CancellationToken cancellationToken)
+    {
+      return _navigateToSearchService.SearchProjectAsync (project, searchPattern, cancellationToken);
+    }
+  }
 }

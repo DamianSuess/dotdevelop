@@ -28,22 +28,22 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableProjectPackageReference : ProjectPackageReference
-	{
-		public TestableProjectPackageReference (string id, string version)
-		{
-			Include = id;
-			Metadata.SetValue ("Version", version);
-		}
+  class TestableProjectPackageReference : ProjectPackageReference
+  {
+    public TestableProjectPackageReference (string id, string version)
+    {
+      Include = id;
+      Metadata.SetValue ("Version", version);
+    }
 
-		public TestableProjectPackageReference (string id)
-		{
-			Include = id;
-		}
+    public TestableProjectPackageReference (string id)
+    {
+      Include = id;
+    }
 
-		public void CallWrite (MSBuildItem buildItem)
-		{
-			base.Write (null, buildItem);
-		}
-	}
+    public void CallWrite (MSBuildItem buildItem)
+    {
+      base.Write (null, buildItem);
+    }
+  }
 }

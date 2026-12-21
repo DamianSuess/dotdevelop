@@ -32,18 +32,18 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Tests.Features.Completion
 {
-	[TestFixture]
-	class EnumMemberCompletionProviderTests : AbstractCSharpCompletionProviderTests
-	{
-		protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
-		{
-			yield return new EnumMemberCompletionProvider ();
-		}
+  [TestFixture]
+  class EnumMemberCompletionProviderTests : AbstractCSharpCompletionProviderTests
+  {
+    protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
+    {
+      yield return new EnumMemberCompletionProvider ();
+    }
 
-		[Test]
-		public void TestSimple ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestSimple ()
+    {
+      VerifyItemExists (@"
 
 enum TestEnum { Foo, Bar }
 class FooBar
@@ -54,6 +54,6 @@ class FooBar
 	}
 }
 ", "TestEnum.Bar", usePreviousCharAsTrigger: true);
-		}
-	}
+    }
+  }
 }

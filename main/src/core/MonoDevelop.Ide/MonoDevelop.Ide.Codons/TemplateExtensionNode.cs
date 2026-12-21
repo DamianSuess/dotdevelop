@@ -30,73 +30,73 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description = "Template informations.")]
-	class TemplateExtensionNode : ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description = "Template informations.")]
+  class TemplateExtensionNode : ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("path", "Either .nupkg file or folder.")]
-		string path;
+    [NodeAttribute ("path", "Either .nupkg file or folder.")]
+    string path;
 
-		[NodeAttribute ("icon", "Icon to display in new project dialog.")]
-		string icon;
+    [NodeAttribute ("icon", "Icon to display in new project dialog.")]
+    string icon;
 
-		[NodeAttribute ("templateId", "Overrides the template id from the extension node id. Allows the same template to be used with different parameters.")]
-		string templateId;
+    [NodeAttribute ("templateId", "Overrides the template id from the extension node id. Allows the same template to be used with different parameters.")]
+    string templateId;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		[NodeAttribute ("category", "Category used to place template into correct category inside new project dialog.")]
-		public string Category { get; private set; }
+    [NodeAttribute ("category", "Category used to place template into correct category inside new project dialog.")]
+    public string Category { get; private set; }
 
-		[NodeAttribute ("imageId", "ImageId of image showed in new project dialog description of project.")]
-		public string ImageId { get; private set; }
+    [NodeAttribute ("imageId", "ImageId of image showed in new project dialog description of project.")]
+    public string ImageId { get; private set; }
 
-		[NodeAttribute ("_overrideName", "If template.json is outside AddIn creator control use this to change name.", Localizable = true)]
-		public string OverrideName { get; private set; }
+    [NodeAttribute ("_overrideName", "If template.json is outside AddIn creator control use this to change name.", Localizable = true)]
+    public string OverrideName { get; private set; }
 
-		[NodeAttribute ("_overrideDescription", "If template.json is outside AddIn creator control use this to change description.", Localizable = true)]
-		public string OverrideDescription { get; private set; }
+    [NodeAttribute ("_overrideDescription", "If template.json is outside AddIn creator control use this to change description.", Localizable = true)]
+    public string OverrideDescription { get; private set; }
 
-		[NodeAttribute ("overrideLanguage", "If template.json is outside AddIn creator control use this to change language", Localizable = false)]
-		public string OverrideLanguage { get; private set; }
+    [NodeAttribute ("overrideLanguage", "If template.json is outside AddIn creator control use this to change language", Localizable = false)]
+    public string OverrideLanguage { get; private set; }
 
-		[NodeAttribute ("defaultParameters", "Default parameters for project template.")]
-		public string DefaultParameters { get; private set; }
+    [NodeAttribute ("defaultParameters", "Default parameters for project template.")]
+    public string DefaultParameters { get; private set; }
 
-		[NodeAttribute ("supportedParameters", "Parameters supported by the project template.")]
-		public string SupportedParameters { get; private set; }
+    [NodeAttribute ("supportedParameters", "Parameters supported by the project template.")]
+    public string SupportedParameters { get; private set; }
 
-		[NodeAttribute ("groupId", "Overrides the group id defined in the template. Allows the same template to be grouped differently.")]
-		public string GroupId { get; private set; }
+    [NodeAttribute ("groupId", "Overrides the group id defined in the template. Allows the same template to be grouped differently.")]
+    public string GroupId { get; private set; }
 
-		[NodeAttribute ("wizard", "Wizard identifier for this template.")]
-		public string Wizard { get; private set; }
+    [NodeAttribute ("wizard", "Wizard identifier for this template.")]
+    public string Wizard { get; private set; }
 
-		[NodeAttribute ("condition", "Allows a template to be conditionally selected.")]
-		public string Condition { get; private set; }
+    [NodeAttribute ("condition", "Allows a template to be conditionally selected.")]
+    public string Condition { get; private set; }
 
-		[NodeAttribute ("formatExclude", "Project files that should not be formatted. For example: readme.txt|*.xml")]
-		public string FileFormatExclude { get; private set; }
+    [NodeAttribute ("formatExclude", "Project files that should not be formatted. For example: readme.txt|*.xml")]
+    public string FileFormatExclude { get; private set; }
 
-		[NodeAttribute ("visibility", "Determines when the template is visible in the New Project dialog")]
-		public SolutionTemplateVisibility Visibility { get; private set; }
+    [NodeAttribute ("visibility", "Determines when the template is visible in the New Project dialog")]
+    public SolutionTemplateVisibility Visibility { get; private set; }
 
-		public string ScanPath {
-			get {
-				// If the path starts with '${' then the path contains a placeholder
-				// that the StringParserService will replace. The path is returned
-				// without calling Addin.GetFilePath to prevent the addin directory
-				// being prefixed to the path.
-				if (path != null && path.StartsWith ("${", StringComparison.Ordinal)) {
-					return path;
-				}
-				return Addin.GetFilePath (path);
-			}
-		}
+    public string ScanPath {
+      get {
+        // If the path starts with '${' then the path contains a placeholder
+        // that the StringParserService will replace. The path is returned
+        // without calling Addin.GetFilePath to prevent the addin directory
+        // being prefixed to the path.
+        if (path != null && path.StartsWith ("${", StringComparison.Ordinal)) {
+          return path;
+        }
+        return Addin.GetFilePath (path);
+      }
+    }
 
-		public string Icon => ImageService.GetStockId (Addin, icon, Gtk.IconSize.Dnd);
-		public string TemplateId => templateId ?? Id;
-	}
+    public string Icon => ImageService.GetStockId (Addin, icon, Gtk.IconSize.Dnd);
+    public string TemplateId => templateId ?? Id;
+  }
 }

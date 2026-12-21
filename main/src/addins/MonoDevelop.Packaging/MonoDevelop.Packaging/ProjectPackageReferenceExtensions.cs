@@ -30,12 +30,12 @@ using NuGet.Frameworks;
 
 namespace MonoDevelop.Packaging
 {
-	static class ProjectPackageReferenceExtensions
-	{
-		internal static PackageReference ToNuGetPackageReference (this ProjectPackageReference packageReference)
-		{
-			var nugetPackageReference = packageReference.CreatePackageReference ();
-			return new PackageReference (nugetPackageReference.PackageIdentity, NuGetFramework.Parse ("any"));
-		}
-	}
+  static class ProjectPackageReferenceExtensions
+  {
+    internal static PackageReference ToNuGetPackageReference (this ProjectPackageReference packageReference)
+    {
+      var nugetPackageReference = packageReference.CreatePackageReference ();
+      return new PackageReference (nugetPackageReference.PackageIdentity, NuGetFramework.Parse ("any"));
+    }
+  }
 }

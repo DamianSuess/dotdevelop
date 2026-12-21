@@ -29,10 +29,10 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public interface KeyBindingScheme
-	{
-		string Id { get; }
-		string Name { get; }
-		KeyBindingSet GetKeyBindingSet ();
-	}
+  public interface KeyBindingScheme
+  {
+    string Id { get; }
+    string Name { get; }
+    KeyBindingSet GetKeyBindingSet ();
+  }
 }

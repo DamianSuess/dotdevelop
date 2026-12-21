@@ -33,41 +33,41 @@ using System;
 
 namespace MonoDevelop.Ide.Projects
 {
-	interface INewProjectDialogController
-	{
-		event EventHandler ProjectCreationFailed;
-		event EventHandler ProjectCreated;
-		IEnumerable<TemplateCategory> TemplateCategories { get; }
-		List<SolutionTemplate> RecentTemplates { get; }
-		TemplateCategory SelectedSecondLevelCategory { get; }
-		SolutionTemplate SelectedTemplate { get; set; }
-		string SelectedLanguage { get; set; }
-		bool ShowTemplateSelection { get; set; }
-		FinalProjectConfigurationPage FinalConfiguration { get; }
-		bool IsNewSolution { get; }
+  interface INewProjectDialogController
+  {
+    event EventHandler ProjectCreationFailed;
+    event EventHandler ProjectCreated;
+    IEnumerable<TemplateCategory> TemplateCategories { get; }
+    List<SolutionTemplate> RecentTemplates { get; }
+    TemplateCategory SelectedSecondLevelCategory { get; }
+    SolutionTemplate SelectedTemplate { get; set; }
+    string SelectedLanguage { get; set; }
+    bool ShowTemplateSelection { get; set; }
+    FinalProjectConfigurationPage FinalConfiguration { get; }
+    bool IsNewSolution { get; }
 
-		SolutionTemplate GetSelectedTemplateForSelectedLanguage ();
+    SolutionTemplate GetSelectedTemplateForSelectedLanguage ();
 
-		bool CanMoveToNextPage { get; }
-		bool CanMoveToPreviousPage { get; }
+    bool CanMoveToNextPage { get; }
+    bool CanMoveToPreviousPage { get; }
 
-		string NextButtonText { get; }
-		string BannerText { get; }
+    string NextButtonText { get; }
+    string BannerText { get; }
 
-		void MoveToPreviousPage ();
-		void MoveToNextPage ();
-		bool IsFirstPage { get; }
-		bool IsLastPage { get; }
-		bool IsWizardPage { get; }
+    void MoveToPreviousPage ();
+    void MoveToNextPage ();
+    bool IsFirstPage { get; }
+    bool IsLastPage { get; }
+    bool IsWizardPage { get; }
 
-		WizardPage CurrentWizardPage { get; }
+    WizardPage CurrentWizardPage { get; }
 
-		Task Create ();
+    Task Create ();
 
-		Image GetImage (SolutionTemplate template);
-		string GetCategoryPathText (SolutionTemplate template);
+    Image GetImage (SolutionTemplate template);
+    string GetCategoryPathText (SolutionTemplate template);
 
-		IEnumerable<ProjectConfigurationControl> GetFinalPageControls ();
-	}
+    IEnumerable<ProjectConfigurationControl> GetFinalPageControls ();
+  }
 }
 

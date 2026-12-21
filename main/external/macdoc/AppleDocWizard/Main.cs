@@ -6,14 +6,14 @@ using MonoMac.ObjCRuntime;
 
 namespace macdoc
 {
-	class MainClass
-	{
-		static void Main (string[] args)
-		{
-			NSApplication.Init ();
-			NSApplication.SharedApplication.Delegate = new AppleDocWizardDelegate ();
-			NSApplication.Main (args);
-		}
-	}
+  class MainClass
+  {
+    static void Main (string[] args)
+    {
+      NSApplication.Init ();
+      NSApplication.SharedApplication.Delegate = new AppleDocWizardDelegate ();
+      NSApplication.Main (args);
+    }
+  }
 }
 

@@ -29,14 +29,14 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Ignore("Fixme")]
-	[TestFixture]
-	class TestYamlHighlighting : IdeTestBase
-	{
-		[Test]
-		public void TestComplexHighlighting ()
-		{
-			SyntaxHighlightingTest.RunSublimeHighlightingTest (yamlSyntax,
+  [Ignore("Fixme")]
+  [TestFixture]
+  class TestYamlHighlighting : IdeTestBase
+  {
+    [Test]
+    public void TestComplexHighlighting ()
+    {
+      SyntaxHighlightingTest.RunSublimeHighlightingTest (yamlSyntax,
 @"# SYNTAX TEST ""Packages/YAML/YAML.sublime-syntax""
 ^ source.yaml comment
 
@@ -60,12 +60,12 @@ namespace MonoDevelop.Ide.Editor
 ...
 ^ entity.other.document.end
   ^ entity.other.document.end"
-			);
+      );
 
-		}
+    }
 
 
-		const string yamlSyntax = @"%YAML 1.2
+    const string yamlSyntax = @"%YAML 1.2
 # The MIT License (MIT)
 #
 # Copyright (c) 2015 FichteFoll <fichtefoll2@googlemail.com>
@@ -608,5 +608,5 @@ contexts:
         1: punctuation.definition.comment.line.number-sign.yaml
 ...
 ";
-	}
+  }
 }

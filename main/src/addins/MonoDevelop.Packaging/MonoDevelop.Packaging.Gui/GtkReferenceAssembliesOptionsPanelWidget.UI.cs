@@ -31,101 +31,101 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Packaging.Gui
 {
-	partial class GtkReferenceAssembliesOptionsPanelWidget : Gtk.Bin
-	{
-		const int IsEnabledCheckBoxColumn = 0;
+  partial class GtkReferenceAssembliesOptionsPanelWidget : Gtk.Bin
+  {
+    const int IsEnabledCheckBoxColumn = 0;
 
-		ListStore pclProfilesStore;
-		TreeView pclProfilesTreeView;
+    ListStore pclProfilesStore;
+    TreeView pclProfilesTreeView;
 
-		void Build ()
-		{
-			MonoDevelop.Components.Gui.Initialize (this);
-			MonoDevelop.Components.BinContainer.Attach (this);
+    void Build ()
+    {
+      MonoDevelop.Components.Gui.Initialize (this);
+      MonoDevelop.Components.BinContainer.Attach (this);
 
-			var vbox = new VBox ();
-			vbox.Spacing = 6;
+      var vbox = new VBox ();
+      vbox.Spacing = 6;
 
-			var referenceAssembliesLabelHBox = new HBox ();
-			referenceAssembliesLabelHBox.Spacing = 6;
+      var referenceAssembliesLabelHBox = new HBox ();
+      referenceAssembliesLabelHBox.Spacing = 6;
 
-			var referenceAssembliesLabel = new Label ();
-			referenceAssembliesLabel.Markup = GetBoldMarkup (GettextCatalog.GetString ("Choose the reference assemblies for your NuGet package."));
-			referenceAssembliesLabel.UseMarkup = true;
-			referenceAssembliesLabel.Xalign = 0;
-			referenceAssembliesLabelHBox.PackStart (referenceAssembliesLabel, false, false, 0);
+      var referenceAssembliesLabel = new Label ();
+      referenceAssembliesLabel.Markup = GetBoldMarkup (GettextCatalog.GetString ("Choose the reference assemblies for your NuGet package."));
+      referenceAssembliesLabel.UseMarkup = true;
+      referenceAssembliesLabel.Xalign = 0;
+      referenceAssembliesLabelHBox.PackStart (referenceAssembliesLabel, false, false, 0);
 
-			var learnMoreLabel = new Label ();
-			learnMoreLabel.Xalign = 0F;
-			learnMoreLabel.LabelProp = GettextCatalog.GetString ("<a href=\"https://docs.nuget.org\">Learn more</a>");
-			learnMoreLabel.UseMarkup = true;
-			learnMoreLabel.SetLinkHandler (IdeServices.DesktopService.ShowUrl);
-			referenceAssembliesLabelHBox.PackStart (learnMoreLabel, false, false, 0);
+      var learnMoreLabel = new Label ();
+      learnMoreLabel.Xalign = 0F;
+      learnMoreLabel.LabelProp = GettextCatalog.GetString ("<a href=\"https://docs.nuget.org\">Learn more</a>");
+      learnMoreLabel.UseMarkup = true;
+      learnMoreLabel.SetLinkHandler (IdeServices.DesktopService.ShowUrl);
+      referenceAssembliesLabelHBox.PackStart (learnMoreLabel, false, false, 0);
 
-			vbox.PackStart (referenceAssembliesLabelHBox, false, false, 5);
+      vbox.PackStart (referenceAssembliesLabelHBox, false, false, 5);
 
 
-			var scrolledWindow = new ScrolledWindow ();
-			scrolledWindow.ShadowType = ShadowType.In;
-			pclProfilesTreeView = new TreeView ();
-			pclProfilesTreeView.CanFocus = true;
-			pclProfilesTreeView.Name = "pclProfilesTreeView";
-			pclProfilesTreeView.HeadersVisible = true;
-			scrolledWindow.Add (pclProfilesTreeView);
-			pclProfilesTreeView.SearchColumn = -1; // disable the interactive search
-			pclProfilesTreeView.AppendColumn (CreateCheckBoxTreeViewColumn ());
-			pclProfilesTreeView.AppendColumn (CreateProfileTreeViewColumn ());
-			pclProfilesTreeView.AppendColumn (CreateProfileDescriptionTreeViewColumn ());
+      var scrolledWindow = new ScrolledWindow ();
+      scrolledWindow.ShadowType = ShadowType.In;
+      pclProfilesTreeView = new TreeView ();
+      pclProfilesTreeView.CanFocus = true;
+      pclProfilesTreeView.Name = "pclProfilesTreeView";
+      pclProfilesTreeView.HeadersVisible = true;
+      scrolledWindow.Add (pclProfilesTreeView);
+      pclProfilesTreeView.SearchColumn = -1; // disable the interactive search
+      pclProfilesTreeView.AppendColumn (CreateCheckBoxTreeViewColumn ());
+      pclProfilesTreeView.AppendColumn (CreateProfileTreeViewColumn ());
+      pclProfilesTreeView.AppendColumn (CreateProfileDescriptionTreeViewColumn ());
 
-			pclProfilesStore = new ListStore (typeof (bool), typeof (string), typeof (string), typeof (object));
-			pclProfilesTreeView.Model = pclProfilesStore;
+      pclProfilesStore = new ListStore (typeof (bool), typeof (string), typeof (string), typeof (object));
+      pclProfilesTreeView.Model = pclProfilesStore;
 
-			vbox.PackStart (scrolledWindow, false, true, 0);
+      vbox.PackStart (scrolledWindow, false, true, 0);
 
-			Add (vbox);
+      Add (vbox);
 
-			ShowAll ();
-		}
+      ShowAll ();
+    }
 
-		static string GetBoldMarkup (string text)
-		{
-			return "<b>" + text + "</b>";
-		}
+    static string GetBoldMarkup (string text)
+    {
+      return "<b>" + text + "</b>";
+    }
 
-		TreeViewColumn CreateCheckBoxTreeViewColumn ()
-		{
-			var column = new TreeViewColumn ();
+    TreeViewColumn CreateCheckBoxTreeViewColumn ()
+    {
+      var column = new TreeViewColumn ();
 
-			var checkBoxRenderer = new CellRendererToggle ();
-			checkBoxRenderer.Toggled += PortableProfileCheckBoxToggled;
-			column.PackStart (checkBoxRenderer, false);
-			column.AddAttribute (checkBoxRenderer, "active", IsEnabledCheckBoxColumn);
+      var checkBoxRenderer = new CellRendererToggle ();
+      checkBoxRenderer.Toggled += PortableProfileCheckBoxToggled;
+      column.PackStart (checkBoxRenderer, false);
+      column.AddAttribute (checkBoxRenderer, "active", IsEnabledCheckBoxColumn);
 
-			return column;
-		}
+      return column;
+    }
 
-		TreeViewColumn CreateProfileTreeViewColumn ()
-		{
-			var column = new TreeViewColumn ();
-			column.Title = GettextCatalog.GetString ("Profile");
+    TreeViewColumn CreateProfileTreeViewColumn ()
+    {
+      var column = new TreeViewColumn ();
+      column.Title = GettextCatalog.GetString ("Profile");
 
-			var textRenderer = new CellRendererText ();
-			column.PackStart (textRenderer, true);
-			column.AddAttribute (textRenderer, "text", column: 1);
+      var textRenderer = new CellRendererText ();
+      column.PackStart (textRenderer, true);
+      column.AddAttribute (textRenderer, "text", column: 1);
 
-			return column;
-		}
+      return column;
+    }
 
-		TreeViewColumn CreateProfileDescriptionTreeViewColumn ()
-		{
-			var column = new TreeViewColumn ();
-			column.Title = GettextCatalog.GetString ("Description");
+    TreeViewColumn CreateProfileDescriptionTreeViewColumn ()
+    {
+      var column = new TreeViewColumn ();
+      column.Title = GettextCatalog.GetString ("Description");
 
-			var textRenderer = new CellRendererText ();
-			column.PackStart (textRenderer, true);
-			column.AddAttribute (textRenderer, "text", column: 2);
+      var textRenderer = new CellRendererText ();
+      column.PackStart (textRenderer, true);
+      column.AddAttribute (textRenderer, "text", column: 2);
 
-			return column;
-		}
-	}
+      return column;
+    }
+  }
 }

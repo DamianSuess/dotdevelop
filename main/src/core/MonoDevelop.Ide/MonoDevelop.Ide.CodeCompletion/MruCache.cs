@@ -28,44 +28,44 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	/// <summary>
-	/// A cache that keeps a list of the most recently used completion items
-	/// </summary>
-	[Obsolete("This should not have been public")]
-	public class MruCache
-	{
-		const int MaxItems = 42;
+  /// <summary>
+  /// A cache that keeps a list of the most recently used completion items
+  /// </summary>
+  [Obsolete("This should not have been public")]
+  public class MruCache
+  {
+    const int MaxItems = 42;
 
-		readonly List<string> lastItems = new List<string> (MaxItems);
-		readonly object mruLock = new object ();
+    readonly List<string> lastItems = new List<string> (MaxItems);
+    readonly object mruLock = new object ();
 
-		public void CommitCompletionData (CompletionData item)
-		{
-			lock (mruLock) {
-				var removed = lastItems.Remove (item.DisplayText);
-				if (!removed && lastItems.Count == MaxItems)
-					lastItems.RemoveAt (0);
+    public void CommitCompletionData (CompletionData item)
+    {
+      lock (mruLock) {
+        var removed = lastItems.Remove (item.DisplayText);
+        if (!removed && lastItems.Count == MaxItems)
+          lastItems.RemoveAt (0);
 
-				lastItems.Add (item.DisplayText);
-			}
-		}
+        lastItems.Add (item.DisplayText);
+      }
+    }
 
-		/// <summary>
-		/// Lower is better. 1 == not in list.
-		/// </summary>
-		public int GetIndex (CompletionData item)
-		{
-			lock (mruLock) {
-				var index = lastItems.IndexOf (item.DisplayText);
-				return -index;
-			}
-		}
+    /// <summary>
+    /// Lower is better. 1 == not in list.
+    /// </summary>
+    public int GetIndex (CompletionData item)
+    {
+      lock (mruLock) {
+        var index = lastItems.IndexOf (item.DisplayText);
+        return -index;
+      }
+    }
 
-		public void Clear ()
-		{
-			lock (mruLock) {
-				lastItems.Clear ();
-			}
-		}
-	}
+    public void Clear ()
+    {
+      lock (mruLock) {
+        lastItems.Clear ();
+      }
+    }
+  }
 }

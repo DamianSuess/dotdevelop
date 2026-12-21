@@ -32,33 +32,33 @@ using Pango;
 
 namespace MonoDevelop.SourceEditor
 {
-	class GenericUnderlineMarker : UnderlineTextSegmentMarker, MonoDevelop.Ide.Editor.IGenericTextSegmentMarker
-	{
-		HslColor MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Color {
-			get {
-				return Color;
-			}
-			set {
-				Color = value;
-			}
-		}
+  class GenericUnderlineMarker : UnderlineTextSegmentMarker, MonoDevelop.Ide.Editor.IGenericTextSegmentMarker
+  {
+    HslColor MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Color {
+      get {
+        return Color;
+      }
+      set {
+        Color = value;
+      }
+    }
 
-		public GenericUnderlineMarker (ISegment segment, MonoDevelop.Ide.Editor.TextSegmentMarkerEffect effect) : base (null, segment, effect)
-		{
-		}
+    public GenericUnderlineMarker (ISegment segment, MonoDevelop.Ide.Editor.TextSegmentMarkerEffect effect) : base (null, segment, effect)
+    {
+    }
 
-		#pragma warning disable 0067
-		public event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MousePressed;
+    #pragma warning disable 0067
+    public event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MousePressed;
 
-		public event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MouseHover;
-		#pragma warning restore 0067
+    public event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MouseHover;
+    #pragma warning restore 0067
 
-		object MonoDevelop.Ide.Editor.ITextSegmentMarker.Tag {
-			get;
-			set;
-		}
+    object MonoDevelop.Ide.Editor.ITextSegmentMarker.Tag {
+      get;
+      set;
+    }
 
 
-	}
+  }
 }
 

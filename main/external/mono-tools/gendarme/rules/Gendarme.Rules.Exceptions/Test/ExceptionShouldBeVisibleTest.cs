@@ -2,7 +2,7 @@
 // Unit tests for ExceptionShouldBeVisibleRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,77 +36,77 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Exceptions {
 
-	[TestFixture]
-	public class ExceptionShouldBeVisibleTest : TypeRuleTestFixture<ExceptionShouldBeVisibleRule> {
+  [TestFixture]
+  public class ExceptionShouldBeVisibleTest : TypeRuleTestFixture<ExceptionShouldBeVisibleRule> {
 
-		[Test]
-		public void NotAnException ()
-		{
-			AssertRuleDoesNotApply<ExceptionShouldBeVisibleRule> ();
-		}
+    [Test]
+    public void NotAnException ()
+    {
+      AssertRuleDoesNotApply<ExceptionShouldBeVisibleRule> ();
+    }
 
-		internal class InternalException : Exception {
-		}
+    internal class InternalException : Exception {
+    }
 
-		internal abstract class AbstractException : Exception {
-		}
+    internal abstract class AbstractException : Exception {
+    }
 
-		public class MyException : Exception {
-		}
+    public class MyException : Exception {
+    }
 
-		[Test]
-		public void InheritsFromException ()
-		{
-			AssertRuleFailure<InternalException> ();
-			AssertRuleSuccess<AbstractException> ();
-			AssertRuleSuccess<MyException> ();
-		}
+    [Test]
+    public void InheritsFromException ()
+    {
+      AssertRuleFailure<InternalException> ();
+      AssertRuleSuccess<AbstractException> ();
+      AssertRuleSuccess<MyException> ();
+    }
 
-		private class PrivateSystemException : SystemException {
-		}
+    private class PrivateSystemException : SystemException {
+    }
 
-		protected class ProtectedSystemException : SystemException {
-		}
+    protected class ProtectedSystemException : SystemException {
+    }
 
-		[Test]
-		public void InheritsFromSystemException ()
-		{
-			AssertRuleFailure<PrivateSystemException> ();
-			AssertRuleSuccess<ProtectedSystemException> ();
-		}
+    [Test]
+    public void InheritsFromSystemException ()
+    {
+      AssertRuleFailure<PrivateSystemException> ();
+      AssertRuleSuccess<ProtectedSystemException> ();
+    }
 
-		class PrivateApplicationException : ApplicationException {
-		}
+    class PrivateApplicationException : ApplicationException {
+    }
 
-		public class PublicApplicationException : ApplicationException {
-		}
+    public class PublicApplicationException : ApplicationException {
+    }
 
-		[Test]
-		public void InheritsFromApplicationException ()
-		{
-			AssertRuleFailure<PrivateApplicationException> ();
-			AssertRuleSuccess<PublicApplicationException> ();
-		}
+    [Test]
+    public void InheritsFromApplicationException ()
+    {
+      AssertRuleFailure<PrivateApplicationException> ();
+      AssertRuleSuccess<PublicApplicationException> ();
+    }
 
-		private class PrivateArgumentException : ArgumentException {
-		}
+    private class PrivateArgumentException : ArgumentException {
+    }
 
-		internal class InternalArgumentException : ArgumentException {
-		}
+    internal class InternalArgumentException : ArgumentException {
+    }
 
-		protected class ProtectedArgumentException : ArgumentException {
-		}
+    protected class ProtectedArgumentException : ArgumentException {
+    }
 
-		public class PublicArgumentException : ArgumentException {
-		}
+    public class PublicArgumentException : ArgumentException {
+    }
 
-		[Test]
-		public void InheritsFromArgumentException ()
-		{
-			AssertRuleDoesNotApply<PrivateArgumentException> ();
-			AssertRuleDoesNotApply<InternalArgumentException> ();
-			AssertRuleDoesNotApply<ProtectedArgumentException> ();
-			AssertRuleDoesNotApply<PublicArgumentException> ();
-		}
-	}
+    [Test]
+    public void InheritsFromArgumentException ()
+    {
+      AssertRuleDoesNotApply<PrivateArgumentException> ();
+      AssertRuleDoesNotApply<InternalArgumentException> ();
+      AssertRuleDoesNotApply<ProtectedArgumentException> ();
+      AssertRuleDoesNotApply<PublicArgumentException> ();
+    }
+  }
 }

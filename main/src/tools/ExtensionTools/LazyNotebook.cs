@@ -28,44 +28,44 @@ using Xwt;
 
 namespace MonoDevelop.ExtensionTools
 {
-	class LazyNotebook : Notebook
-	{
-		public void Add (Func<Widget> createWidget, string label)
-		{
-			var createWidgetChain = OnAdd (createWidget);
-			var widget = new LazyWidget (createWidgetChain);
-			Add (widget, label);
-		}
+  class LazyNotebook : Notebook
+  {
+    public void Add (Func<Widget> createWidget, string label)
+    {
+      var createWidgetChain = OnAdd (createWidget);
+      var widget = new LazyWidget (createWidgetChain);
+      Add (widget, label);
+    }
 
-		protected override void OnCurrentTabChanged (EventArgs e)
-		{
-			base.OnCurrentTabChanged (e);
-			Xwt.Application.TimeoutInvoke (0, () => {
-				Toolkit.NativeEngine.Invoke (() => {
-					var tab = Tabs [CurrentTabIndex];
-					if (tab.Child is LazyWidget lazy)
-						lazy.CreateContent ();
-				});
-				return false;
-			});
-		}
+    protected override void OnCurrentTabChanged (EventArgs e)
+    {
+      base.OnCurrentTabChanged (e);
+      Xwt.Application.TimeoutInvoke (0, () => {
+        Toolkit.NativeEngine.Invoke (() => {
+          var tab = Tabs [CurrentTabIndex];
+          if (tab.Child is LazyWidget lazy)
+            lazy.CreateContent ();
+        });
+        return false;
+      });
+    }
 
-		protected virtual Func<Widget> OnAdd (Func<Widget> createWidget) => createWidget;
+    protected virtual Func<Widget> OnAdd (Func<Widget> createWidget) => createWidget;
 
-		class LazyWidget : Widget
-		{
-			readonly Func<Widget> createWidget;
+    class LazyWidget : Widget
+    {
+      readonly Func<Widget> createWidget;
 
-			public LazyWidget (Func<Widget> createWidget)
-			{
-				this.createWidget = createWidget;
-			}
+      public LazyWidget (Func<Widget> createWidget)
+      {
+        this.createWidget = createWidget;
+      }
 
-			public void CreateContent ()
-			{
-				if (Content == null)
-					Content = createWidget ();
-			}
-		}
-	}
+      public void CreateContent ()
+      {
+        if (Content == null)
+          Content = createWidget ();
+      }
+    }
+  }
 }

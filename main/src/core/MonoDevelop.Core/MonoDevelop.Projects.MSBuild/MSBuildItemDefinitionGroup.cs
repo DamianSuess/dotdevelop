@@ -29,25 +29,25 @@ using System.Linq;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildItemDefinitionGroup : MSBuildElement
-	{
-		internal override void ReadChildElement (MSBuildXmlReader reader)
-		{
-			var item = new MSBuildItem ();
-			item.ParentNode = this;
-			item.Read (reader);
-			ChildNodes = ChildNodes.Add (item);
-		}
+  public class MSBuildItemDefinitionGroup : MSBuildElement
+  {
+    internal override void ReadChildElement (MSBuildXmlReader reader)
+    {
+      var item = new MSBuildItem ();
+      item.ParentNode = this;
+      item.Read (reader);
+      ChildNodes = ChildNodes.Add (item);
+    }
 
-		internal override string GetElementName ()
-		{
-			return "ItemDefinitionGroup";
-		}
+    internal override string GetElementName ()
+    {
+      return "ItemDefinitionGroup";
+    }
 
-		public IEnumerable<MSBuildItem> Items {
-			get {
-				return ChildNodes.OfType<MSBuildItem> ();
-			}
-		}
-	}
+    public IEnumerable<MSBuildItem> Items {
+      get {
+        return ChildNodes.OfType<MSBuildItem> ();
+      }
+    }
+  }
 }

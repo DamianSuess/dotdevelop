@@ -27,33 +27,33 @@ using System;
 
 namespace MonoDevelop.Components
 {
-	[Flags]
-	public enum FileChooserAction
-	{
-		Open = 0x1,
-		Save = 0x2,
-		SelectFolder = 0x4,
-		CreateFolder = 0x8,
+  [Flags]
+  public enum FileChooserAction
+  {
+    Open = 0x1,
+    Save = 0x2,
+    SelectFolder = 0x4,
+    CreateFolder = 0x8,
 
-		FolderFlags = CreateFolder | SelectFolder,
-		FileFlags = Open | Save,
-	}
+    FolderFlags = CreateFolder | SelectFolder,
+    FileFlags = Open | Save,
+  }
 
-	static class FileChooserActionExtensions
-	{
-		public static Gtk.FileChooserAction ToGtkAction(this FileChooserAction action)
-		{
-			if ((action & FileChooserAction.CreateFolder) != 0)
-				return Gtk.FileChooserAction.CreateFolder;
-			else if ((action & FileChooserAction.SelectFolder) != 0)
-				return Gtk.FileChooserAction.SelectFolder;
-			else if ((action & FileChooserAction.Open) != 0)
-				return Gtk.FileChooserAction.Open;
-			else if ((action & FileChooserAction.Save) != 0)
-				return Gtk.FileChooserAction.Save;
-			else
-				throw new NotSupportedException ();
-		}
-	}
+  static class FileChooserActionExtensions
+  {
+    public static Gtk.FileChooserAction ToGtkAction(this FileChooserAction action)
+    {
+      if ((action & FileChooserAction.CreateFolder) != 0)
+        return Gtk.FileChooserAction.CreateFolder;
+      else if ((action & FileChooserAction.SelectFolder) != 0)
+        return Gtk.FileChooserAction.SelectFolder;
+      else if ((action & FileChooserAction.Open) != 0)
+        return Gtk.FileChooserAction.Open;
+      else if ((action & FileChooserAction.Save) != 0)
+        return Gtk.FileChooserAction.Save;
+      else
+        throw new NotSupportedException ();
+    }
+  }
 }
 

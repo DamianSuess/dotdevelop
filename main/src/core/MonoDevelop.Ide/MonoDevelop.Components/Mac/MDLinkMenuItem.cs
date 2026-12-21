@@ -31,28 +31,28 @@ using Foundation;
 
 namespace MonoDevelop.Components.Mac
 {
-	class MDLinkMenuItem : NSMenuItem, IUpdatableMenuItem
-	{
-		LinkCommandEntry lce;
+  class MDLinkMenuItem : NSMenuItem, IUpdatableMenuItem
+  {
+    LinkCommandEntry lce;
 
-		public MDLinkMenuItem (LinkCommandEntry lce)
-		{
-			this.lce = lce;
-			this.Title = lce.Text;
+    public MDLinkMenuItem (LinkCommandEntry lce)
+    {
+      this.lce = lce;
+      this.Title = lce.Text;
 
-			Activated += MDLinkMenuItem_Activated;
-		}
+      Activated += MDLinkMenuItem_Activated;
+    }
 
-		static void MDLinkMenuItem_Activated (object sender, System.EventArgs e)
-		{
-			if (sender is MDLinkMenuItem linkMenuItem) {
-				MonoDevelop.Ide.IdeServices.DesktopService.ShowUrl (linkMenuItem.lce.Url);
-			}
-		}
+    static void MDLinkMenuItem_Activated (object sender, System.EventArgs e)
+    {
+      if (sender is MDLinkMenuItem linkMenuItem) {
+        MonoDevelop.Ide.IdeServices.DesktopService.ShowUrl (linkMenuItem.lce.Url);
+      }
+    }
 
-		public void Update (MDMenu parent, ref int index)
-		{
-		}
-	}
+    public void Update (MDMenu parent, ref int index)
+    {
+    }
+  }
 }
 #endif

@@ -32,21 +32,21 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Projects
 {
-	public delegate void ConfigurationEventHandler (object sender, ConfigurationEventArgs e);
-	
-	public class ConfigurationEventArgs : SolutionItemEventArgs
-	{
-		ItemConfiguration configuration;
-		
-		public ConfigurationEventArgs (SolutionItem entry, ItemConfiguration configuration): base (entry)
-		{
-			this.configuration = configuration;
-		}
+  public delegate void ConfigurationEventHandler (object sender, ConfigurationEventArgs e);
+  
+  public class ConfigurationEventArgs : SolutionItemEventArgs
+  {
+    ItemConfiguration configuration;
+    
+    public ConfigurationEventArgs (SolutionItem entry, ItemConfiguration configuration): base (entry)
+    {
+      this.configuration = configuration;
+    }
 
-		public ItemConfiguration Configuration {
-			get {
-				return configuration;
-			}
-		}
-	}
+    public ItemConfiguration Configuration {
+      get {
+        return configuration;
+      }
+    }
+  }
 }

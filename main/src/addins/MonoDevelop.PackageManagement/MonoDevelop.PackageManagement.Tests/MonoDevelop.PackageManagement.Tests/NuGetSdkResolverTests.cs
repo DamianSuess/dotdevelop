@@ -31,17 +31,17 @@ using UnitTests;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	class NuGetSdkResolverTests : TestBase
-	{
-		[Test]
-		public async Task ProjectUsingMSBuildSdkFromNuGet ()
-		{
-			string projectFile = Util.GetSampleProject ("nuget-sdk-resolver", "NuGetSdk.csproj");
-			using (var p = await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile) as DotNetProject) {
-				Assert.AreEqual ("true", p.MSBuildProject.EvaluatedProperties.GetValue ("UsingXamTestSdkProps"));
-				Assert.AreEqual ("true", p.MSBuildProject.EvaluatedProperties.GetValue ("UsingXamTestSdkTargets"));
-			}
-		}
-	}
+  [TestFixture]
+  class NuGetSdkResolverTests : TestBase
+  {
+    [Test]
+    public async Task ProjectUsingMSBuildSdkFromNuGet ()
+    {
+      string projectFile = Util.GetSampleProject ("nuget-sdk-resolver", "NuGetSdk.csproj");
+      using (var p = await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile) as DotNetProject) {
+        Assert.AreEqual ("true", p.MSBuildProject.EvaluatedProperties.GetValue ("UsingXamTestSdkProps"));
+        Assert.AreEqual ("true", p.MSBuildProject.EvaluatedProperties.GetValue ("UsingXamTestSdkTargets"));
+      }
+    }
+  }
 }

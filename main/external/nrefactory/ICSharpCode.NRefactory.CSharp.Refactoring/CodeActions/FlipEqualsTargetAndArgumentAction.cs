@@ -32,65 +32,65 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Swap 'Equals' target and argument", Description = "Swap 'Equals' target and argument")]
-	public class FlipEqualsTargetAndArgumentAction : CodeActionProvider
-	{
-		Expression GetInnerMostExpression(Expression target)
-		{
-			while (target is ParenthesizedExpression)
-				target = ((ParenthesizedExpression)target).Expression;
-			return target;
-		}
+  [ContextAction("Swap 'Equals' target and argument", Description = "Swap 'Equals' target and argument")]
+  public class FlipEqualsTargetAndArgumentAction : CodeActionProvider
+  {
+    Expression GetInnerMostExpression(Expression target)
+    {
+      while (target is ParenthesizedExpression)
+        target = ((ParenthesizedExpression)target).Expression;
+      return target;
+    }
 
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var invocation = context.GetNode<InvocationExpression>();
-			if (invocation == null)
-				yield break;
-			if (invocation.Arguments.Count != 1 || invocation.Arguments.First() is NullReferenceExpression)
-				yield break;
-			var target = invocation.Target as MemberReferenceExpression;
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var invocation = context.GetNode<InvocationExpression>();
+      if (invocation == null)
+        yield break;
+      if (invocation.Arguments.Count != 1 || invocation.Arguments.First() is NullReferenceExpression)
+        yield break;
+      var target = invocation.Target as MemberReferenceExpression;
 
-			if (target == null || target.MemberNameToken.StartLocation > context.Location || invocation.LParToken.StartLocation < context.Location)
-				yield break;
+      if (target == null || target.MemberNameToken.StartLocation > context.Location || invocation.LParToken.StartLocation < context.Location)
+        yield break;
 
-			var rr = context.Resolve(invocation) as InvocationResolveResult;
-			if (rr == null || rr.Member.Name != "Equals" || rr.Member.IsStatic || !rr.Member.ReturnType.IsKnownType(KnownTypeCode.Boolean))
-				yield break;
+      var rr = context.Resolve(invocation) as InvocationResolveResult;
+      if (rr == null || rr.Member.Name != "Equals" || rr.Member.IsStatic || !rr.Member.ReturnType.IsKnownType(KnownTypeCode.Boolean))
+        yield break;
 
-			yield return new CodeAction(
-				context.TranslateString("Flip 'Equals' target and argument"),
-				script => {
-					script.Replace(
-						invocation,
-						new InvocationExpression(
-							new MemberReferenceExpression(
-								AddParensIfRequired(invocation.Arguments.First ().Clone()),
-								"Equals"
-							),
-							GetInnerMostExpression (target.Target).Clone()
-						)
-				    );
-				},
-				invocation
-			);
-		}
+      yield return new CodeAction(
+        context.TranslateString("Flip 'Equals' target and argument"),
+        script => {
+          script.Replace(
+            invocation,
+            new InvocationExpression(
+              new MemberReferenceExpression(
+                AddParensIfRequired(invocation.Arguments.First ().Clone()),
+                "Equals"
+              ),
+              GetInnerMostExpression (target.Target).Clone()
+            )
+            );
+        },
+        invocation
+      );
+    }
 
-		Expression AddParensIfRequired(Expression expression)
-		{
-			if ((expression is BinaryOperatorExpression) ||
-			    (expression is UnaryOperatorExpression) ||
-			    (expression is CastExpression) ||
-			    (expression is AssignmentExpression) ||
-				(expression is AsExpression) ||
-			    (expression is IsExpression) ||
-			    (expression is LambdaExpression) ||
-			    (expression is ConditionalExpression)) {
-				return new ParenthesizedExpression(expression);
-			}
+    Expression AddParensIfRequired(Expression expression)
+    {
+      if ((expression is BinaryOperatorExpression) ||
+          (expression is UnaryOperatorExpression) ||
+          (expression is CastExpression) ||
+          (expression is AssignmentExpression) ||
+        (expression is AsExpression) ||
+          (expression is IsExpression) ||
+          (expression is LambdaExpression) ||
+          (expression is ConditionalExpression)) {
+        return new ParenthesizedExpression(expression);
+      }
 
-			return expression;
-		}
-	}
+      return expression;
+    }
+  }
 }
 

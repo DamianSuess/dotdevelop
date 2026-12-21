@@ -28,28 +28,28 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.TextEditor.Wpf.Find
 {
-	[Export (typeof (IFindPresenterFactory))]
-	class WpfFindPresenterFactory : IFindPresenterFactory
-	{
-		[Import]
-		public FindBroker FindBroker { get; set; }
+  [Export (typeof (IFindPresenterFactory))]
+  class WpfFindPresenterFactory : IFindPresenterFactory
+  {
+    [Import]
+    public FindBroker FindBroker { get; set; }
 
-		[Import]
-		public IEditorCommandHandlerServiceFactory EditorCommandHandlerServiceFactory { get; set; }
+    [Import]
+    public IEditorCommandHandlerServiceFactory EditorCommandHandlerServiceFactory { get; set; }
 
-		public IFindPresenter TryGetFindPresenter (ITextView textView)
-		{
-			return textView.Properties.GetOrCreateSingletonProperty<IFindPresenter> (() => 
-			{
-				var presenter = new WpfFindPresenter (this, textView);
-				return presenter;
-			});
-		}
+    public IFindPresenter TryGetFindPresenter (ITextView textView)
+    {
+      return textView.Properties.GetOrCreateSingletonProperty<IFindPresenter> (() => 
+      {
+        var presenter = new WpfFindPresenter (this, textView);
+        return presenter;
+      });
+    }
 
-		[Export]
-		[Name (FindUI.FindUIAdornmentLayer)]
-		[Order (After = PredefinedAdornmentLayers.Caret)]
-		[IsOverlayLayer (true)]
-		private AdornmentLayerDefinition adornmentLayerDefinition;
-	}
+    [Export]
+    [Name (FindUI.FindUIAdornmentLayer)]
+    [Order (After = PredefinedAdornmentLayers.Caret)]
+    [IsOverlayLayer (true)]
+    private AdornmentLayerDefinition adornmentLayerDefinition;
+  }
 }

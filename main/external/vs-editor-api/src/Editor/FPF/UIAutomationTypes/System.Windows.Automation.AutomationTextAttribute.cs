@@ -1,6 +1,6 @@
 namespace System.Windows.Automation
 {
-	public  class AutomationTextAttribute  : System.Windows.Automation.AutomationIdentifier
-	{
-	}
+  public  class AutomationTextAttribute  : System.Windows.Automation.AutomationIdentifier
+  {
+  }
 }

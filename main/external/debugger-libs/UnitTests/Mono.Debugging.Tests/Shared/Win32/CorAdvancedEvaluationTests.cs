@@ -28,21 +28,21 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests.Win32
 {
-	[TestFixture]
-	[Platform (Include = "Win")]
-	public class CorAdvancedEvaluationAllowTargetInvokesTests : AdvancedEvaluationTests
-	{
-		public CorAdvancedEvaluationAllowTargetInvokesTests () : base ("MonoDevelop.Debugger.Win32", true)
-		{
-		}
-	}
+  [TestFixture]
+  [Platform (Include = "Win")]
+  public class CorAdvancedEvaluationAllowTargetInvokesTests : AdvancedEvaluationTests
+  {
+    public CorAdvancedEvaluationAllowTargetInvokesTests () : base ("MonoDevelop.Debugger.Win32", true)
+    {
+    }
+  }
 
-	[TestFixture]
-	[Platform (Include = "Win")]
-	public class CorAdvancedEvaluationNoTargetInvokesTests : AdvancedEvaluationTests
-	{
-		public CorAdvancedEvaluationNoTargetInvokesTests () : base ("MonoDevelop.Debugger.Win32", false)
-		{
-		}
-	}
+  [TestFixture]
+  [Platform (Include = "Win")]
+  public class CorAdvancedEvaluationNoTargetInvokesTests : AdvancedEvaluationTests
+  {
+    public CorAdvancedEvaluationNoTargetInvokesTests () : base ("MonoDevelop.Debugger.Win32", false)
+    {
+    }
+  }
 }

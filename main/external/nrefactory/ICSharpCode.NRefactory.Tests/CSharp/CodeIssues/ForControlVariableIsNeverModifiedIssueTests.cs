@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ForControlVariableIsNeverModifiedIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBinaryOpConditionNotModified ()
-		{
-			var input = @"
+  [TestFixture]
+  public class ForControlVariableIsNeverModifiedIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBinaryOpConditionNotModified ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -45,13 +45,13 @@ class TestClass
 		}
 	}
 }";
-			Test<ForControlVariableIsNeverModifiedIssue> (input, 1);
-		}
+      Test<ForControlVariableIsNeverModifiedIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestBinaryOpConditionModified ()
-		{
-			var input = @"
+    [Test]
+    public void TestBinaryOpConditionModified ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -61,13 +61,13 @@ class TestClass
 		}
 	}
 }";
-			Test<ForControlVariableIsNeverModifiedIssue> (input, 0);
-		}
+      Test<ForControlVariableIsNeverModifiedIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestUnaryOpConditionNotModified ()
-		{
-			var input = @"
+    [Test]
+    public void TestUnaryOpConditionNotModified ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -77,13 +77,13 @@ class TestClass
 		}
 	}
 }";
-			Test<ForControlVariableIsNeverModifiedIssue> (input, 1);
-		}
+      Test<ForControlVariableIsNeverModifiedIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestUnaryOpConditionModified()
-		{
-			var input = @"
+    [Test]
+    public void TestUnaryOpConditionModified()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -94,13 +94,13 @@ class TestClass
 		}
 	}
 }";
-			Test<ForControlVariableIsNeverModifiedIssue> (input, 0);
-		}
+      Test<ForControlVariableIsNeverModifiedIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestIdentifierConditionNotModified ()
-		{
-			var input = @"
+    [Test]
+    public void TestIdentifierConditionNotModified ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -110,13 +110,13 @@ class TestClass
 		}
 	}
 }";
-			Test<ForControlVariableIsNeverModifiedIssue> (input, 1);
-		}
+      Test<ForControlVariableIsNeverModifiedIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestIdentifierConditionModified ()
-		{
-			var input = @"
+    [Test]
+    public void TestIdentifierConditionModified ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -127,7 +127,7 @@ class TestClass
 		}
 	}
 }";
-			Test<ForControlVariableIsNeverModifiedIssue> (input, 0);
-		}
-	}
+      Test<ForControlVariableIsNeverModifiedIssue> (input, 0);
+    }
+  }
 }

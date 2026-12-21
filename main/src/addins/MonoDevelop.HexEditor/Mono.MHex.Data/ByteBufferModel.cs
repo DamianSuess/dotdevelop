@@ -31,75 +31,75 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace Mono.MHex.Data
 {
-	class ByteBufferModel: FileModel
-	{
-		public ByteBuffer ByteBuffer => GetRepresentation<ByteBufferModelRepresentation> ().ByteBuffer;
+  class ByteBufferModel: FileModel
+  {
+    public ByteBuffer ByteBuffer => GetRepresentation<ByteBufferModelRepresentation> ().ByteBuffer;
 
-		public event EventHandler ByteBufferInstanceChanged;
+    public event EventHandler ByteBufferInstanceChanged;
 
-		protected override void OnRepresentationChanged ()
-		{
-			base.OnRepresentationChanged ();
-			ByteBufferInstanceChanged?.Invoke (this, EventArgs.Empty);
-		}
+    protected override void OnRepresentationChanged ()
+    {
+      base.OnRepresentationChanged ();
+      ByteBufferInstanceChanged?.Invoke (this, EventArgs.Empty);
+    }
 
-		protected override Type RepresentationType => typeof (ByteBufferModelRepresentation);
+    protected override Type RepresentationType => typeof (ByteBufferModelRepresentation);
 
-		protected class ByteBufferModelRepresentation : FileModelRepresentation
-		{
-			ByteBuffer byteBuffer;
+    protected class ByteBufferModelRepresentation : FileModelRepresentation
+    {
+      ByteBuffer byteBuffer;
 
-			internal ByteBuffer ByteBuffer => byteBuffer;
+      internal ByteBuffer ByteBuffer => byteBuffer;
 
-			protected override Stream OnGetContent ()
-			{
-				return new MemoryStream (byteBuffer.Bytes);
-			}
+      protected override Stream OnGetContent ()
+      {
+        return new MemoryStream (byteBuffer.Bytes);
+      }
 
-			protected override async Task OnLoad ()
-			{
-				byteBuffer = new ByteBuffer ();
-				byteBuffer.Replaced += ByteBuffer_Replaced;
-				using (var stream = new FileStream (FilePath, FileMode.Open, FileAccess.Read, FileShare.Read, 1024, true)) {
-					byteBuffer.Buffer = await ArrayBuffer.LoadAsync (stream);
-				}
-			}
+      protected override async Task OnLoad ()
+      {
+        byteBuffer = new ByteBuffer ();
+        byteBuffer.Replaced += ByteBuffer_Replaced;
+        using (var stream = new FileStream (FilePath, FileMode.Open, FileAccess.Read, FileShare.Read, 1024, true)) {
+          byteBuffer.Buffer = await ArrayBuffer.LoadAsync (stream);
+        }
+      }
 
-			protected override void OnCreateNew ()
-			{
-				byteBuffer = new ByteBuffer ();
-				byteBuffer.Replaced += ByteBuffer_Replaced;
-				byteBuffer.Buffer = new ArrayBuffer (new byte [0]);
-			}
+      protected override void OnCreateNew ()
+      {
+        byteBuffer = new ByteBuffer ();
+        byteBuffer.Replaced += ByteBuffer_Replaced;
+        byteBuffer.Buffer = new ArrayBuffer (new byte [0]);
+      }
 
-			protected override Task OnSave ()
-			{
-				File.WriteAllBytes (FilePath, byteBuffer.Bytes);
-				return Task.CompletedTask;
-			}
+      protected override Task OnSave ()
+      {
+        File.WriteAllBytes (FilePath, byteBuffer.Bytes);
+        return Task.CompletedTask;
+      }
 
-			protected override async Task OnSetContent (Stream content)
-			{
-				byteBuffer.Buffer = await ArrayBuffer.LoadAsync (content);
-			}
+      protected override async Task OnSetContent (Stream content)
+      {
+        byteBuffer.Buffer = await ArrayBuffer.LoadAsync (content);
+      }
 
-			void ByteBuffer_Replaced (object sender, ReplaceEventArgs e)
-			{
-				NotifyChanged ();
-			}
-		}
-	}
+      void ByteBuffer_Replaced (object sender, ReplaceEventArgs e)
+      {
+        NotifyChanged ();
+      }
+    }
+  }
 
-	public class UndoOperationEventArgs : EventArgs
-	{
-		public long BufferOffset {
-			get;
-			private set;
-		}
+  public class UndoOperationEventArgs : EventArgs
+  {
+    public long BufferOffset {
+      get;
+      private set;
+    }
 
-		public UndoOperationEventArgs (long offset)
-		{
-			this.BufferOffset = offset;
-		}
-	}
+    public UndoOperationEventArgs (long offset)
+    {
+      this.BufferOffset = offset;
+    }
+  }
 }

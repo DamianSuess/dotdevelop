@@ -30,40 +30,40 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class RazorPageEntityFrameworkScaffolder : RazorPageScaffolderBase
-	{
-		readonly ScaffolderArgs args;
+  class RazorPageEntityFrameworkScaffolder : RazorPageScaffolderBase
+  {
+    readonly ScaffolderArgs args;
 
-		public RazorPageEntityFrameworkScaffolder (ScaffolderArgs args): base(args)
-		{
-			this.args = args;
-		}
+    public RazorPageEntityFrameworkScaffolder (ScaffolderArgs args): base(args)
+    {
+      this.args = args;
+    }
 
-		public override string Name => GettextCatalog.GetString("Razor Page using Entity Framework");
+    public override string Name => GettextCatalog.GetString("Razor Page using Entity Framework");
 
-		public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields();
+    public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields();
 
-		IEnumerable<ScaffolderField> GetFields()
-		{
-			var options = new List<BoolField> {
-				PageModelField,
-				PartialViewField,
-				ReferenceScriptLibrariesField,
-				LayoutPageField
-			};
+    IEnumerable<ScaffolderField> GetFields()
+    {
+      var options = new List<BoolField> {
+        PageModelField,
+        PartialViewField,
+        ReferenceScriptLibrariesField,
+        LayoutPageField
+      };
 
-			IEnumerable<string> viewTemplateOptions = new [] { "Empty", "Create", "Edit", "Delete", "Details", "List" };
+      IEnumerable<string> viewTemplateOptions = new [] { "Empty", "Create", "Edit", "Delete", "Details", "List" };
 
-			fields = new ScaffolderField [] {
-				NameField,
-				new ComboField ("", GettextCatalog.GetString("Template:"), Task.FromResult(viewTemplateOptions)),
-				GetModelField(args),
-				GetDbContextField(args),
-				new BoolFieldList(options),
-				CustomLayoutField
-			};
+      fields = new ScaffolderField [] {
+        NameField,
+        new ComboField ("", GettextCatalog.GetString("Template:"), Task.FromResult(viewTemplateOptions)),
+        GetModelField(args),
+        GetDbContextField(args),
+        new BoolFieldList(options),
+        CustomLayoutField
+      };
 
-			return fields;
-		}
-	}
+      return fields;
+    }
+  }
 }

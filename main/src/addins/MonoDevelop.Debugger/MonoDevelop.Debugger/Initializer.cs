@@ -40,178 +40,178 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Debugger
 {
-	public class Initializer: CommandHandler
-	{
-		Document disassemblyDoc;
-		DisassemblyView disassemblyView;
-		Document noSourceDoc;
-		NoSourceView noSourceView;
-		string symbolCachePath;
-		bool changingFrame;
+  public class Initializer: CommandHandler
+  {
+    Document disassemblyDoc;
+    DisassemblyView disassemblyView;
+    Document noSourceDoc;
+    NoSourceView noSourceView;
+    string symbolCachePath;
+    bool changingFrame;
 
-		protected override void Run ()
-		{
-			DebuggingService.CallStackChanged += OnStackChanged;
-			DebuggingService.CurrentFrameChanged += OnFrameChanged;
-			DebuggingService.DisassemblyRequested += OnShowDisassembly;
+    protected override void Run ()
+    {
+      DebuggingService.CallStackChanged += OnStackChanged;
+      DebuggingService.CurrentFrameChanged += OnFrameChanged;
+      DebuggingService.DisassemblyRequested += OnShowDisassembly;
 
-			IdeApp.CommandService.RegisterGlobalHandler (new GlobalRunMethodHandler ());
-			symbolCachePath = UserProfile.Current.CacheDir.Combine ("Symbols");
-		}
+      IdeApp.CommandService.RegisterGlobalHandler (new GlobalRunMethodHandler ());
+      symbolCachePath = UserProfile.Current.CacheDir.Combine ("Symbols");
+    }
 
-		void OnStackChanged (object s, EventArgs a)
-		{
-			if (disassemblyDoc == null || IdeApp.Workbench.ActiveDocument != disassemblyDoc) {
-				// If the disassembly view is not selected, set a frame with source code
-				SetSourceCodeFrame ();
-			}
-		}
-		
-		async void OnFrameChanged (object s, EventArgs a)
-		{
-			if (changingFrame)
-				return;
+    void OnStackChanged (object s, EventArgs a)
+    {
+      if (disassemblyDoc == null || IdeApp.Workbench.ActiveDocument != disassemblyDoc) {
+        // If the disassembly view is not selected, set a frame with source code
+        SetSourceCodeFrame ();
+      }
+    }
+    
+    async void OnFrameChanged (object s, EventArgs a)
+    {
+      if (changingFrame)
+        return;
 
-			changingFrame = true;
+      changingFrame = true;
 
-			try {
-				if (disassemblyDoc != null && DebuggingService.IsFeatureSupported (DebuggerFeatures.Disassembly))
-					disassemblyView.Update ();
+      try {
+        if (disassemblyDoc != null && DebuggingService.IsFeatureSupported (DebuggerFeatures.Disassembly))
+          disassemblyView.Update ();
 
-				var frame = DebuggingService.CurrentFrame;
-				if (frame == null)
-					return;
+        var frame = DebuggingService.CurrentFrame;
+        if (frame == null)
+          return;
 
-				var debuggerOptions = DebuggingService.GetUserOptions ();
-				FilePath file = frame.SourceLocation.FileName;
-				int line = frame.SourceLocation.Line;
+        var debuggerOptions = DebuggingService.GetUserOptions ();
+        FilePath file = frame.SourceLocation.FileName;
+        int line = frame.SourceLocation.Line;
 
-				if (line != -1) {
-					if (!file.IsNullOrEmpty && File.Exists (file)) {
-						var doc = await IdeApp.Workbench.OpenDocument (file, null, line, 1, OpenDocumentOptions.Debugger);
-						if (doc != null)
-							return;
-					}
+        if (line != -1) {
+          if (!file.IsNullOrEmpty && File.Exists (file)) {
+            var doc = await IdeApp.Workbench.OpenDocument (file, null, line, 1, OpenDocumentOptions.Debugger);
+            if (doc != null)
+              return;
+          }
 
-					if (frame.SourceLocation.FileHash != null) {
-						var newFilePath = SourceCodeLookup.FindSourceFile (file, frame.SourceLocation.FileHash);
-						if (newFilePath != null && File.Exists (newFilePath)) {
-							frame.UpdateSourceFile (newFilePath);
-							var doc = await IdeApp.Workbench.OpenDocument (newFilePath, null, line, 1, OpenDocumentOptions.Debugger);
-							if (doc != null)
-								return;
-						}
-					}
+          if (frame.SourceLocation.FileHash != null) {
+            var newFilePath = SourceCodeLookup.FindSourceFile (file, frame.SourceLocation.FileHash);
+            if (newFilePath != null && File.Exists (newFilePath)) {
+              frame.UpdateSourceFile (newFilePath);
+              var doc = await IdeApp.Workbench.OpenDocument (newFilePath, null, line, 1, OpenDocumentOptions.Debugger);
+              if (doc != null)
+                return;
+            }
+          }
 
-					var automaticSourceDownload = debuggerOptions.AutomaticSourceLinkDownload;
+          var automaticSourceDownload = debuggerOptions.AutomaticSourceLinkDownload;
 
-					var sourceLink = frame.SourceLocation.SourceLink;
-					if (sourceLink != null && automaticSourceDownload != AutomaticSourceDownload.Never) {
-						var downloadLocation = sourceLink.GetDownloadLocation (symbolCachePath);
-						Document doc = null;
-						// ~/Library/Caches/VisualStudio/8.0/Symbols/org/projectname/git-sha/path/to/file.cs
-						if (!File.Exists (downloadLocation)) {
-							if (automaticSourceDownload == AutomaticSourceDownload.Always)
-								doc = await NoSourceView.DownloadAndOpenAsync (frame);
-						} else {
-							// The file has previously been downloaded for a different solution.
-							// We need to map the cached location
-							frame.UpdateSourceFile (downloadLocation);
-							doc = await IdeApp.Workbench.OpenDocument (downloadLocation, null, line, 1, OpenDocumentOptions.Debugger);
-						}
-						if (doc != null)
-							return;
-					}
-				}
+          var sourceLink = frame.SourceLocation.SourceLink;
+          if (sourceLink != null && automaticSourceDownload != AutomaticSourceDownload.Never) {
+            var downloadLocation = sourceLink.GetDownloadLocation (symbolCachePath);
+            Document doc = null;
+            // ~/Library/Caches/VisualStudio/8.0/Symbols/org/projectname/git-sha/path/to/file.cs
+            if (!File.Exists (downloadLocation)) {
+              if (automaticSourceDownload == AutomaticSourceDownload.Always)
+                doc = await NoSourceView.DownloadAndOpenAsync (frame);
+            } else {
+              // The file has previously been downloaded for a different solution.
+              // We need to map the cached location
+              frame.UpdateSourceFile (downloadLocation);
+              doc = await IdeApp.Workbench.OpenDocument (downloadLocation, null, line, 1, OpenDocumentOptions.Debugger);
+            }
+            if (doc != null)
+              return;
+          }
+        }
 
-				bool disassemblySupported = !string.IsNullOrEmpty (frame.AddressSpace) &&
-					DebuggingService.CurrentSessionSupportsFeature (DebuggerFeatures.Disassembly);
+        bool disassemblySupported = !string.IsNullOrEmpty (frame.AddressSpace) &&
+          DebuggingService.CurrentSessionSupportsFeature (DebuggerFeatures.Disassembly);
 
-				if (!disassemblySupported && disassemblyDoc != null) {
-					disassemblyDoc.Close ().Ignore ();
-					disassemblyDoc = null;
-					disassemblyView = null;
-				}
+        if (!disassemblySupported && disassemblyDoc != null) {
+          disassemblyDoc.Close ().Ignore ();
+          disassemblyDoc = null;
+          disassemblyView = null;
+        }
 
-				// If disassembly is open don't show NoSourceView
-				if (disassemblyDoc == null) {
-					if (noSourceDoc == null) {
-						noSourceView = new NoSourceView ();
-						noSourceView.Update (debuggerOptions, frame, disassemblySupported);
-						noSourceDoc = await IdeApp.Workbench.OpenDocument (noSourceView, true);
-						noSourceDoc.Closed += delegate {
-							noSourceDoc = null;
-							noSourceView = null;
-						};
-					} else {
-						noSourceView.Update (debuggerOptions, frame, disassemblySupported);
-						noSourceDoc.Select ();
-					}
-				} else {
-					disassemblyDoc.Select ();
-				}
-			} finally {
-				changingFrame = false;
-			}
-		}
+        // If disassembly is open don't show NoSourceView
+        if (disassemblyDoc == null) {
+          if (noSourceDoc == null) {
+            noSourceView = new NoSourceView ();
+            noSourceView.Update (debuggerOptions, frame, disassemblySupported);
+            noSourceDoc = await IdeApp.Workbench.OpenDocument (noSourceView, true);
+            noSourceDoc.Closed += delegate {
+              noSourceDoc = null;
+              noSourceView = null;
+            };
+          } else {
+            noSourceView.Update (debuggerOptions, frame, disassemblySupported);
+            noSourceDoc.Select ();
+          }
+        } else {
+          disassemblyDoc.Select ();
+        }
+      } finally {
+        changingFrame = false;
+      }
+    }
 
-		async void OnShowDisassembly (object s, EventArgs a)
-		{
-			if (disassemblyDoc == null) {
-				disassemblyView = new DisassemblyView ();
-				disassemblyDoc = await IdeApp.Workbench.OpenDocument (disassemblyView, true);
-				disassemblyDoc.Closed += delegate {
-					disassemblyDoc = null;
-					disassemblyView = null;
-				};
-			} else {
-				disassemblyDoc.Select ();
-			}
-			disassemblyView.Update ();
-		}
-		
-		static void SetSourceCodeFrame ()
-		{
-			var bt = DebuggingService.CurrentCallStack;
-			
-			if (bt != null) {
-				for (int n = 0; n < bt.FrameCount; n++) {
-					var sf = bt.GetFrame (n);
+    async void OnShowDisassembly (object s, EventArgs a)
+    {
+      if (disassemblyDoc == null) {
+        disassemblyView = new DisassemblyView ();
+        disassemblyDoc = await IdeApp.Workbench.OpenDocument (disassemblyView, true);
+        disassemblyDoc.Closed += delegate {
+          disassemblyDoc = null;
+          disassemblyView = null;
+        };
+      } else {
+        disassemblyDoc.Select ();
+      }
+      disassemblyView.Update ();
+    }
+    
+    static void SetSourceCodeFrame ()
+    {
+      var bt = DebuggingService.CurrentCallStack;
+      
+      if (bt != null) {
+        for (int n = 0; n < bt.FrameCount; n++) {
+          var sf = bt.GetFrame (n);
 
-					if (!sf.IsExternalCode &&
-					    sf.SourceLocation.Line != -1 &&
-					    !string.IsNullOrEmpty (sf.SourceLocation.FileName) &&
-					    //Uncomment condition below once logic for ProjectOnlyCode in runtime is fixed
-					    (/*DebuggingService.CurrentSessionSupportsFeature (DebuggerFeatures.Disassembly) ||*/
+          if (!sf.IsExternalCode &&
+              sf.SourceLocation.Line != -1 &&
+              !string.IsNullOrEmpty (sf.SourceLocation.FileName) &&
+              //Uncomment condition below once logic for ProjectOnlyCode in runtime is fixed
+              (/*DebuggingService.CurrentSessionSupportsFeature (DebuggerFeatures.Disassembly) ||*/
 
-						    sf.SourceLocation.SourceLink != null ||
-							File.Exists (sf.SourceLocation.FileName) ||
-					        SourceCodeLookup.FindSourceFile (sf.SourceLocation.FileName, sf.SourceLocation.FileHash).IsNotNull)) {
-						if (n != DebuggingService.CurrentFrameIndex)
-							DebuggingService.CurrentFrameIndex = n;
-						break;
-					}
-				}
-			}
-		}
-	}
+                sf.SourceLocation.SourceLink != null ||
+              File.Exists (sf.SourceLocation.FileName) ||
+                  SourceCodeLookup.FindSourceFile (sf.SourceLocation.FileName, sf.SourceLocation.FileHash).IsNotNull)) {
+            if (n != DebuggingService.CurrentFrameIndex)
+              DebuggingService.CurrentFrameIndex = n;
+            break;
+          }
+        }
+      }
+    }
+  }
 
-	class GlobalRunMethodHandler
-	{
-		// This handler will hide the Run menu if there are no debuggers installed.
-		
-		[CommandHandler (ProjectCommands.Run)]
-		public void OnRun ()
-		{
-		}
+  class GlobalRunMethodHandler
+  {
+    // This handler will hide the Run menu if there are no debuggers installed.
+    
+    [CommandHandler (ProjectCommands.Run)]
+    public void OnRun ()
+    {
+    }
 
-		[CommandUpdateHandler (ProjectCommands.Run)]
-		public void OnRunUpdate (CommandInfo cinfo)
-		{
-			if (!DebuggingService.IsDebuggingSupported)
-				cinfo.Visible = false;
-			else
-				cinfo.Bypass = true;
-		}
-	}
+    [CommandUpdateHandler (ProjectCommands.Run)]
+    public void OnRunUpdate (CommandInfo cinfo)
+    {
+      if (!DebuggingService.IsDebuggingSupported)
+        cinfo.Visible = false;
+      else
+        cinfo.Bypass = true;
+    }
+  }
 }

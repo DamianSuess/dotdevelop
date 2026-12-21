@@ -26,25 +26,25 @@
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class CommandLineArg
-	{
-		public string CommandLineName { get; }
-		public string Value { get; }
+  class CommandLineArg
+  {
+    public string CommandLineName { get; }
+    public string Value { get; }
 
-		public CommandLineArg (string commandLineName)
-		{
-			CommandLineName = commandLineName;
-		}
+    public CommandLineArg (string commandLineName)
+    {
+      CommandLineName = commandLineName;
+    }
 
-		public CommandLineArg (string commandLineName, string value)
-		{
-			CommandLineName = commandLineName;
-			Value = value;
-		}
+    public CommandLineArg (string commandLineName, string value)
+    {
+      CommandLineName = commandLineName;
+      Value = value;
+    }
 
-		public override string ToString ()
-		{
-			return $"{CommandLineName} {Value}";
-		}
-	}
+    public override string ToString ()
+    {
+      return $"{CommandLineName} {Value}";
+    }
+  }
 }

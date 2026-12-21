@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class VPanedTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new VPaned ();
-		}
-	}
+  public class VPanedTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new VPaned ();
+    }
+  }
 }
 

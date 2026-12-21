@@ -32,36 +32,36 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	
-	
-	[System.ComponentModel.Category("MonoDevelop.Projects.Gui")]
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class BaseDirectoryPanelWidget : Gtk.Bin
-	{
-		public BaseDirectoryPanelWidget()
-		{
-			this.Build();
+  
+  
+  [System.ComponentModel.Category("MonoDevelop.Projects.Gui")]
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class BaseDirectoryPanelWidget : Gtk.Bin
+  {
+    public BaseDirectoryPanelWidget()
+    {
+      this.Build();
 
-			label2.Accessible.SetShouldIgnore (true);
-			label3.Accessible.SetTitleFor (folderentry.EntryAccessible);
-			SetupAccessibility ();
-		}
+      label2.Accessible.SetShouldIgnore (true);
+      label3.Accessible.SetTitleFor (folderentry.EntryAccessible);
+      SetupAccessibility ();
+    }
 
-		private void SetupAccessibility ()
-		{
-			folderentry.SetEntryAccessibilityAttributes ("BaseDirectory.FolderEntry",
-														 GettextCatalog.GetString ("Root Directory"),
-														 GettextCatalog.GetString ("Entry the root directory for the project"));
-			folderentry.SetAccessibilityLabelRelationship (label3);
-		}
-		
-		public string BaseDirectory {
-			get {
-				return folderentry.Path;
-			}
-			set {
-				folderentry.Path = value;
-			}
-		}
-	}
+    private void SetupAccessibility ()
+    {
+      folderentry.SetEntryAccessibilityAttributes ("BaseDirectory.FolderEntry",
+                             GettextCatalog.GetString ("Root Directory"),
+                             GettextCatalog.GetString ("Entry the root directory for the project"));
+      folderentry.SetAccessibilityLabelRelationship (label3);
+    }
+    
+    public string BaseDirectory {
+      get {
+        return folderentry.Path;
+      }
+      set {
+        folderentry.Path = value;
+      }
+    }
+  }
 }

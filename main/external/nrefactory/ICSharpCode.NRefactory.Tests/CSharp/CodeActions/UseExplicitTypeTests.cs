@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class UseExplicitTypeTests : ContextActionTestBase
-	{
-		[Test()]
-		public void SimpleVarDeclaration ()
-		{
-			string result = RunContextAction (new UseExplicitTypeAction (),
+  [TestFixture]
+  public class UseExplicitTypeTests : ContextActionTestBase
+  {
+    [Test()]
+    public void SimpleVarDeclaration ()
+    {
+      string result = RunContextAction (new UseExplicitTypeAction (),
 @"class TestClass
 {
 	void Test ()
@@ -43,19 +43,19 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		$var aVar = this;
 	}
 }");
-			Assert.AreEqual (@"class TestClass
+      Assert.AreEqual (@"class TestClass
 {
 	void Test ()
 	{
 		TestClass aVar = this;
 	}
 }", result);
-		}
-		
-		[Test()]
-		public void ForeachDeclaration ()
-		{
-			string result = RunContextAction (new UseExplicitTypeAction (),
+    }
+    
+    [Test()]
+    public void ForeachDeclaration ()
+    {
+      string result = RunContextAction (new UseExplicitTypeAction (),
 @"class TestClass
 {
 	void Test ()
@@ -64,7 +64,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-			Assert.AreEqual (@"class TestClass
+      Assert.AreEqual (@"class TestClass
 {
 	void Test ()
 	{
@@ -72,24 +72,24 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }", result);
-		}
+    }
 
-		[Test()]
-		public void SimpleAnonymousTypeDeclaration ()
-		{
-			TestWrongContext<UseExplicitTypeAction>(@"class TestClass
+    [Test()]
+    public void SimpleAnonymousTypeDeclaration ()
+    {
+      TestWrongContext<UseExplicitTypeAction>(@"class TestClass
 {
 	void Test()
 	{
 		$var aVar = new { A = 1 };
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void ForeachAnonymousTypeDeclaration ()
-		{
-			TestWrongContext<UseExplicitTypeAction>(@"class TestClass
+    [Test()]
+    public void ForeachAnonymousTypeDeclaration ()
+    {
+      TestWrongContext<UseExplicitTypeAction>(@"class TestClass
 {
 	void Test()
 	{
@@ -98,12 +98,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestAnonymousArrayType ()
-		{
-			TestWrongContext<UseExplicitTypeAction>(@"class TestClass
+    [Test()]
+    public void TestAnonymousArrayType ()
+    {
+      TestWrongContext<UseExplicitTypeAction>(@"class TestClass
 {
 	void Test()
 	{
@@ -112,12 +112,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestAnonymousGenericType ()
-		{
-			TestWrongContext<UseExplicitTypeAction>(@"class TestClass
+    [Test()]
+    public void TestAnonymousGenericType ()
+    {
+      TestWrongContext<UseExplicitTypeAction>(@"class TestClass
 {
 	T MakeList<T> (T value) { return new List<T> () { value }; }
 
@@ -129,7 +129,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

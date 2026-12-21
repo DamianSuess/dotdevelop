@@ -32,36 +32,36 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Packaging.OptionPanels
 {
-	public class ProjectNuGetBuildOptionsPanel : OptionsPanel
-	{
-		GtkProjectNuGetBuildOptionsPanelWidget widget;
-		DotNetProject project;
-		MSBuildPropertyGroup propertyGroup;
-		bool packOnBuild;
+  public class ProjectNuGetBuildOptionsPanel : OptionsPanel
+  {
+    GtkProjectNuGetBuildOptionsPanelWidget widget;
+    DotNetProject project;
+    MSBuildPropertyGroup propertyGroup;
+    bool packOnBuild;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new GtkProjectNuGetBuildOptionsPanelWidget ();
-			widget.PackOnBuild = packOnBuild;
-			widget.ProjectHasMetadata = project.HasNuGetMetadata ();
+    public override Control CreatePanelWidget ()
+    {
+      widget = new GtkProjectNuGetBuildOptionsPanelWidget ();
+      widget.PackOnBuild = packOnBuild;
+      widget.ProjectHasMetadata = project.HasNuGetMetadata ();
 
-			return widget;
-		}
+      return widget;
+    }
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			project = dataObject as DotNetProject;
-			propertyGroup = project.MSBuildProject.GetNuGetMetadataPropertyGroup ();
-			packOnBuild = propertyGroup.GetValue ("PackOnBuild", false);
+    public override void Initialize (OptionsDialog dialog, object dataObject)
+    {
+      project = dataObject as DotNetProject;
+      propertyGroup = project.MSBuildProject.GetNuGetMetadataPropertyGroup ();
+      packOnBuild = propertyGroup.GetValue ("PackOnBuild", false);
 
-			base.Initialize (dialog, dataObject);
-		}
+      base.Initialize (dialog, dataObject);
+    }
 
-		public override void ApplyChanges ()
-		{
-			if (widget.PackOnBuild != packOnBuild) {
-				propertyGroup.SetValue ("PackOnBuild", widget.PackOnBuild, false);
-			}
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      if (widget.PackOnBuild != packOnBuild) {
+        propertyGroup.SetValue ("PackOnBuild", widget.PackOnBuild, false);
+      }
+    }
+  }
 }

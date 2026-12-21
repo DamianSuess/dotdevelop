@@ -39,91 +39,91 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeNuGetProject : NuGetProject, IBuildIntegratedNuGetProject, IHasDotNetProject, IHasProjectReferenceMaintainer
-	{
-		public FakeNuGetProject (IDotNetProject project)
-		{
-			Project = project;
-			if (project.Name != null) {
-				InternalMetadata.Add (NuGetProjectMetadataKeys.Name, project.Name);
-			}
-		}
+  class FakeNuGetProject : NuGetProject, IBuildIntegratedNuGetProject, IHasDotNetProject, IHasProjectReferenceMaintainer
+  {
+    public FakeNuGetProject (IDotNetProject project)
+    {
+      Project = project;
+      if (project.Name != null) {
+        InternalMetadata.Add (NuGetProjectMetadataKeys.Name, project.Name);
+      }
+    }
 
-		public IDotNetProject Project { get; private set; }
-		public IProjectReferenceMaintainer ProjectReferenceMaintainer { get; set; }
+    public IDotNetProject Project { get; private set; }
+    public IProjectReferenceMaintainer ProjectReferenceMaintainer { get; set; }
 
-		public List<PackageReference> InstalledPackages = new List<PackageReference> ();
+    public List<PackageReference> InstalledPackages = new List<PackageReference> ();
 
-		public override Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
-		{
-			return Task.FromResult (InstalledPackages.AsEnumerable ());
-		}
+    public override Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
+    {
+      return Task.FromResult (InstalledPackages.AsEnumerable ());
+    }
 
-		public override Task<bool> InstallPackageAsync (PackageIdentity packageIdentity, DownloadResourceResult downloadResourceResult, INuGetProjectContext nuGetProjectContext, CancellationToken token)
-		{
-			throw new NotImplementedException ();
-		}
+    public override Task<bool> InstallPackageAsync (PackageIdentity packageIdentity, DownloadResourceResult downloadResourceResult, INuGetProjectContext nuGetProjectContext, CancellationToken token)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public override Task<bool> UninstallPackageAsync (PackageIdentity packageIdentity, INuGetProjectContext nuGetProjectContext, CancellationToken token)
-		{
-			throw new NotImplementedException ();
-		}
+    public override Task<bool> UninstallPackageAsync (PackageIdentity packageIdentity, INuGetProjectContext nuGetProjectContext, CancellationToken token)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void AddPackageReference (string id, string version, VersionRange versionRange = null)
-		{
-			var packageId = new PackageIdentity (id, GetNuGetVersion (version));
-			var packageReference = new PackageReference (
-				packageId,
-				new NuGetFramework ("net45"),
-				true,
-				false,
-				false,
-				versionRange
-			);
-			InstalledPackages.Add (packageReference);
-		}
+    public void AddPackageReference (string id, string version, VersionRange versionRange = null)
+    {
+      var packageId = new PackageIdentity (id, GetNuGetVersion (version));
+      var packageReference = new PackageReference (
+        packageId,
+        new NuGetFramework ("net45"),
+        true,
+        false,
+        false,
+        versionRange
+      );
+      InstalledPackages.Add (packageReference);
+    }
 
-		NuGetVersion GetNuGetVersion (string version)
-		{
-			if (string.IsNullOrEmpty (version))
-				return null;
+    NuGetVersion GetNuGetVersion (string version)
+    {
+      if (string.IsNullOrEmpty (version))
+        return null;
 
-			return new NuGetVersion (version);
-		}
+      return new NuGetVersion (version);
+    }
 
-		public List<NuGetProjectAction> ActionsPassedToOnBeforeUninstall;
+    public List<NuGetProjectAction> ActionsPassedToOnBeforeUninstall;
 
-		public void OnBeforeUninstall (IEnumerable<NuGetProjectAction> actions)
-		{
-			ActionsPassedToOnBeforeUninstall = actions.ToList ();
-		}
+    public void OnBeforeUninstall (IEnumerable<NuGetProjectAction> actions)
+    {
+      ActionsPassedToOnBeforeUninstall = actions.ToList ();
+    }
 
-		public List<NuGetProjectAction> ActionsPassedToOnAfterExecuteActions;
+    public List<NuGetProjectAction> ActionsPassedToOnAfterExecuteActions;
 
-		public void OnAfterExecuteActions (IEnumerable<NuGetProjectAction> actions)
-		{
-			ActionsPassedToOnAfterExecuteActions = actions.ToList ();
-		}
+    public void OnAfterExecuteActions (IEnumerable<NuGetProjectAction> actions)
+    {
+      ActionsPassedToOnAfterExecuteActions = actions.ToList ();
+    }
 
-		public INuGetProjectContext PostProcessProjectContext;
-		public CancellationToken PostProcessCancellationToken;
+    public INuGetProjectContext PostProcessProjectContext;
+    public CancellationToken PostProcessCancellationToken;
 
-		public override Task PostProcessAsync (INuGetProjectContext nuGetProjectContext, CancellationToken token)
-		{
-			PostProcessProjectContext = nuGetProjectContext;
-			PostProcessCancellationToken = token;
+    public override Task PostProcessAsync (INuGetProjectContext nuGetProjectContext, CancellationToken token)
+    {
+      PostProcessProjectContext = nuGetProjectContext;
+      PostProcessCancellationToken = token;
 
-			return Task.FromResult (0);
-		}
+      return Task.FromResult (0);
+    }
 
-		public void NotifyProjectReferencesChanged (bool includeTransitiveProjectReferences)
-		{
-		}
+    public void NotifyProjectReferencesChanged (bool includeTransitiveProjectReferences)
+    {
+    }
 
-		public Task SaveProject ()
-		{
-			return Task.FromResult (0);
-		}
-	}
+    public Task SaveProject ()
+    {
+      return Task.FromResult (0);
+    }
+  }
 }
 

@@ -31,53 +31,53 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public class RadioButtonCellView: CellView, IRadioButtonCellViewFrontend
-	{
-		bool active;
-		bool editable;
+  public class RadioButtonCellView: CellView, IRadioButtonCellViewFrontend
+  {
+    bool active;
+    bool editable;
 
-		public IDataField<bool> ActiveField { get; set; }
-		public IDataField<bool> EditableField { get; set; }
+    public IDataField<bool> ActiveField { get; set; }
+    public IDataField<bool> EditableField { get; set; }
 
-		public RadioButtonCellView ()
-		{
-		}
+    public RadioButtonCellView ()
+    {
+    }
 
-		public RadioButtonCellView (IDataField<bool> field)
-		{
-			ActiveField = field;
-		}
+    public RadioButtonCellView (IDataField<bool> field)
+    {
+      ActiveField = field;
+    }
 
-		[DefaultValue (false)]
-		public bool Active {
-			get { return GetValue (ActiveField, active); }
-			set { active = value; }
-		}
+    [DefaultValue (false)]
+    public bool Active {
+      get { return GetValue (ActiveField, active); }
+      set { active = value; }
+    }
 
-		[DefaultValue (false)]
-		public bool Editable {
-			get {
-				return GetValue (EditableField, editable);
-			}
-			set {
-				editable = value;
-			}
-		}
+    [DefaultValue (false)]
+    public bool Editable {
+      get {
+        return GetValue (EditableField, editable);
+      }
+      set {
+        editable = value;
+      }
+    }
 
-		public event EventHandler<WidgetEventArgs> Toggled;
+    public event EventHandler<WidgetEventArgs> Toggled;
 
-		/// <summary>
-		/// Raises the toggled event
-		/// </summary>
-		/// <returns><c>true</c>, if the event was handled, <c>false</c> otherwise.</returns>
-		public bool RaiseToggled ()
-		{
-			if (Toggled != null) {
-				var args = new WidgetEventArgs ();
-				Toggled (this, args);
-				return args.Handled;
-			}
-			return false;
-		}
-	}
+    /// <summary>
+    /// Raises the toggled event
+    /// </summary>
+    /// <returns><c>true</c>, if the event was handled, <c>false</c> otherwise.</returns>
+    public bool RaiseToggled ()
+    {
+      if (Toggled != null) {
+        var args = new WidgetEventArgs ();
+        Toggled (this, args);
+        return args.Handled;
+      }
+      return false;
+    }
+  }
 }

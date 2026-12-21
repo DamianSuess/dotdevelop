@@ -3,10 +3,10 @@ using System;
 
 namespace missing-projection-file
 {
-	public class MyClass
-	{
-		public MyClass()
-		{
-		}
-	}
+  public class MyClass
+  {
+    public MyClass()
+    {
+    }
+  }
 }

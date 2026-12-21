@@ -17,9 +17,9 @@
 
 namespace MonoDevelop.Core.Web
 {
-	public enum CredentialType
-	{
-		ProxyCredentials,
-		RequestCredentials
-	}
+  public enum CredentialType
+  {
+    ProxyCredentials,
+    RequestCredentials
+  }
 }

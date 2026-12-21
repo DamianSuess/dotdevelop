@@ -2,8 +2,8 @@
 // Unit tests for TypesWithDisposableFieldsShouldBeDisposableRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Andreas Noever <andreas.noever@gmail.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 //  (C) 2008 Andreas Noever
 // Copyright (C) 2008, 2011 Novell, Inc (http://www.novell.com)
@@ -38,285 +38,285 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Correctness {
 
-	class Disposable : IDisposable {
-		public void Dispose ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+  class Disposable : IDisposable {
+    public void Dispose ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	class NoDisposeableFields {
-		int A;
-		object b;
-	}
+  class NoDisposeableFields {
+    int A;
+    object b;
+  }
 
-	class DisposeableFieldsImplementsIDisposeable : IDisposable {
-		object A;
-		Disposable B;
+  class DisposeableFieldsImplementsIDisposeable : IDisposable {
+    object A;
+    Disposable B;
 
-		public DisposeableFieldsImplementsIDisposeable ()
-		{
-			B = new Disposable ();
-		}
+    public DisposeableFieldsImplementsIDisposeable ()
+    {
+      B = new Disposable ();
+    }
 
-		public void Dispose ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public void Dispose ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	class DisposeableFieldsImplementsIDisposeableCorrectly : IDisposable {
-		object A;
-		Disposable B;
+  class DisposeableFieldsImplementsIDisposeableCorrectly : IDisposable {
+    object A;
+    Disposable B;
 
-		public DisposeableFieldsImplementsIDisposeableCorrectly ()
-		{
-			B = new Disposable ();
-		}
+    public DisposeableFieldsImplementsIDisposeableCorrectly ()
+    {
+      B = new Disposable ();
+    }
 
-		public void Dispose ()
-		{
-			B.Dispose (); // not really correct but Dispose is called :)
-		}
-	}
+    public void Dispose ()
+    {
+      B.Dispose (); // not really correct but Dispose is called :)
+    }
+  }
 
-	class DisposeableFieldsExplicit : IDisposable {
-		object A;
-		Disposable B;
+  class DisposeableFieldsExplicit : IDisposable {
+    object A;
+    Disposable B;
 
-		void IDisposable.Dispose ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    void IDisposable.Dispose ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	abstract class DisposeableFieldsImplementsIDisposeableAbstract : IDisposable {
-		object A;
-		Disposable B;
-		public void Dispose (object asd) { B.Dispose (); }
-		public abstract void Dispose ();
-	}
+  abstract class DisposeableFieldsImplementsIDisposeableAbstract : IDisposable {
+    object A;
+    Disposable B;
+    public void Dispose (object asd) { B.Dispose (); }
+    public abstract void Dispose ();
+  }
 
-	abstract class DisposeableFieldsImplementsIDisposeableAbstractAssigned : IDisposable {
-		object A;
-		Disposable B;
+  abstract class DisposeableFieldsImplementsIDisposeableAbstractAssigned : IDisposable {
+    object A;
+    Disposable B;
 
-		protected DisposeableFieldsImplementsIDisposeableAbstractAssigned ()
-		{
-			B = new Disposable ();
-		}
+    protected DisposeableFieldsImplementsIDisposeableAbstractAssigned ()
+    {
+      B = new Disposable ();
+    }
 
-		public abstract void Dispose ();
-	}
+    public abstract void Dispose ();
+  }
 
-	public class DisposeableFieldsNeverAssigned : ICloneable {
-		object A;
-		Disposable B;
+  public class DisposeableFieldsNeverAssigned : ICloneable {
+    object A;
+    Disposable B;
 
-		public object Clone ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object Clone ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	public class DisposeableFieldsNullAssigned : ICloneable {
-		object A;
-		Disposable B;
+  public class DisposeableFieldsNullAssigned : ICloneable {
+    object A;
+    Disposable B;
 
-		public DisposeableFieldsNullAssigned ()
-		{
-			A = null;
-			B = null;
-		}
+    public DisposeableFieldsNullAssigned ()
+    {
+      A = null;
+      B = null;
+    }
 
-		public object Clone ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object Clone ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	public class DisposeableFieldsAssigned : ICloneable {
-		object A;
-		Disposable B;
+  public class DisposeableFieldsAssigned : ICloneable {
+    object A;
+    Disposable B;
 
-		public DisposeableFieldsAssigned ()
-		{
-			A = null;
-			B = new Disposable ();
-		}
+    public DisposeableFieldsAssigned ()
+    {
+      A = null;
+      B = new Disposable ();
+    }
 
-		public object Clone ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object Clone ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	class DisposeableFieldsReferenced : ICloneable {
-		object A;
-		Disposable B;
+  class DisposeableFieldsReferenced : ICloneable {
+    object A;
+    Disposable B;
 
-		public DisposeableFieldsReferenced (Disposable instance)
-		{
-			A = null;
-			B = instance;
-		}
+    public DisposeableFieldsReferenced (Disposable instance)
+    {
+      A = null;
+      B = instance;
+    }
 
-		public object Clone ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object Clone ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	class DisposeableFieldsArray : ICloneable {
-		object A;
-		Disposable [] B;
+  class DisposeableFieldsArray : ICloneable {
+    object A;
+    Disposable [] B;
 
-		public object Clone ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object Clone ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	class DisposeableFieldsArrayAssigned : ICloneable {
-		object A;
-		Disposable [] B;
+  class DisposeableFieldsArrayAssigned : ICloneable {
+    object A;
+    Disposable [] B;
 
-		public object Clone ()
-		{
-			// the array itself is not not IDisposable
-			B = new Disposable [10];
-			A = B;
-			return A;
-		}
-	}
+    public object Clone ()
+    {
+      // the array itself is not not IDisposable
+      B = new Disposable [10];
+      A = B;
+      return A;
+    }
+  }
 
-	class DisposeableFieldsArrayMembers : ICloneable {
-		object A;
-		Disposable [] B;
+  class DisposeableFieldsArrayMembers : ICloneable {
+    object A;
+    Disposable [] B;
 
-		public object Clone ()
-		{
-			B = new Disposable [1];
-			// assignation (newobj+stfld) does not need to to be inside ctor
-			// note: fxcop does not catch this one
-			B [0] = new Disposable ();
-			A = B;
-			return A;
-		}
-	}
+    public object Clone ()
+    {
+      B = new Disposable [1];
+      // assignation (newobj+stfld) does not need to to be inside ctor
+      // note: fxcop does not catch this one
+      B [0] = new Disposable ();
+      A = B;
+      return A;
+    }
+  }
 
-	struct StructWithDisposeableFields {
-		Disposable a;
-		object b;
+  struct StructWithDisposeableFields {
+    Disposable a;
+    object b;
 
-		public StructWithDisposeableFields (object obj)
-		{
-			b = obj;
-			a = new Disposable ();
-		}
-	}
+    public StructWithDisposeableFields (object obj)
+    {
+      b = obj;
+      a = new Disposable ();
+    }
+  }
 
-	class DisposeableStaticFieldsArray {
-		object A;
-		static Disposable [] B;
+  class DisposeableStaticFieldsArray {
+    object A;
+    static Disposable [] B;
 
-		static DisposeableStaticFieldsArray ()
-		{
-			B = new Disposable [1];
-			B [0] = new Disposable ();
-		}
-	}
+    static DisposeableStaticFieldsArray ()
+    {
+      B = new Disposable [1];
+      B [0] = new Disposable ();
+    }
+  }
 
-	// test case from https://bugzilla.novell.com/show_bug.cgi?id=671029
+  // test case from https://bugzilla.novell.com/show_bug.cgi?id=671029
 
-	interface ISession : IDisposable {
-		void Query (string s);
-	}
+  interface ISession : IDisposable {
+    void Query (string s);
+  }
 
-	class SomeRepository {
-		ISession session;
-		public SomeRepository (ISession session)
-		{
-			this.session = session;
-		}
-		public void DoSomeQuery ()
-		{
-			session.Query ("whatever");
-		}
-	}
+  class SomeRepository {
+    ISession session;
+    public SomeRepository (ISession session)
+    {
+      this.session = session;
+    }
+    public void DoSomeQuery ()
+    {
+      session.Query ("whatever");
+    }
+  }
 
 
-	[TestFixture]
-	public class TypesWithDisposableFieldsShouldBeDisposableTest : TypeRuleTestFixture<TypesWithDisposableFieldsShouldBeDisposableRule> {
+  [TestFixture]
+  public class TypesWithDisposableFieldsShouldBeDisposableTest : TypeRuleTestFixture<TypesWithDisposableFieldsShouldBeDisposableRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		[Test]
-		public void TestNoDisposeableFields ()
-		{
-			AssertRuleSuccess<NoDisposeableFields> ();
-		}
+    [Test]
+    public void TestNoDisposeableFields ()
+    {
+      AssertRuleSuccess<NoDisposeableFields> ();
+    }
 
-		[Test]
-		public void TestDisposeableFieldsImplementsIDisposeable ()
-		{
-			AssertRuleSuccess<DisposeableFieldsImplementsIDisposeable> ();
-			AssertRuleSuccess<DisposeableFieldsImplementsIDisposeableCorrectly> ();
-		}
+    [Test]
+    public void TestDisposeableFieldsImplementsIDisposeable ()
+    {
+      AssertRuleSuccess<DisposeableFieldsImplementsIDisposeable> ();
+      AssertRuleSuccess<DisposeableFieldsImplementsIDisposeableCorrectly> ();
+    }
 
-		[Test]
-		public void TestDisposeableFieldsExplicit ()
-		{
-			AssertRuleSuccess<DisposeableFieldsExplicit> ();
-		}
+    [Test]
+    public void TestDisposeableFieldsExplicit ()
+    {
+      AssertRuleSuccess<DisposeableFieldsExplicit> ();
+    }
 
-		[Test]
-		public void TestDisposeableFieldsImplementsIDisposeableAbstract ()
-		{
-			AssertRuleFailure<DisposeableFieldsImplementsIDisposeableAbstract> (1);
-			AssertRuleFailure<DisposeableFieldsImplementsIDisposeableAbstractAssigned> (2);
-		}
+    [Test]
+    public void TestDisposeableFieldsImplementsIDisposeableAbstract ()
+    {
+      AssertRuleFailure<DisposeableFieldsImplementsIDisposeableAbstract> (1);
+      AssertRuleFailure<DisposeableFieldsImplementsIDisposeableAbstractAssigned> (2);
+    }
 
-		[Test]
-		public void TestDisposeableFields ()
-		{
-			AssertRuleSuccess<DisposeableFieldsNeverAssigned> ();
-			AssertRuleSuccess<DisposeableFieldsNullAssigned> ();
-			AssertRuleSuccess<DisposeableFieldsReferenced> ();
-			AssertRuleFailure<DisposeableFieldsAssigned> (1);
-		}
+    [Test]
+    public void TestDisposeableFields ()
+    {
+      AssertRuleSuccess<DisposeableFieldsNeverAssigned> ();
+      AssertRuleSuccess<DisposeableFieldsNullAssigned> ();
+      AssertRuleSuccess<DisposeableFieldsReferenced> ();
+      AssertRuleFailure<DisposeableFieldsAssigned> (1);
+    }
 
-		[Test]
-		public void TestDisposeableFieldsArray ()
-		{
-			AssertRuleSuccess<DisposeableFieldsArray> ();
-			AssertRuleSuccess<DisposeableFieldsArrayAssigned> ();
-			AssertRuleFailure<DisposeableFieldsArrayMembers> (1);
-		}
+    [Test]
+    public void TestDisposeableFieldsArray ()
+    {
+      AssertRuleSuccess<DisposeableFieldsArray> ();
+      AssertRuleSuccess<DisposeableFieldsArrayAssigned> ();
+      AssertRuleFailure<DisposeableFieldsArrayMembers> (1);
+    }
 
-		[Test]
-		public void TestStructWithDisposeableFields ()
-		{
-			AssertRuleDoesNotApply<StructWithDisposeableFields> ();
-		}
+    [Test]
+    public void TestStructWithDisposeableFields ()
+    {
+      AssertRuleDoesNotApply<StructWithDisposeableFields> ();
+    }
 
-		[Test]
-		public void TestDisposeableStaticFieldsArray ()
-		{
-			AssertRuleSuccess<DisposeableStaticFieldsArray> ();
-		}
+    [Test]
+    public void TestDisposeableStaticFieldsArray ()
+    {
+      AssertRuleSuccess<DisposeableStaticFieldsArray> ();
+    }
 
-		[Test]
-		public void Bug671029 ()
-		{
-			AssertRuleSuccess<SomeRepository> ();
-		}
-	}
+    [Test]
+    public void Bug671029 ()
+    {
+      AssertRuleSuccess<SomeRepository> ();
+    }
+  }
 }

@@ -32,168 +32,168 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	public class AlertDialogBackend : IAlertDialogBackend
-	{
-		MessageBoxResult dialogResult;
-		MessageBoxButton buttons;
-		MessageBoxImage icon;
-		MessageBoxOptions options;
-		MessageBoxResult defaultResult;
-		ApplicationContext context;
+  public class AlertDialogBackend : IAlertDialogBackend
+  {
+    MessageBoxResult dialogResult;
+    MessageBoxButton buttons;
+    MessageBoxImage icon;
+    MessageBoxOptions options;
+    MessageBoxResult defaultResult;
+    ApplicationContext context;
 
-		public AlertDialogBackend()
-		{
-			this.buttons = MessageBoxButton.OKCancel;
-			this.icon = MessageBoxImage.None;
-			this.options = MessageBoxOptions.None;
-			this.defaultResult = MessageBoxResult.Cancel;
-		}
+    public AlertDialogBackend()
+    {
+      this.buttons = MessageBoxButton.OKCancel;
+      this.icon = MessageBoxImage.None;
+      this.options = MessageBoxOptions.None;
+      this.defaultResult = MessageBoxResult.Cancel;
+    }
 
-		public void Initialize (ApplicationContext actx)
-		{
-			context = actx;
-		}
+    public void Initialize (ApplicationContext actx)
+    {
+      context = actx;
+    }
 
-		public Command Run (WindowFrame transientFor, MessageDescription message)
-		{
-			this.icon = GetIcon (message.Icon);
-			if (string.IsNullOrEmpty (message.Title))
-				message.Title = transientFor?.Title ?? string.Empty;
+    public Command Run (WindowFrame transientFor, MessageDescription message)
+    {
+      this.icon = GetIcon (message.Icon);
+      if (string.IsNullOrEmpty (message.Title))
+        message.Title = transientFor?.Title ?? string.Empty;
 
-			if (ConvertButtons (message.Buttons, out buttons) && message.Options.Count == 0) {
-				// Use a system message box
-				if (message.SecondaryText == null)
-					message.SecondaryText = string.Empty;
-				else {
-					message.Text = message.Text + "\r\n\r\n" + message.SecondaryText;
-					message.SecondaryText = string.Empty;
-				}
-				var parent =  context.Toolkit.GetNativeWindow(transientFor) as System.Windows.Window;
-				if (parent != null) {
-					this.dialogResult = MessageBox.Show (parent, message.Text, message.Title,
-														this.buttons, this.icon, this.defaultResult, this.options);
-				}
-				else {
-					this.dialogResult = MessageBox.Show (message.Text, message.Title, this.buttons,
-														this.icon, this.defaultResult, this.options);
-				}
-				return ConvertResultToCommand (this.dialogResult);
-			}
-			else {
-				// Custom message box required
-				Dialog dlg = new Dialog ();
-				dlg.Resizable = false;
-				dlg.Padding = 0;
-				dlg.Title = message.Title;
-				HBox mainBox = new HBox { Margin = 25 };
+      if (ConvertButtons (message.Buttons, out buttons) && message.Options.Count == 0) {
+        // Use a system message box
+        if (message.SecondaryText == null)
+          message.SecondaryText = string.Empty;
+        else {
+          message.Text = message.Text + "\r\n\r\n" + message.SecondaryText;
+          message.SecondaryText = string.Empty;
+        }
+        var parent =  context.Toolkit.GetNativeWindow(transientFor) as System.Windows.Window;
+        if (parent != null) {
+          this.dialogResult = MessageBox.Show (parent, message.Text, message.Title,
+                            this.buttons, this.icon, this.defaultResult, this.options);
+        }
+        else {
+          this.dialogResult = MessageBox.Show (message.Text, message.Title, this.buttons,
+                            this.icon, this.defaultResult, this.options);
+        }
+        return ConvertResultToCommand (this.dialogResult);
+      }
+      else {
+        // Custom message box required
+        Dialog dlg = new Dialog ();
+        dlg.Resizable = false;
+        dlg.Padding = 0;
+        dlg.Title = message.Title;
+        HBox mainBox = new HBox { Margin = 25 };
 
-				if (message.Icon != null) {
-					var image = new ImageView (message.Icon.WithSize (32,32));
-					mainBox.PackStart (image, vpos: WidgetPlacement.Start);
-				}
-				VBox box = new VBox () { Margin = 3, MarginLeft = 8, Spacing = 15 };
-				mainBox.PackStart (box, true);
-				var text = new Label {
-					Text = message.Text ?? string.Empty
-				};
-				Label stext = null;
-				box.PackStart (text);
-				if (!string.IsNullOrEmpty (message.SecondaryText)) {
-					stext = new Label {
-						Text = message.SecondaryText
-					};
-					box.PackStart (stext);
-				}
-				foreach (var option in message.Options) {
-					var check = new CheckBox (option.Text);
-					check.Active = option.Value;
-					box.PackStart(check);
-					check.Toggled += (sender, e) => message.SetOptionValue(option.Id, check.Active);
-				}
-				dlg.Buttons.Add (message.Buttons.ToArray ());
-				if (message.DefaultButton >= 0 && message.DefaultButton < message.Buttons.Count)
-					dlg.DefaultCommand = message.Buttons[message.DefaultButton];
-				if (mainBox.Surface.GetPreferredSize (true).Width > 480) {
-					text.Wrap = WrapMode.Word;
-					if (stext != null)
-						stext.Wrap = WrapMode.Word;
-					mainBox.WidthRequest = 480;
-				}
-				var s = mainBox.Surface.GetPreferredSize (true);
+        if (message.Icon != null) {
+          var image = new ImageView (message.Icon.WithSize (32,32));
+          mainBox.PackStart (image, vpos: WidgetPlacement.Start);
+        }
+        VBox box = new VBox () { Margin = 3, MarginLeft = 8, Spacing = 15 };
+        mainBox.PackStart (box, true);
+        var text = new Label {
+          Text = message.Text ?? string.Empty
+        };
+        Label stext = null;
+        box.PackStart (text);
+        if (!string.IsNullOrEmpty (message.SecondaryText)) {
+          stext = new Label {
+            Text = message.SecondaryText
+          };
+          box.PackStart (stext);
+        }
+        foreach (var option in message.Options) {
+          var check = new CheckBox (option.Text);
+          check.Active = option.Value;
+          box.PackStart(check);
+          check.Toggled += (sender, e) => message.SetOptionValue(option.Id, check.Active);
+        }
+        dlg.Buttons.Add (message.Buttons.ToArray ());
+        if (message.DefaultButton >= 0 && message.DefaultButton < message.Buttons.Count)
+          dlg.DefaultCommand = message.Buttons[message.DefaultButton];
+        if (mainBox.Surface.GetPreferredSize (true).Width > 480) {
+          text.Wrap = WrapMode.Word;
+          if (stext != null)
+            stext.Wrap = WrapMode.Word;
+          mainBox.WidthRequest = 480;
+        }
+        var s = mainBox.Surface.GetPreferredSize (true);
 
-				dlg.Content = mainBox;
-				return dlg.Run ();
-			}
-		}
+        dlg.Content = mainBox;
+        return dlg.Run ();
+      }
+    }
 
-		public bool ApplyToAll
-		{
-			get;
-			set;
-		}
+    public bool ApplyToAll
+    {
+      get;
+      set;
+    }
 
-		MessageBoxImage GetIcon (Xwt.Drawing.Image icon)
-		{
-			if (icon == Xwt.StockIcons.Error)
-				return MessageBoxImage.Error;
-			if (icon == Xwt.StockIcons.Warning)
-				return MessageBoxImage.Warning;
-			if (icon == Xwt.StockIcons.Information)
-				return MessageBoxImage.Information;
-			if (icon == Xwt.StockIcons.Question)
-				return MessageBoxImage.Question;
-			return MessageBoxImage.None;
-		}
+    MessageBoxImage GetIcon (Xwt.Drawing.Image icon)
+    {
+      if (icon == Xwt.StockIcons.Error)
+        return MessageBoxImage.Error;
+      if (icon == Xwt.StockIcons.Warning)
+        return MessageBoxImage.Warning;
+      if (icon == Xwt.StockIcons.Information)
+        return MessageBoxImage.Information;
+      if (icon == Xwt.StockIcons.Question)
+        return MessageBoxImage.Question;
+      return MessageBoxImage.None;
+    }
 
-		Command ConvertResultToCommand (MessageBoxResult dialogResult)
-		{
-			switch (dialogResult) {
-			case MessageBoxResult.None:
-				return Command.No;
-			case MessageBoxResult.Cancel:
-				return Command.Cancel;
-			case MessageBoxResult.No:
-				return Command.No;
-			case MessageBoxResult.Yes:
-				return Command.Yes;
-			case MessageBoxResult.OK:
-				return Command.Ok;
-			default:
-				return Command.Cancel;
-			}
-		}
+    Command ConvertResultToCommand (MessageBoxResult dialogResult)
+    {
+      switch (dialogResult) {
+      case MessageBoxResult.None:
+        return Command.No;
+      case MessageBoxResult.Cancel:
+        return Command.Cancel;
+      case MessageBoxResult.No:
+        return Command.No;
+      case MessageBoxResult.Yes:
+        return Command.Yes;
+      case MessageBoxResult.OK:
+        return Command.Ok;
+      default:
+        return Command.Cancel;
+      }
+    }
 
-		bool ConvertButtons (IList<Command> buttons, out MessageBoxButton result)
-		{
-			switch (buttons.Count){
-			case 1:
-					if (buttons.Contains (Command.Ok)) {
-						result = MessageBoxButton.OK;
-						return true;
-					}
-					break;
-			case 2:
-				if (buttons.Contains (Command.Ok) && buttons.Contains (Command.Cancel)) {
-					result = MessageBoxButton.OKCancel;
-					return true;
-				} else if (buttons.Contains (Command.Yes) && buttons.Contains (Command.No)) {
-					result = MessageBoxButton.YesNo;
-					return true;
-				}
-				break;
-			case 3:
-				if (buttons.Contains (Command.Yes) && buttons.Contains (Command.No) && buttons.Contains (Command.Cancel)) {
-					result = MessageBoxButton.YesNoCancel;
-					return true;
-				}
-				break;
-			}
-			result = MessageBoxButton.OK;
-			return false;
-		}
+    bool ConvertButtons (IList<Command> buttons, out MessageBoxButton result)
+    {
+      switch (buttons.Count){
+      case 1:
+          if (buttons.Contains (Command.Ok)) {
+            result = MessageBoxButton.OK;
+            return true;
+          }
+          break;
+      case 2:
+        if (buttons.Contains (Command.Ok) && buttons.Contains (Command.Cancel)) {
+          result = MessageBoxButton.OKCancel;
+          return true;
+        } else if (buttons.Contains (Command.Yes) && buttons.Contains (Command.No)) {
+          result = MessageBoxButton.YesNo;
+          return true;
+        }
+        break;
+      case 3:
+        if (buttons.Contains (Command.Yes) && buttons.Contains (Command.No) && buttons.Contains (Command.Cancel)) {
+          result = MessageBoxButton.YesNoCancel;
+          return true;
+        }
+        break;
+      }
+      result = MessageBoxButton.OK;
+      return false;
+    }
 
-		public void Dispose ()
-		{
-		}
-	}
+    public void Dispose ()
+    {
+    }
+  }
 }

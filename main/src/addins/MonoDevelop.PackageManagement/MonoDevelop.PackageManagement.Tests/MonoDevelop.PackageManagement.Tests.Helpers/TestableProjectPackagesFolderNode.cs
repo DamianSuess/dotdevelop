@@ -33,42 +33,42 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableProjectPackagesFolderNode : ProjectPackagesFolderNode
-	{
-		public TestableProjectPackagesFolderNode (
-			IDotNetProject project,
-			IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
-			: base (project, updatedPackagesInWorkspace, false)
-		{
-		}
+  class TestableProjectPackagesFolderNode : ProjectPackagesFolderNode
+  {
+    public TestableProjectPackagesFolderNode (
+      IDotNetProject project,
+      IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
+      : base (project, updatedPackagesInWorkspace, false)
+    {
+    }
 
-		public List<PackageReference> PackageReferences = new List<PackageReference> ();
+    public List<PackageReference> PackageReferences = new List<PackageReference> ();
 
-		protected override IEnumerable<PackageReference> GetPackageReferences ()
-		{
-			return PackageReferences;
-		}
+    protected override IEnumerable<PackageReference> GetPackageReferences ()
+    {
+      return PackageReferences;
+    }
 
-		public List<PackageReference> PackageReferencesWithPackageInstalled = new List<PackageReference> ();
+    public List<PackageReference> PackageReferencesWithPackageInstalled = new List<PackageReference> ();
 
-		public override bool IsPackageInstalled (PackageReference reference)
-		{
-			return PackageReferencesWithPackageInstalled.Contains (reference);
-		}
+    public override bool IsPackageInstalled (PackageReference reference)
+    {
+      return PackageReferencesWithPackageInstalled.Contains (reference);
+    }
 
-		public TaskCompletionSource<bool> RefreshTaskCompletionSource;
+    public TaskCompletionSource<bool> RefreshTaskCompletionSource;
 
-		protected override Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationTokenSource tokenSource)
-		{
-			RefreshTaskCompletionSource = new TaskCompletionSource<bool> ();
-			return Task.FromResult (PackageReferences.AsEnumerable ());
-		}
+    protected override Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationTokenSource tokenSource)
+    {
+      RefreshTaskCompletionSource = new TaskCompletionSource<bool> ();
+      return Task.FromResult (PackageReferences.AsEnumerable ());
+    }
 
-		protected override void OnInstalledPackagesRead (Task<IEnumerable<PackageReference>> task, CancellationTokenSource tokenSource)
-		{
-			base.OnInstalledPackagesRead (task, tokenSource);
-			RefreshTaskCompletionSource.SetResult (true);
-		}
-	}
+    protected override void OnInstalledPackagesRead (Task<IEnumerable<PackageReference>> task, CancellationTokenSource tokenSource)
+    {
+      base.OnInstalledPackagesRead (task, tokenSource);
+      RefreshTaskCompletionSource.SetResult (true);
+    }
+  }
 }
 

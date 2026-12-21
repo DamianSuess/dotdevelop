@@ -2,7 +2,7 @@
 // RazorCommentParsingTests.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,97 +29,97 @@ using MonoDevelop.AspNet.Razor.Parser;
 
 namespace MonoDevelop.AspNet.Tests.Razor.Dom
 {
-	[TestFixture]
-	public class RazorCommentParsingTests : RazorParsingTests
-	{
-		[Test]
-		public void RazorEmptyComment ()
-		{
-			parser.Parse ("@*$*@$", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@* *@");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+  [TestFixture]
+  public class RazorCommentParsingTests : RazorParsingTests
+  {
+    [Test]
+    public void RazorEmptyComment ()
+    {
+      parser.Parse ("@*$*@$", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@* *@");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void RazorSimpleComment ()
-		{
-			parser.Parse ("@*foo$bar*@$", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@* *@");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void RazorSimpleComment ()
+    {
+      parser.Parse ("@*foo$bar*@$", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@* *@");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void RazorMultilineComment ()
-		{
-			parser.Parse ("@* Foo \n Bar \r\n FooBar$ *@$", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@* *@");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void RazorMultilineComment ()
+    {
+      parser.Parse ("@* Foo \n Bar \r\n FooBar$ *@$", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@* *@");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void RazorCommentInHtml ()
-		{
-			parser.Parse ("<foo><bar>This is @* $not *@ visible</bar></foo>", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//foo/bar/@* *@");
-			});
-		}
+    [Test]
+    public void RazorCommentInHtml ()
+    {
+      parser.Parse ("<foo><bar>This is @* $not *@ visible</bar></foo>", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//foo/bar/@* *@");
+      });
+    }
 
-		[Test]
-		public void StateNotChangedInsideRazorComment ()
-		{
-			parser.Parse ("@* <p>$</p> @(Fo$o) @{ab$c} *@$", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@* *@");
-			}, () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@* *@");
-			}, () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@* *@");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void StateNotChangedInsideRazorComment ()
+    {
+      parser.Parse ("@* <p>$</p> @(Fo$o) @{ab$c} *@$", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@* *@");
+      }, () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@* *@");
+      }, () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@* *@");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void RazorCommentInCodeBlock ()
-		{
-			parser.Parse ("@{ This is @* not$ *@ visible }", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@{ }/@* *@");
-			});
-		}
+    [Test]
+    public void RazorCommentInCodeBlock ()
+    {
+      parser.Parse ("@{ This is @* not$ *@ visible }", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@{ }/@* *@");
+      });
+    }
 
-		[Test]
-		public void RazorCommentInStatement ()
-		{
-			parser.Parse ("@foreach (var item in Model)\n{ This is @* not$ *@ visible }", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@foreach/@* *@");
-			});
-		}
+    [Test]
+    public void RazorCommentInStatement ()
+    {
+      parser.Parse ("@foreach (var item in Model)\n{ This is @* not$ *@ visible }", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@foreach/@* *@");
+      });
+    }
 
-		[Test]
-		public void RazorCommentInDirective ()
-		{
-			parser.Parse ("@section Section { This is @* not$ *@ visible }", () => {
-				parser.AssertStateIs<RazorCommentState> ();
-				parser.AssertPath ("//@section/@* *@");
-			});
-		}
-	}
+    [Test]
+    public void RazorCommentInDirective ()
+    {
+      parser.Parse ("@section Section { This is @* not$ *@ visible }", () => {
+        parser.AssertStateIs<RazorCommentState> ();
+        parser.AssertPath ("//@section/@* *@");
+      });
+    }
+  }
 }

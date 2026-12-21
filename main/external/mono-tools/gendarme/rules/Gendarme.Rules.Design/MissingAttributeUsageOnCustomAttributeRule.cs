@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.MissingAttributeUsageOnCustomAttributeRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) 2007 Daniel Abramov
 //
@@ -33,50 +33,50 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule verifies that every custom attribute (i.e. types that inherit from 
-	/// <c>System.Attribute</c>) is decorated with an <c>[AttributeUsage]</c> 
-	/// attribute to specify which kind of code instances of that custom attribute can be applied to.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// // this applies to everything - but the meaning is not clear
-	/// public sealed class SomeAttribute : Attribute {
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good examples:
-	/// <code>
-	/// // this clearly applies to everything
-	/// [AttributeUsage (AttributeTargets.All)]
-	/// public sealed class AttributeApplyingToAnything : Attribute {
-	/// }
-	/// 
-	/// // while this applies only to fields
-	/// [AttributeUsage (AttributeTargets.Field)]
-	/// public sealed class AttributeApplyingToFields : Attribute {
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule verifies that every custom attribute (i.e. types that inherit from 
+  /// <c>System.Attribute</c>) is decorated with an <c>[AttributeUsage]</c> 
+  /// attribute to specify which kind of code instances of that custom attribute can be applied to.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// // this applies to everything - but the meaning is not clear
+  /// public sealed class SomeAttribute : Attribute {
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good examples:
+  /// <code>
+  /// // this clearly applies to everything
+  /// [AttributeUsage (AttributeTargets.All)]
+  /// public sealed class AttributeApplyingToAnything : Attribute {
+  /// }
+  /// 
+  /// // while this applies only to fields
+  /// [AttributeUsage (AttributeTargets.Field)]
+  /// public sealed class AttributeApplyingToFields : Attribute {
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This attribute does not specify the items it can be used upon.")]
-	[Solution ("Specify [AttributeUsage] on this attribute type.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1018:MarkAttributesWithAttributeUsage")]
-	public class MissingAttributeUsageOnCustomAttributeRule : Rule, ITypeRule {
+  [Problem ("This attribute does not specify the items it can be used upon.")]
+  [Solution ("Specify [AttributeUsage] on this attribute type.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1018:MarkAttributesWithAttributeUsage")]
+  public class MissingAttributeUsageOnCustomAttributeRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule applies only to attributes
-			if (!type.IsAttribute ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule applies only to attributes
+      if (!type.IsAttribute ())
+        return RuleResult.DoesNotApply;
 
-			if (type.HasAttribute ("System", "AttributeUsageAttribute")) // it's ok
-				return RuleResult.Success;
+      if (type.HasAttribute ("System", "AttributeUsageAttribute")) // it's ok
+        return RuleResult.Success;
 
-			Runner.Report (type, Severity.High, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (type, Severity.High, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

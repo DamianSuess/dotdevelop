@@ -29,75 +29,75 @@ using MDImageService = MonoDevelop.Ide.ImageService;
 
 namespace MonoDevelop.TextEditor.Cocoa
 {
-	// Import with AllowDefault:true
-	[Export (typeof (IImageService))]
-	public class ImageService : IImageService
-	{
-		static readonly Dictionary<ImageDescription, object> descriptionToImageMap = new Dictionary<ImageDescription, object> ();
-		static readonly Dictionary<ImageTags, string []> tagsToStylesMap = new Dictionary<ImageTags, string []> ();
+  // Import with AllowDefault:true
+  [Export (typeof (IImageService))]
+  public class ImageService : IImageService
+  {
+    static readonly Dictionary<ImageDescription, object> descriptionToImageMap = new Dictionary<ImageDescription, object> ();
+    static readonly Dictionary<ImageTags, string []> tagsToStylesMap = new Dictionary<ImageTags, string []> ();
 
-		public object GetImage (ImageDescription imageDescription)
-		{
-			if (descriptionToImageMap.TryGetValue (imageDescription, out var nativeImage))
-				return nativeImage;
+    public object GetImage (ImageDescription imageDescription)
+    {
+      if (descriptionToImageMap.TryGetValue (imageDescription, out var nativeImage))
+        return nativeImage;
 
-			if (!MDImageService.TryGetImage (imageDescription.Id, generateDefaultIcon: false, out Xwt.Drawing.Image image, out string stockId)) {
-				LoggingService.LogWarning ("ImageService missing ImageDescription: {0}", imageDescription);
-			}
+      if (!MDImageService.TryGetImage (imageDescription.Id, generateDefaultIcon: false, out Xwt.Drawing.Image image, out string stockId)) {
+        LoggingService.LogWarning ("ImageService missing ImageDescription: {0}", imageDescription);
+      }
 
-			if (image == null)
-				return null;
+      if (image == null)
+        return null;
 
-			if (imageDescription.Width > 0 && imageDescription.Height > 0)
-				image = image.WithSize (imageDescription.Width, imageDescription.Height);
+      if (imageDescription.Width > 0 && imageDescription.Height > 0)
+        image = image.WithSize (imageDescription.Width, imageDescription.Height);
 
-			if (imageDescription.Tags != ImageTags.None) {
-				if (!tagsToStylesMap.TryGetValue (imageDescription.Tags, out var styles)) {
-					var stylesList = new List<string> (8);
+      if (imageDescription.Tags != ImageTags.None) {
+        if (!tagsToStylesMap.TryGetValue (imageDescription.Tags, out var styles)) {
+          var stylesList = new List<string> (8);
 
-					if (imageDescription.Tags.HasFlag (ImageTags.Dark))
-						stylesList.Add ("dark");
+          if (imageDescription.Tags.HasFlag (ImageTags.Dark))
+            stylesList.Add ("dark");
 
-					if (imageDescription.Tags.HasFlag (ImageTags.Disabled))
-						stylesList.Add ("disabled");
+          if (imageDescription.Tags.HasFlag (ImageTags.Disabled))
+            stylesList.Add ("disabled");
 
-					if (imageDescription.Tags.HasFlag (ImageTags.Error))
-						stylesList.Add ("error");
+          if (imageDescription.Tags.HasFlag (ImageTags.Error))
+            stylesList.Add ("error");
 
-					if (imageDescription.Tags.HasFlag (ImageTags.Hover))
-						stylesList.Add ("hover");
+          if (imageDescription.Tags.HasFlag (ImageTags.Hover))
+            stylesList.Add ("hover");
 
-					if (imageDescription.Tags.HasFlag (ImageTags.Pressed))
-						stylesList.Add ("pressed");
+          if (imageDescription.Tags.HasFlag (ImageTags.Pressed))
+            stylesList.Add ("pressed");
 
-					if (imageDescription.Tags.HasFlag (ImageTags.Selected))
-						stylesList.Add ("sel");
+          if (imageDescription.Tags.HasFlag (ImageTags.Selected))
+            stylesList.Add ("sel");
 
-					if (stylesList.Count > 0)
-						tagsToStylesMap [imageDescription.Tags] = styles = stylesList.ToArray ();
-				}
+          if (stylesList.Count > 0)
+            tagsToStylesMap [imageDescription.Tags] = styles = stylesList.ToArray ();
+        }
 
-				if (styles != null && styles.Length > 0)
-					image = image.WithStyles (styles);
-			}
+        if (styles != null && styles.Length > 0)
+          image = image.WithStyles (styles);
+      }
 
-			if (image != null) {
-				nativeImage = Xwt.Toolkit.NativeEngine.GetNativeImage (image);
-				if (nativeImage is AppKit.NSImage nsImage) {
-					if (stockId != null)
-						nsImage.Name = stockId;
-					if (imageDescription.Tags.HasFlag (ImageTags.Template))
-						nsImage.Template = true;
-				}
+      if (image != null) {
+        nativeImage = Xwt.Toolkit.NativeEngine.GetNativeImage (image);
+        if (nativeImage is AppKit.NSImage nsImage) {
+          if (stockId != null)
+            nsImage.Name = stockId;
+          if (imageDescription.Tags.HasFlag (ImageTags.Template))
+            nsImage.Template = true;
+        }
 
-				descriptionToImageMap [imageDescription] = nativeImage;
-				return nativeImage;
-			}
+        descriptionToImageMap [imageDescription] = nativeImage;
+        return nativeImage;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		public object GetImage (ImageId imageId)
-			=> GetImage (new ImageDescription (imageId, ImageTags.None));
-	}
+    public object GetImage (ImageId imageId)
+      => GetImage (new ImageDescription (imageId, ImageTags.None));
+  }
 }

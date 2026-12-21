@@ -37,117 +37,117 @@ using System.Threading;
 
 namespace MonoDevelop.Deployment.Targets
 {
-	public class CommandPackageBuilder: PackageBuilder
-	{
-		string command;
-		string args;
-		bool externalConsole;
-		bool closeConsoleWhenDone;
-		string workingDirectory = ".";
-		
-		public override string Description {
-			get { return GettextCatalog.GetString ("Execute command"); }
-		}
-		
-		public override string Icon {
-			get { return MonoDevelop.Ide.Gui.Stock.RunProgramIcon; }
-		}
-		
-		[ItemProperty]
-		public string Command {
-			get { return command; }
-			set { command = value; }
-		}
-		
-		[ItemProperty]
-		public string Arguments {
-			get { return args; }
-			set { args = value; }
-		}
-		
-		[ItemProperty (DefaultValue=false)]
-		public bool ExternalConsole {
-			get { return externalConsole; }
-			set { externalConsole = value; }
-		}
-		
-		[ItemProperty (DefaultValue=false)]
-		public bool CloseConsoleWhenDone {
-			get { return closeConsoleWhenDone; }
-			set { closeConsoleWhenDone = value; }
-		}
-		
-		public override void CopyFrom (PackageBuilder other)
-		{
-			base.CopyFrom (other);
-			CommandPackageBuilder t = other as CommandPackageBuilder;
-			if (t != null) {
-				command = t.command;
-				args = t.args;
-				externalConsole = t.externalConsole;
-				closeConsoleWhenDone = t.closeConsoleWhenDone;
-			}
-		}
-		
-		protected override bool OnBuild (ProgressMonitor monitor, DeployContext ctx)
-		{
-			string consMsg;
-			OperationConsole cons;
-			if (ExternalConsole) {
-				cons = ExternalConsoleFactory.Instance.CreateConsole (CloseConsoleWhenDone, monitor.CancellationToken);
-				consMsg = GettextCatalog.GetString ("(in external terminal)");
-			} else {
-				cons = new MonitorConsole (monitor);
-				consMsg = "";
-			}
-			
-			monitor.Log.WriteLine (GettextCatalog.GetString ("Executing: {0} {1} {2}", Command, Arguments, consMsg));
-			ProcessAsyncOperation process = Runtime.ProcessService.StartConsoleProcess (Command, Arguments, workingDirectory, cons);
-			
-			process.Task.Wait ();
-			
-			if (cons is MonitorConsole) {
-				((MonitorConsole)cons).Dispose ();
-			}
-			return true;
-		}
-	}
-	
-	class MonitorConsole: OperationConsole
-	{
-		StringReader nullReader;
-		ProgressMonitor monitor;
-		CancellationTokenRegistration tr;
-		
-		public MonitorConsole (ProgressMonitor monitor)
-		{
-			this.monitor = monitor;
-			tr = monitor.CancellationToken.Register (CancellationSource.Cancel);
-		}
-		
-		public override void Dispose ()
-		{
-			tr.Dispose ();
-		}
-		
-		public override TextReader In {
-			get {
-				if (nullReader == null)
-					nullReader = new StringReader ("");
-				return nullReader;
-			}
-		}
-		
-		public override TextWriter Out {
-			get { return monitor.Log; }
-		}
-		
-		public override TextWriter Error {
-			get { return monitor.Log; }
-		}
-		
-		public override TextWriter Log {
-			get { return Out; }
-		}
-	}	
+  public class CommandPackageBuilder: PackageBuilder
+  {
+    string command;
+    string args;
+    bool externalConsole;
+    bool closeConsoleWhenDone;
+    string workingDirectory = ".";
+    
+    public override string Description {
+      get { return GettextCatalog.GetString ("Execute command"); }
+    }
+    
+    public override string Icon {
+      get { return MonoDevelop.Ide.Gui.Stock.RunProgramIcon; }
+    }
+    
+    [ItemProperty]
+    public string Command {
+      get { return command; }
+      set { command = value; }
+    }
+    
+    [ItemProperty]
+    public string Arguments {
+      get { return args; }
+      set { args = value; }
+    }
+    
+    [ItemProperty (DefaultValue=false)]
+    public bool ExternalConsole {
+      get { return externalConsole; }
+      set { externalConsole = value; }
+    }
+    
+    [ItemProperty (DefaultValue=false)]
+    public bool CloseConsoleWhenDone {
+      get { return closeConsoleWhenDone; }
+      set { closeConsoleWhenDone = value; }
+    }
+    
+    public override void CopyFrom (PackageBuilder other)
+    {
+      base.CopyFrom (other);
+      CommandPackageBuilder t = other as CommandPackageBuilder;
+      if (t != null) {
+        command = t.command;
+        args = t.args;
+        externalConsole = t.externalConsole;
+        closeConsoleWhenDone = t.closeConsoleWhenDone;
+      }
+    }
+    
+    protected override bool OnBuild (ProgressMonitor monitor, DeployContext ctx)
+    {
+      string consMsg;
+      OperationConsole cons;
+      if (ExternalConsole) {
+        cons = ExternalConsoleFactory.Instance.CreateConsole (CloseConsoleWhenDone, monitor.CancellationToken);
+        consMsg = GettextCatalog.GetString ("(in external terminal)");
+      } else {
+        cons = new MonitorConsole (monitor);
+        consMsg = "";
+      }
+      
+      monitor.Log.WriteLine (GettextCatalog.GetString ("Executing: {0} {1} {2}", Command, Arguments, consMsg));
+      ProcessAsyncOperation process = Runtime.ProcessService.StartConsoleProcess (Command, Arguments, workingDirectory, cons);
+      
+      process.Task.Wait ();
+      
+      if (cons is MonitorConsole) {
+        ((MonitorConsole)cons).Dispose ();
+      }
+      return true;
+    }
+  }
+  
+  class MonitorConsole: OperationConsole
+  {
+    StringReader nullReader;
+    ProgressMonitor monitor;
+    CancellationTokenRegistration tr;
+    
+    public MonitorConsole (ProgressMonitor monitor)
+    {
+      this.monitor = monitor;
+      tr = monitor.CancellationToken.Register (CancellationSource.Cancel);
+    }
+    
+    public override void Dispose ()
+    {
+      tr.Dispose ();
+    }
+    
+    public override TextReader In {
+      get {
+        if (nullReader == null)
+          nullReader = new StringReader ("");
+        return nullReader;
+      }
+    }
+    
+    public override TextWriter Out {
+      get { return monitor.Log; }
+    }
+    
+    public override TextWriter Error {
+      get { return monitor.Log; }
+    }
+    
+    public override TextWriter Log {
+      get { return Out; }
+    }
+  }  
 }

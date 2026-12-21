@@ -27,50 +27,50 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Fonts
 {
-	[ExtensionNode (Description="A template for color and syntax shemes.")]
-	public class FontDescriptionCodon : ExtensionNode
-	{
-		[NodeAttribute("name", "Name of the font.")]
-		public string Name { get; private set; }
+  [ExtensionNode (Description="A template for color and syntax shemes.")]
+  public class FontDescriptionCodon : ExtensionNode
+  {
+    [NodeAttribute("name", "Name of the font.")]
+    public string Name { get; private set; }
 
-		[NodeAttribute("_displayName", "Name of the font displayed to the user.", Localizable=true)]
-		public string DisplayName { get; private set; }
+    [NodeAttribute("_displayName", "Name of the font displayed to the user.", Localizable=true)]
+    public string DisplayName { get; private set; }
 
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute("default", "Default font to use.")]
-		string fontDescription;
+    [NodeAttribute("default", "Default font to use.")]
+    string fontDescription;
 
-		[NodeAttribute("defaultMac", "Default mac font to use.")]
-		string fontDescriptionMac;
+    [NodeAttribute("defaultMac", "Default mac font to use.")]
+    string fontDescriptionMac;
 
-		[NodeAttribute("defaultMacYosemite", "Default Mac font to use for OSX 10.10 or later.")]
-		string fontDescriptionMacYosemite;
+    [NodeAttribute("defaultMacYosemite", "Default Mac font to use for OSX 10.10 or later.")]
+    string fontDescriptionMacYosemite;
 
-		[NodeAttribute("defaultWindows", "Default windows font to use.")]
-		string fontDescriptionWindows;
+    [NodeAttribute("defaultWindows", "Default windows font to use.")]
+    string fontDescriptionWindows;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public string FontDescription {
-			get {
-				if (Core.Platform.IsWindows)
-					return string.IsNullOrEmpty (fontDescriptionWindows) ? fontDescription : fontDescriptionWindows;
-				if (Core.Platform.IsMac) {
-					if (Core.Platform.OSVersion >= Core.MacSystemInformation.Yosemite) {
-						if (!string.IsNullOrEmpty (fontDescriptionMacYosemite)) {
-							return fontDescriptionMacYosemite;
-						}
-					}
+    public string FontDescription {
+      get {
+        if (Core.Platform.IsWindows)
+          return string.IsNullOrEmpty (fontDescriptionWindows) ? fontDescription : fontDescriptionWindows;
+        if (Core.Platform.IsMac) {
+          if (Core.Platform.OSVersion >= Core.MacSystemInformation.Yosemite) {
+            if (!string.IsNullOrEmpty (fontDescriptionMacYosemite)) {
+              return fontDescriptionMacYosemite;
+            }
+          }
 
-					return string.IsNullOrEmpty (fontDescriptionMac) ? fontDescription : fontDescriptionMac;
-				}
-				return fontDescription;
-			}
-		}
+          return string.IsNullOrEmpty (fontDescriptionMac) ? fontDescription : fontDescriptionMac;
+        }
+        return fontDescription;
+      }
+    }
 
 
-	}
+  }
 }
 

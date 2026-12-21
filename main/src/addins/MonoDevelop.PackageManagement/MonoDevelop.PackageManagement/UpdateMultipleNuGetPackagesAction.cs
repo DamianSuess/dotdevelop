@@ -38,260 +38,260 @@ using NuGet.Resolver;
 
 namespace MonoDevelop.PackageManagement
 {
-	class UpdateMultipleNuGetPackagesAction : IPackageAction, INuGetProjectActionsProvider
-	{
-		INuGetProjectContext context;
-		IMonoDevelopSolutionManager solutionManager;
-		INuGetPackageManager packageManager;
-		IPackageRestoreManager restoreManager;
-		IEnumerable<NuGetProjectAction> actions;
-		List<IDotNetProject> dotNetProjects = new List<IDotNetProject> ();
-		List<NuGetProject> projects = new List<NuGetProject> ();
-		List<PackageIdentity> packagesToUpdate = new List<PackageIdentity> ();
-		List<SourceRepository> primarySources;
-		List<SourceRepository> secondarySources;
-		IPackageManagementEvents packageManagementEvents;
+  class UpdateMultipleNuGetPackagesAction : IPackageAction, INuGetProjectActionsProvider
+  {
+    INuGetProjectContext context;
+    IMonoDevelopSolutionManager solutionManager;
+    INuGetPackageManager packageManager;
+    IPackageRestoreManager restoreManager;
+    IEnumerable<NuGetProjectAction> actions;
+    List<IDotNetProject> dotNetProjects = new List<IDotNetProject> ();
+    List<NuGetProject> projects = new List<NuGetProject> ();
+    List<PackageIdentity> packagesToUpdate = new List<PackageIdentity> ();
+    List<SourceRepository> primarySources;
+    List<SourceRepository> secondarySources;
+    IPackageManagementEvents packageManagementEvents;
 
-		public UpdateMultipleNuGetPackagesAction (
-			IEnumerable<SourceRepository> primarySources,
-			IMonoDevelopSolutionManager solutionManager,
-			INuGetProjectContext context)
-			: this (
-				primarySources,
-				solutionManager,
-				context,
-				new MonoDevelopNuGetPackageManager (solutionManager),
-				new MonoDevelopPackageRestoreManager (solutionManager),
-				PackageManagementServices.PackageManagementEvents)
-		{
-		}
+    public UpdateMultipleNuGetPackagesAction (
+      IEnumerable<SourceRepository> primarySources,
+      IMonoDevelopSolutionManager solutionManager,
+      INuGetProjectContext context)
+      : this (
+        primarySources,
+        solutionManager,
+        context,
+        new MonoDevelopNuGetPackageManager (solutionManager),
+        new MonoDevelopPackageRestoreManager (solutionManager),
+        PackageManagementServices.PackageManagementEvents)
+    {
+    }
 
-		public UpdateMultipleNuGetPackagesAction (
-			IEnumerable<SourceRepository> primarySources,
-			IMonoDevelopSolutionManager solutionManager,
-			INuGetProjectContext context,
-			INuGetPackageManager packageManager,
-			IPackageRestoreManager restoreManager,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			this.solutionManager = solutionManager;
-			this.context = context;
-			this.packageManager = packageManager;
-			this.restoreManager = restoreManager;
-			this.packageManagementEvents = packageManagementEvents;
+    public UpdateMultipleNuGetPackagesAction (
+      IEnumerable<SourceRepository> primarySources,
+      IMonoDevelopSolutionManager solutionManager,
+      INuGetProjectContext context,
+      INuGetPackageManager packageManager,
+      IPackageRestoreManager restoreManager,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      this.solutionManager = solutionManager;
+      this.context = context;
+      this.packageManager = packageManager;
+      this.restoreManager = restoreManager;
+      this.packageManagementEvents = packageManagementEvents;
 
-			this.primarySources = primarySources.ToList ();
-			secondarySources = solutionManager.CreateSourceRepositoryProvider ().GetRepositories ().ToList ();
-		}
+      this.primarySources = primarySources.ToList ();
+      secondarySources = solutionManager.CreateSourceRepositoryProvider ().GetRepositories ().ToList ();
+    }
 
-		public PackageActionType ActionType => PackageActionType.Install;
+    public PackageActionType ActionType => PackageActionType.Install;
 
-		/// <summary>
-		/// Used for testing to disable the license service check.
-		/// </summary>
-		internal bool LicensesMustBeAccepted { get; set; } = true;
+    /// <summary>
+    /// Used for testing to disable the license service check.
+    /// </summary>
+    internal bool LicensesMustBeAccepted { get; set; } = true;
 
-		public void AddProject (IDotNetProject project)
-		{
-			dotNetProjects.Add (project);
-			projects.Add (solutionManager.GetNuGetProject (project));
-		}
+    public void AddProject (IDotNetProject project)
+    {
+      dotNetProjects.Add (project);
+      projects.Add (solutionManager.GetNuGetProject (project));
+    }
 
-		public void AddPackageToUpdate (PackageIdentity package)
-		{
-			packagesToUpdate.Add (package);
-		}
+    public void AddPackageToUpdate (PackageIdentity package)
+    {
+      packagesToUpdate.Add (package);
+    }
 
-		internal IList<IDotNetProject> DotNetProjects => dotNetProjects;
-		internal IList<PackageIdentity> PackagesToUpdate => packagesToUpdate;
+    internal IList<IDotNetProject> DotNetProjects => dotNetProjects;
+    internal IList<PackageIdentity> PackagesToUpdate => packagesToUpdate;
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			ExecuteAsync (cancellationToken).Wait ();
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+      ExecuteAsync (cancellationToken).Wait ();
+    }
 
-		public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
-		{
-			return actions;
-		}
+    public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
+    {
+      return actions;
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		async Task ExecuteAsync (CancellationToken cancellationToken)
-		{
-			using (var sourceCacheContext = new SourceCacheContext ()) {
-				await RestoreAnyMissingPackagesAsync (sourceCacheContext, cancellationToken);
+    async Task ExecuteAsync (CancellationToken cancellationToken)
+    {
+      using (var sourceCacheContext = new SourceCacheContext ()) {
+        await RestoreAnyMissingPackagesAsync (sourceCacheContext, cancellationToken);
 
-				var resolutionContext = CreateResolutionContext (sourceCacheContext);
+        var resolutionContext = CreateResolutionContext (sourceCacheContext);
 
-				actions = await packageManager.PreviewUpdatePackagesAsync (
-					packagesToUpdate,
-					projects,
-					resolutionContext,
-					context,
-					primarySources,
-					secondarySources,
-					cancellationToken);
+        actions = await packageManager.PreviewUpdatePackagesAsync (
+          packagesToUpdate,
+          projects,
+          resolutionContext,
+          context,
+          primarySources,
+          secondarySources,
+          cancellationToken);
 
-				if (!actions.Any ()) {
-					foreach (IDotNetProject project in dotNetProjects) {
-						packageManagementEvents.OnNoUpdateFound (project);
-					}
-					return;
-				}
+        if (!actions.Any ()) {
+          foreach (IDotNetProject project in dotNetProjects) {
+            packageManagementEvents.OnNoUpdateFound (project);
+          }
+          return;
+        }
 
-				if (LicensesMustBeAccepted) {
-					await CheckLicensesAsync (cancellationToken);
-				}
+        if (LicensesMustBeAccepted) {
+          await CheckLicensesAsync (cancellationToken);
+        }
 
-				using (IDisposable fileMonitor = CreateFileMonitor ()) {
-					using (var referenceMaintainer = new ProjectReferenceMaintainerCollection (projects)) {
-						await packageManager.ExecuteNuGetProjectActionsAsync (
-							projects,
-							actions,
-							context,
-							sourceCacheContext,
-							cancellationToken);
+        using (IDisposable fileMonitor = CreateFileMonitor ()) {
+          using (var referenceMaintainer = new ProjectReferenceMaintainerCollection (projects)) {
+            await packageManager.ExecuteNuGetProjectActionsAsync (
+              projects,
+              actions,
+              context,
+              sourceCacheContext,
+              cancellationToken);
 
-						await referenceMaintainer.ApplyChangesAsync ();
-					}
-				}
+            await referenceMaintainer.ApplyChangesAsync ();
+          }
+        }
 
-				OnAfterExecutionActions ();
+        OnAfterExecutionActions ();
 
-				await RunPostProcessAsync (cancellationToken);
+        await RunPostProcessAsync (cancellationToken);
 
-				await OpenReadmeFilesAsync (cancellationToken);
-			}
-		}
+        await OpenReadmeFilesAsync (cancellationToken);
+      }
+    }
 
-		async Task RestoreAnyMissingPackagesAsync (SourceCacheContext sourceCacheContext, CancellationToken cancellationToken)
-		{
-			var packages = await restoreManager.GetPackagesInSolutionAsync (
-				solutionManager.SolutionDirectory,
-				cancellationToken);
+    async Task RestoreAnyMissingPackagesAsync (SourceCacheContext sourceCacheContext, CancellationToken cancellationToken)
+    {
+      var packages = await restoreManager.GetPackagesInSolutionAsync (
+        solutionManager.SolutionDirectory,
+        cancellationToken);
 
-			if (!packages.Any (package => IsMissingForProject (package)))
-				return;
+      if (!packages.Any (package => IsMissingForProject (package)))
+        return;
 
-			using (var monitor = new PackageRestoreMonitor (restoreManager, packageManagementEvents)) {
-				var downloadContext = new PackageDownloadContext (sourceCacheContext);
-				await restoreManager.RestoreMissingPackagesAsync (
-					solutionManager.SolutionDirectory,
-					packages,
-					context,
-					downloadContext,
-					cancellationToken);
-			}
+      using (var monitor = new PackageRestoreMonitor (restoreManager, packageManagementEvents)) {
+        var downloadContext = new PackageDownloadContext (sourceCacheContext);
+        await restoreManager.RestoreMissingPackagesAsync (
+          solutionManager.SolutionDirectory,
+          packages,
+          context,
+          downloadContext,
+          cancellationToken);
+      }
 
-			await Runtime.RunInMainThread (() => {
-				foreach (IDotNetProject dotNetProject in dotNetProjects) {
-					dotNetProject.RefreshReferenceStatus ();
-				}
-			});
+      await Runtime.RunInMainThread (() => {
+        foreach (IDotNetProject dotNetProject in dotNetProjects) {
+          dotNetProject.RefreshReferenceStatus ();
+        }
+      });
 
-			packageManagementEvents.OnPackagesRestored ();
-		}
+      packageManagementEvents.OnPackagesRestored ();
+    }
 
-		bool IsMissingForProject (PackageRestoreData package)
-		{
-			if (!package.IsMissing)
-				return false;
+    bool IsMissingForProject (PackageRestoreData package)
+    {
+      if (!package.IsMissing)
+        return false;
 
-			foreach (string projectName in package.ProjectNames) {
-				foreach (IDotNetProject dotNetProject in dotNetProjects) {
-					if (dotNetProject.Name == projectName) {
-						return true;
-					}
-				}
-			}
-			return false;
-		}
+      foreach (string projectName in package.ProjectNames) {
+        foreach (IDotNetProject dotNetProject in dotNetProjects) {
+          if (dotNetProject.Name == projectName) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
 
-		ResolutionContext CreateResolutionContext (SourceCacheContext sourceCacheContext)
-		{
-			bool includePrerelease = packagesToUpdate
-				.Where (package => package.Version.IsPrerelease)
-				.Any ();
+    ResolutionContext CreateResolutionContext (SourceCacheContext sourceCacheContext)
+    {
+      bool includePrerelease = packagesToUpdate
+        .Where (package => package.Version.IsPrerelease)
+        .Any ();
 
-			return new ResolutionContext (
-				DependencyBehavior.Lowest,
-				includePrerelease,
-				true, // includeUnlisted. Visual Studio on Windows sets this to true.
-				VersionConstraints.None,
-				new GatherCache (),
-				sourceCacheContext);
-		}
+      return new ResolutionContext (
+        DependencyBehavior.Lowest,
+        includePrerelease,
+        true, // includeUnlisted. Visual Studio on Windows sets this to true.
+        VersionConstraints.None,
+        new GatherCache (),
+        sourceCacheContext);
+    }
 
-		IDisposable CreateFileMonitor ()
-		{
-			return new PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
-				packageManagementEvents,
-				GetFileRemover ());
-		}
+    IDisposable CreateFileMonitor ()
+    {
+      return new PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
+        packageManagementEvents,
+        GetFileRemover ());
+    }
 
-		protected virtual IFileRemover GetFileRemover ()
-		{
-			return new FileRemover ();
-		}
+    protected virtual IFileRemover GetFileRemover ()
+    {
+      return new FileRemover ();
+    }
 
-		Task CheckLicensesAsync (CancellationToken cancellationToken)
-		{
-			return NuGetPackageLicenseAuditor.AcceptLicenses (
-				primarySources,
-				actions,
-				packageManager,
-				GetLicenseAcceptanceService (),
-				cancellationToken);
-		}
+    Task CheckLicensesAsync (CancellationToken cancellationToken)
+    {
+      return NuGetPackageLicenseAuditor.AcceptLicenses (
+        primarySources,
+        actions,
+        packageManager,
+        GetLicenseAcceptanceService (),
+        cancellationToken);
+    }
 
-		protected virtual ILicenseAcceptanceService GetLicenseAcceptanceService ()
-		{
-			return new LicenseAcceptanceService ();
-		}
+    protected virtual ILicenseAcceptanceService GetLicenseAcceptanceService ()
+    {
+      return new LicenseAcceptanceService ();
+    }
 
-		void OnAfterExecutionActions ()
-		{
-			if (projects.Count == 1) {
-				projects [0].OnAfterExecuteActions (actions);
-				return;
-			}
+    void OnAfterExecutionActions ()
+    {
+      if (projects.Count == 1) {
+        projects [0].OnAfterExecuteActions (actions);
+        return;
+      }
 
-			foreach (NuGetProject project in projects) {
-				var projectActions = actions
-					.Where (action => action.Project == project)
-					.ToArray ();
-				if (projectActions.Any ()) {
-					project.OnAfterExecuteActions (projectActions);
-				}
-			}
-		}
+      foreach (NuGetProject project in projects) {
+        var projectActions = actions
+          .Where (action => action.Project == project)
+          .ToArray ();
+        if (projectActions.Any ()) {
+          project.OnAfterExecuteActions (projectActions);
+        }
+      }
+    }
 
-		Task RunPostProcessAsync (CancellationToken cancellationToken)
-		{
-			return packageManager.RunPostProcessAsync (projects, context, cancellationToken);
-		}
+    Task RunPostProcessAsync (CancellationToken cancellationToken)
+    {
+      return packageManager.RunPostProcessAsync (projects, context, cancellationToken);
+    }
 
-		Task OpenReadmeFilesAsync (CancellationToken cancellationToken)
-		{
-			var packages = GetPackagesUpdated ();
-			return packageManager.OpenReadmeFiles (projects, packages, context, cancellationToken);
-		}
+    Task OpenReadmeFilesAsync (CancellationToken cancellationToken)
+    {
+      var packages = GetPackagesUpdated ();
+      return packageManager.OpenReadmeFiles (projects, packages, context, cancellationToken);
+    }
 
-		IEnumerable<PackageIdentity> GetPackagesUpdated ()
-		{
-			return actions
-				.Where (action => action.NuGetProjectActionType == NuGetProjectActionType.Install)
-				.Select (action => action.PackageIdentity)
-				.Distinct ();
-		}
-	}
+    IEnumerable<PackageIdentity> GetPackagesUpdated ()
+    {
+      return actions
+        .Where (action => action.NuGetProjectActionType == NuGetProjectActionType.Install)
+        .Select (action => action.PackageIdentity)
+        .Distinct ();
+    }
+  }
 }

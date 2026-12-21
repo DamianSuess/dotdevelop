@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt
 {
-	public enum IconSize
-	{
-		Small,
-		Medium,
-		Large
-	}
+  public enum IconSize
+  {
+    Small,
+    Medium,
+    Large
+  }
 }
 

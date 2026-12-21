@@ -38,82 +38,82 @@ using MonoDevelop.Projects.Extensions;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class PortableLibraryTests: TestBase
-	{
-		[Test]
-		public async Task LoadPortableLibrary ()
-		{
-			string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
+  [TestFixture]
+  public class PortableLibraryTests: TestBase
+  {
+    [Test]
+    public async Task LoadPortableLibrary ()
+    {
+      string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
 
-			Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var p = sol.FindProjectByName ("PortableLibrary");
+      Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var p = sol.FindProjectByName ("PortableLibrary");
 
-			Assert.IsInstanceOf<DotNetProject> (p);
+      Assert.IsInstanceOf<DotNetProject> (p);
 
-			var pl = (DotNetProject)p;
-			Assert.AreEqual (".NETPortable", pl.GetDefaultTargetFrameworkId ().Identifier);
+      var pl = (DotNetProject)p;
+      Assert.AreEqual (".NETPortable", pl.GetDefaultTargetFrameworkId ().Identifier);
 
-			sol.Dispose ();
-		}
+      sol.Dispose ();
+    }
 
-		[Test]
-		public async Task BuildPortableLibrary ()
-		{
-			string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
-			Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var res = await sol.Build (Util.GetMonitor (), "Debug");
-			Assert.IsNull (res.Errors.FirstOrDefault ()?.ToString ());
-			sol.Dispose ();
-		}
+    [Test]
+    public async Task BuildPortableLibrary ()
+    {
+      string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
+      Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var res = await sol.Build (Util.GetMonitor (), "Debug");
+      Assert.IsNull (res.Errors.FirstOrDefault ()?.ToString ());
+      sol.Dispose ();
+    }
 
-		[Test]
-		public async Task PortableLibraryImplicitReferences ()
-		{
-			string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
-			Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var p = (DotNetProject)sol.FindProjectByName ("PortableLibrary");
-			var refs = (await p.GetReferencedAssemblies (p.Configurations [0].Selector)).Select (r => r.FilePath.FileName).ToArray ();
-			sol.Dispose ();
-		}
+    [Test]
+    public async Task PortableLibraryImplicitReferences ()
+    {
+      string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
+      Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var p = (DotNetProject)sol.FindProjectByName ("PortableLibrary");
+      var refs = (await p.GetReferencedAssemblies (p.Configurations [0].Selector)).Select (r => r.FilePath.FileName).ToArray ();
+      sol.Dispose ();
+    }
 
-		/// <summary>
-		/// With a PCL project having no references if you add a reference, then remove, then add it
-		/// again then the saved project file will end up no references.
-		/// </summary>
-		[Test]
-		public async Task AddingRemovingAndThenAddingReferenceToPortableLibrarySavesReferenceToFile ()
-		{
-			string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
+    /// <summary>
+    /// With a PCL project having no references if you add a reference, then remove, then add it
+    /// again then the saved project file will end up no references.
+    /// </summary>
+    [Test]
+    public async Task AddingRemovingAndThenAddingReferenceToPortableLibrarySavesReferenceToFile ()
+    {
+      string solFile = Util.GetSampleProject ("portable-library", "portable-library.sln");
 
-			Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var p = sol.FindProjectByName ("PortableLibrary") as DotNetProject;
+      Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var p = sol.FindProjectByName ("PortableLibrary") as DotNetProject;
 
-			Assert.AreEqual (0, p.References.Count);
+      Assert.AreEqual (0, p.References.Count);
 
-			// Add System.Xml reference.
-			p.References.Add (ProjectReference.CreateAssemblyReference ("System.Xml"));
-			await p.SaveAsync (Util.GetMonitor ());
-			Assert.AreEqual (1, p.References.Count);
+      // Add System.Xml reference.
+      p.References.Add (ProjectReference.CreateAssemblyReference ("System.Xml"));
+      await p.SaveAsync (Util.GetMonitor ());
+      Assert.AreEqual (1, p.References.Count);
 
-			// Remove System.Xml reference so no references remain.
-			p.References.RemoveAt (0);
-			await p.SaveAsync (Util.GetMonitor ());
-			Assert.AreEqual (0, p.References.Count);
+      // Remove System.Xml reference so no references remain.
+      p.References.RemoveAt (0);
+      await p.SaveAsync (Util.GetMonitor ());
+      Assert.AreEqual (0, p.References.Count);
 
-			// Add System.Xml reference again.
-			p.References.Add (ProjectReference.CreateAssemblyReference ("System.Xml"));
-			await p.SaveAsync (Util.GetMonitor ());
-			Assert.AreEqual (1, p.References.Count);
+      // Add System.Xml reference again.
+      p.References.Add (ProjectReference.CreateAssemblyReference ("System.Xml"));
+      await p.SaveAsync (Util.GetMonitor ());
+      Assert.AreEqual (1, p.References.Count);
 
-			// Ensure the references are saved to the file.
-			sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			p = sol.FindProjectByName ("PortableLibrary") as DotNetProject;
+      // Ensure the references are saved to the file.
+      sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      p = sol.FindProjectByName ("PortableLibrary") as DotNetProject;
 
-			Assert.AreEqual (1, p.References.Count);
-			Assert.AreEqual ("System.Xml", p.References [0].Include);
+      Assert.AreEqual (1, p.References.Count);
+      Assert.AreEqual ("System.Xml", p.References [0].Include);
 
-			sol.Dispose ();
-		}
-	}
+      sol.Dispose ();
+    }
+  }
 }

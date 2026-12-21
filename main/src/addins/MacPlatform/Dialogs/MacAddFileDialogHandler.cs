@@ -37,52 +37,52 @@ using MonoDevelop.MacInterop;
 
 namespace MonoDevelop.MacIntegration
 {
-	class MacAddFileDialogHandler : MacCommonFileDialogHandler<AddFileDialogData, NSPopUpButton>, IAddFileDialogHandler
-	{
-		protected override NSSavePanel OnCreatePanel (AddFileDialogData data)
-		{
-			var panel = NSOpenPanel.OpenPanel;
-			panel.CanChooseDirectories = false;
-			panel.CanChooseFiles = true;
-			return panel;
-		}
+  class MacAddFileDialogHandler : MacCommonFileDialogHandler<AddFileDialogData, NSPopUpButton>, IAddFileDialogHandler
+  {
+    protected override NSSavePanel OnCreatePanel (AddFileDialogData data)
+    {
+      var panel = NSOpenPanel.OpenPanel;
+      panel.CanChooseDirectories = false;
+      panel.CanChooseFiles = true;
+      return panel;
+    }
 
-		public bool Run (AddFileDialogData data)
-		{
-			using (var panel = CreatePanel (data, out NSPopUpButton popup)) {
-				if (panel.RunModal () == 0) {
-					IdeServices.DesktopService.FocusWindow (data.TransientFor ?? MessageService.RootWindow);
-					return false;
-				}
-				
-				data.SelectedFiles = MacSelectFileDialogHandler.GetSelectedFiles (panel);
-				
-				var idx = popup.IndexOfSelectedItem - 2;
-				if (idx >= 0)
-					data.OverrideAction = data.BuildActions[idx];
+    public bool Run (AddFileDialogData data)
+    {
+      using (var panel = CreatePanel (data, out NSPopUpButton popup)) {
+        if (panel.RunModal () == 0) {
+          IdeServices.DesktopService.FocusWindow (data.TransientFor ?? MessageService.RootWindow);
+          return false;
+        }
+        
+        data.SelectedFiles = MacSelectFileDialogHandler.GetSelectedFiles (panel);
+        
+        var idx = popup.IndexOfSelectedItem - 2;
+        if (idx >= 0)
+          data.OverrideAction = data.BuildActions[idx];
 
-				IdeServices.DesktopService.FocusWindow (data.TransientFor ?? MessageService.RootWindow);
-				return true;
-			}
-		}
+        IdeServices.DesktopService.FocusWindow (data.TransientFor ?? MessageService.RootWindow);
+        return true;
+      }
+    }
 
-		protected override IEnumerable<(NSControl control, string text)> OnGetAccessoryBoxControls (AddFileDialogData data, NSSavePanel panel, out NSPopUpButton saveState)
-		{
-			var popup = saveState = new NSPopUpButton (new CGRect (0, 0, 200, 28), false);
+    protected override IEnumerable<(NSControl control, string text)> OnGetAccessoryBoxControls (AddFileDialogData data, NSSavePanel panel, out NSPopUpButton saveState)
+    {
+      var popup = saveState = new NSPopUpButton (new CGRect (0, 0, 200, 28), false);
 
-			popup.AddItem (GettextCatalog.GetString ("(Default)"));
-			popup.Menu.AddItem (NSMenuItem.SeparatorItem);
+      popup.AddItem (GettextCatalog.GetString ("(Default)"));
+      popup.Menu.AddItem (NSMenuItem.SeparatorItem);
 
-			foreach (var b in data.BuildActions) {
-				if (b == "--")
-					popup.Menu.AddItem (NSMenuItem.SeparatorItem);
-				else
-					popup.AddItem (b);
-			}
+      foreach (var b in data.BuildActions) {
+        if (b == "--")
+          popup.Menu.AddItem (NSMenuItem.SeparatorItem);
+        else
+          popup.AddItem (b);
+      }
 
-			return new (NSControl, string) [] {
-				(popup, GettextCatalog.GetString ("Override build action:")),
-			};
-		}
-	}
+      return new (NSControl, string) [] {
+        (popup, GettextCatalog.GetString ("Override build action:")),
+      };
+    }
+  }
 }

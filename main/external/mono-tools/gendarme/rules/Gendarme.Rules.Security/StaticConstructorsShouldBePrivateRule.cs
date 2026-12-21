@@ -2,7 +2,7 @@
 // Gendarme.Rules.Security.StaticConstructorsShouldBePrivateRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) 2008 Daniel Abramov
 //
@@ -31,37 +31,37 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Security {
 
-	/// <summary>
-	/// This rule will fire if a type's static constructor is not private. This is a problem
-	/// because the static constructor is meant to be called by the runtime but if it is
-	/// not private then other code may call it as well which may lead to security
-	/// vulnerabilities. Note that C# and VB.NET enforce this rule. 
-	/// </summary>
+  /// <summary>
+  /// This rule will fire if a type's static constructor is not private. This is a problem
+  /// because the static constructor is meant to be called by the runtime but if it is
+  /// not private then other code may call it as well which may lead to security
+  /// vulnerabilities. Note that C# and VB.NET enforce this rule. 
+  /// </summary>
 
-	[Problem ("Static constructors must be private because otherwise they may be called multiple times from user code.")]
-	[Solution ("Change the static constructor access to private.")]
-	[FxCopCompatibility ("Microsoft.Security", "CA2121:StaticConstructorsShouldBePrivate")]
-	public class StaticConstructorsShouldBePrivateRule : Rule, ITypeRule {
+  [Problem ("Static constructors must be private because otherwise they may be called multiple times from user code.")]
+  [Solution ("Change the static constructor access to private.")]
+  [FxCopCompatibility ("Microsoft.Security", "CA2121:StaticConstructorsShouldBePrivate")]
+  public class StaticConstructorsShouldBePrivateRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule does not apply to interface, enumerations or delegates
-			if (type.IsInterface || type.IsEnum || !type.HasMethods || type.IsDelegate ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule does not apply to interface, enumerations or delegates
+      if (type.IsInterface || type.IsEnum || !type.HasMethods || type.IsDelegate ())
+        return RuleResult.DoesNotApply;
 
-			MethodDefinition private_static_ctor = null;
-			foreach (MethodDefinition method in type.Methods) {
-				if (method.IsStatic && !method.IsPrivate && method.IsConstructor) {
-					private_static_ctor = method;
-					break; // there cannot be two .cctor's so we can stop looking
-				}
-			}
+      MethodDefinition private_static_ctor = null;
+      foreach (MethodDefinition method in type.Methods) {
+        if (method.IsStatic && !method.IsPrivate && method.IsConstructor) {
+          private_static_ctor = method;
+          break; // there cannot be two .cctor's so we can stop looking
+        }
+      }
 
-			if (private_static_ctor == null)
-				return RuleResult.Success;
+      if (private_static_ctor == null)
+        return RuleResult.Success;
 
-			Runner.Report (private_static_ctor, Severity.Critical, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (private_static_ctor, Severity.Critical, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

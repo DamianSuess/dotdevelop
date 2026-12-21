@@ -2,7 +2,7 @@
 // Unit tests for AvoidDeepInheritanceTreeRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,117 +37,117 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Maintainability {
 
-	public class Internal : HMACSHA1 {
-	}
+  public class Internal : HMACSHA1 {
+  }
 
-	public class InternalOne : Internal {
-	}
+  public class InternalOne : Internal {
+  }
 
-	public class InternalTwo : InternalOne {
-	}
+  public class InternalTwo : InternalOne {
+  }
 
-	public class InternalThree : InternalTwo {
-	}
+  public class InternalThree : InternalTwo {
+  }
 
-	public class InternalFour : InternalThree {
-	}
+  public class InternalFour : InternalThree {
+  }
 
-	public class InternalFive : InternalFour {
-	}
+  public class InternalFive : InternalFour {
+  }
 
-	[TestFixture]
-	public class AvoidDeepInheritanceTreeTestWithCountExternalDepth : TypeRuleTestFixture<AvoidDeepInheritanceTreeRule> {
+  [TestFixture]
+  public class AvoidDeepInheritanceTreeTestWithCountExternalDepth : TypeRuleTestFixture<AvoidDeepInheritanceTreeRule> {
 
-		[SetUp]
-		public void SetUp ()
-		{
-			Rule.CountExternalDepth = true;
-		}
+    [SetUp]
+    public void SetUp ()
+    {
+      Rule.CountExternalDepth = true;
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+    }
 
-		[Test]
-		public void Zero ()
-		{
-			AssertRuleSuccess<object> ();
-		}
+    [Test]
+    public void Zero ()
+    {
+      AssertRuleSuccess<object> ();
+    }
 
-		[Test]
-		public void One ()
-		{
-			// inherits from System.Object
-			AssertRuleSuccess<string> ();
-			AssertRuleSuccess<HashAlgorithm> ();
-		}
+    [Test]
+    public void One ()
+    {
+      // inherits from System.Object
+      AssertRuleSuccess<string> ();
+      AssertRuleSuccess<HashAlgorithm> ();
+    }
 
-		[Test]
-		public void Two ()
-		{
-			AssertRuleSuccess<KeyedHashAlgorithm> ();
-		}
+    [Test]
+    public void Two ()
+    {
+      AssertRuleSuccess<KeyedHashAlgorithm> ();
+    }
 
-		[Test]
-		public void Three ()
-		{
-			AssertRuleSuccess<HMAC> ();
-		}
+    [Test]
+    public void Three ()
+    {
+      AssertRuleSuccess<HMAC> ();
+    }
 
-		[Test]
-		public void Four ()
-		{
-			AssertRuleSuccess<HMACSHA1> ();
-		}
+    [Test]
+    public void Four ()
+    {
+      AssertRuleSuccess<HMACSHA1> ();
+    }
 
-		class MyHMACSHA1 : HMACSHA1 {
-		}
+    class MyHMACSHA1 : HMACSHA1 {
+    }
 
-		[Test]
-		public void More ()
-		{
-			AssertRuleFailure<MyHMACSHA1> ();
-		}
+    [Test]
+    public void More ()
+    {
+      AssertRuleFailure<MyHMACSHA1> ();
+    }
 
-		[Test]
-		public void InternalOneWithCountExternalDepth ()
-		{
-			AssertRuleFailure<InternalOne> ();
-		}
+    [Test]
+    public void InternalOneWithCountExternalDepth ()
+    {
+      AssertRuleFailure<InternalOne> ();
+    }
 
-	}
+  }
 
-	[TestFixture]
-	public class AvoidDeepInheritanceTreeTest : TypeRuleTestFixture<AvoidDeepInheritanceTreeRule> {
+  [TestFixture]
+  public class AvoidDeepInheritanceTreeTest : TypeRuleTestFixture<AvoidDeepInheritanceTreeRule> {
 
-		[Test]
-		public void InternalZero ()
-		{
-			AssertRuleSuccess<Internal> ();
-		}
+    [Test]
+    public void InternalZero ()
+    {
+      AssertRuleSuccess<Internal> ();
+    }
 
-		[Test]
-		public void InternalOne ()
-		{
-			AssertRuleSuccess<InternalOne> ();
-		}
+    [Test]
+    public void InternalOne ()
+    {
+      AssertRuleSuccess<InternalOne> ();
+    }
 
-		[Test]
-		public void InternalFour ()
-		{
-			AssertRuleSuccess<InternalFour> ();
-		}
+    [Test]
+    public void InternalFour ()
+    {
+      AssertRuleSuccess<InternalFour> ();
+    }
 
-		[Test]
-		public void InternalFive ()
-		{
-			AssertRuleFailure<InternalFive> ();
-		}
+    [Test]
+    public void InternalFive ()
+    {
+      AssertRuleFailure<InternalFive> ();
+    }
 
-	}
+  }
 }

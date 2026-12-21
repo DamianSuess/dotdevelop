@@ -33,46 +33,46 @@ using MonoDevelop.Projects.MD1;
 
 namespace MonoDevelop.Projects
 {
-	class WorkspaceSerializationExtension: WorkspaceObjectReader
-	{
-		public override bool CanRead (FilePath file, Type expectedType)
-		{
-			if (expectedType.IsAssignableFrom (typeof(Workspace))) {
-				string ext = Path.GetExtension (file);
-				if (string.Equals (ext, ".mdw", StringComparison.OrdinalIgnoreCase))
-					return true;
-			}
-			return false;
-		}
+  class WorkspaceSerializationExtension: WorkspaceObjectReader
+  {
+    public override bool CanRead (FilePath file, Type expectedType)
+    {
+      if (expectedType.IsAssignableFrom (typeof(Workspace))) {
+        string ext = Path.GetExtension (file);
+        if (string.Equals (ext, ".mdw", StringComparison.OrdinalIgnoreCase))
+          return true;
+      }
+      return false;
+    }
 
-		public override async Task<WorkspaceItem> LoadWorkspaceItem (ProgressMonitor monitor, string fileName)
-		{
-			var workspaceItem = ReadWorkspaceItemFile (fileName, monitor);
-			await workspaceItem.LoadUserProperties ().ConfigureAwait (false);
-			return workspaceItem;
-		}
+    public override async Task<WorkspaceItem> LoadWorkspaceItem (ProgressMonitor monitor, string fileName)
+    {
+      var workspaceItem = ReadWorkspaceItemFile (fileName, monitor);
+      await workspaceItem.LoadUserProperties ().ConfigureAwait (false);
+      return workspaceItem;
+    }
 
-		WorkspaceItem ReadWorkspaceItemFile (FilePath fileName, ProgressMonitor monitor)
-		{
-			XmlTextReader reader = new XmlTextReader (new StreamReader (fileName));
-			try {
-				monitor.BeginTask (string.Format (GettextCatalog.GetString ("Loading workspace item: {0}"), fileName), 1);
-				reader.MoveToContent ();
-				XmlDataSerializer ser = new XmlDataSerializer (MD1ProjectService.DataContext);
-				ser.SerializationContext.BaseFile = fileName;
-				ser.SerializationContext.ProgressMonitor = monitor;
-				WorkspaceItem entry = (WorkspaceItem)ser.Deserialize (reader, typeof(WorkspaceItem));
-				entry.FileName = fileName;
-				return entry;
-			} catch (Exception ex) {
-				string msg = string.Format (GettextCatalog.GetString ("Could not load workspace item: {0}"), fileName);
-				LoggingService.LogError (msg, ex);
-				throw new UserException (msg, ErrorHelper.GetErrorMessage (ex));
-			} finally {
-				monitor.EndTask ();
-				reader.Close ();
-			}
-		}
-	}
+    WorkspaceItem ReadWorkspaceItemFile (FilePath fileName, ProgressMonitor monitor)
+    {
+      XmlTextReader reader = new XmlTextReader (new StreamReader (fileName));
+      try {
+        monitor.BeginTask (string.Format (GettextCatalog.GetString ("Loading workspace item: {0}"), fileName), 1);
+        reader.MoveToContent ();
+        XmlDataSerializer ser = new XmlDataSerializer (MD1ProjectService.DataContext);
+        ser.SerializationContext.BaseFile = fileName;
+        ser.SerializationContext.ProgressMonitor = monitor;
+        WorkspaceItem entry = (WorkspaceItem)ser.Deserialize (reader, typeof(WorkspaceItem));
+        entry.FileName = fileName;
+        return entry;
+      } catch (Exception ex) {
+        string msg = string.Format (GettextCatalog.GetString ("Could not load workspace item: {0}"), fileName);
+        LoggingService.LogError (msg, ex);
+        throw new UserException (msg, ErrorHelper.GetErrorMessage (ex));
+      } finally {
+        monitor.EndTask ();
+        reader.Close ();
+      }
+    }
+  }
 }
 

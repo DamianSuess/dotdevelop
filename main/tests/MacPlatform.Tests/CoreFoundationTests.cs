@@ -31,18 +31,18 @@ using UnitTests;
 
 namespace MacPlatform.Tests
 {
-	public class CoreFoundationTests
-	{
-		[Test]
-		public static void TestString ()
-		{
-			string test = "Test string";
-			IntPtr testString = MonoDevelop.MacInterop.CoreFoundation.CreateString ("Test string");
+  public class CoreFoundationTests
+  {
+    [Test]
+    public static void TestString ()
+    {
+      string test = "Test string";
+      IntPtr testString = MonoDevelop.MacInterop.CoreFoundation.CreateString ("Test string");
 
-			Assert.AreEqual (MonoDevelop.MacInterop.CoreFoundation.FetchString (testString), test);
+      Assert.AreEqual (MonoDevelop.MacInterop.CoreFoundation.FetchString (testString), test);
 
-			MonoDevelop.MacInterop.CoreFoundation.Release (testString);
-		}
-	}
+      MonoDevelop.MacInterop.CoreFoundation.Release (testString);
+    }
+  }
 }
 

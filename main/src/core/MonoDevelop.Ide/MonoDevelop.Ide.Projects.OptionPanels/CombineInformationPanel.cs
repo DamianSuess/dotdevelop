@@ -39,48 +39,48 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	internal class CombineInformationPanel : ItemOptionsPanel 
-	{
-		CombineInformationWidget widget;
+  internal class CombineInformationPanel : ItemOptionsPanel 
+  {
+    CombineInformationWidget widget;
 
-		public override Control CreatePanelWidget()
-		{
-			return widget = new  CombineInformationWidget (ConfiguredSolution);
-		}
-		
-		public override void ApplyChanges()
-		{
-			widget.Store (ConfiguredSolution);
-		}
-	}
-		
-	partial class CombineInformationWidget : Gtk.Bin 
-	{
-		public CombineInformationWidget (Solution solution) 
-		{
-			Build ();
+    public override Control CreatePanelWidget()
+    {
+      return widget = new  CombineInformationWidget (ConfiguredSolution);
+    }
+    
+    public override void ApplyChanges()
+    {
+      widget.Store (ConfiguredSolution);
+    }
+  }
+    
+  partial class CombineInformationWidget : Gtk.Bin 
+  {
+    public CombineInformationWidget (Solution solution) 
+    {
+      Build ();
 
-			versLabel.UseUnderline = true;
-			descLabel.UseUnderline = true;
+      versLabel.UseUnderline = true;
+      descLabel.UseUnderline = true;
 
-			versEntry.Text = solution.Version;
-			descView.Buffer.Text = solution.Description;
-			SetupAccessibility ();
-		}
+      versEntry.Text = solution.Version;
+      descView.Buffer.Text = solution.Description;
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			versEntry.SetCommonAccessibilityAttributes ("CombineInformationPanel.versEntry",
-														 "",
-														 GettextCatalog.GetString ("Enter the version"));
-			versEntry.SetAccessibilityLabelRelationship (versLabel);
-		}
-		
-		public void Store (Solution solution)
-		{
-			solution.Version = versEntry.Text;
-			solution.Description = descView.Buffer.Text;
-		}
-	}
+    void SetupAccessibility ()
+    {
+      versEntry.SetCommonAccessibilityAttributes ("CombineInformationPanel.versEntry",
+                             "",
+                             GettextCatalog.GetString ("Enter the version"));
+      versEntry.SetAccessibilityLabelRelationship (versLabel);
+    }
+    
+    public void Store (Solution solution)
+    {
+      solution.Version = versEntry.Text;
+      solution.Description = descView.Buffer.Text;
+    }
+  }
 }
 

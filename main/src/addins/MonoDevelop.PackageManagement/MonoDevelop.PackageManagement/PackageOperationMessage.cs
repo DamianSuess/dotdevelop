@@ -31,28 +31,28 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageOperationMessage
-	{
-		string message;
-		object[] args;
-		
-		public PackageOperationMessage(
-			MessageLevel level,
-			string message,
-			params object[] args)
-		{
-			this.Level = level;
-			this.message = message;
-			this.args = args;
-		}
-		
-		public MessageLevel Level { get; private set; }
-		
-		public override string ToString()
-		{
-			if (args.Length > 0)
-				return String.Format(message, args);
-			return message;
-		}
-	}
+  internal class PackageOperationMessage
+  {
+    string message;
+    object[] args;
+    
+    public PackageOperationMessage(
+      MessageLevel level,
+      string message,
+      params object[] args)
+    {
+      this.Level = level;
+      this.message = message;
+      this.args = args;
+    }
+    
+    public MessageLevel Level { get; private set; }
+    
+    public override string ToString()
+    {
+      if (args.Length > 0)
+        return String.Format(message, args);
+      return message;
+    }
+  }
 }

@@ -29,16 +29,16 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace MonoDevelop.AspNet.Gui
 {
-	class ASPNetCodeTranslator : CodeTranslator
-	{
-		public override bool CanTranslate (string fromMimeType, string toMimeType)
-		{
-			return false;
-		}
+  class ASPNetCodeTranslator : CodeTranslator
+  {
+    public override bool CanTranslate (string fromMimeType, string toMimeType)
+    {
+      return false;
+    }
 
-		public override CodeMapping GetMapping (string fromMimeType, string toMimeType, SourceText textSource)
-		{
-			return null;
-		}
-	}
+    public override CodeMapping GetMapping (string fromMimeType, string toMimeType, SourceText textSource)
+    {
+      return null;
+    }
+  }
 }

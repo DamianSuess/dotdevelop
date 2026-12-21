@@ -27,19 +27,19 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace MonoDevelop.CodeIssues
 {
-	[GroupingDescription("Severity")]
-	public class SeverityGroupingProvider : AbstractGroupingProvider<Severity>
-	{
-		#region implemented abstract members of AbstractGroupingProvider
-		protected override Severity GetGroupingKey (IssueSummary issue)
-		{
-			return issue.Severity;
-		}
-		protected override string GetGroupName (IssueSummary issue)
-		{
-			return issue.Severity.ToString ();
-		}
-		#endregion
-	}
+  [GroupingDescription("Severity")]
+  public class SeverityGroupingProvider : AbstractGroupingProvider<Severity>
+  {
+    #region implemented abstract members of AbstractGroupingProvider
+    protected override Severity GetGroupingKey (IssueSummary issue)
+    {
+      return issue.Severity;
+    }
+    protected override string GetGroupName (IssueSummary issue)
+    {
+      return issue.Severity.ToString ();
+    }
+    #endregion
+  }
 }
 

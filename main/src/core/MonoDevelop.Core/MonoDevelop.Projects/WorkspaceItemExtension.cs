@@ -30,50 +30,50 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	public class WorkspaceItemExtension: WorkspaceObjectExtension
-	{
-		WorkspaceItemExtension next;
+  public class WorkspaceItemExtension: WorkspaceObjectExtension
+  {
+    WorkspaceItemExtension next;
 
-		internal protected override bool SupportsObject (WorkspaceObject item)
-		{
-			return item is WorkspaceItem;
-		}
+    internal protected override bool SupportsObject (WorkspaceObject item)
+    {
+      return item is WorkspaceItem;
+    }
 
-		internal protected override void InitializeChain (ChainedExtension next)
-		{
-			base.InitializeChain (next);
-			this.next = FindNextImplementation<WorkspaceItemExtension> (next);
-		}
+    internal protected override void InitializeChain (ChainedExtension next)
+    {
+      base.InitializeChain (next);
+      this.next = FindNextImplementation<WorkspaceItemExtension> (next);
+    }
 
-		protected WorkspaceItem Item {
-			get { return (WorkspaceItem) base.Owner; }
-		}
+    protected WorkspaceItem Item {
+      get { return (WorkspaceItem) base.Owner; }
+    }
 
-		internal protected virtual bool SupportsItem (WorkspaceItem item)
-		{
-			return next.SupportsItem (item);
-		}
+    internal protected virtual bool SupportsItem (WorkspaceItem item)
+    {
+      return next.SupportsItem (item);
+    }
 
-		internal void ItemReady ()
-		{
-			OnItemReady ();
-			if (next != null)
-				next.OnItemReady ();
-		}
+    internal void ItemReady ()
+    {
+      OnItemReady ();
+      if (next != null)
+        next.OnItemReady ();
+    }
 
-		protected virtual void OnItemReady ()
-		{
-		}
+    protected virtual void OnItemReady ()
+    {
+    }
 
-		internal protected virtual Task Save (ProgressMonitor monitor)
-		{
-			return next.Save (monitor);
-		}
+    internal protected virtual Task Save (ProgressMonitor monitor)
+    {
+      return next.Save (monitor);
+    }
 
-		internal protected virtual IEnumerable<FilePath> GetItemFiles (bool includeReferencedFiles)
-		{
-			return next.GetItemFiles (includeReferencedFiles);
-		}
-	}
+    internal protected virtual IEnumerable<FilePath> GetItemFiles (bool includeReferencedFiles)
+    {
+      return next.GetItemFiles (includeReferencedFiles);
+    }
+  }
 }
 

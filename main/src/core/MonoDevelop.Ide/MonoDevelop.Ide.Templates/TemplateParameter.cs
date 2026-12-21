@@ -30,43 +30,43 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class TemplateParameter
-	{
-		public TemplateParameter (string parameter)
-		{
-			Parse (parameter);
-		}
+  class TemplateParameter
+  {
+    public TemplateParameter (string parameter)
+    {
+      Parse (parameter);
+    }
 
-		public string Name { get; private set; }
-		public string Value { get; private set; }
-		public bool IsValid { get; private set; }
+    public string Name { get; private set; }
+    public string Value { get; private set; }
+    public bool IsValid { get; private set; }
 
-		void Parse (string parameter)
-		{
-			int index = parameter.IndexOf ('=');
-			if (index <= 0) {
-				IsValid = false;
-				Name = String.Empty;
-				Value = String.Empty;
-				return;
-			}
+    void Parse (string parameter)
+    {
+      int index = parameter.IndexOf ('=');
+      if (index <= 0) {
+        IsValid = false;
+        Name = String.Empty;
+        Value = String.Empty;
+        return;
+      }
 
-			IsValid = true;
-			Name = parameter.Substring (0, index).Trim ();
-			Value = parameter.Substring (index + 1).Trim ();
-		}
+      IsValid = true;
+      Name = parameter.Substring (0, index).Trim ();
+      Value = parameter.Substring (index + 1).Trim ();
+    }
 
-		public static IEnumerable<TemplateParameter> CreateParameters (string condition)
-		{
-			string[] parts = condition.Split (new [] {';', ','}, StringSplitOptions.RemoveEmptyEntries);
-			foreach (string part in parts) {
-				var parameter = new TemplateParameter (part);
-				if (!parameter.IsValid) {
-					LoggingService.LogWarning ("Invalid template condition '{0}'", condition);
-				}
-				yield return parameter;
-			}
-		}
-	}
+    public static IEnumerable<TemplateParameter> CreateParameters (string condition)
+    {
+      string[] parts = condition.Split (new [] {';', ','}, StringSplitOptions.RemoveEmptyEntries);
+      foreach (string part in parts) {
+        var parameter = new TemplateParameter (part);
+        if (!parameter.IsValid) {
+          LoggingService.LogWarning ("Invalid template condition '{0}'", condition);
+        }
+        yield return parameter;
+      }
+    }
+  }
 }
 

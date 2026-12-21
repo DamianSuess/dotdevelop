@@ -35,78 +35,78 @@ using System.Net.Http.Headers;
 
 namespace MacPlatform
 {
-	/// <summary>
-	/// NSUrlSessionHandler does not handle all WWW-Authenticate basic auth responses. VSTS NuGet packages sources return
-	/// WWW-Authenticate: Bearer authorization_uri=https://login.windows.net/,  Basic realm="https://pkg.visualstudio.com/",  TFS-Federated
-	/// This basic auth challenge is not delivered to NSUrlSessionHandlerDelegate's DidReceiveChallenge.
-	/// WWW-Authenticate headers that start with 'Basic' do seem to be passed to DidReceiveChallenge.
-	/// </summary>
-	static class BasicAuthenticationHandler
-	{
-		internal static bool Authenticate (HttpRequestMessage request, HttpResponseMessage response, ICredentials credentials)
-		{
-			if (credentials == null)
-				return false;
+  /// <summary>
+  /// NSUrlSessionHandler does not handle all WWW-Authenticate basic auth responses. VSTS NuGet packages sources return
+  /// WWW-Authenticate: Bearer authorization_uri=https://login.windows.net/,  Basic realm="https://pkg.visualstudio.com/",  TFS-Federated
+  /// This basic auth challenge is not delivered to NSUrlSessionHandlerDelegate's DidReceiveChallenge.
+  /// WWW-Authenticate headers that start with 'Basic' do seem to be passed to DidReceiveChallenge.
+  /// </summary>
+  static class BasicAuthenticationHandler
+  {
+    internal static bool Authenticate (HttpRequestMessage request, HttpResponseMessage response, ICredentials credentials)
+    {
+      if (credentials == null)
+        return false;
 
-			if (!IsBasicAuthentication (response))
-				return false;
+      if (!IsBasicAuthentication (response))
+        return false;
 
-			return AddBasicAuthenticationHeader (request, credentials);
-		}
+      return AddBasicAuthenticationHeader (request, credentials);
+    }
 
-		static bool IsBasicAuthentication (HttpResponseMessage response)
-		{
-			foreach (string authHeader in response.Headers.GetValues ("WWW-Authenticate")) {
-				if (string.IsNullOrEmpty (authHeader))
-					continue;
-				if (authHeader.IndexOf ("basic", StringComparison.OrdinalIgnoreCase) >= 0)
-					return true;
-			}
-			return false;
-		}
+    static bool IsBasicAuthentication (HttpResponseMessage response)
+    {
+      foreach (string authHeader in response.Headers.GetValues ("WWW-Authenticate")) {
+        if (string.IsNullOrEmpty (authHeader))
+          continue;
+        if (authHeader.IndexOf ("basic", StringComparison.OrdinalIgnoreCase) >= 0)
+          return true;
+      }
+      return false;
+    }
 
-		static bool AddBasicAuthenticationHeader (HttpRequestMessage request, ICredentials credentials)
-		{
-			string authHeader = GetBasicAuthenticationHeader (request.RequestUri, credentials);
-			if (authHeader == null)
-				return false;
+    static bool AddBasicAuthenticationHeader (HttpRequestMessage request, ICredentials credentials)
+    {
+      string authHeader = GetBasicAuthenticationHeader (request.RequestUri, credentials);
+      if (authHeader == null)
+        return false;
 
-			request.Headers.Authorization = new AuthenticationHeaderValue ("Basic", authHeader);
+      request.Headers.Authorization = new AuthenticationHeaderValue ("Basic", authHeader);
 
-			return true;
-		}
+      return true;
+    }
 
-		static string GetBasicAuthenticationHeader (Uri requestUri, ICredentials credentials)
-		{
-			var foundCredential = credentials.GetCredential (requestUri, "basic");
-			if (foundCredential == null)
-				return null;
+    static string GetBasicAuthenticationHeader (Uri requestUri, ICredentials credentials)
+    {
+      var foundCredential = credentials.GetCredential (requestUri, "basic");
+      if (foundCredential == null)
+        return null;
 
-			string userName = foundCredential.UserName;
-			if (string.IsNullOrEmpty (userName))
-				return null;
+      string userName = foundCredential.UserName;
+      if (string.IsNullOrEmpty (userName))
+        return null;
 
-			string password = foundCredential.Password;
-			string domain = foundCredential.Domain;
-			byte [] bytes;
+      string password = foundCredential.Password;
+      string domain = foundCredential.Domain;
+      byte [] bytes;
 
-			// If domain is set, MS sends "domain\user:password". 
-			if (string.IsNullOrEmpty (domain) || domain.Trim () == "")
-				bytes = GetBytes (userName + ":" + password);
-			else
-				bytes = GetBytes (domain + "\\" + userName + ":" + password);
+      // If domain is set, MS sends "domain\user:password". 
+      if (string.IsNullOrEmpty (domain) || domain.Trim () == "")
+        bytes = GetBytes (userName + ":" + password);
+      else
+        bytes = GetBytes (domain + "\\" + userName + ":" + password);
 
-			return Convert.ToBase64String (bytes);
-		}
+      return Convert.ToBase64String (bytes);
+    }
 
-		static byte [] GetBytes (string str)
-		{
-			int i = str.Length;
-			byte [] result = new byte [i];
-			for (--i; i >= 0; i--)
-				result [i] = (byte)str [i];
+    static byte [] GetBytes (string str)
+    {
+      int i = str.Length;
+      byte [] result = new byte [i];
+      for (--i; i >= 0; i--)
+        result [i] = (byte)str [i];
 
-			return result;
-		}
-	}
+      return result;
+    }
+  }
 }

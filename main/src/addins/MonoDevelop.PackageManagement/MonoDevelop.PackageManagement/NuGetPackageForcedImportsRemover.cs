@@ -31,44 +31,44 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class NuGetPackageForcedImportsRemover : IDisposable
-	{
-		FilePath importsBaseDirectory;
+  internal class NuGetPackageForcedImportsRemover : IDisposable
+  {
+    FilePath importsBaseDirectory;
 
-		public NuGetPackageForcedImportsRemover (FilePath importsBaseDirectory)
-		{
-			this.importsBaseDirectory = importsBaseDirectory;
-			PackageManagementMSBuildExtension.ForcedImportsRemover = this;
-		}
+    public NuGetPackageForcedImportsRemover (FilePath importsBaseDirectory)
+    {
+      this.importsBaseDirectory = importsBaseDirectory;
+      PackageManagementMSBuildExtension.ForcedImportsRemover = this;
+    }
 
-		public void Dispose ()
-		{
-			PackageManagementMSBuildExtension.ForcedImportsRemover = null;
-		}
+    public void Dispose ()
+    {
+      PackageManagementMSBuildExtension.ForcedImportsRemover = null;
+    }
 
-		public void UpdateProject (MSBuildProject project)
-		{
-			string importsRelativeDirectory = MSBuildProjectService.ToMSBuildPath (project.BaseDirectory, importsBaseDirectory);
+    public void UpdateProject (MSBuildProject project)
+    {
+      string importsRelativeDirectory = MSBuildProjectService.ToMSBuildPath (project.BaseDirectory, importsBaseDirectory);
 
-			var importsToRemove = project.Imports.Where (import => IsMatch (import, importsRelativeDirectory)).ToList ();
+      var importsToRemove = project.Imports.Where (import => IsMatch (import, importsRelativeDirectory)).ToList ();
 
-			using (var updater = new EnsureNuGetPackageBuildImportsTargetUpdater ()) {
-				foreach (MSBuildImport import in importsToRemove) {
-					project.RemoveImport (import.Project);
+      using (var updater = new EnsureNuGetPackageBuildImportsTargetUpdater ()) {
+        foreach (MSBuildImport import in importsToRemove) {
+          project.RemoveImport (import.Project);
 
-					updater.RemoveImport (import.Project);
-					updater.UpdateProject (project);
-				}
-			}
-		}
+          updater.RemoveImport (import.Project);
+          updater.UpdateProject (project);
+        }
+      }
+    }
 
-		static bool IsMatch (MSBuildImport import, string importsRelativeDirectory)
-		{
-			if (String.IsNullOrEmpty (import.Project))
-				return false;
+    static bool IsMatch (MSBuildImport import, string importsRelativeDirectory)
+    {
+      if (String.IsNullOrEmpty (import.Project))
+        return false;
 
-			return import.Project.StartsWith (importsRelativeDirectory, StringComparison.OrdinalIgnoreCase);
-		}
-	}
+      return import.Project.StartsWith (importsRelativeDirectory, StringComparison.OrdinalIgnoreCase);
+    }
+  }
 }
 

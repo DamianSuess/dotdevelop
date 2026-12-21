@@ -7,13 +7,13 @@ using ObjCRuntime;
 
 namespace macdoc
 {
-	class MainClass
-	{
-		static void Main (string[] args)
-		{
-			NSApplication.Init ();
-			NSApplication.Main (args);
-		}
-	}
+  class MainClass
+  {
+    static void Main (string[] args)
+    {
+      NSApplication.Init ();
+      NSApplication.Main (args);
+    }
+  }
 }
 

@@ -30,25 +30,25 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class DummyDotNetProject : DotNetProject
-	{
-		public DummyDotNetProject ()
-			: base ("C#")
-		{
-			// Set the TypeGuid to be a C# project so the default file extension will
-			// be .csproj and not .mdproj
-			TypeGuid = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}";
-			Initialize (this);
-		}
+  class DummyDotNetProject : DotNetProject
+  {
+    public DummyDotNetProject ()
+      : base ("C#")
+    {
+      // Set the TypeGuid to be a C# project so the default file extension will
+      // be .csproj and not .mdproj
+      TypeGuid = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}";
+      Initialize (this);
+    }
 
-		protected override DotNetCompilerParameters OnCreateCompilationParameters (DotNetProjectConfiguration config, ConfigurationKind kind)
-		{
-			throw new NotImplementedException ();
-		}
+    protected override DotNetCompilerParameters OnCreateCompilationParameters (DotNetProjectConfiguration config, ConfigurationKind kind)
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected override ClrVersion [] OnGetSupportedClrVersions ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    protected override ClrVersion [] OnGetSupportedClrVersions ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }

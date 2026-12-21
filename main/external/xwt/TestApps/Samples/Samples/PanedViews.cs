@@ -29,39 +29,39 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class PanedViews: HPaned
-	{
-		public PanedViews ()
-		{
-			Panel1.Content = CreateFrame ("Fixed panel at the left", false);
-			
-			HPaned centralPaned = new HPaned ();
-			centralPaned.Panel1.Content = CreateFrame ("Should expand\nhorizontally and vertically", true);
-			centralPaned.Panel1.Resize = true;
+  public class PanedViews: HPaned
+  {
+    public PanedViews ()
+    {
+      Panel1.Content = CreateFrame ("Fixed panel at the left", false);
+      
+      HPaned centralPaned = new HPaned ();
+      centralPaned.Panel1.Content = CreateFrame ("Should expand\nhorizontally and vertically", true);
+      centralPaned.Panel1.Resize = true;
 
-			VPaned verticalPaned = new VPaned ();
-			verticalPaned.Panel1.Content = CreateFrame ("Fixed panel\nat the top", false);
-			
-			verticalPaned.Panel2.Content = CreateFrame ("Should expand vertically\n(with green background)", true);
-			verticalPaned.Panel2.Content.BackgroundColor = Colors.LightGreen;
-			verticalPaned.Panel2.Resize = true;
+      VPaned verticalPaned = new VPaned ();
+      verticalPaned.Panel1.Content = CreateFrame ("Fixed panel\nat the top", false);
+      
+      verticalPaned.Panel2.Content = CreateFrame ("Should expand vertically\n(with green background)", true);
+      verticalPaned.Panel2.Content.BackgroundColor = Colors.LightGreen;
+      verticalPaned.Panel2.Resize = true;
 
-			centralPaned.Panel2.Content = verticalPaned;
-			
-			Panel2.Content = centralPaned;
-			Panel2.Resize = true;
-		}
-		
-		Frame CreateFrame (string text, bool fixedp)
-		{
-			var f = new Frame (FrameType.Custom);
-			f.BorderColor = fixedp ? new Color (1,0,0) : new Color (0,0,1);
-			f.BorderWidth = 1;
-			f.Margin = 10;
-			f.Content = new Label (text);
-			f.Content.Margin = 10;
-			return f;
-		}
-	}
+      centralPaned.Panel2.Content = verticalPaned;
+      
+      Panel2.Content = centralPaned;
+      Panel2.Resize = true;
+    }
+    
+    Frame CreateFrame (string text, bool fixedp)
+    {
+      var f = new Frame (FrameType.Custom);
+      f.BorderColor = fixedp ? new Color (1,0,0) : new Color (0,0,1);
+      f.BorderWidth = 1;
+      f.Margin = 10;
+      f.Content = new Label (text);
+      f.Content.Margin = 10;
+      return f;
+    }
+  }
 }
 

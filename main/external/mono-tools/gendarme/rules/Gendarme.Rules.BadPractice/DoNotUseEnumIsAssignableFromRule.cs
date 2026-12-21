@@ -2,7 +2,7 @@
 // Gendarme.Rules.BadPractice.DoNotUseEnumIsAssignableFromRule
 //
 // Authors:
-//	Jb Evain <jbevain@novell.com>
+//  Jb Evain <jbevain@novell.com>
 //
 // Copyright (C) 2009 Novell, Inc (http://www.novell.com)
 //
@@ -34,102 +34,102 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.BadPractice {
 
-	/// <summary>
-	/// This rule checks for calls to <c>typeof (Enum).IsAssignableFrom (type)</c> that
-	/// can be simplified to <c>type.IsEnum</c>.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// if (typeof (Enum).IsAssignableFrom (type))  {
-	///	// then the type is an enum
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// if (type.IsEnum) {
-	///	// then the type is an enum.
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.6</remarks>
+  /// <summary>
+  /// This rule checks for calls to <c>typeof (Enum).IsAssignableFrom (type)</c> that
+  /// can be simplified to <c>type.IsEnum</c>.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// if (typeof (Enum).IsAssignableFrom (type))  {
+  ///  // then the type is an enum
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// if (type.IsEnum) {
+  ///  // then the type is an enum.
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.6</remarks>
 
-	[Problem ("This method uses typeof (Enum).IsAssignableFrom to check if a type is an enum.")]
-	[Solution ("Use the Type.IsEnum property instead.")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class DoNotUseEnumIsAssignableFromRule : Rule, IMethodRule {
+  [Problem ("This method uses typeof (Enum).IsAssignableFrom to check if a type is an enum.")]
+  [Solution ("Use the Type.IsEnum property instead.")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class DoNotUseEnumIsAssignableFromRule : Rule, IMethodRule {
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule does not apply if there's no IL code
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule does not apply if there's no IL code
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			// avoid looping if we're sure there's no call in the method
-			if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-				return RuleResult.DoesNotApply;
+      // avoid looping if we're sure there's no call in the method
+      if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+        return RuleResult.DoesNotApply;
 
-			foreach (Instruction instruction in method.Body.Instructions) {
-				if (!IsCallToTypeIsAssignableFrom (instruction))
-					continue;
+      foreach (Instruction instruction in method.Body.Instructions) {
+        if (!IsCallToTypeIsAssignableFrom (instruction))
+          continue;
 
-				// get the previous expression's last instruction
-				var previous = instruction.TraceBack (method);
+        // get the previous expression's last instruction
+        var previous = instruction.TraceBack (method);
 
-				if (!IsCallToTypeGetTypeFromHandle (previous))
-					continue;
+        if (!IsCallToTypeGetTypeFromHandle (previous))
+          continue;
 
-				if (!IsLoadEnumToken (previous.Previous))
-					continue;
+        if (!IsLoadEnumToken (previous.Previous))
+          continue;
 
-				Runner.Report (method, instruction, Severity.Medium, Confidence.Normal);
-			}
+        Runner.Report (method, instruction, Severity.Medium, Confidence.Normal);
+      }
 
-			return Runner.CurrentRuleResult;
-		}
+      return Runner.CurrentRuleResult;
+    }
 
-		static bool IsLoadEnumToken (Instruction instruction)
-		{
-			if (instruction.OpCode.Code != Code.Ldtoken)
-				return false;
+    static bool IsLoadEnumToken (Instruction instruction)
+    {
+      if (instruction.OpCode.Code != Code.Ldtoken)
+        return false;
 
-			var type = instruction.Operand as TypeReference;
-			if (type == null)
-				return false;
+      var type = instruction.Operand as TypeReference;
+      if (type == null)
+        return false;
 
-			return type.IsNamed ("System", "Enum");
-		}
+      return type.IsNamed ("System", "Enum");
+    }
 
-		static bool IsCallToTypeIsAssignableFrom (Instruction instruction)
-		{
-			return IsCallToTypeMethod (instruction, "IsAssignableFrom");
-		}
+    static bool IsCallToTypeIsAssignableFrom (Instruction instruction)
+    {
+      return IsCallToTypeMethod (instruction, "IsAssignableFrom");
+    }
 
-		static bool IsCallToTypeGetTypeFromHandle (Instruction instruction)
-		{
-			return IsCallToTypeMethod (instruction, "GetTypeFromHandle");
-		}
+    static bool IsCallToTypeGetTypeFromHandle (Instruction instruction)
+    {
+      return IsCallToTypeMethod (instruction, "GetTypeFromHandle");
+    }
 
-		static bool IsCallToTypeMethod (Instruction instruction, string name)
-		{
-			if (!IsCall (instruction.OpCode))
-				return false;
+    static bool IsCallToTypeMethod (Instruction instruction, string name)
+    {
+      if (!IsCall (instruction.OpCode))
+        return false;
 
-			var operand = instruction.Operand as MethodReference;
-			if (operand == null)
-				return false;
+      var operand = instruction.Operand as MethodReference;
+      if (operand == null)
+        return false;
 
-			if (operand.Name != name)
-				return false;
+      if (operand.Name != name)
+        return false;
 
-			return operand.DeclaringType.IsNamed ("System", "Type");
-		}
+      return operand.DeclaringType.IsNamed ("System", "Type");
+    }
 
-		static bool IsCall (OpCode opcode)
-		{
-			return opcode.Code == Code.Call || opcode.Code == Code.Callvirt;
-		}
-	}
+    static bool IsCall (OpCode opcode)
+    {
+      return opcode.Code == Code.Call || opcode.Code == Code.Callvirt;
+    }
+  }
 }

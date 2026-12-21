@@ -29,8 +29,8 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	[Serializable]
-	class ReferenceAssemblyFrameworkCollection : ProjectItemCollection<ReferenceAssemblyFramework>
-	{
-	}
+  [Serializable]
+  class ReferenceAssemblyFrameworkCollection : ProjectItemCollection<ReferenceAssemblyFramework>
+  {
+  }
 }

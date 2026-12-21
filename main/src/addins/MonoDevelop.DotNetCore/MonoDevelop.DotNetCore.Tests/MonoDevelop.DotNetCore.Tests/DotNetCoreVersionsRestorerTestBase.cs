@@ -29,62 +29,62 @@ using NUnit.Framework;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	/// <summary>
-	/// Ensures the .NET Core sdk and runtime version information is reset after
-	/// the tests are completed.
-	/// </summary>
-	class DotNetCoreVersionsRestorerTestBase
-	{
-		DotNetCoreVersion[] sdkVersions;
-		bool sdkInstalled;
-		DotNetCoreVersion[] runtimeVersions;
-		bool runtimeInstalled;
-		string sdkRootPath;
+  /// <summary>
+  /// Ensures the .NET Core sdk and runtime version information is reset after
+  /// the tests are completed.
+  /// </summary>
+  class DotNetCoreVersionsRestorerTestBase
+  {
+    DotNetCoreVersion[] sdkVersions;
+    bool sdkInstalled;
+    DotNetCoreVersion[] runtimeVersions;
+    bool runtimeInstalled;
+    string sdkRootPath;
 
-		[TestFixtureSetUp]
-		public void SetupTestFixture ()
-		{
-			sdkInstalled = DotNetCoreSdk.IsInstalled;
-			sdkVersions = DotNetCoreSdk.Versions;
-			sdkRootPath = DotNetCoreSdk.SdkRootPath;
+    [TestFixtureSetUp]
+    public void SetupTestFixture ()
+    {
+      sdkInstalled = DotNetCoreSdk.IsInstalled;
+      sdkVersions = DotNetCoreSdk.Versions;
+      sdkRootPath = DotNetCoreSdk.SdkRootPath;
 
-			runtimeInstalled = DotNetCoreRuntime.IsInstalled;
-			runtimeVersions = DotNetCoreRuntime.Versions;
-		}
+      runtimeInstalled = DotNetCoreRuntime.IsInstalled;
+      runtimeVersions = DotNetCoreRuntime.Versions;
+    }
 
-		[TestFixtureTearDown]
-		public void TearDownTestFixture ()
-		{
-			DotNetCoreSdk.SetInstalled (sdkInstalled);
-			DotNetCoreSdk.SetVersions (sdkVersions);
-			DotNetCoreSdk.SetSdkRootPath (sdkRootPath);
+    [TestFixtureTearDown]
+    public void TearDownTestFixture ()
+    {
+      DotNetCoreSdk.SetInstalled (sdkInstalled);
+      DotNetCoreSdk.SetVersions (sdkVersions);
+      DotNetCoreSdk.SetSdkRootPath (sdkRootPath);
 
-			DotNetCoreRuntime.SetInstalled (runtimeInstalled);
-			DotNetCoreRuntime.SetVersions (runtimeVersions);
-		}
+      DotNetCoreRuntime.SetInstalled (runtimeInstalled);
+      DotNetCoreRuntime.SetVersions (runtimeVersions);
+    }
 
-		protected void DotNetCoreRuntimesInstalled (params string[] versions)
-		{
-			var dotNetCoreVersions = versions.Select (DotNetCoreVersion.Parse)
-				.OrderByDescending (version => version);
+    protected void DotNetCoreRuntimesInstalled (params string[] versions)
+    {
+      var dotNetCoreVersions = versions.Select (DotNetCoreVersion.Parse)
+        .OrderByDescending (version => version);
 
-			DotNetCoreRuntime.SetVersions (dotNetCoreVersions);
-		}
+      DotNetCoreRuntime.SetVersions (dotNetCoreVersions);
+    }
 
-		protected void DotNetCoreSdksInstalled (params string[] versions)
-		{
-			var dotNetCoreVersions = versions.Select (DotNetCoreVersion.Parse)
-				.OrderByDescending (version => version);
+    protected void DotNetCoreSdksInstalled (params string[] versions)
+    {
+      var dotNetCoreVersions = versions.Select (DotNetCoreVersion.Parse)
+        .OrderByDescending (version => version);
 
-			DotNetCoreSdk.SetVersions (dotNetCoreVersions);
-			DotNetCoreSdk.SetInstalled (dotNetCoreVersions.Any ());
-		}
+      DotNetCoreSdk.SetVersions (dotNetCoreVersions);
+      DotNetCoreSdk.SetInstalled (dotNetCoreVersions.Any ());
+    }
 
-		protected void DotNetCoreSdksNotInstalled ()
-		{
-			DotNetCoreSdksInstalled (new string[0]);
-			DotNetCoreSdk.SetInstalled (false);
-			DotNetCoreSdk.SetSdkRootPath (null);
-		}
-	}
+    protected void DotNetCoreSdksNotInstalled ()
+    {
+      DotNetCoreSdksInstalled (new string[0]);
+      DotNetCoreSdk.SetInstalled (false);
+      DotNetCoreSdk.SetSdkRootPath (null);
+    }
+  }
 }

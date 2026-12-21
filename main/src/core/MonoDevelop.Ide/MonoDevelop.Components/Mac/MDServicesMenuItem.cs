@@ -30,31 +30,31 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.Mac
 {
-	class MDServicesMenuItem : NSMenuItem, IUpdatableMenuItem
-	{
-		public MDServicesMenuItem ()
-		{
-			Title = GettextCatalog.GetString ("Services");
-			var sub = NSApplication.SharedApplication.ServicesMenu;
-			if (sub == null) {
-				sub = new NSMenu ();
-				NSApplication.SharedApplication.ServicesMenu = sub;
-			} else {
-				foreach (var m in sub.Supermenu.ItemArray ()) {
-					if (m.Submenu == sub) {
-						m.Submenu = new NSMenu ();
-						break;
-					}
-				}
-			}
-			Submenu = sub;
-		}
+  class MDServicesMenuItem : NSMenuItem, IUpdatableMenuItem
+  {
+    public MDServicesMenuItem ()
+    {
+      Title = GettextCatalog.GetString ("Services");
+      var sub = NSApplication.SharedApplication.ServicesMenu;
+      if (sub == null) {
+        sub = new NSMenu ();
+        NSApplication.SharedApplication.ServicesMenu = sub;
+      } else {
+        foreach (var m in sub.Supermenu.ItemArray ()) {
+          if (m.Submenu == sub) {
+            m.Submenu = new NSMenu ();
+            break;
+          }
+        }
+      }
+      Submenu = sub;
+    }
 
-		public void Update (MDMenu parent, ref int index)
-		{
-			Enabled = true;
-			Hidden = Submenu != NSApplication.SharedApplication.ServicesMenu;
-		}
-	}
+    public void Update (MDMenu parent, ref int index)
+    {
+      Enabled = true;
+      Hidden = Submenu != NSApplication.SharedApplication.ServicesMenu;
+    }
+  }
 }
 #endif

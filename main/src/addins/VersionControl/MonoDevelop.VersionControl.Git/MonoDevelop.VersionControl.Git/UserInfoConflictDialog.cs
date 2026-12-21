@@ -29,20 +29,20 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	partial class UserInfoConflictDialog : Gtk.Dialog
-	{
-		public UserInfoConflictDialog (string mdInfo, string gitInfo)
-		{
-			this.Build ();
-			this.UseNativeContextMenus ();
-			label1.LabelProp = BrandingService.BrandApplicationName (label1.LabelProp);
-			radioMD.Label = BrandingService.BrandApplicationName (radioMD.Label);
-			labelMD.Markup = "<b>" + GLib.Markup.EscapeText (mdInfo) + "</b>";
-			labelGit.Markup = "<b>" + GLib.Markup.EscapeText (gitInfo) + "</b>";
-		}
+  partial class UserInfoConflictDialog : Gtk.Dialog
+  {
+    public UserInfoConflictDialog (string mdInfo, string gitInfo)
+    {
+      this.Build ();
+      this.UseNativeContextMenus ();
+      label1.LabelProp = BrandingService.BrandApplicationName (label1.LabelProp);
+      radioMD.Label = BrandingService.BrandApplicationName (radioMD.Label);
+      labelMD.Markup = "<b>" + GLib.Markup.EscapeText (mdInfo) + "</b>";
+      labelGit.Markup = "<b>" + GLib.Markup.EscapeText (gitInfo) + "</b>";
+    }
 
-		public bool UseMonoDevelopConfig {
-			get { return radioMD.Active; }
-		}
-	}
+    public bool UseMonoDevelopConfig {
+      get { return radioMD.Active; }
+    }
+  }
 }

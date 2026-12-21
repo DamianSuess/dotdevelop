@@ -29,51 +29,51 @@ using Xwt.Drawing;
 
 namespace Mono.TextEditor.PopupWindow
 {
-	static class Styles
-	{
-		public static Color ModeHelpWindowTokenOutlineColor { get; internal set; }
-		public static Color ModeHelpWindowTokenTextColor { get; internal set; }
+  static class Styles
+  {
+    public static Color ModeHelpWindowTokenOutlineColor { get; internal set; }
+    public static Color ModeHelpWindowTokenTextColor { get; internal set; }
 
-		public static Color InsertionCursorBackgroundColor { get; internal set; }
-		public static Color InsertionCursorTitleTextColor { get; internal set; }
-		public static Color InsertionCursorBorderColor { get; internal set; }
-		public static Color InsertionCursorTextColor { get; internal set; }
-		public static Color InsertionCursorLineColor { get; internal set; }
+    public static Color InsertionCursorBackgroundColor { get; internal set; }
+    public static Color InsertionCursorTitleTextColor { get; internal set; }
+    public static Color InsertionCursorBorderColor { get; internal set; }
+    public static Color InsertionCursorTextColor { get; internal set; }
+    public static Color InsertionCursorLineColor { get; internal set; }
 
-		public static Color TableLayoutModeBackgroundColor { get; internal set; }
-		public static Color TableLayoutModeTitleBackgroundColor { get; internal set; }
-		public static Color TableLayoutModeCategoryBackgroundColor { get; internal set; }
-		public static Color TableLayoutModeBorderColor { get; internal set; }
-		public static Color TableLayoutModeTextColor { get; internal set; }
-		public static Color TableLayoutModeGridColor { get; internal set; }
+    public static Color TableLayoutModeBackgroundColor { get; internal set; }
+    public static Color TableLayoutModeTitleBackgroundColor { get; internal set; }
+    public static Color TableLayoutModeCategoryBackgroundColor { get; internal set; }
+    public static Color TableLayoutModeBorderColor { get; internal set; }
+    public static Color TableLayoutModeTextColor { get; internal set; }
+    public static Color TableLayoutModeGridColor { get; internal set; }
 
-		static Styles ()
-		{
-			LoadStyles ();
-			Context.GlobalStylesChanged += (o, e) => LoadStyles ();
-		}
+    static Styles ()
+    {
+      LoadStyles ();
+      Context.GlobalStylesChanged += (o, e) => LoadStyles ();
+    }
 
-		public static void LoadStyles ()
-		{
-			var bgColor = Platform.IsMac ? Color.FromName ("#2862d9") : Color.FromName ("#cce8ff");
-			var fgColor = Platform.IsMac ? Color.FromName ("#ffffff") : Color.FromName ("#000000");
+    public static void LoadStyles ()
+    {
+      var bgColor = Platform.IsMac ? Color.FromName ("#2862d9") : Color.FromName ("#cce8ff");
+      var fgColor = Platform.IsMac ? Color.FromName ("#ffffff") : Color.FromName ("#000000");
 
-			ModeHelpWindowTokenOutlineColor = fgColor;
-			ModeHelpWindowTokenTextColor = fgColor;
+      ModeHelpWindowTokenOutlineColor = fgColor;
+      ModeHelpWindowTokenTextColor = fgColor;
 
-			InsertionCursorBackgroundColor = bgColor;
-			InsertionCursorBorderColor = InsertionCursorBackgroundColor;
-			InsertionCursorTitleTextColor = fgColor;
-			InsertionCursorTextColor = InsertionCursorTitleTextColor;
-			InsertionCursorLineColor = bgColor;
+      InsertionCursorBackgroundColor = bgColor;
+      InsertionCursorBorderColor = InsertionCursorBackgroundColor;
+      InsertionCursorTitleTextColor = fgColor;
+      InsertionCursorTextColor = InsertionCursorTitleTextColor;
+      InsertionCursorLineColor = bgColor;
 
-			TableLayoutModeBackgroundColor = new Color (1, 1, 1);
-			TableLayoutModeTitleBackgroundColor = new Color (0.88, 0.88, 0.98);
-			TableLayoutModeCategoryBackgroundColor = new Color (0.58, 0.58, 0.98);
-			TableLayoutModeBorderColor = new Color (0.4, 0.4, 0.6);
-			TableLayoutModeTextColor = new Color (0.3, 0.3, 1);
-			TableLayoutModeGridColor = new Color (0.8, 0.8, 0.8);
-		}
-	}
+      TableLayoutModeBackgroundColor = new Color (1, 1, 1);
+      TableLayoutModeTitleBackgroundColor = new Color (0.88, 0.88, 0.98);
+      TableLayoutModeCategoryBackgroundColor = new Color (0.58, 0.58, 0.98);
+      TableLayoutModeBorderColor = new Color (0.4, 0.4, 0.6);
+      TableLayoutModeTextColor = new Color (0.3, 0.3, 1);
+      TableLayoutModeGridColor = new Color (0.8, 0.8, 0.8);
+    }
+  }
 }
 

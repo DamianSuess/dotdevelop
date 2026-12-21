@@ -28,31 +28,31 @@ using System;
 
 namespace MonoDevelop.Core.Logging
 {
-	public class RemoteLogger: MarshalByRefObject, ILogger
-	{
-		#region ILogger implementation
-		public void Log (LogLevel level, string message)
-		{
-			LoggingService.Log (level, message);
-		}
-		
-		public EnabledLoggingLevel EnabledLevel {
-			get {
-				return EnabledLoggingLevel.All;
-			}
-		}
-		
-		public string Name {
-			get {
-				return "Main Process Logger";
-			}
-		}
-		#endregion
-		
-		public override object InitializeLifetimeService ()
-		{
-			return null;
-		}
+  public class RemoteLogger: MarshalByRefObject, ILogger
+  {
+    #region ILogger implementation
+    public void Log (LogLevel level, string message)
+    {
+      LoggingService.Log (level, message);
+    }
+    
+    public EnabledLoggingLevel EnabledLevel {
+      get {
+        return EnabledLoggingLevel.All;
+      }
+    }
+    
+    public string Name {
+      get {
+        return "Main Process Logger";
+      }
+    }
+    #endregion
+    
+    public override object InitializeLifetimeService ()
+    {
+      return null;
+    }
 
-	}
+  }
 }

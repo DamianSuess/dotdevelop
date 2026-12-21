@@ -30,61 +30,61 @@ using System.Threading;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class GitCommitDialogExtensionWidget : Gtk.Bin
-	{
-		public GitCommitDialogExtensionWidget (GitRepository repo)
-		{
-			this.Build ();
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class GitCommitDialogExtensionWidget : Gtk.Bin
+  {
+    public GitCommitDialogExtensionWidget (GitRepository repo)
+    {
+      this.Build ();
 
-			var token = destroyTokenSource.Token;
-			repo.GetCurrentRemoteAsync (token).ContinueWith (t => {
-				if (token.IsCancellationRequested)
-					return;
-				bool hasRemote = t.Result != null;
-				if (!hasRemote) {
-					checkPush.Sensitive = false;
-					checkPush.TooltipText = GettextCatalog.GetString ("Pushing is only available for repositories with configured remotes.");
-				}
+      var token = destroyTokenSource.Token;
+      repo.GetCurrentRemoteAsync (token).ContinueWith (t => {
+        if (token.IsCancellationRequested)
+          return;
+        bool hasRemote = t.Result != null;
+        if (!hasRemote) {
+          checkPush.Sensitive = false;
+          checkPush.TooltipText = GettextCatalog.GetString ("Pushing is only available for repositories with configured remotes.");
+        }
 
-			}, token, TaskContinuationOptions.NotOnCanceled | TaskContinuationOptions.NotOnFaulted, Runtime.MainTaskScheduler).Ignore ();
-		}
+      }, token, TaskContinuationOptions.NotOnCanceled | TaskContinuationOptions.NotOnFaulted, Runtime.MainTaskScheduler).Ignore ();
+    }
 
-		public bool PushAfterCommit {
-			get { return checkPush.Active; }
-		}
+    public bool PushAfterCommit {
+      get { return checkPush.Active; }
+    }
 
-		public bool CommitterIsAuthor {
-			get { return !checkAuthor.Active; }
-		}
+    public bool CommitterIsAuthor {
+      get { return !checkAuthor.Active; }
+    }
 
-		public string AuthorName {
-			get { return entryName.Text; }
-		}
+    public string AuthorName {
+      get { return entryName.Text; }
+    }
 
-		public string AuthorMail {
-			get { return entryEmail.Text; }
-		}
+    public string AuthorMail {
+      get { return entryEmail.Text; }
+    }
 
-		protected void OnCheckAuthorToggled (object sender, EventArgs e)
-		{
-			authorBox.Visible = checkAuthor.Active;
-			OnChanged (sender, e);
-		}
+    protected void OnCheckAuthorToggled (object sender, EventArgs e)
+    {
+      authorBox.Visible = checkAuthor.Active;
+      OnChanged (sender, e);
+    }
 
-		void OnChanged (object sender, EventArgs e)
-		{
-			Changed?.Invoke (this, EventArgs.Empty);
-		}
+    void OnChanged (object sender, EventArgs e)
+    {
+      Changed?.Invoke (this, EventArgs.Empty);
+    }
 
-		public event EventHandler Changed;
+    public event EventHandler Changed;
 
-		CancellationTokenSource destroyTokenSource = new CancellationTokenSource ();
+    CancellationTokenSource destroyTokenSource = new CancellationTokenSource ();
 
-		protected override void OnDestroyed ()
-		{
-			destroyTokenSource.Cancel ();
-			base.OnDestroyed ();
-		}
-	}
+    protected override void OnDestroyed ()
+    {
+      destroyTokenSource.Cancel ();
+      base.OnDestroyed ();
+    }
+  }
 }

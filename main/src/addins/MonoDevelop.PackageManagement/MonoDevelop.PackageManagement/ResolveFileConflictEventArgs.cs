@@ -31,15 +31,15 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ResolveFileConflictEventArgs : EventArgs
-	{
-		public ResolveFileConflictEventArgs(string message)
-		{
-			this.Message = message;
-			this.Resolution = FileConflictAction.Ignore;
-		}
-		
-		public string Message { get; private set; }
-		public FileConflictAction Resolution { get; set; }
-	}
+  internal class ResolveFileConflictEventArgs : EventArgs
+  {
+    public ResolveFileConflictEventArgs(string message)
+    {
+      this.Message = message;
+      this.Resolution = FileConflictAction.Ignore;
+    }
+    
+    public string Message { get; private set; }
+    public FileConflictAction Resolution { get; set; }
+  }
 }

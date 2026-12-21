@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertIfStatementToSwitchStatementIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBreak ()
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+  [TestFixture]
+  public class ConvertIfStatementToSwitchStatementIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBreak ()
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -53,12 +53,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestReturn ()
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    [Test]
+    public void TestReturn ()
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -75,12 +75,12 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void TestConstantExpression ()
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    }
+    
+    [Test]
+    public void TestConstantExpression ()
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	int TestMethod (int? a)
@@ -98,7 +98,7 @@ class TestClass
 }");
 
 
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	const int b = 0;
@@ -116,12 +116,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNestedOr ()
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    [Test]
+    public void TestNestedOr ()
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -137,12 +137,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestComplexSwitchExpression ()
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    [Test]
+    public void TestComplexSwitchExpression ()
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	int TestMethod (int a, int b)
@@ -158,12 +158,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNonConstantExpression ()
-		{
-			TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
+    [Test]
+    public void TestNonConstantExpression ()
+    {
+      TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a, int c)
@@ -180,7 +180,7 @@ class TestClass
 		}
 	}
 }");
-			TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
+      TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a, int c)
@@ -197,7 +197,7 @@ class TestClass
 		}
 	}
 }");
-			TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
+      TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a, int c)
@@ -214,12 +214,12 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void TestNonEqualityComparison ()
-		{
-			TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
+    }
+    
+    [Test]
+    public void TestNonEqualityComparison ()
+    {
+      TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -236,13 +236,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestValidType ()
-		{
-			// enum
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    [Test]
+    public void TestValidType ()
+    {
+      // enum
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 enum TestEnum
 {
 	First,
@@ -265,23 +265,23 @@ class TestClass
 	}
 }");
 
-			// string, bool, char, integral, nullable
-			TestValidType ("string", "\"test\"");
-			TestValidType ("bool", "true");
-			TestValidType ("char", "'a'");
-			TestValidType ("byte", "0");
-			TestValidType ("sbyte", "0");
-			TestValidType ("short", "0");
-			TestValidType ("long", "0");
-			TestValidType ("ushort", "0");
-			TestValidType ("uint", "0");
-			TestValidType ("ulong", "0");
-			TestValidType ("bool?", "null");
-		}
+      // string, bool, char, integral, nullable
+      TestValidType ("string", "\"test\"");
+      TestValidType ("bool", "true");
+      TestValidType ("char", "'a'");
+      TestValidType ("byte", "0");
+      TestValidType ("sbyte", "0");
+      TestValidType ("short", "0");
+      TestValidType ("long", "0");
+      TestValidType ("ushort", "0");
+      TestValidType ("uint", "0");
+      TestValidType ("ulong", "0");
+      TestValidType ("bool?", "null");
+    }
 
-		void TestValidType (string type, string caseValue)
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    void TestValidType (string type, string caseValue)
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	int TestMethod (" + type + @" a)
@@ -295,12 +295,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidType ()
-		{
-			TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
+    [Test]
+    public void TestInvalidType ()
+    {
+      TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (double a)
@@ -313,12 +313,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNoElse()
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    [Test]
+    public void TestNoElse()
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -333,12 +333,12 @@ class TestClass
 		}
 	}
 }");
-		}
-	
-		[Test]
-		public void TestNestedIf ()
-		{
-			TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
+    }
+  
+    [Test]
+    public void TestNestedIf ()
+    {
+      TestIssue<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -354,13 +354,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestτooSimpleCase1()
-		{
-			TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
+    
+    [Test]
+    public void TestτooSimpleCase1()
+    {
+      TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -373,11 +373,11 @@ class TestClass
 		}
 	}
 }");
-		}
-		[Test]
-		public void TestτooSimpleCase2()
-		{
-			TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
+    }
+    [Test]
+    public void TestτooSimpleCase2()
+    {
+      TestWrongContext<ConvertIfStatementToSwitchStatementIssue> (@"
 class TestClass
 {
 	void TestMethod (int a)
@@ -392,7 +392,7 @@ class TestClass
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

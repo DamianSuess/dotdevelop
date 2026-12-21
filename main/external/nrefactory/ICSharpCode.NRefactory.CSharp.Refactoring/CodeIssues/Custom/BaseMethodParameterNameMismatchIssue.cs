@@ -32,98 +32,98 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Parameter name differs in base declaration",
-		Description = "Parameter name differs in base declaration",
-		Category = IssueCategories.CodeQualityIssues,
-		Severity = Severity.Warning)]
-	public class BaseMethodParameterNameMismatchIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Parameter name differs in base declaration",
+    Description = "Parameter name differs in base declaration",
+    Category = IssueCategories.CodeQualityIssues,
+    Severity = Severity.Warning)]
+  public class BaseMethodParameterNameMismatchIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<BaseMethodParameterNameMismatchIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<BaseMethodParameterNameMismatchIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				// skip
-			}
+      public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
-			{
-				// skip
-			}
+      public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
-			{
-				// skip
-			}
+      public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
-			{
-				// skip
-			}
+      public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-				// skip
-			}
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// SKIP
-			}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // SKIP
+      }
 
-			public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
-			{
-				Check (indexerDeclaration);
-			}
+      public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
+      {
+        Check (indexerDeclaration);
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				Check (methodDeclaration);
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        Check (methodDeclaration);
+      }
 
-			void Check (EntityDeclaration entity)
-			{
-				if (!entity.HasModifier(Modifiers.Override))
-					return;
-				var rr = ctx.Resolve(entity) as MemberResolveResult;
-				if (rr == null || rr.IsError)
-					return;
-				var method = rr.Member as IParameterizedMember;
-				if (method == null)
-					return;
-				var baseMethod = InheritanceHelper.GetBaseMember(method) as IParameterizedMember;
-				if (baseMethod == null)
-					return;
+      void Check (EntityDeclaration entity)
+      {
+        if (!entity.HasModifier(Modifiers.Override))
+          return;
+        var rr = ctx.Resolve(entity) as MemberResolveResult;
+        if (rr == null || rr.IsError)
+          return;
+        var method = rr.Member as IParameterizedMember;
+        if (method == null)
+          return;
+        var baseMethod = InheritanceHelper.GetBaseMember(method) as IParameterizedMember;
+        if (baseMethod == null)
+          return;
 
-				for (int i = 0; i < Math.Min (method.Parameters.Count, baseMethod.Parameters.Count); i++) {
-					var arg     = method.Parameters[i];
-					var baseArg = baseMethod.Parameters[i];
+        for (int i = 0; i < Math.Min (method.Parameters.Count, baseMethod.Parameters.Count); i++) {
+          var arg     = method.Parameters[i];
+          var baseArg = baseMethod.Parameters[i];
 
-					if (arg.Name != baseArg.Name) {
-						int _i = i;
-						var parameters = entity.GetChildrenByRole (Roles.Parameter);
-						AddIssue(new CodeIssue(
-							parameters.ElementAt(_i).NameToken,
-							ctx.TranslateString("Parameter name differs in base method declaration"),
-							string.Format(ctx.TranslateString("Rename to '{0}'"), baseArg.Name),
-							s => {
-								s.Rename(arg, baseArg.Name);
-							}
-						));
-					}
-				}
-			}
-		}
-	}
+          if (arg.Name != baseArg.Name) {
+            int _i = i;
+            var parameters = entity.GetChildrenByRole (Roles.Parameter);
+            AddIssue(new CodeIssue(
+              parameters.ElementAt(_i).NameToken,
+              ctx.TranslateString("Parameter name differs in base method declaration"),
+              string.Format(ctx.TranslateString("Rename to '{0}'"), baseArg.Name),
+              s => {
+                s.Rename(arg, baseArg.Name);
+              }
+            ));
+          }
+        }
+      }
+    }
+  }
 }
 

@@ -31,10 +31,10 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	public interface IBreakpoint
-	{
-		string FileName { get; }
-		int Line { get; }
-		bool Enabled { get; set; }
-	}
+  public interface IBreakpoint
+  {
+    string FileName { get; }
+    int Line { get; }
+    bool Enabled { get; set; }
+  }
 }

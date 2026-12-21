@@ -32,29 +32,29 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.CustomTools
 {
-	/// <summary>
-	/// Abstract class for processing a file in a project for a custom tool
-	/// </summary>
-	public abstract class SingleProjectFileCustomTool
-	{
-		public abstract Task Generate (ProgressMonitor monitor, Project project, ProjectFile file, SingleFileCustomToolResult result);
-	}
+  /// <summary>
+  /// Abstract class for processing a file in a project for a custom tool
+  /// </summary>
+  public abstract class SingleProjectFileCustomTool
+  {
+    public abstract Task Generate (ProgressMonitor monitor, Project project, ProjectFile file, SingleFileCustomToolResult result);
+  }
 
-	/// <summary>
-	/// Wraps a ISingleFileCustomTool and delegates execution to customTool's Generate method
-	/// </summary>
-	sealed class SingleFileCustomToolWrapper : SingleProjectFileCustomTool
-	{
-		ISingleFileCustomTool customTool;
+  /// <summary>
+  /// Wraps a ISingleFileCustomTool and delegates execution to customTool's Generate method
+  /// </summary>
+  sealed class SingleFileCustomToolWrapper : SingleProjectFileCustomTool
+  {
+    ISingleFileCustomTool customTool;
 
-		public SingleFileCustomToolWrapper (ISingleFileCustomTool customTool)
-		{
-			this.customTool = customTool;
-		}
+    public SingleFileCustomToolWrapper (ISingleFileCustomTool customTool)
+    {
+      this.customTool = customTool;
+    }
 
-		public override Task Generate (ProgressMonitor monitor, Project project, ProjectFile file, SingleFileCustomToolResult result)
-		{
-			return this.customTool.Generate (monitor, file, result);
-		}
-	}
+    public override Task Generate (ProgressMonitor monitor, Project project, ProjectFile file, SingleFileCustomToolResult result)
+    {
+      return this.customTool.Generate (monitor, file, result);
+    }
+  }
 }

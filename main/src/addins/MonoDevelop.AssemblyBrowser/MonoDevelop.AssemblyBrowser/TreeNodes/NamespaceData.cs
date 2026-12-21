@@ -34,55 +34,55 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class NamespaceData : IDisposable
-	{
-		public string Name { get; }
-		INamespace decompilerNs;
-		Microsoft.CodeAnalysis.INamespaceSymbol roslynNamespace;
+  class NamespaceData : IDisposable
+  {
+    public string Name { get; }
+    INamespace decompilerNs;
+    Microsoft.CodeAnalysis.INamespaceSymbol roslynNamespace;
 
-		public static bool IsPublic (object typeObject)
-		{
-			return (typeObject is ITypeDefinition typeDefinition && typeDefinition.IsPublic ())
-				|| (typeObject is Microsoft.CodeAnalysis.INamedTypeSymbol symbol && symbol.IsPublic ());
-		}
+    public static bool IsPublic (object typeObject)
+    {
+      return (typeObject is ITypeDefinition typeDefinition && typeDefinition.IsPublic ())
+        || (typeObject is Microsoft.CodeAnalysis.INamedTypeSymbol symbol && symbol.IsPublic ());
+    }
 
-		object [] types;
-		public object[] Types {
-			get {
-				if (types == null) {
-					types = decompilerNs?.Types.ToArray ()
-						?? roslynNamespace?.GetTypeMembers ().ToArray ()
-						?? Array.Empty<object> ();
-				}
-				return types;
-			}
-		}
+    object [] types;
+    public object[] Types {
+      get {
+        if (types == null) {
+          types = decompilerNs?.Types.ToArray ()
+            ?? roslynNamespace?.GetTypeMembers ().ToArray ()
+            ?? Array.Empty<object> ();
+        }
+        return types;
+      }
+    }
 
-		public NamespaceData(INamespace ns)
-		{
-			Name = ns.FullName;
-			decompilerNs = ns;
+    public NamespaceData(INamespace ns)
+    {
+      Name = ns.FullName;
+      decompilerNs = ns;
 
-			// Remove <Module> from root namespace.
-			if (ns.ParentNamespace == null) {
-				types = decompilerNs.Types.Where (x => x.Name != "<Module>").ToArray ();
-			}
-		}
+      // Remove <Module> from root namespace.
+      if (ns.ParentNamespace == null) {
+        types = decompilerNs.Types.Where (x => x.Name != "<Module>").ToArray ();
+      }
+    }
 
-		public NamespaceData(Microsoft.CodeAnalysis.INamespaceSymbol namespaceSymbol)
-		{
-			Name = namespaceSymbol.GetFullName ();
-			roslynNamespace = namespaceSymbol;
-		}
-		
-		public void Dispose ()
-		{
-			types = null;
-		}
-		
-		public override string ToString ()
-		{
-			return string.Format ("[Namespace: Name={0}, #Types={1}]", Name, Types.Length);
-		}
-	}
+    public NamespaceData(Microsoft.CodeAnalysis.INamespaceSymbol namespaceSymbol)
+    {
+      Name = namespaceSymbol.GetFullName ();
+      roslynNamespace = namespaceSymbol;
+    }
+    
+    public void Dispose ()
+    {
+      types = null;
+    }
+    
+    public override string ToString ()
+    {
+      return string.Format ("[Namespace: Name={0}, #Types={1}]", Name, Types.Length);
+    }
+  }
 }

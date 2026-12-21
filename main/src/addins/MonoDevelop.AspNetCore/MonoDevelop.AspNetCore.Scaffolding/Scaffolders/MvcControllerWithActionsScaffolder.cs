@@ -28,15 +28,15 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class MvcControllerWithActionsScaffolder : ControllerScaffolder
-	{
-		public override string Name => GettextCatalog.GetString("MVC Controller with read / write actions");
-		public override string CommandLineName => "controller";
+  class MvcControllerWithActionsScaffolder : ControllerScaffolder
+  {
+    public override string Name => GettextCatalog.GetString("MVC Controller with read / write actions");
+    public override string CommandLineName => "controller";
 
-		public MvcControllerWithActionsScaffolder (ScaffolderArgs args) : base (args) { 
+    public MvcControllerWithActionsScaffolder (ScaffolderArgs args) : base (args) { 
             DefaultArgs.Add(new CommandLineArg ("--readWriteActions"));
         }
 
-		public override IEnumerable<ScaffolderField> Fields => nameField;
-	}
+    public override IEnumerable<ScaffolderField> Fields => nameField;
+  }
 }

@@ -15,7 +15,7 @@
         <property name="can_focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">3</property>
-		<property name="expand">True</property>
+    <property name="expand">True</property>
         <child>
           <object class="GtkBox" id="vbox93">
             <property name="can_focus">False</property>

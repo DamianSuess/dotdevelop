@@ -9,8 +9,8 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	internal partial class TipOfTheDayWindow : IdeWindow
-	{
+  internal partial class TipOfTheDayWindow : IdeWindow
+  {
         List<string> tips = new List<string> ();
         int currentTip;
 
@@ -69,12 +69,12 @@ namespace MonoDevelop.Ide.Gui.Dialogs
             Hide ();
             Destroy ();
         }
-	}
+  }
 
     class TipOfTheDayStartup : CommandHandler {
         protected override void Run ()
         {
-			if (IdeApp.Preferences.ShowTipsAtStartup) {
+      if (IdeApp.Preferences.ShowTipsAtStartup) {
                 new TipOfTheDayWindow ().Show ();
             }
         }

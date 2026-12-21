@@ -29,10 +29,10 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class NonPublicMethodWithTestAttributeIssueTests : InspectionActionTestBase
-	{
-		const string NUnitClasses = @"using System;
+  [TestFixture]
+  public class NonPublicMethodWithTestAttributeIssueTests : InspectionActionTestBase
+  {
+    const string NUnitClasses = @"using System;
 using NUnit.Framework;
 
 namespace NUnit.Framework {
@@ -40,11 +40,11 @@ namespace NUnit.Framework {
 	public class TestAttribute : System.Attribute {}
 }";
 
-		[Test]
-		public void TestImplicitPrivate()
-		{
-			var input = NUnitClasses + 
-				@"
+    [Test]
+    public void TestImplicitPrivate()
+    {
+      var input = NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -54,11 +54,11 @@ class Tests
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new NonPublicMethodWithTestAttributeIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix(context, issues, NUnitClasses + 
-				@"
+      TestRefactoringContext context;
+      var issues = GetIssues (new NonPublicMethodWithTestAttributeIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix(context, issues, NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -67,13 +67,13 @@ class Tests
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExplictPrivate()
-		{
-			var input = NUnitClasses + 
-				@"
+    [Test]
+    public void TestExplictPrivate()
+    {
+      var input = NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -83,11 +83,11 @@ class Tests
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new NonPublicMethodWithTestAttributeIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix(context, issues, NUnitClasses + 
-				@"
+      TestRefactoringContext context;
+      var issues = GetIssues (new NonPublicMethodWithTestAttributeIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix(context, issues, NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -96,13 +96,13 @@ class Tests
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExplictProtected()
-		{
-			var input = NUnitClasses + 
-				@"
+    [Test]
+    public void TestExplictProtected()
+    {
+      var input = NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -112,11 +112,11 @@ class Tests
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new NonPublicMethodWithTestAttributeIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix(context, issues, NUnitClasses + 
-				@"
+      TestRefactoringContext context;
+      var issues = GetIssues (new NonPublicMethodWithTestAttributeIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix(context, issues, NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -125,14 +125,14 @@ class Tests
 	{
 	}
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestDisable()
-		{
-			var input = NUnitClasses + 
-				@"
+    
+    [Test]
+    public void TestDisable()
+    {
+      var input = NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -143,15 +143,15 @@ class Tests
 	}
 }
 ";
-			TestWrongContext<NonPublicMethodWithTestAttributeIssue>(input);
-		}
+      TestWrongContext<NonPublicMethodWithTestAttributeIssue>(input);
+    }
 
 
-		[Test]
-		public void TestDisableAll()
-		{
-			var input = NUnitClasses + 
-				@"
+    [Test]
+    public void TestDisableAll()
+    {
+      var input = NUnitClasses + 
+        @"
 [TextFixture]
 class Tests 
 {
@@ -163,8 +163,8 @@ class Tests
 	// ReSharper restore All
 }
 ";
-			TestWrongContext<NonPublicMethodWithTestAttributeIssue>(input);
-		}
-	}
+      TestWrongContext<NonPublicMethodWithTestAttributeIssue>(input);
+    }
+  }
 }
 

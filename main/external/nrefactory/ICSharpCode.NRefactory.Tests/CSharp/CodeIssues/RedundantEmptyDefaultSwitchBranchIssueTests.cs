@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantEmptyDefaultSwitchBranchIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestDefaultRedundantCase ()
-		{
-			Test<RedundantEmptyDefaultSwitchBranchIssue>(@"
+  [TestFixture]
+  public class RedundantEmptyDefaultSwitchBranchIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestDefaultRedundantCase ()
+    {
+      Test<RedundantEmptyDefaultSwitchBranchIssue>(@"
 class Test
 {
 	void TestMethod (int i = 0)
@@ -60,12 +60,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMinimal ()
-		{
-			Test<RedundantEmptyDefaultSwitchBranchIssue>(@"
+    [Test]
+    public void TestMinimal ()
+    {
+      Test<RedundantEmptyDefaultSwitchBranchIssue>(@"
 class Test
 {
 	void TestMethod (int i = 0)
@@ -84,12 +84,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RedundantEmptyDefaultSwitchBranchIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RedundantEmptyDefaultSwitchBranchIssue>(@"
 class Test
 {
 	void TestMethod (int i = 0)
@@ -104,7 +104,7 @@ class Test
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

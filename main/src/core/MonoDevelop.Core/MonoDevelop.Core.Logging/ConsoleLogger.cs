@@ -30,82 +30,82 @@ using System;
 
 namespace MonoDevelop.Core.Logging
 {
-	
-	public class ConsoleLogger : ILogger
-	{
-		EnabledLoggingLevel enabledLevel = EnabledLoggingLevel.UpToInfo;
-		bool useColour = false;
-		
-		public ConsoleLogger ()
-		{
-		}
+  
+  public class ConsoleLogger : ILogger
+  {
+    EnabledLoggingLevel enabledLevel = EnabledLoggingLevel.UpToInfo;
+    bool useColour = false;
+    
+    public ConsoleLogger ()
+    {
+    }
 
-		public void Log (LogLevel level, string message)
-		{
-			string header;
-			
-			switch (level) {
-			case LogLevel.Fatal:
-				header = "FATAL ERROR";
-				if (useColour) {
-					ConsoleCrayon.ForegroundColor = ConsoleColor.Yellow;
-					ConsoleCrayon.BackgroundColor = ConsoleColor.Red;
-				}
-				break;
-			case LogLevel.Error:
-				header = "ERROR";
-				if (useColour) {
-					ConsoleCrayon.ForegroundColor = ConsoleColor.Red;
-					ConsoleCrayon.BackgroundColor = ConsoleColor.Yellow;
-				}
-				break;
-			case LogLevel.Warn:
-				header = "WARNING";
-				if (useColour) {
-					ConsoleCrayon.ForegroundColor = ConsoleColor.Red;
-				}
-				break;
-			case LogLevel.Info:
-				header = "INFO";
-				if (useColour) {
-					ConsoleCrayon.ForegroundColor = ConsoleColor.Green;
-				}
-				break;
-			case LogLevel.Debug:
-				header = "DEBUG";
-				if (useColour) {
-					ConsoleCrayon.ForegroundColor = ConsoleColor.Blue;
-				}
-				break;
-			default:
-				header = "LOG";
-				break;
-			}
-			
-			Console.Write ("{0} [{1}]:", header, DateTime.Now.ToString ("u"));
-			if (useColour) ConsoleCrayon.ResetColor ();
-			Console.WriteLine (" " + message);
-		}
-		
-		public EnabledLoggingLevel EnabledLevel {
-			get { return enabledLevel; }
-			set { enabledLevel = value; }
-		}
+    public void Log (LogLevel level, string message)
+    {
+      string header;
+      
+      switch (level) {
+      case LogLevel.Fatal:
+        header = "FATAL ERROR";
+        if (useColour) {
+          ConsoleCrayon.ForegroundColor = ConsoleColor.Yellow;
+          ConsoleCrayon.BackgroundColor = ConsoleColor.Red;
+        }
+        break;
+      case LogLevel.Error:
+        header = "ERROR";
+        if (useColour) {
+          ConsoleCrayon.ForegroundColor = ConsoleColor.Red;
+          ConsoleCrayon.BackgroundColor = ConsoleColor.Yellow;
+        }
+        break;
+      case LogLevel.Warn:
+        header = "WARNING";
+        if (useColour) {
+          ConsoleCrayon.ForegroundColor = ConsoleColor.Red;
+        }
+        break;
+      case LogLevel.Info:
+        header = "INFO";
+        if (useColour) {
+          ConsoleCrayon.ForegroundColor = ConsoleColor.Green;
+        }
+        break;
+      case LogLevel.Debug:
+        header = "DEBUG";
+        if (useColour) {
+          ConsoleCrayon.ForegroundColor = ConsoleColor.Blue;
+        }
+        break;
+      default:
+        header = "LOG";
+        break;
+      }
+      
+      Console.Write ("{0} [{1}]:", header, DateTime.Now.ToString ("u"));
+      if (useColour) ConsoleCrayon.ResetColor ();
+      Console.WriteLine (" " + message);
+    }
+    
+    public EnabledLoggingLevel EnabledLevel {
+      get { return enabledLevel; }
+      set { enabledLevel = value; }
+    }
 
-		public string Name {
-			get { return "ConsoleLogger"; }
-		}
-		
-		public bool UseColour {
-			get { return useColour; }
-			set {
-				useColour = false;
-				if (value) try {
-					ConsoleCrayon.ForegroundColor = ConsoleColor.Red;
-					ConsoleCrayon.ResetColor ();
-					useColour = true;
-				} catch { }
-			}
-		}
-	}
+    public string Name {
+      get { return "ConsoleLogger"; }
+    }
+    
+    public bool UseColour {
+      get { return useColour; }
+      set {
+        useColour = false;
+        if (value) try {
+          ConsoleCrayon.ForegroundColor = ConsoleColor.Red;
+          ConsoleCrayon.ResetColor ();
+          useColour = true;
+        } catch { }
+      }
+    }
+  }
 }

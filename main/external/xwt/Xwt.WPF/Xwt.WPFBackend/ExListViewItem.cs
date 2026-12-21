@@ -30,55 +30,55 @@ using System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	public class ExListViewItem
-		: ListViewItem
-	{
-		public ExListViewItem ()
-		{
-			HorizontalContentAlignment = HorizontalAlignment.Stretch;
-		}
+  public class ExListViewItem
+    : ListViewItem
+  {
+    public ExListViewItem ()
+    {
+      HorizontalContentAlignment = HorizontalAlignment.Stretch;
+    }
 
-		protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
-		{
-			if (e.Property.Name == "IsVisible" && IsVisible) {
-				foreach (var column in ((GridView)ListView.View).Columns) {
-					if (!Double.IsNaN (column.Width))
-						continue;
-					
-					column.Width = column.ActualWidth;
-					column.Width = Double.NaN;
-				}
-			}
+    protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+    {
+      if (e.Property.Name == "IsVisible" && IsVisible) {
+        foreach (var column in ((GridView)ListView.View).Columns) {
+          if (!Double.IsNaN (column.Width))
+            continue;
+          
+          column.Width = column.ActualWidth;
+          column.Width = Double.NaN;
+        }
+      }
 
-			base.OnPropertyChanged(e);
-		}
+      base.OnPropertyChanged(e);
+    }
 
-		private ExListView view;
-		protected ExListView ListView {
-			get {
-				if (this.view == null)
-					this.view = FindListView ((FrameworkElement) VisualParent);
+    private ExListView view;
+    protected ExListView ListView {
+      get {
+        if (this.view == null)
+          this.view = FindListView ((FrameworkElement) VisualParent);
 
-				return this.view;
-			}
-		}
+        return this.view;
+      }
+    }
 
-		private ExListView FindListView (FrameworkElement element)
-		{
-			if (element == null)
-				return null;
+    private ExListView FindListView (FrameworkElement element)
+    {
+      if (element == null)
+        return null;
 
-			ExListView view = element as ExListView;
-			if (view != null)
-				return view;
+      ExListView view = element as ExListView;
+      if (view != null)
+        return view;
 
-			return FindListView (element.TemplatedParent as FrameworkElement);
-		}
+      return FindListView (element.TemplatedParent as FrameworkElement);
+    }
 
-		protected override void OnGotFocus (RoutedEventArgs e)
-		{
-			base.OnGotFocus (e);
-			ListView.FocusItem (this);
-		}
-	}
+    protected override void OnGotFocus (RoutedEventArgs e)
+    {
+      base.OnGotFocus (e);
+      ListView.FocusItem (this);
+    }
+  }
 }

@@ -31,9 +31,9 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	public enum Commands {
-		NavigateTo
-	}
+  public enum Commands {
+    NavigateTo
+  }
 
 }
 

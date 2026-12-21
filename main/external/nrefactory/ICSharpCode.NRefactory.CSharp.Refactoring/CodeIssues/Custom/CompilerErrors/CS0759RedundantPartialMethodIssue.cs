@@ -33,59 +33,59 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("CS0759: A partial method implementation is missing a partial method declaration",
-	                   Description = "A partial method must have a defining declaration that defines the signature (name, return type and parameters) of the method. The implementation or method body is optional.",
-	                   Category = IssueCategories.CompilerErrors,
-	                   Severity = Severity.Error)]
-	public class CS0759RedundantPartialMethodIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("CS0759: A partial method implementation is missing a partial method declaration",
+                     Description = "A partial method must have a defining declaration that defines the signature (name, return type and parameters) of the method. The implementation or method body is optional.",
+                     Category = IssueCategories.CompilerErrors,
+                     Severity = Severity.Error)]
+  public class CS0759RedundantPartialMethodIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<CS0759RedundantPartialMethodIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<CS0759RedundantPartialMethodIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				if (!methodDeclaration.HasModifier(Modifiers.Partial))
-					return;
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        if (!methodDeclaration.HasModifier(Modifiers.Partial))
+          return;
 
-				var resolveResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
-				if (resolveResult == null)
-					return;
+        var resolveResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
+        if (resolveResult == null)
+          return;
 
-				var method = (IMethod) resolveResult.Member;
-				if (method == null)
-					return;
+        var method = (IMethod) resolveResult.Member;
+        if (method == null)
+          return;
 
-				if (!method.HasBody)
-					return;
+        if (!method.HasBody)
+          return;
 
-				if (method.Parts.Count == 1) {
-					AddIssue(new CodeIssue(methodDeclaration.NameToken,
-					         string.Format(ctx.TranslateString("CS0759: A partial method `{0}' implementation is missing a partial method declaration"), method.FullName),
-						GetFixAction(methodDeclaration)));
-				}
-			}
+        if (method.Parts.Count == 1) {
+          AddIssue(new CodeIssue(methodDeclaration.NameToken,
+                   string.Format(ctx.TranslateString("CS0759: A partial method `{0}' implementation is missing a partial method declaration"), method.FullName),
+            GetFixAction(methodDeclaration)));
+        }
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				//We never need to visit the children of block statements
-			}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        //We never need to visit the children of block statements
+      }
 
-			CodeAction GetFixAction(MethodDeclaration methodDeclaration)
-			{
-				return new CodeAction(ctx.TranslateString("Remove 'partial'"), script => {
-					script.ChangeModifier (methodDeclaration, methodDeclaration.Modifiers & ~Modifiers.Partial);
-				}, methodDeclaration);
-			}
-		}
-	}
+      CodeAction GetFixAction(MethodDeclaration methodDeclaration)
+      {
+        return new CodeAction(ctx.TranslateString("Remove 'partial'"), script => {
+          script.ChangeModifier (methodDeclaration, methodDeclaration.Modifiers & ~Modifiers.Partial);
+        }, methodDeclaration);
+      }
+    }
+  }
 }
 

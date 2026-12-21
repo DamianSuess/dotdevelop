@@ -2,7 +2,7 @@
 // RazorDom.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,18 +29,18 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Dom
 {
-	public abstract class RazorExpression : XNode
-	{
-		protected RazorExpression (DocumentRegion region) : base (region)
-		{
-		}
+  public abstract class RazorExpression : XNode
+  {
+    protected RazorExpression (DocumentRegion region) : base (region)
+    {
+    }
 
-		protected RazorExpression (DocumentLocation start) : base (start)
-		{
-		}
+    protected RazorExpression (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected RazorExpression ()
-		{
-		}
-	}
+    protected RazorExpression ()
+    {
+    }
+  }
 }

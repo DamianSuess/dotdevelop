@@ -27,21 +27,21 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public partial class TextEntryBackend
-	{
-		public string PlaceholderText {
-			get {
-				using (GLib.Value property = Widget.GetProperty ("placeholder-text")) {
-					string result = (string)property;
-					return result;
-				}
-			}
-			set {
-				using (GLib.Value val = new GLib.Value (value)) {
-					Widget.SetProperty ("placeholder-text", val);
-				}
-			}
-		}
-	}
+  public partial class TextEntryBackend
+  {
+    public string PlaceholderText {
+      get {
+        using (GLib.Value property = Widget.GetProperty ("placeholder-text")) {
+          string result = (string)property;
+          return result;
+        }
+      }
+      set {
+        using (GLib.Value val = new GLib.Value (value)) {
+          Widget.SetProperty ("placeholder-text", val);
+        }
+      }
+    }
+  }
 }
 

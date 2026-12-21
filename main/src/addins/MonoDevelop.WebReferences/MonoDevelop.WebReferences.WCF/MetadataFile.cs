@@ -28,17 +28,17 @@ using System.Xml.Serialization;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	public class MetadataFile
-	{
-		[XmlAttribute]
-		public string FileName { get; set; }
-		[XmlAttribute]
-		public string MetadataType { get; set; }
-		[XmlAttribute]
-		public string ID { get; set; }
-		[XmlAttribute]
-		public string SourceId { get; set; }
-		[XmlAttribute]
-		public string SourceUrl { get; set; }
-	}
+  public class MetadataFile
+  {
+    [XmlAttribute]
+    public string FileName { get; set; }
+    [XmlAttribute]
+    public string MetadataType { get; set; }
+    [XmlAttribute]
+    public string ID { get; set; }
+    [XmlAttribute]
+    public string SourceId { get; set; }
+    [XmlAttribute]
+    public string SourceUrl { get; set; }
+  }
 }

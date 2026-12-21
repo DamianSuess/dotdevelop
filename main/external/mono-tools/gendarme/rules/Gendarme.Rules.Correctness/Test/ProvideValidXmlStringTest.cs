@@ -2,7 +2,7 @@
 // Unit tests for ProvideValidXmlStringRule
 //
 // Authors:
-//	Cedric Vivier <cedricv@neonux.com>
+//  Cedric Vivier <cedricv@neonux.com>
 //
 // Copyright (C) 2009 Cedric Vivier
 //
@@ -39,175 +39,175 @@ using System.Xml.XPath;
 
 namespace Test.Rules.Correctness {
 
-	class XmlCases {
-		const string good1 = "<author>Robert J. Sawyer</author>";
-		const string bad1 = "<author>Robert J. Sawyer</authr>";
+  class XmlCases {
+    const string good1 = "<author>Robert J. Sawyer</author>";
+    const string bad1 = "<author>Robert J. Sawyer</authr>";
 
-		string DoesNotApply1 () {
-			return bad1;
-		}
+    string DoesNotApply1 () {
+      return bad1;
+    }
 
-		void Success0 () {
-			var doc = new XmlDocument ();
-			doc.LoadXml ("<book />");
-		}
+    void Success0 () {
+      var doc = new XmlDocument ();
+      doc.LoadXml ("<book />");
+    }
 
-		void Failure0 () {
-			var doc = new XmlDocument ();
-			doc.LoadXml ("<book>");
-		}
+    void Failure0 () {
+      var doc = new XmlDocument ();
+      doc.LoadXml ("<book>");
+    }
 
-		void Success1 () {
-			var doc = new XmlDocument ();
-			doc.LoadXml (good1);
-		}
+    void Success1 () {
+      var doc = new XmlDocument ();
+      doc.LoadXml (good1);
+    }
 
-		void Failure1 () {
-			var doc = new XmlDocument ();
-			doc.LoadXml (bad1);
-		}
+    void Failure1 () {
+      var doc = new XmlDocument ();
+      doc.LoadXml (bad1);
+    }
 
-		void Success2 (XmlDocumentFragment doc, string xml) {
-			doc.InnerXml = xml;
-		}
+    void Success2 (XmlDocumentFragment doc, string xml) {
+      doc.InnerXml = xml;
+    }
 
-		void Failure2 (XmlDocumentFragment doc) {
-			doc.InnerXml = bad1;
-		}
+    void Failure2 (XmlDocumentFragment doc) {
+      doc.InnerXml = bad1;
+    }
 
-		void Success3 (XPathNavigator nav, string xml) {
-			nav.OuterXml = xml;
-		}
+    void Success3 (XPathNavigator nav, string xml) {
+      nav.OuterXml = xml;
+    }
 
-		void Failure3 (XPathNavigator nav) {
-			nav.OuterXml = bad1;
-		}
+    void Failure3 (XPathNavigator nav) {
+      nav.OuterXml = bad1;
+    }
 
-		void Success4 (XPathNavigator nav, string xml) {
-			nav.AppendChild (xml);
-			nav.AppendChild ();
-			nav.AppendChild (nav);
-			nav.InsertAfter (xml);
-			nav.InsertAfter ();
-			nav.InsertAfter (nav);
-		}
+    void Success4 (XPathNavigator nav, string xml) {
+      nav.AppendChild (xml);
+      nav.AppendChild ();
+      nav.AppendChild (nav);
+      nav.InsertAfter (xml);
+      nav.InsertAfter ();
+      nav.InsertAfter (nav);
+    }
 
-		void Failure4 (XPathNavigator nav) {
-			nav.AppendChild (bad1);
-		}
+    void Failure4 (XPathNavigator nav) {
+      nav.AppendChild (bad1);
+    }
 
-		void Failure4b (XPathNavigator nav) {
-			nav.InsertAfter (bad1);
-		}
+    void Failure4b (XPathNavigator nav) {
+      nav.InsertAfter (bad1);
+    }
 
-		void FailureNull () {
-			var doc = new XmlDocument ();
-			doc.LoadXml (null);
-			doc.InnerXml = null;
-			doc.CreateNavigator ().AppendChild ((string) null);
-		}
+    void FailureNull () {
+      var doc = new XmlDocument ();
+      doc.LoadXml (null);
+      doc.InnerXml = null;
+      doc.CreateNavigator ().AppendChild ((string) null);
+    }
 
-		void FailureEmpty () {
-			var doc = new XmlDocument ();
-			doc.LoadXml ("");
-			doc.InnerXml = "";
-			doc.CreateNavigator ().AppendChild (string.Empty);
-		}
-	}
+    void FailureEmpty () {
+      var doc = new XmlDocument ();
+      doc.LoadXml ("");
+      doc.InnerXml = "";
+      doc.CreateNavigator ().AppendChild (string.Empty);
+    }
+  }
 
-	[TestFixture]
-	public class ProvideValidXmlStringTest : MethodRuleTestFixture<ProvideValidXmlStringRule> {
+  [TestFixture]
+  public class ProvideValidXmlStringTest : MethodRuleTestFixture<ProvideValidXmlStringRule> {
 
-		static bool raisedAnalyzeModuleEvent;
+    static bool raisedAnalyzeModuleEvent;
 
-		[SetUp]
-		public void RaiseAnalyzeModuleEvent ()
-		{
-			if (raisedAnalyzeModuleEvent)
-				return;
+    [SetUp]
+    public void RaiseAnalyzeModuleEvent ()
+    {
+      if (raisedAnalyzeModuleEvent)
+        return;
 
-			raisedAnalyzeModuleEvent = true;
-			((TestRunner) Runner).OnModule (DefinitionLoader.GetTypeDefinition<XmlCases> ().Module);
-		}
+      raisedAnalyzeModuleEvent = true;
+      ((TestRunner) Runner).OnModule (DefinitionLoader.GetTypeDefinition<XmlCases> ().Module);
+    }
 
-		[Test]
-		public void DoesNotApply0 ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply0 ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<XmlCases> ("DoesNotApply1");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<XmlCases> ("DoesNotApply1");
+    }
 
-		[Test]
-		public void Success0 ()
-		{
-			AssertRuleSuccess<XmlCases> ("Success0");
-		}
+    [Test]
+    public void Success0 ()
+    {
+      AssertRuleSuccess<XmlCases> ("Success0");
+    }
 
-		[Test]
-		public void Success1 ()
-		{
-			AssertRuleSuccess<XmlCases> ("Success1");
-		}
+    [Test]
+    public void Success1 ()
+    {
+      AssertRuleSuccess<XmlCases> ("Success1");
+    }
 
-		[Test]
-		public void Success2 ()
-		{
-			AssertRuleSuccess<XmlCases> ("Success2");
-		}
+    [Test]
+    public void Success2 ()
+    {
+      AssertRuleSuccess<XmlCases> ("Success2");
+    }
 
-		[Test]
-		public void Success3 ()
-		{
-			AssertRuleSuccess<XmlCases> ("Success3");
-		}
+    [Test]
+    public void Success3 ()
+    {
+      AssertRuleSuccess<XmlCases> ("Success3");
+    }
 
-		[Test]
-		public void Success4 ()
-		{
-			AssertRuleSuccess<XmlCases> ("Success4");
-		}
+    [Test]
+    public void Success4 ()
+    {
+      AssertRuleSuccess<XmlCases> ("Success4");
+    }
 
-		[Test]
-		public void Failure0 ()
-		{
-			AssertRuleFailure<XmlCases> ("Failure0", 1);
-		}
+    [Test]
+    public void Failure0 ()
+    {
+      AssertRuleFailure<XmlCases> ("Failure0", 1);
+    }
 
-		[Test]
-		public void Failure1 ()
-		{
-			AssertRuleFailure<XmlCases> ("Failure1", 1);
-		}
+    [Test]
+    public void Failure1 ()
+    {
+      AssertRuleFailure<XmlCases> ("Failure1", 1);
+    }
 
-		[Test]
-		public void Failure2 ()
-		{
-			AssertRuleFailure<XmlCases> ("Failure2", 1);
-		}
+    [Test]
+    public void Failure2 ()
+    {
+      AssertRuleFailure<XmlCases> ("Failure2", 1);
+    }
 
-		[Test]
-		public void Failure3 ()
-		{
-			AssertRuleFailure<XmlCases> ("Failure3", 1);
-		}
+    [Test]
+    public void Failure3 ()
+    {
+      AssertRuleFailure<XmlCases> ("Failure3", 1);
+    }
 
-		[Test]
-		public void Failure4 ()
-		{
-			AssertRuleFailure<XmlCases> ("Failure4", 1);
-			AssertRuleFailure<XmlCases> ("Failure4b", 1);
-		}
+    [Test]
+    public void Failure4 ()
+    {
+      AssertRuleFailure<XmlCases> ("Failure4", 1);
+      AssertRuleFailure<XmlCases> ("Failure4b", 1);
+    }
 
-		[Test]
-		public void FailureNullOrEmpty ()
-		{
-			AssertRuleFailure<XmlCases> ("FailureNull", 3);
-			AssertRuleFailure<XmlCases> ("FailureEmpty", 3);
-		}
-	}
+    [Test]
+    public void FailureNullOrEmpty ()
+    {
+      AssertRuleFailure<XmlCases> ("FailureNull", 3);
+      AssertRuleFailure<XmlCases> ("FailureEmpty", 3);
+    }
+  }
 }

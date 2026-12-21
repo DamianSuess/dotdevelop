@@ -32,57 +32,57 @@ using MonoDevelop.Core.Text;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture()]
-	class TextBreakerTests : TextEditorTestBase
-	{
-		[Test()]
-		public void TestTextBreakerWithSingleWord ()
-		{
-			var segments = BreakAllLines ("Word");
-			Assert.That (segments.Count, Is.EqualTo (1));
-			Assert.That (segments [0].Offset, Is.EqualTo (0));
-			Assert.That (segments [0].Length, Is.EqualTo (4));
-		}
+  [TestFixture()]
+  class TextBreakerTests : TextEditorTestBase
+  {
+    [Test()]
+    public void TestTextBreakerWithSingleWord ()
+    {
+      var segments = BreakAllLines ("Word");
+      Assert.That (segments.Count, Is.EqualTo (1));
+      Assert.That (segments [0].Offset, Is.EqualTo (0));
+      Assert.That (segments [0].Length, Is.EqualTo (4));
+    }
 
-		[Test()]
-		public void TestTextBreakerWithSingleWordWrappedInSpaces ()
-		{
-			var segments = BreakAllLines (" Word ");
-			Assert.That (segments.Count, Is.EqualTo (3));
-			Assert.That (segments [0].Offset, Is.EqualTo (0));
-			Assert.That (segments [0].Length, Is.EqualTo (1));
-			Assert.That (segments [1].Offset, Is.EqualTo (1));
-			Assert.That (segments [1].Length, Is.EqualTo (4));
-			Assert.That (segments [2].Offset, Is.EqualTo (5));
-			Assert.That (segments [2].Length, Is.EqualTo (1));
-		}
+    [Test()]
+    public void TestTextBreakerWithSingleWordWrappedInSpaces ()
+    {
+      var segments = BreakAllLines (" Word ");
+      Assert.That (segments.Count, Is.EqualTo (3));
+      Assert.That (segments [0].Offset, Is.EqualTo (0));
+      Assert.That (segments [0].Length, Is.EqualTo (1));
+      Assert.That (segments [1].Offset, Is.EqualTo (1));
+      Assert.That (segments [1].Length, Is.EqualTo (4));
+      Assert.That (segments [2].Offset, Is.EqualTo (5));
+      Assert.That (segments [2].Length, Is.EqualTo (1));
+    }
 
-		[Test()]
-		public void TestTextBreakerWithMultipleLines ()
-		{
-			var segments = BreakAllLines ("SomeText\nTwo Words");
-			Assert.That (segments.Count, Is.EqualTo (4));
-			Assert.That (segments [0].Offset, Is.EqualTo (0));
-			Assert.That (segments [0].Length, Is.EqualTo (8));
-			Assert.That (segments [1].Offset, Is.EqualTo (9));
-			Assert.That (segments [1].Length, Is.EqualTo (3));
-			Assert.That (segments [2].Offset, Is.EqualTo (12));
-			Assert.That (segments [2].Length, Is.EqualTo (1));
-			Assert.That (segments [3].Offset, Is.EqualTo (13));
-			Assert.That (segments [3].Length, Is.EqualTo (5));
-		}
+    [Test()]
+    public void TestTextBreakerWithMultipleLines ()
+    {
+      var segments = BreakAllLines ("SomeText\nTwo Words");
+      Assert.That (segments.Count, Is.EqualTo (4));
+      Assert.That (segments [0].Offset, Is.EqualTo (0));
+      Assert.That (segments [0].Length, Is.EqualTo (8));
+      Assert.That (segments [1].Offset, Is.EqualTo (9));
+      Assert.That (segments [1].Length, Is.EqualTo (3));
+      Assert.That (segments [2].Offset, Is.EqualTo (12));
+      Assert.That (segments [2].Length, Is.EqualTo (1));
+      Assert.That (segments [3].Offset, Is.EqualTo (13));
+      Assert.That (segments [3].Length, Is.EqualTo (5));
+    }
 
-		[Test()]
-		public void Bug666274_CheckLeftHandSideWordBreaking ()
-		{
-			var segments = BreakAllLines ("			//Set points in panel");
-			Assert.That(segments.Count, Is.EqualTo(12));
-		}
+    [Test()]
+    public void Bug666274_CheckLeftHandSideWordBreaking ()
+    {
+      var segments = BreakAllLines ("			//Set points in panel");
+      Assert.That(segments.Count, Is.EqualTo(12));
+    }
 
-		[Test()]
-		public void Bug666274_CheckRightHandSideWordBreaking ()
-		{
-			var segments = BreakAllLines (@"			if (WarFoundryCore.CurrentArmy != null)
+    [Test()]
+    public void Bug666274_CheckRightHandSideWordBreaking ()
+    {
+      var segments = BreakAllLines (@"			if (WarFoundryCore.CurrentArmy != null)
 			{
 				lblTotalPoints.Text = Translation.GetTranslation(""statusPanelPoints"", ""{0}pts of {1} pts"", WarFoundryCore.CurrentArmy.Points, WarFoundryCore.CurrentArmy.MaxPoints);
 			}
@@ -90,23 +90,23 @@ namespace Mono.TextEditor.Tests
 			{
 				lblTotalPoints.Text = """";
 			}");
-			Assert.That (segments.Count, Is.EqualTo (97));
-		}
+      Assert.That (segments.Count, Is.EqualTo (97));
+    }
 
-		public TextEditorData CreateData (string editorText)
-		{
-			return new TextEditorData (new TextDocument (editorText));
-		}
+    public TextEditorData CreateData (string editorText)
+    {
+      return new TextEditorData (new TextDocument (editorText));
+    }
 
-		public List<ISegment> BreakAllLines (String editorText)
-		{
-			return BreakAllLines (CreateData (editorText));
-		}
+    public List<ISegment> BreakAllLines (String editorText)
+    {
+      return BreakAllLines (CreateData (editorText));
+    }
 
-		public List<ISegment> BreakAllLines (TextEditorData data)
-		{
-			return TextBreaker.BreakLinesIntoWords (data.Document, 1, data.LineCount, false);
-		}
-	}
+    public List<ISegment> BreakAllLines (TextEditorData data)
+    {
+      return TextBreaker.BreakLinesIntoWords (data.Document, 1, data.LineCount, false);
+    }
+  }
 }
 

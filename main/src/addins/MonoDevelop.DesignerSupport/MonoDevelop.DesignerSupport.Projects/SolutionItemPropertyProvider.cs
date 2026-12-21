@@ -31,19 +31,19 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DesignerSupport.Projects
 {
-	class SolutionItemPropertyProvider: IPropertyProvider
-	{
-		public object CreateProvider (object obj)
-		{
-			if (obj is WorkspaceItem)
-				return new WorkspaceItemDescriptor ((WorkspaceItem)obj);
-			else
-				return new SolutionItemDescriptor ((SolutionFolderItem)obj);
-		}
+  class SolutionItemPropertyProvider: IPropertyProvider
+  {
+    public object CreateProvider (object obj)
+    {
+      if (obj is WorkspaceItem)
+        return new WorkspaceItemDescriptor ((WorkspaceItem)obj);
+      else
+        return new SolutionItemDescriptor ((SolutionFolderItem)obj);
+    }
 
-		public bool SupportsObject (object obj)
-		{
-			return obj is SolutionFolderItem || obj is WorkspaceItem;
-		}
-	}
+    public bool SupportsObject (object obj)
+    {
+      return obj is SolutionFolderItem || obj is WorkspaceItem;
+    }
+  }
 }

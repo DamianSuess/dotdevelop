@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CopyCommentsFromInterfaceTest : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<CopyCommentsFromInterface>(@"
+  [TestFixture]
+  public class CopyCommentsFromInterfaceTest : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<CopyCommentsFromInterface>(@"
 interface ITest
 {
 	///sssss
@@ -59,12 +59,12 @@ class TestClass : ITest
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void TestMultiCase()
-		{
-			Test<CopyCommentsFromInterface>(@"
+    }
+    
+    [Test]
+    public void TestMultiCase()
+    {
+      Test<CopyCommentsFromInterface>(@"
 interface ITest
 {
 	///sssss
@@ -91,12 +91,12 @@ class TestClass : ITest
 	{
 	}
 }");
-		}	
+    }  
 
-		[Ignore]
-		public void TestNoProblem()
-		{
-			Test<CopyCommentsFromInterface>(@"
+    [Ignore]
+    public void TestNoProblem()
+    {
+      Test<CopyCommentsFromInterface>(@"
 interface ITest
 {
 	void Method ();
@@ -117,6 +117,6 @@ class TestClass : ITest
 	{
 	}
 }");
-		}	
-	}
+    }  
+  }
 }

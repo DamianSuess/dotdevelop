@@ -29,15 +29,15 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	interface IShellDocumentToolbar
-	{
-		void Add (Control control, bool fill, int padding);
-		void AddSpace ();
-		void Insert (Control w, int index);
-		void Remove (Control widget);
-		bool Visible { get; set; }
-		void ShowAll ();
-		bool Sensitive { get; set; }
-		Control [] Children { get; }
-	}
+  interface IShellDocumentToolbar
+  {
+    void Add (Control control, bool fill, int padding);
+    void AddSpace ();
+    void Insert (Control w, int index);
+    void Remove (Control widget);
+    bool Visible { get; set; }
+    void ShowAll ();
+    bool Sensitive { get; set; }
+    Control [] Children { get; }
+  }
 }

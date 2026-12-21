@@ -27,21 +27,21 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IScrollbarBackend: IWidgetBackend
-	{
-		/// <summary>
-		/// Initializes the paned
-		/// </summary>
-		/// <param name='dir'>
-		/// Orientation of the paned
-		/// </param>
-		void Initialize (Orientation dir);
+  public interface IScrollbarBackend: IWidgetBackend
+  {
+    /// <summary>
+    /// Initializes the paned
+    /// </summary>
+    /// <param name='dir'>
+    /// Orientation of the paned
+    /// </param>
+    void Initialize (Orientation dir);
 
-		/// <summary>
-		/// Gets the adjustment object bound to the scrollbar
-		/// </summary>
-		/// <returns>The adjustment.</returns>
-		IScrollAdjustmentBackend CreateAdjustment ();
-	}
+    /// <summary>
+    /// Gets the adjustment object bound to the scrollbar
+    /// </summary>
+    /// <returns>The adjustment.</returns>
+    IScrollAdjustmentBackend CreateAdjustment ();
+  }
 }
 

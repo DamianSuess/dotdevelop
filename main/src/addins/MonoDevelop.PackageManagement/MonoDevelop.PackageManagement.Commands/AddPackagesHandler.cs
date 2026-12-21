@@ -26,18 +26,18 @@
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal class AddPackagesHandler : PackagesCommandHandler
-	{
-		protected override void Run ()
-		{
-			var runner = new ManagePackagesDialogRunner ();
-			runner.Run (GetSelectedDotNetProject ());
-		}
+  internal class AddPackagesHandler : PackagesCommandHandler
+  {
+    protected override void Run ()
+    {
+      var runner = new ManagePackagesDialogRunner ();
+      runner.Run (GetSelectedDotNetProject ());
+    }
 
-		protected override bool IsEnabled ()
-		{
-			return IsDotNetProjectSelected ();
-		}
-	}
+    protected override bool IsEnabled ()
+    {
+      return IsDotNetProjectSelected ();
+    }
+  }
 }
 

@@ -27,22 +27,22 @@ using System;
 
 namespace MonoDevelop.Core.ProgressMonitoring
 {
-	public class ConsoleProjectLoadProgressMonitor : ProjectLoadProgressMonitor
-	{
-		public ConsoleProjectLoadProgressMonitor (ConsoleProgressMonitor monitor)
-		{
-			AddFollowerMonitor (monitor);
-		}
+  public class ConsoleProjectLoadProgressMonitor : ProjectLoadProgressMonitor
+  {
+    public ConsoleProjectLoadProgressMonitor (ConsoleProgressMonitor monitor)
+    {
+      AddFollowerMonitor (monitor);
+    }
 
-		public override MonoDevelop.Projects.Extensions.MigrationType ShouldMigrateProject ()
-		{
-			Console.WriteLine ("Warning: One or more projects in this solution cannot be ");
-			Console.WriteLine ("compiled unless they are migrated to a newer format. Please ");
-			Console.WriteLine ("open the solution in an IDE and migrate the project so that ");
-			Console.WriteLine ("the solution can be compiled.");
-			
-			return MonoDevelop.Projects.Extensions.MigrationType.Ignore;
-		}
-	}
+    public override MonoDevelop.Projects.Extensions.MigrationType ShouldMigrateProject ()
+    {
+      Console.WriteLine ("Warning: One or more projects in this solution cannot be ");
+      Console.WriteLine ("compiled unless they are migrated to a newer format. Please ");
+      Console.WriteLine ("open the solution in an IDE and migrate the project so that ");
+      Console.WriteLine ("the solution can be compiled.");
+      
+      return MonoDevelop.Projects.Extensions.MigrationType.Ignore;
+    }
+  }
 }
 

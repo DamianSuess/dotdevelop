@@ -28,10 +28,10 @@ using MonoDevelop.Core.Execution;
 
 namespace IdeUnitTests
 {
-	public class MockOutputProgressMonitor: OutputProgressMonitor
-	{
-		public OperationConsole MockOperationConsole { get; set; } = new MockOperationConsole ();
+  public class MockOutputProgressMonitor: OutputProgressMonitor
+  {
+    public OperationConsole MockOperationConsole { get; set; } = new MockOperationConsole ();
 
-		public override OperationConsole Console => MockOperationConsole;
-	}
+    public override OperationConsole Console => MockOperationConsole;
+  }
 }

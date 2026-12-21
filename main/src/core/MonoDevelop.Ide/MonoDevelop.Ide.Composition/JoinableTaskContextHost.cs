@@ -34,16 +34,16 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Composition
 {
-	[Export]
-	internal class JoinableTaskContextHost
-	{
-		[Export]
-		private JoinableTaskContext JoinableTaskContext { get; set; }
+  [Export]
+  internal class JoinableTaskContextHost
+  {
+    [Export]
+    private JoinableTaskContext JoinableTaskContext { get; set; }
 
-		[ImportingConstructor]
-		public JoinableTaskContextHost ()
-		{
-			JoinableTaskContext = new JoinableTaskContext (Runtime.MainThread, Runtime.MainSynchronizationContext);
-		}
-	}
+    [ImportingConstructor]
+    public JoinableTaskContextHost ()
+    {
+      JoinableTaskContext = new JoinableTaskContext (Runtime.MainThread, Runtime.MainSynchronizationContext);
+    }
+  }
 }

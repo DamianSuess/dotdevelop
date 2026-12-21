@@ -29,130 +29,130 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.Ide.Editor
 {
-	/// <summary>
-	/// An (Begin, End) pair representing a document span. It's a TextSegment working with lines &amp; columns instead of offsets.
-	/// </summary>
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public readonly struct DocumentRegion : IEquatable<DocumentRegion>
-	{
-		public static readonly DocumentRegion Empty = new DocumentRegion (0, 0, 0, 0);
+  /// <summary>
+  /// An (Begin, End) pair representing a document span. It's a TextSegment working with lines &amp; columns instead of offsets.
+  /// </summary>
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public readonly struct DocumentRegion : IEquatable<DocumentRegion>
+  {
+    public static readonly DocumentRegion Empty = new DocumentRegion (0, 0, 0, 0);
 
-		/// <summary>
-		/// Gets a value indicating whether this DocumentRegion is empty.
-		/// </summary>
-		public bool IsEmpty {
-			get {
-				return BeginLine < 1;
-			}
-		}
-		public int BeginLine { get; }
-		public int BeginColumn { get; }
-		public int EndLine { get; }
-		public int EndColumn { get; }
+    /// <summary>
+    /// Gets a value indicating whether this DocumentRegion is empty.
+    /// </summary>
+    public bool IsEmpty {
+      get {
+        return BeginLine < 1;
+      }
+    }
+    public int BeginLine { get; }
+    public int BeginColumn { get; }
+    public int EndLine { get; }
+    public int EndColumn { get; }
 
-		public DocumentLocation Begin {
-			get {
-				return new DocumentLocation (BeginLine, BeginColumn);
-			}
-		}
-		
-		public DocumentLocation End {
-			get {
-				return new DocumentLocation (EndLine, EndColumn);
-			}
-		}
+    public DocumentLocation Begin {
+      get {
+        return new DocumentLocation (BeginLine, BeginColumn);
+      }
+    }
+    
+    public DocumentLocation End {
+      get {
+        return new DocumentLocation (EndLine, EndColumn);
+      }
+    }
 
-		public DocumentRegion (int beginLine, int beginColumn, int endLine, int endColumn)
-		{
-			this.BeginLine = beginLine;
-			this.BeginColumn = beginColumn;
-			this.EndLine = endLine;
-			this.EndColumn = endColumn;
-		}
-		
-		public DocumentRegion (DocumentLocation begin, DocumentLocation end)
-		{
-			BeginLine = begin.Line;
-			BeginColumn = begin.Column;
-			EndLine = end.Line;
-			EndColumn = end.Column;
-		}
+    public DocumentRegion (int beginLine, int beginColumn, int endLine, int endColumn)
+    {
+      this.BeginLine = beginLine;
+      this.BeginColumn = beginColumn;
+      this.EndLine = endLine;
+      this.EndColumn = endColumn;
+    }
+    
+    public DocumentRegion (DocumentLocation begin, DocumentLocation end)
+    {
+      BeginLine = begin.Line;
+      BeginColumn = begin.Column;
+      EndLine = end.Line;
+      EndColumn = end.Column;
+    }
 
-		public bool Contains (DocumentLocation location)
-		{
-			return Begin <= location && location < End;
-		}
-		
-		public bool Contains (int line, int column)
-		{
-			return Contains (new DocumentLocation (line, column));
-		}
+    public bool Contains (DocumentLocation location)
+    {
+      return Begin <= location && location < End;
+    }
+    
+    public bool Contains (int line, int column)
+    {
+      return Contains (new DocumentLocation (line, column));
+    }
 
-		public bool IsInside (DocumentLocation location)
-		{
-			return Begin <= location && location <= End;
-		}
+    public bool IsInside (DocumentLocation location)
+    {
+      return Begin <= location && location <= End;
+    }
 
-		public bool IsInside (int line, int column)
-		{
-			return IsInside (new DocumentLocation (line, column));
-		}
+    public bool IsInside (int line, int column)
+    {
+      return IsInside (new DocumentLocation (line, column));
+    }
 
-		public override bool Equals (object obj)
-		{
-			return obj is DocumentRegion && Equals ((DocumentRegion)obj);
-		}
+    public override bool Equals (object obj)
+    {
+      return obj is DocumentRegion && Equals ((DocumentRegion)obj);
+    }
 
-		public override int GetHashCode ()
-		{
-			return unchecked (Begin.GetHashCode () ^ End.GetHashCode ());
-		}
+    public override int GetHashCode ()
+    {
+      return unchecked (Begin.GetHashCode () ^ End.GetHashCode ());
+    }
 
-		public bool Equals (DocumentRegion other)
-		{
-			return Begin == other.Begin && End == other.End;
-		}
+    public bool Equals (DocumentRegion other)
+    {
+      return Begin == other.Begin && End == other.End;
+    }
 
-		public static bool operator == (DocumentRegion left, DocumentRegion right)
-		{
-			return left.Equals(right);
-		}
-		
-		public static bool operator != (DocumentRegion left, DocumentRegion right)
-		{
-			return !left.Equals(right);
-		}
+    public static bool operator == (DocumentRegion left, DocumentRegion right)
+    {
+      return left.Equals(right);
+    }
+    
+    public static bool operator != (DocumentRegion left, DocumentRegion right)
+    {
+      return !left.Equals(right);
+    }
 
-		public TextSegment GetSegment (TextEditor document)
-		{
-			if (document == null)
-				throw new ArgumentNullException ("document");
-			var begin = document.LocationToOffset (Begin);
-			var end = document.LocationToOffset (End);
-			return new TextSegment (begin, end - begin);
-		}
+    public TextSegment GetSegment (TextEditor document)
+    {
+      if (document == null)
+        throw new ArgumentNullException ("document");
+      var begin = document.LocationToOffset (Begin);
+      var end = document.LocationToOffset (End);
+      return new TextSegment (begin, end - begin);
+    }
 
-		public static implicit operator Microsoft.CodeAnalysis.Text.LinePositionSpan (DocumentRegion location)
-		{
-			return new Microsoft.CodeAnalysis.Text.LinePositionSpan (location.Begin, location.End);
-		}
+    public static implicit operator Microsoft.CodeAnalysis.Text.LinePositionSpan (DocumentRegion location)
+    {
+      return new Microsoft.CodeAnalysis.Text.LinePositionSpan (location.Begin, location.End);
+    }
 
-		public static implicit operator DocumentRegion(Microsoft.CodeAnalysis.Text.LinePositionSpan location)
-		{
-			return new DocumentRegion (location.Start, location.End);
-		}
-
-
-		public static implicit operator DocumentRegion(FileLinePositionSpan location)
-		{
-			return new DocumentRegion (location.StartLinePosition, location.EndLinePosition);
-		}
+    public static implicit operator DocumentRegion(Microsoft.CodeAnalysis.Text.LinePositionSpan location)
+    {
+      return new DocumentRegion (location.Start, location.End);
+    }
 
 
-		public override string ToString ()
-		{
-			return string.Format ("[DocumentRegion: Begin={0}, End={1}]", Begin, End);
-		}
-	}
+    public static implicit operator DocumentRegion(FileLinePositionSpan location)
+    {
+      return new DocumentRegion (location.StartLinePosition, location.EndLinePosition);
+    }
+
+
+    public override string ToString ()
+    {
+      return string.Format ("[DocumentRegion: Begin={0}, End={1}]", Begin, End);
+    }
+  }
 }
 

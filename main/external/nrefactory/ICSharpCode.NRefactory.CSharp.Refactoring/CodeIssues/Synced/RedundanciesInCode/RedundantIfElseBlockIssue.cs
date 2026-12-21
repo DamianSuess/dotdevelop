@@ -30,88 +30,88 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant 'else' keyword",
-	                  Description = "Redundant 'else' keyword.",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
-	                  IsEnabledByDefault = false,
-	                  AnalysisDisableKeyword = "RedundantIfElseBlock")]
-	public class RedundantIfElseBlockIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant 'else' keyword",
+                    Description = "Redundant 'else' keyword.",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
+                    IsEnabledByDefault = false,
+                    AnalysisDisableKeyword = "RedundantIfElseBlock")]
+  public class RedundantIfElseBlockIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantIfElseBlockIssue>
-		{
-			readonly LocalDeclarationSpaceVisitor declarationSpaceVisitor;
+    class GatherVisitor : GatherVisitorBase<RedundantIfElseBlockIssue>
+    {
+      readonly LocalDeclarationSpaceVisitor declarationSpaceVisitor;
 
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-				this.declarationSpaceVisitor = new LocalDeclarationSpaceVisitor();
-			}
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+        this.declarationSpaceVisitor = new LocalDeclarationSpaceVisitor();
+      }
 
-			public override void VisitSyntaxTree(SyntaxTree syntaxTree)
-			{
-				syntaxTree.AcceptVisitor(declarationSpaceVisitor);
-				base.VisitSyntaxTree(syntaxTree);
-			}
+      public override void VisitSyntaxTree(SyntaxTree syntaxTree)
+      {
+        syntaxTree.AcceptVisitor(declarationSpaceVisitor);
+        base.VisitSyntaxTree(syntaxTree);
+      }
 
-			bool ElseIsRedundantControlFlow(IfElseStatement ifElseStatement)
-			{
-				if (ifElseStatement.FalseStatement.IsNull || ifElseStatement.Parent is IfElseStatement)
-					return false;
-				var blockStatement = ifElseStatement.FalseStatement as BlockStatement;
-				if (blockStatement != null && blockStatement.Statements.Count == 0)
-					return true;
-				var reachability = ctx.CreateReachabilityAnalysis(ifElseStatement.TrueStatement);
-				return !reachability.IsEndpointReachable(ifElseStatement.TrueStatement);
-			}
+      bool ElseIsRedundantControlFlow(IfElseStatement ifElseStatement)
+      {
+        if (ifElseStatement.FalseStatement.IsNull || ifElseStatement.Parent is IfElseStatement)
+          return false;
+        var blockStatement = ifElseStatement.FalseStatement as BlockStatement;
+        if (blockStatement != null && blockStatement.Statements.Count == 0)
+          return true;
+        var reachability = ctx.CreateReachabilityAnalysis(ifElseStatement.TrueStatement);
+        return !reachability.IsEndpointReachable(ifElseStatement.TrueStatement);
+      }
 
-			bool HasConflictingNames(AstNode targetContext, AstNode currentContext)
-			{
-				var targetSpace = declarationSpaceVisitor.GetDeclarationSpace(targetContext);
-				var currentSpace = declarationSpaceVisitor.GetDeclarationSpace(currentContext);
-				foreach (var name in currentSpace.DeclaredNames) {
-					var isUsed = targetSpace.GetNameDeclarations(name).Any(node => node.Ancestors.Any(n => n == currentContext));
-					if (isUsed)
-						return true;
-				}
-				return false;
-			}
-			public override void VisitIfElseStatement (IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
+      bool HasConflictingNames(AstNode targetContext, AstNode currentContext)
+      {
+        var targetSpace = declarationSpaceVisitor.GetDeclarationSpace(targetContext);
+        var currentSpace = declarationSpaceVisitor.GetDeclarationSpace(currentContext);
+        foreach (var name in currentSpace.DeclaredNames) {
+          var isUsed = targetSpace.GetNameDeclarations(name).Any(node => node.Ancestors.Any(n => n == currentContext));
+          if (isUsed)
+            return true;
+        }
+        return false;
+      }
+      public override void VisitIfElseStatement (IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
 
-				if (!ElseIsRedundantControlFlow(ifElseStatement) || HasConflictingNames(ifElseStatement.Parent, ifElseStatement.FalseStatement))
-					return;
+        if (!ElseIsRedundantControlFlow(ifElseStatement) || HasConflictingNames(ifElseStatement.Parent, ifElseStatement.FalseStatement))
+          return;
 
-				AddIssue(new CodeIssue(ifElseStatement.ElseToken, ctx.TranslateString("Redundant 'else' keyword"), ctx.TranslateString("Remove redundant 'else'"), script =>  {
-					int start = script.GetCurrentOffset(ifElseStatement.ElseToken.GetPrevNode(n => !(n is NewLineNode)).EndLocation);
-					int end;
-					var blockStatement = ifElseStatement.FalseStatement as BlockStatement;
-					if (blockStatement != null) {
-						if (blockStatement.Statements.Count == 0) {
-							// remove empty block
-							end = script.GetCurrentOffset(blockStatement.LBraceToken.StartLocation);
-							script.Remove(blockStatement);
-						}
-						else {
-							// remove block braces
-							end = script.GetCurrentOffset(blockStatement.LBraceToken.EndLocation);
-							script.Remove(blockStatement.RBraceToken);
-						}
-					}
-					else {
-						end = script.GetCurrentOffset(ifElseStatement.ElseToken.EndLocation);
-					}
-					if (end > start)
-						script.RemoveText(start, end - start);
-					script.FormatText(ifElseStatement.Parent);
-				}) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+        AddIssue(new CodeIssue(ifElseStatement.ElseToken, ctx.TranslateString("Redundant 'else' keyword"), ctx.TranslateString("Remove redundant 'else'"), script =>  {
+          int start = script.GetCurrentOffset(ifElseStatement.ElseToken.GetPrevNode(n => !(n is NewLineNode)).EndLocation);
+          int end;
+          var blockStatement = ifElseStatement.FalseStatement as BlockStatement;
+          if (blockStatement != null) {
+            if (blockStatement.Statements.Count == 0) {
+              // remove empty block
+              end = script.GetCurrentOffset(blockStatement.LBraceToken.StartLocation);
+              script.Remove(blockStatement);
+            }
+            else {
+              // remove block braces
+              end = script.GetCurrentOffset(blockStatement.LBraceToken.EndLocation);
+              script.Remove(blockStatement.RBraceToken);
+            }
+          }
+          else {
+            end = script.GetCurrentOffset(ifElseStatement.ElseToken.EndLocation);
+          }
+          if (end > start)
+            script.RemoveText(start, end - start);
+          script.FormatText(ifElseStatement.Parent);
+        }) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

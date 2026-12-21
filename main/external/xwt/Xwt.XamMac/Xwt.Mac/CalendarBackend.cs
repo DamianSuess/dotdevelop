@@ -3,7 +3,7 @@
 //
 // Author:
 //       Ezequiel Taranto <ezequiel89@gmail.com>
-//		 Claudio Rodrigo Pereyra Diaz <claudiorodrigo@pereyeradiaz.com.ar>
+//     Claudio Rodrigo Pereyra Diaz <claudiorodrigo@pereyeradiaz.com.ar>
 //
 // Copyright (c) 2015 Hamekoz
 //
@@ -31,104 +31,104 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class CalendarBackend: ViewBackend<NSDatePicker,ICalendarEventSink>, ICalendarBackend
-	{
-		public CalendarBackend ()
-		{
-		}
+  public class CalendarBackend: ViewBackend<NSDatePicker,ICalendarEventSink>, ICalendarBackend
+  {
+    public CalendarBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			ViewObject = new MacCalendar ();
-		}
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      ViewObject = new MacCalendar ();
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is CalendarEvent)
-				Widget.Activated += HandleValueChanged;
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is CalendarEvent)
+        Widget.Activated += HandleValueChanged;
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is CalendarEvent)
-				Widget.Activated -= HandleValueChanged;
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is CalendarEvent)
+        Widget.Activated -= HandleValueChanged;
+    }
 
-		void HandleActivated (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (((ICalendarEventSink)EventSink).OnValueChanged);
-		}
+    void HandleActivated (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (((ICalendarEventSink)EventSink).OnValueChanged);
+    }
 
-		// NSDate timezone workaround: cache and restore the DateTimeKind of the
-		// users DateTime objects, since all conversions between DateTime and NSDate
-		// are in UTC (see https://github.com/mono/maccore/blob/master/src/Foundation/NSDate.cs).
-		DateTimeKind userDateKind = DateTimeKind.Unspecified;
-		DateTimeKind userMinDateKind = DateTimeKind.Unspecified;
-		DateTimeKind userMaxDateKind = DateTimeKind.Unspecified;
+    // NSDate timezone workaround: cache and restore the DateTimeKind of the
+    // users DateTime objects, since all conversions between DateTime and NSDate
+    // are in UTC (see https://github.com/mono/maccore/blob/master/src/Foundation/NSDate.cs).
+    DateTimeKind userDateKind = DateTimeKind.Unspecified;
+    DateTimeKind userMinDateKind = DateTimeKind.Unspecified;
+    DateTimeKind userMaxDateKind = DateTimeKind.Unspecified;
 
-		public DateTime Date {
-			get {
-				if (userDateKind == DateTimeKind.Utc)
-					return ((DateTime)Widget.DateValue).ToUniversalTime ();
-				// handle DateTimeKind.Unspecified and DateTimeKind.Local the same way
-				// like its done by System.TimeZone.ToUniversalTime when setting the Date.
-				return new DateTime(((DateTime)Widget.DateValue).ToLocalTime ().Ticks, userDateKind);
-			}
-			set {
-				userDateKind = value.Kind;
-				Widget.DateValue = (NSDate)value.ToUniversalTime ();
-			}
-		}
+    public DateTime Date {
+      get {
+        if (userDateKind == DateTimeKind.Utc)
+          return ((DateTime)Widget.DateValue).ToUniversalTime ();
+        // handle DateTimeKind.Unspecified and DateTimeKind.Local the same way
+        // like its done by System.TimeZone.ToUniversalTime when setting the Date.
+        return new DateTime(((DateTime)Widget.DateValue).ToLocalTime ().Ticks, userDateKind);
+      }
+      set {
+        userDateKind = value.Kind;
+        Widget.DateValue = (NSDate)value.ToUniversalTime ();
+      }
+    }
 
-		public DateTime MinimumDate {
-			get {
-				if (userMinDateKind == DateTimeKind.Utc)
-					return ((DateTime)Widget.MinDate).ToUniversalTime ();
-				return new DateTime(((DateTime)Widget.MinDate).ToLocalTime ().Ticks, userMinDateKind);
-			}
-			set {
-				userMinDateKind = value.Kind;
-				Widget.MinDate = (NSDate)value.ToUniversalTime ();
-			}
-		}
+    public DateTime MinimumDate {
+      get {
+        if (userMinDateKind == DateTimeKind.Utc)
+          return ((DateTime)Widget.MinDate).ToUniversalTime ();
+        return new DateTime(((DateTime)Widget.MinDate).ToLocalTime ().Ticks, userMinDateKind);
+      }
+      set {
+        userMinDateKind = value.Kind;
+        Widget.MinDate = (NSDate)value.ToUniversalTime ();
+      }
+    }
 
-		public DateTime MaximumDate {
-			get {
-				if (userMaxDateKind == DateTimeKind.Utc)
-					return ((DateTime)Widget.MaxDate).ToUniversalTime ();
-				return new DateTime(((DateTime)Widget.MaxDate).ToLocalTime ().Ticks, userMaxDateKind);
-			}
-			set {
-				userMaxDateKind = value.Kind;
-				Widget.MaxDate = (NSDate)value.ToUniversalTime ();
-			}
-		}
+    public DateTime MaximumDate {
+      get {
+        if (userMaxDateKind == DateTimeKind.Utc)
+          return ((DateTime)Widget.MaxDate).ToUniversalTime ();
+        return new DateTime(((DateTime)Widget.MaxDate).ToLocalTime ().Ticks, userMaxDateKind);
+      }
+      set {
+        userMaxDateKind = value.Kind;
+        Widget.MaxDate = (NSDate)value.ToUniversalTime ();
+      }
+    }
 
-		void HandleValueChanged (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnValueChanged);
-		}
-	}
+    void HandleValueChanged (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnValueChanged);
+    }
+  }
 
-	class MacCalendar: NSDatePicker, IViewObject
-	{
-		public ViewBackend Backend { get; set; }
+  class MacCalendar: NSDatePicker, IViewObject
+  {
+    public ViewBackend Backend { get; set; }
 
-		public NSView View { get { return this; } }
+    public NSView View { get { return this; } }
 
-		public MacCalendar ()
-		{
-			DatePickerStyle = NSDatePickerStyle.ClockAndCalendar;
-			DatePickerMode = NSDatePickerMode.Single;
-			Bordered = true;
-			DatePickerElements = NSDatePickerElementFlags.YearMonthDateDay;
-			DrawsBackground = true;
-			MinDate = (NSDate)DateTime.MinValue.ToUniversalTime ();
-			MaxDate = (NSDate)DateTime.MaxValue.ToUniversalTime ();
-		}
-	}
+    public MacCalendar ()
+    {
+      DatePickerStyle = NSDatePickerStyle.ClockAndCalendar;
+      DatePickerMode = NSDatePickerMode.Single;
+      Bordered = true;
+      DatePickerElements = NSDatePickerElementFlags.YearMonthDateDay;
+      DrawsBackground = true;
+      MinDate = (NSDate)DateTime.MinValue.ToUniversalTime ();
+      MaxDate = (NSDate)DateTime.MaxValue.ToUniversalTime ();
+    }
+  }
 }
 

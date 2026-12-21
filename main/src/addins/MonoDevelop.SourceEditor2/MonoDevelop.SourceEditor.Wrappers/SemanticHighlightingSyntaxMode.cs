@@ -39,152 +39,152 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.SourceEditor.Wrappers
 {
-	sealed class SemanticHighlightingSyntaxMode : ISyntaxHighlighting
-	{
-		readonly ExtensibleTextEditor editor;
-		readonly ISyntaxHighlighting syntaxMode;
-		SemanticHighlighting semanticHighlighting;
+  sealed class SemanticHighlightingSyntaxMode : ISyntaxHighlighting
+  {
+    readonly ExtensibleTextEditor editor;
+    readonly ISyntaxHighlighting syntaxMode;
+    SemanticHighlighting semanticHighlighting;
 
-		public ISyntaxHighlighting UnderlyingSyntaxMode {
-			get {
-				return this.syntaxMode;
-			}
-		}
+    public ISyntaxHighlighting UnderlyingSyntaxMode {
+      get {
+        return this.syntaxMode;
+      }
+    }
 
-		internal class StyledTreeSegment : Mono.TextEditor.TreeSegment
-		{
-			public string Style {
-				get;
-				private set;
-			}
+    internal class StyledTreeSegment : Mono.TextEditor.TreeSegment
+    {
+      public string Style {
+        get;
+        private set;
+      }
 
-			public StyledTreeSegment (int offset, int length, string style) : base (offset, length)
-			{
-				Style = style;
-			}
+      public StyledTreeSegment (int offset, int length, string style) : base (offset, length)
+      {
+        Style = style;
+      }
 
-			public override string ToString ()
-			{
-				return string.Format ($"[StyledTreeSegment: Offset={Offset}, Length={Length}, Style={Style}]");
-			}
-		}
+      public override string ToString ()
+      {
+        return string.Format ($"[StyledTreeSegment: Offset={Offset}, Length={Length}, Style={Style}]");
+      }
+    }
 
-		class HighlightingSegmentTree : Mono.TextEditor.SegmentTree<StyledTreeSegment>
-		{
+    class HighlightingSegmentTree : Mono.TextEditor.SegmentTree<StyledTreeSegment>
+    {
 
-			public void AddStyle (MonoDevelop.Core.Text.ISegment segment, string style)
-			{
-				if (IsDirty)
-					return;
-				Add (new StyledTreeSegment (segment.Offset, segment.Length, style));
-			}
-		}
+      public void AddStyle (MonoDevelop.Core.Text.ISegment segment, string style)
+      {
+        if (IsDirty)
+          return;
+        Add (new StyledTreeSegment (segment.Offset, segment.Length, style));
+      }
+    }
 
-		bool isDisposed;
+    bool isDisposed;
 
-		public SemanticHighlightingSyntaxMode (ExtensibleTextEditor editor, ISyntaxHighlighting syntaxMode, SemanticHighlighting semanticHighlighting)
-		{
-			if (editor == null)
-				throw new ArgumentNullException ("editor");
-			if (syntaxMode == null)
-				throw new ArgumentNullException ("syntaxMode");
-			if (semanticHighlighting == null)
-				throw new ArgumentNullException ("semanticHighlighting");
-			this.editor = editor;
-			this.semanticHighlighting = semanticHighlighting;
-			this.syntaxMode = syntaxMode;
-			semanticHighlighting.SemanticHighlightingUpdated += SemanticHighlighting_SemanticHighlightingUpdated;
-		}
+    public SemanticHighlightingSyntaxMode (ExtensibleTextEditor editor, ISyntaxHighlighting syntaxMode, SemanticHighlighting semanticHighlighting)
+    {
+      if (editor == null)
+        throw new ArgumentNullException ("editor");
+      if (syntaxMode == null)
+        throw new ArgumentNullException ("syntaxMode");
+      if (semanticHighlighting == null)
+        throw new ArgumentNullException ("semanticHighlighting");
+      this.editor = editor;
+      this.semanticHighlighting = semanticHighlighting;
+      this.syntaxMode = syntaxMode;
+      semanticHighlighting.SemanticHighlightingUpdated += SemanticHighlighting_SemanticHighlightingUpdated;
+    }
 
-		public void UpdateSemanticHighlighting (SemanticHighlighting newHighlighting)
-		{
-			if (isDisposed)
-				return;
-			if (semanticHighlighting !=null)
-				semanticHighlighting.SemanticHighlightingUpdated -= SemanticHighlighting_SemanticHighlightingUpdated;
-			semanticHighlighting = newHighlighting;
-			if (semanticHighlighting !=null)
-				semanticHighlighting.SemanticHighlightingUpdated += SemanticHighlighting_SemanticHighlightingUpdated;
-		}
+    public void UpdateSemanticHighlighting (SemanticHighlighting newHighlighting)
+    {
+      if (isDisposed)
+        return;
+      if (semanticHighlighting !=null)
+        semanticHighlighting.SemanticHighlightingUpdated -= SemanticHighlighting_SemanticHighlightingUpdated;
+      semanticHighlighting = newHighlighting;
+      if (semanticHighlighting !=null)
+        semanticHighlighting.SemanticHighlightingUpdated += SemanticHighlighting_SemanticHighlightingUpdated;
+    }
 
-		void SemanticHighlighting_SemanticHighlightingUpdated (object sender, EventArgs e)
-		{
-			Application.Invoke ((o, args) => {
-				if (isDisposed)
-					return;
-				var margin = editor.TextViewMargin;
-				if (margin == null)
-					return;
-				margin.PurgeLayoutCache ();
-				editor.QueueDraw ();
-			});
-		}
+    void SemanticHighlighting_SemanticHighlightingUpdated (object sender, EventArgs e)
+    {
+      Application.Invoke ((o, args) => {
+        if (isDisposed)
+          return;
+        var margin = editor.TextViewMargin;
+        if (margin == null)
+          return;
+        margin.PurgeLayoutCache ();
+        editor.QueueDraw ();
+      });
+    }
 
-		public void Dispose()
-		{
-			if (isDisposed)
-				return;
-			// Unregister before setting isDisposed=true, as that causes the method to bail out early.
-			isDisposed = true;
-			semanticHighlighting.SemanticHighlightingUpdated -= SemanticHighlighting_SemanticHighlightingUpdated;
-		}
+    public void Dispose()
+    {
+      if (isDisposed)
+        return;
+      // Unregister before setting isDisposed=true, as that causes the method to bail out early.
+      isDisposed = true;
+      semanticHighlighting.SemanticHighlightingUpdated -= SemanticHighlighting_SemanticHighlightingUpdated;
+    }
 
-		const int MaximumCachedLineSegments = 200;
+    const int MaximumCachedLineSegments = 200;
 
-		async Task<HighlightedLine> ISyntaxHighlighting.GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
-		{
-			if (line == null)
-				throw new ArgumentNullException (nameof (line));
+    async Task<HighlightedLine> ISyntaxHighlighting.GetHighlightedLineAsync (IDocumentLine line, CancellationToken cancellationToken)
+    {
+      if (line == null)
+        throw new ArgumentNullException (nameof (line));
 
-			if (!DefaultSourceEditorOptions.Instance.EnableSemanticHighlighting) {
-				return await syntaxMode.GetHighlightedLineAsync (line, cancellationToken);
-			}
-			var syntaxLine = await syntaxMode.GetHighlightedLineAsync (line, cancellationToken).ConfigureAwait (false);
-			if (syntaxLine.Segments.Count == 0) {
-				return syntaxLine;
-			}
-			var segments = new List<ColoredSegment> (syntaxLine.Segments);
-			int endOffset = segments [segments.Count - 1].EndOffset;
-			try {
-				// This code should not have any lambda capture linq, as it is a hot loop.
-				int lineOffset = line.Offset;
+      if (!DefaultSourceEditorOptions.Instance.EnableSemanticHighlighting) {
+        return await syntaxMode.GetHighlightedLineAsync (line, cancellationToken);
+      }
+      var syntaxLine = await syntaxMode.GetHighlightedLineAsync (line, cancellationToken).ConfigureAwait (false);
+      if (syntaxLine.Segments.Count == 0) {
+        return syntaxLine;
+      }
+      var segments = new List<ColoredSegment> (syntaxLine.Segments);
+      int endOffset = segments [segments.Count - 1].EndOffset;
+      try {
+        // This code should not have any lambda capture linq, as it is a hot loop.
+        int lineOffset = line.Offset;
 
-				foreach (var treeseg in semanticHighlighting.GetColoredSegments (new TextSegment (lineOffset, line.Length))) {
-					var inLineStartOffset = Math.Max (0, treeseg.Offset - lineOffset);
-					var inLineEndOffset = Math.Min (line.Length, treeseg.EndOffset - lineOffset);
+        foreach (var treeseg in semanticHighlighting.GetColoredSegments (new TextSegment (lineOffset, line.Length))) {
+          var inLineStartOffset = Math.Max (0, treeseg.Offset - lineOffset);
+          var inLineEndOffset = Math.Min (line.Length, treeseg.EndOffset - lineOffset);
 
-					if (inLineEndOffset <= inLineStartOffset) {
-						continue;
-					}
-					var semanticSegment = new ColoredSegment (inLineStartOffset, inLineEndOffset - inLineStartOffset, treeseg.ScopeStack);
-					SyntaxHighlighting.ReplaceSegment (segments, semanticSegment);
-				}
-			} catch (Exception e) {
-				LoggingService.LogError ("Error in semantic highlighting: ", e);
-				return syntaxLine;
-			}
-			return new HighlightedLine (line, segments);
-		}
+          if (inLineEndOffset <= inLineStartOffset) {
+            continue;
+          }
+          var semanticSegment = new ColoredSegment (inLineStartOffset, inLineEndOffset - inLineStartOffset, treeseg.ScopeStack);
+          SyntaxHighlighting.ReplaceSegment (segments, semanticSegment);
+        }
+      } catch (Exception e) {
+        LoggingService.LogError ("Error in semantic highlighting: ", e);
+        return syntaxLine;
+      }
+      return new HighlightedLine (line, segments);
+    }
 
-		async Task<ScopeStack> ISyntaxHighlighting.GetScopeStackAsync (int offset, CancellationToken cancellationToken)
-		{
-			var line = editor.GetLineByOffset (offset);
-			if (line == null)
-				throw new ArgumentOutOfRangeException (nameof (offset), "Offset out of range.");
-			foreach (var seg in (await ((ISyntaxHighlighting)this).GetHighlightedLineAsync (line, cancellationToken).ConfigureAwait (false)).Segments) {
-				if (seg.Contains (offset))
-					return seg.ScopeStack;
-			}
-			return await syntaxMode.GetScopeStackAsync (offset, cancellationToken).ConfigureAwait (false);
-		}
+    async Task<ScopeStack> ISyntaxHighlighting.GetScopeStackAsync (int offset, CancellationToken cancellationToken)
+    {
+      var line = editor.GetLineByOffset (offset);
+      if (line == null)
+        throw new ArgumentOutOfRangeException (nameof (offset), "Offset out of range.");
+      foreach (var seg in (await ((ISyntaxHighlighting)this).GetHighlightedLineAsync (line, cancellationToken).ConfigureAwait (false)).Segments) {
+        if (seg.Contains (offset))
+          return seg.ScopeStack;
+      }
+      return await syntaxMode.GetScopeStackAsync (offset, cancellationToken).ConfigureAwait (false);
+    }
 
-		public event EventHandler<Ide.Editor.LineEventArgs> HighlightingStateChanged {
-			add {
-				syntaxMode.HighlightingStateChanged += value;
-			}
-			remove {
-				syntaxMode.HighlightingStateChanged -= value;
-			}
-		}
-	}
+    public event EventHandler<Ide.Editor.LineEventArgs> HighlightingStateChanged {
+      add {
+        syntaxMode.HighlightingStateChanged += value;
+      }
+      remove {
+        syntaxMode.HighlightingStateChanged -= value;
+      }
+    }
+  }
 }

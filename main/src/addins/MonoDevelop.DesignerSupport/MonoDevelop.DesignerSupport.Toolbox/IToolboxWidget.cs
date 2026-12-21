@@ -31,16 +31,16 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	interface IToolboxWidget
-	{
-		bool IsListMode { get; set; }
-		bool CanIconizeToolboxCategories { get; }
-		bool ShowCategories { get; set; }
-		IEnumerable<ToolboxWidgetCategory> Categories { get; }
-		IEnumerable<ToolboxWidgetItem> AllItems { get; }
+  interface IToolboxWidget
+  {
+    bool IsListMode { get; set; }
+    bool CanIconizeToolboxCategories { get; }
+    bool ShowCategories { get; set; }
+    IEnumerable<ToolboxWidgetCategory> Categories { get; }
+    IEnumerable<ToolboxWidgetItem> AllItems { get; }
 
-		event EventHandler ActivateSelectedItem;
+    event EventHandler ActivateSelectedItem;
 
-		void AddCategory (ToolboxWidgetCategory category);
-	}
+    void AddCategory (ToolboxWidgetCategory category);
+  }
 }

@@ -31,53 +31,53 @@ using Gdk;
 
 namespace Xwt.GtkBackend
 {
-	public class StatusIconBackend : IStatusIconBackend
-	{
-		Gtk.StatusIcon statusItem;
-		MenuBackend menu;
-		ApplicationContext context;
-			
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			this.context = context;
-			statusItem = new Gtk.StatusIcon();
-		}
+  public class StatusIconBackend : IStatusIconBackend
+  {
+    Gtk.StatusIcon statusItem;
+    MenuBackend menu;
+    ApplicationContext context;
+      
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      this.context = context;
+      statusItem = new Gtk.StatusIcon();
+    }
 
-		public void SetImage (ImageDescription image) 
-		{
-			image = image.WithDefaultSize (Gtk.IconSize.Menu);
-			statusItem.Pixbuf = ((GtkImage)image.Backend).GetBestFrame (context, Util.GetDefaultScaleFactor (), image.Size.Width, image.Size.Height, true);
-		}
-		
-		public void SetMenu (object menuBackend) 
-		{
-			if (menuBackend == null) {
-				throw new ArgumentNullException ("menuBackend");
-			}
-			if (menu != null) {
-				statusItem.PopupMenu -= HandleStatusItemPopupMenu;
-			}
-			menu = (MenuBackend)menuBackend;
-			statusItem.PopupMenu += HandleStatusItemPopupMenu;
-		}
-		
-		void HandleStatusItemPopupMenu (object o, Gtk.PopupMenuArgs args)
-		{
-			menu.Popup();
-		}
-		
-		public void Dispose () 
-		{
-			if (statusItem != null) {
-				statusItem.Dispose();
-			}
-			statusItem = null;
-			menu = null;
-		}
-		
-		public void EnableEvent (object eventId) { throw new NotImplementedException (); }
-		public void DisableEvent (object eventId) { throw new NotImplementedException (); }
-		
-	}
+    public void SetImage (ImageDescription image) 
+    {
+      image = image.WithDefaultSize (Gtk.IconSize.Menu);
+      statusItem.Pixbuf = ((GtkImage)image.Backend).GetBestFrame (context, Util.GetDefaultScaleFactor (), image.Size.Width, image.Size.Height, true);
+    }
+    
+    public void SetMenu (object menuBackend) 
+    {
+      if (menuBackend == null) {
+        throw new ArgumentNullException ("menuBackend");
+      }
+      if (menu != null) {
+        statusItem.PopupMenu -= HandleStatusItemPopupMenu;
+      }
+      menu = (MenuBackend)menuBackend;
+      statusItem.PopupMenu += HandleStatusItemPopupMenu;
+    }
+    
+    void HandleStatusItemPopupMenu (object o, Gtk.PopupMenuArgs args)
+    {
+      menu.Popup();
+    }
+    
+    public void Dispose () 
+    {
+      if (statusItem != null) {
+        statusItem.Dispose();
+      }
+      statusItem = null;
+      menu = null;
+    }
+    
+    public void EnableEvent (object eventId) { throw new NotImplementedException (); }
+    public void DisableEvent (object eventId) { throw new NotImplementedException (); }
+    
+  }
 }
 

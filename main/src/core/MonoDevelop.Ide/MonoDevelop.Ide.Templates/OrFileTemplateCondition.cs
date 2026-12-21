@@ -30,32 +30,32 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class OrFileTemplateCondition : FileTemplateCondition
-	{
-		XmlElement[] childNodes;
-		public override void Load (XmlElement element)
-		{
-			childNodes = element.ChildNodes.OfType<XmlElement> ().ToArray ();
-			if (childNodes.Length < 2)
-				throw new InvalidOperationException ("Invalid value for Or condition in template.");
-		}
+  class OrFileTemplateCondition : FileTemplateCondition
+  {
+    XmlElement[] childNodes;
+    public override void Load (XmlElement element)
+    {
+      childNodes = element.ChildNodes.OfType<XmlElement> ().ToArray ();
+      if (childNodes.Length < 2)
+        throw new InvalidOperationException ("Invalid value for Or condition in template.");
+    }
 
-		public override bool ShouldEnableFor (Project proj, string projectPath)
-		{
-			foreach (var child in childNodes) {
-				if (FileTemplateCondition.CreateCondition (child).ShouldEnableFor (proj, projectPath))
-					return true;
-			}
-			return false;
-		}
+    public override bool ShouldEnableFor (Project proj, string projectPath)
+    {
+      foreach (var child in childNodes) {
+        if (FileTemplateCondition.CreateCondition (child).ShouldEnableFor (proj, projectPath))
+          return true;
+      }
+      return false;
+    }
 
-		public override bool ShouldEnableFor (Project proj, string projectPath, string language)
-		{
-			foreach (var child in childNodes) {
-				if (FileTemplateCondition.CreateCondition (child).ShouldEnableFor (proj, projectPath, language))
-					return true;
-			}
-			return false;
-		}
-	}
+    public override bool ShouldEnableFor (Project proj, string projectPath, string language)
+    {
+      foreach (var child in childNodes) {
+        if (FileTemplateCondition.CreateCondition (child).ShouldEnableFor (proj, projectPath, language))
+          return true;
+      }
+      return false;
+    }
+  }
 }

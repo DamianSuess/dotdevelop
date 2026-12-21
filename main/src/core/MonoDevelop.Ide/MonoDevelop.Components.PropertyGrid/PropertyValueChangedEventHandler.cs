@@ -33,5 +33,5 @@
 
 namespace MonoDevelop.Components.PropertyGrid
 {
-	public delegate void PropertyValueChangedEventHandler (object sender, PropertyValueChangedEventArgs e);
+  public delegate void PropertyValueChangedEventHandler (object sender, PropertyValueChangedEventArgs e);
 }

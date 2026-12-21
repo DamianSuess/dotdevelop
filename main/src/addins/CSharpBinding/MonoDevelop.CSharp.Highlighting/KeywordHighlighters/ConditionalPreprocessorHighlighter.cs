@@ -15,7 +15,7 @@ namespace Microsoft.CodeAnalysis.Editor.CSharp.KeywordHighlighting.KeywordHighli
         protected override IEnumerable<TextSpan> GetHighlights(
             DirectiveTriviaSyntax directive, CancellationToken cancellationToken)
         {
-			var conditionals = directive.GetMatchingConditionalDirectives(cancellationToken);
+      var conditionals = directive.GetMatchingConditionalDirectives(cancellationToken);
             if (conditionals == null)
             {
                 yield break;

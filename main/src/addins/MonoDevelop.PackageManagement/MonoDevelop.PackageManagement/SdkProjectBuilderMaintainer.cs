@@ -30,41 +30,41 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	class SdkProjectBuilderMaintainer
-	{
-		/// <summary>
-		/// If the target framework of the project has changed then non .NET Core projects
-		/// that reference this project may need their project builders refreshed so
-		/// that the correct build result occurs. If the new framework is incompatible
-		/// then without the project builder refresh then the build error will not appear
-		/// until the solution is reloaded.
-		/// </summary>
-		public static void OnProjectReload (ProjectReloadedEventArgs reloadEventArgs)
-		{
-			var reloadedProject = reloadEventArgs.NewProject.DotNetProject;
-			foreach (var project in GetAllNonSdkProjectsReferencingProject (reloadedProject)) {
-				project.ReloadProjectBuilder ();
-			}
-		}
+  class SdkProjectBuilderMaintainer
+  {
+    /// <summary>
+    /// If the target framework of the project has changed then non .NET Core projects
+    /// that reference this project may need their project builders refreshed so
+    /// that the correct build result occurs. If the new framework is incompatible
+    /// then without the project builder refresh then the build error will not appear
+    /// until the solution is reloaded.
+    /// </summary>
+    public static void OnProjectReload (ProjectReloadedEventArgs reloadEventArgs)
+    {
+      var reloadedProject = reloadEventArgs.NewProject.DotNetProject;
+      foreach (var project in GetAllNonSdkProjectsReferencingProject (reloadedProject)) {
+        project.ReloadProjectBuilder ();
+      }
+    }
 
-		static IEnumerable<DotNetProject> GetAllNonSdkProjects (Solution parentSolution)
-		{
-			return parentSolution.GetAllDotNetProjects ()
-				.Where (project => !project.HasFlavor<SdkProjectExtension> ());
-		}
+    static IEnumerable<DotNetProject> GetAllNonSdkProjects (Solution parentSolution)
+    {
+      return parentSolution.GetAllDotNetProjects ()
+        .Where (project => !project.HasFlavor<SdkProjectExtension> ());
+    }
 
-		static IEnumerable<DotNetProject> GetAllNonSdkProjectsReferencingProject (DotNetProject dotNetCoreProject)
-		{
-			foreach (DotNetProject project in GetAllNonSdkProjects (dotNetCoreProject.ParentSolution)) {
-				foreach (ProjectReference projectReference in project.References) {
-					if (projectReference.ReferenceType == ReferenceType.Project) {
-						Project resolvedProject = projectReference.ResolveProject (project.ParentSolution);
-						if (resolvedProject == dotNetCoreProject) {
-							yield return project;
-						}
-					}
-				}
-			}
-		}
-	}
+    static IEnumerable<DotNetProject> GetAllNonSdkProjectsReferencingProject (DotNetProject dotNetCoreProject)
+    {
+      foreach (DotNetProject project in GetAllNonSdkProjects (dotNetCoreProject.ParentSolution)) {
+        foreach (ProjectReference projectReference in project.References) {
+          if (projectReference.ReferenceType == ReferenceType.Project) {
+            Project resolvedProject = projectReference.ResolveProject (project.ParentSolution);
+            if (resolvedProject == dotNetCoreProject) {
+              yield return project;
+            }
+          }
+        }
+      }
+    }
+  }
 }

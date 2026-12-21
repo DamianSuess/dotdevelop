@@ -39,61 +39,61 @@ using System.Linq;
 
 namespace MonoDevelop.Debugger
 {
-	internal class DebugExecutionHandlerFactory: IExecutionHandler
-	{
-		public bool CanExecute (ExecutionCommand command)
-		{
-			return DebuggingService.CanDebugCommand (command);
-		}
+  internal class DebugExecutionHandlerFactory: IExecutionHandler
+  {
+    public bool CanExecute (ExecutionCommand command)
+    {
+      return DebuggingService.CanDebugCommand (command);
+    }
 
-		public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
-		{
-			if (!CanExecute (command))
-			    return null;
-			return DebuggingService.Run (command, console);
-		}
-	}
+    public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
+    {
+      if (!CanExecute (command))
+          return null;
+      return DebuggingService.Run (command, console);
+    }
+  }
 
-	class DebugAsyncOperation: ProcessAsyncOperation
-	{
-		TaskCompletionSource<int> taskSource;
-		DebuggerSession session;
-		CancellationTokenRegistration registration;
+  class DebugAsyncOperation: ProcessAsyncOperation
+  {
+    TaskCompletionSource<int> taskSource;
+    DebuggerSession session;
+    CancellationTokenRegistration registration;
 
-		public DebugAsyncOperation (DebuggerSession session)
-		{
-			this.session = session;
-			taskSource = new TaskCompletionSource<int> ();
-			DebuggingService.StoppedEvent += OnStopDebug;
-			CancellationTokenSource = new CancellationTokenSource ();
-			registration = CancellationTokenSource.Token.Register (DebuggingService.Stop);
-			Task = taskSource.Task;
-			session.TargetReady += TargetReady;
-		}
+    public DebugAsyncOperation (DebuggerSession session)
+    {
+      this.session = session;
+      taskSource = new TaskCompletionSource<int> ();
+      DebuggingService.StoppedEvent += OnStopDebug;
+      CancellationTokenSource = new CancellationTokenSource ();
+      registration = CancellationTokenSource.Token.Register (DebuggingService.Stop);
+      Task = taskSource.Task;
+      session.TargetReady += TargetReady;
+    }
 
-		private void TargetReady(object sender, EventArgs e)
-		{
-			session.TargetReady -= TargetReady;
-			ProcessId = (int)(session.GetProcesses().FirstOrDefault()?.Id ?? 0);
-		}
+    private void TargetReady(object sender, EventArgs e)
+    {
+      session.TargetReady -= TargetReady;
+      ProcessId = (int)(session.GetProcesses().FirstOrDefault()?.Id ?? 0);
+    }
 
-		public void Cleanup ()
-		{
-			if (taskSource != null) {
-				taskSource.SetResult (0);
-				taskSource = null;
-			}
-			registration.Dispose ();
-			DebuggingService.StoppedEvent -= OnStopDebug;
-			session = null;
-		}
+    public void Cleanup ()
+    {
+      if (taskSource != null) {
+        taskSource.SetResult (0);
+        taskSource = null;
+      }
+      registration.Dispose ();
+      DebuggingService.StoppedEvent -= OnStopDebug;
+      session = null;
+    }
 
-		void OnStopDebug (object sender, EventArgs args)
-		{
-			if (taskSource != null && session == sender) {
-				taskSource.SetResult (0);
-				taskSource = null;
-			}
-		}
-	}
+    void OnStopDebug (object sender, EventArgs args)
+    {
+      if (taskSource != null && session == sender) {
+        taskSource.SetResult (0);
+        taskSource = null;
+      }
+    }
+  }
 }

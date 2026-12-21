@@ -32,53 +32,53 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakeNuGetProjectContext : INuGetProjectContext
-	{
-		public NuGetActionType ActionType { get; set; }
+  public class FakeNuGetProjectContext : INuGetProjectContext
+  {
+    public NuGetActionType ActionType { get; set; }
 
-		public ExecutionContext ExecutionContext { get; set; }
+    public ExecutionContext ExecutionContext { get; set; }
 
-		public XDocument OriginalPackagesConfig { get; set; }
+    public XDocument OriginalPackagesConfig { get; set; }
 
-		public Guid OperationId { get; set; }
+    public Guid OperationId { get; set; }
 
-		public PackageExtractionContext PackageExtractionContext { get; set; }
+    public PackageExtractionContext PackageExtractionContext { get; set; }
 
-		public ISourceControlManagerProvider SourceControlManagerProvider {
-			get { return null; }
-		}
+    public ISourceControlManagerProvider SourceControlManagerProvider {
+      get { return null; }
+    }
 
-		public bool LogToConsole { get; set; }
+    public bool LogToConsole { get; set; }
 
-		public void Log (MessageLevel level, string message, params object [] args)
-		{
-			LastLogLevel = level;
-			LastMessageLogged = String.Format (message, args);
-			if (LogToConsole)
-				Console.WriteLine (LastMessageLogged);
-		}
+    public void Log (MessageLevel level, string message, params object [] args)
+    {
+      LastLogLevel = level;
+      LastMessageLogged = String.Format (message, args);
+      if (LogToConsole)
+        Console.WriteLine (LastMessageLogged);
+    }
 
-		public MessageLevel? LastLogLevel { get; set; }
-		public string LastMessageLogged { get; set; }
+    public MessageLevel? LastLogLevel { get; set; }
+    public string LastMessageLogged { get; set; }
 
-		public void ReportError (string message)
-		{
-		}
+    public void ReportError (string message)
+    {
+    }
 
-		public FileConflictAction ResolveFileConflict (string message)
-		{
-			return FileConflictAction.Ignore;
-		}
+    public FileConflictAction ResolveFileConflict (string message)
+    {
+      return FileConflictAction.Ignore;
+    }
 
-		public void Log (ILogMessage message)
-		{
-			if (LogToConsole)
-				Console.WriteLine (message.Message);
-		}
+    public void Log (ILogMessage message)
+    {
+      if (LogToConsole)
+        Console.WriteLine (message.Message);
+    }
 
-		public void ReportError (ILogMessage message)
-		{
-		}
-	}
+    public void ReportError (ILogMessage message)
+    {
+    }
+  }
 }
 

@@ -33,167 +33,167 @@ using System.ComponentModel;
 
 namespace Xwt
 {
-	/// <summary>
-	/// Determines the direction of a sort.
-	/// </summary>
-	public enum ColumnSortDirection
-	{
-		/// <summary>
-		/// Sorts the column in ascending order.
-		/// </summary>
-		Ascending,
+  /// <summary>
+  /// Determines the direction of a sort.
+  /// </summary>
+  public enum ColumnSortDirection
+  {
+    /// <summary>
+    /// Sorts the column in ascending order.
+    /// </summary>
+    Ascending,
 
-		/// <summary>
-		/// Sorts the column in descending order.
-		/// </summary>
-		Descending
-	}
+    /// <summary>
+    /// Sorts the column in descending order.
+    /// </summary>
+    Descending
+  }
 
-	public class ListViewColumn: ICellContainer
-	{
-		CellViewCollection views;
-		string title;
-		CellView headerView;
-		Alignment alignment;
+  public class ListViewColumn: ICellContainer
+  {
+    CellViewCollection views;
+    string title;
+    CellView headerView;
+    Alignment alignment;
 
-		internal IColumnContainerBackend Parent { get; set; }
-		internal object Handle { get; set; }
-		
-		public ListViewColumn ()
-		{
-			views = new CellViewCollection (this);
-		}
-		
-		public ListViewColumn (string title): this ()
-		{
-			Title = title;
-		}
-		
-		public ListViewColumn (string title, CellView cellView): this ()
-		{
-			Title = title;
-			Views.Add (cellView);
-		}
-		
-		[DefaultValue (null)]
-		public CellView HeaderView {
-			get {
-				return headerView;
-			}
-			set {
-				headerView = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.Title);
-			}
-		}
-		
-		public string Title {
-			get {
-				return this.title;
-			}
-			set {
-				title = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.Title);
-			}
-		}
+    internal IColumnContainerBackend Parent { get; set; }
+    internal object Handle { get; set; }
+    
+    public ListViewColumn ()
+    {
+      views = new CellViewCollection (this);
+    }
+    
+    public ListViewColumn (string title): this ()
+    {
+      Title = title;
+    }
+    
+    public ListViewColumn (string title, CellView cellView): this ()
+    {
+      Title = title;
+      Views.Add (cellView);
+    }
+    
+    [DefaultValue (null)]
+    public CellView HeaderView {
+      get {
+        return headerView;
+      }
+      set {
+        headerView = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.Title);
+      }
+    }
+    
+    public string Title {
+      get {
+        return this.title;
+      }
+      set {
+        title = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.Title);
+      }
+    }
 
-		public Alignment Alignment {
-			get {
-				return alignment;
-			}
-			set {
-				alignment = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.Alignment);
-			}
-		}
+    public Alignment Alignment {
+      get {
+        return alignment;
+      }
+      set {
+        alignment = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.Alignment);
+      }
+    }
 
-		public CellViewCollection Views {
-			get { return views; }
-		}
-		
-		void ICellContainer.NotifyCellChanged ()
-		{
-			if (Parent != null)
-				Parent.UpdateColumn (this, Handle, ListViewColumnChange.Cells);
-		}
+    public CellViewCollection Views {
+      get { return views; }
+    }
+    
+    void ICellContainer.NotifyCellChanged ()
+    {
+      if (Parent != null)
+        Parent.UpdateColumn (this, Handle, ListViewColumnChange.Cells);
+    }
 
-		bool isResizeable;
+    bool isResizeable;
 
-		/// <summary>
-		/// Gets or sets a value indicating whether this column is user resizeable.
-		/// </summary>
-		/// <value><c>true</c> if this column is user resizeable; otherwise, <c>false</c>.</value>
-		public bool CanResize {
-			get {
-				return isResizeable;
-			}
-			set {
-				isResizeable = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.CanResize);
-			}
-		}
+    /// <summary>
+    /// Gets or sets a value indicating whether this column is user resizeable.
+    /// </summary>
+    /// <value><c>true</c> if this column is user resizeable; otherwise, <c>false</c>.</value>
+    public bool CanResize {
+      get {
+        return isResizeable;
+      }
+      set {
+        isResizeable = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.CanResize);
+      }
+    }
 
-		bool expands;
+    bool expands;
 
-		public bool Expands {
-			get { return expands; }
-			set
-			{
-				expands = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.Expanding);
-			}
-		}
+    public bool Expands {
+      get { return expands; }
+      set
+      {
+        expands = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.Expanding);
+      }
+    }
 
-		ColumnSortDirection sortDirection;
+    ColumnSortDirection sortDirection;
 
-		/// <summary>
-		/// The direction the sort indicator should show.
-		/// </summary>
-		public ColumnSortDirection SortDirection {
-			get {
-				return sortDirection;
-			}
-			set {
-				sortDirection = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.SortDirection);
-			}
-		}
+    /// <summary>
+    /// The direction the sort indicator should show.
+    /// </summary>
+    public ColumnSortDirection SortDirection {
+      get {
+        return sortDirection;
+      }
+      set {
+        sortDirection = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.SortDirection);
+      }
+    }
 
-		IDataField sortDataField;
+    IDataField sortDataField;
 
-		/// <summary>
-		/// The column that is used for sorting if the column is selected for sorting.
-		/// </summary>
-		public IDataField SortDataField {
-			get {
-				return sortDataField;
-			}
-			set {
-				sortDataField = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.SortDataField);
-			}
-		}
+    /// <summary>
+    /// The column that is used for sorting if the column is selected for sorting.
+    /// </summary>
+    public IDataField SortDataField {
+      get {
+        return sortDataField;
+      }
+      set {
+        sortDataField = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.SortDataField);
+      }
+    }
 
-		bool isSortIndicatorShown;
+    bool isSortIndicatorShown;
 
-		/// <summary>
-		/// Gets or sets a value indicating whether a sort indicator is shown.
-		/// </summary>
-		public bool SortIndicatorVisible {
-			get {
-				return isSortIndicatorShown;
-			}
-			set {
-				isSortIndicatorShown = value;
-				if (Parent != null)
-					Parent.UpdateColumn (this, Handle, ListViewColumnChange.SortIndicatorVisible);
-			}
-		}
-	}
+    /// <summary>
+    /// Gets or sets a value indicating whether a sort indicator is shown.
+    /// </summary>
+    public bool SortIndicatorVisible {
+      get {
+        return isSortIndicatorShown;
+      }
+      set {
+        isSortIndicatorShown = value;
+        if (Parent != null)
+          Parent.UpdateColumn (this, Handle, ListViewColumnChange.SortIndicatorVisible);
+      }
+    }
+  }
 }

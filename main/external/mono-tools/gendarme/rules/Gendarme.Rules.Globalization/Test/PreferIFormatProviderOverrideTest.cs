@@ -2,7 +2,7 @@
 // Unit tests for PreferIFormatProviderOverrideRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -39,181 +39,181 @@ using Test.Rules.Fixtures;
 
 namespace Tests.Rules.Globalization {
 
-	class IFormatProviderTestCases {
+  class IFormatProviderTestCases {
 
-		public void Empty ()
-		{
-		}
+    public void Empty ()
+    {
+    }
 
-		public void Empty (IFormatProvider format)
-		{
-		}
+    public void Empty (IFormatProvider format)
+    {
+    }
 
-		public void BadEmpty ()
-		{
-			Empty ();
-		}
+    public void BadEmpty ()
+    {
+      Empty ();
+    }
 
-		public void CorrectEmpty ()
-		{
-			Empty (null);
-		}
+    public void CorrectEmpty ()
+    {
+      Empty (null);
+    }
 
-		public void First (object obj)
-		{
-		}
+    public void First (object obj)
+    {
+    }
 
-		public void First (IFormatProvider format, object obj)
-		{
-		}
+    public void First (IFormatProvider format, object obj)
+    {
+    }
 
-		public void BadFirst ()
-		{
-			First (null);
-		}
+    public void BadFirst ()
+    {
+      First (null);
+    }
 
-		public void CorrectFirst ()
-		{
-			First (null, null);
-		}
+    public void CorrectFirst ()
+    {
+      First (null, null);
+    }
 
-		public void Last (object obj)
-		{
-		}
+    public void Last (object obj)
+    {
+    }
 
-		public void Last (object obj, IFormatProvider format)
-		{
-		}
+    public void Last (object obj, IFormatProvider format)
+    {
+    }
 
-		public void BadLast ()
-		{
-			Last (null);
-		}
+    public void BadLast ()
+    {
+      Last (null);
+    }
 
-		public void CorrectLast ()
-		{
-			Last (null, null);
-		}
-	}
+    public void CorrectLast ()
+    {
+      Last (null, null);
+    }
+  }
 
-	class CultureInfoTestCases {
+  class CultureInfoTestCases {
 
-		public void Empty ()
-		{
-		}
+    public void Empty ()
+    {
+    }
 
-		public void Empty (CultureInfo info)
-		{
-		}
+    public void Empty (CultureInfo info)
+    {
+    }
 
-		public void BadEmpty ()
-		{
-			Empty ();
-		}
+    public void BadEmpty ()
+    {
+      Empty ();
+    }
 
-		public void CorrectEmpty ()
-		{
-			Empty (null);
-		}
+    public void CorrectEmpty ()
+    {
+      Empty (null);
+    }
 
-		public void First (object obj)
-		{
-		}
+    public void First (object obj)
+    {
+    }
 
-		public void First (CultureInfo info, object obj)
-		{
-		}
+    public void First (CultureInfo info, object obj)
+    {
+    }
 
-		public void BadFirst ()
-		{
-			First (null);
-		}
+    public void BadFirst ()
+    {
+      First (null);
+    }
 
-		public void CorrectFirst ()
-		{
-			First (null, null);
-		}
+    public void CorrectFirst ()
+    {
+      First (null, null);
+    }
 
-		public void Last (object obj)
-		{
-		}
+    public void Last (object obj)
+    {
+    }
 
-		public void Last (object obj, CultureInfo info)
-		{
-		}
+    public void Last (object obj, CultureInfo info)
+    {
+    }
 
-		public void BadLast ()
-		{
-			Last (null);
-		}
+    public void BadLast ()
+    {
+      Last (null);
+    }
 
-		public void CorrectLast ()
-		{
-			Last (null, null);
-		}
-	}
+    public void CorrectLast ()
+    {
+      Last (null, null);
+    }
+  }
 
-	[TestFixture]
-	public class PreferIFormatProviderOverrideTest : MethodRuleTestFixture<PreferIFormatProviderOverrideRule> {
+  [TestFixture]
+  public class PreferIFormatProviderOverrideTest : MethodRuleTestFixture<PreferIFormatProviderOverrideRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<IFormatProviderTestCases> ("CorrectEmpty");
-			AssertRuleSuccess<IFormatProviderTestCases> ("CorrectFirst");
-			AssertRuleSuccess<IFormatProviderTestCases> ("CorrectLast");
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<IFormatProviderTestCases> ("CorrectEmpty");
+      AssertRuleSuccess<IFormatProviderTestCases> ("CorrectFirst");
+      AssertRuleSuccess<IFormatProviderTestCases> ("CorrectLast");
 
-			AssertRuleSuccess<CultureInfoTestCases> ("CorrectEmpty");
-			AssertRuleSuccess<CultureInfoTestCases> ("CorrectFirst");
-			AssertRuleSuccess<CultureInfoTestCases> ("CorrectLast");
-		}
+      AssertRuleSuccess<CultureInfoTestCases> ("CorrectEmpty");
+      AssertRuleSuccess<CultureInfoTestCases> ("CorrectFirst");
+      AssertRuleSuccess<CultureInfoTestCases> ("CorrectLast");
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure<IFormatProviderTestCases> ("BadEmpty", 1);
-			AssertRuleFailure<IFormatProviderTestCases> ("BadFirst", 1);
-			AssertRuleFailure<IFormatProviderTestCases> ("BadLast", 1);
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure<IFormatProviderTestCases> ("BadEmpty", 1);
+      AssertRuleFailure<IFormatProviderTestCases> ("BadFirst", 1);
+      AssertRuleFailure<IFormatProviderTestCases> ("BadLast", 1);
 
-			AssertRuleFailure<CultureInfoTestCases> ("BadEmpty", 1);
-			AssertRuleFailure<CultureInfoTestCases> ("BadFirst", 1);
-			AssertRuleFailure<CultureInfoTestCases> ("BadLast", 1);
-		}
+      AssertRuleFailure<CultureInfoTestCases> ("BadEmpty", 1);
+      AssertRuleFailure<CultureInfoTestCases> ("BadFirst", 1);
+      AssertRuleFailure<CultureInfoTestCases> ("BadLast", 1);
+    }
 
-		void Ignored (ResourceManager rm)
-		{
-			rm.GetObject ("a");
-			rm.GetObject ("a", CultureInfo.CurrentCulture);
-			rm.GetString ("b");
-			rm.GetString ("b", CultureInfo.InvariantCulture);
-		}
+    void Ignored (ResourceManager rm)
+    {
+      rm.GetObject ("a");
+      rm.GetObject ("a", CultureInfo.CurrentCulture);
+      rm.GetString ("b");
+      rm.GetString ("b", CultureInfo.InvariantCulture);
+    }
 
-		string Params ()
-		{
-			// the overload to use is: Format(IFormatProvider, string, params object []);
-			return String.Format ("{0} {1} {2}", 1, 2, 3);
-		}
+    string Params ()
+    {
+      // the overload to use is: Format(IFormatProvider, string, params object []);
+      return String.Format ("{0} {1} {2}", 1, 2, 3);
+    }
 
-		void NoSimpleOverload (FieldInfo fi)
-		{
-			// the overload with a CultureInfo is SetValue (object, object, BindingFlags, Binder, CultureInfo);
-			// and is not simply an "extra" parameter
-			fi.SetValue (new object (), 1);
-		}
+    void NoSimpleOverload (FieldInfo fi)
+    {
+      // the overload with a CultureInfo is SetValue (object, object, BindingFlags, Binder, CultureInfo);
+      // and is not simply an "extra" parameter
+      fi.SetValue (new object (), 1);
+    }
 
-		[Test]
-		public void SpecialCases ()
-		{
-			AssertRuleSuccess<PreferIFormatProviderOverrideTest> ("Ignored");
-			AssertRuleFailure<PreferIFormatProviderOverrideTest> ("Params", 1);
-			AssertRuleSuccess<PreferIFormatProviderOverrideTest> ("NoSimpleOverload");
-		}
-	}
+    [Test]
+    public void SpecialCases ()
+    {
+      AssertRuleSuccess<PreferIFormatProviderOverrideTest> ("Ignored");
+      AssertRuleFailure<PreferIFormatProviderOverrideTest> ("Params", 1);
+      AssertRuleSuccess<PreferIFormatProviderOverrideTest> ("NoSimpleOverload");
+    }
+  }
 }

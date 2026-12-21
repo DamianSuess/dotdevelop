@@ -35,88 +35,88 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Add one or more optional parameters to an invocation, using their default values",
-	               Description = "Add one or more optional parameters to an invocation.")]
-	public class AddOptionalParameterToInvocationAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var invocationExpression = context.GetNode<InvocationExpression>();
-			if (invocationExpression == null)
-				yield break;
+  [ContextAction("Add one or more optional parameters to an invocation, using their default values",
+                 Description = "Add one or more optional parameters to an invocation.")]
+  public class AddOptionalParameterToInvocationAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var invocationExpression = context.GetNode<InvocationExpression>();
+      if (invocationExpression == null)
+        yield break;
 
-			var resolveResult = context.Resolve(invocationExpression) as CSharpInvocationResolveResult;
-			if (resolveResult == null) {
-				yield break;
-			}
-			
-			var method = (IMethod)resolveResult.Member;
-			bool[] parameterIsSpecified = new bool[method.Parameters.Count];
-			var argumentToParameterMap = resolveResult.GetArgumentToParameterMap();
-			if (argumentToParameterMap != null) {
-				foreach (int paramIndex in argumentToParameterMap) {
-					if (paramIndex >= 0)
-						parameterIsSpecified[paramIndex] = true;
-				}
-			} else {
-				for (int i = 0; i < Math.Min(resolveResult.Arguments.Count, parameterIsSpecified.Length); i++) {
-					parameterIsSpecified[i] = true;
-				}
-			}
-			var missingParameters = new List<IParameter>();
-			for (int i = 0; i < method.Parameters.Count; i++) {
-				if (!parameterIsSpecified[i] && method.Parameters[i].IsOptional)
-					missingParameters.Add(method.Parameters[i]);
-			}
-			
-			foreach (var parameterToAdd in missingParameters) {
-				//Add specific parameter
-				yield return new CodeAction(string.Format(context.TranslateString("Add optional parameter \"{0}\""),
-				                                         parameterToAdd.Name),
-				                           script => {
+      var resolveResult = context.Resolve(invocationExpression) as CSharpInvocationResolveResult;
+      if (resolveResult == null) {
+        yield break;
+      }
+      
+      var method = (IMethod)resolveResult.Member;
+      bool[] parameterIsSpecified = new bool[method.Parameters.Count];
+      var argumentToParameterMap = resolveResult.GetArgumentToParameterMap();
+      if (argumentToParameterMap != null) {
+        foreach (int paramIndex in argumentToParameterMap) {
+          if (paramIndex >= 0)
+            parameterIsSpecified[paramIndex] = true;
+        }
+      } else {
+        for (int i = 0; i < Math.Min(resolveResult.Arguments.Count, parameterIsSpecified.Length); i++) {
+          parameterIsSpecified[i] = true;
+        }
+      }
+      var missingParameters = new List<IParameter>();
+      for (int i = 0; i < method.Parameters.Count; i++) {
+        if (!parameterIsSpecified[i] && method.Parameters[i].IsOptional)
+          missingParameters.Add(method.Parameters[i]);
+      }
+      
+      foreach (var parameterToAdd in missingParameters) {
+        //Add specific parameter
+        yield return new CodeAction(string.Format(context.TranslateString("Add optional parameter \"{0}\""),
+                                                 parameterToAdd.Name),
+                                   script => {
 
-					var newInvocation = (InvocationExpression)invocationExpression.Clone();
-					AddArgument(newInvocation, parameterToAdd, parameterToAdd == missingParameters.First());
-					script.Replace(invocationExpression, newInvocation);
+          var newInvocation = (InvocationExpression)invocationExpression.Clone();
+          AddArgument(newInvocation, parameterToAdd, parameterToAdd == missingParameters.First());
+          script.Replace(invocationExpression, newInvocation);
 
-				}, invocationExpression);
-			}
+        }, invocationExpression);
+      }
 
-			if (missingParameters.Count > 1) {
-				//Add all parameters at once
-				yield return new CodeAction(context.TranslateString("Add all optional parameters"),
-				                            script => {
+      if (missingParameters.Count > 1) {
+        //Add all parameters at once
+        yield return new CodeAction(context.TranslateString("Add all optional parameters"),
+                                    script => {
 
-					var newInvocation = (InvocationExpression)invocationExpression.Clone();
+          var newInvocation = (InvocationExpression)invocationExpression.Clone();
 
-					foreach (var parameterToAdd in missingParameters) {
-						//We'll add the remaining parameters, in the order they were declared in the function
-						AddArgument(newInvocation, parameterToAdd, true);
-					}
-					script.Replace(invocationExpression, newInvocation);
+          foreach (var parameterToAdd in missingParameters) {
+            //We'll add the remaining parameters, in the order they were declared in the function
+            AddArgument(newInvocation, parameterToAdd, true);
+          }
+          script.Replace(invocationExpression, newInvocation);
 
-				}, invocationExpression);
-			}
-		}
+        }, invocationExpression);
+      }
+    }
 
-		static void AddArgument(InvocationExpression newNode, IParameter parameterToAdd, bool isNextInSequence)
-		{
-			Expression defaultValue;
-			if (parameterToAdd.ConstantValue == null) {
-				defaultValue = new NullReferenceExpression();
-			}
-			else {
-				defaultValue = new PrimitiveExpression(parameterToAdd.ConstantValue);
-			}
-			Expression newArgument;
-			if (newNode.Arguments.Any(argument => argument is NamedExpression) || !isNextInSequence) {
-				newArgument = new NamedArgumentExpression(parameterToAdd.Name, defaultValue);
-			}
-			else {
-				newArgument = defaultValue;
-			}
-			newNode.Arguments.Add(newArgument);
-		}
-	}
+    static void AddArgument(InvocationExpression newNode, IParameter parameterToAdd, bool isNextInSequence)
+    {
+      Expression defaultValue;
+      if (parameterToAdd.ConstantValue == null) {
+        defaultValue = new NullReferenceExpression();
+      }
+      else {
+        defaultValue = new PrimitiveExpression(parameterToAdd.ConstantValue);
+      }
+      Expression newArgument;
+      if (newNode.Arguments.Any(argument => argument is NamedExpression) || !isNextInSequence) {
+        newArgument = new NamedArgumentExpression(parameterToAdd.Name, defaultValue);
+      }
+      else {
+        newArgument = defaultValue;
+      }
+      newNode.Arguments.Add(newArgument);
+    }
+  }
 }
 

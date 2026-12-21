@@ -21,13 +21,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class EmptyStatementTests
-	{
-		[Test]
-		public void EmptyStatementTest()
-		{
-			ParseUtilCSharp.ParseStatement<EmptyStatement>(";");
-		}
-	}
+  [TestFixture]
+  public class EmptyStatementTests
+  {
+    [Test]
+    public void EmptyStatementTest()
+    {
+      ParseUtilCSharp.ParseStatement<EmptyStatement>(";");
+    }
+  }
 }

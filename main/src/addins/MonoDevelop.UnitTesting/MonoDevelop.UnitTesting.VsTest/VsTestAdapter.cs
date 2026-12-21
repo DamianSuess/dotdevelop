@@ -50,234 +50,234 @@ using System.Net;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	abstract class VsTestAdapter
-	{
-		protected IDataSerializer dataSerializer = JsonDataSerializer.Instance;
-		ProcessAsyncOperation vsTestConsoleExeProcess;
-		protected SocketCommunicationManager communicationManager;
-		int clientConnectionTimeOut = 15000;
-		Thread messageProcessingThread;
-		CancellationTokenSource restartTokenSource = new CancellationTokenSource ();
+  abstract class VsTestAdapter
+  {
+    protected IDataSerializer dataSerializer = JsonDataSerializer.Instance;
+    ProcessAsyncOperation vsTestConsoleExeProcess;
+    protected SocketCommunicationManager communicationManager;
+    int clientConnectionTimeOut = 15000;
+    Thread messageProcessingThread;
+    CancellationTokenSource restartTokenSource = new CancellationTokenSource ();
 
-		internal static string GetRunSettings (Project project)
-		{
-			return "<RunSettings>" + new Microsoft.VisualStudio.TestPlatform.ObjectModel.RunConfiguration () {
-				TargetFramework = Framework.FromString ((project as DotNetProject)?.TargetFramework?.Id?.ToString ()),
-				DisableAppDomain = true,
-				ResultsDirectory = project.BaseIntermediateOutputPath.Combine (Constants.ResultsDirectoryName),
-				ShouldCollectSourceInformation = false,
-				TestAdaptersPaths = GetTestAdapters (project),
-				TestSessionTimeout = int.MaxValue
-			}.ToXml ().OuterXml + "</RunSettings>";
-		}
+    internal static string GetRunSettings (Project project)
+    {
+      return "<RunSettings>" + new Microsoft.VisualStudio.TestPlatform.ObjectModel.RunConfiguration () {
+        TargetFramework = Framework.FromString ((project as DotNetProject)?.TargetFramework?.Id?.ToString ()),
+        DisableAppDomain = true,
+        ResultsDirectory = project.BaseIntermediateOutputPath.Combine (Constants.ResultsDirectoryName),
+        ShouldCollectSourceInformation = false,
+        TestAdaptersPaths = GetTestAdapters (project),
+        TestSessionTimeout = int.MaxValue
+      }.ToXml ().OuterXml + "</RunSettings>";
+    }
 
-		static ConditionalWeakTable<Project, Tuple<HashSet<string>, string>> projectTestAdapterListCache = new ConditionalWeakTable<Project, Tuple<HashSet<string>, string>> ();
+    static ConditionalWeakTable<Project, Tuple<HashSet<string>, string>> projectTestAdapterListCache = new ConditionalWeakTable<Project, Tuple<HashSet<string>, string>> ();
 
-		public static string GetTestAdapters (Project project)
-		{
-			var nugetsFolders = PackageManagementServices.ProjectOperations.GetInstalledPackages (project).Select (p => p.InstallPath);
-			lock (projectTestAdapterListCache) {
-				if (projectTestAdapterListCache.TryGetValue (project, out var cachePackages))
-					if (cachePackages.Item1.SetEquals (nugetsFolders))
-						return cachePackages.Item2;
+    public static string GetTestAdapters (Project project)
+    {
+      var nugetsFolders = PackageManagementServices.ProjectOperations.GetInstalledPackages (project).Select (p => p.InstallPath);
+      lock (projectTestAdapterListCache) {
+        if (projectTestAdapterListCache.TryGetValue (project, out var cachePackages))
+          if (cachePackages.Item1.SetEquals (nugetsFolders))
+            return cachePackages.Item2;
 
-				var result = string.Empty;
-				bool cache = true;
-				foreach (var folder in nugetsFolders) {
-					if (string.IsNullOrEmpty (folder))
-						continue;
-					if (!Directory.Exists (folder)) {
-						//NuGet gives us valid location of where package will be restored
-						//so we may not cache invalid result until package has been actually restored
-						cache = false;
-						continue;
-					}
-					foreach (var path in Directory.GetFiles (folder, "*.TestAdapter.dll", SearchOption.AllDirectories))
-						result += path + ";";
-					foreach (var path in Directory.GetFiles (folder, "*.testadapter.dll", SearchOption.AllDirectories))
-						if (!result.Contains (path))
-							result += path + ";";
-				}
-				if (result.Length > 0)
-					result = result.Remove (result.Length - 1);
-				projectTestAdapterListCache.Remove (project);
-				if (cache)
-					projectTestAdapterListCache.Add (project, new Tuple<HashSet<string>, string> (new HashSet<string> (nugetsFolders), result));
-				return result;
-			}
-		}
+        var result = string.Empty;
+        bool cache = true;
+        foreach (var folder in nugetsFolders) {
+          if (string.IsNullOrEmpty (folder))
+            continue;
+          if (!Directory.Exists (folder)) {
+            //NuGet gives us valid location of where package will be restored
+            //so we may not cache invalid result until package has been actually restored
+            cache = false;
+            continue;
+          }
+          foreach (var path in Directory.GetFiles (folder, "*.TestAdapter.dll", SearchOption.AllDirectories))
+            result += path + ";";
+          foreach (var path in Directory.GetFiles (folder, "*.testadapter.dll", SearchOption.AllDirectories))
+            if (!result.Contains (path))
+              result += path + ";";
+        }
+        if (result.Length > 0)
+          result = result.Remove (result.Length - 1);
+        projectTestAdapterListCache.Remove (project);
+        if (cache)
+          projectTestAdapterListCache.Add (project, new Tuple<HashSet<string>, string> (new HashSet<string> (nugetsFolders), result));
+        return result;
+      }
+    }
 
-		void Restart ()
-		{
-			startTask = null;
+    void Restart ()
+    {
+      startTask = null;
 
-			restartTokenSource.Cancel ();
-			restartTokenSource = new CancellationTokenSource ();
+      restartTokenSource.Cancel ();
+      restartTokenSource = new CancellationTokenSource ();
 
-			try {
-				if (communicationManager != null) {
-					communicationManager.StopServer ();
-					communicationManager = null;
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("TestPlatformCommunicationManager stop error.", ex);
-			}
+      try {
+        if (communicationManager != null) {
+          communicationManager.StopServer ();
+          communicationManager = null;
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("TestPlatformCommunicationManager stop error.", ex);
+      }
 
-			try {
-				if (vsTestConsoleExeProcess != null) {
-					if (!vsTestConsoleExeProcess.IsCompleted) {
-						vsTestConsoleExeProcess.Cancel ();
-					}
-					vsTestConsoleExeProcess = null;
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("VSTest process dispose error.", ex);
-			}
-		}
+      try {
+        if (vsTestConsoleExeProcess != null) {
+          if (!vsTestConsoleExeProcess.IsCompleted) {
+            vsTestConsoleExeProcess.Cancel ();
+          }
+          vsTestConsoleExeProcess = null;
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("VSTest process dispose error.", ex);
+      }
+    }
 
-		Task startTask;
-		TaskCompletionSource<bool> startedSource;
+    Task startTask;
+    TaskCompletionSource<bool> startedSource;
 
-		protected Task Start ()
-		{
-			if (startTask == null)
-				startTask = PrivateStart ();
-			return startTask;
-		}
+    protected Task Start ()
+    {
+      if (startTask == null)
+        startTask = PrivateStart ();
+      return startTask;
+    }
 
-		async Task PrivateStart ()
-		{
-			var token = restartTokenSource.Token;
-			startedSource = new TaskCompletionSource<bool> ();
-			communicationManager = new SocketCommunicationManager ();
-			var endPoint = communicationManager.HostServer(new IPEndPoint(IPAddress.Loopback, 0));
-			communicationManager.AcceptClientAsync ().Ignore ();
-			vsTestConsoleExeProcess = StartVsTestConsoleExe(endPoint.Port);
-			vsTestConsoleExeProcess.Task.ContinueWith(delegate {
-				VsTestProcessExited(vsTestConsoleExeProcess);
-			}).Ignore();
-			var sw = Stopwatch.StartNew ();
-			if (!await Task.Run (() => {
-				while (!token.IsCancellationRequested) {
-					if (communicationManager.WaitForClientConnection (100))
-						return true;
-					if (clientConnectionTimeOut < sw.ElapsedMilliseconds)
-						return false;
-				}
-				return false;
-			})) {
-				sw.Stop ();
-				throw new TimeoutException ("vstest.console failed to connect.");
-			}
-			sw.Stop ();
-			if (token.IsCancellationRequested)
-				return;
+    async Task PrivateStart ()
+    {
+      var token = restartTokenSource.Token;
+      startedSource = new TaskCompletionSource<bool> ();
+      communicationManager = new SocketCommunicationManager ();
+      var endPoint = communicationManager.HostServer(new IPEndPoint(IPAddress.Loopback, 0));
+      communicationManager.AcceptClientAsync ().Ignore ();
+      vsTestConsoleExeProcess = StartVsTestConsoleExe(endPoint.Port);
+      vsTestConsoleExeProcess.Task.ContinueWith(delegate {
+        VsTestProcessExited(vsTestConsoleExeProcess);
+      }).Ignore();
+      var sw = Stopwatch.StartNew ();
+      if (!await Task.Run (() => {
+        while (!token.IsCancellationRequested) {
+          if (communicationManager.WaitForClientConnection (100))
+            return true;
+          if (clientConnectionTimeOut < sw.ElapsedMilliseconds)
+            return false;
+        }
+        return false;
+      })) {
+        sw.Stop ();
+        throw new TimeoutException ("vstest.console failed to connect.");
+      }
+      sw.Stop ();
+      if (token.IsCancellationRequested)
+        return;
 
-			messageProcessingThread =
-				new Thread (ReceiveMessages) {
-					IsBackground = true
-				};
-			messageProcessingThread.Start (token);
-			var timeoutDelay = Task.Delay (clientConnectionTimeOut);
-			if (await Task.WhenAny (startedSource.Task, timeoutDelay) == timeoutDelay)
-				throw new TimeoutException ("vstest.console failed to respond.");
-		}
+      messageProcessingThread =
+        new Thread (ReceiveMessages) {
+          IsBackground = true
+        };
+      messageProcessingThread.Start (token);
+      var timeoutDelay = Task.Delay (clientConnectionTimeOut);
+      if (await Task.WhenAny (startedSource.Task, timeoutDelay) == timeoutDelay)
+        throw new TimeoutException ("vstest.console failed to respond.");
+    }
 
-		TextWriter outW = new StringWriter ();
-		TextWriter errW = new StringWriter ();
+    TextWriter outW = new StringWriter ();
+    TextWriter errW = new StringWriter ();
 
-		class ProcessHostConsole : OperationConsole
-		{
-			public override TextReader In {
-				get { return Console.In; }
-			}
+    class ProcessHostConsole : OperationConsole
+    {
+      public override TextReader In {
+        get { return Console.In; }
+      }
 
-			public override TextWriter Out {
-				get { return Console.Out; }
-			}
+      public override TextWriter Out {
+        get { return Console.Out; }
+      }
 
-			public override TextWriter Error {
-				get { return Console.Error; }
-			}
+      public override TextWriter Error {
+        get { return Console.Error; }
+      }
 
-			public override TextWriter Log {
-				get { return Out; }
-			}
-		}
+      public override TextWriter Log {
+        get { return Out; }
+      }
+    }
 
-		ProcessAsyncOperation StartVsTestConsoleExe (int port)
-		{
-			string vsTestConsoleExeFolder = Path.Combine (Path.GetDirectoryName (typeof (VsTestAdapter).Assembly.Location), "VsTestConsole");
-			string vsTestConsoleExe = Path.Combine (vsTestConsoleExeFolder, "vstest.console.exe");
-			if (!File.Exists (vsTestConsoleExe))
-				LoggingService.LogError ("vstest.console.exe not found : " + vsTestConsoleExe);
-			var executionCommand = Runtime.ProcessService.CreateCommand (vsTestConsoleExe);
-			executionCommand.Arguments = GetVSTestArguments (vsTestConsoleExe, port);
-			executionCommand.WorkingDirectory = vsTestConsoleExeFolder;
-			//Workaround macOs "bug" where terminal path has dotnet added to path but gui apps path doesn't(IDE)
-			if (Platform.IsMac)
-				executionCommand.EnvironmentVariables ["PATH"] = Environment.GetEnvironmentVariable ("PATH") + Path.PathSeparator + "/usr/local/share/dotnet/";
-			return Runtime.ProcessService.DefaultExecutionHandler.Execute (executionCommand, new ProcessHostConsole());
-		}
+    ProcessAsyncOperation StartVsTestConsoleExe (int port)
+    {
+      string vsTestConsoleExeFolder = Path.Combine (Path.GetDirectoryName (typeof (VsTestAdapter).Assembly.Location), "VsTestConsole");
+      string vsTestConsoleExe = Path.Combine (vsTestConsoleExeFolder, "vstest.console.exe");
+      if (!File.Exists (vsTestConsoleExe))
+        LoggingService.LogError ("vstest.console.exe not found : " + vsTestConsoleExe);
+      var executionCommand = Runtime.ProcessService.CreateCommand (vsTestConsoleExe);
+      executionCommand.Arguments = GetVSTestArguments (vsTestConsoleExe, port);
+      executionCommand.WorkingDirectory = vsTestConsoleExeFolder;
+      //Workaround macOs "bug" where terminal path has dotnet added to path but gui apps path doesn't(IDE)
+      if (Platform.IsMac)
+        executionCommand.EnvironmentVariables ["PATH"] = Environment.GetEnvironmentVariable ("PATH") + Path.PathSeparator + "/usr/local/share/dotnet/";
+      return Runtime.ProcessService.DefaultExecutionHandler.Execute (executionCommand, new ProcessHostConsole());
+    }
 
-		string GetVSTestArguments (string vsTestConsoleExe, int port)
-		{
+    string GetVSTestArguments (string vsTestConsoleExe, int port)
+    {
 #if DIAGNOSTIC_LOGGING
-			LoggingService.CreateLogFile ("vstest", out var filename).Dispose ();
+      LoggingService.CreateLogFile ("vstest", out var filename).Dispose ();
 #endif
-			return $"/parentprocessid:{Process.GetCurrentProcess ().Id} /port:{port}"
+      return $"/parentprocessid:{Process.GetCurrentProcess ().Id} /port:{port}"
 #if DIAGNOSTIC_LOGGING
-				+ $" /diag:{filename}"
+        + $" /diag:{filename}"
 #endif
-			;
-		}
+      ;
+    }
 
-		void VsTestProcessExited (ProcessAsyncOperation process)
-		{
-			LoggingService.LogError ("vstest.console.exe exited. Exit code: {0}", process.ExitCode);
-			Restart ();
-		}
+    void VsTestProcessExited (ProcessAsyncOperation process)
+    {
+      LoggingService.LogError ("vstest.console.exe exited. Exit code: {0}", process.ExitCode);
+      Restart ();
+    }
 
-		void ReceiveMessages (object obj)
-		{
-			var token = (CancellationToken)obj;
-			while (!token.IsCancellationRequested) {
-				try {
-					Message message = communicationManager.ReceiveMessage ();
-					ProcessMessage (message);
-				} catch (IOException) {
-					// Ignore.
-				} catch (Exception ex) {
-					LoggingService.LogError ("TestPlatformAdapter receive message error.", ex);
-				}
-			}
-		}
+    void ReceiveMessages (object obj)
+    {
+      var token = (CancellationToken)obj;
+      while (!token.IsCancellationRequested) {
+        try {
+          Message message = communicationManager.ReceiveMessage ();
+          ProcessMessage (message);
+        } catch (IOException) {
+          // Ignore.
+        } catch (Exception ex) {
+          LoggingService.LogError ("TestPlatformAdapter receive message error.", ex);
+        }
+      }
+    }
 
-		void OnSessionConnected ()
-		{
-			startedSource.SetResult (true);
-		}
+    void OnSessionConnected ()
+    {
+      startedSource.SetResult (true);
+    }
 
-		protected void SendExtensionList (string [] extensions)
-		{
-			communicationManager.SendMessage (MessageType.ExtensionsInitialize, extensions);
-		}
+    protected void SendExtensionList (string [] extensions)
+    {
+      communicationManager.SendMessage (MessageType.ExtensionsInitialize, extensions);
+    }
 
-		protected virtual void ProcessMessage (Message message)
-		{
-			switch (message.MessageType) {
-			case MessageType.SessionConnected:
-				OnSessionConnected ();
-				break;
-			default:
-				LoggingService.LogWarning ($"Unprocessed vstest message {message}");
-				break;
-			}
-		}
+    protected virtual void ProcessMessage (Message message)
+    {
+      switch (message.MessageType) {
+      case MessageType.SessionConnected:
+        OnSessionConnected ();
+        break;
+      default:
+        LoggingService.LogWarning ($"Unprocessed vstest message {message}");
+        break;
+      }
+    }
 
-		public static string GetAssemblyFileName (Project project)
-		{
-			return project.GetOutputFileName (IdeApp.Workspace.ActiveConfiguration);
-		}
-	}
+    public static string GetAssemblyFileName (Project project)
+    {
+      return project.GetOutputFileName (IdeApp.Workspace.ActiveConfiguration);
+    }
+  }
 }

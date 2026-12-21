@@ -31,33 +31,33 @@ using System.Windows.Media;
 
 namespace Xwt.WPFBackend.Utilities
 {
-	public class ExTextBox
-		: System.Windows.Controls.TextBox, IWpfWidget
-	{
-		public WidgetBackend Backend { get; set; }
+  public class ExTextBox
+    : System.Windows.Controls.TextBox, IWpfWidget
+  {
+    public WidgetBackend Backend { get; set; }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			var s = base.MeasureOverride (constraint);
-			return Backend.MeasureOverride (constraint, s);
-		}
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      var s = base.MeasureOverride (constraint);
+      return Backend.MeasureOverride (constraint, s);
+    }
 
-		private bool showFrame = true;
-		public bool ShowFrame
-		{
-			get { return this.showFrame; }
-			set
-			{
-				if (this.showFrame == value)
-					return;
+    private bool showFrame = true;
+    public bool ShowFrame
+    {
+      get { return this.showFrame; }
+      set
+      {
+        if (this.showFrame == value)
+          return;
 
-				if (value)
-					ClearValue (Control.BorderBrushProperty);
-				else
-					BorderBrush = null;
+        if (value)
+          ClearValue (Control.BorderBrushProperty);
+        else
+          BorderBrush = null;
 
-				this.showFrame = value;
-			}
-		}
-	}
+        this.showFrame = value;
+      }
+    }
+  }
 }

@@ -42,127 +42,127 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Refactoring.PackageInstaller
 {
-	[ExportWorkspaceServiceFactory (typeof (IPackageInstallerService)), Shared]
-	class PackageInstallerServiceFactory : IWorkspaceServiceFactory
-	{
-		public static IPackageServicesProxy PackageServices;
+  [ExportWorkspaceServiceFactory (typeof (IPackageInstallerService)), Shared]
+  class PackageInstallerServiceFactory : IWorkspaceServiceFactory
+  {
+    public static IPackageServicesProxy PackageServices;
 
-		static Lazy<IPackageInstallerService> service = new Lazy<IPackageInstallerService> (() => new PackageInstallerService ());
+    static Lazy<IPackageInstallerService> service = new Lazy<IPackageInstallerService> (() => new PackageInstallerService ());
 
-		public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
-		{
-			if (PackageServices == null)
-				return null;
-			return service.Value;
-		}
+    public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
+    {
+      if (PackageServices == null)
+        return null;
+      return service.Value;
+    }
 
-		// Wrapper types to ensure we delay load the nuget libraries.
-		internal interface IPackageServicesProxy
-		{
-			event EventHandler SourcesChanged;
+    // Wrapper types to ensure we delay load the nuget libraries.
+    internal interface IPackageServicesProxy
+    {
+      event EventHandler SourcesChanged;
 
-			IEnumerable<KeyValuePair<string, string>> GetSources (bool includeUnOfficial, bool includeDisabled);
+      IEnumerable<KeyValuePair<string, string>> GetSources (bool includeUnOfficial, bool includeDisabled);
 
-			IEnumerable<PackageMetadata> GetInstalledPackages (MonoDevelop.Projects.Project project);
+      IEnumerable<PackageMetadata> GetInstalledPackages (MonoDevelop.Projects.Project project);
 
-			bool IsPackageInstalled (MonoDevelop.Projects.Project project, string id);
+      bool IsPackageInstalled (MonoDevelop.Projects.Project project, string id);
 
-			void InstallPackage (string source, MonoDevelop.Projects.Project project, string packageId, string version, bool ignoreDependencies);
-			void InstallLatestPackage (string source, MonoDevelop.Projects.Project project, string packageId, bool includePrerelease, bool ignoreDependencies);
+      void InstallPackage (string source, MonoDevelop.Projects.Project project, string packageId, string version, bool ignoreDependencies);
+      void InstallLatestPackage (string source, MonoDevelop.Projects.Project project, string packageId, bool includePrerelease, bool ignoreDependencies);
 
-			void UninstallPackage (MonoDevelop.Projects.Project project, string packageId, bool removeDependencies);
+      void UninstallPackage (MonoDevelop.Projects.Project project, string packageId, bool removeDependencies);
 
-			Task<IEnumerable<(string PackageName, string Version, int Rank)>> FindPackagesWithAssemblyAsync (string source, string assemblyName, CancellationToken cancellationToken);
-			Task<IEnumerable<(string PackageName, string TypeName, string Version, int Rank, ImmutableArray<string> ContainingNamespaceNames)>> FindPackagesWithTypeAsync (string source, string name, int arity, CancellationToken cancellationToken);
-			Task<IEnumerable<(string AssemblyName, string TypeName, ImmutableArray<string> ContainingNamespaceNames)>> FindReferenceAssembliesWithTypeAsync (string name, int arity, CancellationToken cancellationToken);
-			ImmutableArray<string> GetInstalledVersions (string packageName);
-			IEnumerable<MonoDevelop.Projects.Project> GetProjectsWithInstalledPackage (MonoDevelop.Projects.Solution solution, string packageName, string version);
-			void ShowManagePackagesDialog (string packageName);
-		}
+      Task<IEnumerable<(string PackageName, string Version, int Rank)>> FindPackagesWithAssemblyAsync (string source, string assemblyName, CancellationToken cancellationToken);
+      Task<IEnumerable<(string PackageName, string TypeName, string Version, int Rank, ImmutableArray<string> ContainingNamespaceNames)>> FindPackagesWithTypeAsync (string source, string name, int arity, CancellationToken cancellationToken);
+      Task<IEnumerable<(string AssemblyName, string TypeName, ImmutableArray<string> ContainingNamespaceNames)>> FindReferenceAssembliesWithTypeAsync (string name, int arity, CancellationToken cancellationToken);
+      ImmutableArray<string> GetInstalledVersions (string packageName);
+      IEnumerable<MonoDevelop.Projects.Project> GetProjectsWithInstalledPackage (MonoDevelop.Projects.Solution solution, string packageName, string version);
+      void ShowManagePackagesDialog (string packageName);
+    }
 
-		internal class PackageMetadata
-		{
-			public readonly string Id;
-			public readonly string VersionString;
+    internal class PackageMetadata
+    {
+      public readonly string Id;
+      public readonly string VersionString;
 
-			public PackageMetadata (string id, string versionString)
-			{
-				Id = id;
-				VersionString = versionString;
-			}
-		}
+      public PackageMetadata (string id, string versionString)
+      {
+        Id = id;
+        VersionString = versionString;
+      }
+    }
 
-		class PackageInstallerService : IPackageInstallerService
-		{
-			readonly ConcurrentDictionary<ProjectId, Dictionary<string, string>> _projectToInstalledPackageAndVersion = new ConcurrentDictionary<ProjectId, Dictionary<string, string>> ();
+    class PackageInstallerService : IPackageInstallerService
+    {
+      readonly ConcurrentDictionary<ProjectId, Dictionary<string, string>> _projectToInstalledPackageAndVersion = new ConcurrentDictionary<ProjectId, Dictionary<string, string>> ();
 
-			/// <summary>
-			/// Get package sources.
-			///
-			/// NOTE: This method is known to be called from the threadpool, while the UI thread is blocking.
-			/// Therefore, it must be thread-safe and not defer to and then block other threads.
-			/// </summary>
-			public ImmutableArray<PackageSource> GetPackageSources ()
-			{
-				return PackageServices.GetSources (false, false).Select (kv => new PackageSource (kv.Key, kv.Value)) .ToImmutableArray ();
-			}
+      /// <summary>
+      /// Get package sources.
+      ///
+      /// NOTE: This method is known to be called from the threadpool, while the UI thread is blocking.
+      /// Therefore, it must be thread-safe and not defer to and then block other threads.
+      /// </summary>
+      public ImmutableArray<PackageSource> GetPackageSources ()
+      {
+        return PackageServices.GetSources (false, false).Select (kv => new PackageSource (kv.Key, kv.Value)) .ToImmutableArray ();
+      }
 
-			public event EventHandler PackageSourcesChanged {
-				add => PackageServices.SourcesChanged += value;
-				remove => PackageServices.SourcesChanged -= value;
-			}
+      public event EventHandler PackageSourcesChanged {
+        add => PackageServices.SourcesChanged += value;
+        remove => PackageServices.SourcesChanged -= value;
+      }
 
-			public ImmutableArray<string> GetInstalledVersions (string packageName)
-			{
-				return PackageServices.GetInstalledVersions (packageName);
-			}
+      public ImmutableArray<string> GetInstalledVersions (string packageName)
+      {
+        return PackageServices.GetInstalledVersions (packageName);
+      }
 
-			public IEnumerable<Project> GetProjectsWithInstalledPackage (Solution solution, string packageName, string version)
-			{
-				return PackageServices.GetProjectsWithInstalledPackage (IdeApp.ProjectOperations.CurrentSelectedSolution, packageName, version).Select (p => IdeApp.TypeSystemService.GetCodeAnalysisProject (p));
-			}
+      public IEnumerable<Project> GetProjectsWithInstalledPackage (Solution solution, string packageName, string version)
+      {
+        return PackageServices.GetProjectsWithInstalledPackage (IdeApp.ProjectOperations.CurrentSelectedSolution, packageName, version).Select (p => IdeApp.TypeSystemService.GetCodeAnalysisProject (p));
+      }
 
-			public bool IsInstalled (Workspace workspace, ProjectId projectId, string packageName)
-			{
-				return _projectToInstalledPackageAndVersion.TryGetValue (projectId, out var installedPackages) &&
-					installedPackages.ContainsKey (packageName);
-			}
+      public bool IsInstalled (Workspace workspace, ProjectId projectId, string packageName)
+      {
+        return _projectToInstalledPackageAndVersion.TryGetValue (projectId, out var installedPackages) &&
+          installedPackages.ContainsKey (packageName);
+      }
 
-			public bool CanShowManagePackagesDialog ()
-				=> true;
+      public bool CanShowManagePackagesDialog ()
+        => true;
 
-			public void ShowManagePackagesDialog (string packageName)
-			{
-				PackageServices.ShowManagePackagesDialog (packageName);
-			}
+      public void ShowManagePackagesDialog (string packageName)
+      {
+        PackageServices.ShowManagePackagesDialog (packageName);
+      }
 
-			public bool TryInstallPackage (Workspace workspace, DocumentId documentId, string source, string packageName, string versionOpt, bool includePrerelease, CancellationToken cancellationToken)
-			{
-				try {
-					var monoProject = ((MonoDevelopWorkspace)workspace).GetMonoProject (documentId.ProjectId);
+      public bool TryInstallPackage (Workspace workspace, DocumentId documentId, string source, string packageName, string versionOpt, bool includePrerelease, CancellationToken cancellationToken)
+      {
+        try {
+          var monoProject = ((MonoDevelopWorkspace)workspace).GetMonoProject (documentId.ProjectId);
 
-					if (!PackageServices.IsPackageInstalled (monoProject, packageName)) {
+          if (!PackageServices.IsPackageInstalled (monoProject, packageName)) {
 
-						if (versionOpt == null) {
-							PackageServices.InstallLatestPackage (
-								source, monoProject, packageName, includePrerelease, ignoreDependencies: false);
-						} else {
-							PackageServices.InstallPackage (
-								source, monoProject, packageName, versionOpt, ignoreDependencies: false);
-						}
-						return true;
-					}
-				} catch (Exception e) {
-					LoggingService.LogError ("Error while installing nuget package.", e);
-				}
+            if (versionOpt == null) {
+              PackageServices.InstallLatestPackage (
+                source, monoProject, packageName, includePrerelease, ignoreDependencies: false);
+            } else {
+              PackageServices.InstallPackage (
+                source, monoProject, packageName, versionOpt, ignoreDependencies: false);
+            }
+            return true;
+          }
+        } catch (Exception e) {
+          LoggingService.LogError ("Error while installing nuget package.", e);
+        }
 
-				return false;
-			}
+        return false;
+      }
 
-			public bool IsEnabled (ProjectId projectId)
-			{
-				return true;
-			}
-		}
-	}
+      public bool IsEnabled (ProjectId projectId)
+      {
+        return true;
+      }
+    }
+  }
 }

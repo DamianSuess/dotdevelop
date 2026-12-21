@@ -35,95 +35,95 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	
-	class TextStylePolicyPanel : MimeTypePolicyOptionsPanel<TextStylePolicy>
-	{
-		TextStylePolicyPanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			widget = new TextStylePolicyPanelWidget (this);
-			widget.Show ();
-			return widget;
-		}
-		
-		protected override void LoadFrom (TextStylePolicy policy)
-		{
-			widget.LoadFrom (policy);
-		}
-		
-		protected override TextStylePolicy GetPolicy ()
-		{
-			return widget.GetPolicy ();
-		}
-	}
-	
-	partial class TextStylePolicyPanelWidget : Gtk.Bin
-	{
-		TextStylePolicyPanel panel;
-		
-		public TextStylePolicyPanelWidget (TextStylePolicyPanel panel)
-		{
-			this.Build();
-			this.panel = panel;
-			
-			//NOTE: order corresponds to EolMarker enum values
-			lineEndingCombo.AppendText (GettextCatalog.GetString ("Native"));
-			lineEndingCombo.AppendText (GettextCatalog.GetString ("Mac Classic"));
-			lineEndingCombo.AppendText (GettextCatalog.GetString ("Unix / Mac"));
-			lineEndingCombo.AppendText (GettextCatalog.GetString ("Microsoft Windows")); // Using "Windows" is too short, otherwise the translation get's confused. Mike
+  
+  class TextStylePolicyPanel : MimeTypePolicyOptionsPanel<TextStylePolicy>
+  {
+    TextStylePolicyPanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      widget = new TextStylePolicyPanelWidget (this);
+      widget.Show ();
+      return widget;
+    }
+    
+    protected override void LoadFrom (TextStylePolicy policy)
+    {
+      widget.LoadFrom (policy);
+    }
+    
+    protected override TextStylePolicy GetPolicy ()
+    {
+      return widget.GetPolicy ();
+    }
+  }
+  
+  partial class TextStylePolicyPanelWidget : Gtk.Bin
+  {
+    TextStylePolicyPanel panel;
+    
+    public TextStylePolicyPanelWidget (TextStylePolicyPanel panel)
+    {
+      this.Build();
+      this.panel = panel;
+      
+      //NOTE: order corresponds to EolMarker enum values
+      lineEndingCombo.AppendText (GettextCatalog.GetString ("Native"));
+      lineEndingCombo.AppendText (GettextCatalog.GetString ("Mac Classic"));
+      lineEndingCombo.AppendText (GettextCatalog.GetString ("Unix / Mac"));
+      lineEndingCombo.AppendText (GettextCatalog.GetString ("Microsoft Windows")); // Using "Windows" is too short, otherwise the translation get's confused. Mike
 
-			SetupAccessibility ();
-		}
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			columnWidthSpin.SetCommonAccessibilityAttributes ("Textpolicy.WidthSpinner", label1,
-			                                                  GettextCatalog.GetString ("The desired width of the file in columns"));
+    void SetupAccessibility ()
+    {
+      columnWidthSpin.SetCommonAccessibilityAttributes ("Textpolicy.WidthSpinner", label1,
+                                                        GettextCatalog.GetString ("The desired width of the file in columns"));
 
-			lineEndingCombo.SetCommonAccessibilityAttributes ("Textpolicy.LineEndings", label6,
-			                                                  GettextCatalog.GetString ("Select the type of line endings the file should have"));
+      lineEndingCombo.SetCommonAccessibilityAttributes ("Textpolicy.LineEndings", label6,
+                                                        GettextCatalog.GetString ("Select the type of line endings the file should have"));
 
-			tabWidthSpin.SetCommonAccessibilityAttributes ("Textpolicy.TabWidth", label7,
-			                                               GettextCatalog.GetString ("Select the width of tab stops"));
+      tabWidthSpin.SetCommonAccessibilityAttributes ("Textpolicy.TabWidth", label7,
+                                                     GettextCatalog.GetString ("Select the width of tab stops"));
 
-			indentWidthSpin.SetCommonAccessibilityAttributes ("Textpolicy.IndentWidth", label9,
-			                                                  GettextCatalog.GetString ("Select the width of indents"));
+      indentWidthSpin.SetCommonAccessibilityAttributes ("Textpolicy.IndentWidth", label9,
+                                                        GettextCatalog.GetString ("Select the width of indents"));
 
-			tabsToSpaceCheck.SetCommonAccessibilityAttributes ("Textpolicy.TabsToSpaces", "",
-			                                                   GettextCatalog.GetString ("Check to automatically convert tabs to spaces"));
-			tabsAfterNonTabsCheck.SetCommonAccessibilityAttributes ("Textpolicy.TabsAfterSpaces", "",
-			                                                        GettextCatalog.GetString ("Check to allow tabs after non-tabs"));
-			removeTrailingWhitespaceCheck.SetCommonAccessibilityAttributes ("Textpolicy.TrailingWhitespace", "",
-			                                                                GettextCatalog.GetString ("Check to automatically remove trailing whitespace from a line"));
-		}
+      tabsToSpaceCheck.SetCommonAccessibilityAttributes ("Textpolicy.TabsToSpaces", "",
+                                                         GettextCatalog.GetString ("Check to automatically convert tabs to spaces"));
+      tabsAfterNonTabsCheck.SetCommonAccessibilityAttributes ("Textpolicy.TabsAfterSpaces", "",
+                                                              GettextCatalog.GetString ("Check to allow tabs after non-tabs"));
+      removeTrailingWhitespaceCheck.SetCommonAccessibilityAttributes ("Textpolicy.TrailingWhitespace", "",
+                                                                      GettextCatalog.GetString ("Check to automatically remove trailing whitespace from a line"));
+    }
 
-		protected virtual void UpdateState (object sender, System.EventArgs e)
-		{
-			panel.UpdateSelectedNamedPolicy ();
-		}
-		
-		public void LoadFrom (TextStylePolicy policy)
-		{
-			tabWidthSpin.Value = policy.TabWidth;
-			indentWidthSpin.Value = policy.IndentWidth;
-			tabsAfterNonTabsCheck.Active = !policy.NoTabsAfterNonTabs;
-			tabsToSpaceCheck.Active = policy.TabsToSpaces;
-			removeTrailingWhitespaceCheck.Active = policy.RemoveTrailingWhitespace;
-			columnWidthSpin.Value = policy.FileWidth;
-			lineEndingCombo.Active = (int) policy.EolMarker;
-		}
-		
-		public TextStylePolicy GetPolicy ()
-		{
-			return new TextStylePolicy (
-				(int)columnWidthSpin.Value,
-				(int)tabWidthSpin.Value,
-				(int)indentWidthSpin.Value,
-				tabsToSpaceCheck.Active,
-				!tabsAfterNonTabsCheck.Active,
-				removeTrailingWhitespaceCheck.Active,
-				(EolMarker) lineEndingCombo.Active);
-		}
-	}
+    protected virtual void UpdateState (object sender, System.EventArgs e)
+    {
+      panel.UpdateSelectedNamedPolicy ();
+    }
+    
+    public void LoadFrom (TextStylePolicy policy)
+    {
+      tabWidthSpin.Value = policy.TabWidth;
+      indentWidthSpin.Value = policy.IndentWidth;
+      tabsAfterNonTabsCheck.Active = !policy.NoTabsAfterNonTabs;
+      tabsToSpaceCheck.Active = policy.TabsToSpaces;
+      removeTrailingWhitespaceCheck.Active = policy.RemoveTrailingWhitespace;
+      columnWidthSpin.Value = policy.FileWidth;
+      lineEndingCombo.Active = (int) policy.EolMarker;
+    }
+    
+    public TextStylePolicy GetPolicy ()
+    {
+      return new TextStylePolicy (
+        (int)columnWidthSpin.Value,
+        (int)tabWidthSpin.Value,
+        (int)indentWidthSpin.Value,
+        tabsToSpaceCheck.Active,
+        !tabsAfterNonTabsCheck.Active,
+        removeTrailingWhitespaceCheck.Active,
+        (EolMarker) lineEndingCombo.Active);
+    }
+  }
 }

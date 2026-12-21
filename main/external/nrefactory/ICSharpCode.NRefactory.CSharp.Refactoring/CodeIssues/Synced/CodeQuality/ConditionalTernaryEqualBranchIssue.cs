@@ -31,36 +31,36 @@ using ICSharpCode.NRefactory.Refactoring;
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
 
-	[IssueDescription ("'?:' expression has identical true and false branches",
-					   Description = "'?:' expression has identical true and false branches.",
-					   Category = IssueCategories.CodeQualityIssues,
-					   Severity = Severity.Warning,
+  [IssueDescription ("'?:' expression has identical true and false branches",
+             Description = "'?:' expression has identical true and false branches.",
+             Category = IssueCategories.CodeQualityIssues,
+             Severity = Severity.Warning,
                        AnalysisDisableKeyword = "ConditionalTernaryEqualBranch")]
     public class ConditionalTernaryEqualBranchIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
         class GatherVisitor : GatherVisitorBase<ConditionalTernaryEqualBranchIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitConditionalExpression (ConditionalExpression conditionalExpression)
-			{
-				base.VisitConditionalExpression (conditionalExpression);
+      public override void VisitConditionalExpression (ConditionalExpression conditionalExpression)
+      {
+        base.VisitConditionalExpression (conditionalExpression);
 
-				if (!conditionalExpression.TrueExpression.Match (conditionalExpression.FalseExpression).Success)
-					return;
-				var action = new CodeAction (ctx.TranslateString ("Replace '?:' with branch"),
-					script => script.Replace (conditionalExpression, conditionalExpression.TrueExpression.Clone ()), conditionalExpression.QuestionMarkToken);
-				AddIssue (new CodeIssue(conditionalExpression, 
-					ctx.TranslateString ("'?:' expression has identical true and false branches"), new [] { action }));
-			}
-		}
-	}
+        if (!conditionalExpression.TrueExpression.Match (conditionalExpression.FalseExpression).Success)
+          return;
+        var action = new CodeAction (ctx.TranslateString ("Replace '?:' with branch"),
+          script => script.Replace (conditionalExpression, conditionalExpression.TrueExpression.Clone ()), conditionalExpression.QuestionMarkToken);
+        AddIssue (new CodeIssue(conditionalExpression, 
+          ctx.TranslateString ("'?:' expression has identical true and false branches"), new [] { action }));
+      }
+    }
+  }
 }

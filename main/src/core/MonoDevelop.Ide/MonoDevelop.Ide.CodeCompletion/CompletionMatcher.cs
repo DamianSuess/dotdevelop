@@ -29,12 +29,12 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	static class CompletionMatcher
-	{
-		public static StringMatcher CreateCompletionMatcher (string filterText)
-		{
-			return StringMatcher.GetMatcher (filterText, true);
-		}
-	}
+  static class CompletionMatcher
+  {
+    public static StringMatcher CreateCompletionMatcher (string filterText)
+    {
+      return StringMatcher.GetMatcher (filterText, true);
+    }
+  }
 }
 

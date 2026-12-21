@@ -34,98 +34,98 @@ using System.Threading.Tasks;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture]
-	class ClipboardTests : TextEditorTestBase
-	{
-		#region ITextPasteHandler implementation
-		class TestPasteHandler : TextPasteHandler
-		{
-			public override string FormatPlainText (int offset, string text, byte [] copyData)
-			{
-				return "Hello World";
-			}
+  [TestFixture]
+  class ClipboardTests : TextEditorTestBase
+  {
+    #region ITextPasteHandler implementation
+    class TestPasteHandler : TextPasteHandler
+    {
+      public override string FormatPlainText (int offset, string text, byte [] copyData)
+      {
+        return "Hello World";
+      }
 
-			public override byte [] GetCopyData (int offset, int length)
-			{
-				return null;
-			}
+      public override byte [] GetCopyData (int offset, int length)
+      {
+        return null;
+      }
 
-			public override Task PostFomatPastedText (int offset, int length)
-			{
-				return Task.FromResult (true);
-			}
-		}
+      public override Task PostFomatPastedText (int offset, int length)
+      {
+        return Task.FromResult (true);
+      }
+    }
 
-		#endregion
+    #endregion
 
-		[Test]
-		public void TestTextPasteHandler ()
-		{
-			var data = Create (
-				@"$");
+    [Test]
+    public void TestTextPasteHandler ()
+    {
+      var data = Create (
+        @"$");
 
-			Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
-			clipboard.Text = "hello";
+      Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
+      clipboard.Text = "hello";
 
-			data.TextPasteHandler = new TestPasteHandler ();
+      data.TextPasteHandler = new TestPasteHandler ();
 
-			ClipboardActions.Paste (data);
+      ClipboardActions.Paste (data);
 
-			Check (data, @"Hello World$");
-		}
+      Check (data, @"Hello World$");
+    }
 
-		[Test]
-		public void TestUndoSteps ()
-		{
-			var data = Create (
-				@"$");
-			data.Options.GenerateFormattingUndoStep = true;
-			Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
-			clipboard.Text = "hello";
+    [Test]
+    public void TestUndoSteps ()
+    {
+      var data = Create (
+        @"$");
+      data.Options.GenerateFormattingUndoStep = true;
+      Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
+      clipboard.Text = "hello";
 
-			data.TextPasteHandler = new TestPasteHandler ();
+      data.TextPasteHandler = new TestPasteHandler ();
 
-			ClipboardActions.Paste (data);
+      ClipboardActions.Paste (data);
 
-			Check (data, @"Hello World$");
-			MiscActions.Undo (data);
-			Check (data, @"hello$");
-			MiscActions.Undo (data);
-			Check (data, @"$");
-		}
+      Check (data, @"Hello World$");
+      MiscActions.Undo (data);
+      Check (data, @"hello$");
+      MiscActions.Undo (data);
+      Check (data, @"$");
+    }
 
-		[Test]
-		public void TestUndoSteps_WithoutFormattingStep ()
-		{
-			var data = Create (
-				@"$");
-			data.Options.GenerateFormattingUndoStep = false;
-			Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
-			clipboard.Text = "hello";
+    [Test]
+    public void TestUndoSteps_WithoutFormattingStep ()
+    {
+      var data = Create (
+        @"$");
+      data.Options.GenerateFormattingUndoStep = false;
+      Clipboard clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
+      clipboard.Text = "hello";
 
-			data.TextPasteHandler = new TestPasteHandler ();
+      data.TextPasteHandler = new TestPasteHandler ();
 
-			ClipboardActions.Paste (data);
+      ClipboardActions.Paste (data);
 
-			Check (data, @"Hello World$");
-			MiscActions.Undo (data);
-			Check (data, @"$");
-		}
+      Check (data, @"Hello World$");
+      MiscActions.Undo (data);
+      Check (data, @"$");
+    }
 
-		[Test]
-		public void TestPasteDoesntInsertVirtualIndent ()
-		{
-			var data = VirtualIndentModeTests.CreateData ("");
-			data.Options.DefaultEolMarker = "\n";
-			data.Caret.Location =  new DocumentLocation (1, data.GetVirtualIndentationColumn (1, 1));
-			var clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
-			clipboard.Text = "\n\n";
+    [Test]
+    public void TestPasteDoesntInsertVirtualIndent ()
+    {
+      var data = VirtualIndentModeTests.CreateData ("");
+      data.Options.DefaultEolMarker = "\n";
+      data.Caret.Location =  new DocumentLocation (1, data.GetVirtualIndentationColumn (1, 1));
+      var clipboard = Clipboard.Get (Mono.TextEditor.ClipboardActions.CopyOperation.CLIPBOARD_ATOM);
+      clipboard.Text = "\n\n";
 
-			ClipboardActions.Paste (data);
+      ClipboardActions.Paste (data);
 
-			Assert.AreEqual ("\n\n", data.Document.Text);
-		}
+      Assert.AreEqual ("\n\n", data.Document.Text);
+    }
 
-	}
+  }
 }
 

@@ -1,7 +1,7 @@
 namespace Microsoft.VisualStudio.Text.Editor
 {
 // oe NOTICE using the original-Gtk-editor.
-	internal interface IMdTextView : ITextView
+  internal interface IMdTextView : ITextView
     {
         MonoDevelop.SourceEditor.IMDSpaceReservationManager GetSpaceReservationManager(string name);
 
@@ -11,5 +11,5 @@ namespace Microsoft.VisualStudio.Text.Editor
         }
 
         void Focus();
-	}
+  }
 }

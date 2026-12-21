@@ -32,87 +32,87 @@ using Xwt.Drawing;
 
 namespace IdeUnitTests
 {
-	public class MockShellDocumentViewContainer : MockShellDocumentView, IShellDocumentViewContainer
-	{
-		IShellDocumentViewItem activeView;
-		DocumentViewContainerMode currentMode;
+  public class MockShellDocumentViewContainer : MockShellDocumentView, IShellDocumentViewContainer
+  {
+    IShellDocumentViewItem activeView;
+    DocumentViewContainerMode currentMode;
 
-		public override string Tag => "Container";
+    public override string Tag => "Container";
 
-		public List<MockShellDocumentView> Views = new List<MockShellDocumentView> ();
+    public List<MockShellDocumentView> Views = new List<MockShellDocumentView> ();
 
-		IShellDocumentViewItem IShellDocumentViewContainer.ActiveView {
-			get => activeView;
-			set {
-				if (activeView != value) {
-					activeView = value;
-					ActiveViewChanged?.Invoke (this, EventArgs.Empty);
-				}
-			}
-		}
+    IShellDocumentViewItem IShellDocumentViewContainer.ActiveView {
+      get => activeView;
+      set {
+        if (activeView != value) {
+          activeView = value;
+          ActiveViewChanged?.Invoke (this, EventArgs.Empty);
+        }
+      }
+    }
 
-		public event EventHandler ActiveViewChanged;
-		public event EventHandler CurrentModeChanged;
+    public event EventHandler ActiveViewChanged;
+    public event EventHandler CurrentModeChanged;
 
-		void IShellDocumentViewContainer.InsertView (int position, IShellDocumentViewItem view)
-		{
-			Views.Insert (position, (MockShellDocumentView) view);
-		}
+    void IShellDocumentViewContainer.InsertView (int position, IShellDocumentViewItem view)
+    {
+      Views.Insert (position, (MockShellDocumentView) view);
+    }
 
-		void IShellDocumentViewContainer.RemoveAllViews ()
-		{
-			Views.Clear ();
-		}
+    void IShellDocumentViewContainer.RemoveAllViews ()
+    {
+      Views.Clear ();
+    }
 
-		void IShellDocumentViewContainer.RemoveView (int tabPos)
-		{
-			Views.RemoveAt (tabPos);
-		}
+    void IShellDocumentViewContainer.RemoveView (int tabPos)
+    {
+      Views.RemoveAt (tabPos);
+    }
 
-		void IShellDocumentViewContainer.ReorderView (int currentIndex, int newIndex)
-		{
-			var v = Views [currentIndex];
-			Views.RemoveAt (currentIndex);
-			if (currentIndex < newIndex)
-				currentIndex--;
-			Views.Insert (newIndex, v);
-		}
+    void IShellDocumentViewContainer.ReorderView (int currentIndex, int newIndex)
+    {
+      var v = Views [currentIndex];
+      Views.RemoveAt (currentIndex);
+      if (currentIndex < newIndex)
+        currentIndex--;
+      Views.Insert (newIndex, v);
+    }
 
-		void IShellDocumentViewContainer.ReplaceView (int position, IShellDocumentViewItem view)
-		{
-			var oldView = Views [position];
-			Views [position] = (MockShellDocumentView)view;
-			if (oldView == activeView)
-				((IShellDocumentViewContainer)this).ActiveView = view;
-		}
+    void IShellDocumentViewContainer.ReplaceView (int position, IShellDocumentViewItem view)
+    {
+      var oldView = Views [position];
+      Views [position] = (MockShellDocumentView)view;
+      if (oldView == activeView)
+        ((IShellDocumentViewContainer)this).ActiveView = view;
+    }
 
-		public DocumentViewContainerMode CurrentMode {
-			get { return currentMode; }
-			set {
-				if (currentMode != value) {
-					currentMode = value;
-					CurrentModeChanged?.Invoke (this, EventArgs.Empty);
-				}
-			}
-		}
+    public DocumentViewContainerMode CurrentMode {
+      get { return currentMode; }
+      set {
+        if (currentMode != value) {
+          currentMode = value;
+          CurrentModeChanged?.Invoke (this, EventArgs.Empty);
+        }
+      }
+    }
 
-		void IShellDocumentViewContainer.SetSupportedModes (DocumentViewContainerMode supportedModes)
-		{
-		}
+    void IShellDocumentViewContainer.SetSupportedModes (DocumentViewContainerMode supportedModes)
+    {
+    }
 
-		public override async Task Show ()
-		{
-			foreach (var v in Views)
-				await v.Show ();
-		}
+    public override async Task Show ()
+    {
+      foreach (var v in Views)
+        await v.Show ();
+    }
 
-		public double [] GetRelativeSplitSizes ()
-		{
-			return null;
-		}
+    public double [] GetRelativeSplitSizes ()
+    {
+      return null;
+    }
 
-		public void SetRelativeSplitSizes (double [] sizes)
-		{
-		}
-	}
+    public void SetRelativeSplitSizes (double [] sizes)
+    {
+    }
+  }
 }

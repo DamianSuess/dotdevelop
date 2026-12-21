@@ -36,47 +36,47 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.Analysis
 {
-	[TestFixture]
-	public class SymbolCollectorTests
-	{
+  [TestFixture]
+  public class SymbolCollectorTests
+  {
 
-		void CollectMembers(string code, string memberName, bool includeOverloads = true)
-		{
-			StringBuilder sb = new StringBuilder();
-			List<int> offsets = new List<int>();
-			foreach (var ch in code) {
-				if (ch == '$') {
-					offsets.Add(sb.Length);
-					continue;
-				}
-				sb.Append(ch);
-			}
-			var syntaxTree = SyntaxTree.Parse(sb.ToString (), "test.cs");
-			var unresolvedFile = syntaxTree.ToTypeSystem();
-			var compilation = TypeSystemHelper.CreateCompilation(unresolvedFile);
+    void CollectMembers(string code, string memberName, bool includeOverloads = true)
+    {
+      StringBuilder sb = new StringBuilder();
+      List<int> offsets = new List<int>();
+      foreach (var ch in code) {
+        if (ch == '$') {
+          offsets.Add(sb.Length);
+          continue;
+        }
+        sb.Append(ch);
+      }
+      var syntaxTree = SyntaxTree.Parse(sb.ToString (), "test.cs");
+      var unresolvedFile = syntaxTree.ToTypeSystem();
+      var compilation = TypeSystemHelper.CreateCompilation(unresolvedFile);
 
-			var symbol = FindReferencesTest.GetSymbol(compilation, memberName);
-			var col = new SymbolCollector();
-			col.IncludeOverloads = includeOverloads;
-			col.GroupForRenaming = true;
+      var symbol = FindReferencesTest.GetSymbol(compilation, memberName);
+      var col = new SymbolCollector();
+      col.IncludeOverloads = includeOverloads;
+      col.GroupForRenaming = true;
 
-			var result = col.GetRelatedSymbols (new Lazy<TypeGraph>(() => new TypeGraph (compilation.Assemblies)),
-			                                   symbol);
-			if (offsets.Count != result.Count()) {
-				foreach (var a in result)
-					Console.WriteLine(a);
-			}
-			Assert.AreEqual(offsets.Count, result.Count());
-			var doc = new ReadOnlyDocument(sb.ToString ());
-			result
-				.Select(r => doc.GetOffset ((r as IEntity).Region.Begin))
-				.SequenceEqual(offsets);
-		}
+      var result = col.GetRelatedSymbols (new Lazy<TypeGraph>(() => new TypeGraph (compilation.Assemblies)),
+                                         symbol);
+      if (offsets.Count != result.Count()) {
+        foreach (var a in result)
+          Console.WriteLine(a);
+      }
+      Assert.AreEqual(offsets.Count, result.Count());
+      var doc = new ReadOnlyDocument(sb.ToString ());
+      result
+        .Select(r => doc.GetOffset ((r as IEntity).Region.Begin))
+        .SequenceEqual(offsets);
+    }
 
-		[Test]
-		public void TestSingleInterfaceImpl ()
-		{
-			var code = @"
+    [Test]
+    public void TestSingleInterfaceImpl ()
+    {
+      var code = @"
 interface IA
 {
 	void $Method();
@@ -96,14 +96,14 @@ class C : IA
 {
 	public void $Method() { };
 }";
-			CollectMembers(code, "IA.Method");
-		}
+      CollectMembers(code, "IA.Method");
+    }
 
 
-		[Test]
-		public void TestMultiInterfacesImpl1 ()
-		{
-			var code = @"
+    [Test]
+    public void TestMultiInterfacesImpl1 ()
+    {
+      var code = @"
 interface IA
 {
 	void $Method();
@@ -124,14 +124,14 @@ class C : IB
 {
 	public void $Method() { }
 }";
-			CollectMembers(code, "A.Method");
-		}
+      CollectMembers(code, "A.Method");
+    }
 
 
-		[Test]
-		public void TestOverloads ()
-		{
-			var code = @"
+    [Test]
+    public void TestOverloads ()
+    {
+      var code = @"
 class A
 {
 	public void $Method () { }
@@ -139,52 +139,52 @@ class A
 	public void $Method (string i) { }
 }
 ";
-			CollectMembers(code, "A.Method");
-		}
+      CollectMembers(code, "A.Method");
+    }
 
-		[Test]
-		public void TestConstructor ()
-		{
-			var code = @"
+    [Test]
+    public void TestConstructor ()
+    {
+      var code = @"
 class $A
 {
 	public $A() { }
 	public $A(int i) { }
 }
 ";
-			CollectMembers(code, "A");
-		}
+      CollectMembers(code, "A");
+    }
 
 
-		[Test]
-		public void TestDestructor ()
-		{
-			var code = @"
+    [Test]
+    public void TestDestructor ()
+    {
+      var code = @"
 class $A
 {
 	$~A() { }
 }
 ";
-			CollectMembers(code, "A");
-		}
+      CollectMembers(code, "A");
+    }
 
-		[Test]
-		public void TestStaticConstructor ()
-		{
-			var code = @"
+    [Test]
+    public void TestStaticConstructor ()
+    {
+      var code = @"
 class $A
 {
 	static $A() { }
 	public $A(int i) { }
 }
 ";
-			CollectMembers(code, "A");
-		}
-		
-		[Test]
-		public void TestShadowedMember ()
-		{
-			var code = @"
+      CollectMembers(code, "A");
+    }
+    
+    [Test]
+    public void TestShadowedMember ()
+    {
+      var code = @"
 class A
 {
 	public int $Prop
@@ -196,16 +196,16 @@ class B : A
 	{ get; set; }
 }
 ";
-			CollectMembers(code, "A.Prop");
-		}
+      CollectMembers(code, "A.Prop");
+    }
 
 
 
-		
-		[Test]
-		public void TestShadowedMemberCase2 ()
-		{
-			var code = @"interface IA 
+    
+    [Test]
+    public void TestShadowedMemberCase2 ()
+    {
+      var code = @"interface IA 
 {
 	int $Prop { get; set; } 
 }
@@ -222,11 +222,11 @@ class B : A, IA
 	{ get; set; }
 }
 ";
-			CollectMembers(code, "A.Prop");
-		}
+      CollectMembers(code, "A.Prop");
+    }
 
 
 
-	}
+  }
 }
 

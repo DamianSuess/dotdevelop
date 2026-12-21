@@ -35,253 +35,253 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Core.Assemblies
 {
-	public class MsNetTargetRuntime: TargetRuntime
-	{
-		FilePath rootDir;
-		FilePath newFxDir;
-		FilePath msbuildDir;
-		bool running;
-		MsNetExecutionHandler execHandler;
-		string winDir;
+  public class MsNetTargetRuntime: TargetRuntime
+  {
+    FilePath rootDir;
+    FilePath newFxDir;
+    FilePath msbuildDir;
+    bool running;
+    MsNetExecutionHandler execHandler;
+    string winDir;
 
-		// ProgramFilesX86 is broken on 32-bit WinXP, this is a workaround
-		static string GetProgramFilesX86 ()
-		{
-			return Environment.GetFolderPath (IntPtr.Size == 8?
-				Environment.SpecialFolder.ProgramFilesX86 : Environment.SpecialFolder.ProgramFiles);
-		}
-		
-		public MsNetTargetRuntime (bool running)
-		{
-			winDir = Path.GetFullPath (Environment.SystemDirectory + "\\..");
-			rootDir = winDir + "\\Microsoft.NET\\Framework";
-			
-			string programFilesX86 = GetProgramFilesX86 ();
-			newFxDir = programFilesX86 + "\\Reference Assemblies\\Microsoft\\Framework";
-			msbuildDir = GetMSBuildBinPath ("15.0"); // C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\MSBuild\15.0\bin
-			msbuildDir = Path.GetDirectoryName (Path.GetDirectoryName (msbuildDir)); // C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\MSBuild
-			
-			this.running = running;
-			execHandler = new MsNetExecutionHandler ();
-		}
-		
-		public override string DisplayRuntimeName {
-			get {
-				return "Microsoft .NET";
-			}
-		}
+    // ProgramFilesX86 is broken on 32-bit WinXP, this is a workaround
+    static string GetProgramFilesX86 ()
+    {
+      return Environment.GetFolderPath (IntPtr.Size == 8?
+        Environment.SpecialFolder.ProgramFilesX86 : Environment.SpecialFolder.ProgramFiles);
+    }
+    
+    public MsNetTargetRuntime (bool running)
+    {
+      winDir = Path.GetFullPath (Environment.SystemDirectory + "\\..");
+      rootDir = winDir + "\\Microsoft.NET\\Framework";
+      
+      string programFilesX86 = GetProgramFilesX86 ();
+      newFxDir = programFilesX86 + "\\Reference Assemblies\\Microsoft\\Framework";
+      msbuildDir = GetMSBuildBinPath ("15.0"); // C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\MSBuild\15.0\bin
+      msbuildDir = Path.GetDirectoryName (Path.GetDirectoryName (msbuildDir)); // C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\MSBuild
+      
+      this.running = running;
+      execHandler = new MsNetExecutionHandler ();
+    }
+    
+    public override string DisplayRuntimeName {
+      get {
+        return "Microsoft .NET";
+      }
+    }
 
-		public override string RuntimeId {
-			get {
-				return "MS.NET";
-			}
-		}
-		
-		public override string Version {
-			get {
-				return "";
-			}
-		}
-		
-		public FilePath RootDirectory {
-			get { return rootDir; }
-		}
-		
-		public override IEnumerable<FilePath> GetReferenceFrameworkDirectories ()
-		{
-			yield return newFxDir;
-		}
+    public override string RuntimeId {
+      get {
+        return "MS.NET";
+      }
+    }
+    
+    public override string Version {
+      get {
+        return "";
+      }
+    }
+    
+    public FilePath RootDirectory {
+      get { return rootDir; }
+    }
+    
+    public override IEnumerable<FilePath> GetReferenceFrameworkDirectories ()
+    {
+      yield return newFxDir;
+    }
 
-		[Obsolete("Use DotNetProject.GetAssemblyDebugInfoFile()")]
-		public override string GetAssemblyDebugInfoFile (string assemblyPath)
-		{
-			return Path.ChangeExtension (assemblyPath, ".pdb");
-		}
-		
-		protected override void OnInitialize ()
-		{
-			RegistryKey foldersKey = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\.NETFramework\AssemblyFolders", false);
-			if (foldersKey != null) {
-				foreach (string key in foldersKey.GetSubKeyNames ()) {
-					if (ShuttingDown)
-						return;
-					if (key.StartsWith ("Microsoft .NET Framework", StringComparison.Ordinal))
-						continue; // Framework assemblies
-					RegistryKey fk = foldersKey.OpenSubKey (key, false);
-					string folder = fk.GetValue ("") as string;
-					string version = fk.GetValue ("version") as string ?? "";
-					if (!string.IsNullOrEmpty (folder))
-						AddPackage (key, version, folder, null);
-					fk.Close ();
-				}
-				foldersKey.Close ();
-			}
+    [Obsolete("Use DotNetProject.GetAssemblyDebugInfoFile()")]
+    public override string GetAssemblyDebugInfoFile (string assemblyPath)
+    {
+      return Path.ChangeExtension (assemblyPath, ".pdb");
+    }
+    
+    protected override void OnInitialize ()
+    {
+      RegistryKey foldersKey = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\.NETFramework\AssemblyFolders", false);
+      if (foldersKey != null) {
+        foreach (string key in foldersKey.GetSubKeyNames ()) {
+          if (ShuttingDown)
+            return;
+          if (key.StartsWith ("Microsoft .NET Framework", StringComparison.Ordinal))
+            continue; // Framework assemblies
+          RegistryKey fk = foldersKey.OpenSubKey (key, false);
+          string folder = fk.GetValue ("") as string;
+          string version = fk.GetValue ("version") as string ?? "";
+          if (!string.IsNullOrEmpty (folder))
+            AddPackage (key, version, folder, null);
+          fk.Close ();
+        }
+        foldersKey.Close ();
+      }
 
-			// Extended assembly folders
+      // Extended assembly folders
 
-			foreach (TargetFramework fx in Runtime.SystemAssemblyService.GetKnownFrameworks ()) {
-				if (fx.Id.Identifier != ".NETFramework")
-					continue;
-				if (ShuttingDown)
-					return;
-				RegistryKey fxKey = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\.NETFramework\v" + fx.Id.Version + @"\AssemblyFoldersEx", false);
-				if (fxKey != null) {
-					AddPackages (fx, fxKey);
-					fxKey.Close ();
-				}
+      foreach (TargetFramework fx in Runtime.SystemAssemblyService.GetKnownFrameworks ()) {
+        if (fx.Id.Identifier != ".NETFramework")
+          continue;
+        if (ShuttingDown)
+          return;
+        RegistryKey fxKey = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\.NETFramework\v" + fx.Id.Version + @"\AssemblyFoldersEx", false);
+        if (fxKey != null) {
+          AddPackages (fx, fxKey);
+          fxKey.Close ();
+        }
 
-				string clrVer = GetClrVersion (fx.Id);
-				if (clrVer != null && clrVer.StartsWith ("v" + fx.Id.Version, StringComparison.Ordinal)) {
-					// Several frameworks can share the same clr version. Make sure only one registers the assemblies.
-					fxKey = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\.NETFramework\" + clrVer + @"\AssemblyFoldersEx", false);
-					if (fxKey != null) {
-						AddPackages (fx, fxKey);
-						fxKey.Close ();
-					}
-				}
-			}
-		}
-		
-		static string GetClrVersion (TargetFrameworkMoniker id)
-		{
-			if (id.Identifier != TargetFrameworkMoniker.ID_NET_FRAMEWORK) {
-				return null;
-			}
+        string clrVer = GetClrVersion (fx.Id);
+        if (clrVer != null && clrVer.StartsWith ("v" + fx.Id.Version, StringComparison.Ordinal)) {
+          // Several frameworks can share the same clr version. Make sure only one registers the assemblies.
+          fxKey = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\.NETFramework\" + clrVer + @"\AssemblyFoldersEx", false);
+          if (fxKey != null) {
+            AddPackages (fx, fxKey);
+            fxKey.Close ();
+          }
+        }
+      }
+    }
+    
+    static string GetClrVersion (TargetFrameworkMoniker id)
+    {
+      if (id.Identifier != TargetFrameworkMoniker.ID_NET_FRAMEWORK) {
+        return null;
+      }
 
-			switch (id.Version) {
-				case "2.0": return "v2.0.50727";
-				// The 4.5 binaries have the same version as the 4.0 binaries
-				case "4.0":
-				case "4.5": return "v4.0.30319";
-				default: return null;
-			}
-		}
+      switch (id.Version) {
+        case "2.0": return "v2.0.50727";
+        // The 4.5 binaries have the same version as the 4.0 binaries
+        case "4.0":
+        case "4.5": return "v4.0.30319";
+        default: return null;
+      }
+    }
 
-		void AddPackages (TargetFramework fx, RegistryKey fxKey)
-		{
-			foreach (string key in fxKey.GetSubKeyNames ()) {
-				if (ShuttingDown)
-					return;
-				RegistryKey fk = fxKey.OpenSubKey (key, false);
-				string folder = fk.GetValue ("") as string;
-				string version = fk.GetValue ("version") as string ?? "";
-				if (!string.IsNullOrEmpty (folder))
-					AddPackage (key, version, folder, fx);
-				fk.Close ();
-			}
-		}
-		
-		public override string GetMSBuildBinPath (string toolsVersion)
-		{
-			var instance = FindVisualStudioMSBuild ();
-			if (instance != null)
-				return instance.MSBuildPath;
+    void AddPackages (TargetFramework fx, RegistryKey fxKey)
+    {
+      foreach (string key in fxKey.GetSubKeyNames ()) {
+        if (ShuttingDown)
+          return;
+        RegistryKey fk = fxKey.OpenSubKey (key, false);
+        string folder = fk.GetValue ("") as string;
+        string version = fk.GetValue ("version") as string ?? "";
+        if (!string.IsNullOrEmpty (folder))
+          AddPackage (key, version, folder, fx);
+        fk.Close ();
+      }
+    }
+    
+    public override string GetMSBuildBinPath (string toolsVersion)
+    {
+      var instance = FindVisualStudioMSBuild ();
+      if (instance != null)
+        return instance.MSBuildPath;
 
-			var visualStudioPath = FindMSBuildWithVsWhere ();
-			if (visualStudioPath != null)
-				return visualStudioPath;
+      var visualStudioPath = FindMSBuildWithVsWhere ();
+      if (visualStudioPath != null)
+        return visualStudioPath;
 
-			using (RegistryKey msb = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\MSBuild\ToolsVersions\" + toolsVersion, false)) {
-				if (msb != null) {
-					if (msb.GetValue ("MSBuildToolsPath") is string path && File.Exists (Path.Combine (path, "MSBuild.exe")))
-						return path;
-				}
-				return null;
-			}
-		}
+      using (RegistryKey msb = Registry.LocalMachine.OpenSubKey (@"SOFTWARE\Microsoft\MSBuild\ToolsVersions\" + toolsVersion, false)) {
+        if (msb != null) {
+          if (msb.GetValue ("MSBuildToolsPath") is string path && File.Exists (Path.Combine (path, "MSBuild.exe")))
+            return path;
+        }
+        return null;
+      }
+    }
 
-		static VisualStudioInstance FindVisualStudioMSBuild ()
-		{
-			return MSBuildLocator.QueryVisualStudioInstances (new VisualStudioInstanceQueryOptions ())
-				.Where (vs => vs.DiscoveryType == DiscoveryType.VisualStudioSetup)
-				.MaxValueOrDefault (vs => vs.Version);
-		}
+    static VisualStudioInstance FindVisualStudioMSBuild ()
+    {
+      return MSBuildLocator.QueryVisualStudioInstances (new VisualStudioInstanceQueryOptions ())
+        .Where (vs => vs.DiscoveryType == DiscoveryType.VisualStudioSetup)
+        .MaxValueOrDefault (vs => vs.Version);
+    }
 
-		static string FindMSBuildWithVsWhere ()
-		{
-			var vsWhere = Path.Combine (GetProgramFilesX86 (), "Microsoft Visual Studio", "Installer", "vswhere.exe");
-			if (!File.Exists (vsWhere))
-				return null;
+    static string FindMSBuildWithVsWhere ()
+    {
+      var vsWhere = Path.Combine (GetProgramFilesX86 (), "Microsoft Visual Studio", "Installer", "vswhere.exe");
+      if (!File.Exists (vsWhere))
+        return null;
 
-			using (var process = Process.Start (new ProcessStartInfo (vsWhere,
-				"-latest -prerelease -products * -requires Microsoft.Component.MSBuild -property installationPath") {
-					UseShellExecute = false,
-					CreateNoWindow = true,
-					RedirectStandardOutput = true
-				})) {
-				var installationPath = process.StandardOutput.ReadToEnd ().Trim ();
-				process.WaitForExit ();
-				if (process.ExitCode != 0 || string.IsNullOrEmpty (installationPath))
-					return null;
+      using (var process = Process.Start (new ProcessStartInfo (vsWhere,
+        "-latest -prerelease -products * -requires Microsoft.Component.MSBuild -property installationPath") {
+          UseShellExecute = false,
+          CreateNoWindow = true,
+          RedirectStandardOutput = true
+        })) {
+        var installationPath = process.StandardOutput.ReadToEnd ().Trim ();
+        process.WaitForExit ();
+        if (process.ExitCode != 0 || string.IsNullOrEmpty (installationPath))
+          return null;
 
-				var path = Path.Combine (installationPath, "MSBuild", "Current", "Bin");
-				return File.Exists (Path.Combine (path, "MSBuild.exe")) ? path : null;
-			}
-		}
+        var path = Path.Combine (installationPath, "MSBuild", "Current", "Bin");
+        return File.Exists (Path.Combine (path, "MSBuild.exe")) ? path : null;
+      }
+    }
 
-		public override string GetMSBuildToolsPath (string toolsVersion)
-		{
-			return GetMSBuildBinPath (toolsVersion);
-		}
-		
-		public override string GetMSBuildExtensionsPath ()
-		{
-			return msbuildDir;
-		}
-		
-		void AddPackage (string name, string version, string folder, TargetFramework fx)
-		{
-			SystemPackageInfo pinfo = new SystemPackageInfo ();
-			pinfo.Name = name;
-			pinfo.Description = name;
-			pinfo.Version = version;
-			pinfo.TargetFramework = fx != null ? fx.Id : null;
-			try {
-				if (Directory.Exists (folder))
-					RegisterPackage (pinfo, false, Directory.GetFiles (folder, "*.dll"));
-			}
-			catch (Exception ex) {
-				LoggingService.LogError ("Error while scanning assembly folder '" + folder + "'", ex);
-			}
-		}
+    public override string GetMSBuildToolsPath (string toolsVersion)
+    {
+      return GetMSBuildBinPath (toolsVersion);
+    }
+    
+    public override string GetMSBuildExtensionsPath ()
+    {
+      return msbuildDir;
+    }
+    
+    void AddPackage (string name, string version, string folder, TargetFramework fx)
+    {
+      SystemPackageInfo pinfo = new SystemPackageInfo ();
+      pinfo.Name = name;
+      pinfo.Description = name;
+      pinfo.Version = version;
+      pinfo.TargetFramework = fx != null ? fx.Id : null;
+      try {
+        if (Directory.Exists (folder))
+          RegisterPackage (pinfo, false, Directory.GetFiles (folder, "*.dll"));
+      }
+      catch (Exception ex) {
+        LoggingService.LogError ("Error while scanning assembly folder '" + folder + "'", ex);
+      }
+    }
 
-		public override bool IsRunning {
-			get {
-				return running;
-			}
-		}
+    public override bool IsRunning {
+      get {
+        return running;
+      }
+    }
 
-		internal protected override IEnumerable<string> GetGacDirectories ()
-		{
-			FilePath gacDir = winDir + "\\assembly\\GAC";
-			if (Directory.Exists (gacDir))
-				yield return gacDir;
-			if (Directory.Exists (gacDir + "_32"))
-				yield return gacDir + "_32";
-			if (Directory.Exists (gacDir + "_64"))
-				yield return gacDir + "_64";
-			if (Directory.Exists (gacDir + "_MSIL"))
-				yield return gacDir + "_MSIL";
-			
-			gacDir = winDir + "\\Microsoft.NET\\assembly\\GAC";
-			if (Directory.Exists (gacDir))
-				yield return gacDir;
-			if (Directory.Exists (gacDir + "_32"))
-				yield return gacDir + "_32";
-			if (Directory.Exists (gacDir + "_64"))
-				yield return gacDir + "_64";
-			if (Directory.Exists (gacDir + "_MSIL"))
-				yield return gacDir + "_MSIL";
-		}
+    internal protected override IEnumerable<string> GetGacDirectories ()
+    {
+      FilePath gacDir = winDir + "\\assembly\\GAC";
+      if (Directory.Exists (gacDir))
+        yield return gacDir;
+      if (Directory.Exists (gacDir + "_32"))
+        yield return gacDir + "_32";
+      if (Directory.Exists (gacDir + "_64"))
+        yield return gacDir + "_64";
+      if (Directory.Exists (gacDir + "_MSIL"))
+        yield return gacDir + "_MSIL";
+      
+      gacDir = winDir + "\\Microsoft.NET\\assembly\\GAC";
+      if (Directory.Exists (gacDir))
+        yield return gacDir;
+      if (Directory.Exists (gacDir + "_32"))
+        yield return gacDir + "_32";
+      if (Directory.Exists (gacDir + "_64"))
+        yield return gacDir + "_64";
+      if (Directory.Exists (gacDir + "_MSIL"))
+        yield return gacDir + "_MSIL";
+    }
 
-		public override IExecutionHandler GetExecutionHandler ()
-		{
-			return execHandler;
-		}
-		
-		protected override TargetFrameworkBackend CreateBackend (TargetFramework fx)
-		{
-			return new MsNetFrameworkBackend ();
-		}
-	}
+    public override IExecutionHandler GetExecutionHandler ()
+    {
+      return execHandler;
+    }
+    
+    protected override TargetFrameworkBackend CreateBackend (TargetFramework fx)
+    {
+      return new MsNetFrameworkBackend ();
+    }
+  }
 }

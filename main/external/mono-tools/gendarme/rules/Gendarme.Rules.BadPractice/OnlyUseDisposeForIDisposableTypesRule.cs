@@ -2,7 +2,7 @@
 // Gendarme.Rules.BadPractice.OnlyUseDisposeForIDisposableTypesRule
 //
 // Authors:
-//	Jesse Jones <jesjones@mindspring.com>
+//  Jesse Jones <jesjones@mindspring.com>
 //
 // Copyright (C) 2009 Jesse Jones
 //
@@ -37,87 +37,87 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.BadPractice {
 
-	/// <summary>
-	/// To avoid confusing developers methods named Dispose should be
-	/// reserved for types that implement IDisposable. 
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// internal sealed class Worker
-	/// {
-	/// 	// This class uses one or more temporary files to do its work.
-	/// 	private List&lt;string&gt; files = new List&lt;string&gt; ();
-	/// 	
-	/// 	// This is confusing: developers will think they can do things
-	/// 	// like use the instance with a using statement.
-	/// 	public void Dispose ()
-	/// 	{
-	/// 		foreach (string path in files) {
-	/// 			File.Delete (path);
-	/// 		}
-	/// 			
-	/// 		files.Clear ();
-	/// 	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// internal sealed class Worker
-	/// {
-	/// 	// This class uses one or more temporary files to do its work.
-	/// 	private List&lt;string&gt; files = new List&lt;string&gt; ();
-	/// 	
-	/// 	public void Reset ()
-	/// 	{
-	/// 		foreach (string path in files) {
-	/// 			File.Delete (path);
-	/// 		}
-	/// 			
-	/// 		files.Clear ();
-	/// 	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.6</remarks>
+  /// <summary>
+  /// To avoid confusing developers methods named Dispose should be
+  /// reserved for types that implement IDisposable. 
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// internal sealed class Worker
+  /// {
+  ///   // This class uses one or more temporary files to do its work.
+  ///   private List&lt;string&gt; files = new List&lt;string&gt; ();
+  ///   
+  ///   // This is confusing: developers will think they can do things
+  ///   // like use the instance with a using statement.
+  ///   public void Dispose ()
+  ///   {
+  ///     foreach (string path in files) {
+  ///       File.Delete (path);
+  ///     }
+  ///       
+  ///     files.Clear ();
+  ///   }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// internal sealed class Worker
+  /// {
+  ///   // This class uses one or more temporary files to do its work.
+  ///   private List&lt;string&gt; files = new List&lt;string&gt; ();
+  ///   
+  ///   public void Reset ()
+  ///   {
+  ///     foreach (string path in files) {
+  ///       File.Delete (path);
+  ///     }
+  ///       
+  ///     files.Clear ();
+  ///   }
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.6</remarks>
 
-	[Problem ("A type has a method named Dispose, but does not implement IDisposable.")]
-	[Solution ("Rename the method or implement IDisposable.")]
-	public sealed class OnlyUseDisposeForIDisposableTypesRule : Rule, ITypeRule {
-	
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (!type.HasMethods || type.IsEnum || type.IsDelegate ())
-				return RuleResult.DoesNotApply;
+  [Problem ("A type has a method named Dispose, but does not implement IDisposable.")]
+  [Solution ("Rename the method or implement IDisposable.")]
+  public sealed class OnlyUseDisposeForIDisposableTypesRule : Rule, ITypeRule {
+  
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (!type.HasMethods || type.IsEnum || type.IsDelegate ())
+        return RuleResult.DoesNotApply;
 
-			Log.WriteLine (this);
-			Log.WriteLine (this, "----------------------------------");
-			Log.WriteLine (this, type);
-			
-			if (!type.Implements ("System", "IDisposable")) {
-				Log.WriteLine (this, "type does not implement IDisposable");
+      Log.WriteLine (this);
+      Log.WriteLine (this, "----------------------------------");
+      Log.WriteLine (this, type);
+      
+      if (!type.Implements ("System", "IDisposable")) {
+        Log.WriteLine (this, "type does not implement IDisposable");
 
-				foreach (MethodDefinition method in type.Methods.Where (m => m.Name == "Dispose"))
-				{
-					Log.WriteLine (this, "found {0}", method);
-					
-					Severity severity;
-					if (method.IsVisible ())
-						severity = Severity.High;
-					else if (!method.IsPrivate)
-						severity = Severity.Medium;
-					else
-						severity = Severity.Low;
-					
-					// Confidence is not total because we may not be able to resolve 
-					// every base class.
-					Runner.Report (method, severity, Confidence.High);	
-				}
-			}
-									
-			return Runner.CurrentRuleResult;
-		}
-	}
+        foreach (MethodDefinition method in type.Methods.Where (m => m.Name == "Dispose"))
+        {
+          Log.WriteLine (this, "found {0}", method);
+          
+          Severity severity;
+          if (method.IsVisible ())
+            severity = Severity.High;
+          else if (!method.IsPrivate)
+            severity = Severity.Medium;
+          else
+            severity = Severity.Low;
+          
+          // Confidence is not total because we may not be able to resolve 
+          // every base class.
+          Runner.Report (method, severity, Confidence.High);  
+        }
+      }
+                  
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

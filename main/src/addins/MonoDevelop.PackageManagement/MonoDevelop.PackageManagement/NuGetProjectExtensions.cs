@@ -35,59 +35,59 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class NuGetProjectExtensions
-	{
-		public static FilePath GetPackagesFolderPath (this NuGetProject project, IMonoDevelopSolutionManager solutionManager)
-		{
-			if (project is ProjectJsonBuildIntegratedNuGetProject) {
-				string globalPackagesPath = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings);
+  internal static class NuGetProjectExtensions
+  {
+    public static FilePath GetPackagesFolderPath (this NuGetProject project, IMonoDevelopSolutionManager solutionManager)
+    {
+      if (project is ProjectJsonBuildIntegratedNuGetProject) {
+        string globalPackagesPath = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings);
 
-				return new FilePath (globalPackagesPath).FullPath;
-			}
+        return new FilePath (globalPackagesPath).FullPath;
+      }
 
-			string path = PackagesFolderPathUtility.GetPackagesFolderPath (solutionManager, solutionManager.Settings);
-			return new FilePath (path).FullPath;
-		}
+      string path = PackagesFolderPathUtility.GetPackagesFolderPath (solutionManager, solutionManager.Settings);
+      return new FilePath (path).FullPath;
+    }
 
-		/// <summary>
-		/// PostProcessAsync is not run for BuildIntegratedNuGetProjects so we run it directly after
-		/// running a NuGet action.
-		/// </summary>
-		public static Task RunPostProcessAsync (this NuGetProject project, INuGetProjectContext context, CancellationToken token)
-		{
-			var buildIntegratedProject = project as IBuildIntegratedNuGetProject;
-			if (buildIntegratedProject != null) {
-				return buildIntegratedProject.PostProcessAsync (context, token);
-			}
+    /// <summary>
+    /// PostProcessAsync is not run for BuildIntegratedNuGetProjects so we run it directly after
+    /// running a NuGet action.
+    /// </summary>
+    public static Task RunPostProcessAsync (this NuGetProject project, INuGetProjectContext context, CancellationToken token)
+    {
+      var buildIntegratedProject = project as IBuildIntegratedNuGetProject;
+      if (buildIntegratedProject != null) {
+        return buildIntegratedProject.PostProcessAsync (context, token);
+      }
 
-			return Task.CompletedTask;
-		}
+      return Task.CompletedTask;
+    }
 
-		public static void OnAfterExecuteActions (this NuGetProject project, IEnumerable<NuGetProjectAction> actions)
-		{
-			var buildIntegratedProject = project as IBuildIntegratedNuGetProject;
-			if (buildIntegratedProject != null) {
-				buildIntegratedProject.OnAfterExecuteActions (actions);
-			}
-		}
+    public static void OnAfterExecuteActions (this NuGetProject project, IEnumerable<NuGetProjectAction> actions)
+    {
+      var buildIntegratedProject = project as IBuildIntegratedNuGetProject;
+      if (buildIntegratedProject != null) {
+        buildIntegratedProject.OnAfterExecuteActions (actions);
+      }
+    }
 
-		public static void OnBeforeUninstall (this NuGetProject project, IEnumerable<NuGetProjectAction> actions)
-		{
-			var buildIntegratedProject = project as IBuildIntegratedNuGetProject;
-			if (buildIntegratedProject != null) {
-				buildIntegratedProject.OnBeforeUninstall (actions);
-			}
-		}
+    public static void OnBeforeUninstall (this NuGetProject project, IEnumerable<NuGetProjectAction> actions)
+    {
+      var buildIntegratedProject = project as IBuildIntegratedNuGetProject;
+      if (buildIntegratedProject != null) {
+        buildIntegratedProject.OnBeforeUninstall (actions);
+      }
+    }
 
-		public static IDotNetProject GetDotNetProject (this NuGetProject project)
-		{
-			var hasProject = project as IHasDotNetProject;
+    public static IDotNetProject GetDotNetProject (this NuGetProject project)
+    {
+      var hasProject = project as IHasDotNetProject;
 
-			if (hasProject != null)
-				return hasProject.Project;
+      if (hasProject != null)
+        return hasProject.Project;
 
-			throw new ApplicationException (string.Format ("Unsupported NuGetProject type: {0}", project.GetType ().FullName));
-		}
-	}
+      throw new ApplicationException (string.Format ("Unsupported NuGetProject type: {0}", project.GetType ().FullName));
+    }
+  }
 }
 

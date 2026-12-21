@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class FlipEqualsTargetAndArgumentActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			Test<FlipEqualsTargetAndArgumentAction>(@"
+  [TestFixture]
+  public class FlipEqualsTargetAndArgumentActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      Test<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public void FooFoo (object x, object y)
@@ -52,12 +52,12 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestComplexCase ()
-		{
-			Test<FlipEqualsTargetAndArgumentAction>(@"
+    [Test]
+    public void TestComplexCase ()
+    {
+      Test<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public void FooFoo (object x, object y)
@@ -74,12 +74,12 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveParens ()
-		{
-			Test<FlipEqualsTargetAndArgumentAction>(@"
+    [Test]
+    public void TestRemoveParens ()
+    {
+      Test<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public void FooFoo (object x, object y)
@@ -96,12 +96,12 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestUnaryOperatorCase ()
-		{
-			Test<FlipEqualsTargetAndArgumentAction>(@"
+    [Test]
+    public void TestUnaryOperatorCase ()
+    {
+      Test<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public void FooFoo (object x, bool y)
@@ -118,12 +118,12 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullCase ()
-		{
-			TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
+    [Test]
+    public void TestNullCase ()
+    {
+      TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public void FooFoo (object x, object y)
@@ -132,12 +132,12 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestStaticCase ()
-		{
-			TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
+    [Test]
+    public void TestStaticCase ()
+    {
+      TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public static bool Equals (object a) { return false; }
@@ -148,12 +148,12 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCaretLocation ()
-		{
-			TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
+    [Test]
+    public void TestCaretLocation ()
+    {
+      TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public void FooFoo (object x, object y)
@@ -162,7 +162,7 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-			TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
+      TestWrongContext<FlipEqualsTargetAndArgumentAction>(@"
 class Foo
 {
 	public void FooFoo (object x, object y)
@@ -171,7 +171,7 @@ class Foo
 			Console.WriteLine (x);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

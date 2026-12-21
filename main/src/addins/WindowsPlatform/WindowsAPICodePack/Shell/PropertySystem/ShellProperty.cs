@@ -195,7 +195,7 @@ namespace Microsoft.WindowsAPICodePack.Shell.PropertySystem
                 // Make sure we use the correct type
                 Debug.Assert(ValueType == ShellPropertyFactory.VarEnumToSystemType(Description.VarEnumType));
 
-				var type = typeof(T);
+        var type = typeof(T);
                 if (type != ValueType)
                 {
                     throw new NotSupportedException(
@@ -203,7 +203,7 @@ namespace Microsoft.WindowsAPICodePack.Shell.PropertySystem
                         LocalizedMessages.ShellPropertyWrongType, ValueType.Name));
                 }
 
-				if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
+        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
                 {
                     Type t = typeof(T);
                     PropertyInfo pi = t.GetProperty("HasValue");

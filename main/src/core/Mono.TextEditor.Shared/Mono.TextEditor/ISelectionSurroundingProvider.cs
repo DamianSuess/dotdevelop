@@ -29,102 +29,102 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace Mono.TextEditor
 {
-	/// <summary>
-	/// Null selection surrounding provider. Basically turns off that feature.
-	/// </summary>
-	sealed class NullSelectionSurroundingProvider : SelectionSurroundingProvider
-	{
-		public override bool GetSelectionSurroundings (uint unicodeKey, out string start, out string end)
-		{
-			start = end = "";
-			return false;
-		}
+  /// <summary>
+  /// Null selection surrounding provider. Basically turns off that feature.
+  /// </summary>
+  sealed class NullSelectionSurroundingProvider : SelectionSurroundingProvider
+  {
+    public override bool GetSelectionSurroundings (uint unicodeKey, out string start, out string end)
+    {
+      start = end = "";
+      return false;
+    }
 
-		public override void HandleSpecialSelectionKey (uint unicodeKey)
-		{
-			throw new NotSupportedException ();
-		}
-	}
+    public override void HandleSpecialSelectionKey (uint unicodeKey)
+    {
+      throw new NotSupportedException ();
+    }
+  }
 
-	/// <summary>
-	/// Default selection surrounding provider.
-	/// </summary>
-	class DefaultSelectionSurroundingProvider : SelectionSurroundingProvider
-	{
-		TextEditorData textEditorData;
+  /// <summary>
+  /// Default selection surrounding provider.
+  /// </summary>
+  class DefaultSelectionSurroundingProvider : SelectionSurroundingProvider
+  {
+    TextEditorData textEditorData;
 
-		public DefaultSelectionSurroundingProvider (TextEditorData textEditorData)
-		{
-			this.textEditorData = textEditorData;
-		}
+    public DefaultSelectionSurroundingProvider (TextEditorData textEditorData)
+    {
+      this.textEditorData = textEditorData;
+    }
 
-		public override bool GetSelectionSurroundings (uint unicodeKey, out string start, out string end)
-		{
-			switch ((char)unicodeKey) {
-			case '"':
-				start = end = "\"";
-				return true;
-			case '\'':
-				start = end = "'";
-				return true;
-			case '(':
-				start = "(";
-				end = ")";
-				return true;
-			case '<':
-				start = "<";
-				end = ">";
-				return true;
-			case '[':
-				start = "[";
-				end = "]";
-				return true;
-			case '{':
-				start = "{";
-				end = "}";
-				return true;
-			default:
-				start = end = "";
-				return false;
-			}
-		}
-	
-		public override void HandleSpecialSelectionKey (uint unicodeKey)
-		{
-			string start, end;
-			GetSelectionSurroundings (unicodeKey, out start, out end);
-			
-			if (textEditorData.MainSelection.SelectionMode == SelectionMode.Block) {
-				var selection = textEditorData.MainSelection;
-				int startCol = System.Math.Min (selection.Anchor.Column, selection.Lead.Column) - 1;
-				int endCol = System.Math.Max (selection.Anchor.Column, selection.Lead.Column);
-				for (int lineNumber = selection.MinLine; lineNumber <= selection.MaxLine; lineNumber++) {
-					DocumentLine lineSegment = textEditorData.GetLine (lineNumber);
-					
-					if (lineSegment.Offset + startCol < lineSegment.EndOffset)
-						textEditorData.Insert (lineSegment.Offset + startCol, start);
-					if (lineSegment.Offset + endCol < lineSegment.EndOffset)
-						textEditorData.Insert (lineSegment.Offset + endCol, end);
-				}
-				
-				textEditorData.MainSelection = new MonoDevelop.Ide.Editor.Selection (
-					new DocumentLocation (selection.Anchor.Line, endCol == selection.Anchor.Column ? endCol + start.Length : startCol + 1 + start.Length),
-					new DocumentLocation (selection.Lead.Line, endCol == selection.Anchor.Column ? startCol + 1 + start.Length : endCol + start.Length),
-					MonoDevelop.Ide.Editor.SelectionMode.Block);
-				textEditorData.Document.CommitMultipleLineUpdate (textEditorData.MainSelection.MinLine, textEditorData.MainSelection.MaxLine);
-			} else {
-				int anchorOffset = textEditorData.MainSelection.GetAnchorOffset (textEditorData);
-				int leadOffset = textEditorData.MainSelection.GetLeadOffset (textEditorData);
-				if (leadOffset < anchorOffset) {
-					int tmp = anchorOffset;
-					anchorOffset = leadOffset;
-					leadOffset = tmp;
-				}
-				textEditorData.Insert (anchorOffset, start);
-				textEditorData.Insert (leadOffset >= anchorOffset ? leadOffset + start.Length : leadOffset, end);
-				textEditorData.SetSelection (anchorOffset + start.Length, leadOffset + start.Length);
-			}
-		}
-	}
+    public override bool GetSelectionSurroundings (uint unicodeKey, out string start, out string end)
+    {
+      switch ((char)unicodeKey) {
+      case '"':
+        start = end = "\"";
+        return true;
+      case '\'':
+        start = end = "'";
+        return true;
+      case '(':
+        start = "(";
+        end = ")";
+        return true;
+      case '<':
+        start = "<";
+        end = ">";
+        return true;
+      case '[':
+        start = "[";
+        end = "]";
+        return true;
+      case '{':
+        start = "{";
+        end = "}";
+        return true;
+      default:
+        start = end = "";
+        return false;
+      }
+    }
+  
+    public override void HandleSpecialSelectionKey (uint unicodeKey)
+    {
+      string start, end;
+      GetSelectionSurroundings (unicodeKey, out start, out end);
+      
+      if (textEditorData.MainSelection.SelectionMode == SelectionMode.Block) {
+        var selection = textEditorData.MainSelection;
+        int startCol = System.Math.Min (selection.Anchor.Column, selection.Lead.Column) - 1;
+        int endCol = System.Math.Max (selection.Anchor.Column, selection.Lead.Column);
+        for (int lineNumber = selection.MinLine; lineNumber <= selection.MaxLine; lineNumber++) {
+          DocumentLine lineSegment = textEditorData.GetLine (lineNumber);
+          
+          if (lineSegment.Offset + startCol < lineSegment.EndOffset)
+            textEditorData.Insert (lineSegment.Offset + startCol, start);
+          if (lineSegment.Offset + endCol < lineSegment.EndOffset)
+            textEditorData.Insert (lineSegment.Offset + endCol, end);
+        }
+        
+        textEditorData.MainSelection = new MonoDevelop.Ide.Editor.Selection (
+          new DocumentLocation (selection.Anchor.Line, endCol == selection.Anchor.Column ? endCol + start.Length : startCol + 1 + start.Length),
+          new DocumentLocation (selection.Lead.Line, endCol == selection.Anchor.Column ? startCol + 1 + start.Length : endCol + start.Length),
+          MonoDevelop.Ide.Editor.SelectionMode.Block);
+        textEditorData.Document.CommitMultipleLineUpdate (textEditorData.MainSelection.MinLine, textEditorData.MainSelection.MaxLine);
+      } else {
+        int anchorOffset = textEditorData.MainSelection.GetAnchorOffset (textEditorData);
+        int leadOffset = textEditorData.MainSelection.GetLeadOffset (textEditorData);
+        if (leadOffset < anchorOffset) {
+          int tmp = anchorOffset;
+          anchorOffset = leadOffset;
+          leadOffset = tmp;
+        }
+        textEditorData.Insert (anchorOffset, start);
+        textEditorData.Insert (leadOffset >= anchorOffset ? leadOffset + start.Length : leadOffset, end);
+        textEditorData.SetSelection (anchorOffset + start.Length, leadOffset + start.Length);
+      }
+    }
+  }
 }
 

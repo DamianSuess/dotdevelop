@@ -32,10 +32,10 @@ using NUnit.Framework.Extensibility;
 
 namespace NUnit.Framework.Builders
 {
-	/// <summary>
-	/// Built-in SuiteBuilder for NUnit TestFixture
-	/// </summary>
-	public class NUnitTestFixtureBuilder : ISuiteBuilder
+  /// <summary>
+  /// Built-in SuiteBuilder for NUnit TestFixture
+  /// </summary>
+  public class NUnitTestFixtureBuilder : ISuiteBuilder
     {
         #region Static Fields
                 
@@ -48,9 +48,9 @@ namespace NUnit.Framework.Builders
 
         #region Instance Fields
         /// <summary>
-		/// The NUnitTestFixture being constructed;
-		/// </summary>
-		private TestFixture fixture;
+    /// The NUnitTestFixture being constructed;
+    /// </summary>
+    private TestFixture fixture;
 
 #if NUNITLITE
         private Extensibility.ITestCaseBuilder2 testBuilder = new NUnitTestCaseBuilder();
@@ -59,16 +59,16 @@ namespace NUnit.Framework.Builders
         private Extensibility.ITestDecorator testDecorators = CoreExtensions.Host.TestDecorators;
 #endif
 
-		#endregion
+    #endregion
 
         #region ISuiteBuilder Methods
         /// <summary>
-		/// Checks to see if the fixture type has the TestFixtureAttribute
-		/// </summary>
-		/// <param name="type">The fixture type to check</param>
-		/// <returns>True if the fixture can be built, false if not</returns>
-		public bool CanBuildFrom(Type type)
-		{
+    /// Checks to see if the fixture type has the TestFixtureAttribute
+    /// </summary>
+    /// <param name="type">The fixture type to check</param>
+    /// <returns>True if the fixture can be built, false if not</returns>
+    public bool CanBuildFrom(Type type)
+    {
             if ( type.IsAbstract && !type.IsSealed )
                 return false;
 
@@ -85,15 +85,15 @@ namespace NUnit.Framework.Builders
                    Reflect.HasMethodWithAttribute(type, typeof(NUnit.Framework.TestCaseAttribute), true) ||
                    Reflect.HasMethodWithAttribute(type, typeof(NUnit.Framework.TestCaseSourceAttribute), true) ||
                    Reflect.HasMethodWithAttribute(type, typeof(NUnit.Framework.TheoryAttribute), true);
-		}
+    }
 
-		/// <summary>
-		/// Build a TestSuite from type provided.
-		/// </summary>
-		/// <param name="type"></param>
-		/// <returns></returns>
-		public Test BuildFrom(Type type)
-		{
+    /// <summary>
+    /// Build a TestSuite from type provided.
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public Test BuildFrom(Type type)
+    {
             TestFixtureAttribute[] attrs = GetTestFixtureAttributes(type);
 
 #if CLR_2_0 || CLR_4_0
@@ -114,9 +114,9 @@ namespace NUnit.Framework.Builders
                     return BuildMultipleFixtures(type, attrs);
             }
         }
-		#endregion
+    #endregion
 
-		#region Helper Methods
+    #region Helper Methods
 
         private Test BuildMultipleFixtures(Type type, TestFixtureAttribute[] attrs)
         {
@@ -177,43 +177,43 @@ namespace NUnit.Framework.Builders
         }
 
         /// <summary>
-		/// Method to add test cases to the newly constructed fixture.
-		/// </summary>
-		/// <param name="fixtureType"></param>
-		private void AddTestCases( Type fixtureType )
-		{
-			IList methods = fixtureType.GetMethods( 
-				BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static );
+    /// Method to add test cases to the newly constructed fixture.
+    /// </summary>
+    /// <param name="fixtureType"></param>
+    private void AddTestCases( Type fixtureType )
+    {
+      IList methods = fixtureType.GetMethods( 
+        BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static );
 
-			foreach(MethodInfo method in methods)
-			{
-				Test test = BuildTestCase(method, this.fixture);
+      foreach(MethodInfo method in methods)
+      {
+        Test test = BuildTestCase(method, this.fixture);
 
-				if(test != null)
-				{
-					this.fixture.Add( test );
-				}
-			}
-		}
+        if(test != null)
+        {
+          this.fixture.Add( test );
+        }
+      }
+    }
 
-		/// <summary>
-		/// Method to create a test case from a MethodInfo and add
-		/// it to the fixture being built. It first checks to see if
-		/// any global TestCaseBuilder addin wants to build the
-		/// test case. If not, it uses the internal builder
-		/// collection maintained by this fixture builder. After
-		/// building the test case, it applies any decorators
-		/// that have been installed.
-		/// 
-		/// The default implementation has no test case builders.
-		/// Derived classes should add builders to the collection
-		/// in their constructor.
-		/// </summary>
-		/// <param name="method">The MethodInfo for which a test is to be created</param>
+    /// <summary>
+    /// Method to create a test case from a MethodInfo and add
+    /// it to the fixture being built. It first checks to see if
+    /// any global TestCaseBuilder addin wants to build the
+    /// test case. If not, it uses the internal builder
+    /// collection maintained by this fixture builder. After
+    /// building the test case, it applies any decorators
+    /// that have been installed.
+    /// 
+    /// The default implementation has no test case builders.
+    /// Derived classes should add builders to the collection
+    /// in their constructor.
+    /// </summary>
+    /// <param name="method">The MethodInfo for which a test is to be created</param>
         /// <param name="suite">The test suite being built.</param>
-		/// <returns>A newly constructed Test</returns>
-		private Test BuildTestCase( MethodInfo method, TestSuite suite )
-		{
+    /// <returns>A newly constructed Test</returns>
+    private Test BuildTestCase( MethodInfo method, TestSuite suite )
+    {
 #if NUNITLITE
             return testBuilder.CanBuildFrom(method, suite)
                 ? testBuilder.BuildFrom(method, suite)
@@ -221,12 +221,12 @@ namespace NUnit.Framework.Builders
 #else
             Test test = testBuilder.BuildFrom( method, suite );
 
-			if ( test != null )
-				test = testDecorators.Decorate( test, method );
+      if ( test != null )
+        test = testDecorators.Decorate( test, method );
 
-			return test;
+      return test;
 #endif
-		}
+    }
 
         private void CheckTestFixtureIsValid(TestFixture fixture)
         {
@@ -293,15 +293,15 @@ namespace NUnit.Framework.Builders
                      !method.IsPublic && !method.IsFamily ||
                      method.GetParameters().Length > 0 ||
                      !method.ReturnType.Equals(typeof(void)))
-				{
+        {
 #if NET_4_5
-					if (MethodHelper.IsAsyncMethod (method))
-						return true;
+          if (MethodHelper.IsAsyncMethod (method))
+            return true;
 #endif
-					SetNotRunnable(fixture, string.Format("Invalid signature for Setup or TearDown method: {0}", method.Name));
-					return false;
-				}
-			}
+          SetNotRunnable(fixture, string.Format("Invalid signature for Setup or TearDown method: {0}", method.Name));
+          return false;
+        }
+      }
             return true;
         }
 
@@ -353,6 +353,6 @@ namespace NUnit.Framework.Builders
 
             return result;
         }
-		#endregion
-	}
+    #endregion
+  }
 }

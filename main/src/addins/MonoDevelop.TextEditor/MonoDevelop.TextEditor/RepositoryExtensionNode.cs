@@ -3,9 +3,9 @@ using Mono.Addins;
 
 namespace MonoDevelop.TextEditor
 {
-	internal class TextMateRepositoryExtensionNode : ExtensionNode
-	{
-		[NodeAttribute ("folderPath")]
-		public string FolderPath { get; set; }
-	}
+  internal class TextMateRepositoryExtensionNode : ExtensionNode
+  {
+    [NodeAttribute ("folderPath")]
+    public string FolderPath { get; set; }
+  }
 }

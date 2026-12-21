@@ -38,55 +38,55 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.SourceEditor
 {
-	class LanguageItemWindow: MonoDevelop.Components.TooltipWindow
-	{
-		public bool IsEmpty { get; set; }
-		public object Tag { get; set; }
+  class LanguageItemWindow: MonoDevelop.Components.TooltipWindow
+  {
+    public bool IsEmpty { get; set; }
+    public object Tag { get; set; }
 
-		public LanguageItemWindow (ExtensibleTextEditor ed, Xwt.ModifierKeys modifierState, object result, string errorInformations, object unit)
-		{
-			string tooltip = errorInformations;
-			if (string.IsNullOrEmpty (tooltip)|| tooltip == "?") {
-				IsEmpty = true;
-				return;
-			}
+    public LanguageItemWindow (ExtensibleTextEditor ed, Xwt.ModifierKeys modifierState, object result, string errorInformations, object unit)
+    {
+      string tooltip = errorInformations;
+      if (string.IsNullOrEmpty (tooltip)|| tooltip == "?") {
+        IsEmpty = true;
+        return;
+      }
 
-			var label = new MonoDevelop.Components.FixedWidthWrapLabel () {
-				Wrap = Pango.WrapMode.WordChar,
-				Indent = -20,
-				BreakOnCamelCasing = true,
-				BreakOnPunctuation = true,
-				Markup = tooltip,
-			};
-			this.BorderWidth = 3;
-			Add (label);
-			UpdateFont (label);
-			
-			EnableTransparencyControl = true;
-		}
-		
-		//return the real width
-		public int SetMaxWidth (int maxWidth)
-		{
-			var label = Child as MonoDevelop.Components.FixedWidthWrapLabel;
-			if (label == null)
-				return Allocation.Width;
-			label.MaxWidth = maxWidth;
-			return label.RealWidth;
-		}
-		
-		protected override void OnStyleSet (Style previous_style)
-		{
-			base.OnStyleSet (previous_style);
-			UpdateFont (Child as MonoDevelop.Components.FixedWidthWrapLabel);
-		}
-		
-		void UpdateFont (MonoDevelop.Components.FixedWidthWrapLabel label)
-		{
-			if (label == null)
-				return;
-			label.FontDescription = IdeServices.FontService.GetFontDescription ("Pad");
-			
-		}
-	}
+      var label = new MonoDevelop.Components.FixedWidthWrapLabel () {
+        Wrap = Pango.WrapMode.WordChar,
+        Indent = -20,
+        BreakOnCamelCasing = true,
+        BreakOnPunctuation = true,
+        Markup = tooltip,
+      };
+      this.BorderWidth = 3;
+      Add (label);
+      UpdateFont (label);
+      
+      EnableTransparencyControl = true;
+    }
+    
+    //return the real width
+    public int SetMaxWidth (int maxWidth)
+    {
+      var label = Child as MonoDevelop.Components.FixedWidthWrapLabel;
+      if (label == null)
+        return Allocation.Width;
+      label.MaxWidth = maxWidth;
+      return label.RealWidth;
+    }
+    
+    protected override void OnStyleSet (Style previous_style)
+    {
+      base.OnStyleSet (previous_style);
+      UpdateFont (Child as MonoDevelop.Components.FixedWidthWrapLabel);
+    }
+    
+    void UpdateFont (MonoDevelop.Components.FixedWidthWrapLabel label)
+    {
+      if (label == null)
+        return;
+      label.FontDescription = IdeServices.FontService.GetFontDescription ("Pad");
+      
+    }
+  }
 }

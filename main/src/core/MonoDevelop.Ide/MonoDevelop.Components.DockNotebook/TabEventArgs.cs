@@ -28,8 +28,8 @@ using System;
 
 namespace MonoDevelop.Components.DockNotebook
 {
-	class TabEventArgs : EventArgs
-	{
-		public DockNotebookTab Tab { get; set; }
-	}
+  class TabEventArgs : EventArgs
+  {
+    public DockNotebookTab Tab { get; set; }
+  }
 }

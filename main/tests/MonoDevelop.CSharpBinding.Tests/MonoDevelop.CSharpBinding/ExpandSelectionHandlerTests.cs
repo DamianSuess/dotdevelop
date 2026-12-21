@@ -36,19 +36,19 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding
 {
-	[TestFixture]
-	class ExpandSelectionHandlerTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharpWithReferences;
-		protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
-		{
-			yield return new CSharpCompletionTextEditorExtension ();
-		}
+  [TestFixture]
+  class ExpandSelectionHandlerTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharpWithReferences;
+    protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
+    {
+      yield return new CSharpCompletionTextEditorExtension ();
+    }
 
-		[Test]
-		public async Task TestExpandSelection ()
-		{
-			await CheckAutoBracket (@"
+    [Test]
+    public async Task TestExpandSelection ()
+    {
+      await CheckAutoBracket (@"
 			
 class FooBar
 {
@@ -57,18 +57,18 @@ class FooBar
 		var i = 5 +@ 6;
 	}
 }", doc => {
-				ExpandSelectionHandler.Run (doc);
-				Assert.AreEqual (74, doc.Editor.SelectionRange.Offset);
-				Assert.AreEqual (5, doc.Editor.SelectionRange.Length);
-				return Task.CompletedTask;
-			});
-		}
+        ExpandSelectionHandler.Run (doc);
+        Assert.AreEqual (74, doc.Editor.SelectionRange.Offset);
+        Assert.AreEqual (5, doc.Editor.SelectionRange.Length);
+        return Task.CompletedTask;
+      });
+    }
 
 
-		[Test]
-		public async Task TestShrinkselection ()
-		{
-			await CheckAutoBracket (@"
+    [Test]
+    public async Task TestShrinkselection ()
+    {
+      await CheckAutoBracket (@"
 			
 class FooBar
 {
@@ -77,20 +77,20 @@ class FooBar
 		var i = 5 +@ 6;
 	}
 }", async doc => {
-				ExpandSelectionHandler.Run (doc);
-				var selection = doc.Editor.SelectionRange;
-				ExpandSelectionHandler.Run (doc);
-				await ShrinkSelectionHandler.Run (doc);
-				Assert.AreEqual (selection, doc.Editor.SelectionRange);
+        ExpandSelectionHandler.Run (doc);
+        var selection = doc.Editor.SelectionRange;
+        ExpandSelectionHandler.Run (doc);
+        await ShrinkSelectionHandler.Run (doc);
+        Assert.AreEqual (selection, doc.Editor.SelectionRange);
 
-			});
-		}
-		 
-		// Bug 59918 - Unhandled exception because we pop an empty Queue
-		[Test]
-		public async Task TestBug59918 ()
-		{
-			await CheckAutoBracket (@"
+      });
+    }
+     
+    // Bug 59918 - Unhandled exception because we pop an empty Queue
+    [Test]
+    public async Task TestBug59918 ()
+    {
+      await CheckAutoBracket (@"
 			
 class FooBar
 {
@@ -99,28 +99,28 @@ class FooBar
 		var i = 5 +@ 6;
 	}
 }", async doc => {
-				ExpandSelectionHandler.Run (doc);
-				await ShrinkSelectionHandler.Run (doc);
-				await ShrinkSelectionHandler.Run (doc);
+        ExpandSelectionHandler.Run (doc);
+        await ShrinkSelectionHandler.Run (doc);
+        await ShrinkSelectionHandler.Run (doc);
 
-			});
-		}
+      });
+    }
 
-		async Task CheckAutoBracket (string text, Func<Document, Task> action)
-		{
-			int endPos = text.IndexOf ('@');
-			if (endPos >= 0)
-				text = text.Substring (0, endPos) + text.Substring (endPos + 1);
+    async Task CheckAutoBracket (string text, Func<Document, Task> action)
+    {
+      int endPos = text.IndexOf ('@');
+      if (endPos >= 0)
+        text = text.Substring (0, endPos) + text.Substring (endPos + 1);
 
-			using (var testCase = await SetupTestCase (text, Math.Max (0, endPos))) {
-				var doc = testCase.Document;
-				await doc.DocumentContext.UpdateParseDocument ();
+      using (var testCase = await SetupTestCase (text, Math.Max (0, endPos))) {
+        var doc = testCase.Document;
+        await doc.DocumentContext.UpdateParseDocument ();
 
-				var ctx = new CodeCompletionContext ();
+        var ctx = new CodeCompletionContext ();
 
-				await action (doc);
-			}
-		}
-	}
+        await action (doc);
+      }
+    }
+  }
 }
-	
+  

@@ -29,19 +29,19 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class SourceRepositoryProviderFactory
-	{
-		public static ISourceRepositoryProvider CreateSourceRepositoryProvider ()
-		{
-			var settings = SettingsLoader.LoadDefaultSettings ();
-			return CreateSourceRepositoryProvider (settings);
-		}
+  internal static class SourceRepositoryProviderFactory
+  {
+    public static ISourceRepositoryProvider CreateSourceRepositoryProvider ()
+    {
+      var settings = SettingsLoader.LoadDefaultSettings ();
+      return CreateSourceRepositoryProvider (settings);
+    }
 
-		public static ISourceRepositoryProvider CreateSourceRepositoryProvider (ISettings settings)
-		{
-			var packageSourceProvider = new MonoDevelopPackageSourceProvider (settings);
-			return new SourceRepositoryProvider (packageSourceProvider, MonoDevelopNuGetResourceProviderFactory.GetProviders ());
-		}
-	}
+    public static ISourceRepositoryProvider CreateSourceRepositoryProvider (ISettings settings)
+    {
+      var packageSourceProvider = new MonoDevelopPackageSourceProvider (settings);
+      return new SourceRepositoryProvider (packageSourceProvider, MonoDevelopNuGetResourceProviderFactory.GetProviders ());
+    }
+  }
 }
 

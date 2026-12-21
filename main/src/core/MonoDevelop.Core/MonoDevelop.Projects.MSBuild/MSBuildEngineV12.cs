@@ -39,175 +39,175 @@ using MonoDevelop.Core;
 namespace MonoDevelop.Projects.MSBuild
 {
 
-	class MSBuildEngineV12: MSBuildEngine
-	{
-		ProjectCollection projects;
+  class MSBuildEngineV12: MSBuildEngine
+  {
+    ProjectCollection projects;
 
-		public MSBuildEngineV12 (MSBuildEngineManager manager): base (manager)
-		{
-			projects = new ProjectCollection ();
-		}
+    public MSBuildEngineV12 (MSBuildEngineManager manager): base (manager)
+    {
+      projects = new ProjectCollection ();
+    }
 
-		public override object LoadProject (MSBuildProject project, string xml, FilePath fileName)
-		{
-			var d = Environment.CurrentDirectory;
-			Environment.CurrentDirectory = Path.GetDirectoryName (fileName);
-			try {
-				var p = projects.LoadProject (new XmlTextReader (new StringReader (xml)));
-				p.FullPath = fileName;
-				return p;
-			} finally {
-				Environment.CurrentDirectory = d;
-			}
-		}
+    public override object LoadProject (MSBuildProject project, string xml, FilePath fileName)
+    {
+      var d = Environment.CurrentDirectory;
+      Environment.CurrentDirectory = Path.GetDirectoryName (fileName);
+      try {
+        var p = projects.LoadProject (new XmlTextReader (new StringReader (xml)));
+        p.FullPath = fileName;
+        return p;
+      } finally {
+        Environment.CurrentDirectory = d;
+      }
+    }
 
-		public override void UnloadProject (object project)
-		{
-			projects.UnloadProject ((MSProject)project);
-		}
+    public override void UnloadProject (object project)
+    {
+      projects.UnloadProject ((MSProject)project);
+    }
 
-		public override object CreateProjectInstance (object project)
-		{
-			return project;
-		}
+    public override object CreateProjectInstance (object project)
+    {
+      return project;
+    }
 
-		public override void DisposeProjectInstance (object projectInstance)
-		{
-		}
+    public override void DisposeProjectInstance (object projectInstance)
+    {
+    }
 
-		public override string GetItemMetadata (object item, string name)
-		{
-			var m = ((MSProjectItem)item).GetMetadata(name);
-			if (m != null)
-				return m.UnevaluatedValue;
-			else
-				return null;
-		}
+    public override string GetItemMetadata (object item, string name)
+    {
+      var m = ((MSProjectItem)item).GetMetadata(name);
+      if (m != null)
+        return m.UnevaluatedValue;
+      else
+        return null;
+    }
 
-		public override IEnumerable<object> GetImports (object project)
-		{
-			return ((MSProject)project).Imports.Cast<object> ();
-		}
+    public override IEnumerable<object> GetImports (object project)
+    {
+      return ((MSProject)project).Imports.Cast<object> ();
+    }
 
-		public override string GetImportEvaluatedProjectPath (object project, object import)
-		{
-			return ((ResolvedImport)import).ImportedProject.FullPath;
-		}
+    public override string GetImportEvaluatedProjectPath (object project, object import)
+    {
+      return ((ResolvedImport)import).ImportedProject.FullPath;
+    }
 
-		public override void GetItemInfo (object item, out string name, out string include, out string finalItemSpec, out bool imported)
-		{
-			var it = (MSProjectItem)item;
-			name = it.ItemType;
-			include = it.UnevaluatedInclude;
-			if (it.UnevaluatedInclude.Contains ("*"))
-				// MSBuild expands wildcards in the evaluated include. We don't want that, unless we are getting evaluated item info.
-				finalItemSpec = include;
-			else
-				finalItemSpec = it.EvaluatedInclude;
-			imported = it.IsImported;
-		}
+    public override void GetItemInfo (object item, out string name, out string include, out string finalItemSpec, out bool imported)
+    {
+      var it = (MSProjectItem)item;
+      name = it.ItemType;
+      include = it.UnevaluatedInclude;
+      if (it.UnevaluatedInclude.Contains ("*"))
+        // MSBuild expands wildcards in the evaluated include. We don't want that, unless we are getting evaluated item info.
+        finalItemSpec = include;
+      else
+        finalItemSpec = it.EvaluatedInclude;
+      imported = it.IsImported;
+    }
 
-		public override void GetEvaluatedItemInfo (object item, out string name, out string include, out string finalItemSpec, out bool imported)
-		{
-			var it = (MSProjectItem)item;
-			name = it.ItemType;
-			include = it.UnevaluatedInclude;
-			finalItemSpec = it.EvaluatedInclude;
-			imported = it.IsImported;
-		}
+    public override void GetEvaluatedItemInfo (object item, out string name, out string include, out string finalItemSpec, out bool imported)
+    {
+      var it = (MSProjectItem)item;
+      name = it.ItemType;
+      include = it.UnevaluatedInclude;
+      finalItemSpec = it.EvaluatedInclude;
+      imported = it.IsImported;
+    }
 
-		public override bool GetItemHasMetadata (object item, string name)
-		{
-			return ((MSProjectItem)item).HasMetadata (name);
-		}
+    public override bool GetItemHasMetadata (object item, string name)
+    {
+      return ((MSProjectItem)item).HasMetadata (name);
+    }
 
-		public override string GetEvaluatedItemMetadata (object item, string name)
-		{
-			return ((MSProjectItem)item).GetMetadataValue (name);
-		}
+    public override string GetEvaluatedItemMetadata (object item, string name)
+    {
+      return ((MSProjectItem)item).GetMetadataValue (name);
+    }
 
-		public override IEnumerable<string> GetItemMetadataNames (object item)
-		{
-			return ((MSProjectItem)item).Metadata.Select (m => m.Name);
-		}
+    public override IEnumerable<string> GetItemMetadataNames (object item)
+    {
+      return ((MSProjectItem)item).Metadata.Select (m => m.Name);
+    }
 
-		public override IEnumerable<object> GetEvaluatedItems (object project)
-		{
-			return ((MSProject)project).AllEvaluatedItems;
-		}
+    public override IEnumerable<object> GetEvaluatedItems (object project)
+    {
+      return ((MSProject)project).AllEvaluatedItems;
+    }
 
-		public override IEnumerable<object> GetEvaluatedItemsIgnoringCondition (object project)
-		{
-			return ((MSProject)project).ItemsIgnoringCondition;
-		}
+    public override IEnumerable<object> GetEvaluatedItemsIgnoringCondition (object project)
+    {
+      return ((MSProject)project).ItemsIgnoringCondition;
+    }
 
-		public override IEnumerable<object> GetEvaluatedProperties (object project)
-		{
-			return ((MSProject)project).AllEvaluatedProperties;
-		}
+    public override IEnumerable<object> GetEvaluatedProperties (object project)
+    {
+      return ((MSProject)project).AllEvaluatedProperties;
+    }
 
-		public override void GetPropertyInfo (object property, out string name, out string value, out string finalValue, out bool definedMultipleTimes)
-		{
-			var p = (ProjectProperty)property;
-			name = p.Name;
-			value = p.UnevaluatedValue;
-			finalValue = p.EvaluatedValue;
-			definedMultipleTimes = true;
-		}
+    public override void GetPropertyInfo (object property, out string name, out string value, out string finalValue, out bool definedMultipleTimes)
+    {
+      var p = (ProjectProperty)property;
+      name = p.Name;
+      value = p.UnevaluatedValue;
+      finalValue = p.EvaluatedValue;
+      definedMultipleTimes = true;
+    }
 
-		public override IEnumerable<MSBuildTarget> GetTargets (object project)
-		{
-			var p = (MSProject)project;
-			foreach (var t in p.Targets) {
-				List<MSBuildTask> tasks = new List<MSBuildTask> ();
-				foreach (var task in t.Value.Tasks)
-					tasks.Add (new MSBuildTask (task.Name) { Condition = task.Condition });
-				yield return new MSBuildTarget (t.Key, tasks) {
-					IsImported = t.Value.Location.File == p.FullPath,
-					Condition = t.Value.Condition
-				};
-			}
-		}
+    public override IEnumerable<MSBuildTarget> GetTargets (object project)
+    {
+      var p = (MSProject)project;
+      foreach (var t in p.Targets) {
+        List<MSBuildTask> tasks = new List<MSBuildTask> ();
+        foreach (var task in t.Value.Tasks)
+          tasks.Add (new MSBuildTask (task.Name) { Condition = task.Condition });
+        yield return new MSBuildTarget (t.Key, tasks) {
+          IsImported = t.Value.Location.File == p.FullPath,
+          Condition = t.Value.Condition
+        };
+      }
+    }
 
-		public override IEnumerable<MSBuildTarget> GetTargetsIgnoringCondition (object projectInstance)
-		{
-			throw new NotImplementedException ();
-		}
+    public override IEnumerable<MSBuildTarget> GetTargetsIgnoringCondition (object projectInstance)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public override void SetGlobalProperty (object project, string property, string value)
-		{
-			var p = (MSProject)project;
-			p.SetGlobalProperty (property, value);
-		}
+    public override void SetGlobalProperty (object project, string property, string value)
+    {
+      var p = (MSProject)project;
+      p.SetGlobalProperty (property, value);
+    }
 
-		public override void RemoveGlobalProperty (object project, string property)
-		{
-			var p = (MSProject)project;
-			p.RemoveGlobalProperty (property);
-		}
+    public override void RemoveGlobalProperty (object project, string property)
+    {
+      var p = (MSProject)project;
+      p.RemoveGlobalProperty (property);
+    }
 
-		public override ConditionedPropertyCollection GetConditionedProperties (object project)
-		{
-			throw new NotImplementedException ();
-		}
+    public override ConditionedPropertyCollection GetConditionedProperties (object project)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public override IEnumerable<MSBuildItem> FindGlobItemsIncludingFile (object projectInstance, string filePath)
-		{
-			throw new NotImplementedException ();
-		}
+    public override IEnumerable<MSBuildItem> FindGlobItemsIncludingFile (object projectInstance, string filePath)
+    {
+      throw new NotImplementedException ();
+    }
 
-		internal override IEnumerable<MSBuildItem> FindUpdateGlobItemsIncludingFile (object projectInstance, string include, MSBuildItem globItem)
-		{
-			throw new NotImplementedException ();
-		}
+    internal override IEnumerable<MSBuildItem> FindUpdateGlobItemsIncludingFile (object projectInstance, string include, MSBuildItem globItem)
+    {
+      throw new NotImplementedException ();
+    }
 
-		internal override IEnumerable<object> GetEvaluatedItemDefinitions (object projectInstance)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    internal override IEnumerable<object> GetEvaluatedItemDefinitions (object projectInstance)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 
-	#if !WINDOWS
-	
-	#endif
+  #if !WINDOWS
+  
+  #endif
 }

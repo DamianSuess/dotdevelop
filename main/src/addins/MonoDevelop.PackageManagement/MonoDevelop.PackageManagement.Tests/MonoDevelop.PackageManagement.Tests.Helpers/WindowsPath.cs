@@ -29,24 +29,24 @@ using System.IO;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public static class WindowsPath
-	{
-		/// <summary>
-		/// Converts a Windows path to a native path by converting any
-		/// directory separators.
-		/// </summary>
-		public static string ToNativePath (this string filePath)
-		{
-			if (Path.DirectorySeparatorChar == '\\')
-				return filePath;
+  public static class WindowsPath
+  {
+    /// <summary>
+    /// Converts a Windows path to a native path by converting any
+    /// directory separators.
+    /// </summary>
+    public static string ToNativePath (this string filePath)
+    {
+      if (Path.DirectorySeparatorChar == '\\')
+        return filePath;
 
-			if (filePath.Contains (":")) {
-				filePath = filePath.Replace (":", "_drive");
-				filePath = "/" + filePath;
-			}
+      if (filePath.Contains (":")) {
+        filePath = filePath.Replace (":", "_drive");
+        filePath = "/" + filePath;
+      }
 
-			return filePath.Replace ('\\', Path.DirectorySeparatorChar);
-		}
-	}
+      return filePath.Replace ('\\', Path.DirectorySeparatorChar);
+    }
+  }
 }
 

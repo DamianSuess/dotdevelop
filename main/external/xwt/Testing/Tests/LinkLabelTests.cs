@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public class LinkLabelTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new LinkLabel ("Hello World");
-		}
-	}
+  public class LinkLabelTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new LinkLabel ("Hello World");
+    }
+  }
 }
 

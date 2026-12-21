@@ -33,47 +33,47 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant lambda signature parentheses",
-	                  Description= "Redundant lambda signature parentheses",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "RedundantLambdaSignatureParentheses")]
-	public class RedundantLambdaSignatureParenthesesIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant lambda signature parentheses",
+                    Description= "Redundant lambda signature parentheses",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "RedundantLambdaSignatureParentheses")]
+  public class RedundantLambdaSignatureParenthesesIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantLambdaSignatureParenthesesIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantLambdaSignatureParenthesesIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitLambdaExpression(LambdaExpression lambdaExpression)
-			{
-				base.VisitLambdaExpression(lambdaExpression);
-				var p = lambdaExpression.Parameters.FirstOrDefault();
-				if (p == null || !p.Type.IsNull)
-					return;
-				var lParToken = lambdaExpression.LParToken;
-				if (lParToken.IsNull)
-					return;
-				if (p.GetNextSibling(n => n.Role == Roles.Parameter) != null)
-					return;
-				Action<Script> action = script =>  {
-					script.Remove(lParToken);
-					script.Remove(lambdaExpression.RParToken);
-					script.FormatText(lambdaExpression);
-				};
+      public override void VisitLambdaExpression(LambdaExpression lambdaExpression)
+      {
+        base.VisitLambdaExpression(lambdaExpression);
+        var p = lambdaExpression.Parameters.FirstOrDefault();
+        if (p == null || !p.Type.IsNull)
+          return;
+        var lParToken = lambdaExpression.LParToken;
+        if (lParToken.IsNull)
+          return;
+        if (p.GetNextSibling(n => n.Role == Roles.Parameter) != null)
+          return;
+        Action<Script> action = script =>  {
+          script.Remove(lParToken);
+          script.Remove(lambdaExpression.RParToken);
+          script.FormatText(lambdaExpression);
+        };
 
-				var issueText = ctx.TranslateString("Redundant lambda signature parentheses");
-				var fixText = ctx.TranslateString("Remove signature parentheses");
-				AddIssue(new CodeIssue(lambdaExpression.LParToken, issueText, fixText, action) { IssueMarker = IssueMarker.GrayOut });
-				AddIssue(new CodeIssue(lambdaExpression.RParToken, issueText, fixText, action) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+        var issueText = ctx.TranslateString("Redundant lambda signature parentheses");
+        var fixText = ctx.TranslateString("Remove signature parentheses");
+        AddIssue(new CodeIssue(lambdaExpression.LParToken, issueText, fixText, action) { IssueMarker = IssueMarker.GrayOut });
+        AddIssue(new CodeIssue(lambdaExpression.RParToken, issueText, fixText, action) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }
 

@@ -32,9 +32,9 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	internal interface ISolutionItemDescriptor
-	{
-		SolutionItem CreateItem (ProjectCreateInformation projectCreateInformation, string defaultLanguage);
-		Task InitializeItem (SolutionFolderItem policyParent, ProjectCreateInformation projectCreateInformation, string defaultLanguage, SolutionItem item);
-	}
+  internal interface ISolutionItemDescriptor
+  {
+    SolutionItem CreateItem (ProjectCreateInformation projectCreateInformation, string defaultLanguage);
+    Task InitializeItem (SolutionFolderItem policyParent, ProjectCreateInformation projectCreateInformation, string defaultLanguage, SolutionItem item);
+  }
 }

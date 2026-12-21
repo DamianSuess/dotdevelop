@@ -28,12 +28,12 @@ using Xwt;
 
 namespace Samples
 {
-	public class Tooltips: VBox
-	{
-		public Tooltips ()
-		{
-			PackStart (new Label ("This label has a tooltip") { TooltipText = "Hi there!" });
-		}
-	}
+  public class Tooltips: VBox
+  {
+    public Tooltips ()
+    {
+      PackStart (new Label ("This label has a tooltip") { TooltipText = "Hi there!" });
+    }
+  }
 }
 

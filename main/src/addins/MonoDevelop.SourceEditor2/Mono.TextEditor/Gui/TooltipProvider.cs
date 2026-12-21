@@ -31,76 +31,76 @@ using Xwt;
 
 namespace Mono.TextEditor
 {
-	abstract class TooltipProvider
-	{
-		public abstract Task<MonoDevelop.Ide.Editor.TooltipItem> GetItem (MonoTextEditor editor, int offset, CancellationToken token = default(CancellationToken));
+  abstract class TooltipProvider
+  {
+    public abstract Task<MonoDevelop.Ide.Editor.TooltipItem> GetItem (MonoTextEditor editor, int offset, CancellationToken token = default(CancellationToken));
 
-		public virtual bool IsInteractive (MonoTextEditor editor, Xwt.WindowFrame tipWindow)
-		{
-			return false;
-		}
+    public virtual bool IsInteractive (MonoTextEditor editor, Xwt.WindowFrame tipWindow)
+    {
+      return false;
+    }
 
-		public virtual void TakeMouseControl (MonoTextEditor editor, Xwt.WindowFrame tipWindow)
-		{
-		}
+    public virtual void TakeMouseControl (MonoTextEditor editor, Xwt.WindowFrame tipWindow)
+    {
+    }
 
-		protected virtual void GetRequiredPosition (MonoTextEditor editor, Xwt.WindowFrame tipWindow, out int requiredWidth, out double xalign)
-		{
-			requiredWidth = (int)tipWindow.Width;
-			xalign = 0.5;
-		}
+    protected virtual void GetRequiredPosition (MonoTextEditor editor, Xwt.WindowFrame tipWindow, out int requiredWidth, out double xalign)
+    {
+      requiredWidth = (int)tipWindow.Width;
+      xalign = 0.5;
+    }
 
-		public virtual Xwt.WindowFrame CreateTooltipWindow (MonoTextEditor editor, int offset, Gdk.ModifierType modifierState, MonoDevelop.Ide.Editor.TooltipItem item)
-		{
-			return null;
-		}
+    public virtual Xwt.WindowFrame CreateTooltipWindow (MonoTextEditor editor, int offset, Gdk.ModifierType modifierState, MonoDevelop.Ide.Editor.TooltipItem item)
+    {
+      return null;
+    }
 
-		public virtual Xwt.WindowFrame ShowTooltipWindow (MonoTextEditor editor, Xwt.WindowFrame tipWindow, int offset, Gdk.ModifierType modifierState, int mouseX, int mouseY, MonoDevelop.Ide.Editor.TooltipItem item)
-		{
-			int w;
-			double xalign;
-			GetRequiredPosition (editor, tipWindow, out w, out xalign);
+    public virtual Xwt.WindowFrame ShowTooltipWindow (MonoTextEditor editor, Xwt.WindowFrame tipWindow, int offset, Gdk.ModifierType modifierState, int mouseX, int mouseY, MonoDevelop.Ide.Editor.TooltipItem item)
+    {
+      int w;
+      double xalign;
+      GetRequiredPosition (editor, tipWindow, out w, out xalign);
 
-			ShowAndPositionTooltip (editor, tipWindow, mouseX, mouseY, w, xalign);
+      ShowAndPositionTooltip (editor, tipWindow, mouseX, mouseY, w, xalign);
 
-			return tipWindow;
-		}
+      return tipWindow;
+    }
 
-		internal static void ShowAndPositionTooltip (MonoTextEditor editor, Xwt.WindowFrame tipWindow, int mouseX, int mouseY, int width, double xalign)
-		{
-			int ox = 0, oy = 0;
-			if (editor.GdkWindow != null)
-				editor.GdkWindow.GetOrigin (out ox, out oy);
+    internal static void ShowAndPositionTooltip (MonoTextEditor editor, Xwt.WindowFrame tipWindow, int mouseX, int mouseY, int width, double xalign)
+    {
+      int ox = 0, oy = 0;
+      if (editor.GdkWindow != null)
+        editor.GdkWindow.GetOrigin (out ox, out oy);
 
-			width += 10;
+      width += 10;
 
-			int x = mouseX + ox + editor.Allocation.X;
-			int y = mouseY + oy + editor.Allocation.Y;
-			Gdk.Rectangle geometry = editor.Screen.GetUsableMonitorGeometry (editor.Screen.GetMonitorAtPoint (x, y));
+      int x = mouseX + ox + editor.Allocation.X;
+      int y = mouseY + oy + editor.Allocation.Y;
+      Gdk.Rectangle geometry = editor.Screen.GetUsableMonitorGeometry (editor.Screen.GetMonitorAtPoint (x, y));
 
-			x -= (int)((double)width * xalign);
-			y += 10;
+      x -= (int)((double)width * xalign);
+      y += 10;
 
-			if (x + width >= geometry.X + geometry.Width)
-				x = geometry.X + geometry.Width - width;
-			if (x < geometry.Left)
-				x = geometry.Left;
+      if (x + width >= geometry.X + geometry.Width)
+        x = geometry.X + geometry.Width - width;
+      if (x < geometry.Left)
+        x = geometry.Left;
 
-			int h = (int)tipWindow.Height;
-			if (y + h >= geometry.Y + geometry.Height)
-				y = geometry.Y + geometry.Height - h;
-			if (y < geometry.Top)
-				y = geometry.Top;
+      int h = (int)tipWindow.Height;
+      if (y + h >= geometry.Y + geometry.Height)
+        y = geometry.Y + geometry.Height - h;
+      if (y < geometry.Top)
+        y = geometry.Top;
 
-			tipWindow.Location = new Xwt.Point (x, y);
+      tipWindow.Location = new Xwt.Point (x, y);
 
-			tipWindow.Show ();
-		}
+      tipWindow.Show ();
+    }
 
-		public virtual bool TryCloseTooltipWindow (WindowFrame tipWindow, MonoDevelop.Ide.Editor.TooltipCloseReason reason)
-		{
-			tipWindow.Dispose ();
-			return true;
-		}
-	}
+    public virtual bool TryCloseTooltipWindow (WindowFrame tipWindow, MonoDevelop.Ide.Editor.TooltipCloseReason reason)
+    {
+      tipWindow.Dispose ();
+      return true;
+    }
+  }
 }

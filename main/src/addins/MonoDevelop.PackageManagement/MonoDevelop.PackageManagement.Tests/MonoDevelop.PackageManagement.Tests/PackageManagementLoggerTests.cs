@@ -30,65 +30,65 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class PackageManagementLoggerTests
-	{
-		PackageManagementEvents packageManagementEvents;
-		PackageManagementLogger logger;
-		List<PackageOperationMessageLoggedEventArgs> messagesLoggedEventArgs;
+  [TestFixture]
+  public class PackageManagementLoggerTests
+  {
+    PackageManagementEvents packageManagementEvents;
+    PackageManagementLogger logger;
+    List<PackageOperationMessageLoggedEventArgs> messagesLoggedEventArgs;
 
-		void CreateLogger ()
-		{
-			messagesLoggedEventArgs = new List<PackageOperationMessageLoggedEventArgs> ();
-			packageManagementEvents = new PackageManagementEvents ();
-			packageManagementEvents.PackageOperationMessageLogged += (sender, e) => {
-				messagesLoggedEventArgs.Add (e);
-			};
+    void CreateLogger ()
+    {
+      messagesLoggedEventArgs = new List<PackageOperationMessageLoggedEventArgs> ();
+      packageManagementEvents = new PackageManagementEvents ();
+      packageManagementEvents.PackageOperationMessageLogged += (sender, e) => {
+        messagesLoggedEventArgs.Add (e);
+      };
 
-			logger = new PackageManagementLogger (packageManagementEvents);
-		}
+      logger = new PackageManagementLogger (packageManagementEvents);
+    }
 
-		void AssertOnPackageOperationMessageLoggedCalled (MessageLevel level, string message)
-		{
-			PackageOperationMessageLoggedEventArgs eventArgs = messagesLoggedEventArgs [0];
-			Assert.AreEqual (message, eventArgs.Message.ToString ());
-			Assert.AreEqual (level, eventArgs.Message.Level);
-		}
+    void AssertOnPackageOperationMessageLoggedCalled (MessageLevel level, string message)
+    {
+      PackageOperationMessageLoggedEventArgs eventArgs = messagesLoggedEventArgs [0];
+      Assert.AreEqual (message, eventArgs.Message.ToString ());
+      Assert.AreEqual (level, eventArgs.Message.Level);
+    }
 
-		[Test]
-		public void Log_WarningMessageLogged_RaisesMessageLoggedEventWithWarningMessageLevel ()
-		{
-			CreateLogger ();
+    [Test]
+    public void Log_WarningMessageLogged_RaisesMessageLoggedEventWithWarningMessageLevel ()
+    {
+      CreateLogger ();
 
-			logger.Log (MessageLevel.Warning, "test");
+      logger.Log (MessageLevel.Warning, "test");
 
-			AssertOnPackageOperationMessageLoggedCalled (MessageLevel.Warning, "test");
-		}
+      AssertOnPackageOperationMessageLoggedCalled (MessageLevel.Warning, "test");
+    }
 
-		[Test]
-		public void Log_FormattedInfoMessageLogged_RaisesMessageLoggedEventWithFormattedMessage ()
-		{
-			CreateLogger ();
+    [Test]
+    public void Log_FormattedInfoMessageLogged_RaisesMessageLoggedEventWithFormattedMessage ()
+    {
+      CreateLogger ();
 
-			string format = "Test {0}";
-			logger.Log (MessageLevel.Info, format, "C");
+      string format = "Test {0}";
+      logger.Log (MessageLevel.Info, format, "C");
 
-			AssertOnPackageOperationMessageLoggedCalled (MessageLevel.Info, "Test C");
-		}
+      AssertOnPackageOperationMessageLoggedCalled (MessageLevel.Info, "Test C");
+    }
 
-		[Test]
-		public void Log_ErrorMessageLogged_CaptureErrorsForSummary ()
-		{
-			CreateLogger ();
-			logger.SaveErrors = true;
+    [Test]
+    public void Log_ErrorMessageLogged_CaptureErrorsForSummary ()
+    {
+      CreateLogger ();
+      logger.SaveErrors = true;
 
-			logger.Log (MessageLevel.Error, "test");
-			messagesLoggedEventArgs.Clear ();
+      logger.Log (MessageLevel.Error, "test");
+      messagesLoggedEventArgs.Clear ();
 
-			logger.LogSavedErrors ();
+      logger.LogSavedErrors ();
 
-			AssertOnPackageOperationMessageLoggedCalled (MessageLevel.Info, "test");
-		}
-	}
+      AssertOnPackageOperationMessageLoggedCalled (MessageLevel.Info, "test");
+    }
+  }
 }
 

@@ -33,76 +33,76 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.DesignerSupport
 {
-	class FlagDescriptorPropertyInfo
-		: DescriptorPropertyInfo, IHavePredefinedValues<string>
-	{
-		Array elements;
-		public FlagDescriptorPropertyInfo (TypeDescriptorContext typeDescriptorContext, ValueSources valueSources) : base (typeDescriptorContext, valueSources)
-		{
-			IsValueCombinable = true;
+  class FlagDescriptorPropertyInfo
+    : DescriptorPropertyInfo, IHavePredefinedValues<string>
+  {
+    Array elements;
+    public FlagDescriptorPropertyInfo (TypeDescriptorContext typeDescriptorContext, ValueSources valueSources) : base (typeDescriptorContext, valueSources)
+    {
+      IsValueCombinable = true;
 
-			elements = Enum.GetValues (typeDescriptorContext.PropertyDescriptor.PropertyType);
+      elements = Enum.GetValues (typeDescriptorContext.PropertyDescriptor.PropertyType);
 
-			foreach (object value in elements) {
-				ulong uintVal = Convert.ToUInt64 (value);
-				predefinedValues.Add (value.ToString (), uintVal.ToString ());
-			}
-		}
+      foreach (object value in elements) {
+        ulong uintVal = Convert.ToUInt64 (value);
+        predefinedValues.Add (value.ToString (), uintVal.ToString ());
+      }
+    }
 
-		internal override void SetValue<T> (object target, T value)
-		{
-			if (EqualityComparer<T>.Default.Equals (value, default)) {
-				var defaultValue = PropertyDescriptor.GetValue (PropertyProvider);
-				PropertyDescriptor.SetValue (PropertyProvider, defaultValue);
-				return;
-			}
+    internal override void SetValue<T> (object target, T value)
+    {
+      if (EqualityComparer<T>.Default.Equals (value, default)) {
+        var defaultValue = PropertyDescriptor.GetValue (PropertyProvider);
+        PropertyDescriptor.SetValue (PropertyProvider, defaultValue);
+        return;
+      }
 
-			try {
-				var selectedValues = (System.String []) (object)value;
-				ulong result = default;
-				foreach (var selectedValue in selectedValues) {
-					result += Convert.ToUInt64 (selectedValue);
-				}
-				PropertyDescriptor.SetValue (PropertyProvider, Enum.ToObject (PropertyDescriptor.PropertyType, result));
-			} catch (Exception ex) {
-				LogInternalError ($"Error trying to set value: {value}", ex);
-			}
-		}
+      try {
+        var selectedValues = (System.String []) (object)value;
+        ulong result = default;
+        foreach (var selectedValue in selectedValues) {
+          result += Convert.ToUInt64 (selectedValue);
+        }
+        PropertyDescriptor.SetValue (PropertyProvider, Enum.ToObject (PropertyDescriptor.PropertyType, result));
+      } catch (Exception ex) {
+        LogInternalError ($"Error trying to set value: {value}", ex);
+      }
+    }
 
-		internal override T GetValue<T> (object target)
-		{
-			if (typeof (T) == typeof (IReadOnlyList<System.String>)) {
-				//we need set the index of the selected item
-				try {
-					var currentObject = PropertyDescriptor.GetValue (PropertyProvider);
-					var currentEnum = (Enum)currentObject;
-					var result = new List<string> ();
-					foreach (Enum item in elements) {
-						if (currentEnum.HasFlag (item)) {
-							ulong uintVal = Convert.ToUInt64 (item);
-							result.Add (uintVal.ToString ());
-						}
-					}
+    internal override T GetValue<T> (object target)
+    {
+      if (typeof (T) == typeof (IReadOnlyList<System.String>)) {
+        //we need set the index of the selected item
+        try {
+          var currentObject = PropertyDescriptor.GetValue (PropertyProvider);
+          var currentEnum = (Enum)currentObject;
+          var result = new List<string> ();
+          foreach (Enum item in elements) {
+            if (currentEnum.HasFlag (item)) {
+              ulong uintVal = Convert.ToUInt64 (item);
+              result.Add (uintVal.ToString ());
+            }
+          }
 
-					return (T)(object)result.AsReadOnly ();
-				} catch (Exception ex) {
-					LogInternalError ($"Error trying to get values from a Enum", ex);
-				}
-			}
+          return (T)(object)result.AsReadOnly ();
+        } catch (Exception ex) {
+          LogInternalError ($"Error trying to get values from a Enum", ex);
+        }
+      }
 
-			var baseValue = base.GetValue<T> (target);
-			return baseValue;
-		}
+      var baseValue = base.GetValue<T> (target);
+      return baseValue;
+    }
 
-		public bool IsConstrainedToPredefined => true;
+    public bool IsConstrainedToPredefined => true;
 
-		public bool IsValueCombinable {
-			get;
-		}
+    public bool IsValueCombinable {
+      get;
+    }
 
-		readonly protected Dictionary<string, string> predefinedValues = new Dictionary<string, string> ();
-		public IReadOnlyDictionary<string, string> PredefinedValues => predefinedValues;
-	}
+    readonly protected Dictionary<string, string> predefinedValues = new Dictionary<string, string> ();
+    public IReadOnlyDictionary<string, string> PredefinedValues => predefinedValues;
+  }
 }
 
 #endif

@@ -29,37 +29,37 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ImageLoadedEventArgs : EventArgs
-	{
-		public ImageLoadedEventArgs (Image image, Uri uri, object state)
-		{
-			Uri = uri;
-			Image = image;
-			State = state;
-		}
+  internal class ImageLoadedEventArgs : EventArgs
+  {
+    public ImageLoadedEventArgs (Image image, Uri uri, object state)
+    {
+      Uri = uri;
+      Image = image;
+      State = state;
+    }
 
-		public ImageLoadedEventArgs (Exception ex, Uri uri, object state)
-		{
-			Uri = uri;
-			Exception = ex;
-			State = state;
-		}
+    public ImageLoadedEventArgs (Exception ex, Uri uri, object state)
+    {
+      Uri = uri;
+      Exception = ex;
+      State = state;
+    }
 
-		public Image Image { get; private set; }
-		public Uri Uri { get; private set; }
-		public Exception Exception { get; private set; }
-		public object State { get; private set; }
+    public Image Image { get; private set; }
+    public Uri Uri { get; private set; }
+    public Exception Exception { get; private set; }
+    public object State { get; private set; }
 
-		public bool HasError {
-			get { return Exception != null; }
-		}
+    public bool HasError {
+      get { return Exception != null; }
+    }
 
-		public ImageLoadedEventArgs WithState (object state)
-		{
-			var eventArgs = (ImageLoadedEventArgs)MemberwiseClone ();
-			eventArgs.State = state;
-			return eventArgs;
-		}
-	}
+    public ImageLoadedEventArgs WithState (object state)
+    {
+      var eventArgs = (ImageLoadedEventArgs)MemberwiseClone ();
+      eventArgs.State = state;
+      return eventArgs;
+    }
+  }
 }
 

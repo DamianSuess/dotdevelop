@@ -23,12 +23,12 @@
 
 namespace NUnit.Framework.Constraints.Tests
 {
-	/// <summary>
-	/// Summary description for MsgUtilTests.
-	/// </summary>
-	[TestFixture]
-	public class MsgUtilTests
-	{
+  /// <summary>
+  /// Summary description for MsgUtilTests.
+  /// </summary>
+  [TestFixture]
+  public class MsgUtilTests
+  {
         [TestCase("\n", "\\n")]
         [TestCase("\n\n", "\\n\\n")]
         [TestCase("\n\n\n", "\\n\\n\\n")]
@@ -40,7 +40,7 @@ namespace NUnit.Framework.Constraints.Tests
         [TestCase("This is a\rtest message", "This is a\\rtest message")]
         [TestCase("", "")]
 #if CLR_2_0 || CLR_4_0
-		[TestCase(null, null)]
+    [TestCase(null, null)]
 #endif
         [TestCase("\t", "\\t")]
         [TestCase("\t\n", "\\t\\n")]
@@ -55,9 +55,9 @@ namespace NUnit.Framework.Constraints.Tests
         [TestCase("\x2028", "\\x2028", Description = "Line separator character")]
         [TestCase("\x2029", "\\x2029", Description = "Paragraph separator character")]
         public void EscapeControlCharsTest(string input, string expected)
-		{
+    {
             Assert.That( MsgUtils.EscapeControlChars(input), Is.EqualTo(expected) );
-		}
+    }
 
         [Test]
         public void EscapeNullCharInString()
@@ -124,5 +124,5 @@ namespace NUnit.Framework.Constraints.Tests
             Assert.That(s1, Is.EqualTo("...efghijklmnopqrstuvw..."));
             Assert.That(s2, Is.EqualTo("...efghijklmno?qrstuvwxyz"));
         }
-	}
+  }
 }

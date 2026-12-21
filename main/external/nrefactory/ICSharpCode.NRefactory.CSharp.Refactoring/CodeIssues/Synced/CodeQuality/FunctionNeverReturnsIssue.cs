@@ -32,208 +32,208 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Function never returns",
-		Description = "Function does not reach its end or a 'return' statement by any of possible execution paths.",
-		Category = IssueCategories.CodeQualityIssues,
-		Severity = Severity.Warning,
-		IsEnabledByDefault = false,
-		AnalysisDisableKeyword = "FunctionNeverReturns")]
-	public class FunctionNeverReturnsIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Function never returns",
+    Description = "Function does not reach its end or a 'return' statement by any of possible execution paths.",
+    Category = IssueCategories.CodeQualityIssues,
+    Severity = Severity.Warning,
+    IsEnabledByDefault = false,
+    AnalysisDisableKeyword = "FunctionNeverReturns")]
+  public class FunctionNeverReturnsIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<FunctionNeverReturnsIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<FunctionNeverReturnsIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitMethodDeclaration (MethodDeclaration methodDeclaration)
-			{
-				var body = methodDeclaration.Body;
+      public override void VisitMethodDeclaration (MethodDeclaration methodDeclaration)
+      {
+        var body = methodDeclaration.Body;
 
-				// partial method
-				if (body.IsNull)
-					return;
+        // partial method
+        if (body.IsNull)
+          return;
 
-				var memberResolveResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
-				VisitBody("Method", methodDeclaration.NameToken, body,
-				          memberResolveResult == null ? null : memberResolveResult.Member, null);
+        var memberResolveResult = ctx.Resolve(methodDeclaration) as MemberResolveResult;
+        VisitBody("Method", methodDeclaration.NameToken, body,
+                  memberResolveResult == null ? null : memberResolveResult.Member, null);
 
-				base.VisitMethodDeclaration (methodDeclaration);
-			}
+        base.VisitMethodDeclaration (methodDeclaration);
+      }
 
-			public override void VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
-			{
-				VisitBody("Delegate", anonymousMethodExpression.DelegateToken,
-				          anonymousMethodExpression.Body, null, null);
+      public override void VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
+      {
+        VisitBody("Delegate", anonymousMethodExpression.DelegateToken,
+                  anonymousMethodExpression.Body, null, null);
 
-				base.VisitAnonymousMethodExpression(anonymousMethodExpression);
-			}
+        base.VisitAnonymousMethodExpression(anonymousMethodExpression);
+      }
 
-			public override void VisitAccessor(Accessor accessor)
-			{
-				if (accessor.Body.IsNull)
-					return;
-				var parentProperty = accessor.GetParent<PropertyDeclaration>();
-				var resolveResult = ctx.Resolve(parentProperty);
-				var memberResolveResult = resolveResult as MemberResolveResult;
+      public override void VisitAccessor(Accessor accessor)
+      {
+        if (accessor.Body.IsNull)
+          return;
+        var parentProperty = accessor.GetParent<PropertyDeclaration>();
+        var resolveResult = ctx.Resolve(parentProperty);
+        var memberResolveResult = resolveResult as MemberResolveResult;
 
-				VisitBody("Accessor", accessor.Keyword, accessor.Body,
-				          memberResolveResult == null ? null : memberResolveResult.Member,
-				          accessor.Keyword.Role);
+        VisitBody("Accessor", accessor.Keyword, accessor.Body,
+                  memberResolveResult == null ? null : memberResolveResult.Member,
+                  accessor.Keyword.Role);
 
-				base.VisitAccessor (accessor);
-			}
+        base.VisitAccessor (accessor);
+      }
 
-			public override void VisitLambdaExpression(LambdaExpression lambdaExpression)
-			{
-				var body = lambdaExpression.Body as BlockStatement;
-				if (body != null) {
-					VisitBody("Lambda expression", lambdaExpression.ArrowToken, body, null, null);
-				}
+      public override void VisitLambdaExpression(LambdaExpression lambdaExpression)
+      {
+        var body = lambdaExpression.Body as BlockStatement;
+        if (body != null) {
+          VisitBody("Lambda expression", lambdaExpression.ArrowToken, body, null, null);
+        }
 
-				//Even if it is an expression, we still need to check for children
-				//for cases like () => () => { while (true) {}}
-				base.VisitLambdaExpression(lambdaExpression);
-			}
+        //Even if it is an expression, we still need to check for children
+        //for cases like () => () => { while (true) {}}
+        base.VisitLambdaExpression(lambdaExpression);
+      }
 
-			void VisitBody(string entityType, AstNode node, BlockStatement body, IMember member, Role accessorRole)
-			{
-				var recursiveDetector = new RecursiveDetector(ctx, member, accessorRole);
-				var reachability = ctx.CreateReachabilityAnalysis(body, recursiveDetector);
-				bool hasReachableReturn = false;
-				foreach (var statement in reachability.ReachableStatements) {
-					if (statement is ReturnStatement || statement is ThrowStatement || statement is YieldBreakStatement) {
-						if (!statement.AcceptVisitor(recursiveDetector)) {
-							hasReachableReturn = true;
-							break;
-						}
-					}
-				}
-				if (!hasReachableReturn && !reachability.IsEndpointReachable(body)) {
-					AddIssue(new CodeIssue(node, ctx.TranslateString(string.Format("{0} never reaches its end or a 'return' statement.", entityType))));
-				}
-			}
+      void VisitBody(string entityType, AstNode node, BlockStatement body, IMember member, Role accessorRole)
+      {
+        var recursiveDetector = new RecursiveDetector(ctx, member, accessorRole);
+        var reachability = ctx.CreateReachabilityAnalysis(body, recursiveDetector);
+        bool hasReachableReturn = false;
+        foreach (var statement in reachability.ReachableStatements) {
+          if (statement is ReturnStatement || statement is ThrowStatement || statement is YieldBreakStatement) {
+            if (!statement.AcceptVisitor(recursiveDetector)) {
+              hasReachableReturn = true;
+              break;
+            }
+          }
+        }
+        if (!hasReachableReturn && !reachability.IsEndpointReachable(body)) {
+          AddIssue(new CodeIssue(node, ctx.TranslateString(string.Format("{0} never reaches its end or a 'return' statement.", entityType))));
+        }
+      }
 
-			class RecursiveDetector : ReachabilityAnalysis.RecursiveDetectorVisitor
-			{
-				BaseRefactoringContext ctx;
-				IMember member;
-				Role accessorRole;
+      class RecursiveDetector : ReachabilityAnalysis.RecursiveDetectorVisitor
+      {
+        BaseRefactoringContext ctx;
+        IMember member;
+        Role accessorRole;
 
-				internal RecursiveDetector(BaseRefactoringContext ctx, IMember member, Role accessorRole) {
-					this.ctx = ctx;
-					this.member = member;
-					this.accessorRole = accessorRole;
-				}
+        internal RecursiveDetector(BaseRefactoringContext ctx, IMember member, Role accessorRole) {
+          this.ctx = ctx;
+          this.member = member;
+          this.accessorRole = accessorRole;
+        }
 
-				public override bool VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-				{
-					switch (binaryOperatorExpression.Operator) {
-						case BinaryOperatorType.ConditionalAnd:
-						case BinaryOperatorType.ConditionalOr:
-							return binaryOperatorExpression.Left.AcceptVisitor(this);
-					}
-					return base.VisitBinaryOperatorExpression(binaryOperatorExpression);
-				}
+        public override bool VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+        {
+          switch (binaryOperatorExpression.Operator) {
+            case BinaryOperatorType.ConditionalAnd:
+            case BinaryOperatorType.ConditionalOr:
+              return binaryOperatorExpression.Left.AcceptVisitor(this);
+          }
+          return base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+        }
 
-				public override bool VisitAssignmentExpression(AssignmentExpression assignmentExpression)
-				{
-					if (accessorRole != null) {
-						if (accessorRole == PropertyDeclaration.SetKeywordRole) {
-							return assignmentExpression.Left.AcceptVisitor(this); 
-						}
-						return assignmentExpression.Right.AcceptVisitor(this); 
-					}
-					return base.VisitAssignmentExpression(assignmentExpression);
-				}
+        public override bool VisitAssignmentExpression(AssignmentExpression assignmentExpression)
+        {
+          if (accessorRole != null) {
+            if (accessorRole == PropertyDeclaration.SetKeywordRole) {
+              return assignmentExpression.Left.AcceptVisitor(this); 
+            }
+            return assignmentExpression.Right.AcceptVisitor(this); 
+          }
+          return base.VisitAssignmentExpression(assignmentExpression);
+        }
 
-				public override bool VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
-				{
-					return false;
-				}
+        public override bool VisitAnonymousMethodExpression(AnonymousMethodExpression anonymousMethodExpression)
+        {
+          return false;
+        }
 
-				public override bool VisitLambdaExpression(LambdaExpression lambdaExpression)
-				{
-					return false;
-				}
+        public override bool VisitLambdaExpression(LambdaExpression lambdaExpression)
+        {
+          return false;
+        }
 
-				public override bool VisitIdentifierExpression(IdentifierExpression identifierExpression)
-				{
-					return CheckRecursion(identifierExpression);
-				}
+        public override bool VisitIdentifierExpression(IdentifierExpression identifierExpression)
+        {
+          return CheckRecursion(identifierExpression);
+        }
 
-				public override bool VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
-				{
-					if (base.VisitMemberReferenceExpression(memberReferenceExpression))
-						return true;
+        public override bool VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
+        {
+          if (base.VisitMemberReferenceExpression(memberReferenceExpression))
+            return true;
 
-					return CheckRecursion(memberReferenceExpression);
-				}
+          return CheckRecursion(memberReferenceExpression);
+        }
 
-				public override bool VisitInvocationExpression(InvocationExpression invocationExpression)
-				{
-					if (base.VisitInvocationExpression(invocationExpression))
-						return true;
+        public override bool VisitInvocationExpression(InvocationExpression invocationExpression)
+        {
+          if (base.VisitInvocationExpression(invocationExpression))
+            return true;
 
-					return CheckRecursion(invocationExpression);
-				}
+          return CheckRecursion(invocationExpression);
+        }
 
-				bool CheckRecursion(AstNode node) {
-					if (member == null) {
-						return false;
-					}
+        bool CheckRecursion(AstNode node) {
+          if (member == null) {
+            return false;
+          }
 
-					var resolveResult = ctx.Resolve(node);
+          var resolveResult = ctx.Resolve(node);
 
-					//We'll ignore Method groups here
-					//If the invocation expressions will be dealt with later anyway
-					//and properties are never in "method groups".
-					var memberResolveResult = resolveResult as MemberResolveResult;
-					if (memberResolveResult == null || memberResolveResult.Member != this.member) {
-						return false;
-					}
+          //We'll ignore Method groups here
+          //If the invocation expressions will be dealt with later anyway
+          //and properties are never in "method groups".
+          var memberResolveResult = resolveResult as MemberResolveResult;
+          if (memberResolveResult == null || memberResolveResult.Member != this.member) {
+            return false;
+          }
 
-					//Now check for virtuals
-					if (memberResolveResult.Member.IsVirtual && !memberResolveResult.Member.DeclaringTypeDefinition.IsSealed) {
-						return false;
-					}
+          //Now check for virtuals
+          if (memberResolveResult.Member.IsVirtual && !memberResolveResult.Member.DeclaringTypeDefinition.IsSealed) {
+            return false;
+          }
 
-					var parentAssignment = node.Parent as AssignmentExpression;
-					if (parentAssignment != null) {
-						if (accessorRole == CustomEventDeclaration.AddKeywordRole) {
-							return parentAssignment.Operator == AssignmentOperatorType.Add;
-						}
-						if (accessorRole == CustomEventDeclaration.RemoveKeywordRole) {
-							return parentAssignment.Operator == AssignmentOperatorType.Subtract;
-						}
-						if (accessorRole == PropertyDeclaration.GetKeywordRole) {
-							return parentAssignment.Operator != AssignmentOperatorType.Assign;
-						}
+          var parentAssignment = node.Parent as AssignmentExpression;
+          if (parentAssignment != null) {
+            if (accessorRole == CustomEventDeclaration.AddKeywordRole) {
+              return parentAssignment.Operator == AssignmentOperatorType.Add;
+            }
+            if (accessorRole == CustomEventDeclaration.RemoveKeywordRole) {
+              return parentAssignment.Operator == AssignmentOperatorType.Subtract;
+            }
+            if (accessorRole == PropertyDeclaration.GetKeywordRole) {
+              return parentAssignment.Operator != AssignmentOperatorType.Assign;
+            }
 
-						return true;
-					}
+            return true;
+          }
 
-					var parentUnaryOperation = node.Parent as UnaryOperatorExpression;
-					if (parentUnaryOperation != null) {
-						var operatorType = parentUnaryOperation.Operator;
-						if (operatorType == UnaryOperatorType.Increment ||
-							operatorType == UnaryOperatorType.Decrement ||
-							operatorType == UnaryOperatorType.PostIncrement ||
-							operatorType == UnaryOperatorType.PostDecrement) {
+          var parentUnaryOperation = node.Parent as UnaryOperatorExpression;
+          if (parentUnaryOperation != null) {
+            var operatorType = parentUnaryOperation.Operator;
+            if (operatorType == UnaryOperatorType.Increment ||
+              operatorType == UnaryOperatorType.Decrement ||
+              operatorType == UnaryOperatorType.PostIncrement ||
+              operatorType == UnaryOperatorType.PostDecrement) {
 
-							return true;
-						}
-					}
+              return true;
+            }
+          }
 
-					return accessorRole == null || accessorRole == PropertyDeclaration.GetKeywordRole;
-				}
-			}
-		}
-	}
+          return accessorRole == null || accessorRole == PropertyDeclaration.GetKeywordRole;
+        }
+      }
+    }
+  }
 }

@@ -32,215 +32,215 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public class CompletionWindowManager
-	{
-		static CompletionListWindow wnd;
-		static bool isShowing;
-		
-		public static bool IsVisible {
-			get {
-				return isShowing || wnd != null && wnd.Visible;
-			}
-		}
-		
-		public static CompletionListWindow Wnd {
-			get { return wnd; }
-		}
-		
-		public static int X {
-			get {
-				return wnd.X;
-			}
-		}
-		
-		public static int Y {
-			get {
-				return wnd.Y;
-			}
-		}
-		
-		public static CodeCompletionContext CodeCompletionContext {
-			get {
-				return wnd.CodeCompletionContext;
-			}
-		}
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  public class CompletionWindowManager
+  {
+    static CompletionListWindow wnd;
+    static bool isShowing;
+    
+    public static bool IsVisible {
+      get {
+        return isShowing || wnd != null && wnd.Visible;
+      }
+    }
+    
+    public static CompletionListWindow Wnd {
+      get { return wnd; }
+    }
+    
+    public static int X {
+      get {
+        return wnd.X;
+      }
+    }
+    
+    public static int Y {
+      get {
+        return wnd.Y;
+      }
+    }
+    
+    public static CodeCompletionContext CodeCompletionContext {
+      get {
+        return wnd.CodeCompletionContext;
+      }
+    }
 
-		static CompletionWindowManager ()
-		{
-			if (IdeApp.Workbench != null) {
-				IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => DestroyWindow ();
-				IdeApp.Workbench.RootWindow.WindowStateEvent += (o, args) => HideWindow ();
-			}
-			
-			IdeApp.Preferences.ForceSuggestionMode.Changed += (s,a) => {
-				if (wnd != null)
-					wnd.AutoCompleteEmptyMatch = wnd.AutoSelect = !IdeApp.Preferences.ForceSuggestionMode;
-			};
-			IdeApp.Preferences.EnableCompletionCategoryMode.Changed += (s, a) => {
-				if (wnd != null)
-					wnd.InCategoryMode = IdeApp.Preferences.EnableCompletionCategoryMode.Value;
-			};
-		}
+    static CompletionWindowManager ()
+    {
+      if (IdeApp.Workbench != null) {
+        IdeApp.Workbench.RootWindow.Destroyed += (sender, e) => DestroyWindow ();
+        IdeApp.Workbench.RootWindow.WindowStateEvent += (o, args) => HideWindow ();
+      }
+      
+      IdeApp.Preferences.ForceSuggestionMode.Changed += (s,a) => {
+        if (wnd != null)
+          wnd.AutoCompleteEmptyMatch = wnd.AutoSelect = !IdeApp.Preferences.ForceSuggestionMode;
+      };
+      IdeApp.Preferences.EnableCompletionCategoryMode.Changed += (s, a) => {
+        if (wnd != null)
+          wnd.InCategoryMode = IdeApp.Preferences.EnableCompletionCategoryMode.Value;
+      };
+    }
 
-		// ext may be null, but then parameter completion don't work
-		internal static bool ShowWindow (CompletionTextEditorExtension ext, char firstChar, ICompletionDataList list, ICompletionWidget completionWidget, CodeCompletionContext completionContext)
-		{
-			PrepareShowWindow (ext, firstChar, completionWidget, completionContext);
-			return ShowWindow (list, completionContext);
-		}
+    // ext may be null, but then parameter completion don't work
+    internal static bool ShowWindow (CompletionTextEditorExtension ext, char firstChar, ICompletionDataList list, ICompletionWidget completionWidget, CodeCompletionContext completionContext)
+    {
+      PrepareShowWindow (ext, firstChar, completionWidget, completionContext);
+      return ShowWindow (list, completionContext);
+    }
 
-		internal static void StartPrepareShowWindowSession ()
-		{
-			isShowing = true;
-		}
+    internal static void StartPrepareShowWindowSession ()
+    {
+      isShowing = true;
+    }
 
-		// ext may be null, but then parameter completion don't work
-		internal static void PrepareShowWindow (CompletionTextEditorExtension ext, char firstChar, ICompletionWidget completionWidget, CodeCompletionContext completionContext)
-		{
-			StartPrepareShowWindowSession ();
-			if (wnd == null) {
-				wnd = new CompletionListWindow ();
-				wnd.WordCompleted += HandleWndWordCompleted;
-				wnd.VisibleChanged += HandleWndVisibleChanged;
-			}
-			if (ext != null) {
-				var widget = ext.Editor.GetNativeWidget<Gtk.Widget> ();
-				wnd.TransientFor = widget?.Parent?.Toplevel as Gtk.Window;
-			} else {
-				var widget = completionWidget as Gtk.Widget;
-				if (widget != null) {
-					var window = widget.Toplevel as Gtk.Window;
-					if (window != null)
-						wnd.TransientFor = window;
-				}
-			}
-			wnd.Extension = ext;
+    // ext may be null, but then parameter completion don't work
+    internal static void PrepareShowWindow (CompletionTextEditorExtension ext, char firstChar, ICompletionWidget completionWidget, CodeCompletionContext completionContext)
+    {
+      StartPrepareShowWindowSession ();
+      if (wnd == null) {
+        wnd = new CompletionListWindow ();
+        wnd.WordCompleted += HandleWndWordCompleted;
+        wnd.VisibleChanged += HandleWndVisibleChanged;
+      }
+      if (ext != null) {
+        var widget = ext.Editor.GetNativeWidget<Gtk.Widget> ();
+        wnd.TransientFor = widget?.Parent?.Toplevel as Gtk.Window;
+      } else {
+        var widget = completionWidget as Gtk.Widget;
+        if (widget != null) {
+          var window = widget.Toplevel as Gtk.Window;
+          if (window != null)
+            wnd.TransientFor = window;
+        }
+      }
+      wnd.Extension = ext;
 
-			wnd.InitializeListWindow (completionWidget, completionContext);
-		}
+      wnd.InitializeListWindow (completionWidget, completionContext);
+    }
 
-		internal static bool ShowWindow (ICompletionDataList list, CodeCompletionContext completionContext)
-		{
-			if (wnd == null || !isShowing)
-				return false;
-			
-			var completionWidget = wnd.CompletionWidget;
-			var ext = wnd.Extension;
-			try {
-				isShowing = false;
-				if (!wnd.ShowListWindow (list, completionContext)) {
-					if (list is IDisposable)
-						((IDisposable)list).Dispose ();
-					HideWindow ();
-					return false;
-				}
-				
-				if (IdeApp.Preferences.ForceSuggestionMode)
-					wnd.AutoSelect = false;
-				wnd.Show ();
-				WindowShown?.Invoke (null, EventArgs.Empty);
-				return true;
-			} catch (Exception ex) {
-				LoggingService.LogError ("Exception while showing completion window.", ex);
-				return false;
-			} finally {
-				ParameterInformationWindowManager.UpdateWindow (ext, completionWidget);
-			}
-		}
+    internal static bool ShowWindow (ICompletionDataList list, CodeCompletionContext completionContext)
+    {
+      if (wnd == null || !isShowing)
+        return false;
+      
+      var completionWidget = wnd.CompletionWidget;
+      var ext = wnd.Extension;
+      try {
+        isShowing = false;
+        if (!wnd.ShowListWindow (list, completionContext)) {
+          if (list is IDisposable)
+            ((IDisposable)list).Dispose ();
+          HideWindow ();
+          return false;
+        }
+        
+        if (IdeApp.Preferences.ForceSuggestionMode)
+          wnd.AutoSelect = false;
+        wnd.Show ();
+        WindowShown?.Invoke (null, EventArgs.Empty);
+        return true;
+      } catch (Exception ex) {
+        LoggingService.LogError ("Exception while showing completion window.", ex);
+        return false;
+      } finally {
+        ParameterInformationWindowManager.UpdateWindow (ext, completionWidget);
+      }
+    }
 
-		public static void ToggleCategoryMode ()
-		{
-			IdeApp.Preferences.EnableCompletionCategoryMode.Set (!IdeApp.Preferences.EnableCompletionCategoryMode.Value);
-		}
+    public static void ToggleCategoryMode ()
+    {
+      IdeApp.Preferences.EnableCompletionCategoryMode.Set (!IdeApp.Preferences.EnableCompletionCategoryMode.Value);
+    }
 
-		static void HandleWndWordCompleted (object sender, CodeCompletionContextEventArgs e)
-		{
-			WordCompleted?.Invoke (sender, e);
-		}
+    static void HandleWndWordCompleted (object sender, CodeCompletionContextEventArgs e)
+    {
+      WordCompleted?.Invoke (sender, e);
+    }
 
-		public static event EventHandler<CodeCompletionContextEventArgs> WordCompleted;
+    public static event EventHandler<CodeCompletionContextEventArgs> WordCompleted;
 
-		static void DestroyWindow ()
-		{
-			if (wnd != null) {
-				if (wnd.Visible)
-					wnd.HideWindow ();
-				wnd.WordCompleted -= HandleWndWordCompleted;
-				wnd.VisibleChanged -= HandleWndVisibleChanged;
-				wnd.Destroy ();
-				wnd = null;
-			}
-		}
-		
-		public static bool PreProcessKeyEvent (KeyDescriptor descriptor)
-		{
-			if (!IsVisible)
-				return false;
-			return wnd.PreProcessKeyEvent (descriptor);
-		}
+    static void DestroyWindow ()
+    {
+      if (wnd != null) {
+        if (wnd.Visible)
+          wnd.HideWindow ();
+        wnd.WordCompleted -= HandleWndWordCompleted;
+        wnd.VisibleChanged -= HandleWndVisibleChanged;
+        wnd.Destroy ();
+        wnd = null;
+      }
+    }
+    
+    public static bool PreProcessKeyEvent (KeyDescriptor descriptor)
+    {
+      if (!IsVisible)
+        return false;
+      return wnd.PreProcessKeyEvent (descriptor);
+    }
 
-		static bool isInUpdate;
-		public static void UpdateCursorPosition ()
-		{
-			if (!IsVisible)
-				return;
-			if (wnd == null || wnd.IsInCompletion || isShowing || isInUpdate)
-				return;
-			isInUpdate = true;
-			try {
-				var widget = wnd.CompletionWidget;
-				if (widget == null)
-					return;
-				var caretOffset = widget.CaretOffset;
-				if (caretOffset < wnd.StartOffset || caretOffset > wnd.EndOffset + 1) {
-					HideWindow ();
-				}
-			} finally {
-				isInUpdate = false;
-			}
-		}
+    static bool isInUpdate;
+    public static void UpdateCursorPosition ()
+    {
+      if (!IsVisible)
+        return;
+      if (wnd == null || wnd.IsInCompletion || isShowing || isInUpdate)
+        return;
+      isInUpdate = true;
+      try {
+        var widget = wnd.CompletionWidget;
+        if (widget == null)
+          return;
+        var caretOffset = widget.CaretOffset;
+        if (caretOffset < wnd.StartOffset || caretOffset > wnd.EndOffset + 1) {
+          HideWindow ();
+        }
+      } finally {
+        isInUpdate = false;
+      }
+    }
 
-		public static void UpdateWordSelection (string text)
-		{
-			if (IsVisible) {
-				wnd.CompletionString = text;
-				wnd.UpdateWordSelection ();
-			}
-		}
+    public static void UpdateWordSelection (string text)
+    {
+      if (IsVisible) {
+        wnd.CompletionString = text;
+        wnd.UpdateWordSelection ();
+      }
+    }
 
-		public static void PostProcessKeyEvent (KeyDescriptor descriptor)
-		{
-			if (!IsVisible)
-				return;
-			wnd.PostProcessKeyEvent (descriptor);
-		}
+    public static void PostProcessKeyEvent (KeyDescriptor descriptor)
+    {
+      if (!IsVisible)
+        return;
+      wnd.PostProcessKeyEvent (descriptor);
+    }
 
-		public static void RepositionWindow ()
-		{
-			if (!IsVisible)
-				return;
-			wnd.RepositionWindow ();
-		}
-		
-		public static void HideWindow ()
-		{
-			isShowing = false;
-			if (IsVisible) {
-				wnd.HideWindow ();
-			}
-		}
+    public static void RepositionWindow ()
+    {
+      if (!IsVisible)
+        return;
+      wnd.RepositionWindow ();
+    }
+    
+    public static void HideWindow ()
+    {
+      isShowing = false;
+      if (IsVisible) {
+        wnd.HideWindow ();
+      }
+    }
 
-		static void HandleWndVisibleChanged (object sender, EventArgs args)
-		{
-			if (!wnd.Visible) {
-				isShowing = false;
-				ParameterInformationWindowManager.UpdateWindow (wnd.Extension, wnd.CompletionWidget);
-				WindowClosed?.Invoke (null, EventArgs.Empty);
-			}
-		}
+    static void HandleWndVisibleChanged (object sender, EventArgs args)
+    {
+      if (!wnd.Visible) {
+        isShowing = false;
+        ParameterInformationWindowManager.UpdateWindow (wnd.Extension, wnd.CompletionWidget);
+        WindowClosed?.Invoke (null, EventArgs.Empty);
+      }
+    }
 
-		public static event EventHandler WindowClosed;
-		public static event EventHandler WindowShown;
-	}
+    public static event EventHandler WindowClosed;
+    public static event EventHandler WindowShown;
+  }
 }

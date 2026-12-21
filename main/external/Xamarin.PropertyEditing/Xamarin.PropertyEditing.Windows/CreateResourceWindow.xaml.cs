@@ -6,49 +6,49 @@ using Xamarin.PropertyEditing.ViewModels;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	internal partial class CreateResourceWindow
-		: WindowEx
-	{
-		public CreateResourceWindow (IEnumerable<ResourceDictionary> merged, IResourceProvider provider, IEnumerable<object> targets, IPropertyInfo property)
-		{
-			InitializeComponent ();
-			Resources.MergedDictionaries.AddItems (merged);
-			DataContext = new CreateResourceViewModel (provider, targets, property);
-			SetupResourceKey ();
-		}
+  internal partial class CreateResourceWindow
+    : WindowEx
+  {
+    public CreateResourceWindow (IEnumerable<ResourceDictionary> merged, IResourceProvider provider, IEnumerable<object> targets, IPropertyInfo property)
+    {
+      InitializeComponent ();
+      Resources.MergedDictionaries.AddItems (merged);
+      DataContext = new CreateResourceViewModel (provider, targets, property);
+      SetupResourceKey ();
+    }
 
-		private async void SetupResourceKey()
-		{
-			await ((CreateResourceViewModel) DataContext).LoadingTask;
-			this.resourceKey.SelectAll();
-			this.resourceKey.Focus ();
-		}
+    private async void SetupResourceKey()
+    {
+      await ((CreateResourceViewModel) DataContext).LoadingTask;
+      this.resourceKey.SelectAll();
+      this.resourceKey.Focus ();
+    }
 
-		private void OnOkClicked (object sender, RoutedEventArgs e)
-		{
-			DialogResult = true;
-		}
+    private void OnOkClicked (object sender, RoutedEventArgs e)
+    {
+      DialogResult = true;
+    }
 
-		private void OnCancelClicked (object sender, RoutedEventArgs e)
-		{
-			DialogResult = false;
-		}
+    private void OnCancelClicked (object sender, RoutedEventArgs e)
+    {
+      DialogResult = false;
+    }
 
-		internal static Tuple<ResourceSource, string> CreateResource (FrameworkElement owner, IResourceProvider provider, IEnumerable<object> targets, IPropertyInfo property)
-		{
-			Window ownerWindow = Window.GetWindow (owner);
-			var window = new CreateResourceWindow (owner.Resources.MergedDictionaries, provider, targets, property) {
-				Owner = ownerWindow
-			};
+    internal static Tuple<ResourceSource, string> CreateResource (FrameworkElement owner, IResourceProvider provider, IEnumerable<object> targets, IPropertyInfo property)
+    {
+      Window ownerWindow = Window.GetWindow (owner);
+      var window = new CreateResourceWindow (owner.Resources.MergedDictionaries, provider, targets, property) {
+        Owner = ownerWindow
+      };
 
-			bool? result = window.ShowDialog();
+      bool? result = window.ShowDialog();
 
-			var vm = (CreateResourceViewModel)window.DataContext;
-			if (result.HasValue && result.Value) {
-				return new Tuple<ResourceSource, string> (vm.SelectedResourceSource, vm.ResourceKey);
-			} else {
-				return new Tuple<ResourceSource, string> (null, null);
-			}
-		}
-	}
+      var vm = (CreateResourceViewModel)window.DataContext;
+      if (result.HasValue && result.Value) {
+        return new Tuple<ResourceSource, string> (vm.SelectedResourceSource, vm.ResourceKey);
+      } else {
+        return new Tuple<ResourceSource, string> (null, null);
+      }
+    }
+  }
 }

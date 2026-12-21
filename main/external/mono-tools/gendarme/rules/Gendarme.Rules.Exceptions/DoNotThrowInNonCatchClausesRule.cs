@@ -2,7 +2,7 @@
 // Gendarme.Rules.Exceptions.DoNotThrowInNonCatchClausesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -35,79 +35,79 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Exceptions {
 
-	/// <summary>
-	/// This rule detects exceptions that are throw in <c>fault</c>, <c>filter</c> or 
-	/// <c>finally</c> clauses. Such exceptions will make it much harder to debug your 
-	/// applications since it will hide the original exception.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// int err = 0;
-	/// try {
-	///	err = Initialize ();
-	/// }
-	/// finally {
-	///	Cleanup ();
-	///	if (err != 0)
-	///		throw new NotSupportedException ();
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// try {
-	///	if (Initialize () != 0)
-	///		throw new NotSupportedException ();
-	/// }
-	/// finally {
-	///	Cleanup ();
-	/// }
-	/// </code>
-	/// </example>
-	[Problem ("An exception is thrown in a fault, filter or finally clause.")]
-	[Solution ("Remove the exception or move it inside the try or catch clause.")]
-	[FxCopCompatibility ("Microsoft.Usage", "CA2219:DoNotRaiseExceptionsInExceptionClauses")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class DoNotThrowInNonCatchClausesRule : Rule, IMethodRule {
+  /// <summary>
+  /// This rule detects exceptions that are throw in <c>fault</c>, <c>filter</c> or 
+  /// <c>finally</c> clauses. Such exceptions will make it much harder to debug your 
+  /// applications since it will hide the original exception.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// int err = 0;
+  /// try {
+  ///  err = Initialize ();
+  /// }
+  /// finally {
+  ///  Cleanup ();
+  ///  if (err != 0)
+  ///    throw new NotSupportedException ();
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// try {
+  ///  if (Initialize () != 0)
+  ///    throw new NotSupportedException ();
+  /// }
+  /// finally {
+  ///  Cleanup ();
+  /// }
+  /// </code>
+  /// </example>
+  [Problem ("An exception is thrown in a fault, filter or finally clause.")]
+  [Solution ("Remove the exception or move it inside the try or catch clause.")]
+  [FxCopCompatibility ("Microsoft.Usage", "CA2219:DoNotRaiseExceptionsInExceptionClauses")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class DoNotThrowInNonCatchClausesRule : Rule, IMethodRule {
 
-		void CheckBlock (MethodDefinition method, Instruction start, Instruction end)
-		{
-			Instruction ins = start;
-			while (ins != end) {
-				if (ins.Is (Code.Throw))
-					Runner.Report (method, ins, Severity.High, Confidence.High);
-				ins = ins.Next;
-			}
-		}
+    void CheckBlock (MethodDefinition method, Instruction start, Instruction end)
+    {
+      Instruction ins = start;
+      while (ins != end) {
+        if (ins.Is (Code.Throw))
+          Runner.Report (method, ins, Severity.High, Confidence.High);
+        ins = ins.Next;
+      }
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule only applies to methods with IL...
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule only applies to methods with IL...
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			// ... and exceptions handlers
-			MethodBody body = method.Body;
-			if (!body.HasExceptionHandlers)
-				return RuleResult.DoesNotApply;
+      // ... and exceptions handlers
+      MethodBody body = method.Body;
+      if (!body.HasExceptionHandlers)
+        return RuleResult.DoesNotApply;
 
-			// and when the IL contains a Throw instruction (Rethrow is fine)
-			if (!OpCodeEngine.GetBitmask (method).Get (Code.Throw))
-				return RuleResult.DoesNotApply;
+      // and when the IL contains a Throw instruction (Rethrow is fine)
+      if (!OpCodeEngine.GetBitmask (method).Get (Code.Throw))
+        return RuleResult.DoesNotApply;
 
-			foreach (ExceptionHandler eh in body.ExceptionHandlers) {
-				// throwing in catch handler is fine
-				if (eh.HandlerType == ExceptionHandlerType.Catch)
-					continue;
+      foreach (ExceptionHandler eh in body.ExceptionHandlers) {
+        // throwing in catch handler is fine
+        if (eh.HandlerType == ExceptionHandlerType.Catch)
+          continue;
 
-				CheckBlock (method, eh.HandlerStart, eh.HandlerEnd);
-				if (eh.FilterStart != null)
-					CheckBlock (method, eh.FilterStart, eh.HandlerStart);
-			}
+        CheckBlock (method, eh.HandlerStart, eh.HandlerEnd);
+        if (eh.FilterStart != null)
+          CheckBlock (method, eh.FilterStart, eh.HandlerStart);
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

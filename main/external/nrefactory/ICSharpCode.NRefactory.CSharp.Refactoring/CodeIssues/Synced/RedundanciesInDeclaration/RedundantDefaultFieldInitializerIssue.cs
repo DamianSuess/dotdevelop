@@ -31,94 +31,94 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant field initializer",
-	                   Description = "Initializing field with default value is redundant.",
-	                   Category = IssueCategories.RedundanciesInDeclarations,
-	                   Severity = Severity.Hint,
-	                   AnalysisDisableKeyword = "RedundantDefaultFieldInitializer")]
-	public class RedundantDefaultFieldInitializerIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant field initializer",
+                     Description = "Initializing field with default value is redundant.",
+                     Category = IssueCategories.RedundanciesInDeclarations,
+                     Severity = Severity.Hint,
+                     AnalysisDisableKeyword = "RedundantDefaultFieldInitializer")]
+  public class RedundantDefaultFieldInitializerIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantDefaultFieldInitializerIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantDefaultFieldInitializerIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-				base.VisitFieldDeclaration(fieldDeclaration);
-				if (fieldDeclaration.HasModifier(Modifiers.Const) || fieldDeclaration.HasModifier(Modifiers.Readonly))
-					return;
-				var defaultValueExpr = GetDefaultValueExpression(fieldDeclaration.ReturnType);
-				if (defaultValueExpr == null)
-					return;
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+        base.VisitFieldDeclaration(fieldDeclaration);
+        if (fieldDeclaration.HasModifier(Modifiers.Const) || fieldDeclaration.HasModifier(Modifiers.Readonly))
+          return;
+        var defaultValueExpr = GetDefaultValueExpression(fieldDeclaration.ReturnType);
+        if (defaultValueExpr == null)
+          return;
 
-				foreach (var variable1 in fieldDeclaration.Variables) {
-					var variable = variable1;
-					if (!defaultValueExpr.Match(variable.Initializer).Success)
-						continue;
+        foreach (var variable1 in fieldDeclaration.Variables) {
+          var variable = variable1;
+          if (!defaultValueExpr.Match(variable.Initializer).Success)
+            continue;
 
-					AddIssue(new CodeIssue(variable.Initializer, ctx.TranslateString("Initializing field by default value is redundant"),
-					         new CodeAction(ctx.TranslateString("Remove field initializer"),
-					                         script => script.Replace(variable, new VariableInitializer(variable.Name)),
-							variable.Initializer)) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
+          AddIssue(new CodeIssue(variable.Initializer, ctx.TranslateString("Initializing field by default value is redundant"),
+                   new CodeAction(ctx.TranslateString("Remove field initializer"),
+                                   script => script.Replace(variable, new VariableInitializer(variable.Name)),
+              variable.Initializer)) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
 
-			Expression GetDefaultValueExpression(AstType astType)
-			{
-				var type = ctx.ResolveType(astType);
+      Expression GetDefaultValueExpression(AstType astType)
+      {
+        var type = ctx.ResolveType(astType);
 
-				if ((type.IsReferenceType ?? false) || type.Kind == TypeKind.Dynamic)
-					return new NullReferenceExpression();
+        if ((type.IsReferenceType ?? false) || type.Kind == TypeKind.Dynamic)
+          return new NullReferenceExpression();
 
-				var typeDefinition = type.GetDefinition();
-				if (typeDefinition != null) {
-					switch (typeDefinition.KnownTypeCode) {
-						case KnownTypeCode.Boolean:
-							return new PrimitiveExpression(false);
+        var typeDefinition = type.GetDefinition();
+        if (typeDefinition != null) {
+          switch (typeDefinition.KnownTypeCode) {
+            case KnownTypeCode.Boolean:
+              return new PrimitiveExpression(false);
 
-						case KnownTypeCode.Char:
-							return new PrimitiveExpression('\0');
+            case KnownTypeCode.Char:
+              return new PrimitiveExpression('\0');
 
-						case KnownTypeCode.SByte:
-						case KnownTypeCode.Byte:
-						case KnownTypeCode.Int16:
-						case KnownTypeCode.UInt16:
-						case KnownTypeCode.Int32:
-							return new PrimitiveExpression(0);
+            case KnownTypeCode.SByte:
+            case KnownTypeCode.Byte:
+            case KnownTypeCode.Int16:
+            case KnownTypeCode.UInt16:
+            case KnownTypeCode.Int32:
+              return new PrimitiveExpression(0);
 
-						case KnownTypeCode.Int64:
-							return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0L) };
-						case KnownTypeCode.UInt32:
-							return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0U) };
-						case KnownTypeCode.UInt64:
-							return new Choice {
-								new PrimitiveExpression(0), new PrimitiveExpression(0U), new PrimitiveExpression(0UL)
-							};
-						case KnownTypeCode.Single:
-							return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0F) };
-						case KnownTypeCode.Double:
-							return new Choice {
-								new PrimitiveExpression(0), new PrimitiveExpression(0F), new PrimitiveExpression(0D)
-							};
-						case KnownTypeCode.Decimal:
-							return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0M) };
+            case KnownTypeCode.Int64:
+              return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0L) };
+            case KnownTypeCode.UInt32:
+              return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0U) };
+            case KnownTypeCode.UInt64:
+              return new Choice {
+                new PrimitiveExpression(0), new PrimitiveExpression(0U), new PrimitiveExpression(0UL)
+              };
+            case KnownTypeCode.Single:
+              return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0F) };
+            case KnownTypeCode.Double:
+              return new Choice {
+                new PrimitiveExpression(0), new PrimitiveExpression(0F), new PrimitiveExpression(0D)
+              };
+            case KnownTypeCode.Decimal:
+              return new Choice { new PrimitiveExpression(0), new PrimitiveExpression(0M) };
 
-						case KnownTypeCode.NullableOfT:
-							return new NullReferenceExpression();
-					}
-					if (type.Kind == TypeKind.Struct)
-						return new ObjectCreateExpression(astType.Clone());
-				}
-				return new DefaultValueExpression(astType.Clone());
-			}
-		}
-	}
+            case KnownTypeCode.NullableOfT:
+              return new NullReferenceExpression();
+          }
+          if (type.Kind == TypeKind.Struct)
+            return new ObjectCreateExpression(astType.Clone());
+        }
+        return new DefaultValueExpression(astType.Clone());
+      }
+    }
+  }
 }

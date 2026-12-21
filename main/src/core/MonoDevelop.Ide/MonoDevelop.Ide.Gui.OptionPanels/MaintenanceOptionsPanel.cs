@@ -30,43 +30,43 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	internal class MaintenanceOptionsPanel : OptionsPanel
-	{
-		MaintenanceOptionsPanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new MaintenanceOptionsPanelWidget ();
-		}
-		
-		public override void ApplyChanges ()
-		{
-			widget.ApplyChanges ();
-		}
-		
-		public override bool IsVisible ()
-		{
-			return true;
-		}
-	}
-	
-	internal partial class MaintenanceOptionsPanelWidget : Gtk.Bin
-	{
+  internal class MaintenanceOptionsPanel : OptionsPanel
+  {
+    MaintenanceOptionsPanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new MaintenanceOptionsPanelWidget ();
+    }
+    
+    public override void ApplyChanges ()
+    {
+      widget.ApplyChanges ();
+    }
+    
+    public override bool IsVisible ()
+    {
+      return true;
+    }
+  }
+  
+  internal partial class MaintenanceOptionsPanelWidget : Gtk.Bin
+  {
 
-		public MaintenanceOptionsPanelWidget ()
-		{
-			this.Build ();
-			checkInstr.Active = IdeApp.Preferences.EnableInstrumentation;
-			checkAutoTest.Active = IdeApp.Preferences.EnableAutomatedTesting;
-			checkInstr.Label = MonoDevelop.Core.BrandingService.BrandApplicationName (checkInstr.Label);
-		}
-		
-		public void ApplyChanges ()
-		{
-			if (IdeApp.Preferences.EnableInstrumentation != checkInstr.Active)
-				IdeApp.Preferences.EnableInstrumentation.Value = checkInstr.Active;
-			if (IdeApp.Preferences.EnableAutomatedTesting != checkAutoTest.Active)
-				IdeApp.Preferences.EnableAutomatedTesting.Value = checkAutoTest.Active;
-		}
-	}
+    public MaintenanceOptionsPanelWidget ()
+    {
+      this.Build ();
+      checkInstr.Active = IdeApp.Preferences.EnableInstrumentation;
+      checkAutoTest.Active = IdeApp.Preferences.EnableAutomatedTesting;
+      checkInstr.Label = MonoDevelop.Core.BrandingService.BrandApplicationName (checkInstr.Label);
+    }
+    
+    public void ApplyChanges ()
+    {
+      if (IdeApp.Preferences.EnableInstrumentation != checkInstr.Active)
+        IdeApp.Preferences.EnableInstrumentation.Value = checkInstr.Active;
+      if (IdeApp.Preferences.EnableAutomatedTesting != checkAutoTest.Active)
+        IdeApp.Preferences.EnableAutomatedTesting.Value = checkAutoTest.Active;
+    }
+  }
 }

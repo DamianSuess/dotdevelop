@@ -30,13 +30,13 @@ using System;
 
 namespace MonoDevelop.Core.Logging
 {
-	
-	public interface ILogger
-	{
-		EnabledLoggingLevel EnabledLevel { get; }
-		
-		string Name { get; }
-		
-		void Log (LogLevel level, string message);
-	}
+  
+  public interface ILogger
+  {
+    EnabledLoggingLevel EnabledLevel { get; }
+    
+    string Name { get; }
+    
+    void Log (LogLevel level, string message);
+  }
 }

@@ -3,9 +3,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("Packaging", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "IDE extensions")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "IDE extensions")]
 
 [assembly:AddinName ("NuGet Packaging")]
 [assembly:AddinDescription ("Provides support for creating NuGet packages.")]

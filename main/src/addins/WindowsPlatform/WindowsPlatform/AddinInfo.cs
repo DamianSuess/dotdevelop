@@ -4,8 +4,8 @@ using Mono.Addins.Description;
 
 [assembly:Addin ("WindowsPlatform", 
     Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Platform Support")]
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Platform Support")]
 
 [assembly:AddinName ("MonoDevelop Windows Platform Support")]
 [assembly:AddinDescription ("Windows Platform Support for MonoDevelop")]

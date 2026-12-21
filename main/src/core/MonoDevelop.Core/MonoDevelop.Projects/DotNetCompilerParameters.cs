@@ -32,57 +32,57 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects
 {
-	public abstract class DotNetCompilerParameters
-	{
-		public DotNetProject ParentProject {
-			get { return ParentConfiguration?.ParentItem; }
-		}
+  public abstract class DotNetCompilerParameters
+  {
+    public DotNetProject ParentProject {
+      get { return ParentConfiguration?.ParentItem; }
+    }
 
-		internal protected virtual void Read (IPropertySet pset)
-		{
-			pset.ReadObjectProperties (this, GetType (), true);
-		}
+    internal protected virtual void Read (IPropertySet pset)
+    {
+      pset.ReadObjectProperties (this, GetType (), true);
+    }
 
-		internal protected virtual void Write (IPropertySet pset)
-		{
-			pset.WriteObjectProperties (this, GetType (), true);
-		}
+    internal protected virtual void Write (IPropertySet pset)
+    {
+      pset.WriteObjectProperties (this, GetType (), true);
+    }
 
-		public virtual DotNetCompilerParameters Clone ()
-		{
-			return (DotNetCompilerParameters) MemberwiseClone ();
-		}
+    public virtual DotNetCompilerParameters Clone ()
+    {
+      return (DotNetCompilerParameters) MemberwiseClone ();
+    }
 
-		public virtual IEnumerable<string> GetDefineSymbols ()
-		{
-			yield break;
-		}
-		
-		public virtual void AddDefineSymbol (string symbol)
-		{
-		}
+    public virtual IEnumerable<string> GetDefineSymbols ()
+    {
+      yield break;
+    }
+    
+    public virtual void AddDefineSymbol (string symbol)
+    {
+    }
 
-		public virtual void RemoveDefineSymbol (string symbol)
-		{
-		}
+    public virtual void RemoveDefineSymbol (string symbol)
+    {
+    }
 
-		public bool HasDefineSymbol (string symbol)
-		{
-			return GetDefineSymbols ().Any (s => s == symbol);
-		}
-		
-		public DotNetProjectConfiguration ParentConfiguration { get; internal set; }
+    public bool HasDefineSymbol (string symbol)
+    {
+      return GetDefineSymbols ().Any (s => s == symbol);
+    }
+    
+    public DotNetProjectConfiguration ParentConfiguration { get; internal set; }
 
-		public virtual bool NoStdLib { get; set; }
+    public virtual bool NoStdLib { get; set; }
 
-		public virtual Microsoft.CodeAnalysis.CompilationOptions CreateCompilationOptions ()
-		{
-			return null;
-		}
+    public virtual Microsoft.CodeAnalysis.CompilationOptions CreateCompilationOptions ()
+    {
+      return null;
+    }
 
-		public virtual Microsoft.CodeAnalysis.ParseOptions CreateParseOptions (DotNetProjectConfiguration configuration)
-		{
-			return null;
-		}
-	}
+    public virtual Microsoft.CodeAnalysis.ParseOptions CreateParseOptions (DotNetProjectConfiguration configuration)
+    {
+      return null;
+    }
+  }
 }

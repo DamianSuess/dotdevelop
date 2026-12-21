@@ -29,93 +29,93 @@ using MonoDevelop.Ide.CodeFormatting;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public enum NewLineInsertion
-	{
-		None,
-		Eol,
-		BlankLine
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public enum NewLineInsertion
+  {
+    None,
+    Eol,
+    BlankLine
+  }
 
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public sealed class InsertionPoint 
-	{
-		public DocumentLocation Location {
-			get;
-			set;
-		}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public sealed class InsertionPoint 
+  {
+    public DocumentLocation Location {
+      get;
+      set;
+    }
 
-		public NewLineInsertion LineBefore { get; set; }
-		public NewLineInsertion LineAfter { get; set; }
+    public NewLineInsertion LineBefore { get; set; }
+    public NewLineInsertion LineAfter { get; set; }
 
-		public InsertionPoint (DocumentLocation location, NewLineInsertion lineBefore, NewLineInsertion lineAfter)
-		{
-			this.Location = location;
-			this.LineBefore = lineBefore;
-			this.LineAfter = lineAfter;
-		}
+    public InsertionPoint (DocumentLocation location, NewLineInsertion lineBefore, NewLineInsertion lineAfter)
+    {
+      this.Location = location;
+      this.LineBefore = lineBefore;
+      this.LineAfter = lineAfter;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[InsertionPoint: Location={0}, LineBefore={1}, LineAfter={2}]", Location, LineBefore, LineAfter);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[InsertionPoint: Location={0}, LineBefore={1}, LineAfter={2}]", Location, LineBefore, LineAfter);
+    }
 
-		public void InsertNewLine (ITextDocument editor, NewLineInsertion insertion, ref int offset)
-		{
-			string str = null;
-			switch (insertion) {
-			case NewLineInsertion.Eol:
-				str = editor.GetEolMarker ();
-				break;
-			case NewLineInsertion.BlankLine:
-				str = editor.GetEolMarker () + editor.GetEolMarker ();
-				break;
-			default:
-				return;
-		}
+    public void InsertNewLine (ITextDocument editor, NewLineInsertion insertion, ref int offset)
+    {
+      string str = null;
+      switch (insertion) {
+      case NewLineInsertion.Eol:
+        str = editor.GetEolMarker ();
+        break;
+      case NewLineInsertion.BlankLine:
+        str = editor.GetEolMarker () + editor.GetEolMarker ();
+        break;
+      default:
+        return;
+    }
 
-			editor.InsertText (offset, str);
-			offset += str.Length;
-		}
+      editor.InsertText (offset, str);
+      offset += str.Length;
+    }
 
-		public int Insert (TextEditor editor, DocumentContext ctx, string text)
-		{
-			int offset = editor.LocationToOffset (Location);
-			using (var undo = editor.OpenUndoGroup ()) {
-				
-				var line = editor.GetLineByOffset (offset);
-				int insertionOffset = line.Offset + Location.Column - 1;
-				offset = insertionOffset;
-				InsertNewLine (editor, LineBefore, ref offset);
-				int result = offset - insertionOffset;
+    public int Insert (TextEditor editor, DocumentContext ctx, string text)
+    {
+      int offset = editor.LocationToOffset (Location);
+      using (var undo = editor.OpenUndoGroup ()) {
+        
+        var line = editor.GetLineByOffset (offset);
+        int insertionOffset = line.Offset + Location.Column - 1;
+        offset = insertionOffset;
+        InsertNewLine (editor, LineBefore, ref offset);
+        int result = offset - insertionOffset;
 
-				editor.InsertText (offset, text);
-				offset += text.Length;
-				InsertNewLine (editor, LineAfter, ref offset);
-				CodeFormatterService.Format (editor, ctx, TextSegment.FromBounds (insertionOffset - 1, offset));
-				return result;
-			}
-		}
+        editor.InsertText (offset, text);
+        offset += text.Length;
+        InsertNewLine (editor, LineAfter, ref offset);
+        CodeFormatterService.Format (editor, ctx, TextSegment.FromBounds (insertionOffset - 1, offset));
+        return result;
+      }
+    }
 
-		public int Insert (ITextDocument editor, string text)
-		{
-			int offset = editor.LocationToOffset (Location);
-			using (var undo = editor.OpenUndoGroup ()) {
+    public int Insert (ITextDocument editor, string text)
+    {
+      int offset = editor.LocationToOffset (Location);
+      using (var undo = editor.OpenUndoGroup ()) {
 
-				// TODO: Run formatter !!!
-				// text = editor.FormatString (Location, text);
+        // TODO: Run formatter !!!
+        // text = editor.FormatString (Location, text);
 
-				var line = editor.GetLineByOffset (offset);
-				int insertionOffset = line.Offset + Location.Column - 1;
-				offset = insertionOffset;
-				InsertNewLine (editor, LineBefore, ref offset);
-				int result = offset - insertionOffset;
+        var line = editor.GetLineByOffset (offset);
+        int insertionOffset = line.Offset + Location.Column - 1;
+        offset = insertionOffset;
+        InsertNewLine (editor, LineBefore, ref offset);
+        int result = offset - insertionOffset;
 
-				editor.InsertText (offset, text);
-				offset += text.Length;
-				InsertNewLine (editor, LineAfter, ref offset);
-				return result;
-			}
-		}
-	}
+        editor.InsertText (offset, text);
+        offset += text.Length;
+        InsertNewLine (editor, LineAfter, ref offset);
+        return result;
+      }
+    }
+  }
 }

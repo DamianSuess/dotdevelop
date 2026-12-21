@@ -28,9 +28,9 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Core.Tests
 {
-	[ExportProjectModelExtension]
-	[AppliesTo ("TestCapability")]
-	class TestCapabilityProjectExtension : DotNetProjectExtension
-	{
-	}
+  [ExportProjectModelExtension]
+  [AppliesTo ("TestCapability")]
+  class TestCapabilityProjectExtension : DotNetProjectExtension
+  {
+  }
 }

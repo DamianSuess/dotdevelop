@@ -30,30 +30,30 @@ using System.IO;
 using System.Text;
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// Describes a file
-	/// </summary>
-	public class FileDescriptor : ModelDescriptor
-	{
-		public FileDescriptor (FilePath filePath, string mimeType, WorkspaceObject owner)
-		{
-			FilePath = filePath;
-			MimeType = mimeType;
-			Owner = owner;
-		}
+  /// <summary>
+  /// Describes a file
+  /// </summary>
+  public class FileDescriptor : ModelDescriptor
+  {
+    public FileDescriptor (FilePath filePath, string mimeType, WorkspaceObject owner)
+    {
+      FilePath = filePath;
+      MimeType = mimeType;
+      Owner = owner;
+    }
 
-		public FileDescriptor (string fileName, string mimeType, Stream content, WorkspaceObject owner)
-		{
-			FilePath = fileName;
-			MimeType = mimeType;
-			Owner = owner;
-			Content = content;
-		}
+    public FileDescriptor (string fileName, string mimeType, Stream content, WorkspaceObject owner)
+    {
+      FilePath = fileName;
+      MimeType = mimeType;
+      Owner = owner;
+      Content = content;
+    }
 
-		public FilePath FilePath { get; }
-		public string MimeType { get; }
-		public WorkspaceObject Owner { get; }
-		public Stream Content { get; }
-		public Encoding Encoding { get; set; }
-	}
+    public FilePath FilePath { get; }
+    public string MimeType { get; }
+    public WorkspaceObject Owner { get; }
+    public Stream Content { get; }
+    public Encoding Encoding { get; set; }
+  }
 }

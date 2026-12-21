@@ -28,121 +28,121 @@ using System;
 
 namespace Mono.MHex.Data
 {
-	class Caret
-	{
-		HexEditorData data;
-		
-		long offset;
-		public long Offset {
-			get { 
-				return offset; 
-			}
-			set { 
-				value = System.Math.Min (data.Length, System.Math.Max (0, value));
-				if (offset != value) {
-					long old = offset;
-					offset = value; 
-					subPosition = 0;
-					OnOffsetChanged (new CaretLocationEventArgs (old)); 
-				}
-			}
-		}
-		
-		int subPosition;
-		public int SubPosition {
-			get { 
-				return subPosition; 
-			}
-			set { 
-				if (subPosition != value) {
-					subPosition = value; 
-					OnChanged (EventArgs.Empty);
-				}
-			}
-		}
-		
-		public int MaxSubPosition {
-			get {
-				return 1;
-			}
-		}
-		
-		bool inTextEditor;
-		public bool InTextEditor {
-			get {
-				return inTextEditor;
-			}
-			set {
-				inTextEditor = value;
-				SubPosition = 0;
-			}
-		}
-		
-		public long Line {
-			get {
-				return Offset / data.BytesInRow;
-			}
-		}
-		
-		bool isInsertMode;
-		public bool IsInsertMode {
-			get { 
-				return isInsertMode; 
-			}
-			set {
-				if (isInsertMode != value) {
-					isInsertMode = value; 
-					OnChanged (EventArgs.Empty);
-				}
-			}
-		}
-		
-		public bool PreserveSelection {
-			get;
-			set;
-		}
-		
-		public bool AutoScrollToCaret {
-			get;
-			set;
-		}
-		
-		public Caret (HexEditorData data)
-		{
-			this.data = data;
-			PreserveSelection = false;
-			AutoScrollToCaret = true;
-		}
-		
-		protected virtual void OnOffsetChanged (CaretLocationEventArgs e)
-		{
-			EventHandler<CaretLocationEventArgs> handler = this.OffsetChanged;
-			if (handler != null)
-				handler (this, e);
-		}
-		
-		public event EventHandler<CaretLocationEventArgs> OffsetChanged;
-		
-		protected virtual void OnChanged (EventArgs e)
-		{
-			EventHandler handler = this.Changed;
-			if (handler != null)
-				handler (this, e);
-		}
-		public event EventHandler Changed;
-	}
-	
-	[Serializable]
-	sealed class CaretLocationEventArgs : EventArgs
-	{
-		public long OldOffset {
-			get;
-			set;
-		}
-		public CaretLocationEventArgs (long oldOffset)
-		{
-			this.OldOffset = oldOffset;
-		}
-		
-	}
+  class Caret
+  {
+    HexEditorData data;
+    
+    long offset;
+    public long Offset {
+      get { 
+        return offset; 
+      }
+      set { 
+        value = System.Math.Min (data.Length, System.Math.Max (0, value));
+        if (offset != value) {
+          long old = offset;
+          offset = value; 
+          subPosition = 0;
+          OnOffsetChanged (new CaretLocationEventArgs (old)); 
+        }
+      }
+    }
+    
+    int subPosition;
+    public int SubPosition {
+      get { 
+        return subPosition; 
+      }
+      set { 
+        if (subPosition != value) {
+          subPosition = value; 
+          OnChanged (EventArgs.Empty);
+        }
+      }
+    }
+    
+    public int MaxSubPosition {
+      get {
+        return 1;
+      }
+    }
+    
+    bool inTextEditor;
+    public bool InTextEditor {
+      get {
+        return inTextEditor;
+      }
+      set {
+        inTextEditor = value;
+        SubPosition = 0;
+      }
+    }
+    
+    public long Line {
+      get {
+        return Offset / data.BytesInRow;
+      }
+    }
+    
+    bool isInsertMode;
+    public bool IsInsertMode {
+      get { 
+        return isInsertMode; 
+      }
+      set {
+        if (isInsertMode != value) {
+          isInsertMode = value; 
+          OnChanged (EventArgs.Empty);
+        }
+      }
+    }
+    
+    public bool PreserveSelection {
+      get;
+      set;
+    }
+    
+    public bool AutoScrollToCaret {
+      get;
+      set;
+    }
+    
+    public Caret (HexEditorData data)
+    {
+      this.data = data;
+      PreserveSelection = false;
+      AutoScrollToCaret = true;
+    }
+    
+    protected virtual void OnOffsetChanged (CaretLocationEventArgs e)
+    {
+      EventHandler<CaretLocationEventArgs> handler = this.OffsetChanged;
+      if (handler != null)
+        handler (this, e);
+    }
+    
+    public event EventHandler<CaretLocationEventArgs> OffsetChanged;
+    
+    protected virtual void OnChanged (EventArgs e)
+    {
+      EventHandler handler = this.Changed;
+      if (handler != null)
+        handler (this, e);
+    }
+    public event EventHandler Changed;
+  }
+  
+  [Serializable]
+  sealed class CaretLocationEventArgs : EventArgs
+  {
+    public long OldOffset {
+      get;
+      set;
+    }
+    public CaretLocationEventArgs (long oldOffset)
+    {
+      this.OldOffset = oldOffset;
+    }
+    
+  }
 }

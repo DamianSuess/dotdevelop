@@ -2,7 +2,7 @@
 // Unit tests for MainShouldNotBePublicRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) Daniel Abramov
 //
@@ -35,91 +35,91 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class MainShouldNotBePublicTest : AssemblyRuleTestFixture<MainShouldNotBePublicRule> {
+  [TestFixture]
+  public class MainShouldNotBePublicTest : AssemblyRuleTestFixture<MainShouldNotBePublicRule> {
 
-		private AssemblyDefinition goodAssembly;
-		private AssemblyDefinition anotherGoodAssembly;
-		private AssemblyDefinition badAssembly;
-		private AssemblyDefinition vbBadAssembly;
-		private AssemblyDefinition noEntryPointAssembly;
+    private AssemblyDefinition goodAssembly;
+    private AssemblyDefinition anotherGoodAssembly;
+    private AssemblyDefinition badAssembly;
+    private AssemblyDefinition vbBadAssembly;
+    private AssemblyDefinition noEntryPointAssembly;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			GenerateRequiredAssemblies ();
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      GenerateRequiredAssemblies ();
+    }
 
-		static AssemblyDefinition CreateAssembly (string name, ModuleKind kind)
-		{
-			return AssemblyDefinition.CreateAssembly (
-				new AssemblyNameDefinition (name, new Version (0, 0)), name, ModuleKind.Console);
-		}
+    static AssemblyDefinition CreateAssembly (string name, ModuleKind kind)
+    {
+      return AssemblyDefinition.CreateAssembly (
+        new AssemblyNameDefinition (name, new Version (0, 0)), name, ModuleKind.Console);
+    }
 
-		static AssemblyDefinition CreateTestAssembly (string name, TypeAttributes classAttributes, MethodAttributes mainAttributes)
-		{
-			var assembly = CreateAssembly (name, ModuleKind.Console);
+    static AssemblyDefinition CreateTestAssembly (string name, TypeAttributes classAttributes, MethodAttributes mainAttributes)
+    {
+      var assembly = CreateAssembly (name, ModuleKind.Console);
 
-			var testClass = new TypeDefinition ("", "MainClass", classAttributes, assembly.MainModule.TypeSystem.Object);
-			assembly.MainModule.Types.Add (testClass);
+      var testClass = new TypeDefinition ("", "MainClass", classAttributes, assembly.MainModule.TypeSystem.Object);
+      assembly.MainModule.Types.Add (testClass);
 
-			var mainMethod = new MethodDefinition ("Main", mainAttributes, assembly.MainModule.TypeSystem.Void);
-			testClass.Methods.Add (mainMethod);
+      var mainMethod = new MethodDefinition ("Main", mainAttributes, assembly.MainModule.TypeSystem.Void);
+      testClass.Methods.Add (mainMethod);
 
-			assembly.EntryPoint = mainMethod;
+      assembly.EntryPoint = mainMethod;
 
-			return assembly;
-		}
+      return assembly;
+    }
 
-		private void GenerateRequiredAssemblies ()
-		{
-			// public class, private method
-			goodAssembly = CreateTestAssembly (
-				"GoodAssembly",
-				TypeAttributes.Class | TypeAttributes.Public,
-				MethodAttributes.Static | MethodAttributes.Private);
+    private void GenerateRequiredAssemblies ()
+    {
+      // public class, private method
+      goodAssembly = CreateTestAssembly (
+        "GoodAssembly",
+        TypeAttributes.Class | TypeAttributes.Public,
+        MethodAttributes.Static | MethodAttributes.Private);
 
-			// internal class, public method
-			anotherGoodAssembly = CreateTestAssembly (
-				"AnotherGoodAssembly",
-				TypeAttributes.Class | TypeAttributes.NotPublic,
-				MethodAttributes.Static | MethodAttributes.Public);
+      // internal class, public method
+      anotherGoodAssembly = CreateTestAssembly (
+        "AnotherGoodAssembly",
+        TypeAttributes.Class | TypeAttributes.NotPublic,
+        MethodAttributes.Static | MethodAttributes.Public);
 
-			// public class, public method
-			badAssembly = CreateTestAssembly (
-				"BadAssembly",
-				TypeAttributes.Class | TypeAttributes.Public,
-				MethodAttributes.Static | MethodAttributes.Public);
+      // public class, public method
+      badAssembly = CreateTestAssembly (
+        "BadAssembly",
+        TypeAttributes.Class | TypeAttributes.Public,
+        MethodAttributes.Static | MethodAttributes.Public);
 
-			// has a reference to Micrisoft.VisualBasic assembly (i.e. likely compiled VB.NET)
-			vbBadAssembly = CreateTestAssembly (
-				"BadAssembly",
-				TypeAttributes.Class | TypeAttributes.Public,
-				MethodAttributes.Static | MethodAttributes.Public);
-			vbBadAssembly.MainModule.AssemblyReferences.Add (new AssemblyNameReference ("Microsoft.VisualBasic", new Version (1, 0, 0, 0)));
+      // has a reference to Micrisoft.VisualBasic assembly (i.e. likely compiled VB.NET)
+      vbBadAssembly = CreateTestAssembly (
+        "BadAssembly",
+        TypeAttributes.Class | TypeAttributes.Public,
+        MethodAttributes.Static | MethodAttributes.Public);
+      vbBadAssembly.MainModule.AssemblyReferences.Add (new AssemblyNameReference ("Microsoft.VisualBasic", new Version (1, 0, 0, 0)));
 
-			// no entry point
-			noEntryPointAssembly = CreateAssembly ("NoEntryPointAssembly", ModuleKind.Dll);
-		}
+      // no entry point
+      noEntryPointAssembly = CreateAssembly ("NoEntryPointAssembly", ModuleKind.Dll);
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess (goodAssembly);
-			AssertRuleSuccess (anotherGoodAssembly);
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess (goodAssembly);
+      AssertRuleSuccess (anotherGoodAssembly);
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure (badAssembly, 1);
-			AssertRuleFailure (vbBadAssembly, 1);
-		}
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure (badAssembly, 1);
+      AssertRuleFailure (vbBadAssembly, 1);
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (noEntryPointAssembly);
-		}
-	}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (noEntryPointAssembly);
+    }
+  }
 }

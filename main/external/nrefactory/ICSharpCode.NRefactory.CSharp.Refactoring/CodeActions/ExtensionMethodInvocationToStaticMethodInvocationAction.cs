@@ -29,41 +29,41 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Invoke using static method syntax",
-	               Description = "Converts the call into static method call syntax.")]
-	public class ExtensionMethodInvocationToStaticMethodInvocationAction : CodeActionProvider
-	{
-		#region ICodeActionProvider implementation
+  [ContextAction("Invoke using static method syntax",
+                 Description = "Converts the call into static method call syntax.")]
+  public class ExtensionMethodInvocationToStaticMethodInvocationAction : CodeActionProvider
+  {
+    #region ICodeActionProvider implementation
 
-		public override IEnumerable<CodeAction> GetActions (RefactoringContext context)
-		{
-			var invocation = context.GetNode<InvocationExpression>();
-			if (invocation == null)
-				yield break;
-			var memberReference = invocation.Target as MemberReferenceExpression;
-			if (memberReference == null)
-				yield break;
-			var invocationRR = context.Resolve(invocation) as CSharpInvocationResolveResult;
-			if (invocationRR == null)
-				yield break;
-			if (invocationRR.IsExtensionMethodInvocation)
-				yield return new CodeAction(context.TranslateString("Convert to static method call"), script => {
-					script.Replace(invocation, ToStaticMethodInvocation(invocation, memberReference, invocationRR));
-				}, invocation);
-		}
+    public override IEnumerable<CodeAction> GetActions (RefactoringContext context)
+    {
+      var invocation = context.GetNode<InvocationExpression>();
+      if (invocation == null)
+        yield break;
+      var memberReference = invocation.Target as MemberReferenceExpression;
+      if (memberReference == null)
+        yield break;
+      var invocationRR = context.Resolve(invocation) as CSharpInvocationResolveResult;
+      if (invocationRR == null)
+        yield break;
+      if (invocationRR.IsExtensionMethodInvocation)
+        yield return new CodeAction(context.TranslateString("Convert to static method call"), script => {
+          script.Replace(invocation, ToStaticMethodInvocation(invocation, memberReference, invocationRR));
+        }, invocation);
+    }
 
-		#endregion
+    #endregion
 
-		AstNode ToStaticMethodInvocation(InvocationExpression invocation, MemberReferenceExpression memberReference,
-		                                 CSharpInvocationResolveResult invocationRR)
-		{
-			var newArgumentList = invocation.Arguments.Select(arg => arg.Clone()).ToList();
-			newArgumentList.Insert(0, memberReference.Target.Clone());
-			var newTarget = memberReference.Clone() as MemberReferenceExpression;
-			newTarget.Target = new IdentifierExpression(invocationRR.Member.DeclaringType.Name);
-			return new InvocationExpression(newTarget, newArgumentList);
-		}
+    AstNode ToStaticMethodInvocation(InvocationExpression invocation, MemberReferenceExpression memberReference,
+                                     CSharpInvocationResolveResult invocationRR)
+    {
+      var newArgumentList = invocation.Arguments.Select(arg => arg.Clone()).ToList();
+      newArgumentList.Insert(0, memberReference.Target.Clone());
+      var newTarget = memberReference.Clone() as MemberReferenceExpression;
+      newTarget.Target = new IdentifierExpression(invocationRR.Member.DeclaringType.Name);
+      return new InvocationExpression(newTarget, newArgumentList);
+    }
 
-	}
+  }
 }
 

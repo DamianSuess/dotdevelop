@@ -2,7 +2,7 @@
 // Unit tests for RemoveUnusedLocalVariablesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,98 +37,98 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class RemoveUnusedLocalVariablesTest : MethodRuleTestFixture<RemoveUnusedLocalVariablesRule> {
+  [TestFixture]
+  public class RemoveUnusedLocalVariablesTest : MethodRuleTestFixture<RemoveUnusedLocalVariablesRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			AssertRuleDoesNotApply (SimpleMethods.GeneratedCodeMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      AssertRuleDoesNotApply (SimpleMethods.GeneratedCodeMethod);
+    }
 
-		[Test]
-		public void Empty ()
-		{
-			AssertRuleSuccess (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void Empty ()
+    {
+      AssertRuleSuccess (SimpleMethods.EmptyMethod);
+    }
 
-		private bool ReturnConstant ()
-		{
-			// compiler create this local variable
-			return true;
-		}
+    private bool ReturnConstant ()
+    {
+      // compiler create this local variable
+      return true;
+    }
 
-		private bool ReturnLocal_Ok ()
-		{
-			bool a = false;
-			return a;
-		}
+    private bool ReturnLocal_Ok ()
+    {
+      bool a = false;
+      return a;
+    }
 
-		[Test]
-		public void Return ()
-		{
-			AssertRuleSuccess<RemoveUnusedLocalVariablesTest> ("ReturnConstant");
-			AssertRuleSuccess<RemoveUnusedLocalVariablesTest> ("ReturnLocal_Ok");
-		}
+    [Test]
+    public void Return ()
+    {
+      AssertRuleSuccess<RemoveUnusedLocalVariablesTest> ("ReturnConstant");
+      AssertRuleSuccess<RemoveUnusedLocalVariablesTest> ("ReturnLocal_Ok");
+    }
 
-		private bool ReturnLocal_Unused ()
-		{
-			bool a = false;
-			bool b; // unused but CSC removed it from IL while [g]mcs keeps it
-			return a;
-		}
+    private bool ReturnLocal_Unused ()
+    {
+      bool a = false;
+      bool b; // unused but CSC removed it from IL while [g]mcs keeps it
+      return a;
+    }
 
-		private bool ReturnLocal_StoreOnly ()
-		{
-			bool a = false;
-			bool b = false; // stored only - so it's, in fact, unused
-					// again CSC removes it from IL while [g]mcs keeps it
-			return a;
-		}
+    private bool ReturnLocal_StoreOnly ()
+    {
+      bool a = false;
+      bool b = false; // stored only - so it's, in fact, unused
+          // again CSC removes it from IL while [g]mcs keeps it
+      return a;
+    }
 
-		[Test]
-		[Ignore ("depends if the compiler removes the unused variables or not from IL")]
-		public void CompilerDependent ()
-		{
-			AssertRuleFailure<RemoveUnusedLocalVariablesTest> ("ReturnLocal_StoreOnly");
-			AssertRuleFailure<RemoveUnusedLocalVariablesTest> ("ReturnLocal_Unused");
-		}
+    [Test]
+    [Ignore ("depends if the compiler removes the unused variables or not from IL")]
+    public void CompilerDependent ()
+    {
+      AssertRuleFailure<RemoveUnusedLocalVariablesTest> ("ReturnLocal_StoreOnly");
+      AssertRuleFailure<RemoveUnusedLocalVariablesTest> ("ReturnLocal_Unused");
+    }
 
-		// test case provided by Richard Birkby
-		internal sealed class FalsePositive6 {
+    // test case provided by Richard Birkby
+    internal sealed class FalsePositive6 {
 
-			public void Run ()
-			{
-				GetType ();
-				foreach (string s in AddValues ()) {
-					Console.WriteLine (s);
-				}
-			}
+      public void Run ()
+      {
+        GetType ();
+        foreach (string s in AddValues ()) {
+          Console.WriteLine (s);
+        }
+      }
 
-			public static IEnumerable<string> AddValues ()
-			{
-				string newValue = null;
+      public static IEnumerable<string> AddValues ()
+      {
+        string newValue = null;
 
-				foreach (string value in new string [] { "1", "2", "3" }) {
-					decimal firstValue;
-					decimal secondValue;
-					if (Decimal.TryParse (newValue, out firstValue) &&
-					Decimal.TryParse (value, out secondValue)) {
-						newValue = (firstValue + secondValue).ToString ();
-					} else {
-						newValue = null;
-					}
-				}
+        foreach (string value in new string [] { "1", "2", "3" }) {
+          decimal firstValue;
+          decimal secondValue;
+          if (Decimal.TryParse (newValue, out firstValue) &&
+          Decimal.TryParse (value, out secondValue)) {
+            newValue = (firstValue + secondValue).ToString ();
+          } else {
+            newValue = null;
+          }
+        }
 
-				yield return newValue;
-			}
-		}
+        yield return newValue;
+      }
+    }
 
-		[Test]
-		public void Out ()
-		{
-			AssertRuleSuccess<FalsePositive6> ("AddValues");
-		}
-	}
+    [Test]
+    public void Out ()
+    {
+      AssertRuleSuccess<FalsePositive6> ("AddValues");
+    }
+  }
 }

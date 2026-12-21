@@ -32,70 +32,70 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Generate getter", Description = "Generates a getter for a field.")]
-	public class GenerateGetterAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var initializer = GetVariableInitializer(context);
-			if (initializer == null || !initializer.NameToken.Contains(context.Location)) {
-				yield break;
-			}
-			var type = initializer.Parent.Parent as TypeDeclaration;
-			if (type == null) {
-				yield break;
-			}
-			foreach (var member in type.Members) {
-				if (member is PropertyDeclaration && ContainsGetter((PropertyDeclaration)member, initializer)) {
-					yield break;
-				}
-			}
-			var field = initializer.Parent as FieldDeclaration;
-			if (field == null) {
-				yield break;
-			}
-			
-			yield return new CodeAction(context.TranslateString("Create getter"), script => {
-				script.InsertWithCursor(
-					context.TranslateString("Create getter"),
-					Script.InsertPosition.After,
-					GeneratePropertyDeclaration(context, field, initializer));
-			}, initializer);
-		}
-		
-		static PropertyDeclaration GeneratePropertyDeclaration (RefactoringContext context, FieldDeclaration field, VariableInitializer initializer)
-		{
-			var mod = ICSharpCode.NRefactory.CSharp.Modifiers.Public;
-			if (field.HasModifier (ICSharpCode.NRefactory.CSharp.Modifiers.Static))
-				mod |= ICSharpCode.NRefactory.CSharp.Modifiers.Static;
-			
-			return new PropertyDeclaration () {
-				Modifiers = mod,
-				Name = context.GetNameProposal (initializer.Name, false),
-				ReturnType = field.ReturnType.Clone (),
-				Getter = new Accessor () {
-					Body = new BlockStatement () {
-						new ReturnStatement (new IdentifierExpression (initializer.Name))
-					}
-				}
-			};
-		}
-		
-		bool ContainsGetter (PropertyDeclaration property, VariableInitializer initializer)
-		{
-			if (property.Getter.IsNull || property.Getter.Body.Statements.Count () != 1)
-				return false;
-			var ret = property.Getter.Body.Statements.Single () as ReturnStatement;
-			if (ret == null)
-				return false;
-			return ret.Expression.IsMatch (new IdentifierExpression (initializer.Name)) || 
-				ret.Expression.IsMatch (new MemberReferenceExpression (new ThisReferenceExpression (), initializer.Name));
-		}
-		
-		VariableInitializer GetVariableInitializer (RefactoringContext context)
-		{
-			return context.GetNode<VariableInitializer> ();
-		}
-	}
+  [ContextAction("Generate getter", Description = "Generates a getter for a field.")]
+  public class GenerateGetterAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var initializer = GetVariableInitializer(context);
+      if (initializer == null || !initializer.NameToken.Contains(context.Location)) {
+        yield break;
+      }
+      var type = initializer.Parent.Parent as TypeDeclaration;
+      if (type == null) {
+        yield break;
+      }
+      foreach (var member in type.Members) {
+        if (member is PropertyDeclaration && ContainsGetter((PropertyDeclaration)member, initializer)) {
+          yield break;
+        }
+      }
+      var field = initializer.Parent as FieldDeclaration;
+      if (field == null) {
+        yield break;
+      }
+      
+      yield return new CodeAction(context.TranslateString("Create getter"), script => {
+        script.InsertWithCursor(
+          context.TranslateString("Create getter"),
+          Script.InsertPosition.After,
+          GeneratePropertyDeclaration(context, field, initializer));
+      }, initializer);
+    }
+    
+    static PropertyDeclaration GeneratePropertyDeclaration (RefactoringContext context, FieldDeclaration field, VariableInitializer initializer)
+    {
+      var mod = ICSharpCode.NRefactory.CSharp.Modifiers.Public;
+      if (field.HasModifier (ICSharpCode.NRefactory.CSharp.Modifiers.Static))
+        mod |= ICSharpCode.NRefactory.CSharp.Modifiers.Static;
+      
+      return new PropertyDeclaration () {
+        Modifiers = mod,
+        Name = context.GetNameProposal (initializer.Name, false),
+        ReturnType = field.ReturnType.Clone (),
+        Getter = new Accessor () {
+          Body = new BlockStatement () {
+            new ReturnStatement (new IdentifierExpression (initializer.Name))
+          }
+        }
+      };
+    }
+    
+    bool ContainsGetter (PropertyDeclaration property, VariableInitializer initializer)
+    {
+      if (property.Getter.IsNull || property.Getter.Body.Statements.Count () != 1)
+        return false;
+      var ret = property.Getter.Body.Statements.Single () as ReturnStatement;
+      if (ret == null)
+        return false;
+      return ret.Expression.IsMatch (new IdentifierExpression (initializer.Name)) || 
+        ret.Expression.IsMatch (new MemberReferenceExpression (new ThisReferenceExpression (), initializer.Name));
+    }
+    
+    VariableInitializer GetVariableInitializer (RefactoringContext context)
+    {
+      return context.GetNode<VariableInitializer> ();
+    }
+  }
 }
 

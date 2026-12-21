@@ -8,13 +8,13 @@ using System;
 
 namespace heapsnapshotexplorer
 {
-	
-	
-	public class MyClass
-	{
-		
-		public MyClass()
-		{
-		}
-	}
+  
+  
+  public class MyClass
+  {
+    
+    public MyClass()
+    {
+    }
+  }
 }

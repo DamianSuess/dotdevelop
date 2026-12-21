@@ -29,20 +29,20 @@
 
 //namespace Mono.TextEditor.Tests
 //{
-//	[TestFixture]
-//	public class SemanticRuleTests
-//	{
-//		/// <summary>
-//		/// Bug 14941 - Underline emails
-//		/// </summary>
-//		[Test]
-//		public void TestBug14941 ()
-//		{
-//			var match = HighlightUrlSemanticRule.MailRegex.Match ("email@service.domain");
-//			Assert.IsTrue (match.Success);
-//			Assert.AreEqual ("email@service.domain", match.Value);
+//  [TestFixture]
+//  public class SemanticRuleTests
+//  {
+//    /// <summary>
+//    /// Bug 14941 - Underline emails
+//    /// </summary>
+//    [Test]
+//    public void TestBug14941 ()
+//    {
+//      var match = HighlightUrlSemanticRule.MailRegex.Match ("email@service.domain");
+//      Assert.IsTrue (match.Success);
+//      Assert.AreEqual ("email@service.domain", match.Value);
 
-//		}
-//	}
+//    }
+//  }
 //}
 

@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.EnumsShouldDefineAZeroValueRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007 Novell, Inc (http://www.novell.com)
 //
@@ -33,54 +33,54 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule ensures that every non-flags enumeration contains a <c>0</c> 
-	/// value. This is important because if a field is not explicitly initialized .NET
-	/// will zero-initialize it and, if the enum has no zero value, then it will be
-	/// initialized to an invalid value.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// enum Position {
-	///	First = 1,
-	///	Second
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// enum Position {
-	///	First,
-	///	Second
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule ensures that every non-flags enumeration contains a <c>0</c> 
+  /// value. This is important because if a field is not explicitly initialized .NET
+  /// will zero-initialize it and, if the enum has no zero value, then it will be
+  /// initialized to an invalid value.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// enum Position {
+  ///  First = 1,
+  ///  Second
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// enum Position {
+  ///  First,
+  ///  Second
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This enumeration does not provide a member with a value of 0.")]
-	[Solution ("Add a new member in the enum with a value of 0.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1008:EnumsShouldHaveZeroValue")]
-	public class EnumsShouldDefineAZeroValueRule : DefineAZeroValueRule, ITypeRule {
+  [Problem ("This enumeration does not provide a member with a value of 0.")]
+  [Solution ("Add a new member in the enum with a value of 0.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1008:EnumsShouldHaveZeroValue")]
+  public class EnumsShouldDefineAZeroValueRule : DefineAZeroValueRule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule apply only on enums
-			if (!type.IsEnum)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule apply only on enums
+      if (!type.IsEnum)
+        return RuleResult.DoesNotApply;
 
-			// rule doesn't apply on [Flags]
-			if (type.IsFlags ())
-				return RuleResult.DoesNotApply;
+      // rule doesn't apply on [Flags]
+      if (type.IsFlags ())
+        return RuleResult.DoesNotApply;
 
-			// rule applies!
+      // rule applies!
 
-			FieldDefinition field = GetZeroValueField (type);
-			if (field != null)
-				return RuleResult.Success;
+      FieldDefinition field = GetZeroValueField (type);
+      if (field != null)
+        return RuleResult.Success;
 
-			Runner.Report (type, Severity.Low, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (type, Severity.Low, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

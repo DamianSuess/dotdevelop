@@ -26,52 +26,52 @@ using System;
 
 namespace guicompare
 {
-	
-	
-	public partial class ProviderSelector : Gtk.Bin
-	{
-		
-		public ProviderSelector()
-		{
-			this.Build();
-		}
+  
+  
+  public partial class ProviderSelector : Gtk.Bin
+  {
+    
+    public ProviderSelector()
+    {
+      this.Build();
+    }
 
-		protected virtual void OnRadiobutton1Toggled (object sender, System.EventArgs e)
-		{
-			filechooserbutton2.Sensitive = false;
-			filechooserbutton1.Sensitive = true;
-		}
+    protected virtual void OnRadiobutton1Toggled (object sender, System.EventArgs e)
+    {
+      filechooserbutton2.Sensitive = false;
+      filechooserbutton1.Sensitive = true;
+    }
 
-		protected virtual void OnRadiobutton2Toggled (object sender, System.EventArgs e)
-		{
-			filechooserbutton1.Sensitive = false;
-			filechooserbutton2.Sensitive = true;
-		}
+    protected virtual void OnRadiobutton2Toggled (object sender, System.EventArgs e)
+    {
+      filechooserbutton1.Sensitive = false;
+      filechooserbutton2.Sensitive = true;
+    }
 
-		protected virtual void OnFilechooserbutton2Focused (object o, Gtk.FocusedArgs args)
-		{
-			Console.WriteLine ("Got focus");
-		}
+    protected virtual void OnFilechooserbutton2Focused (object o, Gtk.FocusedArgs args)
+    {
+      Console.WriteLine ("Got focus");
+    }
 
-		protected virtual void OnFilechooserbutton2FocusChildSet (object o, Gtk.FocusChildSetArgs args)
-		{
-			radiobutton2.Active = true;
-		}
-		
-		// true if this is an XML description, false if its an assembly
-		public bool IsInfo {
-			get {
-				return radiobutton1.Active;
-			}
-		}
-		
-		public string File {
-			get {
-				if (IsInfo)
-					return filechooserbutton1.Filename;
-				else
-					return filechooserbutton2.Filename;
-			}
-		}
-	}
+    protected virtual void OnFilechooserbutton2FocusChildSet (object o, Gtk.FocusChildSetArgs args)
+    {
+      radiobutton2.Active = true;
+    }
+    
+    // true if this is an XML description, false if its an assembly
+    public bool IsInfo {
+      get {
+        return radiobutton1.Active;
+      }
+    }
+    
+    public string File {
+      get {
+        if (IsInfo)
+          return filechooserbutton1.Filename;
+        else
+          return filechooserbutton2.Filename;
+      }
+    }
+  }
 }

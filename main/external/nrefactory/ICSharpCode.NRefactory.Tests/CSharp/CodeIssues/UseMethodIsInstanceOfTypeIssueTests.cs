@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UseMethodIsInstanceOfTypeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicUsage ()
-		{
-			Test<UseMethodIsInstanceOfTypeIssue> (@"using System;
+  [TestFixture]
+  public class UseMethodIsInstanceOfTypeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicUsage ()
+    {
+      Test<UseMethodIsInstanceOfTypeIssue> (@"using System;
 class FooBar
 {
 	void Foo()
@@ -55,12 +55,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<UseMethodIsInstanceOfTypeIssue> (@"using System;
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<UseMethodIsInstanceOfTypeIssue> (@"using System;
 class FooBar
 {
 	void Foo()
@@ -72,8 +72,8 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

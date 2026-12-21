@@ -32,36 +32,36 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.HexEditor
 {
-	enum Commands {
-		ShowHexEditor
-	}
-	
-	class HexEditorNodeExtension : NodeBuilderExtension
-	{
-		public override Type CommandHandlerType {
-			get { return typeof(HexEditorCommandHandler); }
-		}
-		
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(ProjectFile).IsAssignableFrom (dataType);
-		}
-	}
-	
-	class HexEditorCommandHandler: NodeCommandHandler 
-	{
-		[CommandHandler (Commands.ShowHexEditor)]
-		protected async void OnShowHexEditor () 
-		{
-			HexEditorView view = new HexEditorView ();
-			
-			ProjectFile file   = CurrentNode.DataItem as ProjectFile;
-			if (file != null)
-				await view.Load (file.FilePath);
-			
-			await IdeApp.Workbench.OpenDocument (view, true);
-		}
-	}
+  enum Commands {
+    ShowHexEditor
+  }
+  
+  class HexEditorNodeExtension : NodeBuilderExtension
+  {
+    public override Type CommandHandlerType {
+      get { return typeof(HexEditorCommandHandler); }
+    }
+    
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(ProjectFile).IsAssignableFrom (dataType);
+    }
+  }
+  
+  class HexEditorCommandHandler: NodeCommandHandler 
+  {
+    [CommandHandler (Commands.ShowHexEditor)]
+    protected async void OnShowHexEditor () 
+    {
+      HexEditorView view = new HexEditorView ();
+      
+      ProjectFile file   = CurrentNode.DataItem as ProjectFile;
+      if (file != null)
+        await view.Load (file.FilePath);
+      
+      await IdeApp.Workbench.OpenDocument (view, true);
+    }
+  }
 
 }
 

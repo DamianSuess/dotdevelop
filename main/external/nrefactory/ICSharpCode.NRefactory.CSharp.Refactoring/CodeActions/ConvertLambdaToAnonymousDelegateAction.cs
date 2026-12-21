@@ -30,70 +30,70 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Convert lambda to anonymous delegate",
-	               Description = "Converts a lambda to an anonymous delegate.")]
-	public class ConvertLambdaToAnonymousDelegateAction : SpecializedCodeAction<LambdaExpression>
-	{
-		#region implemented abstract members of SpecializedCodeAction
-		protected override CodeAction GetAction(RefactoringContext context, LambdaExpression node)
-		{
-			if (context.Location < node.StartLocation || context.Location >= node.Body.StartLocation)
-				return null;
+  [ContextAction("Convert lambda to anonymous delegate",
+                 Description = "Converts a lambda to an anonymous delegate.")]
+  public class ConvertLambdaToAnonymousDelegateAction : SpecializedCodeAction<LambdaExpression>
+  {
+    #region implemented abstract members of SpecializedCodeAction
+    protected override CodeAction GetAction(RefactoringContext context, LambdaExpression node)
+    {
+      if (context.Location < node.StartLocation || context.Location >= node.Body.StartLocation)
+        return null;
 
-			var lambdaResolveResult = context.Resolve(node) as LambdaResolveResult;
-			if (lambdaResolveResult == null)
-				return null;
+      var lambdaResolveResult = context.Resolve(node) as LambdaResolveResult;
+      if (lambdaResolveResult == null)
+        return null;
 
-			return new CodeAction(context.TranslateString("Convert to anonymous delegate"), script => {
-				BlockStatement newBody;
-				if (node.Body is BlockStatement) {
-					newBody = (BlockStatement)node.Body.Clone();
-				} else {
-					var expression = (Expression)node.Body.Clone();
+      return new CodeAction(context.TranslateString("Convert to anonymous delegate"), script => {
+        BlockStatement newBody;
+        if (node.Body is BlockStatement) {
+          newBody = (BlockStatement)node.Body.Clone();
+        } else {
+          var expression = (Expression)node.Body.Clone();
 
-					Statement statement;
-					if (RequireReturnStatement(context, node)) {
-						statement = new ReturnStatement(expression);
-					}
-					else {
-						statement = expression;
-					}
+          Statement statement;
+          if (RequireReturnStatement(context, node)) {
+            statement = new ReturnStatement(expression);
+          }
+          else {
+            statement = expression;
+          }
 
-					newBody = new BlockStatement {
-						Statements = {
-							statement
-						}
-					};
-				}
-				var method = new AnonymousMethodExpression (newBody, GetParameters(lambdaResolveResult.Parameters, context));
-				script.Replace(node, method);
-			}, node);
-		}
-		#endregion
+          newBody = new BlockStatement {
+            Statements = {
+              statement
+            }
+          };
+        }
+        var method = new AnonymousMethodExpression (newBody, GetParameters(lambdaResolveResult.Parameters, context));
+        script.Replace(node, method);
+      }, node);
+    }
+    #endregion
 
-		IEnumerable<ParameterDeclaration> GetParameters(IList<IParameter> parameters, RefactoringContext context)
-		{
-			if (parameters == null || parameters.Count == 0)
-				return null;
-			var result = new List<ParameterDeclaration> ();
-			foreach (var parameter in parameters) {
-				var type = context.CreateShortType(parameter.Type);
-				var name = parameter.Name;
-				ParameterModifier modifier = ParameterModifier.None;
-				if (parameter.IsRef) 
-					modifier |= ParameterModifier.Ref;
-				if (parameter.IsOut)
-					modifier |= ParameterModifier.Out;
-				result.Add (new ParameterDeclaration(type, name, modifier));
-			}
-			return result;
-		}
+    IEnumerable<ParameterDeclaration> GetParameters(IList<IParameter> parameters, RefactoringContext context)
+    {
+      if (parameters == null || parameters.Count == 0)
+        return null;
+      var result = new List<ParameterDeclaration> ();
+      foreach (var parameter in parameters) {
+        var type = context.CreateShortType(parameter.Type);
+        var name = parameter.Name;
+        ParameterModifier modifier = ParameterModifier.None;
+        if (parameter.IsRef) 
+          modifier |= ParameterModifier.Ref;
+        if (parameter.IsOut)
+          modifier |= ParameterModifier.Out;
+        result.Add (new ParameterDeclaration(type, name, modifier));
+      }
+      return result;
+    }
 
-		static bool RequireReturnStatement (RefactoringContext context, LambdaExpression lambda)
-		{
-			var type = LambdaHelper.GetLambdaReturnType (context, lambda);
-			return type != null && type.ReflectionName != "System.Void";
-		}
-	}
+    static bool RequireReturnStatement (RefactoringContext context, LambdaExpression lambda)
+    {
+      var type = LambdaHelper.GetLambdaReturnType (context, lambda);
+      return type != null && type.ReflectionName != "System.Void";
+    }
+  }
 }
 

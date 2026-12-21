@@ -19,11 +19,11 @@ using System;
 
 namespace MonoDevelop.Core.Web
 {
-	static class StringExtensions
-	{
-		public static string SafeTrim(this string value)
-		{
-			return value == null ? null : value.Trim();
-		}
-	}
+  static class StringExtensions
+  {
+    public static string SafeTrim(this string value)
+    {
+      return value == null ? null : value.Trim();
+    }
+  }
 }

@@ -2,9 +2,9 @@
 // Gendarme.Rules.Naming.UseSingularNameInEnumsUnlessAreFlagsRule class
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2007 Néstor Salceda
+//   (C) 2007 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -36,62 +36,62 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Naming {
 
-	/// <summary>
-	/// The rule is used for ensure that the name of enumerations are in singular form unless 
-	/// the enumeration is used as flags, i.e. decorated with the <c>[Flags]</c> attribute.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public enum MyCustomValues {
-	///	Foo,
-	///	Bar
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (singular):
-	/// <code>
-	/// public enum MyCustomValue {
-	///	Foo,
-	///	Bar 
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (flags):
-	/// <code>
-	/// [Flags]
-	/// public enum MyCustomValues {
-	///	Foo,
-	///	Bar,
-	///	AllValues = Foo | Bar
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// The rule is used for ensure that the name of enumerations are in singular form unless 
+  /// the enumeration is used as flags, i.e. decorated with the <c>[Flags]</c> attribute.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public enum MyCustomValues {
+  ///  Foo,
+  ///  Bar
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (singular):
+  /// <code>
+  /// public enum MyCustomValue {
+  ///  Foo,
+  ///  Bar 
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (flags):
+  /// <code>
+  /// [Flags]
+  /// public enum MyCustomValues {
+  ///  Foo,
+  ///  Bar,
+  ///  AllValues = Foo | Bar
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This type is an enumeration and by convention it should have a singular name.")]
-	[Solution ("Change the enumeration name from the plural to the singular form.")]
-	public class UseSingularNameInEnumsUnlessAreFlagsRule : Rule, ITypeRule {
+  [Problem ("This type is an enumeration and by convention it should have a singular name.")]
+  [Solution ("Change the enumeration name from the plural to the singular form.")]
+  public class UseSingularNameInEnumsUnlessAreFlagsRule : Rule, ITypeRule {
 
-		private static bool IsPlural (string typeName)
-		{
-			return (String.Compare (typeName, typeName.Length - 1, "s", 0, 1, true, CultureInfo.CurrentCulture) == 0);
-		}
+    private static bool IsPlural (string typeName)
+    {
+      return (String.Compare (typeName, typeName.Length - 1, "s", 0, 1, true, CultureInfo.CurrentCulture) == 0);
+    }
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule applies only to enums - but not enums marked with [Flags] attribute
-			if (!type.IsEnum || type.IsFlags ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule applies only to enums - but not enums marked with [Flags] attribute
+      if (!type.IsEnum || type.IsFlags ())
+        return RuleResult.DoesNotApply;
 
-			// rule applies
+      // rule applies
 
-			if (!IsPlural (type.Name))
-				return RuleResult.Success;
+      if (!IsPlural (type.Name))
+        return RuleResult.Success;
 
-			Runner.Report (type, Severity.Medium, Confidence.Normal);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (type, Severity.Medium, Confidence.Normal);
+      return RuleResult.Failure;
+    }
+  }
 }

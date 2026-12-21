@@ -27,56 +27,56 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class NullGroupingProvider: IGroupingProvider
-	{
-		static readonly Lazy<NullGroupingProvider> instance = new Lazy<NullGroupingProvider>();
-		public static IGroupingProvider Instance
-		{
-			get {
-				return instance.Value;
-			}
-		}
+  public class NullGroupingProvider: IGroupingProvider
+  {
+    static readonly Lazy<NullGroupingProvider> instance = new Lazy<NullGroupingProvider>();
+    public static IGroupingProvider Instance
+    {
+      get {
+        return instance.Value;
+      }
+    }
 
-		#region IGroupingProvider implementation
+    #region IGroupingProvider implementation
 
-		public IssueGroup GetIssueGroup (IssueGroup parent, IssueSummary issue)
-		{
-			return null;
-		}
+    public IssueGroup GetIssueGroup (IssueGroup parent, IssueSummary issue)
+    {
+      return null;
+    }
 
-		public void Reset ()
-		{
-			// no-op
-		}
+    public void Reset ()
+    {
+      // no-op
+    }
 
-		public IGroupingProvider Next {
-			get {
-				throw new InvalidOperationException ();
-			}
-			set {
-				throw new InvalidOperationException ();
-			}
-		}
-		
-		event EventHandler<GroupingProviderEventArgs> nextChanged;
-		
-		event EventHandler<GroupingProviderEventArgs> IGroupingProvider.NextChanged
-		{
-			add {
-				nextChanged += value;
-			}
-			remove {
-				nextChanged -= value;
-			}
-		}
+    public IGroupingProvider Next {
+      get {
+        throw new InvalidOperationException ();
+      }
+      set {
+        throw new InvalidOperationException ();
+      }
+    }
+    
+    event EventHandler<GroupingProviderEventArgs> nextChanged;
+    
+    event EventHandler<GroupingProviderEventArgs> IGroupingProvider.NextChanged
+    {
+      add {
+        nextChanged += value;
+      }
+      remove {
+        nextChanged -= value;
+      }
+    }
 
-		public bool SupportsNext {
-			get {
-				return false;
-			}
-		}
+    public bool SupportsNext {
+      get {
+        return false;
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

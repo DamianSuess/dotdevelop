@@ -2,7 +2,7 @@
 // RazorCodeBlockState.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,30 +30,30 @@ using MonoDevelop.AspNet.Razor.Dom;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public class RazorCodeBlockState : RazorCodeFragmentState
-	{
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				bracketsBuilder.Clear ();
-				var block = context.Nodes.FirstOrDefault (n => n is RazorCodeBlock);
-				if (block == null) {
-					var razorBlock = new RazorCodeBlock (context.LocationMinus (2));
-					context.Nodes.Push (razorBlock);
-					CorrespondingBlock = razorBlock;
-				} else
-					CorrespondingBlock = block as RazorCodeFragment;
-			}
+  public class RazorCodeBlockState : RazorCodeFragmentState
+  {
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        bracketsBuilder.Clear ();
+        var block = context.Nodes.FirstOrDefault (n => n is RazorCodeBlock);
+        if (block == null) {
+          var razorBlock = new RazorCodeBlock (context.LocationMinus (2));
+          context.Nodes.Push (razorBlock);
+          CorrespondingBlock = razorBlock;
+        } else
+          CorrespondingBlock = block as RazorCodeFragment;
+      }
 
-			switch (c) {
-			case '{':
-				return ParseOpeningBracket (c, context);
+      switch (c) {
+      case '{':
+        return ParseOpeningBracket (c, context);
 
-			case '}':
-				return ParseClosingBracket<RazorCodeBlock> (c, context, Parent);
-			}
+      case '}':
+        return ParseClosingBracket<RazorCodeBlock> (c, context, Parent);
+      }
 
-			return base.PushChar (c, context, ref rollback);
-		}
-	}
+      return base.PushChar (c, context, ref rollback);
+    }
+  }
 }

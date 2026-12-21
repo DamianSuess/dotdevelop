@@ -30,19 +30,19 @@ using System;
 
 namespace MonoDevelop.Ide.WebBrowser
 {
-	
-	
-	public class StatusMessageChangedEventArgs : EventArgs
-	{
-		string message;
-		
-		public StatusMessageChangedEventArgs (string message)
-		{
-			this.message = message;
-		}
-		
-		public string Message {
-			get { return message; }
-		}
-	}
+  
+  
+  public class StatusMessageChangedEventArgs : EventArgs
+  {
+    string message;
+    
+    public StatusMessageChangedEventArgs (string message)
+    {
+      this.message = message;
+    }
+    
+    public string Message {
+      get { return message; }
+    }
+  }
 }

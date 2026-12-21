@@ -47,12 +47,12 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public class TooltipWindowOptions
-	{
-		/// <summary>
-		/// Gets or sets a value indicating whether this tooltip should close automatically on mouse hover.
-		/// </summary>
-		/// <value><c>true</c> if auto close; otherwise, <c>false</c>.</value>
-		public bool AutoClose { get; set; } = true;
-	}
+  public class TooltipWindowOptions
+  {
+    /// <summary>
+    /// Gets or sets a value indicating whether this tooltip should close automatically on mouse hover.
+    /// </summary>
+    /// <value><c>true</c> if auto close; otherwise, <c>false</c>.</value>
+    public bool AutoClose { get; set; } = true;
+  }
 }

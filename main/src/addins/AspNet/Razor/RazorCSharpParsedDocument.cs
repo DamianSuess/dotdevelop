@@ -2,7 +2,7 @@
 // RazorCSharpParsedDocument.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,38 +30,38 @@ using System.Linq;
 
 namespace MonoDevelop.AspNet.Razor
 {
-	public class RazorCSharpParsedDocument : DefaultParsedDocument
-	{
-		public RazorCSharpPageInfo PageInfo { get; set; }
+  public class RazorCSharpParsedDocument : DefaultParsedDocument
+  {
+    public RazorCSharpPageInfo PageInfo { get; set; }
 
-		public RazorCSharpParsedDocument (string fileName, RazorCSharpPageInfo pageInfo) : base (fileName)
-		{
-			PageInfo = pageInfo;
-			Flags |= ParsedDocumentFlags.NonSerializable | ParsedDocumentFlags.HasCustomCompletionExtension;
-			if (PageInfo.Errors != null)
-				AddRange (PageInfo.Errors);
-		}
+    public RazorCSharpParsedDocument (string fileName, RazorCSharpPageInfo pageInfo) : base (fileName)
+    {
+      PageInfo = pageInfo;
+      Flags |= ParsedDocumentFlags.NonSerializable | ParsedDocumentFlags.HasCustomCompletionExtension;
+      if (PageInfo.Errors != null)
+        AddRange (PageInfo.Errors);
+    }
 
-		public override System.Threading.Tasks.Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (System.Threading.CancellationToken cancellationToken)
-		{
-			return System.Threading.Tasks.Task.FromResult((IReadOnlyList<FoldingRegion>)Foldings.ToList ());
-		}
+    public override System.Threading.Tasks.Task<IReadOnlyList<FoldingRegion>> GetFoldingsAsync (System.Threading.CancellationToken cancellationToken)
+    {
+      return System.Threading.Tasks.Task.FromResult((IReadOnlyList<FoldingRegion>)Foldings.ToList ());
+    }
 
-		public IEnumerable<FoldingRegion> Foldings	{
-			get	{
-				if (PageInfo.FoldingRegions != null) {
-					foreach (var region in PageInfo.FoldingRegions) {
-						yield return region;
-					}
-				}
-				if (PageInfo.Comments != null) {
-					foreach (var comment in PageInfo.Comments) {
-						if (comment.Region.BeginLine != comment.Region.EndLine)
-							yield return new FoldingRegion ("@* comment *@", comment.Region);
-					}
-				}
-			}
-		}
+    public IEnumerable<FoldingRegion> Foldings  {
+      get  {
+        if (PageInfo.FoldingRegions != null) {
+          foreach (var region in PageInfo.FoldingRegions) {
+            yield return region;
+          }
+        }
+        if (PageInfo.Comments != null) {
+          foreach (var comment in PageInfo.Comments) {
+            if (comment.Region.BeginLine != comment.Region.EndLine)
+              yield return new FoldingRegion ("@* comment *@", comment.Region);
+          }
+        }
+      }
+    }
 
-	}
+  }
 }

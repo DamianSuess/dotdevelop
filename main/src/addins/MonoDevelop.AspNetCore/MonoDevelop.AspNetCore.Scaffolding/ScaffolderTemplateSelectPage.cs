@@ -31,84 +31,84 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class ScaffolderTemplateSelectPage : ScaffolderWizardPageBase
-	{
-		ListBox listBox;
-		readonly ScaffolderArgs args;
-		ScaffolderBase [] scaffolders;
+  class ScaffolderTemplateSelectPage : ScaffolderWizardPageBase
+  {
+    ListBox listBox;
+    readonly ScaffolderArgs args;
+    ScaffolderBase [] scaffolders;
 
-		public event EventHandler ScaffolderSelected;
+    public event EventHandler ScaffolderSelected;
 
-		public ScaffolderTemplateSelectPage (ScaffolderArgs args) : base (args)
-		{
-			SubSubTitle = GettextCatalog.GetString ("Select Scaffolder");
-			this.args = args;
-		}
+    public ScaffolderTemplateSelectPage (ScaffolderArgs args) : base (args)
+    {
+      SubSubTitle = GettextCatalog.GetString ("Select Scaffolder");
+      this.args = args;
+    }
 
-		Lazy<ScaffolderBase []> GetScaffolders ()
-		{
-			var scaffolders = new ScaffolderBase [] {
-				new EmptyMvcControllerScaffolder(args),
-				new MvcControllerWithActionsScaffolder(args),
-				new EmptyApiControllerScaffolder(args),
-				new ApiControllerWithActionsScaffolder(args),
-				new ApiControllerEntityFrameworkScaffolder(args),
-				new RazorPageScaffolder(args),
-				new RazorPageEntityFrameworkScaffolder(args),
-				new RazorPageEntityFrameworkCrudScaffolder(args)
-			};
-			return new Lazy<ScaffolderBase []> (() => scaffolders);
-		}
+    Lazy<ScaffolderBase []> GetScaffolders ()
+    {
+      var scaffolders = new ScaffolderBase [] {
+        new EmptyMvcControllerScaffolder(args),
+        new MvcControllerWithActionsScaffolder(args),
+        new EmptyApiControllerScaffolder(args),
+        new ApiControllerWithActionsScaffolder(args),
+        new ApiControllerEntityFrameworkScaffolder(args),
+        new RazorPageScaffolder(args),
+        new RazorPageEntityFrameworkScaffolder(args),
+        new RazorPageEntityFrameworkCrudScaffolder(args)
+      };
+      return new Lazy<ScaffolderBase []> (() => scaffolders);
+    }
 
-		protected override Widget GetMainControl ()
-		{
-			var icon = new DataField<Image> ();
-			var name = new DataField<string> ();
+    protected override Widget GetMainControl ()
+    {
+      var icon = new DataField<Image> ();
+      var name = new DataField<string> ();
 
-			var listStore = new ListStore (icon, name);
+      var listStore = new ListStore (icon, name);
 
-			scaffolders = GetScaffolders ().Value;
+      scaffolders = GetScaffolders ().Value;
 
-			foreach (var scaffolder in scaffolders) {
-				var row = listStore.AddRow ();
-				var png = ImageService.GetIcon ("md-html-file-icon", Gtk.IconSize.Dnd);
+      foreach (var scaffolder in scaffolders) {
+        var row = listStore.AddRow ();
+        var png = ImageService.GetIcon ("md-html-file-icon", Gtk.IconSize.Dnd);
 
-				listStore.SetValue (row, icon, png);
-				listStore.SetValue (row, name, scaffolder.Name);
-			}
+        listStore.SetValue (row, icon, png);
+        listStore.SetValue (row, name, scaffolder.Name);
+      }
 
-			listBox = new ListBox ();
-			listBox.Views.Add (new ImageCellView (icon));
-			listBox.Views.Add (new TextCellView (name));
+      listBox = new ListBox ();
+      listBox.Views.Add (new ImageCellView (icon));
+      listBox.Views.Add (new TextCellView (name));
 
-			listBox.DataSource = listStore;
-			listBox.HeightRequest = 300;
-			listBox.WidthRequest = 300;
-			listBox.SelectionChanged += SelectionChanged;
-			listBox.RowActivated += RowActivated;
-			listBox.SelectRow (0);
-			listBox.FocusedRow = 0;
-			listBox.SetFocus ();
-			return listBox;
-		}
+      listBox.DataSource = listStore;
+      listBox.HeightRequest = 300;
+      listBox.WidthRequest = 300;
+      listBox.SelectionChanged += SelectionChanged;
+      listBox.RowActivated += RowActivated;
+      listBox.SelectRow (0);
+      listBox.FocusedRow = 0;
+      listBox.SetFocus ();
+      return listBox;
+    }
 
-		void SelectionChanged(object sender, EventArgs e)
-		{
-			Args.Scaffolder = scaffolders [listBox.SelectedRow];
-		}
+    void SelectionChanged(object sender, EventArgs e)
+    {
+      Args.Scaffolder = scaffolders [listBox.SelectedRow];
+    }
 
-		void RowActivated (object sender, EventArgs e)
-		{
-			ScaffolderSelected?.Invoke (sender, e);
-		}
+    void RowActivated (object sender, EventArgs e)
+    {
+      ScaffolderSelected?.Invoke (sender, e);
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (listBox != null) {
-				listBox.SelectionChanged -= SelectionChanged;
-				listBox.RowActivated -= RowActivated;
-			}
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      if (listBox != null) {
+        listBox.SelectionChanged -= SelectionChanged;
+        listBox.RowActivated -= RowActivated;
+      }
+      base.Dispose (disposing);
+    }
+  }
 }

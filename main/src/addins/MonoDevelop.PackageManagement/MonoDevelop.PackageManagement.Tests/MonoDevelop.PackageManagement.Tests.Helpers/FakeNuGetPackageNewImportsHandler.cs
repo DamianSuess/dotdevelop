@@ -29,20 +29,20 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakeNuGetPackageNewImportsHandler : INuGetPackageNewImportsHandler
-	{
-		public bool IsDisposed;
-		public List<ImportAndCondition> ImportsAdded = new List<ImportAndCondition> ();
+  public class FakeNuGetPackageNewImportsHandler : INuGetPackageNewImportsHandler
+  {
+    public bool IsDisposed;
+    public List<ImportAndCondition> ImportsAdded = new List<ImportAndCondition> ();
 
-		public void AddImportIfMissing (string name, string condition, ImportLocation location)
-		{
-			ImportsAdded.Add (new ImportAndCondition (name, condition, location));
-		}
+    public void AddImportIfMissing (string name, string condition, ImportLocation location)
+    {
+      ImportsAdded.Add (new ImportAndCondition (name, condition, location));
+    }
 
-		public void Dispose ()
-		{
-			IsDisposed = true;
-		}
-	}
+    public void Dispose ()
+    {
+      IsDisposed = true;
+    }
+  }
 }
 

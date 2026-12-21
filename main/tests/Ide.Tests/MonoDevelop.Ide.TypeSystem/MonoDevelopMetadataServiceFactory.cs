@@ -32,42 +32,42 @@ using Microsoft.CodeAnalysis.Host.Mef;
 
 namespace MonoDevelop.Ide.TypeSystem.MetadataReferences
 {
-	[ExportWorkspaceServiceFactory (typeof (IMetadataService), ServiceLayer.Host), Shared]
-	class MonoDevelopMetadataServiceFactory : IWorkspaceServiceFactory
-	{
-		public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
-		{
-			return new Service (workspaceServices);
-		}
+  [ExportWorkspaceServiceFactory (typeof (IMetadataService), ServiceLayer.Host), Shared]
+  class MonoDevelopMetadataServiceFactory : IWorkspaceServiceFactory
+  {
+    public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
+    {
+      return new Service (workspaceServices);
+    }
 
-		sealed class Service : IMetadataService
-		{
-			readonly Lazy<MonoDevelopMetadataReferenceManager> _manager;
+    sealed class Service : IMetadataService
+    {
+      readonly Lazy<MonoDevelopMetadataReferenceManager> _manager;
 
-			public Service (HostWorkspaceServices workspaceServices)
-			{
-				// We will defer creation of this reference manager until we have to to avoid it being constructed too
-				// early and potentially causing deadlocks.
-				_manager = new Lazy<MonoDevelopMetadataReferenceManager> (
-					() => workspaceServices.GetRequiredService<MonoDevelopMetadataReferenceManager> ());
-			}
+      public Service (HostWorkspaceServices workspaceServices)
+      {
+        // We will defer creation of this reference manager until we have to to avoid it being constructed too
+        // early and potentially causing deadlocks.
+        _manager = new Lazy<MonoDevelopMetadataReferenceManager> (
+          () => workspaceServices.GetRequiredService<MonoDevelopMetadataReferenceManager> ());
+      }
 
-			public PortableExecutableReference GetReference (string resolvedPath, MetadataReferenceProperties properties)
-			{
-				return _manager.Value.GetOrCreateMetadataReferenceSnapshot (resolvedPath, properties);
-			}
-		}
-	}
+      public PortableExecutableReference GetReference (string resolvedPath, MetadataReferenceProperties properties)
+      {
+        return _manager.Value.GetOrCreateMetadataReferenceSnapshot (resolvedPath, properties);
+      }
+    }
+  }
 
-	// TODO: Remove this type. This factory is needed just to instantiate a singleton of VisualStudioMetadataReferenceProvider.
-	// We should be able to MEF-instantiate a singleton of VisualStudioMetadataReferenceProvider without creating this factory.
-	[ExportWorkspaceServiceFactory (typeof (MonoDevelopMetadataReferenceManager), ServiceLayer.Host), Shared]
-	class MonoDevelopMetadataReferenceManagerFactory : IWorkspaceServiceFactory
-	{
-		public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
-		{
-			var temporaryStorage = workspaceServices.GetService<ITemporaryStorageService> ();
-			return new MonoDevelopMetadataReferenceManager (temporaryStorage);
-		}
-	}
+  // TODO: Remove this type. This factory is needed just to instantiate a singleton of VisualStudioMetadataReferenceProvider.
+  // We should be able to MEF-instantiate a singleton of VisualStudioMetadataReferenceProvider without creating this factory.
+  [ExportWorkspaceServiceFactory (typeof (MonoDevelopMetadataReferenceManager), ServiceLayer.Host), Shared]
+  class MonoDevelopMetadataReferenceManagerFactory : IWorkspaceServiceFactory
+  {
+    public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
+    {
+      var temporaryStorage = workspaceServices.GetService<ITemporaryStorageService> ();
+      return new MonoDevelopMetadataReferenceManager (temporaryStorage);
+    }
+  }
 }

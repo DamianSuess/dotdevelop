@@ -35,47 +35,47 @@ using System;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[Obsolete]
-	class MonoDevelopTextLoader : TextLoader
-	{
-		readonly string fileName;
+  [Obsolete]
+  class MonoDevelopTextLoader : TextLoader
+  {
+    readonly string fileName;
 
-		public MonoDevelopTextLoader (string fileName)
-		{
-			this.fileName = fileName;
-		}
+    public MonoDevelopTextLoader (string fileName)
+    {
+      this.fileName = fileName;
+    }
 
-		#region implemented abstract members of TextLoader
+    #region implemented abstract members of TextLoader
 
-		public override Task<TextAndVersion> LoadTextAndVersionAsync (Workspace workspace, DocumentId documentId, CancellationToken cancellationToken)
-		{
-			cancellationToken.ThrowIfCancellationRequested ();
-			SourceText text;
-			if (IdeServices.DocumentManager?.Documents.Any (doc => doc.IsFile && doc.FileName != null && FilePath.PathComparer.Compare (Path.GetFullPath (doc.FileName), fileName) == 0 && doc.Editor != null) == true) {
-				var document = IdeServices.DocumentManager?.Documents.FirstOrDefault (doc => doc.IsFile && doc.FileName != null && FilePath.PathComparer.Compare (Path.GetFullPath (doc.FileName), fileName) == 0 && doc.Editor != null);
-				text = MonoDevelopSourceText.Create (document.Editor);
-			} else {
-				try {
-					if (File.Exists (fileName)) {
-						text = SourceText.From (TextFileUtility.GetText (fileName));
-					} else {
-						text = SourceText.From ("");
-					}
-				} catch (Exception e) {
-					LoggingService.LogError ($"Failed to get file text for {fileName}", e);
-					text = SourceText.From ("");
-				}
-			}
-			return Task.FromResult (TextAndVersion.Create (text, VersionStamp.Create ()));
-		}
+    public override Task<TextAndVersion> LoadTextAndVersionAsync (Workspace workspace, DocumentId documentId, CancellationToken cancellationToken)
+    {
+      cancellationToken.ThrowIfCancellationRequested ();
+      SourceText text;
+      if (IdeServices.DocumentManager?.Documents.Any (doc => doc.IsFile && doc.FileName != null && FilePath.PathComparer.Compare (Path.GetFullPath (doc.FileName), fileName) == 0 && doc.Editor != null) == true) {
+        var document = IdeServices.DocumentManager?.Documents.FirstOrDefault (doc => doc.IsFile && doc.FileName != null && FilePath.PathComparer.Compare (Path.GetFullPath (doc.FileName), fileName) == 0 && doc.Editor != null);
+        text = MonoDevelopSourceText.Create (document.Editor);
+      } else {
+        try {
+          if (File.Exists (fileName)) {
+            text = SourceText.From (TextFileUtility.GetText (fileName));
+          } else {
+            text = SourceText.From ("");
+          }
+        } catch (Exception e) {
+          LoggingService.LogError ($"Failed to get file text for {fileName}", e);
+          text = SourceText.From ("");
+        }
+      }
+      return Task.FromResult (TextAndVersion.Create (text, VersionStamp.Create ()));
+    }
 
-		#endregion
+    #endregion
 
-		public static TextLoader CreateFromText (string text)
-		{
-			if (text == null)
-				throw new System.ArgumentNullException ("text");
-			return TextLoader.From (TextAndVersion.Create (SourceText.From (text), VersionStamp.Create ()));
-		}
-	}
+    public static TextLoader CreateFromText (string text)
+    {
+      if (text == null)
+        throw new System.ArgumentNullException ("text");
+      return TextLoader.From (TextAndVersion.Create (SourceText.From (text), VersionStamp.Create ()));
+    }
+  }
 }

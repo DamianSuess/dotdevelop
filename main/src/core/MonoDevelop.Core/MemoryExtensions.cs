@@ -26,30 +26,30 @@
 using System;
 namespace System
 {
-	static class MemoryExtensions
-	{
-		public static int IndexOf (this ReadOnlySpan<char> span, char value, int startIndex)
-		{
-			var indexInSlice = span.Slice(startIndex).IndexOf(value);
-			return indexInSlice == -1 ? -1 : startIndex + indexInSlice;
-		}
+  static class MemoryExtensions
+  {
+    public static int IndexOf (this ReadOnlySpan<char> span, char value, int startIndex)
+    {
+      var indexInSlice = span.Slice(startIndex).IndexOf(value);
+      return indexInSlice == -1 ? -1 : startIndex + indexInSlice;
+    }
 
-		public static int IndexOfAny (this ReadOnlySpan<char> span, Span<char> values, int startIndex)
-		{
-			var indexInSlice = span.Slice (startIndex).IndexOfAny (values);
-			return indexInSlice == -1 ? -1 : startIndex + indexInSlice;
-		}
+    public static int IndexOfAny (this ReadOnlySpan<char> span, Span<char> values, int startIndex)
+    {
+      var indexInSlice = span.Slice (startIndex).IndexOfAny (values);
+      return indexInSlice == -1 ? -1 : startIndex + indexInSlice;
+    }
 
-		/// <summary>
-		/// Optimized overload of ToString() with takes the original value to not allocate in that case.
-		/// In case two different strings with the same length are passed, the method will not work as you think.
-		/// </summary>
-		/// <returns>The originalValue if the lengths are the same. Otherwise a new string is allocated from span</returns>
-		/// <param name="span">The span string.</param>
-		/// <param name="originalValue">The original string the span is created from.</param>
-		public static string ToStringWithOriginal (this ReadOnlySpan<char> span, string originalValue)
-		{
-			return span.Length == originalValue.Length ? originalValue : span.ToString ();
-		}
-	}
+    /// <summary>
+    /// Optimized overload of ToString() with takes the original value to not allocate in that case.
+    /// In case two different strings with the same length are passed, the method will not work as you think.
+    /// </summary>
+    /// <returns>The originalValue if the lengths are the same. Otherwise a new string is allocated from span</returns>
+    /// <param name="span">The span string.</param>
+    /// <param name="originalValue">The original string the span is created from.</param>
+    public static string ToStringWithOriginal (this ReadOnlySpan<char> span, string originalValue)
+    {
+      return span.Length == originalValue.Length ? originalValue : span.ToString ();
+    }
+  }
 }

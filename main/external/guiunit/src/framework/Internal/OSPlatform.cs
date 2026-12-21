@@ -339,14 +339,14 @@ namespace NUnit.Framework.Internal
         /// Return true if the platform is Windows 2008 Server (original or R2)
         /// </summary>
         public bool IsWin2008Server
-		{
-			get { return IsNT6 && Product == ProductType.Server; }
-		}
-		
-		/// <summary>
-		/// Return true if the platform is Windows 2008 Server (original)
-		/// </summary>
-		public bool IsWin2008ServerR1
+    {
+      get { return IsNT6 && Product == ProductType.Server; }
+    }
+    
+    /// <summary>
+    /// Return true if the platform is Windows 2008 Server (original)
+    /// </summary>
+    public bool IsWin2008ServerR1
         {
             get { return IsNT6 && version.Minor == 0 && Product == ProductType.Server; }
         }

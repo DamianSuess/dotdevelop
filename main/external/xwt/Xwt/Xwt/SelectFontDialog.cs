@@ -29,152 +29,152 @@ using System;
 
 namespace Xwt
 {
-	public sealed class SelectFontDialog
-	{
-		Font font = Font.SystemFont;
-		string title = Application.TranslationCatalog.GetString("Select a font");
-		string previewText = Application.TranslationCatalog.GetString("The quick brown fox jumps over the lazy dog.");
+  public sealed class SelectFontDialog
+  {
+    Font font = Font.SystemFont;
+    string title = Application.TranslationCatalog.GetString("Select a font");
+    string previewText = Application.TranslationCatalog.GetString("The quick brown fox jumps over the lazy dog.");
 
-		public SelectFontDialog ()
-		{
-		}
+    public SelectFontDialog ()
+    {
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="Xwt.SelectFontDialog"/> class.
-		/// </summary>
-		/// <param name='title'>
-		/// Title of the dialog
-		/// </param>
-		public SelectFontDialog (string title)
-		{
-			this.title = title;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Xwt.SelectFontDialog"/> class.
+    /// </summary>
+    /// <param name='title'>
+    /// Title of the dialog
+    /// </param>
+    public SelectFontDialog (string title)
+    {
+      this.title = title;
+    }
 
-		/// <summary>
-		/// Gets or sets the title of the dialog
-		/// </summary>
-		public string Title {
-			get { return title ?? ""; }
-			set { title = value ?? ""; }
-		}
+    /// <summary>
+    /// Gets or sets the title of the dialog
+    /// </summary>
+    public string Title {
+      get { return title ?? ""; }
+      set { title = value ?? ""; }
+    }
 
-		/// <summary>
-		/// Gets or sets the selected font
-		/// </summary>
-		public Font SelectedFont {
-			get { return font; }
-			set { font = value; }
-		}
+    /// <summary>
+    /// Gets or sets the selected font
+    /// </summary>
+    public Font SelectedFont {
+      get { return font; }
+      set { font = value; }
+    }
 
-		/// <summary>
-		/// Gets or sets the text used for the font preview.
-		/// </summary>
-		/// <value>The preview text.</value>
-		public string PreviewText {
-			get { return previewText; }
-			set { previewText = value; }
-		}
+    /// <summary>
+    /// Gets or sets the text used for the font preview.
+    /// </summary>
+    /// <value>The preview text.</value>
+    public string PreviewText {
+      get { return previewText; }
+      set { previewText = value; }
+    }
 
-		/// <summary>
-		/// Shows the dialog.
-		/// </summary>
-		public bool Run ()
-		{
-			return Run (null);
-		}
+    /// <summary>
+    /// Shows the dialog.
+    /// </summary>
+    public bool Run ()
+    {
+      return Run (null);
+    }
 
-		/// <summary>
-		/// Shows the dialog.
-		/// </summary>
-		public bool Run (WindowFrame parentWindow)
-		{
-			var backend = Toolkit.CurrentEngine.Backend.CreateBackend<ISelectFontDialogBackend> ();
-			if (backend == null)
-				backend = new DefaultSelectFontDialogBackend (parentWindow);
-			try {
-				backend.Initialize (Toolkit.CurrentEngine.Context);
-				backend.SelectedFont = SelectedFont;
-				backend.Title = Title;
-				backend.PreviewText = PreviewText;
-				bool result = false;
-				Toolkit.CurrentEngine.InvokePlatformCode (delegate {
-					result = backend.Run ((IWindowFrameBackend)Toolkit.GetBackend (parentWindow));
-				});
-				return result;
-			} catch (Exception ex) {
-				Console.WriteLine (ex);
-				return false;
-			} finally {
-				font = backend.SelectedFont;
-				backend.Dispose ();
-			}
-		}
-	}
+    /// <summary>
+    /// Shows the dialog.
+    /// </summary>
+    public bool Run (WindowFrame parentWindow)
+    {
+      var backend = Toolkit.CurrentEngine.Backend.CreateBackend<ISelectFontDialogBackend> ();
+      if (backend == null)
+        backend = new DefaultSelectFontDialogBackend (parentWindow);
+      try {
+        backend.Initialize (Toolkit.CurrentEngine.Context);
+        backend.SelectedFont = SelectedFont;
+        backend.Title = Title;
+        backend.PreviewText = PreviewText;
+        bool result = false;
+        Toolkit.CurrentEngine.InvokePlatformCode (delegate {
+          result = backend.Run ((IWindowFrameBackend)Toolkit.GetBackend (parentWindow));
+        });
+        return result;
+      } catch (Exception ex) {
+        Console.WriteLine (ex);
+        return false;
+      } finally {
+        font = backend.SelectedFont;
+        backend.Dispose ();
+      }
+    }
+  }
 
-	public class DefaultSelectFontDialogBackend: ISelectFontDialogBackend
-	{
-		readonly Dialog fontDialog;
-		readonly WindowFrame parent;
-		readonly FontSelector fontSelector;
-		ApplicationContext context;
+  public class DefaultSelectFontDialogBackend: ISelectFontDialogBackend
+  {
+    readonly Dialog fontDialog;
+    readonly WindowFrame parent;
+    readonly FontSelector fontSelector;
+    ApplicationContext context;
 
-		public DefaultSelectFontDialogBackend (WindowFrame parentWindow)
-		{
-			parent = parentWindow;
+    public DefaultSelectFontDialogBackend (WindowFrame parentWindow)
+    {
+      parent = parentWindow;
 
-			fontDialog = new Dialog ();
-			fontDialog.Width = 500;
-			fontDialog.Height = 300;
+      fontDialog = new Dialog ();
+      fontDialog.Width = 500;
+      fontDialog.Height = 300;
 
-			VBox box = new VBox ();
-			fontSelector = new FontSelector ();
-			fontSelector.FontChanged += (sender, e) => SelectedFont = fontSelector.SelectedFont;
-			box.PackStart (fontSelector, true);
+      VBox box = new VBox ();
+      fontSelector = new FontSelector ();
+      fontSelector.FontChanged += (sender, e) => SelectedFont = fontSelector.SelectedFont;
+      box.PackStart (fontSelector, true);
 
-			fontDialog.Content = box;
+      fontDialog.Content = box;
 
-			fontDialog.Buttons.Add (new DialogButton (Command.Cancel));
-			fontDialog.Buttons.Add (new DialogButton (Command.Ok));
-		}
+      fontDialog.Buttons.Add (new DialogButton (Command.Cancel));
+      fontDialog.Buttons.Add (new DialogButton (Command.Ok));
+    }
 
-		public void Initialize(ApplicationContext actx)
-		{
-			context = actx;
-		}
+    public void Initialize(ApplicationContext actx)
+    {
+      context = actx;
+    }
 
-		public Font SelectedFont {
-			get;
-			set;
-		}
+    public Font SelectedFont {
+      get;
+      set;
+    }
 
-		public string PreviewText {
-			get {
-				return fontSelector.PreviewText;
-			}
-			set {
-				fontSelector.PreviewText = value;
-			}
-		}
+    public string PreviewText {
+      get {
+        return fontSelector.PreviewText;
+      }
+      set {
+        fontSelector.PreviewText = value;
+      }
+    }
 
-		public string Title {
-			get {
-				return fontDialog.Title;
-			}
-			set {
-				fontDialog.Title = value;
-			}
-		}
+    public string Title {
+      get {
+        return fontDialog.Title;
+      }
+      set {
+        fontDialog.Title = value;
+      }
+    }
 
-		public bool Run (IWindowFrameBackend parent)
-		{
-			fontSelector.SelectedFont = SelectedFont;
-			return fontDialog.Run (this.parent) == Command.Ok;
-		}
+    public bool Run (IWindowFrameBackend parent)
+    {
+      fontSelector.SelectedFont = SelectedFont;
+      return fontDialog.Run (this.parent) == Command.Ok;
+    }
 
-		public void Dispose ()
-		{
-			fontDialog.Dispose ();
-		}
-	}
+    public void Dispose ()
+    {
+      fontDialog.Dispose ();
+    }
+  }
 }
 

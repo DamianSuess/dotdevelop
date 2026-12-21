@@ -35,125 +35,125 @@ using System.Collections.Generic;
 
 namespace Mono.Addins.Database
 {
-	class AddinHostIndex: IBinaryXmlElement
-	{
-		static BinaryXmlTypeMap typeMap = new BinaryXmlTypeMap (typeof(AddinHostIndex));
+  class AddinHostIndex: IBinaryXmlElement
+  {
+    static BinaryXmlTypeMap typeMap = new BinaryXmlTypeMap (typeof(AddinHostIndex));
 
-		Dictionary<string, string> index;
+    Dictionary<string, string> index;
 
-		public AddinHostIndex ()
-		{
-			index = new Dictionary<string, string> ();
-		}
+    public AddinHostIndex ()
+    {
+      index = new Dictionary<string, string> ();
+    }
 
-		public AddinHostIndex (ImmutableAddinHostIndex immutableIndex)
-		{
-			this.index = immutableIndex.ToDictionary();
-		}
+    public AddinHostIndex (ImmutableAddinHostIndex immutableIndex)
+    {
+      this.index = immutableIndex.ToDictionary();
+    }
 
-		public ImmutableAddinHostIndex ToImmutableAddinHostIndex ()
-		{
-			return new ImmutableAddinHostIndex (new Dictionary<string, string> (index));
-		}
+    public ImmutableAddinHostIndex ToImmutableAddinHostIndex ()
+    {
+      return new ImmutableAddinHostIndex (new Dictionary<string, string> (index));
+    }
 
-		public void RegisterAssembly (string assemblyLocation, string addinId, string addinLocation, string domain)
-		{
-			assemblyLocation = NormalizeFileName (assemblyLocation);
-			index [Path.GetFullPath (assemblyLocation)] = addinId + " " + addinLocation + " " + domain;
-		}
+    public void RegisterAssembly (string assemblyLocation, string addinId, string addinLocation, string domain)
+    {
+      assemblyLocation = NormalizeFileName (assemblyLocation);
+      index [Path.GetFullPath (assemblyLocation)] = addinId + " " + addinLocation + " " + domain;
+    }
 
-		public bool GetAddinForAssembly (string assemblyLocation, out string addinId, out string addinLocation, out string domain)
-		{
-			return LookupAddinForAssembly (index, assemblyLocation, out addinId, out addinLocation, out domain);
-		}
+    public bool GetAddinForAssembly (string assemblyLocation, out string addinId, out string addinLocation, out string domain)
+    {
+      return LookupAddinForAssembly (index, assemblyLocation, out addinId, out addinLocation, out domain);
+    }
 
-		internal static bool LookupAddinForAssembly (Dictionary<string, string> index, string assemblyLocation, out string addinId, out string addinLocation, out string domain)
-		{
-			assemblyLocation = NormalizeFileName (assemblyLocation);
-			if (!index.TryGetValue(Path.GetFullPath (assemblyLocation), out var s)) {
-				addinId = null;
-				addinLocation = null;
-				domain = null;
-				return false;
-			}
-			else {
-				int i = s.IndexOf (' ');
-				int j = s.LastIndexOf (' ');
-				addinId = s.Substring (0, i);
-				addinLocation = s.Substring (i+1, j-i-1);
-				domain = s.Substring (j+1);
-				return true;
-			}
-		}
-		
-		public void RemoveHostData (string addinId, string addinLocation)
-		{
-			string loc = addinId + " " + Path.GetFullPath (addinLocation) + " ";
-			ArrayList todelete = new ArrayList ();
-			foreach (var e in index) {
-				if (((string)e.Value).StartsWith (loc))
-					todelete.Add (e.Key);
-			}
-			foreach (string s in todelete)
-				index.Remove (s);
-		}
-		
-		public static AddinHostIndex Read (FileDatabase fileDatabase, string file)
-		{
-			return (AddinHostIndex) fileDatabase.ReadObject (file, typeMap);
-		}
+    internal static bool LookupAddinForAssembly (Dictionary<string, string> index, string assemblyLocation, out string addinId, out string addinLocation, out string domain)
+    {
+      assemblyLocation = NormalizeFileName (assemblyLocation);
+      if (!index.TryGetValue(Path.GetFullPath (assemblyLocation), out var s)) {
+        addinId = null;
+        addinLocation = null;
+        domain = null;
+        return false;
+      }
+      else {
+        int i = s.IndexOf (' ');
+        int j = s.LastIndexOf (' ');
+        addinId = s.Substring (0, i);
+        addinLocation = s.Substring (i+1, j-i-1);
+        domain = s.Substring (j+1);
+        return true;
+      }
+    }
+    
+    public void RemoveHostData (string addinId, string addinLocation)
+    {
+      string loc = addinId + " " + Path.GetFullPath (addinLocation) + " ";
+      ArrayList todelete = new ArrayList ();
+      foreach (var e in index) {
+        if (((string)e.Value).StartsWith (loc))
+          todelete.Add (e.Key);
+      }
+      foreach (string s in todelete)
+        index.Remove (s);
+    }
+    
+    public static AddinHostIndex Read (FileDatabase fileDatabase, string file)
+    {
+      return (AddinHostIndex) fileDatabase.ReadObject (file, typeMap);
+    }
 
-		public static ImmutableAddinHostIndex ReadAsImmutable (FileDatabase fileDatabase, string file)
-		{
-			var hostIndex = (AddinHostIndex)fileDatabase.ReadObject (file, typeMap);
-			return new ImmutableAddinHostIndex (hostIndex.index);
-		}
+    public static ImmutableAddinHostIndex ReadAsImmutable (FileDatabase fileDatabase, string file)
+    {
+      var hostIndex = (AddinHostIndex)fileDatabase.ReadObject (file, typeMap);
+      return new ImmutableAddinHostIndex (hostIndex.index);
+    }
 
-		public void Write (FileDatabase fileDatabase, string file)
-		{
-			fileDatabase.WriteObject (file, this, typeMap);
-		}
-		
-		void IBinaryXmlElement.Write (BinaryXmlWriter writer)
-		{
-			writer.WriteValue ("index", index);
-		}
-		
-		void IBinaryXmlElement.Read (BinaryXmlReader reader)
-		{
-			reader.ReadValue ("index", index);
-		}
-		
-		internal static string NormalizeFileName (string name)
-		{
-			if (Util.IsWindows)
-				return name.ToLower ();
-			else
-				return name;
-		}
-	}
+    public void Write (FileDatabase fileDatabase, string file)
+    {
+      fileDatabase.WriteObject (file, this, typeMap);
+    }
+    
+    void IBinaryXmlElement.Write (BinaryXmlWriter writer)
+    {
+      writer.WriteValue ("index", index);
+    }
+    
+    void IBinaryXmlElement.Read (BinaryXmlReader reader)
+    {
+      reader.ReadValue ("index", index);
+    }
+    
+    internal static string NormalizeFileName (string name)
+    {
+      if (Util.IsWindows)
+        return name.ToLower ();
+      else
+        return name;
+    }
+  }
 
-	class ImmutableAddinHostIndex
-	{
-		Dictionary<string, string> index;
+  class ImmutableAddinHostIndex
+  {
+    Dictionary<string, string> index;
 
-		public ImmutableAddinHostIndex () : this (new Dictionary<string, string> ())
-		{
-		}
+    public ImmutableAddinHostIndex () : this (new Dictionary<string, string> ())
+    {
+    }
 
-		public ImmutableAddinHostIndex (Dictionary<string, string> index)
-		{
-			this.index = index;
-		}
+    public ImmutableAddinHostIndex (Dictionary<string, string> index)
+    {
+      this.index = index;
+    }
 
-		public bool GetAddinForAssembly (string assemblyLocation, out string addinId, out string addinLocation, out string domain)
-		{
-			return AddinHostIndex.LookupAddinForAssembly (index, assemblyLocation, out addinId, out addinLocation, out domain);
-		}
+    public bool GetAddinForAssembly (string assemblyLocation, out string addinId, out string addinLocation, out string domain)
+    {
+      return AddinHostIndex.LookupAddinForAssembly (index, assemblyLocation, out addinId, out addinLocation, out domain);
+    }
 
-		public Dictionary<string, string> ToDictionary ()
-		{
-			return new Dictionary<string, string> (index);
-		}
-	}
+    public Dictionary<string, string> ToDictionary ()
+    {
+      return new Dictionary<string, string> (index);
+    }
+  }
 }

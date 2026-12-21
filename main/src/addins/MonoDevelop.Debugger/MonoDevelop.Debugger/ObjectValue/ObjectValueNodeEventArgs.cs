@@ -28,46 +28,46 @@ using System;
 
 namespace MonoDevelop.Debugger
 {
-	public class ObjectValueNodeEventArgs : EventArgs
-	{
-		public ObjectValueNodeEventArgs (ObjectValueNode node)
-		{
-			Node = node;
-		}
+  public class ObjectValueNodeEventArgs : EventArgs
+  {
+    public ObjectValueNodeEventArgs (ObjectValueNode node)
+    {
+      Node = node;
+    }
 
-		public ObjectValueNode Node {
-			get; private set;
-		}
+    public ObjectValueNode Node {
+      get; private set;
+    }
 
-		/// <summary>
-		/// Gets or sets a value indicating a response to the caller of the event
-		/// </summary>
-		public object Response {
-			get; set;
-		}
-	}
+    /// <summary>
+    /// Gets or sets a value indicating a response to the caller of the event
+    /// </summary>
+    public object Response {
+      get; set;
+    }
+  }
 
-	public sealed class ObjectValueEditEventArgs : ObjectValueNodeEventArgs
-	{
-		public ObjectValueEditEventArgs (ObjectValueNode node, string newValue) : base (node)
-		{
-			NewValue = newValue;
-		}
+  public sealed class ObjectValueEditEventArgs : ObjectValueNodeEventArgs
+  {
+    public ObjectValueEditEventArgs (ObjectValueNode node, string newValue) : base (node)
+    {
+      NewValue = newValue;
+    }
 
-		public string NewValue {
-			get; private set;
-		}
-	}
+    public string NewValue {
+      get; private set;
+    }
+  }
 
-	public sealed class ObjectValueExpressionEventArgs : ObjectValueNodeEventArgs
-	{
-		public ObjectValueExpressionEventArgs (ObjectValueNode node, string expression) : base(node)
-		{
-			Expression = expression;
-		}
+  public sealed class ObjectValueExpressionEventArgs : ObjectValueNodeEventArgs
+  {
+    public ObjectValueExpressionEventArgs (ObjectValueNode node, string expression) : base(node)
+    {
+      Expression = expression;
+    }
 
-		public string Expression {
-			get; private set;
-		}
-	}
+    public string Expression {
+      get; private set;
+    }
+  }
 }

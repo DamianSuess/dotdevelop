@@ -33,18 +33,18 @@ using MonoDevelop.Ide.Editor;
 
 namespace Mono.TextEditor.Tests.Actions
 {
-	[TestFixture]
-	class NavigationExtensionTests : TextEditorTestBase
-	{
-		[Test]
-		public void TestBug294858 () // [Feedback] Do NOT go to definition if Ctrl/Cmd is pressed AFTER mouse down.
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
-			editor.Text = "Hello World";
-			Assert.IsTrue (AbstractNavigationExtension.IsHoverNavigationValid (editor));
-			editor.SetSelection (0, editor.Length);
-			Assert.IsFalse (AbstractNavigationExtension.IsHoverNavigationValid (editor));
-		}
-	}
+  [TestFixture]
+  class NavigationExtensionTests : TextEditorTestBase
+  {
+    [Test]
+    public void TestBug294858 () // [Feedback] Do NOT go to definition if Ctrl/Cmd is pressed AFTER mouse down.
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
+      editor.Text = "Hello World";
+      Assert.IsTrue (AbstractNavigationExtension.IsHoverNavigationValid (editor));
+      editor.SetSelection (0, editor.Length);
+      Assert.IsFalse (AbstractNavigationExtension.IsHoverNavigationValid (editor));
+    }
+  }
 
 }

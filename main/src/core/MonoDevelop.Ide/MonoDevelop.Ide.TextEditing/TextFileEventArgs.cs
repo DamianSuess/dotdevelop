@@ -33,20 +33,20 @@ using MonoDevelop.Projects.Text;
 namespace MonoDevelop.Ide.TextEditing
 {
 
-	public class TextFileEventArgs : EventArgs
-	{
-		ITextFile textFile;
-		
-		public ITextFile TextFile {
-			get {
-				return textFile;
-			}
-		}
+  public class TextFileEventArgs : EventArgs
+  {
+    ITextFile textFile;
+    
+    public ITextFile TextFile {
+      get {
+        return textFile;
+      }
+    }
 
-		public TextFileEventArgs (ITextFile textFile)
-		{
-			this.textFile = textFile;
-		}
-	}
-	
-	}
+    public TextFileEventArgs (ITextFile textFile)
+    {
+      this.textFile = textFile;
+    }
+  }
+  
+  }

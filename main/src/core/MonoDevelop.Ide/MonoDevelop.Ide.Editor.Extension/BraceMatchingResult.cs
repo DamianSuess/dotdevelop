@@ -29,34 +29,34 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Flags]
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public enum BraceMatchingProperties
-	{
-		None   = 0,
-		Hidden = 1
-	}
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public readonly struct BraceMatchingResult
-	{
-		public ISegment LeftSegment { get; }
+  [Flags]
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public enum BraceMatchingProperties
+  {
+    None   = 0,
+    Hidden = 1
+  }
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public readonly struct BraceMatchingResult
+  {
+    public ISegment LeftSegment { get; }
 
-		public ISegment RightSegment { get; }
+    public ISegment RightSegment { get; }
 
-		public bool IsCaretInLeft { get; }
+    public bool IsCaretInLeft { get; }
 
-		public BraceMatchingProperties BraceMatchingProperties { get; }
+    public BraceMatchingProperties BraceMatchingProperties { get; }
 
-		public BraceMatchingResult (ISegment leftSegment, ISegment rightSegment, bool isCaretInLeft, BraceMatchingProperties properties = BraceMatchingProperties.None) : this ()
-		{
-			if (leftSegment == null)
-				throw new ArgumentNullException (nameof (leftSegment));
-			if (rightSegment == null)
-				throw new ArgumentNullException (nameof (rightSegment));
-			LeftSegment = leftSegment;
-			RightSegment = rightSegment;
-			IsCaretInLeft = isCaretInLeft;
-			BraceMatchingProperties = properties;
-		}
-	}
+    public BraceMatchingResult (ISegment leftSegment, ISegment rightSegment, bool isCaretInLeft, BraceMatchingProperties properties = BraceMatchingProperties.None) : this ()
+    {
+      if (leftSegment == null)
+        throw new ArgumentNullException (nameof (leftSegment));
+      if (rightSegment == null)
+        throw new ArgumentNullException (nameof (rightSegment));
+      LeftSegment = leftSegment;
+      RightSegment = rightSegment;
+      IsCaretInLeft = isCaretInLeft;
+      BraceMatchingProperties = properties;
+    }
+  }
 }

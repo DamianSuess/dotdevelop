@@ -35,56 +35,56 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Split local variable declaration and assignment", Description = "Splits local variable declaration and assignment.")]
-	public class SplitDeclarationAndAssignmentAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			if (context.IsSomethingSelected) {
-				yield break;
-			}
-			AstType type;
-			var varInitializer = GetVariableDeclarationStatement(context, out type);
-			if (varInitializer == null)
-				yield break;
-			var statement = varInitializer.GetParent<Statement>();
-			var declaration = varInitializer.GetParent<VariableDeclarationStatement>();
-			if (declaration == null || (declaration.Modifiers & Modifiers.Const) != 0)
-				yield break;
+  [ContextAction("Split local variable declaration and assignment", Description = "Splits local variable declaration and assignment.")]
+  public class SplitDeclarationAndAssignmentAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      if (context.IsSomethingSelected) {
+        yield break;
+      }
+      AstType type;
+      var varInitializer = GetVariableDeclarationStatement(context, out type);
+      if (varInitializer == null)
+        yield break;
+      var statement = varInitializer.GetParent<Statement>();
+      var declaration = varInitializer.GetParent<VariableDeclarationStatement>();
+      if (declaration == null || (declaration.Modifiers & Modifiers.Const) != 0)
+        yield break;
 
-			var selectedNode = varInitializer.GetNodeAt(context.Location) ?? varInitializer;
+      var selectedNode = varInitializer.GetNodeAt(context.Location) ?? varInitializer;
 
-			yield return new CodeAction(context.TranslateString("Split local variable declaration and assignment"), script => {
-				var assign = new AssignmentExpression (new IdentifierExpression (varInitializer.Name), AssignmentOperatorType.Assign, varInitializer.Initializer.Clone());
+      yield return new CodeAction(context.TranslateString("Split local variable declaration and assignment"), script => {
+        var assign = new AssignmentExpression (new IdentifierExpression (varInitializer.Name), AssignmentOperatorType.Assign, varInitializer.Initializer.Clone());
 
-				if (declaration != null && declaration.Type.IsVar())
-					script.Replace(declaration.Type, type);
-				if (declaration.Parent is ForStatement) {
-					script.InsertBefore(statement, new VariableDeclarationStatement (type, varInitializer.Name));
-					script.Replace(declaration, assign);
-				} else {
-					script.Replace(varInitializer, new IdentifierExpression (varInitializer.Name));
-					script.InsertAfter(statement, new ExpressionStatement (assign));
-				}
+        if (declaration != null && declaration.Type.IsVar())
+          script.Replace(declaration.Type, type);
+        if (declaration.Parent is ForStatement) {
+          script.InsertBefore(statement, new VariableDeclarationStatement (type, varInitializer.Name));
+          script.Replace(declaration, assign);
+        } else {
+          script.Replace(varInitializer, new IdentifierExpression (varInitializer.Name));
+          script.InsertAfter(statement, new ExpressionStatement (assign));
+        }
 
-			}, selectedNode);
-		}
-		
-		static VariableInitializer GetVariableDeclarationStatement (RefactoringContext context, out AstType resolvedType, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			var result = context.GetNode<VariableInitializer> ();
-			if (result != null && !result.Initializer.IsNull && context.Location <= result.Initializer.StartLocation) {
-				var type = context.Resolve(result).Type;
-				if (type.Equals(SpecialType.NullType) || type.Equals(SpecialType.UnknownType)) {
-					resolvedType = new PrimitiveType ("object");
-				} else {
-					resolvedType = context.CreateShortType (type);
-				}
-				return result;
-			}
-			resolvedType = null;
-			return null;
-		}
-	}
+      }, selectedNode);
+    }
+    
+    static VariableInitializer GetVariableDeclarationStatement (RefactoringContext context, out AstType resolvedType, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      var result = context.GetNode<VariableInitializer> ();
+      if (result != null && !result.Initializer.IsNull && context.Location <= result.Initializer.StartLocation) {
+        var type = context.Resolve(result).Type;
+        if (type.Equals(SpecialType.NullType) || type.Equals(SpecialType.UnknownType)) {
+          resolvedType = new PrimitiveType ("object");
+        } else {
+          resolvedType = context.CreateShortType (type);
+        }
+        return result;
+      }
+      resolvedType = null;
+      return null;
+    }
+  }
 }
 

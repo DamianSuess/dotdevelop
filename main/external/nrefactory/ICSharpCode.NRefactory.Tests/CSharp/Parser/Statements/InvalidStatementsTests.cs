@@ -29,17 +29,17 @@ using ICSharpCode.NRefactory.CSharp.Parser;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class InvalidStatementsTests
-	{
+  [TestFixture]
+  public class InvalidStatementsTests
+  {
 
-		[Test]
-		public void AsExpressionStatementPositions()
-		{
-			ExpressionStatement expr = ParseUtilCSharp.ParseStatement<ExpressionStatement>("\t\t\"\" as IEnumerable<char>;", false);
-			Assert.AreEqual(new TextLocation(1, 3), expr.StartLocation);
-			Assert.AreEqual(new TextLocation(1, 27), expr.EndLocation);
-		}
-	}
+    [Test]
+    public void AsExpressionStatementPositions()
+    {
+      ExpressionStatement expr = ParseUtilCSharp.ParseStatement<ExpressionStatement>("\t\t\"\" as IEnumerable<char>;", false);
+      Assert.AreEqual(new TextLocation(1, 3), expr.StartLocation);
+      Assert.AreEqual(new TextLocation(1, 27), expr.EndLocation);
+    }
+  }
 }
 

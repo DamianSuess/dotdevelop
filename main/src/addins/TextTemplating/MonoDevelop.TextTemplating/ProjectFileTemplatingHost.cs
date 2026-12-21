@@ -31,27 +31,27 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.TextTemplating
 {
-	class ProjectFileTemplatingHost : MonoDevelopTemplatingHost
-	{
-		ProjectFile file;
-		ConfigurationSelector activeConfiguration;
+  class ProjectFileTemplatingHost : MonoDevelopTemplatingHost
+  {
+    ProjectFile file;
+    ConfigurationSelector activeConfiguration;
 
-		public ProjectFileTemplatingHost (ProjectFile file, ConfigurationSelector activeConfiguration)
-		{
-			this.file = file;
-			this.activeConfiguration = activeConfiguration;
-		}
+    public ProjectFileTemplatingHost (ProjectFile file, ConfigurationSelector activeConfiguration)
+    {
+      this.file = file;
+      this.activeConfiguration = activeConfiguration;
+    }
 
-		protected override string SubstitutePlaceholders (string s)
-		{
-			var model = file.Project.GetStringTagModel (activeConfiguration);
-			return StringParserService.Parse (s, model);
-		}
+    protected override string SubstitutePlaceholders (string s)
+    {
+      var model = file.Project.GetStringTagModel (activeConfiguration);
+      return StringParserService.Parse (s, model);
+    }
 
-		protected override string ResolveAssemblyReference (string assemblyReference)
-		{
-			assemblyReference = StringParserService.Parse (assemblyReference, IdeApp.Workbench.GetStringTagModel ());
-			return base.ResolveAssemblyReference (assemblyReference);
-		}
-	}
+    protected override string ResolveAssemblyReference (string assemblyReference)
+    {
+      assemblyReference = StringParserService.Parse (assemblyReference, IdeApp.Workbench.GetStringTagModel ());
+      return base.ResolveAssemblyReference (assemblyReference);
+    }
+  }
 }

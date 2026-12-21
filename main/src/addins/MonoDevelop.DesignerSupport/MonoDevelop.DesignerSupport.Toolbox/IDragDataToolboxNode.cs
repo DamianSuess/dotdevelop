@@ -28,22 +28,22 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	/// <summary>
-	/// ToolBox node can implement this interface if it wants to add
-	/// custom format and data for that format to drag operation.
-	/// </summary>
-	public interface IDragDataToolboxNode
-	{
-		/// <summary>
-		/// List of formats that ToolboxNode wants to attach to drag.
-		/// </summary>
-		IEnumerable<string> Formats { get; }
+  /// <summary>
+  /// ToolBox node can implement this interface if it wants to add
+  /// custom format and data for that format to drag operation.
+  /// </summary>
+  public interface IDragDataToolboxNode
+  {
+    /// <summary>
+    /// List of formats that ToolboxNode wants to attach to drag.
+    /// </summary>
+    IEnumerable<string> Formats { get; }
 
-		/// <summary>
-		/// Data to be attached for specific format from <see cref="Formats"/> list.
-		/// </summary>
-		/// <param name="format"></param>
-		/// <returns></returns>
-		byte[] GetData (string format);
-	}
+    /// <summary>
+    /// Data to be attached for specific format from <see cref="Formats"/> list.
+    /// </summary>
+    /// <param name="format"></param>
+    /// <returns></returns>
+    byte[] GetData (string format);
+  }
 }

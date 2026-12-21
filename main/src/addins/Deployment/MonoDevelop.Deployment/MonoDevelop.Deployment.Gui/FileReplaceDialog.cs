@@ -31,90 +31,90 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Deployment
 {
-	
-	
-	public partial class FileReplaceDialog : Gtk.Dialog
-	{
-		
-		public FileReplaceDialog (ReplaceResponse preSelect, string sourceName, string sourceModified, string targetName, string targetModified)
-		{
-			this.Build();
-			
-			//WORKAROUND: Stetic doesn't yet support setting mnemonics in markup so had to handle it here
-			replaceLabel.MarkupWithMnemonic = GettextCatalog.GetString ("<b>_Replace with source file</b>");
-			keepLabel.MarkupWithMnemonic = GettextCatalog.GetString ("<b>_Keep existing target file</b>");
-			newestLabel.MarkupWithMnemonic = GettextCatalog.GetString ("<b>Use the _newest file</b>");
-			
-			this.sourceName.Text = sourceName;
-			this.sourceModified.Text = sourceModified;
-			this.targetName.Text = targetName;
-			this.targetModified.Text = targetModified;
-			
-			SetState (preSelect);
-			okButton.GrabFocus ();
-			
-			this.Resize (1, 1); // make window as small as widgets allow
-		}
-		
-		void SetState (ReplaceResponse response)
-		{
-			switch (response) {
-			case ReplaceResponse.Replace:
-			case ReplaceResponse.ReplaceAll:
-				radioNewest.Active = true;
-				break;
-			case ReplaceResponse.Skip:
-			case ReplaceResponse.SkipAll:
-				radioKeep.Active = true;
-				break;
-			case ReplaceResponse.ReplaceOlder:
-			case ReplaceResponse.ReplaceOlderAll:
-				radioNewest.Active = true;
-				break;
-			}
-			
-			if (response == ReplaceResponse.ReplaceOlderAll || response == ReplaceResponse.SkipAll)
-				applyAll.Active = true;
-		}
+  
+  
+  public partial class FileReplaceDialog : Gtk.Dialog
+  {
+    
+    public FileReplaceDialog (ReplaceResponse preSelect, string sourceName, string sourceModified, string targetName, string targetModified)
+    {
+      this.Build();
+      
+      //WORKAROUND: Stetic doesn't yet support setting mnemonics in markup so had to handle it here
+      replaceLabel.MarkupWithMnemonic = GettextCatalog.GetString ("<b>_Replace with source file</b>");
+      keepLabel.MarkupWithMnemonic = GettextCatalog.GetString ("<b>_Keep existing target file</b>");
+      newestLabel.MarkupWithMnemonic = GettextCatalog.GetString ("<b>Use the _newest file</b>");
+      
+      this.sourceName.Text = sourceName;
+      this.sourceModified.Text = sourceModified;
+      this.targetName.Text = targetName;
+      this.targetModified.Text = targetModified;
+      
+      SetState (preSelect);
+      okButton.GrabFocus ();
+      
+      this.Resize (1, 1); // make window as small as widgets allow
+    }
+    
+    void SetState (ReplaceResponse response)
+    {
+      switch (response) {
+      case ReplaceResponse.Replace:
+      case ReplaceResponse.ReplaceAll:
+        radioNewest.Active = true;
+        break;
+      case ReplaceResponse.Skip:
+      case ReplaceResponse.SkipAll:
+        radioKeep.Active = true;
+        break;
+      case ReplaceResponse.ReplaceOlder:
+      case ReplaceResponse.ReplaceOlderAll:
+        radioNewest.Active = true;
+        break;
+      }
+      
+      if (response == ReplaceResponse.ReplaceOlderAll || response == ReplaceResponse.SkipAll)
+        applyAll.Active = true;
+    }
 
-		protected virtual void OkClicked (object sender, System.EventArgs e)
-		{
-			ReplaceResponse response = ReplaceResponse.Abort;
-			bool all = applyAll.Active;
-			if (radioKeep.Active && all)
-				response = ReplaceResponse.SkipAll;
-			else if (radioKeep.Active)
-				response = ReplaceResponse.Skip;
-			else if (radioReplace.Active && all)
-				response = ReplaceResponse.ReplaceAll;
-			else if (radioReplace.Active)
-				response = ReplaceResponse.Replace;	
-			else if (radioNewest.Active && all)
-				response = ReplaceResponse.ReplaceOlderAll;
-			else if (radioNewest.Active)
-				response = ReplaceResponse.ReplaceOlder;
-			Respond ((int) response);
-		}
+    protected virtual void OkClicked (object sender, System.EventArgs e)
+    {
+      ReplaceResponse response = ReplaceResponse.Abort;
+      bool all = applyAll.Active;
+      if (radioKeep.Active && all)
+        response = ReplaceResponse.SkipAll;
+      else if (radioKeep.Active)
+        response = ReplaceResponse.Skip;
+      else if (radioReplace.Active && all)
+        response = ReplaceResponse.ReplaceAll;
+      else if (radioReplace.Active)
+        response = ReplaceResponse.Replace;  
+      else if (radioNewest.Active && all)
+        response = ReplaceResponse.ReplaceOlderAll;
+      else if (radioNewest.Active)
+        response = ReplaceResponse.ReplaceOlder;
+      Respond ((int) response);
+    }
 
-		void CancelClicked (object sender, System.EventArgs e)
-		{
-			Respond ((int) ReplaceResponse.Abort);
-		}
-		
-		[GLib.ConnectBefore]
-		protected virtual void DeleteActivated (object o, DeleteEventArgs args)
-		{
-			Respond ((int) ReplaceResponse.Abort);
-		}
-		
-		public enum ReplaceResponse {
-			Abort = 0,
-			Skip,
-			SkipAll,
-			Replace,
-			ReplaceAll,
-			ReplaceOlder,
-			ReplaceOlderAll
-		}
-	}
+    void CancelClicked (object sender, System.EventArgs e)
+    {
+      Respond ((int) ReplaceResponse.Abort);
+    }
+    
+    [GLib.ConnectBefore]
+    protected virtual void DeleteActivated (object o, DeleteEventArgs args)
+    {
+      Respond ((int) ReplaceResponse.Abort);
+    }
+    
+    public enum ReplaceResponse {
+      Abort = 0,
+      Skip,
+      SkipAll,
+      Replace,
+      ReplaceAll,
+      ReplaceOlder,
+      ReplaceOlderAll
+    }
+  }
 }

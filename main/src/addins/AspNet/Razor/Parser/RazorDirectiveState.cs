@@ -2,7 +2,7 @@
 // RazorDirectiveState.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -32,57 +32,57 @@ using MonoDevelop.AspNet.Razor.Dom;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public class RazorDirectiveState : RazorCodeFragmentState
-	{
-		public RazorDirective CorrespondingDirective {
-			get { return CorrespondingBlock as RazorDirective; }
-		}
+  public class RazorDirectiveState : RazorCodeFragmentState
+  {
+    public RazorDirective CorrespondingDirective {
+      get { return CorrespondingBlock as RazorDirective; }
+    }
 
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				bracketsBuilder.Clear ();
-				var directive = context.Nodes.FirstOrDefault (n => n is RazorDirective);
-				if (directive == null) {
-					if (context.PreviousState is XmlClosingTagState && CorrespondingDirective != null)
-						context.Nodes.Push (CorrespondingDirective);
-					else {
-						Debug.Fail ("Directive should be pushed before changing the state to DirectiveState");
-						return Parent;
-					}
-				} else
-					CorrespondingBlock = directive as RazorDirective;
-			}
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        bracketsBuilder.Clear ();
+        var directive = context.Nodes.FirstOrDefault (n => n is RazorDirective);
+        if (directive == null) {
+          if (context.PreviousState is XmlClosingTagState && CorrespondingDirective != null)
+            context.Nodes.Push (CorrespondingDirective);
+          else {
+            Debug.Fail ("Directive should be pushed before changing the state to DirectiveState");
+            return Parent;
+          }
+        } else
+          CorrespondingBlock = directive as RazorDirective;
+      }
 
-			if (CorrespondingDirective.IsSimpleDirective) {
-				if (c == '<')
-					IsInsideGenerics = true;
-				else if (c == '\n') {
-					StateEngineService.EndCodeFragment<RazorDirective> (context);
-					return Parent.Parent;
-				}
-				// using directives can be placed in one line, e.g. @using foo @using bar
-				else if (CorrespondingDirective.Name == "using"
-						&& !(Char.IsLetterOrDigit (c) || c == ' ' || c == '=' || c == '.')) {
-					rollback = String.Empty;
-					StateEngineService.EndCodeFragment<RazorDirective> (context, 1);
-					return Parent.Parent;
-				}
-				return null;
+      if (CorrespondingDirective.IsSimpleDirective) {
+        if (c == '<')
+          IsInsideGenerics = true;
+        else if (c == '\n') {
+          StateEngineService.EndCodeFragment<RazorDirective> (context);
+          return Parent.Parent;
+        }
+        // using directives can be placed in one line, e.g. @using foo @using bar
+        else if (CorrespondingDirective.Name == "using"
+            && !(Char.IsLetterOrDigit (c) || c == ' ' || c == '=' || c == '.')) {
+          rollback = String.Empty;
+          StateEngineService.EndCodeFragment<RazorDirective> (context, 1);
+          return Parent.Parent;
+        }
+        return null;
 
-			} else {
-				switch (c) {
-				case '{':
-					if (context.StateTag != TRANSITION)
-						return ParseOpeningBracket (c, context);
-					break;
+      } else {
+        switch (c) {
+        case '{':
+          if (context.StateTag != TRANSITION)
+            return ParseOpeningBracket (c, context);
+          break;
 
-				case '}':
-					return ParseClosingBracket<RazorDirective> (c, context, Parent.Parent);
-				}
-			}
+        case '}':
+          return ParseClosingBracket<RazorDirective> (c, context, Parent.Parent);
+        }
+      }
 
-			return base.PushChar (c, context, ref rollback);
-		}
-	}
+      return base.PushChar (c, context, ref rollback);
+    }
+  }
 }

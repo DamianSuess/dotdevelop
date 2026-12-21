@@ -28,57 +28,57 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture()]
-	public class EnumContextTests : TestBase
-	{
-		/// <summary>
-		/// Bug 2142 - Enum member list triggers completion
-		/// </summary>
-		[Test()]
-		public void Test2142 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (
+  [TestFixture()]
+  public class EnumContextTests : TestBase
+  {
+    /// <summary>
+    /// Bug 2142 - Enum member list triggers completion
+    /// </summary>
+    [Test()]
+    public void Test2142 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (
 @"enum Name {
 	$p$
 }
 ", provider => {
-				Assert.AreEqual (0, provider.Count);
-			});
-		}
-		
-		[Test()]
-		public void Test2142Case2 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (
+        Assert.AreEqual (0, provider.Count);
+      });
+    }
+    
+    [Test()]
+    public void Test2142Case2 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (
 @"enum Name {
 	Foo,
 	Bar,
 	$p$
 }
 ", provider => {
-				Assert.AreEqual (0, provider.Count);
-			});
-		}
+        Assert.AreEqual (0, provider.Count);
+      });
+    }
 
 
-		[Test()]
-		public void TestEnumAssignment ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (
+    [Test()]
+    public void TestEnumAssignment ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (
 @"enum Name {
 	Member
 	$, B = M$
 }
 ", provider => {
-				Assert.IsNotNull (provider.Find ("Member"), "value 'Member' not found.");
-				Assert.IsNotNull (provider.Find ("Name"), "type 'Name' not found.");
-			});
-		}
-		
-		[Test()]
-		public void TestEnumFlags ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (
+        Assert.IsNotNull (provider.Find ("Member"), "value 'Member' not found.");
+        Assert.IsNotNull (provider.Find ("Name"), "type 'Name' not found.");
+      });
+    }
+    
+    [Test()]
+    public void TestEnumFlags ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (
 @"using System;
 [Flags]
 enum Name {
@@ -87,17 +87,17 @@ enum Name {
 	Combined = Flag1 $| F$
 }
 ", provider => {
-				Assert.IsNotNull (provider.Find ("Flag1"), "value 'Flag1' not found.");
-				Assert.IsNotNull (provider.Find ("Flag2"), "value 'Flag2' not found.");
-				Assert.IsNotNull (provider.Find ("Name"), "type 'Name' not found.");
-			});
-		}
+        Assert.IsNotNull (provider.Find ("Flag1"), "value 'Flag1' not found.");
+        Assert.IsNotNull (provider.Find ("Flag2"), "value 'Flag2' not found.");
+        Assert.IsNotNull (provider.Find ("Name"), "type 'Name' not found.");
+      });
+    }
 
-		
-		[Test()]
-		public void TestEnumInitializerContinuation()
-		{
-			CodeCompletionBugTests.CombinedProviderTest(
+    
+    [Test()]
+    public void TestEnumInitializerContinuation()
+    {
+      CodeCompletionBugTests.CombinedProviderTest(
 @"using System;
 [Flags]
 enum Name {
@@ -106,49 +106,49 @@ enum Name {
 	Combined $= Name.$
 }
 ", provider => {
-				Assert.IsNotNull(provider.Find("Flag1"), "value 'Flag1' not found.");
-				Assert.IsNotNull(provider.Find("Flag2"), "value 'Flag2' not found.");
-			});
-		}
+        Assert.IsNotNull(provider.Find("Flag1"), "value 'Flag1' not found.");
+        Assert.IsNotNull(provider.Find("Flag2"), "value 'Flag2' not found.");
+      });
+    }
 
-		[Test()]
-		public void TestEnumBaseTypes()
-		{
-			string[] integralTypes = { "byte", "sbyte", "short", "int", "long", "ushort", "uint", "ulong" };
-			CodeCompletionBugTests.CombinedProviderTest(
+    [Test()]
+    public void TestEnumBaseTypes()
+    {
+      string[] integralTypes = { "byte", "sbyte", "short", "int", "long", "ushort", "uint", "ulong" };
+      CodeCompletionBugTests.CombinedProviderTest(
 @"using System;
 enum Name : $b$
 {
 	Flag1
 }
 ", provider => {
-				foreach (var type in integralTypes)
-					Assert.IsNotNull(provider.Find(type), "value '" + type + "' not found.");
-				Assert.IsNull(provider.Find("char"), "type 'char' found.");
-			});
-		}
+        foreach (var type in integralTypes)
+          Assert.IsNotNull(provider.Find(type), "value '" + type + "' not found.");
+        Assert.IsNull(provider.Find("char"), "type 'char' found.");
+      });
+    }
 
-		[Test()]
-		public void TestEnumBaseTypesAutoPopup()
-		{
-			string[] integralTypes = { "byte", "sbyte", "short", "int", "long", "ushort", "uint", "ulong" };
-			var provider = CodeCompletionBugTests.CreateProvider(
+    [Test()]
+    public void TestEnumBaseTypesAutoPopup()
+    {
+      string[] integralTypes = { "byte", "sbyte", "short", "int", "long", "ushort", "uint", "ulong" };
+      var provider = CodeCompletionBugTests.CreateProvider(
 @"using System;
 $enum Name : $
 ");
-			foreach (var type in integralTypes)
-				Assert.IsNotNull(provider.Find(type), "value '" + type + "' not found.");
-			Assert.IsNull(provider.Find("char"), "type 'char' found.");
-		}
+      foreach (var type in integralTypes)
+        Assert.IsNotNull(provider.Find(type), "value '" + type + "' not found.");
+      Assert.IsNull(provider.Find("char"), "type 'char' found.");
+    }
 
-		/// <summary>
-		/// Bug 5444 - Missing completion values when declaring enum 
-		/// </summary>
-		[Test()]
-		public void Test5444 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (
-				@"enum Foo
+    /// <summary>
+    /// Bug 5444 - Missing completion values when declaring enum 
+    /// </summary>
+    [Test()]
+    public void Test5444 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (
+        @"enum Foo
 {
     Bar = 1 << 0,
     Baz = 1 << 1,
@@ -156,16 +156,16 @@ $enum Name : $
 }
 
 ", provider => {
-				Assert.IsNotNull(provider.Find("Bar"), "value 'Bar' not found.");
-				Assert.IsNotNull(provider.Find("Baz"), "value 'Baz' not found.");
-			});
-		}
+        Assert.IsNotNull(provider.Find("Bar"), "value 'Bar' not found.");
+        Assert.IsNotNull(provider.Find("Baz"), "value 'Baz' not found.");
+      });
+    }
 
-		[Test()]
-		public void Test5444Case2 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (
-				@"enum Foo
+    [Test()]
+    public void Test5444Case2 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (
+        @"enum Foo
 {
     Bar = 1 << 0,
     Baz = 1 << 1,
@@ -173,9 +173,9 @@ $enum Name : $
 }
 
 ", provider => {
-				Assert.IsNotNull(provider.Find("Bar"), "value 'Bar' not found.");
-				Assert.IsNotNull(provider.Find("Baz"), "value 'Baz' not found.");
-			});
-		}
-	}
+        Assert.IsNotNull(provider.Find("Bar"), "value 'Bar' not found.");
+        Assert.IsNotNull(provider.Find("Baz"), "value 'Baz' not found.");
+      });
+    }
+  }
 }

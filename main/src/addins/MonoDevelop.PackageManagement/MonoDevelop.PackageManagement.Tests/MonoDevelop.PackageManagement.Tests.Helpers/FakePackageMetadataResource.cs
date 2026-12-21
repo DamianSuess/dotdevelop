@@ -36,43 +36,43 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakePackageMetadataResource : PackageMetadataResource
-	{
-		public override Task<IEnumerable<IPackageSearchMetadata>> GetMetadataAsync (string packageId, bool includePrerelease, bool includeUnlisted, SourceCacheContext sourceCacheContext, ILogger log, CancellationToken token)
-		{
-			var packages = packageMetadataList.Where (p => IsMatch (p, packageId, includePrerelease));
-			return Task.FromResult (packages);
-		}
+  public class FakePackageMetadataResource : PackageMetadataResource
+  {
+    public override Task<IEnumerable<IPackageSearchMetadata>> GetMetadataAsync (string packageId, bool includePrerelease, bool includeUnlisted, SourceCacheContext sourceCacheContext, ILogger log, CancellationToken token)
+    {
+      var packages = packageMetadataList.Where (p => IsMatch (p, packageId, includePrerelease));
+      return Task.FromResult (packages);
+    }
 
-		public override Task<IPackageSearchMetadata> GetMetadataAsync (PackageIdentity package, SourceCacheContext sourceCacheContext, ILogger log, CancellationToken token)
-		{
-			var metadata = packageMetadataList.Where (p => IsMatch (p, package.Id, true)).FirstOrDefault ();
-			return Task.FromResult (metadata);
-		}
+    public override Task<IPackageSearchMetadata> GetMetadataAsync (PackageIdentity package, SourceCacheContext sourceCacheContext, ILogger log, CancellationToken token)
+    {
+      var metadata = packageMetadataList.Where (p => IsMatch (p, package.Id, true)).FirstOrDefault ();
+      return Task.FromResult (metadata);
+    }
 
-		static bool IsMatch (IPackageSearchMetadata package, string packageId, bool includePrerelease)
-		{
-			if (package.Identity.Id == packageId) {
-				if (package.Identity.Version.IsPrerelease) {
-					return includePrerelease;
-				}
-				return true;
-			}
-			return false;
-		}
+    static bool IsMatch (IPackageSearchMetadata package, string packageId, bool includePrerelease)
+    {
+      if (package.Identity.Id == packageId) {
+        if (package.Identity.Version.IsPrerelease) {
+          return includePrerelease;
+        }
+        return true;
+      }
+      return false;
+    }
 
-		List<IPackageSearchMetadata> packageMetadataList = new List<IPackageSearchMetadata> ();
+    List<IPackageSearchMetadata> packageMetadataList = new List<IPackageSearchMetadata> ();
 
-		public FakePackageSearchMetadata AddPackageMetadata (string id, string version)
-		{
-			var metadata = new FakePackageSearchMetadata {
-				Identity = new PackageIdentity (id, new NuGetVersion (version))
-			};
+    public FakePackageSearchMetadata AddPackageMetadata (string id, string version)
+    {
+      var metadata = new FakePackageSearchMetadata {
+        Identity = new PackageIdentity (id, new NuGetVersion (version))
+      };
 
-			packageMetadataList.Add (metadata);
+      packageMetadataList.Add (metadata);
 
-			return metadata;
-		}
-	}
+      return metadata;
+    }
+  }
 }
 

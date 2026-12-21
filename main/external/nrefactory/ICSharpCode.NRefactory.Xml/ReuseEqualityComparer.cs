@@ -21,32 +21,32 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.Xml
 {
-	/// <summary>
-	/// Determines whether two objects are identical (one is a reused version of the other).
-	/// </summary>
-	public class ReuseEqualityComparer : IEqualityComparer<AXmlObject>
-	{
-		/// <summary>
-		/// Determines whether two objects are identical (one is a reused version of the other).
-		/// </summary>
-		public bool Equals(AXmlObject x, AXmlObject y)
-		{
-			if (x == y)
-				return true;
-			if (x == null || y == null)
-				return false;
-			return x.internalObject == y.internalObject;
-		}
-		
-		/// <summary>
-		/// Gets the object's hash code so that reused versions of an object have the same hash code.
-		/// </summary>
-		public int GetHashCode(AXmlObject obj)
-		{
-			if (obj == null)
-				return 0;
-			else
-				return obj.internalObject.GetHashCode();
-		}
-	}
+  /// <summary>
+  /// Determines whether two objects are identical (one is a reused version of the other).
+  /// </summary>
+  public class ReuseEqualityComparer : IEqualityComparer<AXmlObject>
+  {
+    /// <summary>
+    /// Determines whether two objects are identical (one is a reused version of the other).
+    /// </summary>
+    public bool Equals(AXmlObject x, AXmlObject y)
+    {
+      if (x == y)
+        return true;
+      if (x == null || y == null)
+        return false;
+      return x.internalObject == y.internalObject;
+    }
+    
+    /// <summary>
+    /// Gets the object's hash code so that reused versions of an object have the same hash code.
+    /// </summary>
+    public int GetHashCode(AXmlObject obj)
+    {
+      if (obj == null)
+        return 0;
+      else
+        return obj.internalObject.GetHashCode();
+    }
+  }
 }

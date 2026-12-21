@@ -2,8 +2,8 @@
 // Unit tests for AvoidUnsealedConcreteAttributesRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Daniel Abramov <ex@vingrad.ru>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) Daniel Abramov
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
@@ -36,91 +36,91 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	internal class NotAttribute {
-	}
+  internal class NotAttribute {
+  }
 
-	internal class AnAttribute : Attribute {
-	}
+  internal class AnAttribute : Attribute {
+  }
 
-	internal sealed class SealedAttributeInheritsAnAttribute : AnAttribute {
-	}
+  internal sealed class SealedAttributeInheritsAnAttribute : AnAttribute {
+  }
 
-	internal sealed class SealedAttribute : Attribute {
-	}
+  internal sealed class SealedAttribute : Attribute {
+  }
 
-	internal abstract class AbstractAttribute : Attribute {
-	}
+  internal abstract class AbstractAttribute : Attribute {
+  }
 
-	[TestFixture]
-	public class AvoidUnsealedConcreteAttributesTest : TypeRuleTestFixture<AvoidUnsealedConcreteAttributesRule> {
+  [TestFixture]
+  public class AvoidUnsealedConcreteAttributesTest : TypeRuleTestFixture<AvoidUnsealedConcreteAttributesRule> {
 
-		[TestFixtureSetUp]
-		public void SetUp ()
-		{
-			Runner.Engines.Subscribe ("Gendarme.Framework.Engines.SuppressMessageEngine");
-		}
-		
-		[Test]
-		public void TestAbstractAttribute ()
-		{
-			AssertRuleSuccess<AbstractAttribute> ();
-		}
+    [TestFixtureSetUp]
+    public void SetUp ()
+    {
+      Runner.Engines.Subscribe ("Gendarme.Framework.Engines.SuppressMessageEngine");
+    }
+    
+    [Test]
+    public void TestAbstractAttribute ()
+    {
+      AssertRuleSuccess<AbstractAttribute> ();
+    }
 
-		[Test]
-		public void TestAnAttribute ()
-		{
-			AssertRuleFailure<AnAttribute> (1);
-		}
+    [Test]
+    public void TestAnAttribute ()
+    {
+      AssertRuleFailure<AnAttribute> (1);
+    }
 
-		[Test]
-		public void TestNotAttribute ()
-		{
-			AssertRuleDoesNotApply<NotAttribute> ();
-		}
+    [Test]
+    public void TestNotAttribute ()
+    {
+      AssertRuleDoesNotApply<NotAttribute> ();
+    }
 
-		[Test]
-		public void TestSealedAttribute ()
-		{
-			AssertRuleSuccess<SealedAttribute> ();
-		}
+    [Test]
+    public void TestSealedAttribute ()
+    {
+      AssertRuleSuccess<SealedAttribute> ();
+    }
 
-		[Test]
-		public void TestSealedAttributeInheritsAnAttribute ()
-		{
-			AssertRuleSuccess<SealedAttributeInheritsAnAttribute> ();
-		}
+    [Test]
+    public void TestSealedAttributeInheritsAnAttribute ()
+    {
+      AssertRuleSuccess<SealedAttributeInheritsAnAttribute> ();
+    }
 
-		public class FxCopTest {
+    public class FxCopTest {
 
-			// CA1813
-			public class AvoidUnsealedAttributes {
+      // CA1813
+      public class AvoidUnsealedAttributes {
 
-				public class Fail : Attribute {
-				}
+        public class Fail : Attribute {
+        }
 
-				// manually suppressed - no MessageId
-				[SuppressMessage ("Microsoft.Performance", "CA1813:AvoidUnsealedAttributes")]
-				public class ManuallySuppressed : Attribute {
-				}
+        // manually suppressed - no MessageId
+        [SuppressMessage ("Microsoft.Performance", "CA1813:AvoidUnsealedAttributes")]
+        public class ManuallySuppressed : Attribute {
+        }
 
-				// automatically suppressed using VS2010
-				[System.Diagnostics.CodeAnalysis.SuppressMessage ("Microsoft.Performance", "CA1813:AvoidUnsealedAttributes")]
-				public class AutomaticallySuppressed : Attribute {
-				}
+        // automatically suppressed using VS2010
+        [System.Diagnostics.CodeAnalysis.SuppressMessage ("Microsoft.Performance", "CA1813:AvoidUnsealedAttributes")]
+        public class AutomaticallySuppressed : Attribute {
+        }
 
-				// automatically suppressed using VS2010 (see GlobalSupressions.cs)
-				public class GloballySuppressed : Attribute {
-				}
-			}
-		}
+        // automatically suppressed using VS2010 (see GlobalSupressions.cs)
+        public class GloballySuppressed : Attribute {
+        }
+      }
+    }
 
-		[Test]
-		public void CA1813 ()
-		{
-			AssertRuleFailure<FxCopTest.AvoidUnsealedAttributes.Fail> (1);
-			AssertRuleDoesNotApply<FxCopTest.AvoidUnsealedAttributes.ManuallySuppressed> ();
-			AssertRuleDoesNotApply<FxCopTest.AvoidUnsealedAttributes.AutomaticallySuppressed> ();
-			AssertRuleDoesNotApply<FxCopTest.AvoidUnsealedAttributes.GloballySuppressed> ();
-		}
-	}
+    [Test]
+    public void CA1813 ()
+    {
+      AssertRuleFailure<FxCopTest.AvoidUnsealedAttributes.Fail> (1);
+      AssertRuleDoesNotApply<FxCopTest.AvoidUnsealedAttributes.ManuallySuppressed> ();
+      AssertRuleDoesNotApply<FxCopTest.AvoidUnsealedAttributes.AutomaticallySuppressed> ();
+      AssertRuleDoesNotApply<FxCopTest.AvoidUnsealedAttributes.GloballySuppressed> ();
+    }
+  }
 }

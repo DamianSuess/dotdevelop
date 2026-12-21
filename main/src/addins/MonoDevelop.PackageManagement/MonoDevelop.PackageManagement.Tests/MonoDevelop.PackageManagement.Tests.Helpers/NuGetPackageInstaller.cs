@@ -33,27 +33,27 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public static class NuGetPackageInstaller
-	{
-		public static async Task InstallPackages (Solution solution, IList<PackageReferencesForCreatedProject> packages)
-		{
-			var actions = await Runtime.RunInMainThread (() => {
-				var installer = new ProjectTemplateNuGetPackageInstaller ();
-				return installer.CreateInstallPackageActions (solution, packages);
-			});
+  public static class NuGetPackageInstaller
+  {
+    public static async Task InstallPackages (Solution solution, IList<PackageReferencesForCreatedProject> packages)
+    {
+      var actions = await Runtime.RunInMainThread (() => {
+        var installer = new ProjectTemplateNuGetPackageInstaller ();
+        return installer.CreateInstallPackageActions (solution, packages);
+      });
 
-			if (!actions.Any ())
-				return;
+      if (!actions.Any ())
+        return;
 
-			await Task.Run (() => {
-				foreach (var action in actions) {
-					var installAction = action as InstallNuGetPackageAction;
-					if (installAction != null)
-						installAction.LicensesMustBeAccepted = false;
+      await Task.Run (() => {
+        foreach (var action in actions) {
+          var installAction = action as InstallNuGetPackageAction;
+          if (installAction != null)
+            installAction.LicensesMustBeAccepted = false;
 
-					action.Execute ();
-				}
-			});
-		}
-	}
+          action.Execute ();
+        }
+      });
+    }
+  }
 }

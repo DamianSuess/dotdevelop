@@ -33,39 +33,39 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class AssemblyResourceFolderNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(AssemblyResourceFolder); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return "Resources";
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			nodeInfo.Label = MonoDevelop.Core.GettextCatalog.GetString ("Resources");
-			nodeInfo.Icon       = Context.GetIcon (Stock.OpenResourceFolder);
-			nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedResourceFolder);
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
-		{
-			var resourceFolder = (AssemblyResourceFolder)dataObject;
-			ctx.AddChildren (resourceFolder.Resources);
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
+  class AssemblyResourceFolderNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(AssemblyResourceFolder); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return "Resources";
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      nodeInfo.Label = MonoDevelop.Core.GettextCatalog.GetString ("Resources");
+      nodeInfo.Icon       = Context.GetIcon (Stock.OpenResourceFolder);
+      nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedResourceFolder);
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
+    {
+      var resourceFolder = (AssemblyResourceFolder)dataObject;
+      ctx.AddChildren (resourceFolder.Resources);
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
 
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			return -100;
-		}
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      return -100;
+    }
 
-	}
+  }
 }

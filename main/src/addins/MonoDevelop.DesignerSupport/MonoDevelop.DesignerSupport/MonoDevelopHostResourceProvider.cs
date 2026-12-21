@@ -34,37 +34,37 @@ using static Xamarin.PropertyEditing.Mac.NamedResources;
 
 namespace MonoDevelop.DesignerSupport
 {
-	internal class MonoDevelopHostResourceProvider : HostResourceProvider
-	{
-		public MonoDevelopHostResourceProvider ()
-		{
-			CurrentAppearance = NSAppearance.GetAppearance (IdeApp.Preferences.UserInterfaceTheme == Theme.Dark ? NSAppearance.NameDarkAqua : NSAppearance.NameAqua);
-		}
+  internal class MonoDevelopHostResourceProvider : HostResourceProvider
+  {
+    public MonoDevelopHostResourceProvider ()
+    {
+      CurrentAppearance = NSAppearance.GetAppearance (IdeApp.Preferences.UserInterfaceTheme == Theme.Dark ? NSAppearance.NameDarkAqua : NSAppearance.NameAqua);
+    }
 
-		public override NSColor GetNamedColor (string name)
-		{
-			switch (name) {
-			case Checkerboard0Color:
-				return Styles.PropertyPad.Checkerboard0;
-			case Checkerboard1Color:
-				return Styles.PropertyPad.Checkerboard1;
-			case DescriptionLabelColor:
-				return NSColor.SecondaryLabelColor;
-			case ForegroundColor:
-				return (HslColor)Ide.Gui.Styles.BaseForegroundColor;
-			case PadBackgroundColor:
-				return (HslColor)Ide.Gui.Styles.PadBackground;
-			case PanelTabBackground:
-				return Styles.PropertyPad.PanelTabBackground;
-			case TabBorderColor:
-				return Styles.PropertyPad.TabBorderColor;
-			case ValueBlockBackgroundColor:
-				return Styles.PropertyPad.ValueBlockBackgroundColor;
-			case FrameBoxButtonBackgroundColor:
-				return Styles.PropertyPad.FrameBoxButtonBackgroundColor;
-			}
-			return NSColor.FromName (name);
-		}
-	}
+    public override NSColor GetNamedColor (string name)
+    {
+      switch (name) {
+      case Checkerboard0Color:
+        return Styles.PropertyPad.Checkerboard0;
+      case Checkerboard1Color:
+        return Styles.PropertyPad.Checkerboard1;
+      case DescriptionLabelColor:
+        return NSColor.SecondaryLabelColor;
+      case ForegroundColor:
+        return (HslColor)Ide.Gui.Styles.BaseForegroundColor;
+      case PadBackgroundColor:
+        return (HslColor)Ide.Gui.Styles.PadBackground;
+      case PanelTabBackground:
+        return Styles.PropertyPad.PanelTabBackground;
+      case TabBorderColor:
+        return Styles.PropertyPad.TabBorderColor;
+      case ValueBlockBackgroundColor:
+        return Styles.PropertyPad.ValueBlockBackgroundColor;
+      case FrameBoxButtonBackgroundColor:
+        return Styles.PropertyPad.FrameBoxButtonBackgroundColor;
+      }
+      return NSColor.FromName (name);
+    }
+  }
 }
 #endif

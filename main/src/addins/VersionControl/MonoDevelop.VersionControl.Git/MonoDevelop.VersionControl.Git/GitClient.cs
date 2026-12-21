@@ -26,7 +26,7 @@
 
 namespace MonoDevelop.VersionControl.Git
 {
-	sealed class GitClient : GitVersionControl
-	{
-	}
+  sealed class GitClient : GitVersionControl
+  {
+  }
 }

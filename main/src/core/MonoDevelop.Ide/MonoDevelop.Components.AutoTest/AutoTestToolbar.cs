@@ -30,100 +30,100 @@ using MonoDevelop.Components.AutoTest.Results;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	public class AutoTestToolbar : MarshalByRefObject
-	{
-		AutoTestSession session;
-		readonly Func<AppQuery, AppQuery> selectorViewQuery = c => c.Marked ("MonoDevelop.MacIntegration.MainToolbar.SelectorView+PathSelectorView");
+  public class AutoTestToolbar : MarshalByRefObject
+  {
+    AutoTestSession session;
+    readonly Func<AppQuery, AppQuery> selectorViewQuery = c => c.Marked ("MonoDevelop.MacIntegration.MainToolbar.SelectorView+PathSelectorView");
 
-		public AutoTestToolbar (AutoTestSession session)
-		{
-			this.session = session;
-		}
+    public AutoTestToolbar (AutoTestSession session)
+    {
+      this.session = session;
+    }
 
-		public  AppResult SelectorViewControl {
-			get {
-				var c = session.CreateNewQuery ();
-				c = selectorViewQuery (c);
-				var queryResult = session.ExecuteQuery (c);
+    public  AppResult SelectorViewControl {
+      get {
+        var c = session.CreateNewQuery ();
+        c = selectorViewQuery (c);
+        var queryResult = session.ExecuteQuery (c);
 
-				return queryResult [0];
-			}
-		}
+        return queryResult [0];
+      }
+    }
 
-		public string GetActiveConfiguration ()
-		{
-			#if MAC
-			return (SelectorViewControl as NSObjectResult).GetActiveConfiguration ()?.DisplayString;
-			#else
-			return null;
-			#endif
+    public string GetActiveConfiguration ()
+    {
+      #if MAC
+      return (SelectorViewControl as NSObjectResult).GetActiveConfiguration ()?.DisplayString;
+      #else
+      return null;
+      #endif
 
-		}
+    }
 
-		public string GetActiveExecutionTarget ()
-		{
-			#if MAC
-			return (SelectorViewControl as NSObjectResult).GetActiveRuntime ()?.DisplayString;
-			#else
-			return null;
-			#endif
-		}
+    public string GetActiveExecutionTarget ()
+    {
+      #if MAC
+      return (SelectorViewControl as NSObjectResult).GetActiveRuntime ()?.DisplayString;
+      #else
+      return null;
+      #endif
+    }
 
-		public string[] GetConfigurations ()
-		{
-			#if MAC
-			return (SelectorViewControl as NSObjectResult).GetConfigurationModels ().Select (m => $"{m.DisplayString}").ToArray();
-			#else
-			return null;
-			#endif
-		}
+    public string[] GetConfigurations ()
+    {
+      #if MAC
+      return (SelectorViewControl as NSObjectResult).GetConfigurationModels ().Select (m => $"{m.DisplayString}").ToArray();
+      #else
+      return null;
+      #endif
+    }
 
-		public string[] GetExecutionTargets ()
-		{
-			#if MAC
-			return (SelectorViewControl as NSObjectResult).GetRuntimeModels ().Select (m => $"{m.FullDisplayString}").ToArray ();
-			#else
-			return null;
-			#endif
-		}
+    public string[] GetExecutionTargets ()
+    {
+      #if MAC
+      return (SelectorViewControl as NSObjectResult).GetRuntimeModels ().Select (m => $"{m.FullDisplayString}").ToArray ();
+      #else
+      return null;
+      #endif
+    }
 
-		public string[] GetStartupProjects ()
-		{
-			#if MAC
-			return (SelectorViewControl as NSObjectResult).GetStartupProjectNames ();
-			#else
-			return null;
-			#endif
-		}
+    public string[] GetStartupProjects ()
+    {
+      #if MAC
+      return (SelectorViewControl as NSObjectResult).GetStartupProjectNames ();
+      #else
+      return null;
+      #endif
+    }
 
-		public string GetStatusMessage ()
-		{
-			return (string)session.GetGlobalValue ("MonoDevelop.Ide.IdeApp.Workbench.RootWindow.StatusBar.text");
-		}
+    public string GetStatusMessage ()
+    {
+      return (string)session.GetGlobalValue ("MonoDevelop.Ide.IdeApp.Workbench.RootWindow.StatusBar.text");
+    }
 
-		public string GetActiveStartupProject ()
-		{
-			#if MAC
-			return (SelectorViewControl as NSObjectResult).GetActiveStartupProject ();
-			#else
-			return null;
-			#endif
-		}
+    public string GetActiveStartupProject ()
+    {
+      #if MAC
+      return (SelectorViewControl as NSObjectResult).GetActiveStartupProject ();
+      #else
+      return null;
+      #endif
+    }
 
-		public Dictionary<ExecutionInfoKeys, string> GetExecutionInfo ()
-		{
-			var info = new Dictionary<ExecutionInfoKeys, string> (3);
-			info.Add (ExecutionInfoKeys.StartupProject, GetActiveStartupProject ());
-			info.Add (ExecutionInfoKeys.ActiveConfiguration, GetActiveConfiguration ());
-			info.Add (ExecutionInfoKeys.ActiveExecitionTarget, GetActiveExecutionTarget ());
-			return info;
-		}
+    public Dictionary<ExecutionInfoKeys, string> GetExecutionInfo ()
+    {
+      var info = new Dictionary<ExecutionInfoKeys, string> (3);
+      info.Add (ExecutionInfoKeys.StartupProject, GetActiveStartupProject ());
+      info.Add (ExecutionInfoKeys.ActiveConfiguration, GetActiveConfiguration ());
+      info.Add (ExecutionInfoKeys.ActiveExecitionTarget, GetActiveExecutionTarget ());
+      return info;
+    }
 
-		public enum ExecutionInfoKeys
-		{
-			StartupProject,
-			ActiveConfiguration,
-			ActiveExecitionTarget
-		}
-	}
+    public enum ExecutionInfoKeys
+    {
+      StartupProject,
+      ActiveConfiguration,
+      ActiveExecitionTarget
+    }
+  }
 }

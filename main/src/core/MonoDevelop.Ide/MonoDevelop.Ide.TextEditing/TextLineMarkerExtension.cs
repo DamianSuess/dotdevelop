@@ -33,8 +33,8 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.TextEditing
 {
-	public abstract class TextLineMarkerExtension: FileLineExtension
-	{
-		public abstract ITextLineMarker CreateMarker ();
-	}
+  public abstract class TextLineMarkerExtension: FileLineExtension
+  {
+    public abstract ITextLineMarker CreateMarker ();
+  }
 }

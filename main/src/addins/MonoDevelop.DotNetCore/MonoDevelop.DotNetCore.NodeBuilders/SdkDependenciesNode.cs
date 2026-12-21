@@ -32,75 +32,75 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class SdkDependenciesNode
-	{
-		public static readonly string NodeName = "SdkDependencies";
+  class SdkDependenciesNode
+  {
+    public static readonly string NodeName = "SdkDependencies";
 
-		public SdkDependenciesNode (DependenciesNode parentNode)
-		{
-			ParentNode = parentNode;
-		}
+    public SdkDependenciesNode (DependenciesNode parentNode)
+    {
+      ParentNode = parentNode;
+    }
 
-		public SdkDependenciesNode (TargetFrameworkNode frameworkNode)
-		{
-			FrameworkNode = frameworkNode;
-			ParentNode = frameworkNode.DependenciesNode;
-		}
+    public SdkDependenciesNode (TargetFrameworkNode frameworkNode)
+    {
+      FrameworkNode = frameworkNode;
+      ParentNode = frameworkNode.DependenciesNode;
+    }
 
-		internal DotNetProject Project {
-			get { return ParentNode.Project; }
-		}
+    internal DotNetProject Project {
+      get { return ParentNode.Project; }
+    }
 
-		internal DependenciesNode ParentNode { get; private set; }
-		internal TargetFrameworkNode FrameworkNode { get; private set; }
+    internal DependenciesNode ParentNode { get; private set; }
+    internal TargetFrameworkNode FrameworkNode { get; private set; }
 
-		public string GetLabel ()
-		{
-			return GettextCatalog.GetString ("SDK");
-		}
+    public string GetLabel ()
+    {
+      return GettextCatalog.GetString ("SDK");
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			return string.Empty;
-		}
+    public string GetSecondaryLabel ()
+    {
+      return string.Empty;
+    }
 
-		public IconId Icon {
-			get { return Stock.OpenReferenceFolder; }
-		}
+    public IconId Icon {
+      get { return Stock.OpenReferenceFolder; }
+    }
 
-		public IconId ClosedIcon {
-			get { return Stock.ClosedReferenceFolder; }
-		}
+    public IconId ClosedIcon {
+      get { return Stock.ClosedReferenceFolder; }
+    }
 
-		public bool LoadedDependencies {
-			get { return ParentNode.PackageDependencyCache.LoadedDependencies; }
-		}
+    public bool LoadedDependencies {
+      get { return ParentNode.PackageDependencyCache.LoadedDependencies; }
+    }
 
-		public IEnumerable<PackageDependencyNode> GetChildNodes ()
-		{
-			if (FrameworkNode != null) {
-				return FrameworkNode.GetDependencyNodes (sdkDependencies: true);
-			} else {
-				// Projects sometimes return no dependencies from MSBuild initially so
-				// add the default nodes until the dependencies are updated.
-				return GetDefaultNodes ();
-			}
-		}
+    public IEnumerable<PackageDependencyNode> GetChildNodes ()
+    {
+      if (FrameworkNode != null) {
+        return FrameworkNode.GetDependencyNodes (sdkDependencies: true);
+      } else {
+        // Projects sometimes return no dependencies from MSBuild initially so
+        // add the default nodes until the dependencies are updated.
+        return GetDefaultNodes ();
+      }
+    }
 
-		/// <summary>
-		/// Returns a SDK node for the project whilst the package dependencies are still loading.
-		/// </summary>
-		public IEnumerable<PackageDependencyNode> GetDefaultNodes ()
-		{
-			if (Project.TargetFramework.IsNetCoreApp ())
-				yield return new PackageDependencyNode (ParentNode, "Microsoft.NETCore.App", true, true);
-			else if (Project.TargetFramework.IsNetStandard ())
-				yield return new PackageDependencyNode (ParentNode, "NETStandard.Library", true, true);
-		}
+    /// <summary>
+    /// Returns a SDK node for the project whilst the package dependencies are still loading.
+    /// </summary>
+    public IEnumerable<PackageDependencyNode> GetDefaultNodes ()
+    {
+      if (Project.TargetFramework.IsNetCoreApp ())
+        yield return new PackageDependencyNode (ParentNode, "Microsoft.NETCore.App", true, true);
+      else if (Project.TargetFramework.IsNetStandard ())
+        yield return new PackageDependencyNode (ParentNode, "NETStandard.Library", true, true);
+    }
 
-		public bool HasChildNodes ()
-		{
-			return GetChildNodes ().Any ();
-		}
-	}
+    public bool HasChildNodes ()
+    {
+      return GetChildNodes ().Any ();
+    }
+  }
 }

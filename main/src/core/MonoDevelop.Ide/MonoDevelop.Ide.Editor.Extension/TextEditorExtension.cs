@@ -35,94 +35,94 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public abstract class TextEditorExtension : ICommandRouter, IDisposable
-	{
-		public DocumentContext DocumentContext {
-			get;
-			protected set;
-		}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public abstract class TextEditorExtension : ICommandRouter, IDisposable
+  {
+    public DocumentContext DocumentContext {
+      get;
+      protected set;
+    }
 
-		public TextEditor Editor {
-			get;
-			protected set;
-		}
+    public TextEditor Editor {
+      get;
+      protected set;
+    }
 
-		internal TextEditorExtension Next {
-			get;
-			set;
-		}
+    internal TextEditorExtension Next {
+      get;
+      set;
+    }
 
-		protected internal void Initialize (TextEditor editor, DocumentContext context)
-		{
-			if (editor == null)
-				throw new ArgumentNullException ("editor");
-			if (context == null)
-				throw new ArgumentNullException ("context");
-			if (DocumentContext != null)
-				throw new InvalidOperationException ("Extension is already initialized.");
-			DocumentContext = context;
-			Editor = editor;
-			Initialize ();
-		}
+    protected internal void Initialize (TextEditor editor, DocumentContext context)
+    {
+      if (editor == null)
+        throw new ArgumentNullException ("editor");
+      if (context == null)
+        throw new ArgumentNullException ("context");
+      if (DocumentContext != null)
+        throw new InvalidOperationException ("Extension is already initialized.");
+      DocumentContext = context;
+      Editor = editor;
+      Initialize ();
+    }
 
-		protected virtual void Initialize ()
-		{
-		}
+    protected virtual void Initialize ()
+    {
+    }
 
-		public virtual bool IsValidInContext (DocumentContext context)
-		{
-			return true;
-		}
+    public virtual bool IsValidInContext (DocumentContext context)
+    {
+      return true;
+    }
 
-		/// <summary>
-		/// Return true if the key press should be processed by the editor.
-		/// When a key is pressed, and before the key is processed by the editor, this method will be invoked.
-		/// </summary>
-		public virtual bool KeyPress (KeyDescriptor descriptor)
-		{
-			return Next == null || Next.KeyPress (descriptor);
-		}
+    /// <summary>
+    /// Return true if the key press should be processed by the editor.
+    /// When a key is pressed, and before the key is processed by the editor, this method will be invoked.
+    /// </summary>
+    public virtual bool KeyPress (KeyDescriptor descriptor)
+    {
+      return Next == null || Next.KeyPress (descriptor);
+    }
 
-		public virtual void Dispose ()
-		{
-			Editor = null;
-			DocumentContext = null;
-		}
+    public virtual void Dispose ()
+    {
+      Editor = null;
+      DocumentContext = null;
+    }
 
-		void CheckInitialized ()
-		{
-			if (DocumentContext == null)
-				throw new InvalidOperationException ("Editor extension not yet initialized");
-		}
+    void CheckInitialized ()
+    {
+      if (DocumentContext == null)
+        throw new InvalidOperationException ("Editor extension not yet initialized");
+    }
 
-		object ICommandRouter.GetNextCommandTarget ()
-		{
-			return Next;
-		}
+    object ICommandRouter.GetNextCommandTarget ()
+    {
+      return Next;
+    }
 
-		internal protected virtual object OnGetContent (Type type)
-		{
-			if (type.IsInstanceOfType (this))
-				return this;
-			else
-				return null;
-		}
+    internal protected virtual object OnGetContent (Type type)
+    {
+      if (type.IsInstanceOfType (this))
+        return this;
+      else
+        return null;
+    }
 
-		internal protected virtual IEnumerable<object> OnGetContents (Type type)
-		{
-			var c = OnGetContent (type);
-			if (c != null)
-				yield return c;
-		}
-	}
+    internal protected virtual IEnumerable<object> OnGetContents (Type type)
+    {
+      var c = OnGetContent (type);
+      if (c != null)
+        yield return c;
+    }
+  }
 
-	[Obsolete]
-	class TextEditorExtensionMarker : TextEditorExtension
-	{
-		public override bool IsValidInContext (DocumentContext context)
-		{
-			return false;
-		}
-	}
+  [Obsolete]
+  class TextEditorExtensionMarker : TextEditorExtension
+  {
+    public override bool IsValidInContext (DocumentContext context)
+    {
+      return false;
+    }
+  }
 }

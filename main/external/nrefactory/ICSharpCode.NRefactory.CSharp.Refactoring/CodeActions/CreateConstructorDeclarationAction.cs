@@ -29,36 +29,36 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Create constructor", Description = "Creates a constructor declaration out of an object creation.")]
-	public class CreateConstructorDeclarationAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var createExpression = context.GetNode<Expression>() as ObjectCreateExpression;
-			if (createExpression == null) 
-				yield break;
-			
-			var resolveResult = context.Resolve(createExpression) as CSharpInvocationResolveResult;
-			if (resolveResult == null || !resolveResult.IsError || resolveResult.Member.DeclaringTypeDefinition == null || resolveResult.Member.DeclaringTypeDefinition.IsSealed || resolveResult.Member.DeclaringTypeDefinition.Region.IsEmpty)
-				yield break;
+  [ContextAction("Create constructor", Description = "Creates a constructor declaration out of an object creation.")]
+  public class CreateConstructorDeclarationAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var createExpression = context.GetNode<Expression>() as ObjectCreateExpression;
+      if (createExpression == null) 
+        yield break;
+      
+      var resolveResult = context.Resolve(createExpression) as CSharpInvocationResolveResult;
+      if (resolveResult == null || !resolveResult.IsError || resolveResult.Member.DeclaringTypeDefinition == null || resolveResult.Member.DeclaringTypeDefinition.IsSealed || resolveResult.Member.DeclaringTypeDefinition.Region.IsEmpty)
+        yield break;
 
-			yield return new CodeAction(context.TranslateString("Create constructor"), script =>
-				script.InsertWithCursor(
-					context.TranslateString("Create constructor"),
-					resolveResult.Member.DeclaringTypeDefinition,
-					(s, c) => {
-						var decl = new ConstructorDeclaration {
-							Name = resolveResult.Member.DeclaringTypeDefinition.Name,
-							Modifiers = Modifiers.Public,
-							Body = new BlockStatement {
-								new ThrowStatement(new ObjectCreateExpression(c.CreateShortType("System", "NotImplementedException")))
-							}
-						};
-						decl.Parameters.AddRange(CreateMethodDeclarationAction.GenerateParameters(context, createExpression.Arguments));
-						return decl;
-					}
-				)
-			, createExpression) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
-		}
-	}
+      yield return new CodeAction(context.TranslateString("Create constructor"), script =>
+        script.InsertWithCursor(
+          context.TranslateString("Create constructor"),
+          resolveResult.Member.DeclaringTypeDefinition,
+          (s, c) => {
+            var decl = new ConstructorDeclaration {
+              Name = resolveResult.Member.DeclaringTypeDefinition.Name,
+              Modifiers = Modifiers.Public,
+              Body = new BlockStatement {
+                new ThrowStatement(new ObjectCreateExpression(c.CreateShortType("System", "NotImplementedException")))
+              }
+            };
+            decl.Parameters.AddRange(CreateMethodDeclarationAction.GenerateParameters(context, createExpression.Arguments));
+            return decl;
+          }
+        )
+      , createExpression) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
+    }
+  }
 }

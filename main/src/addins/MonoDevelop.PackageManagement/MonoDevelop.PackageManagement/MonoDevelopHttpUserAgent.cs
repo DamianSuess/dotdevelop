@@ -33,38 +33,38 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class MonoDevelopHttpUserAgent
-	{
-		public MonoDevelopHttpUserAgent()
-		{
-			CreateUserAgent();
-		}
-		
-		public string Client { get; private set; }
-		public string Host { get; private set; }
+  internal class MonoDevelopHttpUserAgent
+  {
+    public MonoDevelopHttpUserAgent()
+    {
+      CreateUserAgent();
+    }
+    
+    public string Client { get; private set; }
+    public string Host { get; private set; }
 
-		void CreateUserAgent()
-		{
-			Client = GetClient ();
-			Host = GetHost();
+    void CreateUserAgent()
+    {
+      Client = GetClient ();
+      Host = GetHost();
 
-			var builder = new UserAgentStringBuilder (Client).WithVisualStudioSKU (Host);
-			UserAgent.SetUserAgentString (builder);
-		}
+      var builder = new UserAgentStringBuilder (Client).WithVisualStudioSKU (Host);
+      UserAgent.SetUserAgentString (builder);
+    }
 
-		static string GetClient ()
-		{
-			string client = BrandingService.ApplicationName;
-			if (client.StartsWith ("Xamarin Studio", StringComparison.OrdinalIgnoreCase)) {
-				return "Xamarin Studio";
-			}
+    static string GetClient ()
+    {
+      string client = BrandingService.ApplicationName;
+      if (client.StartsWith ("Xamarin Studio", StringComparison.OrdinalIgnoreCase)) {
+        return "Xamarin Studio";
+      }
 
-			return client;
-		}
-		
-		string GetHost()
-		{
-			return String.Format ("{0}/{1}", BrandingService.ApplicationName, IdeApp.Version);
-		}
-	}
+      return client;
+    }
+    
+    string GetHost()
+    {
+      return String.Format ("{0}/{1}", BrandingService.ApplicationName, IdeApp.Version);
+    }
+  }
 }

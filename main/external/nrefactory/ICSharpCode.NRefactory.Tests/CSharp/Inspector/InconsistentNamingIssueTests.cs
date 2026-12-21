@@ -27,11 +27,11 @@ using System;
 
 namespace ICSharpCode.NRefactory
 {
-	public class InconsistentNamingIssueTests
-	{
-		public InconsistentNamingIssueTests ()
-		{
-		}
-	}
+  public class InconsistentNamingIssueTests
+  {
+    public InconsistentNamingIssueTests ()
+    {
+    }
+  }
 }
 

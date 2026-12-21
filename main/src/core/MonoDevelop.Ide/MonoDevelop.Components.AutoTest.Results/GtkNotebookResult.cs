@@ -29,56 +29,56 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Results
 {
-	public class GtkNotebookResult : GtkWidgetResult
-	{
-		Notebook noteBook;
-		int toBeSelected = -1;
+  public class GtkNotebookResult : GtkWidgetResult
+  {
+    Notebook noteBook;
+    int toBeSelected = -1;
 
-		internal GtkNotebookResult (Widget notebookWidget) : base (notebookWidget)
-		{
-			noteBook = notebookWidget as Notebook;
-		}
+    internal GtkNotebookResult (Widget notebookWidget) : base (notebookWidget)
+    {
+      noteBook = notebookWidget as Notebook;
+    }
 
-		public override string ToString ()
-		{
-			return String.Format ("{0} - {1} - {2} - {3}, - {4} - Tab: {5}", noteBook, noteBook.Allocation, noteBook.Name, noteBook.GetType ().FullName, noteBook.Toplevel.Name, toBeSelected);
-		}
+    public override string ToString ()
+    {
+      return String.Format ("{0} - {1} - {2} - {3}, - {4} - Tab: {5}", noteBook, noteBook.Allocation, noteBook.Name, noteBook.GetType ().FullName, noteBook.Toplevel.Name, toBeSelected);
+    }
 
-		public override AppResult Text (string text, bool exact)
-		{
-			for (int i = 0; i < noteBook.NPages; i++) {
-				var iTab = noteBook.GetNthPage (i);
-				var label = noteBook.GetTabLabelText (iTab);
-				if (CheckForText (label, text, exact)) {
-					toBeSelected = i;
-					return this;
-				}
-			}
-			return null;
-		}
+    public override AppResult Text (string text, bool exact)
+    {
+      for (int i = 0; i < noteBook.NPages; i++) {
+        var iTab = noteBook.GetNthPage (i);
+        var label = noteBook.GetTabLabelText (iTab);
+        if (CheckForText (label, text, exact)) {
+          toBeSelected = i;
+          return this;
+        }
+      }
+      return null;
+    }
 
-		public override AppResult Selected ()
-		{
-			if (toBeSelected >= 0) {
-				return noteBook.CurrentPage == toBeSelected ? this : null;
-			}
-			return null;
-		}
+    public override AppResult Selected ()
+    {
+      if (toBeSelected >= 0) {
+        return noteBook.CurrentPage == toBeSelected ? this : null;
+      }
+      return null;
+    }
 
-		public override bool Select ()
-		{
-			if (toBeSelected >= 0) {
-				noteBook.CurrentPage = toBeSelected;
-				return true;
-			}
-			return false;
-		}
+    public override bool Select ()
+    {
+      if (toBeSelected >= 0) {
+        noteBook.CurrentPage = toBeSelected;
+        return true;
+      }
+      return false;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			noteBook = null;
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      noteBook = null;
+      base.Dispose (disposing);
+    }
+  }
 }
 

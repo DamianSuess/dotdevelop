@@ -30,82 +30,82 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class SegmentedButtonBackend : WidgetBackend, ISegmentedButtonBackend
-	{
-		public SegmentedButtonBackend ()
-		{
-		}
+  public class SegmentedButtonBackend : WidgetBackend, ISegmentedButtonBackend
+  {
+    public SegmentedButtonBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			Widget = new CustomHButtonBox ();
-			Widget.LayoutStyle = Gtk.ButtonBoxStyle.Start;
-			base.Widget.Show ();
-		}
-		
-		protected new Gtk.HButtonBox Widget {
-			get { return (Gtk.HButtonBox)base.Widget; }
-			set { base.Widget = value; }
-		}
+    public override void Initialize ()
+    {
+      Widget = new CustomHButtonBox ();
+      Widget.LayoutStyle = Gtk.ButtonBoxStyle.Start;
+      base.Widget.Show ();
+    }
+    
+    protected new Gtk.HButtonBox Widget {
+      get { return (Gtk.HButtonBox)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		public void AddChildButton (int index, Button button)
-		{
-			// TODO: support index
-			Widget.Add ((Gtk.Widget)((WidgetBackend)Toolkit.GetBackend (button)).NativeWidget);
-		}
+    public void AddChildButton (int index, Button button)
+    {
+      // TODO: support index
+      Widget.Add ((Gtk.Widget)((WidgetBackend)Toolkit.GetBackend (button)).NativeWidget);
+    }
 
-		public void RemoveChildButton (int index)
-		{
-			Widget.Remove (Widget.Children [index]);
-		}
+    public void RemoveChildButton (int index)
+    {
+      Widget.Remove (Widget.Children [index]);
+    }
 
-		public void ReplaceChildButton (int index, Button newButton)
-		{
-			// TODO
-		}
+    public void ReplaceChildButton (int index, Button newButton)
+    {
+      // TODO
+    }
 
-		public int Spacing {
-			get {
-				return Widget.Spacing;
-			}
-			set {
-				Widget.Spacing = value;
-			}
-		}
+    public int Spacing {
+      get {
+        return Widget.Spacing;
+      }
+      set {
+        Widget.Spacing = value;
+      }
+    }
 
-		public class CustomHButtonBox : Gtk.HButtonBox
-		{
-			// The default implementation of HButtonBox don't pay attention
-			// to its allocation for its child buttons using instead the size
-			// they request. Change that
-			protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-			{
-				base.OnSizeAllocated (allocation);
+    public class CustomHButtonBox : Gtk.HButtonBox
+    {
+      // The default implementation of HButtonBox don't pay attention
+      // to its allocation for its child buttons using instead the size
+      // they request. Change that
+      protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+      {
+        base.OnSizeAllocated (allocation);
 
-				var children = Children;
-				if (children.Length == 0)
-					return;
+        var children = Children;
+        if (children.Length == 0)
+          return;
 
-				int childHeight = (int)(allocation.Height - 2 * BorderWidth);
-				int childWidth = (allocation.Width - Spacing * (children.Length - 1)) / children.Length;
-				int x = (int)(allocation.X + BorderWidth);
-				int y = allocation.Y + (allocation.Height - childHeight) / 2;
-				var childAllocation = new Gdk.Rectangle ();
-				childAllocation.Width = childWidth;
-				childAllocation.Height = childHeight;
+        int childHeight = (int)(allocation.Height - 2 * BorderWidth);
+        int childWidth = (allocation.Width - Spacing * (children.Length - 1)) / children.Length;
+        int x = (int)(allocation.X + BorderWidth);
+        int y = allocation.Y + (allocation.Height - childHeight) / 2;
+        var childAllocation = new Gdk.Rectangle ();
+        childAllocation.Width = childWidth;
+        childAllocation.Height = childHeight;
 
-				foreach (var child in Children) {
-					if (!child.Visible)
-						continue;
+        foreach (var child in Children) {
+          if (!child.Visible)
+            continue;
 
-					childAllocation.Y = y;
-					childAllocation.X = x;
-					x += childWidth + Spacing;
+          childAllocation.Y = y;
+          childAllocation.X = x;
+          x += childWidth + Spacing;
 
-					child.SizeAllocate (childAllocation);
-				}
-			}
-		}
-	}
+          child.SizeAllocate (childAllocation);
+        }
+      }
+    }
+  }
 }
 

@@ -30,31 +30,31 @@ using System.Linq;
 
 namespace Mono.TextEditor.Tests.Actions
 {
-	[TestFixture()]
-	class BookmarkActionsTests : TextEditorTestBase
-	{
-		internal static TextEditorData Create (string text)
-		{
-			TextEditorData result = new TextEditorData ();
-			if (text.IndexOf ('$') >= 0) {
-				int caretOffset = text.IndexOf ('$');
-				result.Document.Text = text.Remove (caretOffset, 1);
-				result.Caret.Offset = caretOffset;
-			} else {
-				result.Document.Text = text;
-			}
-			for (int i = 1; i <= result.Document.LineCount; i++) {
-				if (result.Document.GetLineText (i).StartsWith ("@"))
-					result.Document.SetIsBookmarked (result.GetLine (i), true);
-			}
-			return result;
-			
-		}
-		
-		[Test()]
-		public void TestPrevBookmark ()
-		{
-			TextEditorData data = Create (@"1
+  [TestFixture()]
+  class BookmarkActionsTests : TextEditorTestBase
+  {
+    internal static TextEditorData Create (string text)
+    {
+      TextEditorData result = new TextEditorData ();
+      if (text.IndexOf ('$') >= 0) {
+        int caretOffset = text.IndexOf ('$');
+        result.Document.Text = text.Remove (caretOffset, 1);
+        result.Caret.Offset = caretOffset;
+      } else {
+        result.Document.Text = text;
+      }
+      for (int i = 1; i <= result.Document.LineCount; i++) {
+        if (result.Document.GetLineText (i).StartsWith ("@"))
+          result.Document.SetIsBookmarked (result.GetLine (i), true);
+      }
+      return result;
+      
+    }
+    
+    [Test()]
+    public void TestPrevBookmark ()
+    {
+      TextEditorData data = Create (@"1
 @2
 3
 @4
@@ -63,20 +63,20 @@ namespace Mono.TextEditor.Tests.Actions
 7
 $8
 9");
-			BookmarkActions.GotoPrevious (data);
-			Assert.AreEqual (6, data.Caret.Line);
-			BookmarkActions.GotoPrevious (data);
-			Assert.AreEqual (4, data.Caret.Line);
-			BookmarkActions.GotoPrevious (data);
-			Assert.AreEqual (2, data.Caret.Line);
-			BookmarkActions.GotoPrevious (data);
-			Assert.AreEqual (6, data.Caret.Line);
-		}
-		
-		[Test()]
-		public void TestNextBookmark ()
-		{
-			TextEditorData data = Create (@"1
+      BookmarkActions.GotoPrevious (data);
+      Assert.AreEqual (6, data.Caret.Line);
+      BookmarkActions.GotoPrevious (data);
+      Assert.AreEqual (4, data.Caret.Line);
+      BookmarkActions.GotoPrevious (data);
+      Assert.AreEqual (2, data.Caret.Line);
+      BookmarkActions.GotoPrevious (data);
+      Assert.AreEqual (6, data.Caret.Line);
+    }
+    
+    [Test()]
+    public void TestNextBookmark ()
+    {
+      TextEditorData data = Create (@"1
 @2
 3
 @4
@@ -85,20 +85,20 @@ $8
 7
 $8
 9");
-			BookmarkActions.GotoNext (data);
-			Assert.AreEqual (2, data.Caret.Line);
-			BookmarkActions.GotoNext (data);
-			Assert.AreEqual (4, data.Caret.Line);
-			BookmarkActions.GotoNext (data);
-			Assert.AreEqual (6, data.Caret.Line);
-			BookmarkActions.GotoNext (data);
-			Assert.AreEqual (2, data.Caret.Line);
-		}
+      BookmarkActions.GotoNext (data);
+      Assert.AreEqual (2, data.Caret.Line);
+      BookmarkActions.GotoNext (data);
+      Assert.AreEqual (4, data.Caret.Line);
+      BookmarkActions.GotoNext (data);
+      Assert.AreEqual (6, data.Caret.Line);
+      BookmarkActions.GotoNext (data);
+      Assert.AreEqual (2, data.Caret.Line);
+    }
 
-		[Test()]
-		public void TestClearAll ()
-		{
-			TextEditorData data = Create (@"1
+    [Test()]
+    public void TestClearAll ()
+    {
+      TextEditorData data = Create (@"1
 @2
 3
 @4
@@ -107,9 +107,9 @@ $8
 7
 $8
 9");
-			Assert.AreEqual (3, data.Lines.Count (l => data.Document.IsBookmarked (l)));
-			BookmarkActions.ClearAll (data);
-			Assert.AreEqual (0, data.Lines.Count (l => data.Document.IsBookmarked (l)));
-		}
-	}
+      Assert.AreEqual (3, data.Lines.Count (l => data.Document.IsBookmarked (l)));
+      BookmarkActions.ClearAll (data);
+      Assert.AreEqual (0, data.Lines.Count (l => data.Document.IsBookmarked (l)));
+    }
+  }
 }

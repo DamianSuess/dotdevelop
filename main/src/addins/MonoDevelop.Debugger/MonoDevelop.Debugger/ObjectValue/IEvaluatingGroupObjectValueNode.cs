@@ -26,22 +26,22 @@
 
 namespace MonoDevelop.Debugger
 {
-	/// <summary>
-	/// Internal interface to support the notion that the debugging service might return a placeholder
-	/// object for all locals for instance. 
-	/// </summary>
-	interface IEvaluatingGroupObjectValueNode
-	{
-		/// <summary>
-		/// Gets a value indicating whether this object that was evaulating was evaluating a group
-		/// of objects, such as locals, and whether we should replace the node with a set of new
-		/// nodes once evaulation has completed
-		/// </summary>
-		bool IsEvaluatingGroup { get; }
+  /// <summary>
+  /// Internal interface to support the notion that the debugging service might return a placeholder
+  /// object for all locals for instance. 
+  /// </summary>
+  interface IEvaluatingGroupObjectValueNode
+  {
+    /// <summary>
+    /// Gets a value indicating whether this object that was evaulating was evaluating a group
+    /// of objects, such as locals, and whether we should replace the node with a set of new
+    /// nodes once evaulation has completed
+    /// </summary>
+    bool IsEvaluatingGroup { get; }
 
-		/// <summary>
-		/// Get an array of new objectvalue nodes that should replace the current node in the tree
-		/// </summary>
-		ObjectValueNode[] GetEvaluationGroupReplacementNodes ();
-	}
+    /// <summary>
+    /// Get an array of new objectvalue nodes that should replace the current node in the tree
+    /// </summary>
+    ObjectValueNode[] GetEvaluationGroupReplacementNodes ();
+  }
 }

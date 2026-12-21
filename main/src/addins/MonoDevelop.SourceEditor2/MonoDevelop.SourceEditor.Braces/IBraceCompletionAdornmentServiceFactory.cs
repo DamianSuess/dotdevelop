@@ -7,14 +7,14 @@
 //
 namespace MonoDevelop.SourceEditor.Braces
 {
-	using Microsoft.VisualStudio.Text.Editor;
+  using Microsoft.VisualStudio.Text.Editor;
 
-	internal interface IBraceCompletionAdornmentServiceFactory
-	{
-		/// <summary>
-		/// Creates an IBraceCompletionAdornmentService for the given text view.
-		/// </summary>
-		/// <remarks>Only one IBraceCompletionAdornmentService will exist per view.</remarks>
-		IBraceCompletionAdornmentService GetOrCreateService (ITextView textView);
-	}
+  internal interface IBraceCompletionAdornmentServiceFactory
+  {
+    /// <summary>
+    /// Creates an IBraceCompletionAdornmentService for the given text view.
+    /// </summary>
+    /// <remarks>Only one IBraceCompletionAdornmentService will exist per view.</remarks>
+    IBraceCompletionAdornmentService GetOrCreateService (ITextView textView);
+  }
 }

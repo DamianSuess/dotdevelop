@@ -2,7 +2,7 @@
 // Gendarme.Framework.RunnerEventArgs
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -26,16 +26,16 @@
 
 namespace Gendarme.Framework {
 
-	public class RunnerEventArgs : HierarchicalEventArgs {
+  public class RunnerEventArgs : HierarchicalEventArgs {
 
-		public RunnerEventArgs (IRunner runner)
-		{
-			Runner = runner;
-		}
+    public RunnerEventArgs (IRunner runner)
+    {
+      Runner = runner;
+    }
 
-		public IRunner Runner {
-			get;
-			private set;
-		}
-	}
+    public IRunner Runner {
+      get;
+      private set;
+    }
+  }
 }

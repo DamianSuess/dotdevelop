@@ -8,27 +8,27 @@ using System;
 
 namespace Mono.Profiler
 {
-	public partial class HeapExplorerActions : Gtk.ActionGroup
-	{
-		HeapSnapshotExplorer explorer;
-		public HeapSnapshotExplorer Explorer {
-			get {
-				return explorer;
-			}
-			set {
-				explorer = value;
-			}
-		}
-		
-		public HeapExplorerActions() : 
-				base("Mono.Profiler.HeapExplorerActions")
-		{
-			this.Build();
-		}
+  public partial class HeapExplorerActions : Gtk.ActionGroup
+  {
+    HeapSnapshotExplorer explorer;
+    public HeapSnapshotExplorer Explorer {
+      get {
+        return explorer;
+      }
+      set {
+        explorer = value;
+      }
+    }
+    
+    public HeapExplorerActions() : 
+        base("Mono.Profiler.HeapExplorerActions")
+    {
+      this.Build();
+    }
 
-		protected virtual void OnLoadData (object sender, System.EventArgs e)
-		{
-			explorer.OnLoadHeapSnapshotData ();
-		}
-	}
+    protected virtual void OnLoadData (object sender, System.EventArgs e)
+    {
+      explorer.OnLoadHeapSnapshotData ();
+    }
+  }
 }

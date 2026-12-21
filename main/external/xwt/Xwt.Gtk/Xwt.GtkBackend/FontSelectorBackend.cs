@@ -31,102 +31,102 @@ using static Xwt.Interop.DllImportGtk;
 
 namespace Xwt.GtkBackend
 {
-	public class FontSelectorBackend: WidgetBackend, IFontSelectorBackend
-	{
-		public FontSelectorBackend ()
-		{
-		}
+  public class FontSelectorBackend: WidgetBackend, IFontSelectorBackend
+  {
+    public FontSelectorBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			Widget = new GtkFontSelection ();
-			base.Widget.Show ();
-		}
+    public override void Initialize ()
+    {
+      Widget = new GtkFontSelection ();
+      base.Widget.Show ();
+    }
 
-		protected new GtkFontSelection Widget {
-			get { return (GtkFontSelection)base.Widget; }
-			set { base.Widget = value; }
-		}
+    protected new GtkFontSelection Widget {
+      get { return (GtkFontSelection)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		protected new IFontSelectorEventSink EventSink {
-			get { return (IFontSelectorEventSink)base.EventSink; }
-		}
+    protected new IFontSelectorEventSink EventSink {
+      get { return (IFontSelectorEventSink)base.EventSink; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is FontSelectorEvent) {
-				switch ((FontSelectorEvent)eventId) {
-					case FontSelectorEvent.FontChanged: Widget.FontChanged += HandleFontChanged; break;
-				}
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is FontSelectorEvent) {
+        switch ((FontSelectorEvent)eventId) {
+          case FontSelectorEvent.FontChanged: Widget.FontChanged += HandleFontChanged; break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is FontSelectorEvent) {
-				switch ((FontSelectorEvent)eventId) {
-					case FontSelectorEvent.FontChanged: Widget.FontChanged -= HandleFontChanged; break;
-				}
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is FontSelectorEvent) {
+        switch ((FontSelectorEvent)eventId) {
+          case FontSelectorEvent.FontChanged: Widget.FontChanged -= HandleFontChanged; break;
+        }
+      }
+    }
 
-		void HandleFontChanged (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnFontChanged);
-		}
+    void HandleFontChanged (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnFontChanged);
+    }
 
-		public Xwt.Drawing.Font SelectedFont {
-			get {
-				return Xwt.Drawing.Font.FromName (Widget.FontName);
-			}
-			set {
-				Widget.FontName = value.ToString ();
-			}
-		}
+    public Xwt.Drawing.Font SelectedFont {
+      get {
+        return Xwt.Drawing.Font.FromName (Widget.FontName);
+      }
+      set {
+        Widget.FontName = value.ToString ();
+      }
+    }
 
-		public string PreviewText {
-			get { return Widget.PreviewText; }
-			set { Widget.PreviewText = value; }
-		}
-	}
+    public string PreviewText {
+      get { return Widget.PreviewText; }
+      set { Widget.PreviewText = value; }
+    }
+  }
 
-	public class GtkFontSelection: Gtk.FontSelection
-	{
-		public event EventHandler FontChanged;
+  public class GtkFontSelection: Gtk.FontSelection
+  {
+    public event EventHandler FontChanged;
 
-		public GtkFontSelection()
-		{
-			// there is no special font changed event
-			// check whether the font changed on every redraw of the preview entry
-			var entry = GetPreviewEntry();
-			#if XWT_GTK3
-			entry.Drawn += HandleExposeEvent;
-			#else
-			entry.ExposeEvent += HandleExposeEvent;
-			#endif
-		}
+    public GtkFontSelection()
+    {
+      // there is no special font changed event
+      // check whether the font changed on every redraw of the preview entry
+      var entry = GetPreviewEntry();
+      #if XWT_GTK3
+      entry.Drawn += HandleExposeEvent;
+      #else
+      entry.ExposeEvent += HandleExposeEvent;
+      #endif
+    }
 
-		string cachedFontName = String.Empty;
-		void HandleExposeEvent (object o, EventArgs args)
-		{
-			if (cachedFontName !=  FontName) {
-				cachedFontName = FontName;
-				if (FontChanged != null)
-					FontChanged (this, new EventArgs ());
-			}
-		}
-		Gtk.Entry GetPreviewEntry ()
-		{
-			IntPtr intPtr = gtk_font_selection_get_preview_entry (base.Handle);
-			Gtk.Entry result;
-			if (intPtr == IntPtr.Zero)
-				result = null;
-			else
-				result = (Gtk.Entry)GLib.Object.GetObject (intPtr);
-			return result;
-		}
-	}
+    string cachedFontName = String.Empty;
+    void HandleExposeEvent (object o, EventArgs args)
+    {
+      if (cachedFontName !=  FontName) {
+        cachedFontName = FontName;
+        if (FontChanged != null)
+          FontChanged (this, new EventArgs ());
+      }
+    }
+    Gtk.Entry GetPreviewEntry ()
+    {
+      IntPtr intPtr = gtk_font_selection_get_preview_entry (base.Handle);
+      Gtk.Entry result;
+      if (intPtr == IntPtr.Zero)
+        result = null;
+      else
+        result = (Gtk.Entry)GLib.Object.GetObject (intPtr);
+      return result;
+    }
+  }
 }
 

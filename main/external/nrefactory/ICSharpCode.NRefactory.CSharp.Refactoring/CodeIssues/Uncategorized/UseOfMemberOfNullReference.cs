@@ -34,75 +34,75 @@ using ICSharpCode.NRefactory.CSharp.Analysis;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("Use of (non-extension method) member of null value will cause a NullReferenceException",
-//	                  Description = "Detects when a member of a null value is used",
-//	                  Category = IssueCategories.CodeQualityIssues,
-//	                  Severity = Severity.Warning)]
-	public class UseOfMemberOfNullReference : GatherVisitorCodeIssueProvider
-	{
-		static readonly ISet<NullValueStatus> ProblematicNullStates = new HashSet<NullValueStatus> {
-			NullValueStatus.DefinitelyNull,
-			NullValueStatus.PotentiallyNull
-		};
+//  [IssueDescription("Use of (non-extension method) member of null value will cause a NullReferenceException",
+//                    Description = "Detects when a member of a null value is used",
+//                    Category = IssueCategories.CodeQualityIssues,
+//                    Severity = Severity.Warning)]
+  public class UseOfMemberOfNullReference : GatherVisitorCodeIssueProvider
+  {
+    static readonly ISet<NullValueStatus> ProblematicNullStates = new HashSet<NullValueStatus> {
+      NullValueStatus.DefinitelyNull,
+      NullValueStatus.PotentiallyNull
+    };
 
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<UseOfMemberOfNullReference>
-		{
-			Dictionary<AstNode, NullValueAnalysis> cachedNullAnalysis = new Dictionary<AstNode, NullValueAnalysis>();
+    class GatherVisitor : GatherVisitorBase<UseOfMemberOfNullReference>
+    {
+      Dictionary<AstNode, NullValueAnalysis> cachedNullAnalysis = new Dictionary<AstNode, NullValueAnalysis>();
 
-			internal GatherVisitor(BaseRefactoringContext ctx): base(ctx) {}
+      internal GatherVisitor(BaseRefactoringContext ctx): base(ctx) {}
 
-			public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
-			{
-				IMember member = GetMember(memberReferenceExpression);
-				if (member == null || member.IsStatic || member.FullName == "System.Nullable.HasValue") {
-					base.VisitMemberReferenceExpression(memberReferenceExpression);
-					return;
-				}
+      public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
+      {
+        IMember member = GetMember(memberReferenceExpression);
+        if (member == null || member.IsStatic || member.FullName == "System.Nullable.HasValue") {
+          base.VisitMemberReferenceExpression(memberReferenceExpression);
+          return;
+        }
 
-				var parentFunction = ConstantNullCoalescingConditionIssue.GetParentFunctionNode(memberReferenceExpression);
-				var analysis = GetAnalysis(parentFunction);
+        var parentFunction = ConstantNullCoalescingConditionIssue.GetParentFunctionNode(memberReferenceExpression);
+        var analysis = GetAnalysis(parentFunction);
 
-				var nullStatus = analysis.GetExpressionResult(memberReferenceExpression.Target);
-				if (ProblematicNullStates.Contains(nullStatus)) {
-					AddIssue(new CodeIssue(memberReferenceExpression,
-						ctx.TranslateString("Using member of null value will cause a NullReferenceException")));
-				}
-			}
+        var nullStatus = analysis.GetExpressionResult(memberReferenceExpression.Target);
+        if (ProblematicNullStates.Contains(nullStatus)) {
+          AddIssue(new CodeIssue(memberReferenceExpression,
+            ctx.TranslateString("Using member of null value will cause a NullReferenceException")));
+        }
+      }
 
-			IMember GetMember(AstNode expression)
-			{
-				var resolveResult = ctx.Resolve(expression);
-				MemberResolveResult memberResolveResult = resolveResult as MemberResolveResult;
-				if (memberResolveResult != null) {
-					return memberResolveResult.Member;
-				}
+      IMember GetMember(AstNode expression)
+      {
+        var resolveResult = ctx.Resolve(expression);
+        MemberResolveResult memberResolveResult = resolveResult as MemberResolveResult;
+        if (memberResolveResult != null) {
+          return memberResolveResult.Member;
+        }
 
-				var methodGroupResolveResult = resolveResult as MethodGroupResolveResult;
-				if (methodGroupResolveResult != null && expression.Parent is InvocationExpression) {
-					return GetMember(expression.Parent);
-				}
+        var methodGroupResolveResult = resolveResult as MethodGroupResolveResult;
+        if (methodGroupResolveResult != null && expression.Parent is InvocationExpression) {
+          return GetMember(expression.Parent);
+        }
 
-				return null;
-			}
+        return null;
+      }
 
-			NullValueAnalysis GetAnalysis(AstNode parentFunction)
-			{
-				NullValueAnalysis analysis;
-				if (cachedNullAnalysis.TryGetValue(parentFunction, out analysis)) {
-					return analysis;
-				}
+      NullValueAnalysis GetAnalysis(AstNode parentFunction)
+      {
+        NullValueAnalysis analysis;
+        if (cachedNullAnalysis.TryGetValue(parentFunction, out analysis)) {
+          return analysis;
+        }
 
-				analysis = new NullValueAnalysis(ctx, parentFunction.GetChildByRole(Roles.Body), parentFunction.GetChildrenByRole(Roles.Parameter), ctx.CancellationToken);
-				analysis.Analyze();
-				cachedNullAnalysis [parentFunction] = analysis;
-				return analysis;
-			}
-		}
-	}
+        analysis = new NullValueAnalysis(ctx, parentFunction.GetChildByRole(Roles.Body), parentFunction.GetChildrenByRole(Roles.Parameter), ctx.CancellationToken);
+        analysis.Analyze();
+        cachedNullAnalysis [parentFunction] = analysis;
+        return analysis;
+      }
+    }
+  }
 }
 

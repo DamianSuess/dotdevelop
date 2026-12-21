@@ -33,117 +33,117 @@ using MonoDevelop.Core.ProgressMonitoring;
 
 namespace MonoDevelop.Deployment.Targets
 {
-	
-	public abstract class BaseFuseFileCopyHandler : LocalFileCopyHandler
-	{
-		public override string Name {
-			get { throw new NotImplementedException ("Inheriting classes must override this.");  }
-		}
-		
-		public override string Id {
-			get { throw new NotImplementedException ("Inheriting classes must override this."); }
-		}
-		
-		public override void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, FileCopyConfiguration copyConfig, DeployFileCollection deployFiles, DeployContext context)
-		{
-			DirectoryInfo tempDir = null;
-			try {
-				tempDir = CreateTempDir ();
-			} catch (Exception e) {
-				monitor.ReportError (GettextCatalog.GetString ("Could not create temporary directory."), e);
-				return;
-			}
-			
-			try {
-				MountTempDirectory (monitor, copyConfig, tempDir.FullName);
-			} catch (Exception e) {
-				monitor.ReportError (GettextCatalog.GetString ("Could not mount FUSE filesystem."), e);
-				RemoveTempDirIfEmpty (tempDir);
-				return;
-			}
-			
-			try {
-				base.InternalCopyFiles (monitor, replacePolicy, copyConfig, deployFiles, context, tempDir.FullName);
-			} finally {
-				//unmount the filesystem
-				try {
-					string escapedDir = tempDir.FullName.Replace ("\"", "\\\"");
-					string cmd, args;
-					
-					if (Platform.IsMac) {
-						cmd = "umount";
-						args = string.Format ("\"{0}\"", escapedDir);
-					} else {
-						cmd = "fusermount";
-						args = string.Format ("-u \"{0}\"", escapedDir);
-					}
-					RunFuseCommand (monitor, cmd, args);
-				} catch (Exception e) {
-					LoggingService.LogError (GettextCatalog.GetString ("Could not unmount FUSE filesystem."), e);
-					monitor.ReportError (GettextCatalog.GetString ("Could not unmount FUSE filesystem."), e);
-				}
-				RemoveTempDirIfEmpty (tempDir);
-			}
-		}
-		
-		void RemoveTempDirIfEmpty (DirectoryInfo tempDir)
-		{
-			FileSystemInfo[] infos = tempDir.GetFileSystemInfos ();
-			if (infos != null && infos.Length == 0)
-				tempDir.Delete ();
-		}
-		
-		public abstract void MountTempDirectory (ProgressMonitor monitor, FileCopyConfiguration copyConfig, string tempPath);
-		
-		protected void RunFuseCommand (ProgressMonitor monitor, string command, string args)
-		{
-			LoggingService.LogInfo ("Running FUSE command: {0} {1}", command, args);
-			var log = new StringWriter ();
-			var psi = new System.Diagnostics.ProcessStartInfo (command, args) {
-				RedirectStandardError = true,
-				RedirectStandardOutput = true,
-				UseShellExecute = false,
-			};
+  
+  public abstract class BaseFuseFileCopyHandler : LocalFileCopyHandler
+  {
+    public override string Name {
+      get { throw new NotImplementedException ("Inheriting classes must override this.");  }
+    }
+    
+    public override string Id {
+      get { throw new NotImplementedException ("Inheriting classes must override this."); }
+    }
+    
+    public override void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, FileCopyConfiguration copyConfig, DeployFileCollection deployFiles, DeployContext context)
+    {
+      DirectoryInfo tempDir = null;
+      try {
+        tempDir = CreateTempDir ();
+      } catch (Exception e) {
+        monitor.ReportError (GettextCatalog.GetString ("Could not create temporary directory."), e);
+        return;
+      }
+      
+      try {
+        MountTempDirectory (monitor, copyConfig, tempDir.FullName);
+      } catch (Exception e) {
+        monitor.ReportError (GettextCatalog.GetString ("Could not mount FUSE filesystem."), e);
+        RemoveTempDirIfEmpty (tempDir);
+        return;
+      }
+      
+      try {
+        base.InternalCopyFiles (monitor, replacePolicy, copyConfig, deployFiles, context, tempDir.FullName);
+      } finally {
+        //unmount the filesystem
+        try {
+          string escapedDir = tempDir.FullName.Replace ("\"", "\\\"");
+          string cmd, args;
+          
+          if (Platform.IsMac) {
+            cmd = "umount";
+            args = string.Format ("\"{0}\"", escapedDir);
+          } else {
+            cmd = "fusermount";
+            args = string.Format ("-u \"{0}\"", escapedDir);
+          }
+          RunFuseCommand (monitor, cmd, args);
+        } catch (Exception e) {
+          LoggingService.LogError (GettextCatalog.GetString ("Could not unmount FUSE filesystem."), e);
+          monitor.ReportError (GettextCatalog.GetString ("Could not unmount FUSE filesystem."), e);
+        }
+        RemoveTempDirIfEmpty (tempDir);
+      }
+    }
+    
+    void RemoveTempDirIfEmpty (DirectoryInfo tempDir)
+    {
+      FileSystemInfo[] infos = tempDir.GetFileSystemInfos ();
+      if (infos != null && infos.Length == 0)
+        tempDir.Delete ();
+    }
+    
+    public abstract void MountTempDirectory (ProgressMonitor monitor, FileCopyConfiguration copyConfig, string tempPath);
+    
+    protected void RunFuseCommand (ProgressMonitor monitor, string command, string args)
+    {
+      LoggingService.LogInfo ("Running FUSE command: {0} {1}", command, args);
+      var log = new StringWriter ();
+      var psi = new System.Diagnostics.ProcessStartInfo (command, args) {
+        RedirectStandardError = true,
+        RedirectStandardOutput = true,
+        UseShellExecute = false,
+      };
 
-			using (var pWrapper = Runtime.ProcessService.StartProcess (psi, log, log, null))
-			using (monitor.CancellationToken.Register (pWrapper.Cancel)) {
-				pWrapper.WaitForOutput ();
-				if (pWrapper.ExitCode != 0)
-					throw new Exception (log.ToString ());
-			}
-		}
+      using (var pWrapper = Runtime.ProcessService.StartProcess (psi, log, log, null))
+      using (monitor.CancellationToken.Register (pWrapper.Cancel)) {
+        pWrapper.WaitForOutput ();
+        if (pWrapper.ExitCode != 0)
+          throw new Exception (log.ToString ());
+      }
+    }
 
-		static string ConstructTempDirName ()
-		{
-			return System.IO.Path.Combine (System.IO.Path.GetTempPath (), "md-deploy-" + Environment.UserName + DateTime.Now.Ticks);
-		}
-		
-		DirectoryInfo CreateTempDir ()
-		{
-			string tempPath = ConstructTempDirName ();
-			if (Directory.Exists (tempPath) || File.Exists (tempPath)) {
-				tempPath = ConstructTempDirName ();
-				if (Directory.Exists (tempPath) || File.Exists (tempPath))
-					throw new Exception ("Temp directory " + ConstructTempDirName () + " already exists");
-			}
+    static string ConstructTempDirName ()
+    {
+      return System.IO.Path.Combine (System.IO.Path.GetTempPath (), "md-deploy-" + Environment.UserName + DateTime.Now.Ticks);
+    }
+    
+    DirectoryInfo CreateTempDir ()
+    {
+      string tempPath = ConstructTempDirName ();
+      if (Directory.Exists (tempPath) || File.Exists (tempPath)) {
+        tempPath = ConstructTempDirName ();
+        if (Directory.Exists (tempPath) || File.Exists (tempPath))
+          throw new Exception ("Temp directory " + ConstructTempDirName () + " already exists");
+      }
 
-			DirectoryInfo dInfo = Directory.CreateDirectory (tempPath);
-			if (dInfo == null || !dInfo.Exists)
-				throw new Exception ("Directory could not be created.");
-			
-			//make read/write-able by owner only, for security
-			//System.Security.AccessControl.DirectorySecurity not supported on Mono, so use Mono.Posix
-			int err = mun.Syscall.chmod (tempPath, mun.FilePermissions.S_IRUSR | mun.FilePermissions.S_IWUSR | mun.FilePermissions.S_IXUSR);
-			if (err != 0)
-				throw new Exception (string.Format ("Could not change access rights for temporary directory: error code {0}.", ((mun.Errno) err).ToString ()));
-			                   
-			return dInfo;
-		}
-		
-		public override FileCopyConfiguration CreateConfiguration ()
-		{
-			throw new NotImplementedException ("Inheriting classes must override this.");
-		}
+      DirectoryInfo dInfo = Directory.CreateDirectory (tempPath);
+      if (dInfo == null || !dInfo.Exists)
+        throw new Exception ("Directory could not be created.");
+      
+      //make read/write-able by owner only, for security
+      //System.Security.AccessControl.DirectorySecurity not supported on Mono, so use Mono.Posix
+      int err = mun.Syscall.chmod (tempPath, mun.FilePermissions.S_IRUSR | mun.FilePermissions.S_IWUSR | mun.FilePermissions.S_IXUSR);
+      if (err != 0)
+        throw new Exception (string.Format ("Could not change access rights for temporary directory: error code {0}.", ((mun.Errno) err).ToString ()));
+                         
+      return dInfo;
+    }
+    
+    public override FileCopyConfiguration CreateConfiguration ()
+    {
+      throw new NotImplementedException ("Inheriting classes must override this.");
+    }
 
-	}
+  }
 }

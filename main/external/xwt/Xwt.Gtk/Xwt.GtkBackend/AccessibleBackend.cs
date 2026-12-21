@@ -43,190 +43,190 @@ using AtkEditableText = Atk.EditableText;
 
 namespace Xwt.GtkBackend
 {
-	public class AccessibleBackend : IAccessibleBackend
-	{
-		protected Gtk.Widget widget;
-		IAccessibleEventSink eventSink;
-		ApplicationContext context;
+  public class AccessibleBackend : IAccessibleBackend
+  {
+    protected Gtk.Widget widget;
+    IAccessibleEventSink eventSink;
+    ApplicationContext context;
 
-		public virtual event EventHandler AccessibilityInUseChanged;
-		protected virtual void OnAccessibilityInUseChanged (object sender, EventArgs eventArgs)
-		{
-			AccessibilityInUseChanged?.Invoke (sender, eventArgs);
-		}
+    public virtual event EventHandler AccessibilityInUseChanged;
+    protected virtual void OnAccessibilityInUseChanged (object sender, EventArgs eventArgs)
+    {
+      AccessibilityInUseChanged?.Invoke (sender, eventArgs);
+    }
 
-		public AccessibleBackend ()
-		{
-		}
+    public AccessibleBackend ()
+    {
+    }
 
-		public void Initialize (IAccessibleEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-		}
+    public void Initialize (IAccessibleEventSink eventSink)
+    {
+      this.eventSink = eventSink;
+    }
 
-		public void Initialize (IWidgetBackend parentWidget, IAccessibleEventSink eventSink)
-		{
-			var backend = parentWidget as WidgetBackend;
-			if (Platform.IsMac && backend is IComboBoxEntryBackend) {
-				// Gtk.ComboBoxEntry a11y doesn't work with Gtk/AtkCocoa.
-				// Workaround: Set a11y properties to its Gtk.Entry
-				Initialize ((backend?.Widget as Gtk.Bin)?.Child, eventSink);
-			} else if (backend is TableViewBackend && backend.Widget is Gtk.ScrolledWindow) {
-				// due to special Gtk.TreeView scrolling behaviour we need to apply a11y preferences to the tree
-				Initialize ((backend.Widget as Gtk.ScrolledWindow)?.Child, eventSink);
-			} else
-				Initialize (backend?.Widget, eventSink);
-		}
+    public void Initialize (IWidgetBackend parentWidget, IAccessibleEventSink eventSink)
+    {
+      var backend = parentWidget as WidgetBackend;
+      if (Platform.IsMac && backend is IComboBoxEntryBackend) {
+        // Gtk.ComboBoxEntry a11y doesn't work with Gtk/AtkCocoa.
+        // Workaround: Set a11y properties to its Gtk.Entry
+        Initialize ((backend?.Widget as Gtk.Bin)?.Child, eventSink);
+      } else if (backend is TableViewBackend && backend.Widget is Gtk.ScrolledWindow) {
+        // due to special Gtk.TreeView scrolling behaviour we need to apply a11y preferences to the tree
+        Initialize ((backend.Widget as Gtk.ScrolledWindow)?.Child, eventSink);
+      } else
+        Initialize (backend?.Widget, eventSink);
+    }
 
-		public void Initialize (IPopoverBackend parentPopover, IAccessibleEventSink eventSink)
-		{
-			// Not currently supported
-		}
+    public void Initialize (IPopoverBackend parentPopover, IAccessibleEventSink eventSink)
+    {
+      // Not currently supported
+    }
 
-		public void Initialize(IMenuBackend parentMenu, IAccessibleEventSink eventSync)
-		{
-			var menuBackend = parentMenu as MenuBackend;
-			Initialize(menuBackend?.Menu, eventSink);
-		}
+    public void Initialize(IMenuBackend parentMenu, IAccessibleEventSink eventSync)
+    {
+      var menuBackend = parentMenu as MenuBackend;
+      Initialize(menuBackend?.Menu, eventSink);
+    }
 
-		public void Initialize (IMenuItemBackend parentMenuItem, IAccessibleEventSink eventSink)
-		{
-			var menuItemBackend = parentMenuItem as MenuItemBackend;
-			Initialize (menuItemBackend?.MenuItem, eventSink);
-		}
+    public void Initialize (IMenuItemBackend parentMenuItem, IAccessibleEventSink eventSink)
+    {
+      var menuItemBackend = parentMenuItem as MenuItemBackend;
+      Initialize (menuItemBackend?.MenuItem, eventSink);
+    }
 
-		public void Initialize (object parentWidget, IAccessibleEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-			widget = parentWidget as Gtk.Widget;
-			if (widget == null)
-				throw new ArgumentException ("The widget is not a Gtk.Widget.", nameof (parentWidget));
-		}
+    public void Initialize (object parentWidget, IAccessibleEventSink eventSink)
+    {
+      this.eventSink = eventSink;
+      widget = parentWidget as Gtk.Widget;
+      if (widget == null)
+        throw new ArgumentException ("The widget is not a Gtk.Widget.", nameof (parentWidget));
+    }
 
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			this.context = context;
-		}
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      this.context = context;
+    }
 
-		public virtual Rectangle Bounds {
-			get {
-				int x = 0, y = 0, w = 0, h = 0;
-				(widget.Accessible as AtkComponent)?.GetExtents (out x, out y, out w, out h, Atk.CoordType.Screen);
-				return new Rectangle (x, y, w, h);
-			}
-			set {
-				(widget.Accessible as AtkComponent)?.SetExtents ((int)value.X, (int)value.Y, (int)value.Width, (int)value.Height, Atk.CoordType.Screen);
-			}
-		}
+    public virtual Rectangle Bounds {
+      get {
+        int x = 0, y = 0, w = 0, h = 0;
+        (widget.Accessible as AtkComponent)?.GetExtents (out x, out y, out w, out h, Atk.CoordType.Screen);
+        return new Rectangle (x, y, w, h);
+      }
+      set {
+        (widget.Accessible as AtkComponent)?.SetExtents ((int)value.X, (int)value.Y, (int)value.Width, (int)value.Height, Atk.CoordType.Screen);
+      }
+    }
 
-		public string Description {
-			get {
-				return widget.Accessible.Description;
-			}
-			set {
-				widget.Accessible.Description = value;
-			}
-		}
+    public string Description {
+      get {
+        return widget.Accessible.Description;
+      }
+      set {
+        widget.Accessible.Description = value;
+      }
+    }
 
-		public virtual string Label { get; set; }
+    public virtual string Label { get; set; }
 
-		public string Identifier {
-			get {
-				return widget.Accessible.Name;
-			}
-			set {
-				widget.Accessible.Name = value;
-			}
-		}
+    public string Identifier {
+      get {
+        return widget.Accessible.Name;
+      }
+      set {
+        widget.Accessible.Name = value;
+      }
+    }
 
-		public Role Role {
-			get {
-				return widget.Accessible.Role.ToXwtRole ();
-			}
+    public Role Role {
+      get {
+        return widget.Accessible.Role.ToXwtRole ();
+      }
 
-			set {
-				widget.Accessible.Role = value.ToAtkRole ();
-			}
-		}
+      set {
+        widget.Accessible.Role = value.ToAtkRole ();
+      }
+    }
 
-		public virtual string RoleDescription { get; set; }
+    public virtual string RoleDescription { get; set; }
 
-		public virtual string Title { get; set; }
+    public virtual string Title { get; set; }
 
-		public string Value {
-			get {
-				if (widget.Accessible is AtkValue) {
-					GLib.Value val = GLib.Value.Empty;
-					(widget.Accessible as AtkValue)?.GetCurrentValue (ref val);
-					return val.Val.ToString ();
-				}
-				if (widget.Accessible is AtkText) {
-					var atkText = (widget.Accessible as AtkText);
-					return atkText?.GetText (0, atkText.CharacterCount - 1);
-				}
-				return null;
-			}
-			set {
-				if (widget.Accessible is AtkValue) {
-					(widget.Accessible as AtkValue)?.SetCurrentValue (new GLib.Value (value));
-				} else if (widget.Accessible is AtkEditableText) {
-					var atkText = (widget.Accessible as AtkEditableText);
-					atkText.TextContents = value;
-				}
-			}
-		}
+    public string Value {
+      get {
+        if (widget.Accessible is AtkValue) {
+          GLib.Value val = GLib.Value.Empty;
+          (widget.Accessible as AtkValue)?.GetCurrentValue (ref val);
+          return val.Val.ToString ();
+        }
+        if (widget.Accessible is AtkText) {
+          var atkText = (widget.Accessible as AtkText);
+          return atkText?.GetText (0, atkText.CharacterCount - 1);
+        }
+        return null;
+      }
+      set {
+        if (widget.Accessible is AtkValue) {
+          (widget.Accessible as AtkValue)?.SetCurrentValue (new GLib.Value (value));
+        } else if (widget.Accessible is AtkEditableText) {
+          var atkText = (widget.Accessible as AtkEditableText);
+          atkText.TextContents = value;
+        }
+      }
+    }
 
-		public virtual Widget LabelWidget {
-			set { /* Not supported */ }
-		}
+    public virtual Widget LabelWidget {
+      set { /* Not supported */ }
+    }
 
-		public virtual Uri Uri { get; set; }
+    public virtual Uri Uri { get; set; }
 
-		public virtual bool IsAccessible {
-			get {
-				return widget.Accessible?.Role != Atk.Role.Invalid;
-			}
-			set {
-				// TODO
-				//if (widget.Accessible != null)
-				//	return widget.Accessible.Role = Atk.Role.Invalid;
-			}
-		}
+    public virtual bool IsAccessible {
+      get {
+        return widget.Accessible?.Role != Atk.Role.Invalid;
+      }
+      set {
+        // TODO
+        //if (widget.Accessible != null)
+        //  return widget.Accessible.Role = Atk.Role.Invalid;
+      }
+    }
 
-		public virtual bool AccessibilityInUse => false;
+    public virtual bool AccessibilityInUse => false;
 
-		public virtual void AddChild (object nativeChild)
-		{
-			// TODO
-		}
+    public virtual void AddChild (object nativeChild)
+    {
+      // TODO
+    }
 
-		public virtual void RemoveChild (object nativeChild)
-		{
-			// TODO
-		}
+    public virtual void RemoveChild (object nativeChild)
+    {
+      // TODO
+    }
 
-		public virtual void RemoveAllChildren ()
-		{
-			// TODO
-		}
+    public virtual void RemoveAllChildren ()
+    {
+      // TODO
+    }
 
-		public virtual IEnumerable<object> GetChildren ()
-		{
-			// TODO
-			return Enumerable.Empty<object>();
-		}
+    public virtual IEnumerable<object> GetChildren ()
+    {
+      // TODO
+      return Enumerable.Empty<object>();
+    }
 
-		public void DisableEvent (object eventId)
-		{
-		}
+    public void DisableEvent (object eventId)
+    {
+    }
 
-		public void EnableEvent (object eventId)
-		{
-		}
+    public void EnableEvent (object eventId)
+    {
+    }
 
-		public virtual void MakeAnnouncement (string message, bool polite = false)
-		{
-			// TODO
-		}
-	}
+    public virtual void MakeAnnouncement (string message, bool polite = false)
+    {
+      // TODO
+    }
+  }
 }

@@ -30,43 +30,43 @@ using System;
 using System.Xml;
 
 namespace MonoDevelop.Projects.MSBuild.Conditions {
-	internal sealed class ConditionOrExpression : ConditionExpression {
-	
-		readonly ConditionExpression left;
-		readonly ConditionExpression right;
-		
-		public ConditionOrExpression (ConditionExpression left, ConditionExpression right)
-		{
-			this.left = left;
-			this.right = right;
-		}
-		
-		public ConditionExpression Left {
-			get { return left; }
-		}
-		
-		public ConditionExpression Right {
-			get { return right; }
-		}
+  internal sealed class ConditionOrExpression : ConditionExpression {
+  
+    readonly ConditionExpression left;
+    readonly ConditionExpression right;
+    
+    public ConditionOrExpression (ConditionExpression left, ConditionExpression right)
+    {
+      this.left = left;
+      this.right = right;
+    }
+    
+    public ConditionExpression Left {
+      get { return left; }
+    }
+    
+    public ConditionExpression Right {
+      get { return right; }
+    }
 
-		public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
-		{
-			// Short-circuiting, check only left expr, right
-			// would be required only if left == false
-			if (!left.TryEvaluateToBool (context, out result))
-				return false;
+    public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
+    {
+      // Short-circuiting, check only left expr, right
+      // would be required only if left == false
+      if (!left.TryEvaluateToBool (context, out result))
+        return false;
 
-			if (result)
-				return true;
+      if (result)
+        return true;
 
-			return right.TryEvaluateToBool (context, out result);
-		}
+      return right.TryEvaluateToBool (context, out result);
+    }
 
-		public override void CollectConditionProperties (ConditionedPropertyCollection properties)
-		{
-			left.CollectConditionProperties (properties);
-			right.CollectConditionProperties (properties);
-		}
-	}
+    public override void CollectConditionProperties (ConditionedPropertyCollection properties)
+    {
+      left.CollectConditionProperties (properties);
+      right.CollectConditionProperties (properties);
+    }
+  }
 }
 

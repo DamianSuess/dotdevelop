@@ -27,13 +27,13 @@
 
 namespace Stetic.Wrapper
 {
-	public class IconView: Container
-	{
-		protected override bool AllowPlaceholders {
-			get {
-				return false;
-			}
-		}
-	}
+  public class IconView: Container
+  {
+    protected override bool AllowPlaceholders {
+      get {
+        return false;
+      }
+    }
+  }
 }
 

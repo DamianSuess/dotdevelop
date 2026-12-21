@@ -32,59 +32,59 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	public partial class MultiMessageDialog : Gtk.Dialog
-	{
-		ImageView lastImage;
-		
-		public MultiMessageDialog()
-		{
-			this.Build();
-		}
+  public partial class MultiMessageDialog : Gtk.Dialog
+  {
+    ImageView lastImage;
+    
+    public MultiMessageDialog()
+    {
+      this.Build();
+    }
 
-		public void AddWarning (string msg)
-		{
-			AddMessage (msg, Gtk.Stock.DialogWarning);
-		}
+    public void AddWarning (string msg)
+    {
+      AddMessage (msg, Gtk.Stock.DialogWarning);
+    }
 
-		public void AddError (string msg)
-		{
-			AddMessage (msg, Gtk.Stock.DialogError);
-		}
-		
-		public void AddMessage (string msg, IconId icon)
-		{
-			if (lastImage != null) {
-				HSeparator sep = new HSeparator ();
-				sep.Show ();
-				msgBox.PackStart (sep, false, false, 0);
-				lastImage.IconSize = Gtk.IconSize.Menu;
-			}
-			
-			HBox box = new HBox ();
-			box.Spacing = 12;
-			Alignment imgBox = new Alignment (0, 0, 0, 0);
-			var img = new ImageView (icon, lastImage != null ? Gtk.IconSize.Menu : IconSize.Dialog);
-			imgBox.Add (img);
-			lastImage = img;
-			box.PackStart (imgBox, false, false, 0);
-			Label lab = new Label (msg);
-			lab.UseUnderline = false;
-			lab.Xalign = 0;
-			lab.Yalign = 0;
-			lab.Wrap = true;
-			lab.WidthRequest = 500;
-			box.PackStart (lab, true, true, 0);
-			msgBox.PackStart (box, false, false, 0);
-			box.ShowAll ();
-		}
+    public void AddError (string msg)
+    {
+      AddMessage (msg, Gtk.Stock.DialogError);
+    }
+    
+    public void AddMessage (string msg, IconId icon)
+    {
+      if (lastImage != null) {
+        HSeparator sep = new HSeparator ();
+        sep.Show ();
+        msgBox.PackStart (sep, false, false, 0);
+        lastImage.IconSize = Gtk.IconSize.Menu;
+      }
+      
+      HBox box = new HBox ();
+      box.Spacing = 12;
+      Alignment imgBox = new Alignment (0, 0, 0, 0);
+      var img = new ImageView (icon, lastImage != null ? Gtk.IconSize.Menu : IconSize.Dialog);
+      imgBox.Add (img);
+      lastImage = img;
+      box.PackStart (imgBox, false, false, 0);
+      Label lab = new Label (msg);
+      lab.UseUnderline = false;
+      lab.Xalign = 0;
+      lab.Yalign = 0;
+      lab.Wrap = true;
+      lab.WidthRequest = 500;
+      box.PackStart (lab, true, true, 0);
+      msgBox.PackStart (box, false, false, 0);
+      box.ShowAll ();
+    }
 
-		public new int Run ()
-		{
-			if (msgBox.SizeRequest ().Height < 400) {
-				scrolled.VscrollbarPolicy = PolicyType.Never;
-				this.Resize (10, 10);
-			}
-			return MessageService.ShowCustomDialog (this, null);
-		}
-	}
+    public new int Run ()
+    {
+      if (msgBox.SizeRequest ().Height < 400) {
+        scrolled.VscrollbarPolicy = PolicyType.Never;
+        this.Resize (10, 10);
+      }
+      return MessageService.ShowCustomDialog (this, null);
+    }
+  }
 }

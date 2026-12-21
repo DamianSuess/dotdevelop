@@ -30,128 +30,128 @@ using Microsoft.CodeAnalysis.Host.Mef;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[Export]
-	class DynamicFileManager
-	{
-		readonly ConcurrentDictionary<ProjectId, ProjectDynamicFileContext> projectContexts = new ConcurrentDictionary<ProjectId, ProjectDynamicFileContext> ();
+  [Export]
+  class DynamicFileManager
+  {
+    readonly ConcurrentDictionary<ProjectId, ProjectDynamicFileContext> projectContexts = new ConcurrentDictionary<ProjectId, ProjectDynamicFileContext> ();
 
-		internal ILookup<string, Lazy<IDynamicDocumentInfoProvider>> DynamicFileProvidersByExtension { get; set; }
+    internal ILookup<string, Lazy<IDynamicDocumentInfoProvider>> DynamicFileProvidersByExtension { get; set; }
 
-		[ImportMany]
-		private IEnumerable<Lazy<IDynamicDocumentInfoProvider, FileExtensionsMetadata>> DynamicFileProviders
-		{
-			set
-			{
-				DynamicFileProvidersByExtension = value
-					.Select(lazy => (lazyProvider: Wrap(lazy), extensions: lazy.Metadata.Extensions))
-					.SelectMany(t => t.extensions.Select(extension => (t.lazyProvider, extension: "." + extension)))
-					.ToLookup(t => t.extension, t => t.lazyProvider, StringComparer.OrdinalIgnoreCase);
-			}
-		}
+    [ImportMany]
+    private IEnumerable<Lazy<IDynamicDocumentInfoProvider, FileExtensionsMetadata>> DynamicFileProviders
+    {
+      set
+      {
+        DynamicFileProvidersByExtension = value
+          .Select(lazy => (lazyProvider: Wrap(lazy), extensions: lazy.Metadata.Extensions))
+          .SelectMany(t => t.extensions.Select(extension => (t.lazyProvider, extension: "." + extension)))
+          .ToLookup(t => t.extension, t => t.lazyProvider, StringComparer.OrdinalIgnoreCase);
+      }
+    }
 
-		public ProjectInfo UpdateDynamicFiles (ProjectInfo projectInfo, IEnumerable<string> dynamicSourceFiles, Workspace workspace)
-		{
-			var projectContext = projectContexts.GetOrAdd (projectInfo.Id, _ => new ProjectDynamicFileContext (this, workspace));
-			return projectContext.UpdateDynamicFiles (projectInfo, dynamicSourceFiles);
-		}
+    public ProjectInfo UpdateDynamicFiles (ProjectInfo projectInfo, IEnumerable<string> dynamicSourceFiles, Workspace workspace)
+    {
+      var projectContext = projectContexts.GetOrAdd (projectInfo.Id, _ => new ProjectDynamicFileContext (this, workspace));
+      return projectContext.UpdateDynamicFiles (projectInfo, dynamicSourceFiles);
+    }
 
-		public void UnloadWorkspace (Workspace workspace)
-		{
-			foreach (var projectContextEntry in projectContexts.ToList ()) {
-				if (projectContextEntry.Value.Workspace == workspace) {
-					UnloadProject (projectContextEntry.Key);
-				}
-			}
-		}
+    public void UnloadWorkspace (Workspace workspace)
+    {
+      foreach (var projectContextEntry in projectContexts.ToList ()) {
+        if (projectContextEntry.Value.Workspace == workspace) {
+          UnloadProject (projectContextEntry.Key);
+        }
+      }
+    }
 
-		public void UnloadProject (ProjectId projectId)
-		{
-			projectContexts.TryRemove (projectId, out _);
-		}
+    public void UnloadProject (ProjectId projectId)
+    {
+      projectContexts.TryRemove (projectId, out _);
+    }
 
-		IEnumerable<IDynamicDocumentInfoProvider> GetDynamicFileProviders (string filePath)
-		{
-			return DynamicFileProvidersByExtension[Path.GetExtension(filePath) ?? string.Empty]
-				.Select(lazy => lazy.Value);
-		}
+    IEnumerable<IDynamicDocumentInfoProvider> GetDynamicFileProviders (string filePath)
+    {
+      return DynamicFileProvidersByExtension[Path.GetExtension(filePath) ?? string.Empty]
+        .Select(lazy => lazy.Value);
+    }
 
-		private Lazy<IDynamicDocumentInfoProvider> Wrap (Lazy<IDynamicDocumentInfoProvider> lazyProvider)
-		{
-			return new Lazy<IDynamicDocumentInfoProvider> (() =>
-			{
-				var provider = lazyProvider.Value;
-				provider.Updated += OnDynamicDocumentUpdated;
-				return provider;
-			});
-		}
+    private Lazy<IDynamicDocumentInfoProvider> Wrap (Lazy<IDynamicDocumentInfoProvider> lazyProvider)
+    {
+      return new Lazy<IDynamicDocumentInfoProvider> (() =>
+      {
+        var provider = lazyProvider.Value;
+        provider.Updated += OnDynamicDocumentUpdated;
+        return provider;
+      });
+    }
 
-		private void OnDynamicDocumentUpdated (DocumentInfo document)
-		{
-			if (projectContexts.TryGetValue (document.Id.ProjectId, out var projectContext)) {
-				var workspace = projectContext.Workspace;
-				if (workspace.IsDocumentOpen (document.Id)) {
-					return;
-				}
+    private void OnDynamicDocumentUpdated (DocumentInfo document)
+    {
+      if (projectContexts.TryGetValue (document.Id.ProjectId, out var projectContext)) {
+        var workspace = projectContext.Workspace;
+        if (workspace.IsDocumentOpen (document.Id)) {
+          return;
+        }
 
-				if (!workspace.CurrentSolution.ContainsDocument (document.Id)) {
-					// By the time we get called back from Razor the project might
-					// have been unloaded
-					return;
-				}
+        if (!workspace.CurrentSolution.ContainsDocument (document.Id)) {
+          // By the time we get called back from Razor the project might
+          // have been unloaded
+          return;
+        }
 
-				workspace.OnDocumentReloaded (document);
-			}
-		}
+        workspace.OnDocumentReloaded (document);
+      }
+    }
 
-		private class ProjectDynamicFileContext
-		{
-			private ImmutableHashSet<string> dynamicSourceFiles = ImmutableHashSet<string>.Empty;
-			private DynamicFileManager dynamicFileManager;
-			public Workspace Workspace { get; }
+    private class ProjectDynamicFileContext
+    {
+      private ImmutableHashSet<string> dynamicSourceFiles = ImmutableHashSet<string>.Empty;
+      private DynamicFileManager dynamicFileManager;
+      public Workspace Workspace { get; }
 
-			public ProjectDynamicFileContext (DynamicFileManager dynamicFileManager, Workspace workspace)
-			{
-				this.dynamicFileManager = dynamicFileManager;
-				this.Workspace = workspace;
-			}
+      public ProjectDynamicFileContext (DynamicFileManager dynamicFileManager, Workspace workspace)
+      {
+        this.dynamicFileManager = dynamicFileManager;
+        this.Workspace = workspace;
+      }
 
-			public ProjectInfo UpdateDynamicFiles (ProjectInfo projectInfo, IEnumerable<string> currentDynamicSourceFiles)
-			{
-				var oldFiles = dynamicSourceFiles;
-				var newFiles = currentDynamicSourceFiles.ToImmutableHashSet ();
-				dynamicSourceFiles = newFiles;
+      public ProjectInfo UpdateDynamicFiles (ProjectInfo projectInfo, IEnumerable<string> currentDynamicSourceFiles)
+      {
+        var oldFiles = dynamicSourceFiles;
+        var newFiles = currentDynamicSourceFiles.ToImmutableHashSet ();
+        dynamicSourceFiles = newFiles;
 
-				var removedFiles = oldFiles.Except (newFiles);
+        var removedFiles = oldFiles.Except (newFiles);
 
-				foreach (var document in removedFiles) {
-					foreach (var dynamicFileProvider in dynamicFileManager.GetDynamicFileProviders (document)) {
-						dynamicFileProvider.RemoveDynamicDocumentInfo (
-							projectInfo.Id,
-							projectInfo.FilePath,
-							document);
-					}
-				}
+        foreach (var document in removedFiles) {
+          foreach (var dynamicFileProvider in dynamicFileManager.GetDynamicFileProviders (document)) {
+            dynamicFileProvider.RemoveDynamicDocumentInfo (
+              projectInfo.Id,
+              projectInfo.FilePath,
+              document);
+          }
+        }
 
-				List<DocumentInfo> documents = new List<DocumentInfo> ();
+        List<DocumentInfo> documents = new List<DocumentInfo> ();
 
-				foreach (var document in dynamicSourceFiles) {
-					foreach (var dynamicFileProvider in dynamicFileManager.GetDynamicFileProviders (document)) {
-						var dynamicFileInfo = dynamicFileProvider.GetDynamicDocumentInfo (
-							projectInfo.Id,
-							projectInfo.FilePath,
-							document);
+        foreach (var document in dynamicSourceFiles) {
+          foreach (var dynamicFileProvider in dynamicFileManager.GetDynamicFileProviders (document)) {
+            var dynamicFileInfo = dynamicFileProvider.GetDynamicDocumentInfo (
+              projectInfo.Id,
+              projectInfo.FilePath,
+              document);
 
-						bool alreadyAdded = projectInfo.Documents.Any (d => string.Equals (d.FilePath, document, StringComparison.OrdinalIgnoreCase));
+            bool alreadyAdded = projectInfo.Documents.Any (d => string.Equals (d.FilePath, document, StringComparison.OrdinalIgnoreCase));
 
-						if (dynamicFileInfo != null && !alreadyAdded) {
-							documents.Add (dynamicFileInfo);
-						}
-					}
-				}
+            if (dynamicFileInfo != null && !alreadyAdded) {
+              documents.Add (dynamicFileInfo);
+            }
+          }
+        }
 
-				projectInfo = projectInfo.WithDocuments(projectInfo.Documents.Concat(documents));
-				return projectInfo;
-			}
-		}
-	}
+        projectInfo = projectInfo.WithDocuments(projectInfo.Documents.Concat(documents));
+        return projectInfo;
+      }
+    }
+  }
 }

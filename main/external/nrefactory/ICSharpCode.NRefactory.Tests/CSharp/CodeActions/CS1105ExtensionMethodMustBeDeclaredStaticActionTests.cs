@@ -30,54 +30,54 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS1105ExtensionMethodMustBeDeclaredStaticActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestMethod()
-		{
-			Test<CS1105ExtensionMethodMustBeDeclaredStaticAction> (
-				@"static class Foo
+  [TestFixture]
+  public class CS1105ExtensionMethodMustBeDeclaredStaticActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestMethod()
+    {
+      Test<CS1105ExtensionMethodMustBeDeclaredStaticAction> (
+        @"static class Foo
 {
 	public void $FooBar (this string foo)
 	{
 
 	}
 }",
-				@"static class Foo
+        @"static class Foo
 {
 	public static void FooBar (this string foo)
 	{
 
 	}
 }", 0, true);
-		}
+    }
 
-		[Test]
-		public void TestWrongContext1()
-		{
-			TestWrongContext<CS1105ExtensionMethodMustBeDeclaredStaticAction> (
-				@"static class Foo
+    [Test]
+    public void TestWrongContext1()
+    {
+      TestWrongContext<CS1105ExtensionMethodMustBeDeclaredStaticAction> (
+        @"static class Foo
 {
 	public static void $FooBar (this string foo)
 	{
 
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWrongContext2()
-		{
-			TestWrongContext<CS1105ExtensionMethodMustBeDeclaredStaticAction> (
-				@"class Foo
+    [Test]
+    public void TestWrongContext2()
+    {
+      TestWrongContext<CS1105ExtensionMethodMustBeDeclaredStaticAction> (
+        @"class Foo
 {
 	public void $FooBar (string foo)
 	{
 
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

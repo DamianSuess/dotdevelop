@@ -30,13 +30,13 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	public enum ClrVersion
-	{
-		Default,
-		Net_1_1,
-		Net_2_0,
-		Clr_2_1, //Moonlight/Silverlight 1.1
-		Net_4_0,
-		Net_4_5
-	}
+  public enum ClrVersion
+  {
+    Default,
+    Net_1_1,
+    Net_2_0,
+    Clr_2_1, //Moonlight/Silverlight 1.1
+    Net_4_0,
+    Net_4_5
+  }
 }

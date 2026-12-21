@@ -29,11 +29,11 @@ using MonoDevelop.Packaging.Templating;
 
 namespace MonoDevelop.Packaging.Tests
 {
-	class TestablePackagingProjectTemplateWizard : PackagingProjectTemplateWizard
-	{
-		protected override void SaveAsync (PackagingProject project)
-		{
-			project.SaveAsync (new ProgressMonitor ());
-		}
-	}
+  class TestablePackagingProjectTemplateWizard : PackagingProjectTemplateWizard
+  {
+    protected override void SaveAsync (PackagingProject project)
+    {
+      project.SaveAsync (new ProgressMonitor ());
+    }
+  }
 }

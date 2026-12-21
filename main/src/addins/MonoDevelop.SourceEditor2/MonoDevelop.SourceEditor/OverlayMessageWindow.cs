@@ -32,93 +32,93 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.SourceEditor
 {
-	class OverlayMessageWindow : Gtk.EventBox
-	{
-		const int border = 8;
+  class OverlayMessageWindow : Gtk.EventBox
+  {
+    const int border = 8;
 
-		private Func<int> sizeFunc;
+    private Func<int> sizeFunc;
 
-		ExtensibleTextEditor textEditor;
+    ExtensibleTextEditor textEditor;
 
-		public Func<int> SizeFunc {
-			get {
-				return sizeFunc;
-			}
+    public Func<int> SizeFunc {
+      get {
+        return sizeFunc;
+      }
 
-			set {
-				sizeFunc = value;
-				QueueResize ();
-			}
-		}
+      set {
+        sizeFunc = value;
+        QueueResize ();
+      }
+    }
 
-		public OverlayMessageWindow ()
-		{
-			AppPaintable = true;
-		}
+    public OverlayMessageWindow ()
+    {
+      AppPaintable = true;
+    }
 
-		public void ShowOverlay (ExtensibleTextEditor textEditor)
-		{
-			this.textEditor = textEditor;
-			this.ShowAll (); 
-			textEditor.AddTopLevelWidget (this, 0, 0); 
-			textEditor.SizeAllocated += HandleSizeAllocated;
-			var child = (MonoTextEditor.EditorContainerChild)textEditor [this];
-			child.FixedPosition = true;
-		}
+    public void ShowOverlay (ExtensibleTextEditor textEditor)
+    {
+      this.textEditor = textEditor;
+      this.ShowAll (); 
+      textEditor.AddTopLevelWidget (this, 0, 0); 
+      textEditor.SizeAllocated += HandleSizeAllocated;
+      var child = (MonoTextEditor.EditorContainerChild)textEditor [this];
+      child.FixedPosition = true;
+    }
 
-		protected override void OnDestroyed ()
-		{
-			base.OnDestroyed ();
-			if (textEditor != null) {
-				textEditor.SizeAllocated -= HandleSizeAllocated;
-				textEditor = null;
-			}
-		}
+    protected override void OnDestroyed ()
+    {
+      base.OnDestroyed ();
+      if (textEditor != null) {
+        textEditor.SizeAllocated -= HandleSizeAllocated;
+        textEditor = null;
+      }
+    }
 
-		protected override void OnGetPreferredWidth (out int minimum_width, out int natural_width)
-		{
-			base.OnGetPreferredWidth (out minimum_width, out natural_width);
+    protected override void OnGetPreferredWidth (out int minimum_width, out int natural_width)
+    {
+      base.OnGetPreferredWidth (out minimum_width, out natural_width);
 
-			if (sizeFunc != null) {
-				minimum_width = natural_width = Math.Min (SizeFunc (), textEditor.Allocation.Width - border * 2);
-			}
-		}
+      if (sizeFunc != null) {
+        minimum_width = natural_width = Math.Min (SizeFunc (), textEditor.Allocation.Width - border * 2);
+      }
+    }
 
-		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			AdjustPositionInEditor (allocation);
-		}
+    protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      AdjustPositionInEditor (allocation);
+    }
 
-		void HandleSizeAllocated (object o, Gtk.SizeAllocatedArgs args)
-		{
-			AdjustPositionInEditor (Allocation);
-		}
+    void HandleSizeAllocated (object o, Gtk.SizeAllocatedArgs args)
+    {
+      AdjustPositionInEditor (Allocation);
+    }
 
-		void AdjustPositionInEditor (Gdk.Rectangle alloc)
-		{
-			textEditor.MoveTopLevelWidget (this, (textEditor.Allocation.Width - alloc.Width) / 2, textEditor.Allocation.Height - alloc.Height - 8);
-		}
+    void AdjustPositionInEditor (Gdk.Rectangle alloc)
+    {
+      textEditor.MoveTopLevelWidget (this, (textEditor.Allocation.Width - alloc.Width) / 2, textEditor.Allocation.Height - alloc.Height - 8);
+    }
 
-//		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-//		{
-//			using (var cr = CairoHelper.Create (evnt.Window)) {
-//				cr.LineWidth = 1;
-//				cr.Rectangle (0, 0, Allocation.Width, Allocation.Height);
+//    protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+//    {
+//      using (var cr = CairoHelper.Create (evnt.Window)) {
+//        cr.LineWidth = 1;
+//        cr.Rectangle (0, 0, Allocation.Width, Allocation.Height);
 //
-//				cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationTextBackground));
-//				cr.Fill ();
-//				cr.RoundedRectangle (0, 0, Allocation.Width, Allocation.Height, 3);
-//				cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationTextBackground));
-//				cr.FillPreserve ();
+//        cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationTextBackground));
+//        cr.Fill ();
+//        cr.RoundedRectangle (0, 0, Allocation.Width, Allocation.Height, 3);
+//        cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationTextBackground));
+//        cr.FillPreserve ();
 //
-//				cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationBorder));
-//				cr.Stroke();
-//			}
+//        cr.SetSourceColor (SyntaxHighlightingService.GetColor (textEditor.EditorTheme, EditorThemeColors.NotificationBorder));
+//        cr.Stroke();
+//      }
 //
-//			return base.OnExposeEvent (evnt);
-//		}
+//      return base.OnExposeEvent (evnt);
+//    }
 
-	}
+  }
 }
 

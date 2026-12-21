@@ -32,40 +32,40 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging.Templating
 {
-	class PackagingProjectTemplateWizard : TemplateWizard
-	{
-		public override string Id {
-			get { return "MonoDevelop.Packaging.ProjectTemplateWizard"; }
-		}
+  class PackagingProjectTemplateWizard : TemplateWizard
+  {
+    public override string Id {
+      get { return "MonoDevelop.Packaging.ProjectTemplateWizard"; }
+    }
 
-		public override WizardPage GetPage (int pageNumber)
-		{
-			return new PackagingProjectTemplateWizardPage (this);
-		}
+    public override WizardPage GetPage (int pageNumber)
+    {
+      return new PackagingProjectTemplateWizardPage (this);
+    }
 
-		public override void ItemsCreated (IEnumerable<IWorkspaceFileObject> items)
-		{
-			var project = GetPackagingProject (items);
-			var readmeFile = project.Files.FirstOrDefault (f => f.FilePath.FileName == "readme.txt");
-			readmeFile.Metadata.SetValue ("IncludeInPackage", true, false);
+    public override void ItemsCreated (IEnumerable<IWorkspaceFileObject> items)
+    {
+      var project = GetPackagingProject (items);
+      var readmeFile = project.Files.FirstOrDefault (f => f.FilePath.FileName == "readme.txt");
+      readmeFile.Metadata.SetValue ("IncludeInPackage", true, false);
 
-			SaveAsync (project);
-		}
+      SaveAsync (project);
+    }
 
-		PackagingProject GetPackagingProject (IEnumerable<IWorkspaceFileObject> items)
-		{
-			Solution solution = items.OfType<Solution> ().FirstOrDefault ();
-			if (solution != null) {
-				return GetPackagingProject (solution.GetAllProjects ());
-			}
+    PackagingProject GetPackagingProject (IEnumerable<IWorkspaceFileObject> items)
+    {
+      Solution solution = items.OfType<Solution> ().FirstOrDefault ();
+      if (solution != null) {
+        return GetPackagingProject (solution.GetAllProjects ());
+      }
 
-			return items.OfType<PackagingProject> ().FirstOrDefault ();
-		}
+      return items.OfType<PackagingProject> ().FirstOrDefault ();
+    }
 
-		protected virtual void SaveAsync (PackagingProject project)
-		{
-			IdeApp.ProjectOperations.SaveAsync (project);
-		}
-	}
+    protected virtual void SaveAsync (PackagingProject project)
+    {
+      IdeApp.ProjectOperations.SaveAsync (project);
+    }
+  }
 }
 

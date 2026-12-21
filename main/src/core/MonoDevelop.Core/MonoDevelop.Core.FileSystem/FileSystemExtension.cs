@@ -34,122 +34,122 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.FileSystem
 {
-	public abstract class FileSystemExtension
-	{
-		FileSystemExtension next;
-		
-		internal FileSystemExtension Next {
-			get { return next; }
-			set { next = value; }
-		}
-		
-		public abstract bool CanHandlePath (FilePath path, bool isDirectory);
-		
-		FileSystemExtension GetNextForPath (FilePath file, bool isDirectory)
-		{
-			FileSystemExtension nx = next;
-			while (nx != null && !nx.CanHandlePath (file, isDirectory))
-				nx = nx.next;
-			return nx;
-		}
-		
-		public virtual void CopyFile (FilePath source, FilePath dest, bool overwrite)
-		{
-			GetNextForPath (dest, false).CopyFile (source, dest, overwrite);
-		}
-		
-		public virtual void RenameFile (FilePath file, string newName)
-		{
-			GetNextForPath (file, false).RenameFile (file, newName);
-		}
-		
-		public virtual FilePath ResolveFullPath (FilePath path)
-		{
-			return GetNextForPath (path, true).ResolveFullPath (path);
-		}
-		
-		public virtual void MoveFile (FilePath source, FilePath dest)
-		{
-			FileSystemExtension srcExt = GetNextForPath (source, false);
-			FileSystemExtension dstExt = GetNextForPath (dest, false);
-			
-			if (srcExt == dstExt) {
-				// Everything can be handled by the same file system
-				srcExt.MoveFile (source, dest);
-			} else {
-				// If the file system of the source and dest files are
-				// different, decompose the Move operation into a Copy
-				// and Delete, so every file system can handle its part
-				dstExt.CopyFile (source, dest, true);
-				srcExt.DeleteFile (source);
-			}
-		}
-		
-		public virtual void DeleteFile (FilePath file)
-		{
-			GetNextForPath (file, false).DeleteFile (file);
-		}
-		
-		public virtual void CreateDirectory (FilePath path)
-		{
-			GetNextForPath (path, true).CreateDirectory (path);
-		}
-		
-		public virtual void CopyDirectory (FilePath sourcePath, FilePath destPath)
-		{
-			GetNextForPath (destPath, true).CopyDirectory (sourcePath, destPath);
-		}
-		
-		public virtual void RenameDirectory (FilePath path, string newName)
-		{
-			GetNextForPath (path, true).RenameDirectory (path, newName);
-		}
-		
-		public virtual void MoveDirectory (FilePath sourcePath, FilePath destPath)
-		{
-			FileSystemExtension srcExt = GetNextForPath (sourcePath, true);
-			FileSystemExtension dstExt = GetNextForPath (destPath, true);
-			
-			if (srcExt == dstExt) {
-				// Everything can be handled by the same file system
-				srcExt.MoveDirectory (sourcePath, destPath);
-			} else {
-				// If the file system of the source and dest files are
-				// different, decompose the Move operation into a Copy
-				// and Delete, so every file system can handle its part
-				dstExt.CopyDirectory (sourcePath, destPath);
-				srcExt.DeleteDirectory (sourcePath);
-			}
-		}
-		
-		public virtual void DeleteDirectory (FilePath path)
-		{
-			GetNextForPath (path, true).DeleteDirectory (path);
-		}
+  public abstract class FileSystemExtension
+  {
+    FileSystemExtension next;
+    
+    internal FileSystemExtension Next {
+      get { return next; }
+      set { next = value; }
+    }
+    
+    public abstract bool CanHandlePath (FilePath path, bool isDirectory);
+    
+    FileSystemExtension GetNextForPath (FilePath file, bool isDirectory)
+    {
+      FileSystemExtension nx = next;
+      while (nx != null && !nx.CanHandlePath (file, isDirectory))
+        nx = nx.next;
+      return nx;
+    }
+    
+    public virtual void CopyFile (FilePath source, FilePath dest, bool overwrite)
+    {
+      GetNextForPath (dest, false).CopyFile (source, dest, overwrite);
+    }
+    
+    public virtual void RenameFile (FilePath file, string newName)
+    {
+      GetNextForPath (file, false).RenameFile (file, newName);
+    }
+    
+    public virtual FilePath ResolveFullPath (FilePath path)
+    {
+      return GetNextForPath (path, true).ResolveFullPath (path);
+    }
+    
+    public virtual void MoveFile (FilePath source, FilePath dest)
+    {
+      FileSystemExtension srcExt = GetNextForPath (source, false);
+      FileSystemExtension dstExt = GetNextForPath (dest, false);
+      
+      if (srcExt == dstExt) {
+        // Everything can be handled by the same file system
+        srcExt.MoveFile (source, dest);
+      } else {
+        // If the file system of the source and dest files are
+        // different, decompose the Move operation into a Copy
+        // and Delete, so every file system can handle its part
+        dstExt.CopyFile (source, dest, true);
+        srcExt.DeleteFile (source);
+      }
+    }
+    
+    public virtual void DeleteFile (FilePath file)
+    {
+      GetNextForPath (file, false).DeleteFile (file);
+    }
+    
+    public virtual void CreateDirectory (FilePath path)
+    {
+      GetNextForPath (path, true).CreateDirectory (path);
+    }
+    
+    public virtual void CopyDirectory (FilePath sourcePath, FilePath destPath)
+    {
+      GetNextForPath (destPath, true).CopyDirectory (sourcePath, destPath);
+    }
+    
+    public virtual void RenameDirectory (FilePath path, string newName)
+    {
+      GetNextForPath (path, true).RenameDirectory (path, newName);
+    }
+    
+    public virtual void MoveDirectory (FilePath sourcePath, FilePath destPath)
+    {
+      FileSystemExtension srcExt = GetNextForPath (sourcePath, true);
+      FileSystemExtension dstExt = GetNextForPath (destPath, true);
+      
+      if (srcExt == dstExt) {
+        // Everything can be handled by the same file system
+        srcExt.MoveDirectory (sourcePath, destPath);
+      } else {
+        // If the file system of the source and dest files are
+        // different, decompose the Move operation into a Copy
+        // and Delete, so every file system can handle its part
+        dstExt.CopyDirectory (sourcePath, destPath);
+        srcExt.DeleteDirectory (sourcePath);
+      }
+    }
+    
+    public virtual void DeleteDirectory (FilePath path)
+    {
+      GetNextForPath (path, true).DeleteDirectory (path);
+    }
 
-		public virtual FileWriteableState GetWriteableState (FilePath file)
-		{
-			return GetNextForPath (file, false).GetWriteableState (file);
-		}
+    public virtual FileWriteableState GetWriteableState (FilePath file)
+    {
+      return GetNextForPath (file, false).GetWriteableState (file);
+    }
 
-		public virtual void RequestFileEdit (FilePath file)
-		{
-			GetNextForPath (file, false).RequestFileEdit (file);
-		}
-		
-		public virtual void NotifyFilesChanged (IEnumerable<FilePath> files)
-		{
-			foreach (var fsFiles in files.GroupBy (f => GetNextForPath (f, false)))
-				fsFiles.Key.NotifyFilesChanged (files);
-		}
+    public virtual void RequestFileEdit (FilePath file)
+    {
+      GetNextForPath (file, false).RequestFileEdit (file);
+    }
+    
+    public virtual void NotifyFilesChanged (IEnumerable<FilePath> files)
+    {
+      foreach (var fsFiles in files.GroupBy (f => GetNextForPath (f, false)))
+        fsFiles.Key.NotifyFilesChanged (files);
+    }
 
-	}
+  }
 
-	class DummyFileSystemExtension: FileSystemExtension
-	{
-		public override bool CanHandlePath (FilePath path, bool isDirectory)
-		{
-			return false;
-		}
-	}
+  class DummyFileSystemExtension: FileSystemExtension
+  {
+    public override bool CanHandlePath (FilePath path, bool isDirectory)
+    {
+      return false;
+    }
+  }
 }
