@@ -57,3 +57,6 @@ menu menuitem { padding-right: 8px; }
 @define-color md_dock_border #222;
 @define-color md_thumb_hover #aaa;
 @define-color md_stepper_disabled #808182;
+@define-color md_addin_details #2b2b2b;
+@define-color md_addin_border #232323;
+@define-color md_addin_tab #404040;

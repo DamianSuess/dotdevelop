@@ -62,6 +62,7 @@ namespace Mono.Addins.GuiGtk3
 			Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ErrorDialog.ui", null);
 			ErrorDialog dlg = new ErrorDialog (builder, builder.GetRawOwnedObject ("ErrorDialog"));
 			
+			dlg.TransientFor = parent;
 			if (message == null) {
 				if (ex != null)
 					dlg.Message = string.Format (Catalog.GetString ("Exception occurred: {0}"), ex.Message);

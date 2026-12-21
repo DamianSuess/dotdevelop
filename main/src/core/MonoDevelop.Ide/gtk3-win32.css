@@ -153,18 +153,24 @@ treeview.view.md-browser:not(:selected) { background-color: @md_browser; }
   border-width: 0 1px 1px 0;
   padding: 0 4px;
 }
-.md-dock scrollbar, .md-dock scrollbar trough {
+.md-dock scrollbar, .md-dock scrollbar trough,
+#addin-manager scrollbar, #addin-manager scrollbar trough,
+#addin-error scrollbar, #addin-error scrollbar trough {
   background-color: @theme_base_color;
   border: none;
 }
-.md-dock scrolledwindow junction { background: @theme_base_color; }
+.md-dock scrolledwindow junction,
+#addin-manager scrolledwindow junction,
+#addin-error scrolledwindow junction { background: @theme_base_color; }
 .md-dock.md-browser scrolledwindow junction,
 .md-dock.md-browser scrollbar,
 .md-dock.md-browser scrollbar trough {
   background-image: none;
   background-color: @md_browser;
 }
-.md-dock scrollbar slider {
+.md-dock scrollbar slider,
+#addin-manager scrollbar slider,
+#addin-error scrollbar slider {
   background-color: @md_thumb;
   border: none;
   border-radius: 0;
@@ -174,12 +180,16 @@ treeview.view.md-browser:not(:selected) { background-color: @md_browser; }
 }
 .md-dock-toolbar button { min-width: 16px; min-height: 16px; }
 .md-dock-toolbar button:checked { background-color: @md_dock_active; border-color: @md_dock_border; }
-.md-dock scrollbar {
+.md-dock scrollbar,
+#addin-manager scrollbar,
+#addin-error scrollbar {
   -GtkScrollbar-has-backward-stepper: true;
   -GtkScrollbar-has-forward-stepper: true;
   -GtkRange-stepper-size: 14;
 }
-.md-dock scrollbar button {
+.md-dock scrollbar button,
+#addin-manager scrollbar button,
+#addin-error scrollbar button {
   min-height: 14px;
   min-width: 14px;
   padding: 0;
@@ -187,9 +197,15 @@ treeview.view.md-browser:not(:selected) { background-color: @md_browser; }
   background: transparent;
   -gtk-icon-transform: scale(0.7);
 }
-.md-dock scrollbar button:disabled { color: @md_stepper_disabled; }
-.md-dock scrollbar slider:hover { background-color: @md_thumb_hover; }
-.md-dock scrolledwindow undershoot, .md-dock scrolledwindow overshoot {
+.md-dock scrollbar button:disabled,
+#addin-manager scrollbar button:disabled,
+#addin-error scrollbar button:disabled { color: @md_stepper_disabled; }
+.md-dock scrollbar slider:hover,
+#addin-manager scrollbar slider:hover,
+#addin-error scrollbar slider:hover { background-color: @md_thumb_hover; }
+.md-dock scrolledwindow undershoot, .md-dock scrolledwindow overshoot,
+#addin-manager scrolledwindow undershoot, #addin-manager scrolledwindow overshoot,
+#addin-error scrolledwindow undershoot, #addin-error scrolledwindow overshoot {
   background: transparent;
   box-shadow: none;
   border: none;
@@ -202,3 +218,42 @@ treeview.view.md-browser:not(:selected) { background-color: @md_browser; }
   border-radius: 0;
   padding: 0;
 }
+
+/* Add-in manager */
+#addin-manager notebook { border: none; }
+#addin-manager notebook > header {
+  background: @theme_bg_color;
+  border: none;
+  padding: 0;
+}
+#addin-manager notebook > header tabs { margin: 0; padding: 0; }
+#addin-manager notebook > header tab {
+  background: @md_addin_tab;
+  color: @theme_fg_color;
+  border: 1px solid @md_addin_border;
+  border-bottom: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 4px;
+  min-height: 26px;
+}
+#addin-manager notebook > header tab:checked { background: @theme_base_color; }
+#addin-manager notebook > header tab:hover { background: @md_hover; }
+#addin-manager notebook > stack,
+#addin-manager scrolledwindow.frame,
+#addin-error scrolledwindow.frame { border: 1px solid @md_addin_border; }
+#addin-details, #addin-details viewport, #addin-details scrolledwindow {
+  background-color: @md_addin_details;
+}
+#addin-manager combobox button.combo { padding: 2px 4px; border-color: @md_addin_border; }
+#addin-actions { margin: 0 -2px 2px; }
+#addin-actions button { min-width: 212px; }
+#addin-actions button, #addin-error buttonbox button { padding: 3px 4px; }
+#addin-actions button:not(:hover):not(:focus), #addin-error buttonbox button:not(:hover):not(:focus) { border-color: @md_addin_border; }
+#addin-error textview text { background-color: @theme_base_color; color: @theme_text_color; }
+
+#addin-manager notebook > header entry { border: none; padding: 2px; }
+#addin-manager notebook > header box { background-color: @theme_base_color; }
+#addin-manager notebook > header tab box { background-color: transparent; }
+#addin-manager treeview.view { -GtkTreeView-vertical-separator: 4; -GtkTreeView-expander-size: 10; }
+#addin-error expander > title { padding-bottom: 3px; }

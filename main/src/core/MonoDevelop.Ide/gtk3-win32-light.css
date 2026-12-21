@@ -29,3 +29,6 @@
 @define-color md_dock_border @md_focus;
 @define-color md_thumb_hover #a6a6a6;
 @define-color md_stepper_disabled #a6a6a7;
+@define-color md_addin_details #ededed;
+@define-color md_addin_border #acacac;
+@define-color md_addin_tab #fafafa;

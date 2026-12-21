@@ -3,10 +3,11 @@
 <interface>
   <!-- interface-requires gtk+ 3.0 -->
   <object class="GtkDialog" id="AddinManagerDialog">
+    <property name="name">addin-manager</property>
     <property name="can_focus">False</property>
     <property name="border_width">6</property>
     <property name="title" translatable="yes">Add-in Manager</property>
-    <property name="default_width">740</property>
+    <property name="default_width">781</property>
     <property name="default_height">550</property>
     <property name="type_hint">normal</property>
     <child internal-child="vbox">
@@ -33,7 +34,7 @@
                     <child>
                       <object class="GtkNotebook" id="notebook">
                         <property name="can_focus">True</property>
-                        <property name="show_border">False</property>
+                        <property name="show_border">True</property>
                         <child>
                           <object class="GtkHBox" id="hbox2">
                             <property name="can_focus">False</property>
@@ -46,6 +47,8 @@
                                 <property name="spacing">6</property>
                                 <child>
                                   <object class="GtkScrolledWindow" id="scrolledwindow13">
+                                    <property name="overlay_scrolling">False</property>
+                                    <property name="shadow_type">in</property>
                                     <property name="can_focus">True</property>
                                     <child>
                                       <object class="GtkTreeView" id="addinTree">
@@ -111,17 +114,19 @@
                                         <property name="spacing">6</property>
                                         <child>
                                           <object class="GtkLabel" id="labelUpdates">
+                                            <property name="xalign">0</property>
                                             <property name="can_focus">False</property>
                                             <property name="label" translatable="yes">No updates found</property>
                                           </object>
                                           <packing>
-                                            <property name="expand">False</property>
-                                            <property name="fill">False</property>
+                                            <property name="expand">True</property>
+                                            <property name="fill">True</property>
                                             <property name="position">0</property>
                                           </packing>
                                         </child>
                                         <child>
                                           <object class="GtkButton" id="buttonRefreshUpdates">
+                                            <property name="relief">none</property>
                                             <property name="label" translatable="yes">Refresh</property>
                                             <property name="can_focus">True</property>
                                             <property name="receives_default">False</property>
@@ -157,6 +162,8 @@
                                 </child>
                                 <child>
                                   <object class="GtkScrolledWindow" id="scrolledUpdates">
+                                    <property name="overlay_scrolling">False</property>
+                                    <property name="shadow_type">in</property>
                                     <property name="can_focus">True</property>
                                     <child>
                                       <object class="GtkTreeView" id="updatesTreeView">
@@ -216,7 +223,6 @@
                               <object class="GtkBox" id="vboxGallery">
                                 <property name="can_focus">False</property>
                                 <property name="orientation">vertical</property>
-								<property name="width_request">540</property>
                                 <child>
                                   <object class="GtkEventBox" id="eboxRepo">
                                     <property name="can_focus">False</property>
@@ -237,21 +243,22 @@
                                         </child>
                                         <child>
                                           <object class="GtkComboBox" id="repoCombo">
+                                            <property name="width_request">300</property>
                                             <property name="can_focus">False</property>
-            								<property name="height_request">48</property>
                                           </object>
                                           <packing>
-                                            <property name="expand">False</property>
-                                            <property name="fill">False</property>
+                                            <property name="expand">True</property>
+                                            <property name="fill">True</property>
                                             <property name="position">1</property>
                                           </packing>
                                         </child>
                                         <child>
                                           <object class="GtkButton" id="buttonRefresh">
+                                            <property name="label" translatable="yes">Refresh</property>
+                                            <property name="relief">none</property>
                                             <property name="can_focus">True</property>
                                             <property name="receives_default">False</property>
                                             <property name="use_underline">True</property>
-            								<property name="width_request">32</property>
                                           </object>
                                           <packing>
                                             <property name="expand">False</property>
@@ -270,6 +277,8 @@
                                 </child>
                                 <child>
                                   <object class="GtkScrolledWindow" id="scrolledGallery">
+                                    <property name="overlay_scrolling">False</property>
+                                    <property name="shadow_type">in</property>
                                     <property name="can_focus">True</property>
                                     <child>
                                       <object class="GtkTreeView" id="galleryTreeView">
@@ -350,8 +359,10 @@
         </child>
         <child internal-child="action_area">
           <object class="GtkButtonBox" id="dialog-action_area8">
+            <property name="name">addin-actions</property>
+            <property name="spacing">6</property>
             <property name="can_focus">False</property>
-            <property name="layout_style">end</property>
+            <property name="layout_style">edge</property>
             <child>
               <object class="GtkButton" id="buttonInstallFromFile">
                 <property name="label" translatable="yes">Install from file...</property>

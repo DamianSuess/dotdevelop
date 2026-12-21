@@ -192,14 +192,14 @@ namespace Mono.Addins.GuiGtk3
 			// Gradient header for the updates and gallery tabs
 			
 			HeaderBox hb = new HeaderBox (1, 0, 1, 1);
-			hb.SetPadding (6,6,6,6);
-			hb.GradientBackround = true;
+			hb.SetPadding (10, 10, 6, 6);
+			hb.GradientBackground = true;
 			hb.Show ();
 			hb.Replace (eboxRepo);
 			
 			hb = new HeaderBox (1, 0, 1, 1);
-			hb.SetPadding (6,6,6,6);
-			hb.GradientBackround = true;
+			hb.SetPadding (10, 10, 6, 6);
+			hb.GradientBackground = true;
 			hb.Show ();
 			hb.Replace (eboxRepoUpdates);
 			
@@ -216,9 +216,12 @@ namespace Mono.Addins.GuiGtk3
 		void InsertFilterEntry ()
 		{
 			filterEntry = new SearchEntry ();
-			filterEntry.Entry.SetSizeRequest (200, filterEntry.Entry.SizeRequest ().Height);
+			filterEntry.Entry.WidthRequest = 200;
+			filterEntry.Valign = Align.Start;
+			filterEntry.MarginEnd = 1;
 			notebook.SetActionWidget (filterEntry, PackType.End);
-			filterEntry.ShowAll ();
+			filterEntry.NoShowAll = true;
+			filterEntry.Show ();
 			filterEntry.TextChanged += delegate {
 				tree.SetFilter (filterEntry.Text);
 				galleryTree.SetFilter (filterEntry.Text);
@@ -458,6 +461,7 @@ namespace Mono.Addins.GuiGtk3
 		{
 			Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
 			ProgressDialog pdlg = new ProgressDialog (builder, builder.GetRawOwnedObject ("ProgressDialog"));
+			pdlg.TransientFor = this;
 			pdlg.Show ();
 			pdlg.SetMessage (AddinManager.CurrentLocalizer.GetString ("Updating repository"));
 			bool updateDone = false;

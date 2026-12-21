@@ -48,10 +48,8 @@ namespace Mono.Addins.GuiGtk3
 		public ErrorDialog (Builder builder, IntPtr handle): base (handle)
 		{
 			builder.Autoconnect (this);
-//			TransientFor = parent;
 			okButton.Clicked += new EventHandler (OnClose);
 			expander.Activated += new EventHandler (OnExpanded);
-			descriptionLabel.ModifyBg (StateType.Normal, new Gdk.Color (255,0,0));
 			
 			tagNoWrap = new TextTag ("nowrap");
 			tagNoWrap.WrapMode = WrapMode.None;
@@ -61,9 +59,9 @@ namespace Mono.Addins.GuiGtk3
 			tagWrap.WrapMode = WrapMode.Word;
 			detailsTextView.Buffer.TagTable.Add (tagWrap);
 			
+			ContentArea.ShowAll ();
+			ActionArea.ShowAll ();
 			expander.Visible = false;
-
-			ShowAll ();
 		}
 		
 		public string Message {

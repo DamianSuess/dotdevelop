@@ -77,22 +77,22 @@ namespace Mono.Addins.GuiGtk3
 			builder.Autoconnect (this);
 			Add ((Box) builder.GetObject ("AddinInfoView"));
 			AllowInstall = true;
-			titleWidth = labelName.SizeRequest ().Width;
+			titleWidth = labelName.WidthRequest;
 			
 			HeaderBox hb = new HeaderBox (1,1,1,1);
 			hb.Show ();
 			hb.Replace (this);
 			
 			hb = new HeaderBox (1,0,0,0);
-			hb.SetPadding (6,6,6,6);
+			hb.SetPadding (10, 10, 6, 6);
 			hb.Show ();
-			hb.GradientBackround = true;
+			hb.GradientBackground = true;
 			hb.Replace (eboxButs);
 			
 			hb = new HeaderBox (0,1,0,0);
 			hb.SetPadding (6,6,6,6);
 			hb.Show ();
-			hb.GradientBackround = true;
+			hb.GradientBackground = true;
 			hb.Replace (boxHeader);
 			topHeaderBox = hb;
 
